@@ -2,6 +2,8 @@
 
 Die Datenelemente dieses Leitfadens sind in ART-DECOR als Datensätze und Szenarien modelliert. Ein Szenario legt fest, welche Elemente eines Datensatzes in einer bestimmten Transaktion verwendet werden, mit welcher Kardinalität und Konformanz.
 
+{% include img.html img="Datensaetze-Szenarien-Akte.png" caption="Datensätze, Szenarien und Spezifikationen der AKTIN Akte „Notfalldokumentation“: historische Bausteine, Gegenstand dieses Releases und Perspektive" width="90%" %}
+
 Der Leitfaden umfasst zwei Szenarien entlang der Rettungskette:
 
 * **[Notaufnahme](#notaufnahme)** mit der Transaktion Notaufnahmeregister Transitionsversion 2026 auf Grundlage des Datensatzes Notfalldokumentation.

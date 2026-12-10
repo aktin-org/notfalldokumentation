@@ -59,6 +59,10 @@ Seit August 2024 liegt nun die **technische Umsetzung mit Datenformaten und Term
 
 Mit dem hier vorgelegten **FHIR-Implementierungsleitfaden** wird eine Sammlung der Fast Healthcare Interoperability Resources **FHIR-Profile** für das Notaufnahmeregister zur Kommentierung bereitgestellt. Diese Profile sind nun in eine erste umfassende Version des FHIR Implementierungsleitfaden eingebunden, können für neue Implementierungen genutzt werden und stellen die Migration in die FHIR-Welt dar.
 
+{% include img.html img="CDA-Dokument-Aufbau.png" caption="Aufbau des CDA-Dokuments und Sektionen der Transitionsversion" width="80%" %}
+
+{% include img.html img="Transitionsversion-CDA-Generationen.png" caption="Die Transitionsversion verbindet Sektionen aus CDA Basis 2017 mit Ergänzungen aus der Episodenzusammenfassung" width="80%" %}
+
 #### Episodenzusammenfassung statt Registermeldung
 
 Der [Technische Hintergrund](technicalbackground.html#registermeldung-vs-episodenzusammenfassung) unterscheidet die klassische Registermeldung von der Zusammenfassung einer Versorgungsepisode. Für das Notaufnahmeregister gilt:
