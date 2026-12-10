@@ -1,31 +1,66 @@
 # AKTIN Notfalldokumentation
 
-Aktionsbündnis zur Verbesserung der Kommunikations- und Informationstechnologie in der Intensiv- und Notfallmedizin.
+FHIR-Implementierungsleitfaden für die Dokumentation in der Notfallmedizin, herausgegeben vom AKTIN e.V. (Aktionsbündnis zur Verbesserung der Kommunikations- und Informationstechnologie in der Intensiv- und Notfallmedizin).
 
-Weitere [Infos zu AKTIN](https://aktin.org)
+- [Infos zu AKTIN](https://aktin.org)
+- [Impressum](IMPRESSUM.md)
+- [Autoren und Kontributoren](AUKON.md)
 
-[Impressum](IMPRESSUM.md)
+## Inhalt
 
-[Autoren/Kontributoren](AUKON.md)
+Der Leitfaden **AKTIN Notfalldokumentation 2.0.0** beschreibt die AKTIN Akte „Notfalldokumentation“ auf der Grundlage von HL7 FHIR R4 und ISiK. Er umfasst zwei Szenarien entlang der Rettungskette:
 
-## Zielsetzung
+| Szenario | Transaktionen | Datensatz |
+|---|---|---|
+| Notaufnahme | Notaufnahmeregister Transitionsversion 2026 | Notfalldokumentation 2025 |
+| Präklinische Notfalldokumentation | Erfassung Notfalleinsatzprotokoll, MIND-Export | DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1, Version 7.1.2 (7.1 R2) |
 
-Spezifikationen für die AKTIN Notfalldokumentation, nutzbar sowohl basierend 
+Beide Datensätze sind in ART-DECOR modelliert und werden vorerst getrennt geführt. Die Zusammenführung ist für die Notfalldokumentation 2030 vorgesehen.
 
-- auf der Clinical Document Architecture (CDA)
-- auf Fast Healthcare Interoperability Resources (FHIR)
+Die Spezifikationen auf der Grundlage der Clinical Document Architecture (CDA) und die veröffentlichten Fassungen der Datensätze stehen auf der [AKTIN publications website](https://aktin.art-decor.pub).
 
-## AKTIN Notaufnahmeprotokoll
+## Aufbau des Repositories
 
-### Spezifikation basierend auf der Clinical Document Architecture (CDA)
+| Pfad | Inhalt |
+|---|---|
+| `sushi-config.yaml` | Konfiguration des Leitfadens: Version, Abhängigkeiten, Seiten, Menü |
+| `input/fsh/` | Alle FHIR-Artefakte als FHIR Shorthand (FSH), nach Themen in Ordnern |
+| `input/fsh/TerminologieNA/` | Code Systems und Value Sets des Szenarios Notaufnahme |
+| `input/fsh/Terminologie71/` | Code Systems und Value Sets des Datensatzes DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 |
+| `input/fsh/Mappings-crafted/` | ConceptMaps |
+| `input/fsh/Questionnaires-generated/` | Questionnaires: Registermeldungen und Erfassung Notfalleinsatzprotokoll |
+| `input/pagecontent/` | Seiten des Leitfadens als Markdown |
+| `input/includes/` | Lesesichten der ART-DECOR-Transaktionen und weitere Bausteine der Seiten |
+| `input/images/` | Abbildungen |
+| `input/_archive/` | Abgelöste Artefakte, werden nicht verarbeitet |
+| `aktinartdecorfhirtemplate/` | Template für den IG Publisher |
 
-#### Episodenzusammenfassung Notaufnahmeregister 2024
+Die Artefakte liegen ausschließlich als FSH vor. Einen Ordner `input/resources` mit JSON-Ressourcen gibt es nicht mehr.
 
-Aktuelle Versionen können hier eingesehen und heruntergeladen werden: [AKTIN publications website](https://aktin.art-decor.pub).
+## Leitfaden bauen
 
-### Spezifikation basierend auf Fast Healthcare Interoperability Resources (FHIR)
+Voraussetzungen: Java 17 oder neuer, [SUSHI](https://fshschool.org/docs/sushi/installation/) und Jekyll.
 
-#### FHIR Implementation Guide AKTIN Notfalldokumentation
+```bash
+./_updatePublisher.sh   # lädt den IG Publisher nach input-cache/
+./_genonce.sh           # führt SUSHI und den IG Publisher aus
+```
 
-Aktuelle Versionen können hier eingesehen und heruntergeladen werden: [AKTIN publications website](https://aktin.art-decor.pub).
+Das Ergebnis liegt im Ordner `output/`, Einstieg ist `output/index.html`. Der Prüfbericht steht in `output/qa.html`. Unter Windows gibt es die entsprechenden `.bat`-Skripte.
 
+Nur die FSH-Quellen prüfen:
+
+```bash
+sushi build .
+```
+
+## Lizenz und Rechte
+
+Der Leitfaden steht unter [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Davon ausgenommen sind Inhalte Dritter:
+
+- Die Rechte am Datensatz DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI).
+- Der Leitfaden verwendet Inhalte aus SNOMED CT, LOINC und weiteren Terminologien mit eigenen Lizenzbedingungen.
+
+## Mitwirken
+
+Rückmeldungen und Fehlerberichte nehmen wir als [Issue in diesem Repository](https://github.com/aktin-org/notfalldokumentation/issues) entgegen.
