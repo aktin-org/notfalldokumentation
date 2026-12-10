@@ -34,7 +34,9 @@ Ressource die Composition ist.
 * subject ^short = "Patient der Episodenzusammenfassung Notaufnahmeregister"
 * subject ^definition = "Für die Episodenzusammenfassung Notaufnahmeregister ist \"subject\" immer der Patient."
 
+* encounter 1..1 MS
 * encounter only Reference(AKTIN_PR_aufenthalt)
+* encounter ^short = "Aufenthalt in der Notaufnahme mit Aufnahmezeitpunkt, Fallnummer, Episodennummer, Typ Verlegung oder Entlassung"
 
 * date ^short = "Datum der Erstellung der Episodenzusammenfassung Notaufnahmeregister"
 
@@ -62,48 +64,28 @@ Ressource die Composition ist.
 * section ^short = "Sections für die Episodenzusammenfassung Notaufnahmeregister"
 * section ^definition = "Sections für die Episodenzusammenfassung Notaufnahmeregister."
 
-// Demografische Informationen
-// - Alter des Patienten
-* section contains sectionDemografischeInformationen ..1
-* section[sectionDemografischeInformationen]
-  * ^short = "Demografische Informationen"
-  * ^definition = """
-    Demografische Informationen
-  """
-  * insert SectionCommonRules ( 
-      Demografische Informationen Section, 
-      Zusätzliche demografische Informationen zum Patienten,
-      "Demographische Informationen",
-      http://loinc.org#45970-1 "Demographic information section"
-    ) 
-  * entry 0..1
-  * entry only Reference(AKTIN_PR_alter_patient)
-
-// Zuweisung
-// - Zuweisung mit Zuweiser
+// Zuweisung zur Notaufnahme (10017)
 * section contains sectionZuweisung ..1
 * section[sectionZuweisung]
   * ^short = "Zuweisung"
   * ^definition = """
-    Zuweisung
+    Informationen zur Zuweisung
   """
   * insert SectionCommonRules ( 
       Zuweisung Section, 
       Informationen zur Zuweisung,
       "Zuweisung",
       http://loinc.org#11293-8 "Type of Referral source"
-    ) 
+    )
   * entry 0..1
   * entry only Reference(AKTIN_PR_zuweisung)
 
-// Transportmittel
-// - Transportmethode
-// - Medizinische Begleitung
+// Transport (10005)
 * section contains sectionTransportmittel ..1
 * section[sectionTransportmittel]
   * ^short = "Transportmittel"
   * ^definition = """
-    Transportmittel
+    Informationen zum Transportmittel
   """
   * insert SectionCommonRules ( 
       Transportmittel Section, 
@@ -111,52 +93,27 @@ Ressource die Composition ist.
       "Transportmittel",
       http://loinc.org#11459-5 "Transport mode EMS system"
     )
-  * entry 2.. MS    
   * insert SectionEntrySliceCommonRules(Transportmittel, Transportmittel)
   * insert SectionEntrySliceDefRules (
-    Transportmethode,
-    0..1,
-    Transportmethode,
-    Transportmethode,
-    AKTIN_PR_transportmittel)
+      Transportmethode,
+      0..1,
+      Transportmethode,
+      Transportmethode,
+      AKTIN_PR_transportmittel)
   * insert SectionEntrySliceDefRules (
-    MedizinischeBegleitung,
-    0..1,
-    Medizinische Begleitung,
-    Medizinische Begleitung,
-    AKTIN_PR_medizinische_begleitung)
+      MedizinischeBegleitung,
+      0..1,
+      Medizinische Begleitung,
+      Medizinische Begleitung,
+      AKTIN_PR_medizinische_begleitung)
+  * entry 0..2 MS
 
-// Wiedervorstellung
-// - Ungeplante Vorstellung zum gleichen Vorstellungsgrund innerhalb von 28 Tagen
-// - Zeit seit letzter Vorstellung zum gleichen Vorstellungsgrund
-* section contains sectionWiedervorstellung ..1
-* section[sectionWiedervorstellung]
-  * ^short = "Wiedervorstellung"
-  * ^definition = """
-    Wiedervorstellung
-  """
-  * insert SectionCommonRules ( 
-      Wiedervorstellung Section, 
-      Informationen zur Wiedervorstellung,
-      "Wiedervorstellung",
-      http://loinc.org#LA21590-7 "Follow-up visit"
-    )
-  * insert SectionEntrySliceCommonRules(Wiedervorstellung, Wiedervorstellung)
-  * insert SectionEntrySliceDefRules (
-    Wiedervorstellung,
-    0..1,
-    Wiedervorstellung,
-    Wiedervorstellung,
-    AKTIN_PR_ungeplante_vorstellung_gleicher_grund_28_tage)
-
-// Ersteinschätzung
-// - Direkter Arztkontakt
-// - Ersteinschätzung
+// Ersteinschätzung (10029)
 * section contains sectionErsteinschatzung ..1
 * section[sectionErsteinschatzung]
   * ^short = "Ersteinschätzung"
   * ^definition = """
-    Ersteinschätzung
+    Informationen zur Ersteinschätzung
   """
   * insert SectionCommonRules ( 
       Ersteinschätzung Section, 
@@ -166,28 +123,25 @@ Ressource die Composition ist.
     )
   * insert SectionEntrySliceCommonRules(Ersteinschatzung, Ersteinschatzung)
   * insert SectionEntrySliceDefRules (
-    Ersteinschatzung,
-    1..1,
-    Ersteinschätzung,
-    Ersteinschätzung,
-    AKTIN_PR_ergebnis_der_ersteinschatzung)
+      Ersteinschatzung,
+      1..1,
+      Ersteinschätzung,
+      Ersteinschätzung,
+      AKTIN_PR_ergebnis_der_ersteinschatzung)
   * insert SectionEntrySliceDefRules (
-    Manchester,
-    0..1,
-    Manchester Triage System,
-    Manchester Triage System,
-    AKTIN_PR_manchester_triage_system)
+      Manchester,
+      0..1,
+      Manchester Triage System,
+      Manchester Triage System,
+      AKTIN_PR_manchester_triage_system)
   * insert SectionEntrySliceDefRules (
-    ESITriage,
-    0..1,
-    ESI Triage,
-    ESI Triage,
-    AKTIN_PR_esitriage)  
+      ESITriage,
+      0..1,
+      ESI Triage,
+      ESI Triage,
+      AKTIN_PR_esitriage)
 
-// Notfallanamnese
-// - Problem Concern Act (Text/CEDIS)
-// - Unfall-Anamnese
-// - Substanz-Einfluss
+// Notfallanamnese (10030)
 * section contains sectionNotfallanamnese ..1
 * section[sectionNotfallanamnese]
   * ^short = "Notfallanamnese"
@@ -200,55 +154,110 @@ Ressource die Composition ist.
       "Notfallanamnese",
       http://loinc.org#10164-2 "History of Present illness Narrative"
     )
+  * text ^short = "Notfallanamnese des Patienten (Datenelement 40) und Beschwerden bei Vorstellung als Freitext (Datenelement 36)"
   * insert SectionEntrySliceCommonRules(Notfallanamnese, Notfallanamnese)
   * insert SectionEntrySliceDefRules (
-    Cedis,
-    0..1,
-    Cedis,
-    Cedis,
-    AKTIN_PR_beschwerden_bei_vorstellung_cedis)
+      Cedis,
+      0..1,
+      Cedis,
+      Cedis,
+      AKTIN_PR_beschwerden_bei_vorstellung_cedis)
   * insert SectionEntrySliceDefRules (
-    Unfallursache,
-    0..1,
-    Unfallursache,
-    Unfallursache,
-    AKTIN_PR_unfallursache)  
+      Unfallursache,
+      0..1,
+      Unfallursache,
+      Unfallursache,
+      AKTIN_PR_unfallursache)
   * insert SectionEntrySliceDefRules (
-    Unfallkinetik,
-    0..1,
-    Unfallkinetik,
-    Unfallkinetik,
-    AKTIN_PR_unfallkinetik)  
+      Unfallkinetik,
+      0..1,
+      Unfallkinetik,
+      Unfallkinetik,
+      AKTIN_PR_unfallkinetik)
   * insert SectionEntrySliceDefRules (
-    Unfallart,
-    0..1,
-    Unfallart,
-    Unfallart,
-    AKTIN_PR_unfallart_trauma_register)
+      Unfallart,
+      0..1,
+      Unfallart,
+      Unfallart,
+      AKTIN_PR_unfallart_trauma_register)
   * insert SectionEntrySliceDefRules (
-    Substanzeinfluss,
-    0..1,
-    Substanzeinfluss,
-    Substanzeinfluss,
-    AKTIN_PR_verdacht_auf_alkohol_drogen_medikamenteneinfluss)  
-    
+      Substanzeinfluss,
+      0..1,
+      Substanzeinfluss,
+      Substanzeinfluss,
+      AKTIN_PR_verdacht_auf_alkohol_drogen_medikamenteneinfluss)
 
-// Vitalparameter/Scores
-// - 0..1 Atemfrequenz
-// - 0..1 Pulsoximetrische Sauerstoffsättigung
-// - 0..1 Blutdruck
-// - 0..1 Herzfrequenz
-// - 0..1 Pulsfrequenz
-// - 0..1 Körperkerntemperatur
-// - 0..1 Glasgow Coma Scale
-// - 0..1 Schmerz
-// - 0..1 Niedrigste GCS-Summe Fixed: @code = FLN-14 @codeSystem = 1.2.276.0.76.3.1.195.5.98 @displayName = Die niedrigste GCS-Summe während der Dokumentation
-// - 0..1 Erste Schmerzmessung Fixed: @code = FLN-15 @codeSystem = 1.2.276.0.76.3.1.195.5.98 @displayName = Die niedrigste GCS-Summe während der Dokumentation
+// Klinische Basisdaten Patient (10016): Allergien (10009)
+* section contains sectionAllergien ..1
+* section[sectionAllergien]
+  * ^short = "Allergien"
+  * ^definition = """
+    Allergien und Unverträglichkeiten
+  """
+  * insert SectionCommonRules ( 
+      Allergien Section, 
+      Allergien und Unverträglichkeiten,
+      "Allergien",
+      http://loinc.org#48765-2 "Allergies and adverse reactions Document"
+    )
+  * insert SectionEntrySliceCommonRules(Allergien, Allergien)
+  * insert SectionEntrySliceDefRules (
+      Allergie,
+      0..*,
+      Allergie,
+      Allergie,
+      AKTIN_PR_allergie)
+  * insert SectionEntrySliceDefRules (
+      Antibiotikaallergie,
+      0..1,
+      Antibiotikaallergie,
+      Antibiotikaallergie,
+      AKTIN_PR_antibiotikaallergie)
+  * insert SectionEntrySliceDefRules (
+      Kontrastmittelallergie,
+      0..1,
+      Kontrastmittelallergie,
+      Kontrastmittelallergie,
+      AKTIN_PR_kontrastmittelallergie)
+
+// Klinische Basisdaten Patient (10016): Schwangerschaft (5)
+* section contains sectionSchwangerschaft ..1
+* section[sectionSchwangerschaft]
+  * ^short = "Schwangerschaft"
+  * ^definition = """
+    Schwangerschaftsstatus
+  """
+  * insert SectionCommonRules ( 
+      Schwangerschaft Section, 
+      Schwangerschaftsstatus,
+      "Schwangerschaft",
+      http://loinc.org#10162-6 "History of pregnancies Narrative"
+    )
+  * entry 0..1
+  * entry only Reference(AKTIN_PR_schwangerschaftsstatus)
+
+// Klinische Basisdaten Patient (10016): Tetanusschutz (6)
+* section contains sectionTetanusschutz ..1
+* section[sectionTetanusschutz]
+  * ^short = "Tetanusschutz"
+  * ^definition = """
+    Tetanusschutz
+  """
+  * insert SectionCommonRules ( 
+      Tetanusschutz Section, 
+      Tetanusschutz,
+      "Tetanusschutz",
+      http://loinc.org#11369-6 "History of Immunization Narrative"
+    )
+  * entry 0..1
+  * entry only Reference(AKTIN_PR_tetanusschutz)
+
+// Vitalparameter (10006, wiederholbar je Zeitpunkt) und Scores (20207)
 * section contains sectionVitalparameter ..1
 * section[sectionVitalparameter]
   * ^short = "Vitalparameter/Scores"
   * ^definition = """
-    Vitalparameter/Scores
+    Vitalparameter und Scores
   """
   * insert SectionCommonRules ( 
       Vitalparameter/Scores Section, 
@@ -256,89 +265,81 @@ Ressource die Composition ist.
       "Vitalparameter/Scores",
       http://loinc.org#8716-3 "Vital signs"
     )
-  * entry MS    
+  * entry MS
   * insert SectionEntrySliceCommonRules(Vitalparameter, Vitalparameter)
   * insert SectionEntrySliceDefRules (
-    Atemfrequenz,
-    0..1,
-    Atemfrequenz,
-    Atemfrequenz,
-    AKTIN_PR_vitalsigns_atemfrequenz)
+      Atemfrequenz,
+      0..*,
+      Atemfrequenz,
+      Atemfrequenz,
+      AKTIN_PR_vitalsigns_atemfrequenz)
   * insert SectionEntrySliceDefRules (
-    PulsoximetrischeSauerstoffsättigung,
-    0..1,
-    Pulsoximetrische Sauerstoffsättigung,
-    Pulsoximetrische Sauerstoffsättigung,
-    AKTIN_PR_vitalsigns_pulsoximetrische_sauerstoffsattigung)
+      PulsoximetrischeSauerstoffsaettigung,
+      0..*,
+      Pulsoximetrische Sauerstoffsättigung,
+      Pulsoximetrische Sauerstoffsättigung,
+      AKTIN_PR_vitalsigns_pulsoximetrische_sauerstoffsattigung)
   * insert SectionEntrySliceDefRules (
-    Blutdruck,
-    0..1,
-    Blutdruck,
-    Blutdruck,
-    AKTIN_PR_vitalsigns_blutdruck)
+      Blutdruck,
+      0..*,
+      Blutdruck,
+      Blutdruck,
+      AKTIN_PR_vitalsigns_blutdruck)
   * insert SectionEntrySliceDefRules (
-    Herzfrequenz,
-    0..1,
-    Herzfrequenz,
-    Herzfrequenz,
-    AKTIN_PR_vitalsigns_herzfrequenz)
+      Herzfrequenz,
+      0..*,
+      Herzfrequenz,
+      Herzfrequenz,
+      AKTIN_PR_vitalsigns_herzfrequenz)
   * insert SectionEntrySliceDefRules (
-    Pulsfrequenz,
-    0..1,
-    Pulsfrequenz,
-    Pulsfrequenz,
-    AKTIN_PR_vitalsigns_pulsfrequenz)
+      Pulsfrequenz,
+      0..*,
+      Pulsfrequenz,
+      Pulsfrequenz,
+      AKTIN_PR_vitalsigns_pulsfrequenz)
   * insert SectionEntrySliceDefRules (
-    Körperkerntemperatur,
-    0..1,
-    Körperkerntemperatur,
-    Körperkerntemperatur,
-    AKTIN_PR_vitalsigns_korperkerntemperatur)
+      Pupillenweite,
+      0..*,
+      Pupillenweite,
+      Pupillenweite,
+      AKTIN_PR_pupillenweite)
   * insert SectionEntrySliceDefRules (
-    GlasgowComaScale,
-    0..1,
-    Glasgow Coma Scale,
-    Glasgow Coma Scale,
-    AKTIN_PR_vitalsigns_glasgow_coma_scale)
+      Pupillenreaktion,
+      0..*,
+      Pupillenreaktion,
+      Pupillenreaktion,
+      AKTIN_PR_pupillenreaktion)
   * insert SectionEntrySliceDefRules (
-    Schmerz,
-    0..1,
-    Schmerz,
-    Schmerz,
-    AKTIN_PR_vitalsigns_schmerz)
+      Koerperkerntemperatur,
+      0..*,
+      Körperkerntemperatur,
+      Körperkerntemperatur,
+      AKTIN_PR_vitalsigns_korperkerntemperatur)
   * insert SectionEntrySliceDefRules (
-    NiedrigsteGCSSumme,
-    0..1,
-    Niedrigste GCS-Summe,
-    Niedrigste GCS-Summe,
-    AKTIN_PR_vitalsigns_niedrigster_gcs)
+      GlasgowComaScale,
+      0..1,
+      Glasgow Coma Scale,
+      Glasgow Coma Scale,
+      AKTIN_PR_vitalsigns_glasgow_coma_scale)
   * insert SectionEntrySliceDefRules (
-    ErsteSchmerzmessung,
-    0..1,
-    Erste Schmerzmessung,
-    Erste Schmerzmessung,
-    AKTIN_PR_vitalsigns_erster_schmerz)
+      ModifiedRankinScale,
+      0..1,
+      Modified Rankin Skala,
+      Modified Rankin Skala,
+      AKTIN_PR_modified_rankin_scale)
+  * insert SectionEntrySliceDefRules (
+      Schmerz,
+      0..1,
+      Schmerzmessung,
+      Schmerzmessung,
+      AKTIN_PR_vitalsigns_schmerz)
 
-// Diagnostik
-// - Laboruntersuchung angefordert
-// - Mikrobiologie angefordert
-// - BGA angefordert
-// - EKG angefordert
-// - Sonographie angefordert
-// - Röntgen-Thorax angefordert
-// - Röntgen-Thorax durchgeführt
-// - Röntgen-Becken durchgeführt
-// - Röntgen-Wirbelsäule durchgeführt
-// - Ganzkörper-CT durchgeführt
-// - CT Kopf durchgeführt
-// - CT HWS durchgeführt
-// - CT Thorax durchgeführt
-// - CT Abdomen durchgeführt
+// Diagnostik (10011)
 * section contains sectionDiagnostik ..1
 * section[sectionDiagnostik]
   * ^short = "Diagnostik"
   * ^definition = """
-    Diagnostik
+    Angeforderte oder durchgeführte Diagnostik
   """
   * insert SectionCommonRules ( 
       Diagnostik Section, 
@@ -348,11 +349,17 @@ Ressource die Composition ist.
     )
   * insert SectionEntrySliceCommonRules(Diagnostik, Diagnostik)
   * insert SectionEntrySliceDefRules (
-      Laboruntersuchungangefordert,
+      MRT,
       0..1,
-      Laboruntersuchung angefordert,
-      Laboruntersuchung angefordert,
-      AKTIN_PR_laboruntersuchung_angefordert)
+      Magnetresonanztomographie,
+      Magnetresonanztomographie,
+      AKTIN_PR_mrt)
+  * insert SectionEntrySliceDefRules (
+      Roentgen,
+      0..*,
+      Röntgen,
+      Röntgen,
+      AKTIN_PR_roentgen)
   * insert SectionEntrySliceDefRules (
       Mikrobiologieangefordert,
       0..1,
@@ -402,12 +409,6 @@ Ressource die Composition ist.
       Röntgen-Wirbelsäule durchgeführt,
       AKTIN_PR_rontgenwirbelsaule_durchgefuhrt)
   * insert SectionEntrySliceDefRules (
-      GanzkorperCTdurchgefuhrt,
-      0..1,
-      Ganzkörper-CT durchgeführt,
-      Ganzkörper-CT durchgeführt,
-      AKTIN_PR_ganzkorperct_durchgefuhrt)
-  * insert SectionEntrySliceDefRules (
       CTKopfdurchgefuhrt,
       0..1,
       CT Kopf durchgeführt,
@@ -426,21 +427,24 @@ Ressource die Composition ist.
       CT Thorax durchgeführt,
       AKTIN_PR_ct_thorax_durchgefuhrt)
   * insert SectionEntrySliceDefRules (
-      CTTAbdomendurchgefuhrt,
+      CTAbdomendurchgefuhrt,
       0..1,
       CT Abdomen durchgeführt,
       CT Abdomen durchgeführt,
       AKTIN_PR_ct_abdomen_durchgefuhrt)
+  * insert SectionEntrySliceDefRules (
+      Angiographie,
+      0..1,
+      CT- bzw. MR- bzw. DS-Angiographie,
+      CT- bzw. MR- bzw. DS-Angiographie,
+      AKTIN_PR_ct_bzw_mr_bzw_dsangiographie)
 
-
-// Maßnahmen
-// - Isolation
-// - Wildcard Therapie
+// Maßnahmen (22159)
 * section contains sectionMassnahmen ..1
 * section[sectionMassnahmen]
   * ^short = "Maßnahmen"
   * ^definition = """
-    Prozeduren und Maßnahmen
+    Durchgeführte Maßnahmen
   """
   * insert SectionCommonRules ( 
       Maßnahmen Section, 
@@ -448,7 +452,7 @@ Ressource die Composition ist.
       "Prozeduren und Maßnahmen",
       http://loinc.org#29554-3 "Procedure Narrative"
     )
-  * insert SectionEntrySliceCommonRules(Masnahmen, Masnahmen)
+  * insert SectionEntrySliceCommonRules(Massnahmen, Massnahmen)
   * insert SectionEntrySliceDefRules (
       Isolation,
       0..1,
@@ -456,8 +460,7 @@ Ressource die Composition ist.
       Isolation,
       AKTIN_PR_isolation)
 
-// Medikamentöse Therapie
-// - Medikation
+// Medikamentöse Therapie (20668)
 * section contains sectionPharmakotherapie ..1
 * section[sectionPharmakotherapie]
   * ^short = "Medikamentöse Therapie"
@@ -465,16 +468,15 @@ Ressource die Composition ist.
     Informationen zur medikamentösen Therapie
   """
   * insert SectionCommonRules ( 
-      Pharmakotherapie Section, 
-      Medikamentöse Therapie,
+      Medikamentöse Therapie Section, 
+      Informationen zur medikamentösen Therapie,
       "Informationen zur medikamentösen Therapie",
-      http://loinc.org#29549-3 "Medication administered Narrative"
+      http://loinc.org#87232-5 "Medication administration.brief"
     )
   * entry 1..*
   * entry only Reference(ISiKMedikationsVerabreichung)
 
-// Abschlussdiagnosen
-// - Abschlussdiagnose
+// Abschlussdiagnosen (10018)
 * section contains sectionAbschlussdiagnosen ..1
 * section[sectionAbschlussdiagnosen]
   * ^short = "Abschlussdiagnosen"
@@ -488,10 +490,25 @@ Ressource die Composition ist.
       http://loinc.org#11300-1 "ED diagnosis"
     )
   * entry 1..*
-  * entry only Reference(ISiKDiagnose)
+  * entry only Reference(AKTIN_PR_abschlussdiagnose)
 
-// NICHT MEHR NÖTIG!!!! Verlegungs-/Entlassungsinformationen, steht alles in Encounter, check AKTIN Basismodul
-// - Verlegung
+// Weiteres Procedere / Therapieempfehlung / Weiterbehandler (10014)
+* section contains sectionProcedere ..1
+* section[sectionProcedere]
+  * ^short = "Weiteres Procedere"
+  * ^definition = """
+    Weiteres Procedere / Therapieempfehlung / Weiterbehandler
+  """
+  * insert SectionCommonRules ( 
+      Weiteres Procedere Section, 
+      Weiteres Procedere / Therapieempfehlung / Weiterbehandler,
+      "Weiteres Procedere",
+      http://loinc.org#18776-5 "Plan of care note"
+    )
+  * text ^short = "Procedere (Datenelement 46)"
+  * entry 0..0
+
+// Administrative Verlegungs-/Entlassungsinformationen (21607)
 * section contains sectionVerlegungEntlassung ..1
 * section[sectionVerlegungEntlassung]
   * ^short = "Verlegungs-/Entlassungsinformationen"
@@ -504,22 +521,9 @@ Ressource die Composition ist.
       "Verlegungs-/Entlassungsinformationen",
       http://loinc.org#67661-9 "EMS disposition Narrative NEMSIS"
     )
+  * text ^short = "Typ Verlegung und Typ Entlassung stehen strukturiert in Encounter.hospitalization.dischargeDisposition des Aufenthalts"
 
-
-// Addendum Dokumentationsinformationen
-// - Zeitpunkt Entscheidung zur Verlegung / Entlassung
-// - Zeitpunkt Patient verlegungs- / entlassungsfähig
-// - Zeitpunkt Patient verlegt / entlassen nach
-// - Zeitpunkt Beginn patientenbezogene Dokumentation
-// - (derived) Stunde Beginn patientenbezogene Dokumentation
-// - (derived) Datum Beginn patientenbezogene Dokumentation
-// - ??? Zeit zwischen Ankunft und Aufnahme
-// - ??? Zeit zwischen Aufnahme und erster Ersteinschätzung
-// - ??? Zeit zwischen Aufnahme und erstem Arztkontakt
-// - ??? Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten
-// - ??? Zeit zwischen Aufnahme und Verlassen des Patienten
-// - Zeit bis zum Export
-// - Export-Software EDIS
+// Dokumentationsinformationen (21743)
 * section contains sectionAddendumDokument ..1
 * section[sectionAddendumDokument]
   * ^short = "Addendum Dokumentationsinformationen"
@@ -538,66 +542,29 @@ Ressource die Composition ist.
       0..1,
       Zeitpunkt Entscheidung zur Verlegung / Entlassung,
       Zeitpunkt Entscheidung zur Verlegung / Entlassung,
-      AKTIN_PR_zeitpunkt_entscheidung_zur_verlegung_entlassung) 
+      AKTIN_PR_zeitpunkt_entscheidung_zur_verlegung_entlassung)
   * insert SectionEntrySliceDefRules (
       ZeitpunktPatientverlegungsentlassungsfahig,
       0..1,
       Zeitpunkt Patient verlegungs- / entlassungsfähig,
       Zeitpunkt Patient verlegungs- / entlassungsfähig,
-      AKTIN_PR_zeitpunkt_patient_verlegungs_entlassungsfahig) 
+      AKTIN_PR_zeitpunkt_patient_verlegungs_entlassungsfahig)
   * insert SectionEntrySliceDefRules (
       ZeitpunktPatientverlegtentlassennach,
       0..1,
       Zeitpunkt Patient verlegt / entlassen nach,
       Zeitpunkt Patient verlegt / entlassen nach,
-      AKTIN_PR_zeitpunkt_patient_verlegt_entlassen_nach) 
-  * insert SectionEntrySliceDefRules (
-      ZeitpunktBeginnpatientenbezogeneDokumentation,
-      0..1,
-      Zeitpunkt Beginn patientenbezogene Dokumentation,
-      Zeitpunkt Beginn patientenbezogene Dokumentation,
-      AKTIN_PR_zeitpunkt_beginn_patientenbezogene_dokumentation)
-
-  * insert SectionEntrySliceDefRules (
-      ZeitAnkunftAufnahme,
-      0..1,
-      Zeit zwischen Ankunft und Aufnahme,
-      Zeit zwischen Ankunft und Aufnahme,
-      AKTIN_PR_zeit_zwischen_ankunft_und_aufnahme)
-  * insert SectionEntrySliceDefRules (
-      ZeitAufnahmeErsteinschatzung,
-      0..1,
-      Zeit zwischen Aufnahme und erster Ersteinschätzung,
-      Zeit zwischen Aufnahme und erster Ersteinschätzung,
-      AKTIN_PR_zeit_zwischen_aufnahme_und_erster_ersteinschatzung) 
-  * insert SectionEntrySliceDefRules (
-      ZeitAufnahmeArztkontakt,
-      0..1,
-      Zeit zwischen Aufnahme und erstem Arztkontakt,
-      Zeit zwischen Aufnahme und erstem Arztkontakt,
-      AKTIN_PR_zeit_zwischen_aufnahme_und_erstem_arztkontakt) 
-  * insert SectionEntrySliceDefRules (
-      ZeitEntlassungsfahig,
-      0..1,
-      Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten,
-      Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten,
-      AKTIN_PR_zeitpunkt_patient_verlegungs_entlassungsfahig) 
-  * insert SectionEntrySliceDefRules (
-      ZeitbiszEntlassung,
-      0..1,
-      Zeit zwischen Aufnahme und Verlassen des Patienten,
-      Zeit zwischen Aufnahme und Verlassen des Patienten,
-      AKTIN_PR_zeit_zwischen_aufnahme_und_verlassen_des_patienten)     
-
+      AKTIN_PR_zeitpunkt_patient_verlegt_entlassen_nach)
   * insert SectionEntrySliceDefRules (
       ZeitbiszumExport,
       0..1,
       Zeit bis zum Export,
       Zeit bis zum Export,
-      AKTIN_PR_zeit_bis_zum_export) 
+      AKTIN_PR_zeit_bis_zum_export)
   * insert SectionEntrySliceDefRules (
       EDIS,
       0..1,
       EDIS,
       EDIS,
-      AKTIN_PR_edis) 
+      AKTIN_PR_edis)
+

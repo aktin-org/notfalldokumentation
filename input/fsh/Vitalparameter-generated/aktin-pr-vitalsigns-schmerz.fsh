@@ -1,13 +1,14 @@
-// AKTIN Profil - Herzfrequenz
+// AKTIN Profil - Schmerzmessung (Numerische Rating-Skala)
 // http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-schmerz
 // FHIR Core Type: Observation
-// ART-DECOR Scenario/Dataset Item#: 2.16.840.1.113883.2.6.60.3.2.9.21761
+// ART-DECOR Scenario/Dataset Item#: 2.16.840.1.113883.2.6.60.3.2.9.20815
+// ART-DECOR Scenario/Dataset Item#: 2.16.840.1.113883.2.6.60.3.2.9.21
 Profile: AKTIN_PR_vitalsigns_schmerz
 Parent:  Observation
 Id:      aktin-pr-vitalsigns-schmerz
 Title:   "Schmerzmessung"
-Description: "Schmerzmessung mit NRS oder VAS"
-* . ^definition = "Schmerzmessung mit NRS oder VAS"
+Description: "Schmerzmessung mit der Numerischen Rating-Skala (Datenelemente 20815 und 21)"
+* . ^definition = "Schmerzmessung mit der Numerischen Rating-Skala (NRS) von 0 bis 10"
 * ^url = "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-schmerz"
 * insert Meta
 * insert Version
@@ -38,10 +39,11 @@ Description: "Schmerzmessung mit NRS oder VAS"
 * value[x] MS
 * value[x] only Quantity
 * valueQuantity = http://unitsofmeasure.org#{score}
+* valueQuantity.value ^minValueDecimal = 0
+* valueQuantity.value ^maxValueDecimal = 10
 
 * subject 1..1 MS
 * subject only Reference(AKTIN_PR_patient)
 
 * effective[x] 1..1 MS
 * effective[x] only dateTime
-

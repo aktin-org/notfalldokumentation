@@ -32,10 +32,21 @@ Description: "Bundle für Informationen zu einer Behandlungsepisode in der Notau
 * entry.resource 1.. MS
 * entry contains
     composition 1..1 MS and
-    patient 1..1 MS
+    patient 1..1 MS and
+    aufenthalt 1..1 MS and
+    kostentraeger 0..1 MS
 
 * entry[composition].resource 1.. MS
 * entry[composition].resource only AKTIN_PR_episodenzusammenfassung_notaufnahmeregister
 
 * entry[patient].resource 1.. MS
 * entry[patient].resource only AKTIN_PR_patient
+
+* entry[aufenthalt].resource 1.. MS
+* entry[aufenthalt].resource only AKTIN_PR_aufenthalt
+* entry[aufenthalt] ^short = "Aufenthalt in der Notaufnahme mit Fallnummer und Episodennummer"
+
+* entry[kostentraeger].resource 1.. MS
+* entry[kostentraeger].resource only Coverage
+* entry[kostentraeger] ^short = "Hauptkostenträger"
+* entry[kostentraeger] ^comment = "Gesetzlich versichert: AKTIN_PR_kostentrager. Selbstzahler: ISiKVersicherungsverhaeltnisSelbstzahler. Sonstige: ISiKVersicherungsverhaeltnisSonstige."

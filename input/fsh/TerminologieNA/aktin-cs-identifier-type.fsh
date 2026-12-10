@@ -1,0 +1,16 @@
+// Identifier-Typen für AKTIN, die in den deutschen Basisprofilen und in HL7 v2-0203 fehlen
+CodeSystem: AKTIN_CS_identifier_type
+Id: aktin-cs-identifier-type
+Title: "Identifier-Typen (AKTIN, Entwurf)"
+Description: "Identifier-Typen der AKTIN Notfalldokumentation, die nicht in v2-0203 oder identifier-type-de-basis enthalten sind"
+* insert Meta
+* insert AKTIN_CS_VS_Version
+* insert Publisher
+* ^meta.profile = $shareablecodesystem
+* ^url = "http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type"
+* ^status = #draft
+* ^experimental = true
+* ^caseSensitive = true
+* ^content = #complete
+
+* #EPI "Episodennummer" "Kennzeichen einer Behandlungsepisode in der Notaufnahme (Datenelement 20093)"

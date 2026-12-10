@@ -1,0 +1,19 @@
+// ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.27, Version 7.1.2, Stand 2026-09-21
+CodeSystem: AKTIN_CS_nicht_untersucht_nicht_beurteilbar
+Id: aktin-cs-nicht-untersucht-nicht-beurteilbar
+Title: "nicht untersucht / nicht beurteilbar"
+Description: "Kodesystem mit den gültigen Kodes der Werteliste „nicht untersucht / nicht beurteilbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: GlasgowComaScale1, GlasgowComaScale2."
+* insert AKTIN_CS_VS_Version
+* insert Publisher
+* ^meta.profile = $shareablecodesystem
+* ^url = "http://aktin.org/fhir/CodeSystem/aktin-cs-nicht-untersucht-nicht-beurteilbar"
+* ^identifier.system = "urn:ietf:rfc:3986"
+* ^identifier.value = "urn:oid:2.16.840.1.113883.2.6.60.9.5.27"
+* ^status = #draft
+* ^experimental = false
+* ^caseSensitive = true
+* ^content = #complete
+* ^copyright = "Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI)."
+
+* #-1 "nicht untersucht"
+* #99 "nicht beurteilbar"

@@ -12,7 +12,7 @@ RuleSet: SectionCommonRules (short, def, title, code)
 * title = {title}
 * code 1..
 * code.coding 1..
-* code.coding = {code} (exactly)
+* code = {code}
 * code.text = {title}
 * text 1..
 * text only Narrative
@@ -21,7 +21,7 @@ RuleSet: SectionCommonRules (short, def, title, code)
 
 RuleSet: SectionEntrySliceCommonRules (short, def)
 // SectionEntrySliceCommonRules ("Care Team", "Care Team Member Slicing")
-* entry ^slicing.discriminator[0].type = #type
+* entry ^slicing.discriminator[0].type = #profile
 * entry ^slicing.discriminator[0].path = "resolve()"
 * entry ^slicing.ordered = false
 * entry ^slicing.rules = #open
@@ -30,7 +30,7 @@ RuleSet: SectionEntrySliceCommonRules (short, def)
 
 RuleSet: SectionEntrySliceDefRules (name, card, short, def, profiles)
 // SectionEntrySliceDefRules (flags, 0.., "Care Team", "Care Team", CareTeamEu)
-* entry contains {name} 0..1
+* entry contains {name} 0..*
 * entry[{name}] {card}
 * entry[{name}] ^short = "{short}"
 * entry[{name}] ^definition = "{def}"

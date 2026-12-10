@@ -1,0 +1,20 @@
+// ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.100, Version 7.1.2, Stand 2026-09-21
+CodeSystem: AKTIN_CS_patientenzustand_bei_krankenhausaufnahme
+Id: aktin-cs-patientenzustand-bei-krankenhausaufnahme
+Title: "Patientenzustand bei Krankenhausaufnahme"
+Description: "Kodesystem mit den gültigen Kodes der Werteliste „Patientenzustand bei Krankenhausaufnahme“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: KHAUF."
+* insert AKTIN_CS_VS_Version
+* insert Publisher
+* ^meta.profile = $shareablecodesystem
+* ^url = "http://aktin.org/fhir/CodeSystem/aktin-cs-patientenzustand-bei-krankenhausaufnahme"
+* ^identifier.system = "urn:ietf:rfc:3986"
+* ^identifier.value = "urn:oid:2.16.840.1.113883.2.6.60.9.5.100"
+* ^status = #draft
+* ^experimental = false
+* ^caseSensitive = true
+* ^content = #complete
+* ^copyright = "Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI)."
+
+* #01 "keine Krankenhausaufnahme, Tod an der Einsatzstelle"
+* #02 "Krankenhausaufnahme mit ROSC"
+* #03 "Krankenhausaufnahme unter laufender Reanimation"
