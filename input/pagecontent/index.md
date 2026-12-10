@@ -53,7 +53,7 @@ Dr. Kai Heitmann, Heitman Consulting and Services, Beelitz
 
 ### Source and Download
 
-[GitHub Repository](https://github.com/x/y/z)
+[GitHub Repository](https://github.com/aktin-org/notfalldokumentation)
 
 **Download**: You can download this implementation guide in the [NPM package](https://confluence.hl7.org/display/FHIR/NPM+Package+Specification) format from [here](package.tgz).
 
