@@ -9,8 +9,8 @@ name: AKTIN_Notfalldokumentation
 title: AKTIN Notfalldokumentation
 description: FHIR-Artefakte für die AKTIN Notfalldokumentation und einem kommenden FHIR Implementation Guide
 status: draft # draft | active | retired | unknown
-date: 2025-07-31
-version: 1.0.0
+date: 2026-12-14
+version: 2.0.0
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2024+
 license: CC0-1.0 # https://www.hl7.org/fhir/valueset-spdx-license.html
@@ -33,8 +33,10 @@ pages:
     title: Einführung
   technicalbackground.md:
     title: Technischer Hintergrund
+  scenarios.md:
+    title: Datenmodelle und Szenarien
   profiles.md:
-    title: Profile
+    title: Profile und Beispiele
   extensions.md:
     title: Extensions
   registrymessages.md:
@@ -46,7 +48,8 @@ menu:
   Startseite: index.html
   Einführung: introduction.html
   Technischer Hintergrund: technicalbackground.html
-  "Profile und Beispiele": profiles.html
+  "Datenmodelle / Szenarien": scenarios.html
+  "Profile / Beispiele": profiles.html
   Registermeldungen: registrymessages.html
   Extensions: extensions.html
   Terminologien: terminology.html

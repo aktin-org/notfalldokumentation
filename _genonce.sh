@@ -2,7 +2,8 @@
 publisher_jar=publisher.jar
 input_cache_path=./input-cache/
 echo Checking internet connection...
-curl -sSf tx.fhir.org > /dev/null
+#curl -sSf tx.fhir.org > /dev/null
+curl -sSf https://tx.fhir.org/r4/metadata -o /dev/null
 
 if [ $? -eq 0 ]; then
 	echo "Online"
