@@ -1,8 +1,10 @@
 ### Registermeldungen als Questionnaires 
 
-Hier sind die für AKTIN definierten spezifischen Registerauszügen (Exports) gelistet. Deren technische Umsetzung wird in AKTIN grundsätzlich durch summarische, spezifische und agile **Fragebögen (Questionnaires)** bewerkstelligt. Sie werden aus den verfügbaren Daten der AKTIN-Akte Notfalldokumentation vorbefüllt (pre-populate) und könnten bei Bedarf interaktiv ergänzt werden.
+Hier sind die für AKTIN definierten spezifischen Registerauszügen (Exports) gelistet. Sie gehören zum Szenario [Notaufnahme](emergencydepartment.html). Deren technische Umsetzung wird in AKTIN grundsätzlich durch summarische, spezifische und agile **Fragebögen (Questionnaires)** bewerkstelligt. Sie werden aus den verfügbaren Daten der AKTIN-Akte Notfalldokumentation vorbefüllt (pre-populate) und könnten bei Bedarf interaktiv ergänzt werden.
 
 Zur Erläuterung des Prinzips der klassische Registermeldung in FHIR ist – neben den tatsächlichen Registermeldungen hier – auch ein kurzes Questionnaire-Beispiel "Ersteinschätzung" als Erläuterung aufgeführt, das für die Versorgung bzw. Register nicht implementiert wird.
+
+Für das Szenario [Präklinische Notfalldokumentation](scenarios.html#praeklinik) ist zusätzlich das Questionnaire **Erfassung Notfalleinsatzprotokoll** aufgeführt. Es ist keine Registermeldung, sondern bildet die Erfassung des Gesamtdatensatzes DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 im Primärsystem des Einsatzteams ab.
 
 <table style="border-collapse: collapse; width: 100%" border="1" >
 <thead>

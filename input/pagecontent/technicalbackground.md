@@ -4,7 +4,7 @@ Dieser Implementierungsleitfaden und die  Sammlung von weiteren FHIR-Artefakten 
 
 Die **FHIR-Profile** für das **Notaufnahmeregister 2025 FHIR** wurden nach weiterer Diskussion und Umsetzung sukzessive in diesen Implementierungsleitfaden überführt und werden der Community in Kommentierungsverfahren zugeführt. Die **Terminologien** sind hierbei die gleichen, wie für den CDA-Leitfaden. Es hat sich allerdings in der Arbeit des Technischen Komittees FHIR von HL7 Deutschland als Best Practice herausgestellt, Terminologien separat zu führen. Deshalb werden die zurzeit noch hier zugleich veröffentlichten Terminologien in Kürze in einen **eigenständigen Leitfaden** überführt und selbständig fortgeschrieben und konsentiert.
 
-Nicht nur das **Notaufnahmeregister** allein spielt hier eine Rolle, sondern weitere moderne niederschwellige Lösungen aus dem FHIR-Repertoire, um Prinzipien zur Ausrüstung auch anderer Register zur Notfalldokumentation wie dem Traumaregister u.a. zu etablieren. Diese Prinzipien wie zum Beispiel **FHIR Questionnaires** als Szenario-basierten, summarischen, spezifischen und agilen Ansatz für Registermeldungen (siehe auch folgenden Abschnitt). Questionnaires und Questionnaire Responses ergänzen den klassischen Ansatz der FHIR-Profilierung von z. B. Observation oder ServiceRequest etc., die für die Unterstützung des Data Warehouse Konzepts (siehe Einleitung) ebenso notwendig sind.
+Nicht nur das **Notaufnahmeregister** allein spielt hier eine Rolle, sondern weitere moderne niederschwellige Lösungen aus dem FHIR-Repertoire, um Prinzipien zur Ausrüstung auch anderer Register zur Notfalldokumentation wie dem Traumaregister u.a. zu etablieren. Diese Prinzipien wie zum Beispiel **FHIR Questionnaires** als Szenario-basierten, summarischen, spezifischen und agilen Ansatz für Registermeldungen (siehe auch folgenden Abschnitt). Questionnaires und Questionnaire Responses ergänzen den klassischen Ansatz der FHIR-Profilierung von z. B. Observation oder ServiceRequest etc., die für die Unterstützung des Data Warehouse Konzepts (siehe [Notaufnahme](emergencydepartment.html#heutige-implementierungen-und-infrastrukturen)) ebenso notwendig sind.
 
 Der Übergang zu FHIR markiert auch die Einführung des Konzepts der **AKTIN Akte „Notfalldokumentation“**. Nähere Erläuterungen finden sich in den folgenden Abschnitten.
 
@@ -32,18 +32,7 @@ Weitere an die Notfalldokumentation angeschlossene Register wie beispielsweise d
 
 Beispiele für die notwendige Versorgungsnähe ist die Medikation. Register wollen in der Regel keine ganze Liste aller Medikamente (und dürfen sie womöglich auch nicht bekommen), sondern stellen Fragen wie "Gabe von Katecholaminen?" Auch hier wird der Frage-Antwort-Charakter von Registermeldungen deutlich.
 
-Tatsächlich kommt im Fall des hier fokussierten Szenarios "Notaufnahmeregister" wegen des bereits erwähnten Konzepts, dass die Informationen so wie in der Versorgung entstanden in einem lokalen Data Warehouse (DWH) abgespeichert und zu gegebener Zeit lokal ausgewertet werden, eher einer **Zusammenfassung einer Versorgungsepisode** gleich, wie beispielsweise eine *Arztbrief* oder ein *Entlassbrief*. Daher zielen die Leitfäden für das Notaufnahmeregister auf eine **Episodenzusammenfassung** für das Notaufnahmeregister ab.
-
-### Aktueller CDA-Leitfaden und jetzige FHIR-Definitionen
-
-Bereits Anfang des Jahres 2024 wurde ein Kommentierungsverfahren zum **Szenario Notaufnahmeregister** mit den erweiterten Datensatzdefinitionen durchgeführt, welches vor allem von den fachlich-inhaltlichen Expertinnen und Experten begleitet wurde.
-
-Seit August 2024 liegt nun die **technische Umsetzung mit Datenformaten und Terminologien** mit folgender Sammlungen von Artefakten vor:
-
-- das Update des Implementierungsleitfadens der Spezifikation für das **Notaufnahmeregister 2025 CDA** **Episodenzusammenfassung Notaufnahmeregister** auf der Basis der Clinical Document Architecure (CDA) als natürliche Fortschreibung der bestehenden CDA-Implementierungen für den vereinfachten Übergang zur ergänzten Spezifikation,
-- die zugehörigen Updates zu den zu verwendeten **Terminologien** (Value Sets, Code Systeme) zum Einsatz für Implementierungen des Notaufnahmeregisters 2025.
-
-Mit dem hier vorgelegten **FHIR-Implementierungsleitfaden** wird eine Sammlung der Fast Healthcare Interoperability Resources **FHIR-Profile** für das Notaufnahmeregister zur Kommentierung bereitgestellt. Diese Profile sind nun in eine erste umfassende Version des FHIR Implementierungsleitfaden eingebunden, können für neue Implementierungen genutzt werden und stellen die Migration in die FHIR-Welt dar.
+Für das Szenario Notaufnahmeregister folgt daraus, dass die Leitfäden auf eine **Episodenzusammenfassung** abzielen. Die Begründung und den Weg von den CDA-Leitfäden zu den FHIR-Definitionen beschreibt die Seite [Notaufnahme](emergencydepartment.html#episodenzusammenfassung-statt-registermeldung).
 
 ### AKTIN Akte „Notfalldokumentation“
 

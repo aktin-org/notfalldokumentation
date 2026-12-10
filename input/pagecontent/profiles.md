@@ -4,7 +4,7 @@ FHIR Logical Models sind abstrakte Modelle, die in FHIR verwendet werden, um Dat
 
 Die logischen Modelle sind direkt aus den modellierten ART-DECOR-Szenarien abgeleitet:
 
-* Szenario [Notaufnahmeregister](https://art-decor.org/ad/#/aktin-/scenarios/scenarios/2.16.840.1.113883.2.6.60.3.4.48/2024-02-10T11:37:39) mit Datenelementen aus dem Datensatz **Notfalldokumentation** (2025), zur Verwendung in der **Episodenzusammenfassung Notaufnahme**
+* Szenario [Registermeldung Transitionsversion](scenarios.html#notaufnahmeregister) mit der Transaktion **Notaufnahmeregister Transitionsversion** (2026) und Datenelementen aus dem Datensatz **Notfalldokumentation**, zur Verwendung in der **Episodenzusammenfassung Notaufnahmeregister**. Die frühere Transaktion Notaufnahmeregister (2.16.840.1.113883.2.6.60.3.4.48) ist abgelöst.
 
 <table style="border-collapse: collapse; width: 100%" border="1" >
 <thead>
@@ -38,8 +38,8 @@ Die Mappings enthalten den Zusammenhang zwischen den Elementen eines ART-DECOR S
 </thead>
 <tbody>
   <tr>
-  <td>Episodenzusammenfassung Notaufnahme</td>
-  <td><a href="ConceptMap-aktin-cm-epiznota.html">Concept Map</a></td>
+  <td>Notaufnahmeregister Transitionsversion</td>
+  <td><a href="ConceptMap-aktin-cm-notaufnahmeregister-transitionsversion.html">Concept Map</a></td>
 	</tr>
 </tbody>
 </table>
@@ -86,7 +86,7 @@ Hier finden sich die Dokument-Spezifikationen für die AKTIN-Akte Notfalldokumen
 
 ### Questionnaire-Profile
 
-Die Questionnaire-Definitionen dienen den Registerauszügen (Exports) und werden aus den verfügbaren Daten der AKTIN-Akte Notfalldokumentation vorbefüllt (pre-populate) und können bei Bedarf interaktiv ergänzt werden. 
+Die Questionnaire-Definitionen dienen den Registerauszügen (Exports) und werden aus den verfügbaren Daten der AKTIN-Akte Notfalldokumentation vorbefüllt (pre-populate) und können bei Bedarf interaktiv ergänzt werden. Das Questionnaire **Erfassung Notfalleinsatzprotokoll** gehört zum Szenario [Präklinische Notfalldokumentation](scenarios.html#praeklinik) und bildet die Erfassung im Primärsystem des Einsatzteams ab.
 
 <table style="border-collapse: collapse; width: 100%" border="1" >
 <thead>
@@ -127,6 +127,43 @@ Diese ist die Liste der AKTIN-spezifischen FHIR-Profile, die nicht oder nicht vo
 {%- endfor -%}
 </tbody>
 </table>
+### Modellierungsentscheidungen ab Version 2.0.0
+
+Die folgenden Entscheidungen betreffen die Profile des Szenarios [Notaufnahme](emergencydepartment.html).
+
+#### Ableitung von ISiK
+
+Wo die Informationssysteme im Krankenhaus (ISiK) ein passendes Profil bereitstellen, sind die AKTIN-Profile ab Version 2.0.0 davon abgeleitet. Eine Instanz, die einem solchen AKTIN-Profil entspricht, ist damit zugleich eine gültige ISiK-Instanz. Das betrifft:
+
+* die Prozedur-Profile der Diagnostik (CT Kopf, CT HWS, CT Thorax, CT Abdomen, CT- bzw. MR- bzw. DS-Angiographie, Röntgen-Thorax, Röntgen-Becken, Röntgen-Wirbelsäule sowie die allgemeinen Profile für MRT und Röntgen) und die Isolation, abgeleitet von ISiKProzedur,
+* die ärztliche Rolle im Aufenthalt, abgeleitet von ISiKRolleImKrankenhaus.
+
+Die Kodierung der Prozeduren nutzt den SNOMED-CT-Slice von ISiKProzedur. Eigene Profile bleiben dort bestehen, wo ISiK kein Gegenstück bietet oder eine Ableitung die fachliche Aussage des Datensatzes verändern würde. Das gilt unter anderem für die Anforderungen (ServiceRequest), die Beschwerden bei Vorstellung nach CEDIS, die Allergie als Freitext sowie für Bundle und Composition.
+
+#### Ja, nein und unbekannt bei durchgeführten Prozeduren
+
+Der Datensatz fragt bei mehreren Untersuchungen, ob sie durchgeführt wurden, etwa „Wurde ein selektives Kopf-CT durchgeführt?“. Die Antwort wird über `Procedure.status` übermittelt, gebunden an das ValueSet [Status einer Prozedur (Ja / Nein / Unbekannt)](ValueSet-aktin-vs-prozedur-status.html):
+
+| Antwort im Datensatz | `Procedure.status` | `Procedure.performed[x]` |
+|---|---|---|
+| ja | `completed` | Zeitpunkt oder Zeitraum der Durchführung |
+| nein | `not-done` | kein Wert, nur Extension data-absent-reason |
+| unbekannt | `unknown` | kein Wert, nur Extension data-absent-reason |
+{:.grid}
+
+Die Antwort „nein“ wird bei durchgeführten Prozeduren ausdrücklich übermittelt und nicht aus dem Fehlen einer Ressource geschlossen. Eine fehlende Procedure kann sonst sowohl „nicht durchgeführt“ als auch „nicht übertragen“ bedeuten. Eine fehlende Procedure gilt daher als „nicht dokumentiert“.
+
+ISiKProzedur verlangt `performed[x]` mit der Kardinalität 1..1. Bei `not-done` und `unknown` gibt es keinen Durchführungszeitpunkt. In diesen Fällen trägt das Element statt eines Wertes die Extension [data-absent-reason](http://hl7.org/fhir/R4/extension-data-absent-reason.html), etwa mit dem Code `not-applicable` bei `not-done` und `unknown` bei `unknown`. Damit bleibt das Profil konform zu ISiK, auch wenn Implementierende einen etwas höheren Aufwand haben. Zwei Invarianten sichern die Regel ab:
+
+* **aktin-proc-1**: Bei `completed` muss `performed[x]` einen Wert haben.
+* **aktin-proc-2**: Bei `not-done` oder `unknown` darf `performed[x]` keinen Wert haben und muss die Extension data-absent-reason tragen.
+
+Die Beispiel-Instanz [Kopf-CT nicht durchgeführt](Procedure-BeispielCTKopfNichtDurchgefuehrt.html) zeigt die Antwort „nein“.
+
+#### Anforderungen
+
+Für Anforderungen (ServiceRequest, etwa EKG, BGA, Sonographie, Mikrobiologie und Röntgen-Thorax) gilt eine andere Regel: Eine vorhandene ServiceRequest bedeutet „angefordert“, eine fehlende ServiceRequest bedeutet „nicht angefordert“. Ein ausdrückliches „nein“ ist hier nicht vorgesehen.
+
 ### Prototypen-Profile
 
 *AKTIN-spezifische Profile, für spätere Nutzung*
@@ -199,6 +236,10 @@ An Therapie erfolgt nach Urinkultur die Anlage von zwei Venenverweilkanülen,
 Unter der Diagnose einer nosokomialen Urosepsis A41.58 mit septischem Schock R57.2 wird die Patientin um 21:04 auf der Intensivstation des Krankenhauses aufgenommen.
 
 
+
+#### Beispiel Transitionsversion
+
+Das Beispiel [Episodenzusammenfassung Notaufnahmeregister (Transitionsversion)](Bundle-aktin-beispiel-transitionsversion.html) zeigt ein vollständiges Dokument-Bundle nach der Transaktion Notaufnahmeregister Transitionsversion: Patient mit Patienten-ID und Versichertennummer, Aufenthalt mit Fallnummer und Episodennummer, Kostenträger, Allergie mit abgeleiteter Antibiotikaallergie, Schwangerschaftsstatus, Tetanusschutz, Pupillenweite und Pupillenreaktion, modifizierte Rankin-Skala, Schmerzmessung nach NRS, Röntgen mit Untersuchungsregion und eine Abschlussdiagnose nach ICD-10-GM. Die separate Instanz [Kopf-CT nicht durchgeführt](Procedure-BeispielCTKopfNichtDurchgefuehrt.html) zeigt eine nicht durchgeführte Prozedur mit `status = not-done`.
 
 <table style="border-collapse: collapse; width: 100%" border="1" >
 <thead>

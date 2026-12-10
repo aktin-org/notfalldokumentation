@@ -2,6 +2,8 @@ Dies ist die Liste der bisherigen **Terminologien** für die AKTIN Akte „Notfa
 
 In der Arbeit des Technischen Komittees FHIR von HL7 Deutschland hat sich als Best Practice herausgestellt, Terminologien separat zu führen, z um Beispiel wegen unterschiedlicher Versiuonierungszyklen. Deshalb werden die zurzeit noch hier mit diesem Implementierungsleitfaden veröffentlichten Terminologien in Kürze in einen **eigenständigen Leitfaden** überführt und selbständig fortgeschrieben und konsentiert. Dies geschieht auch in Hinblick auf die gleichwertige Nutzung dieser Terminologien in den CDA-Leitfäden.
 
+Für das Szenario [Präklinische Notfalldokumentation](scenarios.html#praeklinik) kommen die Wertelisten der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026, hinzu. Sie folgen demselben Namensschema wie die übrigen Terminologien (`aktin-vs-…` und `aktin-cs-…`) und sind an ihrer Beschreibung zu erkennen, die auf die Spezifikation verweist. Das Code System `aktin-cs-feldnamen` enthält die Kapitel- und Feldnamen des Datensatzes. Die Rechte an diesen Inhalten liegen bei der Sektion Notfalldokumentation der DIVI.
+
 ### Value Sets
 
 <table style="border-collapse: collapse; width: 100%" border="1" >
