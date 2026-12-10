@@ -10,10 +10,19 @@ Der Leitfaden umfasst zwei Szenarien. Die Seite [Notaufnahme](emergencydepartmen
 
 Schließlich finden sich die technischen Artefakte, also [Profile und Beispiele](profiles.html), [Extensions](extensions.html), [Registermeldungen nebst Beispielen](registrymessages.html) und [Terminologien](terminology.html) auf weiteren zusammenfassenden Seiten.
 
-<div class="note-to-balloters">
-Im Vorfeld dieses Kommentierungsverfahrens gab es zahlreichen Input von verschiedener Seite zu den "Previews" der AKTIN Akte Notfalldokumentation und FHIR Profilen sowie Terminologien. Dafür danken wir allen Kommentatoren. Die Diskussionen hierzu finden sich im Ballotportal von HL7 Deutschland.
-<p/>
-Dies ist das zweite Kommentierungsverfahren auf der Basis des komplett definierten FHIR Dokuments <strong>Episodenzusammenfassung Notfalldokumentation</strong> und den aufgeführten <strong>Registermeldungen</strong> <i>Ersteinschätzung</i> und <i>NoKeda</i>.
+<div class="alert alert-danger" role="alert" markdown="1">
+**Hinweis für Kommentierende**
+
+Dieser Leitfaden ist Gegenstand des Kommentierungsverfahrens Notfalldokumentation 2026/2027, Teil 5, von HL7 Deutschland. Es umfasst das Update des FHIR-Implementierungsleitfadens zur Transitionsversion 2026 für das Notaufnahmeregister, die Registermeldungen und, neu, die FHIR-Spezifikationen zur präklinischen Notfallversorgung.
+
+Vorausgegangen sind Kommentierungsverfahren zum fachinhaltlichen Szenario Notaufnahmeregister mit den erweiterten Datensatzdefinitionen, zum CDA-Implementierungsleitfaden Notaufnahmeregister Transitionsversion und zum FHIR-Implementierungsleitfaden mit demselben fachlichen Inhalt als FHIR-Dokument. Daran schließen sich nun das Update dieses FHIR-Leitfadens und die Ergänzung um die präklinische Notfallversorgung an.
+
+Den FHIR-Spezifikationen zur präklinischen Notfallversorgung liegt der harmonisierte Datensatz MIND und DIVI-Notfalleinsatzprotokoll 7.1 zugrunde, der seit September 2026 vorliegt. Er ist das Ergebnis der Zusammenarbeit zwischen MIND und der DIVI und ist abgestimmt mit dem TraumaRegister DGU, dem Reanimationsregister und dem Notfallregister Bayern. Die formale Modellierung des DIVI/MIND Datensatzes 7.1.2 (7.1 R2) wurde in diesem Leitfaden ausdrücklich angepasst, zur Begründung siehe [Korrektur der Modellierung im originalen DIVI/MIND-Datensatz](prehospital.html#korrektur).
+
+Die Fachinhalte sind als FHIR-Questionnaires abgebildet. Hinzu kommen mögliche Extraktionen der klinisch relevanten Daten als FHIR-Ressourcen mit der FHIR Mapping Language (FML) und mit ConceptMaps. Die Ressourcen sind für die AKTIN Akte „Notfalldokumentation“ und für das jeweilige Krankenhausinformationssystem bestimmt.
+
+Das Verfahren richtet sich auf die technische Spezifikation der Notfalldokumentation und die zugehörigen Terminologien. Zur Kommentierung dieses eher technischen Teils ist jede und jeder aufgerufen. Technische Expertinnen und Experten sind ausdrücklich eingeladen.
+
 </div>
 
 
@@ -55,7 +64,7 @@ Dr. Kai Heitmann, Heitman Consulting and Services, Beelitz
 
 [GitHub Repository](https://github.com/aktin-org/notfalldokumentation)
 
-**Download**: You can download this implementation guide in the [NPM package](https://confluence.hl7.org/display/FHIR/NPM+Package+Specification) format from [here](package.tgz).
+**Download**: You can download this implementation guide in the [NPM package](https://confluence.hl7.org/display/FHIR/NPM+Package+Specification) format from [here](package.tgz). All files are listed on the [Downloads](downloads.html) page.
 
 ### Intellectual Property Statements und Lizenzen
 

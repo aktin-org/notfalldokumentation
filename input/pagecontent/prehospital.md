@@ -49,6 +49,51 @@ Beide Datensätze werden bisher als XML übertragen. Das DIVI-Protokoll 6.0 nutz
 
 Für die Qualitätssicherung und für Register ist diese Form eingeführt, und der MIND-Export bleibt zunächst erhalten. Für die Weitergabe an die weiterbehandelnde Einrichtung ist sie nicht geeignet, weil dort klinische Systeme die Angaben ohne Kenntnis der Sonderregeln verarbeiten müssen.
 
+<a name="korrektur"></a>
+#### Korrektur der Modellierung im originalen DIVI/MIND-Datensatz
+
+Dieser Leitfaden übernimmt den Datensatz der Spezifikation an drei Stellen nicht unverändert. Dort ist die Modellierung der Spezifikation fachlich falsch, und der Fehler betrifft die Patientensicherheit.
+{:.alert .alert-danger}
+
+**Der Fehler: parallele Listen ohne Zusammenhang.** Die Spezifikation führt zusammengehörige Angaben als getrennte, mehrfach belegbare Felder. Für die Medikation gibt es das Mehrfachfeld „Medikamente“ und daneben das Mehrfachfeld „Dosis“. Welche Dosis zu welchem Medikament gehört, steht nirgends. Der Zusammenhang ergibt sich allein aus der Reihenfolge, in der die Werte in beiden Listen stehen.
+
+Ein Beispiel: Im Einsatz werden Fentanyl, Midazolam und Adrenalin gegeben, dokumentiert sind die Dosen 0,1 mg und 5 mg.
+
+| Feld „Medikamente“ | Feld „Dosis“ |
+|---|---|
+| Fentanyl i.v. | 0,1 mg |
+| Midazolam i.v. | 5 mg |
+| Adrenalin i.v. | |
+{:.grid}
+
+Aus den Daten selbst ist nicht zu erkennen, zu welchem der drei Medikamente die beiden Dosen gehören. Fehlt eine Dosis, rücken die folgenden auf. Sortiert ein System eine der beiden Listen, filtert es Einträge oder überträgt es die Felder getrennt, dann steht eine Dosis beim falschen Medikament, ohne dass ein Empfänger das bemerken kann. Die weiterbehandelnde Einrichtung kann so eine falsche Dosis für ein Medikament übernehmen. Das ist ein Medikationsfehler, der in der Datenstruktur angelegt ist. Für eine Auswertung im Register mag diese Form genügen. Für die Übergabe an die weiterbehandelnde Einrichtung ist sie ungeeignet.
+
+**Betroffene Stellen.** Dasselbe Muster findet sich an drei Stellen des Datensatzes.
+
+| Stelle | Felder der Spezifikation | Folge |
+|---|---|---|
+| Medikamente | Medikamente (5200), Dosis (5202) | Dosis ist keinem Medikament zugeordnet |
+| Infusionen | Infusionen (5201), Infusionsmenge (5203) | Menge ist keiner Infusion zugeordnet |
+| Gefäßzugang | Art (5175), Ort (5177), Seite (5179), Größe (5180), Anzahl (5182) und drei Freitextfelder (5176, 5178, 5181) | Bei mehreren Zugängen ist nicht erkennbar, welche Größe an welchem Ort und auf welcher Seite liegt |
+{:.grid}
+
+**Der Grundsatz dahinter.** Zusammengehörige Angaben bilden eine Gruppe, und die Wiederholung gehört an die Gruppe, nicht an das einzelne Feld. Gruppierung und Kardinalität zählen zu den sechs Grundkonzepten der klinischen Informationsmodellierung, die Scott und Heitmann als Schwellenkonzepte beschreiben: Datendefinitionen, Beispiele und Belege, Gruppierung, Datentypen, Wertelisten und Kardinalität. Wer an einem Datensatz mitarbeitet, muss diese Konzepte verstanden haben, damit ein Modell entsteht, das einen sicheren und verlässlichen Informationsaustausch trägt. Ein flaches Formular mit nebeneinanderstehenden Mehrfachfeldern erfüllt das nicht.
+
+**Die Korrektur.** Im ART-DECOR-Datensatz sind drei wiederholbare Gruppen ergänzt. Sie fassen die Felder zusammen, die zusammengehören. Die Wiederholung liegt an der Gruppe, die Felder darin kommen je Gruppe höchstens einmal vor.
+
+| Neue Gruppe | Nummer | Kardinalität | Enthält |
+|---|---|---|---|
+| Einzelne Medikamentengabe | 5281 | 1..* | Medikamente (5200) 1..1, Dosis (5202) 0..1 |
+| Einzelne Infusionsgabe | 5282 | 1..* | Infusionen (5201) 1..1, Infusionsmenge (5203) 0..1 |
+| Einzelner Gefäßzugang | 5283 | 0..* | Art, Ort, Seite, Größe, Anzahl und die drei Freitextfelder (5175 bis 5182), je 0..1 |
+{:.grid}
+
+Die Felder selbst bleiben unverändert: Nummern, Feldnamen, Wertelisten und Beschreibungen entsprechen der Spezifikation. Geändert ist allein die Struktur. Die Gruppen stehen in den Transaktionen [Erfassung Notfalleinsatzprotokoll](scenarios.html#notfalleinsatz) und [MIND-Export](scenarios.html#mind-export), im Questionnaire und in den logischen Modellen. Der MIND-Export als XML kann die flachen Felder weiter liefern, indem er die Gruppen in ihrer Reihenfolge auflöst. Der umgekehrte Weg ist nicht verlässlich möglich.
+
+Erst mit dieser Korrektur lässt sich eine Medikamentengabe als eigene Ressource mit Wirkstoff, Applikationsweg und Dosis in die AKTIN Akte überführen, wie es der Abschnitt [Transformation mit der FHIR Mapping Language](technicalbackground.html#fml) zeigt.
+
+**Weitere Kandidaten.** Zwei mildere Formen desselben Musters sind noch nicht korrigiert. Freitextfelder wie „Sonstige Diagnose“ oder „Sonstige neurologische Auffälligkeiten“ hängen an einem Code „Sonstige“ in einem anderen Mehrfachfeld. Bei den beteiligten Rettungsmitteln und den Funkrufnamen der Fahrzeuge ist der Zusammenhang zu prüfen. Die Korrekturen sind als Vorschlag für die nächste Fassung der Spezifikation gedacht.
+
 #### Vorhaben: von der Erfassung in die AKTIN Akte
 
 Die klinisch relevanten Angaben des Notfalleinsatzprotokolls werden schrittweise in FHIR-Ressourcen der AKTIN Akte „Notfalldokumentation“ überführt. Damit stehen sie der Notaufnahme in derselben Form zur Verfügung wie die dort erhobenen Daten.
@@ -62,7 +107,7 @@ Der Weg hat vier Schritte:
 3. **Übersetzung.** ConceptMaps übersetzen die Codes der Spezifikation in Standardterminologien wie SNOMED CT.
 4. **Auflösung der Sonderwerte.** Das FML-Mapping fängt die Sonderwerte auf und ersetzt sie durch die dafür vorgesehenen Elemente. Aus „nicht gemessen“ wird eine Observation ohne Wert mit `dataAbsentReason`, aus einem Grenzwert wie „größer 10 Sekunden“ ein Wert mit Komparator.
 
-Am Beispiel der Medikation: Die Antwort `1001iv` im Feld Medikamente wird zu einer MedicationAdministration. Die ConceptMap [Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.html) liefert für `medicationCodeableConcept` den SNOMED-CT-Begriff 373492002 Fentanyl und den ATC-Code N02AB03. Die ConceptMap [Applikationsweg](ConceptMap-aktin-cm-medikamente-applikationsweg.html) liefert für `dosage.route` den SNOMED-CT-Begriff 47625008 Intravenous route. Die Dosis aus dem Freitextfeld geht nach `dosage.text`.
+Am Beispiel der Medikation: Die Antwort `1001iv` im Feld Medikamente wird zu einer MedicationAdministration. Die ConceptMap [Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.html) liefert für `medicationCodeableConcept` den SNOMED-CT-Begriff 373492002 Fentanyl, die ConceptMap [ATC](ConceptMap-aktin-cm-medikamente-atc.html) den ATC-Code N02AB03. Die ConceptMap [Applikationsweg](ConceptMap-aktin-cm-medikamente-applikationsweg.html) liefert für `dosage.route` den SNOMED-CT-Begriff 47625008 Intravenous route. Die Dosis aus dem Freitextfeld geht nach `dosage.text`.
 
 {% include img.html img="Praeklinik-ConceptMap-Medikation.png" caption="Aus einem Code der Spezifikation werden über ConceptMaps Wirkstoff und Applikationsweg einer MedicationAdministration" width="80%" %}
 
@@ -92,11 +137,11 @@ Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressour
 |  | **Rettungstechnische Daten** |  |  |  |  |
 | 5029 | Kollaps beobachtet<br/>`KollapsBeobachtet` | Observation | neu | 2 |  |
 |  | **Zeiten Einsatzablauf** |  |  |  |  |
-| 5039 | Symptombeginn länger als 24 h<br/>`SymptombeginnVor24h` | Condition.onset[x] (Zusatzangabe) | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 |  |
-| 5040 | Zeitpunkt Symptombeginn<br/>`Symptombeginn` | Condition.onset[x] | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 |  |
-| 5041 | Symptombeginn gesichert oder geschätzt<br/>`SymptombeginnGesichert` | Condition.onset[x] (Zusatzangabe) | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 |  |
+| 5039 | Symptombeginn länger als 24 h<br/>`SymptombeginnVor24h` | Condition.onset[x] (Zusatzangabe) | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 | FHIR-Profil neu erstellt. |
+| 5040 | Zeitpunkt Symptombeginn<br/>`Symptombeginn` | Condition.onset[x] | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 | FHIR-Profil neu erstellt. |
+| 5041 | Symptombeginn gesichert oder geschätzt<br/>`SymptombeginnGesichert` | Condition.onset[x] (Zusatzangabe) | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 | FHIR-Profil neu erstellt. |
 |  | **Patientendaten** |  |  |  |  |
-| 5052 | Alter<br/>`Alter` | Patient.birthDate oder Observation (Alter) | aktin-pr-patient, [aktin-pr-prae-alter](StructureDefinition-aktin-pr-prae-alter.html) | 1 | SNOMED CT: `424144002` Current chronological age |
+| 5052 | Alter<br/>`Alter` | Patient.birthDate oder Observation (Alter) | aktin-pr-patient, [aktin-pr-prae-alter](StructureDefinition-aktin-pr-prae-alter.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `424144002` Current chronological age |
 | 5053 | Alter gesichert oder geschätzt<br/>`ValiditaetAlter` | Patient.birthDate (Zusatzangabe) | aktin-pr-patient | 3 |  |
 | 5054 | Geschlecht<br/>`Geschlecht` | Patient.gender | aktin-pr-patient | 1 |  |
 | 5055 | Nachname<br/>`PatName` | Patient.name | aktin-pr-patient | 1 |  |
@@ -119,26 +164,26 @@ Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressour
 | 5072 | Bekannte Infektiosität<br/>`Infektiositaet` | Flag oder Condition | neu | 2 |  |
 | 5073 | Vitale Probleme (cABCDE)<br/>`VitalProblem` | Observation | neu | 2 |  |
 |  | **Erste Messwerte und Befunde** |  |  |  |  |
-| 5075 | Bewusstseinslage<br/>`Bewusstsein1` | Observation | [aktin-pr-prae-bewusstseinslage](StructureDefinition-aktin-pr-prae-bewusstseinslage.html) | 1 | SNOMED CT: `6942003` Level of consciousness |
+| 5075 | Bewusstseinslage<br/>`Bewusstsein1` | Observation | [aktin-pr-prae-bewusstseinslage](StructureDefinition-aktin-pr-prae-bewusstseinslage.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `6942003` Level of consciousness |
 | 5076 | GCS<br/>`GlasgowComaScale1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5077 | Neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeiten1` | Observation | [aktin-pr-prae-neurologische-auffaelligkeit](StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.html) | 1 | SNOMED CT: `102957003` Neurological finding |
+| 5077 | Neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeiten1` | Observation | [aktin-pr-prae-neurologische-auffaelligkeit](StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `102957003` Neurological finding |
 | 5078 | Blutdruck systolisch<br/>`SystolischerBlutdruck1` | Observation | aktin-pr-vitalsigns-blutdruck | 1 | SNOMED CT: `271649006` Systolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5079 | EKG-Befund<br/>`EKGBefund1` | Observation | [aktin-pr-prae-ekg-befund](StructureDefinition-aktin-pr-prae-ekg-befund.html) | 1 | SNOMED CT: `271921002` Electrocardiogram finding |
+| 5079 | EKG-Befund<br/>`EKGBefund1` | Observation | [aktin-pr-prae-ekg-befund](StructureDefinition-aktin-pr-prae-ekg-befund.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271921002` Electrocardiogram finding |
 | 5080 | Herzfrequenz<br/>`Herzfrequenz1` | Observation | aktin-pr-vitalsigns-herzfrequenz | 1 | SNOMED CT: `364075005` Heart rate<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
 | 5081 | Atemfrequenz<br/>`Atemfrequenz1` | Observation | aktin-pr-vitalsigns-atemfrequenz | 1 | SNOMED CT: `86290005` Respiratory rate<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
 | 5082 | Sauerstoffsättigung (SpO₂)<br/>`Sauerstoffsaettigung1` | Observation | aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung | 1 | SNOMED CT: `442476006` Arterial oxygen saturation<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5083 | Rekapillarisierungszeit<br/>`Rekapillarisierungszeit` | Observation | [aktin-pr-prae-rekapillarisierungszeit](StructureDefinition-aktin-pr-prae-rekapillarisierungszeit.html) | 1 | SNOMED CT: `15527001` Capillary filling<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5083 | Rekapillarisierungszeit<br/>`Rekapillarisierungszeit` | Observation | [aktin-pr-prae-rekapillarisierungszeit](StructureDefinition-aktin-pr-prae-rekapillarisierungszeit.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `15527001` Capillary filling<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
 | 5084 | Schmerz (NRS)<br/>`Schmerzempfinden1` | Observation | aktin-pr-vitalsigns-schmerz | 1 | SNOMED CT: `225908003` Pain score<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5085 | Schmerz tolerabel<br/>`Schmerzerleben` | Observation | [aktin-pr-prae-schmerz-tolerabel](StructureDefinition-aktin-pr-prae-schmerz-tolerabel.html) | 1 | Kein SNOMED-CT-Code festgelegt, vorläufiger Code aus aktin-cs-prae-beobachtung. |
-| 5086 | Blutzucker<br/>`Blutzuckerwert1` | Observation | [aktin-pr-prae-blutzucker](StructureDefinition-aktin-pr-prae-blutzucker.html) | 1 | SNOMED CT: `434912009` Blood glucose concentration<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5087 | Einheit Blutzucker<br/>`BlutzuckerEinheit` | Observation.valueQuantity (Einheit) | [aktin-pr-prae-blutzucker](StructureDefinition-aktin-pr-prae-blutzucker.html) | 1 | SNOMED CT: `434912009` Blood glucose concentration |
+| 5085 | Schmerz tolerabel<br/>`Schmerzerleben` | Observation | [aktin-pr-prae-schmerz-tolerabel](StructureDefinition-aktin-pr-prae-schmerz-tolerabel.html) | 1 | FHIR-Profil neu erstellt.<br/>Kein SNOMED-CT-Code festgelegt, vorläufiger Code aus aktin-cs-prae-beobachtung. |
+| 5086 | Blutzucker<br/>`Blutzuckerwert1` | Observation | [aktin-pr-prae-blutzucker](StructureDefinition-aktin-pr-prae-blutzucker.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `434912009` Blood glucose concentration<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5087 | Einheit Blutzucker<br/>`BlutzuckerEinheit` | Observation.valueQuantity (Einheit) | [aktin-pr-prae-blutzucker](StructureDefinition-aktin-pr-prae-blutzucker.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `434912009` Blood glucose concentration |
 | 5088 | Körpertemperatur<br/>`Temperatur` | Observation | aktin-pr-vitalsigns-korperkerntemperatur | 1 | SNOMED CT: `276885007` Core body temperature<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5089 | Atmung (klinisch)<br/>`Atmung1` | Observation | [aktin-pr-prae-atmung](StructureDefinition-aktin-pr-prae-atmung.html) | 1 | SNOMED CT: `106048009` Respiratory finding |
-| 5090 | Hautbefund<br/>`Hautbefunde` | Observation | [aktin-pr-prae-hautbefund](StructureDefinition-aktin-pr-prae-hautbefund.html) | 1 | SNOMED CT: `106076001` Skin finding |
-| 5091 | Psychischer Zustand<br/>`Psyche1` | Observation | [aktin-pr-prae-psychischer-zustand](StructureDefinition-aktin-pr-prae-psychischer-zustand.html) | 1 | SNOMED CT: `363870007` Mental state, behavior / psychosocial function observable |
+| 5089 | Atmung (klinisch)<br/>`Atmung1` | Observation | [aktin-pr-prae-atmung](StructureDefinition-aktin-pr-prae-atmung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `106048009` Respiratory finding |
+| 5090 | Hautbefund<br/>`Hautbefunde` | Observation | [aktin-pr-prae-hautbefund](StructureDefinition-aktin-pr-prae-hautbefund.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `106076001` Skin finding |
+| 5091 | Psychischer Zustand<br/>`Psyche1` | Observation | [aktin-pr-prae-psychischer-zustand](StructureDefinition-aktin-pr-prae-psychischer-zustand.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `363870007` Mental state, behavior / psychosocial function observable |
 | 5092 | Pupillenweite<br/>`Pupillenweite1` | Observation | aktin-pr-pupillenweite | 1 | SNOMED CT: `363953003` Size of pupil |
 | 5093 | Lichtreaktion<br/>`Lichtreaktion1` | Observation | aktin-pr-pupillenreaktion | 1 | SNOMED CT: `271733001` Pupil reaction |
-| 5094 | etCO₂ unter Beatmung<br/>`EtCO2Wert1` | Observation | [aktin-pr-prae-etco2](StructureDefinition-aktin-pr-prae-etco2.html) | 1 | SNOMED CT: `250790007` End tidal carbon dioxide partial pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5094 | etCO₂ unter Beatmung<br/>`EtCO2Wert1` | Observation | [aktin-pr-prae-etco2](StructureDefinition-aktin-pr-prae-etco2.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `250790007` End tidal carbon dioxide partial pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
 | 5095 | Zeitpunkt Erstbefund<br/>`ZeitErsteWerte` | Observation.effective[x] | alle Befundprofile | 1 |  |
 | 5096 | GCS Augenöffnen<br/>`GCSAugenOeffnen1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
 | 5097 | GCS verbale Reaktion<br/>`GCSVerbaleReaktion1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
@@ -146,20 +191,20 @@ Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressour
 | 5099 | GCS Motorik Arm links<br/>`GCSMotorischArmLinks1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
 | 5100 | GCS Motorik Bein rechts<br/>`GCSMotorischBeinRechts1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
 | 5101 | GCS Motorik Bein links<br/>`GCSMotorischBeinLinks1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
-| 5102 | Sonstige neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeitenSonstige1` | Observation | [aktin-pr-prae-neurologische-auffaelligkeit](StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.html) | 1 | SNOMED CT: `102957003` Neurological finding |
-| 5103 | Kraft Arm rechts<br/>`ExtremitaetenbewegungArmRechts1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | SNOMED CT: `271708004` Finding of power of skeletal muscle |
-| 5104 | Kraft Arm links<br/>`ExtremitaetenbewegungArmLinks1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | SNOMED CT: `271708004` Finding of power of skeletal muscle |
-| 5105 | Kraft Bein rechts<br/>`ExtremitaetenbewegungBeinRechts1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | SNOMED CT: `271708004` Finding of power of skeletal muscle |
-| 5106 | Kraft Bein links<br/>`ExtremitaetenbewegungBeinLinks1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | SNOMED CT: `271708004` Finding of power of skeletal muscle |
+| 5102 | Sonstige neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeitenSonstige1` | Observation | [aktin-pr-prae-neurologische-auffaelligkeit](StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `102957003` Neurological finding |
+| 5103 | Kraft Arm rechts<br/>`ExtremitaetenbewegungArmRechts1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271708004` Finding of power of skeletal muscle |
+| 5104 | Kraft Arm links<br/>`ExtremitaetenbewegungArmLinks1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271708004` Finding of power of skeletal muscle |
+| 5105 | Kraft Bein rechts<br/>`ExtremitaetenbewegungBeinRechts1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271708004` Finding of power of skeletal muscle |
+| 5106 | Kraft Bein links<br/>`ExtremitaetenbewegungBeinLinks1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271708004` Finding of power of skeletal muscle |
 | 5107 | Pupillenweite rechts<br/>`PupillenweiteRechts1` | Observation | aktin-pr-pupillenweite | 1 | SNOMED CT: `363953003` Size of pupil |
 | 5108 | Pupillenweite links<br/>`PupillenweiteLinks1` | Observation | aktin-pr-pupillenweite | 1 | SNOMED CT: `363953003` Size of pupil |
 | 5109 | Lichtreaktion rechts<br/>`LichtreaktionRechts1` | Observation | aktin-pr-pupillenreaktion | 1 | SNOMED CT: `271733001` Pupil reaction |
 | 5110 | Lichtreaktion links<br/>`LichtreaktionLinks1` | Observation | aktin-pr-pupillenreaktion | 1 | SNOMED CT: `271733001` Pupil reaction |
 | 5111 | Blutdruck diastolisch<br/>`DiastolischerBlutdruck1` | Observation | aktin-pr-vitalsigns-blutdruck | 1 | SNOMED CT: `271650006` Diastolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5112 | SpO₂ bei Raumluft gemessen<br/>`SauerstoffsaettigungRaumluft1` | Observation | [aktin-pr-prae-spo2-raumluft](StructureDefinition-aktin-pr-prae-spo2-raumluft.html) | 1 | SNOMED CT: `722742002` Breathing room air |
-| 5113 | Herzaktion rhythmisch<br/>`HerzfrequenzRhythmisch1` | Observation | [aktin-pr-prae-herzrhythmus](StructureDefinition-aktin-pr-prae-herzrhythmus.html) | 1 | SNOMED CT: `364074009` Regularity of heart rhythm |
-| 5114 | qSOFA-Score<br/>`qSOFA` | Observation | [aktin-pr-prae-qsofa](StructureDefinition-aktin-pr-prae-qsofa.html) | 1 | Kein SNOMED-CT-Code festgelegt, vorläufiger Code aus aktin-cs-prae-beobachtung.<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5115 | NEWS2-Score<br/>`NEWS2Score` | Observation | [aktin-pr-prae-news2](StructureDefinition-aktin-pr-prae-news2.html) | 1 | Kein SNOMED-CT-Code festgelegt, vorläufiger Code aus aktin-cs-prae-beobachtung.<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5112 | SpO₂ bei Raumluft gemessen<br/>`SauerstoffsaettigungRaumluft1` | Observation | [aktin-pr-prae-spo2-raumluft](StructureDefinition-aktin-pr-prae-spo2-raumluft.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `722742002` Breathing room air |
+| 5113 | Herzaktion rhythmisch<br/>`HerzfrequenzRhythmisch1` | Observation | [aktin-pr-prae-herzrhythmus](StructureDefinition-aktin-pr-prae-herzrhythmus.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `364074009` Regularity of heart rhythm |
+| 5114 | qSOFA-Score<br/>`qSOFA` | Observation | [aktin-pr-prae-qsofa](StructureDefinition-aktin-pr-prae-qsofa.html) | 1 | FHIR-Profil neu erstellt.<br/>Kein SNOMED-CT-Code festgelegt, vorläufiger Code aus aktin-cs-prae-beobachtung.<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5115 | NEWS2-Score<br/>`NEWS2Score` | Observation | [aktin-pr-prae-news2](StructureDefinition-aktin-pr-prae-news2.html) | 1 | FHIR-Profil neu erstellt.<br/>Kein SNOMED-CT-Code festgelegt, vorläufiger Code aus aktin-cs-prae-beobachtung.<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
 |  | **Erstbefunde Verlegung** |  |  |  |  |
 | 5117 | Beatmung bei Verlegung<br/>`VBeatmung` | Observation | neu | 5 |  |
 | 5118 | Differenzierte Beatmung (FiO₂ > 0,4)<br/>`VBeatmungDetail` | Observation | neu | 5 |  |
@@ -171,7 +216,7 @@ Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressour
 | 5124 | Spezielle Devices<br/>`SpezDevices` | Observation | neu | 5 |  |
 | 5125 | Anzahl Perfusoren<br/>`AnzahlPerfusor` | Observation | neu | 5 |  |
 |  | **Diagnosen** |  |  |  |  |
-| 5131 | Verdachtsdiagnosen<br/>`Diagnose` | Condition | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 |  |
+| 5131 | Verdachtsdiagnosen<br/>`Diagnose` | Condition | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 | FHIR-Profil neu erstellt. |
 | 5132 | Sonstige Diagnose ZNS<br/>`DiagnoseSonstige_ZNS` | Condition | neu | 4 |  |
 | 5133 | Sonstige Diagnose Herz-Kreislauf<br/>`DiagnoseSonstige_HerzKreislauf` | Condition | neu | 4 |  |
 | 5134 | Sonstige Diagnose Atmung<br/>`DiagnoseSonstige_Atmung` | Condition | neu | 4 |  |
@@ -238,10 +283,10 @@ Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressour
 | 5197 | Sonstige Maßnahmen<br/>`MassnahmenSonstige` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
 | 5198 | Heilkundliche Maßnahmen (Freitext)<br/>`DurchfHeilkundlMassnText` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
 |  | **Medikamentöse Therapie** |  |  |  |  |
-| 5200 | Medikamente<br/>`Medikamentengabe` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html), [aktin-pr-prae-vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) | 1 | Codes mit der Endung xx („vorbehandelt mit …“) bezeichnen eine Vorbehandlung und keine Gabe im Einsatz: MedicationStatement statt MedicationAdministration, ohne Applikationsweg. |
-| 5201 | Infusionen<br/>`Infusionsgabe` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html), [aktin-pr-prae-vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) | 1 | Die Codes 3097xx und 3197xx („vorbehandelt mit …“) bezeichnen eine Vorbehandlung: MedicationStatement, ohne Applikationsweg. „Sonstige Infusion“ (3198) ist in der ConceptMap einer Darreichungsform zugeordnet und keinem Wirkstoff, die Zuordnung ist zu prüfen. |
-| 5202 | Dosis<br/>`MedikamentengabeDosis` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html) | 1 |  |
-| 5203 | Infusionsmenge<br/>`InfusionsgabeMenge` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html) | 1 |  |
+| 5200 | Medikamente<br/>`Medikamentengabe` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html), [aktin-pr-prae-vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) | 1 | FHIR-Profil neu erstellt.<br/>Codes mit der Endung xx („vorbehandelt mit …“) bezeichnen eine Vorbehandlung und keine Gabe im Einsatz: MedicationStatement statt MedicationAdministration, ohne Applikationsweg. |
+| 5201 | Infusionen<br/>`Infusionsgabe` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html), [aktin-pr-prae-vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) | 1 | FHIR-Profil neu erstellt.<br/>Die Codes 3097xx und 3197xx („vorbehandelt mit …“) bezeichnen eine Vorbehandlung: MedicationStatement, ohne Applikationsweg. „Sonstige Infusion“ (3198) ist in der ConceptMap einer Darreichungsform zugeordnet und keinem Wirkstoff, die Zuordnung ist zu prüfen. |
+| 5202 | Dosis<br/>`MedikamentengabeDosis` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html) | 1 | FHIR-Profil neu erstellt. |
+| 5203 | Infusionsmenge<br/>`InfusionsgabeMenge` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html) | 1 | FHIR-Profil neu erstellt. |
 | 5204 | Lysetherapie<br/>`Lysetherapie` | MedicationAdministration oder Procedure | neu | 2 |  |
 | 5205 | Beginn Lysetherapie<br/>`LysetherapieBeginn` | MedicationAdministration oder Procedure | neu | 2 |  |
 |  | **Abschlussbefunde bei Transport** |  |  |  |  |
@@ -323,7 +368,8 @@ Die Zuordnungen nach SNOMED CT sind ein Entwurf. Die Codes sind gegen die intern
 
 Für die Medikation enthält der Leitfaden zwei ConceptMaps. Beide gehen von den Wertelisten „Medikamente“ und „Infusionen“ der Spezifikation aus.
 
-* [Medikamente und Infusionen nach Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.html): 466 Codes nach SNOMED CT und ATC. Ziel ist `Medication.code` beziehungsweise `medicationCodeableConcept`.
+* [Medikamente und Infusionen nach Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.html): 466 Codes nach SNOMED CT. Ziel ist `Medication.code` beziehungsweise `medicationCodeableConcept`.
+* [Medikamente und Infusionen nach ATC](ConceptMap-aktin-cm-medikamente-atc.html): dieselben Codes nach der ATC-Klassifikation, mit demselben Ziel. Die Trennung von der ConceptMap Wirkstoff ist nötig, weil die Funktion `translate()` im FML-Skript je ConceptMap ein Ziel liefert.
 * [Medikamente und Infusionen nach Applikationsweg](ConceptMap-aktin-cm-medikamente-applikationsweg.html): 466 Codes nach SNOMED CT. Ziel ist `dosage.route`.
 
 Da jeder Code der Spezifikation Wirkstoff und Applikationsweg verbindet, ist der Wirkstoff als Ziel weiter gefasst als die Quelle. Die Zuordnungen sind entsprechend gekennzeichnet. Sammelcodes wie „sonstige Analgetika“ sind einer Stoffklasse zugeordnet.
@@ -340,6 +386,7 @@ Till Koch hat in seiner Masterarbeit an der Technischen Hochschule Mittelhessen 
 #### Quellen
 
 * Spezifikation MIND 7.1 und DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026
+* Scott PJ, Heitmann KU: Team Competencies and Educational Threshold Concepts for Clinical Information Modelling. In: Decision Support Systems and Education. Stud Health Technol Inform 2018:252-256. [doi:10.3233/978-1-61499-921-8-252](https://doi.org/10.3233/978-1-61499-921-8-252), [Volltext](https://pure.port.ac.uk/ws/portalfiles/portal/11936801/Team_competencies_and_educational_threshold_concepts.pdf)
 * [Reng M, Koster J, Schunk D, Fabrizio M, Bonigut M, Dittmar MS, Prückner S, Bax SN, Walcher F, Blaschke S: Einheitliche Präklinische Notfalldokumentation in Deutschland und Herstellung der Interoperabilität zum Datensatz Notaufnahme. DIVI Notfalleinsatzprotokoll und MIND Version 7.0. Notfall + Rettungsmedizin 2026, Open Access unter CC BY 4.0](https://doi.org/10.1007/s10049-026-01792-9)[^r5]
 * [Messelken, Schlechtriemen et al.: Der Minimale Notfalldatensatz MIND3. Anästh Intensivmed 2011](https://www.ai-online.info/images/ai-ausgabe/2011/11-2011/supplement-11-2011/2011_11_S738-S743_Supplement%20Nr.%2011%20-%202011%20-%20%20Der%20Minimale%20Notfalldatensatz%20MIND3.pdf)
 * [Moecke et al.: DIVI-Notarzteinsatzprotokoll Version 4.2. Notfall + Rettungsmedizin 2004](https://link.springer.com/article/10.1007/s10049-004-0661-y)

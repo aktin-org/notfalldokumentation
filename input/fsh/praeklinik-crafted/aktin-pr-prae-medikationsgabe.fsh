@@ -13,7 +13,7 @@ Description: "Im Notfalleinsatz verabreichtes Medikament oder verabreichte Infus
 Abbildung der Datenelemente:
 Medikamente (Medikamentengabe, 5200) und Infusionen (Infusionsgabe, 5201) in medicationCodeableConcept, je Gabe eine MedicationAdministration.
 Der Code der Spezifikation verbindet Wirkstoff und Applikationsweg, zum Beispiel 1001iv = Fentanyl i.v.
-Das FML-Mapping trennt beides: Wirkstoff nach SNOMED CT und ATC über aktin-cm-medikamente-wirkstoff, Applikationsweg nach dosage.route über aktin-cm-medikamente-applikationsweg.
+Das FML-Mapping trennt beides: Wirkstoff nach SNOMED CT über aktin-cm-medikamente-wirkstoff und nach ATC über aktin-cm-medikamente-atc, Applikationsweg nach dosage.route über aktin-cm-medikamente-applikationsweg.
 Dosis (MedikamentengabeDosis, 5202) und Infusionsmenge (InfusionsgabeMenge, 5203) sind Freitext und stehen in dosage.text. Ist die Infusionsmenge eine Zahl in ml, steht sie zusätzlich in dosage.dose.
 Codes mit der Endung xx (vorbehandelt mit …) sind keine Gabe im Einsatz und folgen dem Profil aktin-pr-prae-vorbehandlung.
 FHIR verlangt effective[x]. Das Notfalleinsatzprotokoll kennt keinen Zeitpunkt je Gabe, deshalb gilt der Einsatzzeitraum (effectivePeriod).
@@ -34,7 +34,7 @@ FHIR verlangt effective[x]. Das Notfalleinsatzprotokoll kennt keinen Zeitpunkt j
 * medicationCodeableConcept.coding[MIND-Infusion] from aktin-vs-infusionen (required)
 * medicationCodeableConcept.coding[MIND-Infusion] ^short = "Code der Werteliste „Infusionen“ (5201), verbindet Infusion und Applikationsweg"
 * medicationCodeableConcept.coding[SCT] ^short = "Wirkstoff nach der ConceptMap aktin-cm-medikamente-wirkstoff"
-* medicationCodeableConcept.coding[ATC-DE] ^short = "ATC-Code nach der ConceptMap aktin-cm-medikamente-wirkstoff"
+* medicationCodeableConcept.coding[ATC-DE] ^short = "ATC-Code nach der ConceptMap aktin-cm-medikamente-atc"
 * obeys aktin-prae-med-1
 * subject only Reference(AKTIN_PR_patient)
 * context 1..1

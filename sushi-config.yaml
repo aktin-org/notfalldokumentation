@@ -41,12 +41,16 @@ pages:
     title: Präklinische Notfalldokumentation
   profiles.md:
     title: Profile und Beispiele
+  fmlmodules.md:
+    title: FHIR Mapping Language Module
   extensions.md:
     title: Extensions
   registrymessages.md:
     title: Registermeldungen
   terminology.md:
     title: Terminologien
+  downloads.md:
+    title: Downloads
 
 menu:
   Startseite: index.html
@@ -57,9 +61,11 @@ menu:
   Präklinik: prehospital.html
   Technische Artefakte:
     "Profile / Beispiele": profiles.html
+    "FHIR Mapping Language Module": fmlmodules.html
     Registermeldungen: registrymessages.html
     Extensions: extensions.html
     Terminologien: terminology.html
+  Downloads: downloads.html
 # Artifacts: artifacts.html
 
 # The dependencies property corresponds to IG.dependsOn. The key is the
@@ -124,8 +130,6 @@ dependencies:
 # https://confluence.hl7.org/display/FHIR/Implementation+Guide+Parameters
 #
 parameters:
-  path-resource:
-    - input/maps
   excludettl: true
   display-warnings: true
   validation: [check-must-support]

@@ -103,18 +103,28 @@ Eine Mapping-Engine führt die StructureMap aus, zum Beispiel über die Operatio
 
 {% include img.html img="Praeklinik-ConceptMap-Medikation.png" caption="Aus einem Code der Spezifikation werden über ConceptMaps Wirkstoff und Applikationsweg einer MedicationAdministration" width="80%" %}
 
-Die StructureMap [Medikation aus dem Notfalleinsatzprotokoll](StructureMap-aktin-sm-prae-medikation.html) setzt das um. Der folgende Auszug zeigt den Kern: Je Antwort entsteht eine MedicationAdministration. Der Code der Spezifikation bleibt als Coding erhalten, die ConceptMap [Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.html) ergänzt den Wirkstoff, und die ConceptMap [Applikationsweg](ConceptMap-aktin-cm-medikamente-applikationsweg.html) liefert `dosage.route`.
+Die StructureMap [Medikation aus dem Notfalleinsatzprotokoll](StructureMap-aktin-sm-prae-medikation.html) setzt das um. Der folgende Auszug zeigt den Kern: Je Antwort entsteht eine MedicationAdministration. Der Code der Spezifikation bleibt als Coding erhalten, die ConceptMaps [Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.html) und [ATC](ConceptMap-aktin-cm-medikamente-atc.html) ergänzen den Wirkstoff in SNOMED CT und den ATC-Code, und die ConceptMap [Applikationsweg](ConceptMap-aktin-cm-medikamente-applikationsweg.html) liefert `dosage.route`.
 
 ```
-antwort.value as code -> gabe.medication = create('CodeableConcept') as medikament then {
+antwort.value : Coding as code -> gabe.medication = create('CodeableConcept') as medikament then {
   code -> medikament.coding = code "codeDerSpezifikation";
   code -> medikament.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff', 'Coding') "wirkstoff";
+  code -> medikament.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-atc', 'Coding') "atc";
 } "medikament";
 
-antwort.value as code -> gabe.dosage as dosierung, dosierung.route = create('CodeableConcept') as weg then {
-  code -> weg.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-applikationsweg', 'Coding') "applikationsweg";
+antwort -> gabe.dosage as dosierung then {
+  antwort.value : Coding as code -> dosierung.route = create('CodeableConcept') as weg then {
+    code -> weg.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-applikationsweg', 'Coding') "applikationsweg";
+  } "weg";
+  eintrag.item as angabe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5202' or linkId = '2.16.840.1.113883.2.6.60.9.2.5203') then {
+    angabe.answer as wert then {
+      wert.value as text -> dosierung.text = text "dosisText";
+    } "dosisAntwort";
+  } "dosisOderMenge";
 } "dosierung";
 ```
+
+**Dosis und Menge.** Die Spezifikation führt Medikamente und Dosis als getrennte Mehrfachfelder. Dieser Leitfaden fasst sie je Gabe in einer wiederholbaren Gruppe zusammen, siehe [Korrektur der Modellierung](prehospital.html#korrektur). Die StructureMap liest Dosis oder Infusionsmenge deshalb aus derselben Gruppe wie das Medikament und schreibt sie nach `dosage.text`.
 
 **Gabe im Einsatz oder Vorbehandlung.** Codes mit der Endung `xx` („vorbehandelt mit …“) bezeichnen keine Gabe im Einsatz, sondern eine Vorbehandlung, zum Beispiel eine Dauermedikation. Die StructureMap unterscheidet beide Fälle an der Endung des Codes.
 
@@ -128,13 +138,9 @@ Bei der Vorbehandlung gibt es keinen Applikationsweg und keinen dokumentierten Z
 
 **Sonderwerte.** Dasselbe Verfahren löst die Sonderwerte der Spezifikation auf. Aus einer Herzfrequenz mit dem Wert `-1` wird eine Observation ohne Wert mit `dataAbsentReason`. Die ConceptMaps der Präklinik führen die Sonderwerte kodierter Felder dafür in einer eigenen Gruppe.
 
-**Stand.** Die StructureMap zur Medikation ist ein Entwurf und das erste Skript dieser Art in diesem Leitfaden. Sie ist noch nicht mit einer Mapping-Engine ausgeführt. Drei Punkte sind offen:
+**Stand.** Die StructureMap zur Medikation ist ein Entwurf und das erste Skript dieser Art in diesem Leitfaden. Sie ist noch nicht mit einer Mapping-Engine ausgeführt. Ein Punkt ist offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.
 
-1. Dosis und Infusionsmenge sind eigene, mehrfach belegbare Felder. Ihre Zuordnung zu einem Medikament ergibt sich nur aus der Reihenfolge der Antworten und ist noch nicht abgebildet.
-2. Die ConceptMap Wirkstoff führt für einen Code Ziele in SNOMED CT und in ATC. Die Funktion `translate()` liefert ein Ziel. Für beide Codings ist die ConceptMap zu teilen oder die Regel zu erweitern.
-3. Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.
-
-Die weiteren Elemente der Priorität 1 folgen demselben Muster. Die Übersicht der Elemente, Zielprofile und Prioritäten steht auf der Seite [Präklinische Notfalldokumentation](prehospital.html).
+Die weiteren Elemente der Priorität 1 folgen demselben Muster. Alle Module stehen auf der Seite [FHIR Mapping Language Module](fmlmodules.html). Die Übersicht der Elemente, Zielprofile und Prioritäten steht auf der Seite [Präklinische Notfalldokumentation](prehospital.html).
 
 #### Terminologie-Auswahl
 
