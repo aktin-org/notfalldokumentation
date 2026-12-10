@@ -1,0 +1,89 @@
+map "http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation" = "AKTIN_SM_prae_medikation"
+
+// Präklinik: Medikation aus dem Notfalleinsatzprotokoll in die AKTIN Akte
+// Entwurf, noch nicht mit einer Mapping-Engine ausgeführt.
+//
+// Quelle: QuestionnaireResponse zum Questionnaire
+//         http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll
+//         Gruppe "Medikamentöse Therapie" (5199) mit den Feldern
+//         Medikamente (5200) und Infusionen (5201), beide mehrfach belegbar.
+// Ziel:   Bundle mit je einer Ressource pro Antwort:
+//         - MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,
+//           zum Beispiel 1001iv = Fentanyl i.v.
+//         - MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx
+//           ("vorbehandelt mit ..."), zum Beispiel 1097xx.
+// Übersetzung der Codes:
+//         - Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff
+//         - Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg
+//
+// Noch nicht abgebildet: Dosis (5202) und Infusionsmenge (5203). Beide Felder sind
+// eigene, mehrfach belegbare Fragen. Die Zuordnung einer Dosis zu einem Medikament
+// ergibt sich nur aus der Reihenfolge der Antworten und ist im Questionnaire noch
+// nicht eindeutig ausgedrückt.
+
+uses "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse" alias QuestionnaireResponse as source
+uses "http://hl7.org/fhir/StructureDefinition/Bundle" alias Bundle as target
+uses "http://hl7.org/fhir/StructureDefinition/MedicationAdministration" alias MedicationAdministration as target
+uses "http://hl7.org/fhir/StructureDefinition/MedicationStatement" alias MedicationStatement as target
+
+group Medikation(source qr : QuestionnaireResponse, target bundle : Bundle) {
+  qr -> bundle.type = 'collection' "bundleTyp";
+
+  // Gruppe Medikamentöse Therapie (5199)
+  qr.item as kapitel where (linkId = '2.16.840.1.113883.2.6.60.9.2.5199') then {
+
+    // Medikamente (5200) und Infusionen (5201)
+    kapitel.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5200' or linkId = '2.16.840.1.113883.2.6.60.9.2.5201') then {
+
+      // Gabe im Einsatz: Code endet nicht auf xx
+      feld.answer as antwort where (value.code.endsWith('xx').not()) -> bundle.entry as eintrag, eintrag.resource = create('MedicationAdministration') as gabe then {
+        antwort then Medikationsgabe(qr, antwort, gabe) "gabeFuellen";
+      } "gabe";
+
+      // Vorbehandlung: Code endet auf xx
+      feld.answer as antwort where (value.code.endsWith('xx')) -> bundle.entry as eintrag, eintrag.resource = create('MedicationStatement') as vorbehandlung then {
+        antwort then Vorbehandlung(qr, antwort, vorbehandlung) "vorbehandlungFuellen";
+      } "vorbehandlung";
+    } "medikamenteUndInfusionen";
+  } "medikamentoeseTherapie";
+}
+
+group Medikationsgabe(source qr : QuestionnaireResponse, source antwort, target gabe : MedicationAdministration) {
+  antwort -> gabe.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe' "profil";
+  antwort -> gabe.status = 'completed' "status";
+  qr.subject as patient -> gabe.subject = patient "patient";
+  qr.encounter as einsatz -> gabe.context = einsatz "einsatz";
+
+  // Das Protokoll kennt keinen Zeitpunkt je Gabe. Vorläufig gilt der Zeitpunkt der Dokumentation.
+  qr.authored as zeit -> gabe.effective = zeit "zeitpunkt";
+
+  // Medikament: ursprünglicher Code der Spezifikation plus Wirkstoff aus der ConceptMap
+  antwort.value as code -> gabe.medication = create('CodeableConcept') as medikament then {
+    code -> medikament.coding = code "codeDerSpezifikation";
+    code -> medikament.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff', 'Coding') "wirkstoff";
+    code.display as anzeige -> medikament.text = anzeige "text";
+  } "medikament";
+
+  // Applikationsweg aus demselben Code
+  antwort.value as code -> gabe.dosage as dosierung, dosierung.route = create('CodeableConcept') as weg then {
+    code -> weg.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-applikationsweg', 'Coding') "applikationsweg";
+  } "dosierung";
+}
+
+group Vorbehandlung(source qr : QuestionnaireResponse, source antwort, target vorbehandlung : MedicationStatement) {
+  antwort -> vorbehandlung.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-vorbehandlung' "profil";
+  antwort -> vorbehandlung.status = 'unknown' "status";
+  qr.subject as patient -> vorbehandlung.subject = patient "patient";
+  qr.encounter as einsatz -> vorbehandlung.context = einsatz "einsatz";
+  qr.authored as zeit -> vorbehandlung.dateAsserted = zeit "dokumentiertAm";
+
+  // Ein Zeitpunkt der Vorbehandlung ist nicht dokumentiert: effective[x] mit data-absent-reason
+  antwort -> vorbehandlung.effective = create('dateTime') as zeitpunkt, zeitpunkt.extension as grund, grund.url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason', grund.value = cast('unknown', 'code') "zeitpunktUnbekannt";
+
+  // Medikament: ursprünglicher Code der Spezifikation plus Wirkstoffgruppe aus der ConceptMap, kein Applikationsweg
+  antwort.value as code -> vorbehandlung.medication = create('CodeableConcept') as medikament then {
+    code -> medikament.coding = code "codeDerSpezifikation";
+    code -> medikament.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff', 'Coding') "wirkstoff";
+    code.display as anzeige -> medikament.text = anzeige "text";
+  } "medikament";
+}

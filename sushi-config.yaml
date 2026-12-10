@@ -124,6 +124,8 @@ dependencies:
 # https://confluence.hl7.org/display/FHIR/Implementation+Guide+Parameters
 #
 parameters:
+  path-resource:
+    - input/maps
   excludettl: true
   display-warnings: true
   validation: [check-must-support]
