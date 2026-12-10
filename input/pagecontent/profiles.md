@@ -5,6 +5,9 @@ FHIR Logical Models sind abstrakte Modelle, die in FHIR verwendet werden, um Dat
 Die logischen Modelle sind direkt aus den modellierten ART-DECOR-Szenarien abgeleitet:
 
 * Szenario [Registermeldung Transitionsversion](scenarios.html#notaufnahmeregister) mit der Transaktion **Notaufnahmeregister Transitionsversion** (2026) und Datenelementen aus dem Datensatz **Notfalldokumentation**, zur Verwendung in der **Episodenzusammenfassung Notaufnahmeregister**. Die frühere Transaktion Notaufnahmeregister (2.16.840.1.113883.2.6.60.3.4.48) ist abgelöst.
+* Szenario [Präklinische Notfalldokumentation](scenarios.html#praeklinik) mit den Transaktionen **Erfassung Notfalleinsatzprotokoll** und **MIND-Export** und Datenelementen aus dem Datensatz **DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1**, Version 7.1.2 (7.1 R2).
+
+Jedes logische Modell ist vollständig aus genau einer Transaktion abgeleitet: Elemente, Reihenfolge und Kardinalitäten entsprechen der Transaktion.
 
 <table style="border-collapse: collapse; width: 100%" border="1" >
 <thead>
@@ -50,7 +53,7 @@ Eine **Composition** ist ein Satz  Informationen mit Gesundheitsbezug, die in ei
 
 Eine Komposition definiert zwar die Struktur, enthält jedoch nicht den Inhalt selbst: Der vollständige Inhalt eines Dokuments ist vielmehr in einem **Bundle** enthalten, dessen erste enthaltene Ressource die Composition ist.
 
-Hier finden sich die Dokument-Spezifikationen für die AKTIN-Akte Notfalldokumentation.
+Hier finden sich die Dokument-Spezifikationen für die AKTIN-Akte Notfalldokumentation. Dieses Dokument ist im Prinzip eine Zusammenführung aller Informationen, die in der Akte für diesen Patienten und für diese Episode erfasst sind. Deswegen sprechen wir von einer Episodenzusammenfassung (siehe [Notaufnahme](emergencydepartment.html#episodenzusammenfassung-statt-registermeldung)). Das Dokument kommt im Prinzip einem Entlassbrief gleich. In diesem Zusammenhang wurden die europäischen Arbeiten zum Discharge Report berücksichtigt, obwohl diese zum jetzigen Zeitpunkt noch nicht ganz abgeschlossen sind. Das Verhältnis zum Hospital Discharge Report von HL7 Europe beschreibt die Seite [Notaufnahme](emergencydepartment.html#hdr).
 
 <table style="border-collapse: collapse; width: 100%" border="1" >
 <thead>
@@ -160,6 +163,8 @@ ISiKProzedur verlangt `performed[x]` mit der Kardinalität 1..1. Bei `not-done` 
 
 Die Beispiel-Instanz [Kopf-CT nicht durchgeführt](Procedure-BeispielCTKopfNichtDurchgefuehrt.html) zeigt die Antwort „nein“.
 
+Für die Isolation gilt dieselbe Abbildung. Der Grund der Isolation ist verpflichtend, außer bei `not-done` oder `unknown` (Invariante **aktin-iso-1**). Das [Beispiel zu Storyboard 2](Bundle-aktin-beispiel-transitionsversion-storyboard2.html) enthält eine nicht durchgeführte Isolation.
+
 #### Anforderungen
 
 Für Anforderungen (ServiceRequest, etwa EKG, BGA, Sonographie, Mikrobiologie und Röntgen-Thorax) gilt eine andere Regel: Eine vorhandene ServiceRequest bedeutet „angefordert“, eine fehlende ServiceRequest bedeutet „nicht angefordert“. Ein ausdrückliches „nein“ ist hier nicht vorgesehen.
@@ -192,7 +197,7 @@ Sie dienen dem Aufzeigen der semantischen Annotationen des zugrundeliegenden Kon
 </table>
 ### Beispiel-Instanzen
 
-(zwei Use Cases als Beispiel-Instanzen folgen)
+Zwei Storyboards beschreiben typische Verläufe in der Notaufnahme. Zu jedem gibt es ein Beispiel-Dokument, siehe [Beispiele Transitionsversion](#beispiele-transitionsversion).
 
 #### Storyboard 1: Einfache Distorsionsverletzung Sprunggelenk (Grad II), unfallchirurgisch
 
@@ -202,7 +207,15 @@ Er hat beim Training des Fußballvereins mit dem linken Fuß ein Distorsionstrau
 
 Die vom Unfallchirurgen um 16:32 Uhr erhobene Anamnese ergibt keine weiteren Vorerkrankungen und keine regelmäßigen Medikamenteneinnahmen. Es werden in Anbetracht der Verletzungsschwere nur wenige Vitalparameter wie Atemfrequenz, Herzfrequenz oder Blutdruck erhoben. An Diagnostik wird eine CT-Untersuchung des Sprunggelenks durchgeführt um 16:50 Uhr durchgeführt. Nach erfolgtem Ausschluss einer Fraktur wird um 17:14 als Therapie eine Sprunggelenkorthese angelegt. Er erhält Diclofenac und Ibuprofen. Der Patient wird um 17:35 in die hausärztliche Versorgung entlassen.
 
-Als Entlassungsdiagnose wird die ICD-10 S93.40 „Distorsion oberes Sprunggelenk Ligamentum fibulotalare anterius in-komplett“ gestellt.
+Als Entlassungsdiagnose wird die ICD-10 S93.48 „Distorsion oberes Sprunggelenk Ligamentum fibulotalare anterius inkomplett“ gestellt (SNOMED CT 52781000087103 Sprain of anterior talofibular ligament of left ankle).
+
+Für das Beispiel-Dokument sind folgende Angaben angenommen, die das Storyboard offen lässt:
+
+- Postleitzahl 80636, Patienten-ID, Versichertennummer, Fall- und Episodennummer sind fiktiv
+- Beginn der Beschwerden um 15:45 Uhr
+- Ersteinschätzung um 16:23 Uhr, MTS-Präsentationsdiagramm „Extremitätenprobleme“
+- Vitalparameter um 16:21 Uhr: Atemfrequenz 12/min, Herzfrequenz 80/min, Blutdruck 130/89 mmHg
+- Gabe von Diclofenac und Ibuprofen um 17:14 Uhr
 
 #### Storyboard 2: Urosepsis
 
@@ -235,11 +248,25 @@ An Therapie erfolgt nach Urinkultur die Anlage von zwei Venenverweilkanülen,
 
 Unter der Diagnose einer nosokomialen Urosepsis A41.58 mit septischem Schock R57.2 wird die Patientin um 21:04 auf der Intensivstation des Krankenhauses aufgenommen.
 
+Für das Beispiel-Dokument sind folgende Angaben angenommen, die das Storyboard offen lässt:
+
+- Postleitzahl 01999, Patienten-ID, Versichertennummer, Fall- und Episodennummer sind fiktiv
+- Beginn der Beschwerden am 14.01.2024
+- Der diastolische Blutdruck ist nicht erhoben
+- Gabe von Imipenem um 20:00 Uhr, Infusion der Vollelektrolytlösung von 20:00 bis 21:04 Uhr
 
 
-#### Beispiel Transitionsversion
 
-Das Beispiel [Episodenzusammenfassung Notaufnahmeregister (Transitionsversion)](Bundle-aktin-beispiel-transitionsversion.html) zeigt ein vollständiges Dokument-Bundle nach der Transaktion Notaufnahmeregister Transitionsversion: Patient mit Patienten-ID und Versichertennummer, Aufenthalt mit Fallnummer und Episodennummer, Kostenträger, Allergie mit abgeleiteter Antibiotikaallergie, Schwangerschaftsstatus, Tetanusschutz, Pupillenweite und Pupillenreaktion, modifizierte Rankin-Skala, Schmerzmessung nach NRS, Röntgen mit Untersuchungsregion und eine Abschlussdiagnose nach ICD-10-GM. Die separate Instanz [Kopf-CT nicht durchgeführt](Procedure-BeispielCTKopfNichtDurchgefuehrt.html) zeigt eine nicht durchgeführte Prozedur mit `status = not-done`.
+#### Beispiele Transitionsversion
+
+Zu jedem der beiden Storyboards gibt es ein vollständiges Dokument-Bundle nach der Transaktion Notaufnahmeregister Transitionsversion:
+
+* [Beispiel Storyboard 1: Distorsion Sprunggelenk](Bundle-aktin-beispiel-transitionsversion-storyboard1.html): Selbstvorstellung, Ersteinschätzung nach MTS (grün), Leitsymptom nach CEDIS, Atemfrequenz, Herzfrequenz und Blutdruck, CT des Sprunggelenks, Orthese, Diclofenac und Ibuprofen, Entlassung in die hausärztliche Versorgung, Abschlussdiagnose nach ICD-10-GM.
+* [Beispiel Storyboard 2: Urosepsis](Bundle-aktin-beispiel-transitionsversion-storyboard2.html): Einweisung durch den KV-Notdienst, Rettungswagen mit medizinischer Begleitung, Ersteinschätzung nach MTS (orange), Vitalparameter mit GCS, Pupillenweite und Pupillenreaktion, Anforderung von BGA, EKG und Mikrobiologie, nicht durchgeführte Isolation mit `status = not-done`, Imipenem und Vollelektrolytlösung, Verlegung auf die Intensivstation, zwei Abschlussdiagnosen.
+
+Die Transitionsversion enthält nicht für jede Angabe der Storyboards ein Datenelement. Solche Angaben stehen im Text der Abschnitte, zum Beispiel Vorerkrankungen und Vormedikation. Angaben, die die Storyboards nicht nennen, etwa einzelne Messwerte und Zeitpunkte, sind in den Beispielen angenommen.
+
+Die separate Instanz [Kopf-CT nicht durchgeführt](Procedure-BeispielCTKopfNichtDurchgefuehrt.html) zeigt eine nicht durchgeführte Prozedur mit `status = not-done`.
 
 <table style="border-collapse: collapse; width: 100%" border="1" >
 <thead>

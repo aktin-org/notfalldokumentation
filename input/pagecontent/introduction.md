@@ -15,4 +15,16 @@ Der Leitfaden beschreibt zwei Szenarien. Hintergrund, Entwicklung und Umsetzung 
 
 Die Datenelemente beider Szenarien zeigt die Seite [Datenmodelle und Szenarien](scenarios.html).
 
+#### Quellen
+
+Die Quellen zu den beiden Szenarien stehen auf den Seiten [Notaufnahme](emergencydepartment.html#quellen) und [Präklinische Notfalldokumentation](prehospital.html#quellen). Zur AKTIN-Initiative und zum Notaufnahmeregister:
+
+* Brammen D, Greiner F, Kulla M, Otto R, Schirrmeister W, Thun S et al.: AKTIN – The German Emergency Department Data Registry – real-time data from emergency medicine. Implementation and first results from 15 emergency departments with focus on Federal Joint Committee's guidelines on acuity assessment (Artikel in deutscher Sprache). Med Klin Intensivmed Notfmed 2022;117(1):24-33. [doi:10.1007/s00063-020-00764-2](https://doi.org/10.1007/s00063-020-00764-2)
+* Walcher F, Kulla M, Klinger S, Röhrig R, Wyen H, Bernhard M et al.: Standardized documentation in emergency departments with the core dataset of the DIVI (Artikel in deutscher Sprache). Unfallchirurg 2012;115(5):457-463. [doi:10.1007/s00113-012-2220-1](https://doi.org/10.1007/s00113-012-2220-1)
+* Kombeiz A, Bienzeisler J, Ehrentreich S, Röhrig R, Majeed RW: Local Approval Processes in a Federated and Distributed Research Infrastructure – Lessons Learned from the AKTIN-Project. Stud Health Technol Inform 2023;302:362-363. [doi:10.3233/SHTI230141](https://doi.org/10.3233/SHTI230141)
+* Otto R, Blaschke S, Schirrmeister W, Drynda S, Walcher F, Greiner F: Length of stay as quality indicator in emergency departments: analysis of determinants in the German Emergency Department Data Registry (AKTIN registry). Intern Emerg Med 2022;17(4):1199-1209. [doi:10.1007/s11739-021-02919-1](https://doi.org/10.1007/s11739-021-02919-1)
+* Boender TS, Cai W, Schranz M, Kocher T, Wagner B, Ullrich A et al.: Using routine emergency department data for syndromic surveillance of acute respiratory illness, Germany, week 10 2017 until week 10 2021. Euro Surveill 2022;27(27). [doi:10.2807/1560-7917.ES.2022.27.27.2100865](https://doi.org/10.2807/1560-7917.ES.2022.27.27.2100865)
+* [AKTIN@NUM: Betrieb einer AKTIN-Infrastruktur und des Notaufnahmeregisters](https://www.netzwerk-universitaetsmedizin.de/projekte/aktinnum), Netzwerk Universitätsmedizin
+* [AKTIN e. V.](https://aktin.org)
+
 <p> </p>

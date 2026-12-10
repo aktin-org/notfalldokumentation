@@ -65,6 +65,55 @@ Der [Technische Hintergrund](technicalbackground.html#registermeldung-vs-episode
 
 Tatsächlich kommt im Fall des hier fokussierten Szenarios "Notaufnahmeregister" wegen des bereits erwähnten Konzepts, dass die Informationen so wie in der Versorgung entstanden in einem lokalen Data Warehouse (DWH) abgespeichert und zu gegebener Zeit lokal ausgewertet werden, eher einer **Zusammenfassung einer Versorgungsepisode** gleich, wie beispielsweise eine *Arztbrief* oder ein *Entlassbrief*. Daher zielen die Leitfäden für das Notaufnahmeregister auf eine **Episodenzusammenfassung** für das Notaufnahmeregister ab.
 
+<a name="hdr"></a>
+#### Verhältnis zum Hospital Discharge Report von HL7 Europe
+
+Die Episodenzusammenfassung kommt einem Entlassbrief gleich. HL7 Europe erarbeitet mit dem [Hospital Discharge Report (HDR)](https://build.fhir.org/ig/hl7-eu/hdr/) einen Leitfaden für Entlassberichte im europäischen Rahmen. Er beruht auf den logischen Modellen von Xt-EHR und soll eine Grundlage des European EHR Exchange Format für Entlassberichte nach der EHDS-Verordnung bilden. Der HDR liegt als Version 1.0.0 mit dem Status „trial-use“ vor und wird weiter fortgeschrieben. Die folgende Einordnung bezieht sich auf den Stand vom Oktober 2026.
+
+**Gemeinsamkeiten.** Beide Spezifikationen beschreiben ein FHIR-Dokument auf der Grundlage von FHIR R4: ein Bundle, dessen erste Ressource eine Composition ist. Beide verlangen genau eine Patientin oder einen Patienten und genau einen Aufenthalt, und beide gliedern den Inhalt in Abschnitte mit LOINC-Codes. Sechs Abschnitte tragen in beiden Spezifikationen denselben Code.
+
+**Unterschiede.** Die Episodenzusammenfassung ist kein abgeleitetes Profil des HDR, sondern ein spezieller Entlassbrief für die Notaufnahme.
+
+* Der Dokumenttyp ist verschieden: LOINC 97663-9 (Emergency department Discharge summary) gegenüber LOINC 34105-7 (Hospital Discharge summary). Das ist gewollt und kennzeichnet den speziellen Entlassbrief.
+* Der HDR verlangt einen der Abschnitte „Discharge summary“ (18842-5) oder „Hospital course“ (8648-8). Die Episodenzusammenfassung kennt keinen der beiden.
+* Die Einträge des HDR verweisen auf die europäischen Basisprofile von HL7 Europe. Die Profile dieses Leitfadens sind dagegen von ISiK abgeleitet und nicht von den europäischen Basisprofilen. Nach Aussage der gematik werden perspektivisch alle ISiK-Profile an die europäischen Profile angeglichen. Damit nähern sich auch die Profile dieses Leitfadens den europäischen Profilen an.
+* Der HDR richtet sich auf die Entlassung aus dem Krankenhaus. Abschnitte für Zuweisung, Transportmittel und Ersteinschätzung, die für die Notaufnahme kennzeichnend sind, gibt es dort nicht. Das steht einer Überführung nicht entgegen: Die Abschnitte des HDR sind offen geschnitten, weitere Abschnitte sind also erlaubt.
+
+| Abschnitt der Episodenzusammenfassung | LOINC | Entsprechung im HDR | LOINC | Verhältnis |
+|---|---|---|---|---|
+| Vitalparameter und Scores | 8716-3 | Vital signs | 8716-3 | gleicher Code |
+| Allergien | 48765-2 | Allergies and intolerances | 48765-2 | gleicher Code |
+| Tetanusschutz | 11369-6 | Immunizations | 11369-6 | gleicher Code, enger gefasst |
+| Diagnostik | 30954-2 | Significant medical test results | 30954-2 | gleicher Code |
+| Weiteres Procedere | 18776-5 | Plan of care | 18776-5 | gleicher Code |
+| Medikamentöse Therapie | 87232-5 | Pharmacotherapy | 87232-5 | gleicher Code, ab Version 2.0.0 |
+| Abschlussdiagnosen | 11300-1 | Diagnostic summary | 11535-2 | inhaltlich entsprechend, anderer Code |
+| Prozeduren und Maßnahmen | 29554-3 | Significant procedures | 10185-7 | inhaltlich entsprechend, anderer Code |
+| Notfallanamnese | 10164-2 | Hospital admission evaluation, Patient health history | 67851-6, 11329-0 | teilweise entsprechend |
+| Verlegung und Entlassung | 67661-9 | Discharge details | 8650-4 | teilweise entsprechend |
+| Schwangerschaft | 10162-6 | keine eigene Entsprechung | | |
+| Zuweisung | 11293-8 | keine | | nur Notaufnahme |
+| Transportmittel | 11459-5 | keine | | nur Notaufnahme |
+| Ersteinschätzung | 11283-9 | keine | | nur Notaufnahme |
+| Addendum | 55107-7 | keine | | |
+{:.grid}
+
+Nur der HDR kennt eigene Abschnitte für Warnhinweise, den funktionellen Status, körperliche Befunde, Medizinprodukte und Implantate, die Problemliste, die Entlassmedikation, die Synthese und Anhänge. Die modifizierte Rankin-Skala, im HDR ein Fall für den funktionellen Status, steht in der Episodenzusammenfassung bei den Vitalparametern und Scores.
+
+**Abschnittscodes.** Für den Abschnitt „Medikamentöse Therapie“ übernimmt die Episodenzusammenfassung ab Version 2.0.0 den Code des HDR: 87232-5 (Medication administration.brief) statt bisher 29549-3 (Medication administered Narrative). Das ist eine Änderung gegenüber der Version 1.0.0. Implementierungen, die diesen Abschnitt bereits erzeugen oder auswerten, müssen den Code anpassen.
+
+Zwei Abschnitte behalten bewusst ihren eigenen Code.
+
+| Abschnitt | Code der Episodenzusammenfassung | Code im HDR | Begründung |
+|---|---|---|---|
+| Abschlussdiagnosen | 11300-1 (ED diagnosis) | 11535-2 (Diagnostic summary) | Der eigene Code benennt die Diagnose der Notaufnahme und ist damit genauer als der HDR-Code, der für die Diagnosen bei Entlassung aus dem Krankenhaus steht. |
+| Prozeduren und Maßnahmen | 29554-3 (Procedure Narrative) | 10185-7 (Hospital discharge procedures Narrative) | Der HDR-Code bezieht sich dem Wortlaut nach auf die Entlassung aus dem Krankenhaus und passt nicht zu einer ambulanten Episode in der Notaufnahme. Der eigene Code benennt Prozeduren ohne diesen Bezug und bleibt gegenüber der Version 1.0.0 unverändert. |
+{:.grid}
+
+Beide Abschnitte sind im HDR nicht verpflichtend (Kardinalität 0..1), und die Abschnitte des HDR sind offen geschnitten. Die abweichenden Codes stehen einer Überführung deshalb nicht entgegen. In einem HDR gelten die beiden Abschnitte allerdings als zusätzliche Abschnitte und nicht als „Diagnostic summary“ beziehungsweise „Significant procedures“. Ein System, das Diagnosen oder Prozeduren nur unter dem HDR-Code sucht, findet sie dort nicht.
+
+**Folgerung.** Eine Episodenzusammenfassung lässt sich in einen HDR überführen, ist aber nicht ohne Weiteres konform dazu. Für eine formale Konformität sind zwei Schritte nötig: ein Abschnitt zum Verlauf, den der HDR verlangt, und die Vereinbarkeit der Eintragsprofile mit den europäischen Basisprofilen, die mit der Angleichung von ISiK zu erwarten ist. Dazu kommt der Dokumenttyp, der als Kennzeichen des speziellen Entlassbriefs bewusst abweicht. Diese Schritte sind sinnvoll, sobald der HDR abgeschlossen ist und feststeht, wie Deutschland ihn umsetzt.
+
 #### Transaktion Notaufnahmeregister Transitionsversion
 
 Das Szenario Notaufnahme enthält in diesem Leitfaden die Transaktion **Notaufnahmeregister Transitionsversion** (2026) auf Grundlage des Datensatzes Notfalldokumentation. Sie löst die frühere Transaktion Notaufnahmeregister der Gruppe Registermeldungen ab.
@@ -81,5 +130,28 @@ Die Profile des Szenarios stehen unter [Profile und Beispiele](profiles.html). D
 #### Registermeldungen
 
 Aus den Daten der Notaufnahme werden Registermeldungen als Questionnaires abgeleitet, zum Beispiel die Registermeldung NoKeda. Sie stehen unter [Registermeldungen](registrymessages.html).
+
+#### Quellen
+
+**Datensatz und Register**
+
+* Walcher F, Kulla M, Klinger S, Röhrig R, Wyen H, Bernhard M et al.: Standardized documentation in emergency departments with the core dataset of the DIVI (Artikel in deutscher Sprache). Unfallchirurg 2012;115(5):457-463. [doi:10.1007/s00113-012-2220-1](https://doi.org/10.1007/s00113-012-2220-1)
+* Brammen D, Greiner F, Kulla M, Otto R, Schirrmeister W, Thun S et al.: AKTIN – The German Emergency Department Data Registry – real-time data from emergency medicine. Implementation and first results from 15 emergency departments with focus on Federal Joint Committee's guidelines on acuity assessment (Artikel in deutscher Sprache). Med Klin Intensivmed Notfmed 2022;117(1):24-33. [doi:10.1007/s00063-020-00764-2](https://doi.org/10.1007/s00063-020-00764-2)
+* Hörster AC, Kulla M, Brammen D, Lefering R: Potential for the survey of quality indicators based on a national emergency department registry. A systematic literature search (Artikel in deutscher Sprache). Med Klin Intensivmed Notfmed 2018;113(5):409-417. [doi:10.1007/s00063-016-0180-x](https://doi.org/10.1007/s00063-016-0180-x)
+* Reng M, Koster J, Schunk D, Fabrizio M, Bonigut M, Dittmar MS, Prückner S, Bax SN, Walcher F, Blaschke S: Einheitliche Präklinische Notfalldokumentation in Deutschland und Herstellung der Interoperabilität zum Datensatz Notaufnahme. DIVI Notfalleinsatzprotokoll und MIND Version 7.0. Notfall + Rettungsmedizin 2026. [doi:10.1007/s10049-026-01792-9](https://doi.org/10.1007/s10049-026-01792-9)
+* [HL7 Europe: Hospital Discharge Report, Version 1.0.0 (trial-use), laufende Fassung](https://build.fhir.org/ig/hl7-eu/hdr/)
+* [AKTIN publications website](https://aktin.art-decor.pub): Datensätze, Szenarien und CDA-Leitfäden der AKTIN Notfalldokumentation aus ART-DECOR
+
+**Infrastruktur und Umsetzung**
+
+* Blasini R, Majeed RW, Beck J, Michel-Backofen A: Design and Implementation of a FHIR-Based Data Infrastructure from Hospital Information Systems to the German Emergency Department Data Admission Registry AKTIN. Stud Health Technol Inform 2025;327:693-697. [doi:10.3233/SHTI250437](https://doi.org/10.3233/SHTI250437)
+* Kombeiz A, Bienzeisler J, Ehrentreich S, Röhrig R, Majeed RW: Local Approval Processes in a Federated and Distributed Research Infrastructure – Lessons Learned from the AKTIN-Project. Stud Health Technol Inform 2023;302:362-363. [doi:10.3233/SHTI230141](https://doi.org/10.3233/SHTI230141)
+* [AKTIN@NUM: Betrieb einer AKTIN-Infrastruktur und des Notaufnahmeregisters](https://www.netzwerk-universitaetsmedizin.de/projekte/aktinnum), Netzwerk Universitätsmedizin
+
+**Nutzung der Registerdaten, Beispiele**
+
+* Otto R, Blaschke S, Schirrmeister W, Drynda S, Walcher F, Greiner F: Length of stay as quality indicator in emergency departments: analysis of determinants in the German Emergency Department Data Registry (AKTIN registry). Intern Emerg Med 2022;17(4):1199-1209. [doi:10.1007/s11739-021-02919-1](https://doi.org/10.1007/s11739-021-02919-1)
+* Boender TS, Cai W, Schranz M, Kocher T, Wagner B, Ullrich A et al.: Using routine emergency department data for syndromic surveillance of acute respiratory illness, Germany, week 10 2017 until week 10 2021. Euro Surveill 2022;27(27). [doi:10.2807/1560-7917.ES.2022.27.27.2100865](https://doi.org/10.2807/1560-7917.ES.2022.27.27.2100865)
+* Schranz M, Rupprecht M, Aigner A, Benning L, Schlump C, Charfeddine N et al.: Establishing Syndromic Surveillance of Acute Coronary Syndrome, Myocardial Infarction, and Stroke: Registry Study Based on Routine Data From German Emergency Departments. JMIR Public Health Surveill 2025;11:e66218. [doi:10.2196/66218](https://doi.org/10.2196/66218)
 
 <p> </p>
