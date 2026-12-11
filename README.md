@@ -19,6 +19,19 @@ Beide Datensätze sind in ART-DECOR modelliert und werden vorerst getrennt gefü
 
 Die Spezifikationen auf der Grundlage der Clinical Document Architecture (CDA) und die veröffentlichten Fassungen der Datensätze stehen auf der [AKTIN publications website](https://aktin.art-decor.pub).
 
+## Build-Seiten
+
+Der Arbeitsstand wird bei jedem Push mit GitHub Actions gebaut (`.github/workflows/ig-build.yml`) und auf GitHub Pages abgelegt. Diese Seiten zeigen Entwürfe und sind keine Veröffentlichung.
+
+| Stand | Adresse |
+|---|---|
+| Branch `main` | <https://aktin-org.github.io/notfalldokumentation/> |
+| Prüfbericht zu `main` | <https://aktin-org.github.io/notfalldokumentation/qa.html> |
+| Andere Branches | `https://aktin-org.github.io/notfalldokumentation/branches/<branch>/` |
+| Branch `praeklinik-profiles-and-mapping` | <https://aktin-org.github.io/notfalldokumentation/branches/praeklinik-profiles-and-mapping/> |
+
+Die veröffentlichten Fassungen stehen weiterhin auf der [AKTIN publications website](https://aktin.art-decor.pub).
+
 ## Aufbau des Repositories
 
 | Pfad | Inhalt |
