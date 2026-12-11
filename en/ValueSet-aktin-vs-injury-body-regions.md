@@ -44,7 +44,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   "title" : "Körperregionen der Verletzung",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-11T21:17:35+00:00",
+  "date" : "2026-12-11T21:51:27+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
