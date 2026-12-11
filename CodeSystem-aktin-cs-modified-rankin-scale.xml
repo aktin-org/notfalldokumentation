@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-modified-rankin-scale"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-modified-rankin-scale</b></p><a name="aktin-cs-modified-rankin-scale"> </a><a name="hcaktin-cs-modified-rankin-scale"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-modified-rankin-scale</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap">0<a name="aktin-cs-modified-rankin-scale-0"> </a></td><td>keine Symptome</td></tr><tr><td style="white-space:nowrap">1<a name="aktin-cs-modified-rankin-scale-1"> </a></td><td>keine wesentliche Funktionseinschränkung</td></tr><tr><td style="white-space:nowrap">2<a name="aktin-cs-modified-rankin-scale-2"> </a></td><td>geringgradige Funktionseinschränkung</td></tr><tr><td style="white-space:nowrap">3<a name="aktin-cs-modified-rankin-scale-3"> </a></td><td>mäßiggradige Funktionseinschränkung</td></tr><tr><td style="white-space:nowrap">4<a name="aktin-cs-modified-rankin-scale-4"> </a></td><td>mittelschwere Funktionseinschränkung</td></tr><tr><td style="white-space:nowrap">5<a name="aktin-cs-modified-rankin-scale-5"> </a></td><td>schwere Funktionseinschränkung</td></tr><tr><td style="white-space:nowrap">6<a name="aktin-cs-modified-rankin-scale-6"> </a></td><td>Tod</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-modified-rankin-scale"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CS_modified_rankin_scale"/>
+  <title value="Modified Rankin Scale (AKTIN, Entwurf)"/>
+  <status value="draft"/>
+  <experimental value="true"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Vorläufige Codes für die Stufen 0 bis 6 der modifizierten Rankin-Skala. Die Konzeptliste des Datenelements 114 hat in ART-DECOR noch keine Codes."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="7"/>
+  <concept>
+    <code value="0"/>
+    <display value="keine Symptome"/>
+  </concept>
+  <concept>
+    <code value="1"/>
+    <display value="keine wesentliche Funktionseinschränkung"/>
+  </concept>
+  <concept>
+    <code value="2"/>
+    <display value="geringgradige Funktionseinschränkung"/>
+  </concept>
+  <concept>
+    <code value="3"/>
+    <display value="mäßiggradige Funktionseinschränkung"/>
+  </concept>
+  <concept>
+    <code value="4"/>
+    <display value="mittelschwere Funktionseinschränkung"/>
+  </concept>
+  <concept>
+    <code value="5"/>
+    <display value="schwere Funktionseinschränkung"/>
+  </concept>
+  <concept>
+    <code value="6"/>
+    <display value="Tod"/>
+  </concept>
+</CodeSystem>

@@ -1,0 +1,172 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-emergencyseverityindex",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "language" : "de-DE",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"de-DE\" lang=\"de-DE\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-emergencyseverityindex</b></p><a name=\"aktin-cs-emergencyseverityindex\"> </a><a name=\"hcaktin-cs-emergencyseverityindex\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\">Language: de-DE</p><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p><b>Properties</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class=\"grid\"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>URI</b></td><td><b>Type</b></td><td><b>Description</b></td></tr><tr><td>status</td><td>status</td><td>http://hl7.org/fhir/concept-properties</td><td>code</td><td>A code that indicates the status of the concept. Values found in this version of the code system are: active</td></tr><tr><td>effectiveDate</td><td>effectiveDate</td><td>http://hl7.org/fhir/concept-properties</td><td>dateTime</td><td>The date at which the concept was status was last changed. This is calculated based on the highest of 'creation date', 'expiration date', and 'official release date'</td></tr></table><p><b>Concepts</b></p><p>This case-insensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-emergencyseverityindex</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>status</b></td><td><b>effectiveDate</b></td><td><b>English (United States) (English (United States), en)</b></td></tr><tr><td style=\"white-space:nowrap\">1<a name=\"aktin-cs-emergencyseverityindex-1\"> </a></td><td>Resuscitation - Immediate, life-saving intervention required without delay</td><td>active</td><td>2015-03-03</td><td>Resuscitation - Immediate, life-saving intervention required without delay</td></tr><tr><td style=\"white-space:nowrap\">2<a name=\"aktin-cs-emergencyseverityindex-2\"> </a></td><td>Emergent - High risk of deterioration, or signs of a time-critical problem</td><td>active</td><td>2015-03-03</td><td>Emergent - High risk of deterioration, or signs of a time-critical problem</td></tr><tr><td style=\"white-space:nowrap\">3<a name=\"aktin-cs-emergencyseverityindex-3\"> </a></td><td>Urgent - Stable, with multiple types of resources needed to investigate or treat (such as lab tests plus X-ray imaging)</td><td>active</td><td>2015-03-03</td><td>Urgent - Stable, with multiple types of resources needed to investigate or treat (such as lab tests plus X-ray imaging)</td></tr><tr><td style=\"white-space:nowrap\">4<a name=\"aktin-cs-emergencyseverityindex-4\"> </a></td><td>Less Urgent - Stable, with only one type of resource anticipated (such as only an X-ray, or only sutures)</td><td>active</td><td>2015-03-03</td><td>Less Urgent - Stable, with only one type of resource anticipated (such as only an X-ray, or only sutures)</td></tr><tr><td style=\"white-space:nowrap\">5<a name=\"aktin-cs-emergencyseverityindex-5\"> </a></td><td>Nonurgent - Stable, with no resources anticipated except oral or topical medications, or prescriptions</td><td>active</td><td>2015-03-03</td><td>Nonurgent - Stable, with no resources anticipated except oral or topical medications, or prescriptions</td></tr></table></div>"
+  },
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod",
+    "valuePeriod" : {
+      "start" : "2015-03-03T00:00:00+02:00"
+    }
+  }],
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-emergencyseverityindex",
+  "identifier" : [{
+    "use" : "official",
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:1.2.276.0.76.5.437"
+  }],
+  "version" : "2.0.0",
+  "name" : "Emergencyseverityindex",
+  "title" : "Emergency Severity Index",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-11T21:17:35+00:00",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Emergency Severity Index",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "caseSensitive" : false,
+  "content" : "complete",
+  "count" : 5,
+  "property" : [{
+    "code" : "status",
+    "uri" : "http://hl7.org/fhir/concept-properties",
+    "description" : "A code that indicates the status of the concept. Values found in this version of the code system are: active",
+    "type" : "code"
+  },
+  {
+    "code" : "effectiveDate",
+    "uri" : "http://hl7.org/fhir/concept-properties",
+    "description" : "The date at which the concept was status was last changed. This is calculated based on the highest of 'creation date', 'expiration date', and 'official release date'",
+    "type" : "dateTime"
+  }],
+  "concept" : [{
+    "code" : "1",
+    "display" : "Resuscitation - Immediate, life-saving intervention required without delay",
+    "designation" : [{
+      "language" : "en-US",
+      "use" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "900000000000013009",
+        "display" : "Synonym"
+      },
+      "value" : "Resuscitation - Immediate, life-saving intervention required without delay"
+    }],
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "active"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-03-03"
+    }]
+  },
+  {
+    "code" : "2",
+    "display" : "Emergent - High risk of deterioration, or signs of a time-critical problem",
+    "designation" : [{
+      "language" : "en-US",
+      "use" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "900000000000013009",
+        "display" : "Synonym"
+      },
+      "value" : "Emergent - High risk of deterioration, or signs of a time-critical problem"
+    }],
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "active"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-03-03"
+    }]
+  },
+  {
+    "code" : "3",
+    "display" : "Urgent - Stable, with multiple types of resources needed to investigate or treat (such as lab tests plus X-ray imaging)",
+    "designation" : [{
+      "language" : "en-US",
+      "use" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "900000000000013009",
+        "display" : "Synonym"
+      },
+      "value" : "Urgent - Stable, with multiple types of resources needed to investigate or treat (such as lab tests plus X-ray imaging)"
+    }],
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "active"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-03-03"
+    }]
+  },
+  {
+    "code" : "4",
+    "display" : "Less Urgent - Stable, with only one type of resource anticipated (such as only an X-ray, or only sutures)",
+    "designation" : [{
+      "language" : "en-US",
+      "use" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "900000000000013009",
+        "display" : "Synonym"
+      },
+      "value" : "Less Urgent - Stable, with only one type of resource anticipated (such as only an X-ray, or only sutures)"
+    }],
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "active"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-03-03"
+    }]
+  },
+  {
+    "code" : "5",
+    "display" : "Nonurgent - Stable, with no resources anticipated except oral or topical medications, or prescriptions",
+    "designation" : [{
+      "language" : "en-US",
+      "use" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "900000000000013009",
+        "display" : "Synonym"
+      },
+      "value" : "Nonurgent - Stable, with no resources anticipated except oral or topical medications, or prescriptions"
+    }],
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "active"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-03-03"
+    }]
+  }]
+}

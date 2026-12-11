@@ -1,0 +1,72 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-spezielle-devices",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-spezielle-devices</b></p><a name=\"aktin-cs-spezielle-devices\"> </a><a name=\"hcaktin-cs-spezielle-devices\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-spezielle-devices</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">-1<a name=\"aktin-cs-spezielle-devices--1\"> </a></td><td>keine speziellen Devices eingesetzt</td></tr><tr><td style=\"white-space:nowrap\">01<a name=\"aktin-cs-spezielle-devices-01\"> </a></td><td>Impella</td></tr><tr><td style=\"white-space:nowrap\">02<a name=\"aktin-cs-spezielle-devices-02\"> </a></td><td>externer Schrittmacher</td></tr><tr><td style=\"white-space:nowrap\">03<a name=\"aktin-cs-spezielle-devices-03\"> </a></td><td>IABP</td></tr><tr><td style=\"white-space:nowrap\">04<a name=\"aktin-cs-spezielle-devices-04\"> </a></td><td>ECMO</td></tr><tr><td style=\"white-space:nowrap\">98<a name=\"aktin-cs-spezielle-devices-98\"> </a></td><td>Sonstige</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-spezielle-devices",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.9.5.50"
+  }],
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_spezielle_devices",
+  "title" : "Spezielle Devices",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Kodesystem mit den gültigen Kodes der Werteliste „Spezielle Devices“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SpezDevices.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI).",
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 6,
+  "concept" : [{
+    "code" : "-1",
+    "display" : "keine speziellen Devices eingesetzt"
+  },
+  {
+    "code" : "01",
+    "display" : "Impella"
+  },
+  {
+    "code" : "02",
+    "display" : "externer Schrittmacher"
+  },
+  {
+    "code" : "03",
+    "display" : "IABP"
+  },
+  {
+    "code" : "04",
+    "display" : "ECMO"
+  },
+  {
+    "code" : "98",
+    "display" : "Sonstige"
+  }]
+}

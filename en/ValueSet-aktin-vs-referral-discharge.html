@@ -1,0 +1,387 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+    <title>Typ Verlegung Entlassung Kombi - AKTIN Notfalldokumentation v2.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link rel="stylesheet" href="fhir.css"/>
+
+    <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap-fhir.css"/>
+
+    <!-- Project extras -->
+    <link rel="stylesheet" href="assets/css/pygments-manni.css"/>
+    <link rel="stylesheet" href="assets/css/jquery-ui.css"/>
+  	<link rel="stylesheet" href="assets/css/prism.css"/>
+    <link rel="stylesheet" href="assets/css/liquid.css"/>
+    <link rel="stylesheet" href="assets/css/project.css"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link rel="stylesheet" href="assets/css/artdecor.css"/>
+<link rel="stylesheet" href="assets/css/decor.css"/>
+
+    <script src="fhir-table-scripts.js" type="text/javascript"> </script>
+    <script src="fhir-publisher-scripts.js" type="text/javascript"> </script>
+    <script src="assets/js/direction-management.js" type="text/javascript"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- [if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif] -->
+
+    <!-- Favicons -->
+    <link sizes="144x144" rel="fhir-logo" href="assets/ico/icon-fhir-144.png"/>
+    <link sizes="114x114" rel="fhir-logo" href="assets/ico/icon-fhir-114.png"/>
+    <link sizes="72x72" rel="fhir-logo" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script src="assets/js/prism.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-fhirpath.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-cql.js" type="text/javascript"></script>
+    <script src="assets/js/mermaid-init.js" type="text/javascript"></script>
+    <style type="text/css">h2{--heading-prefix:"13.217"}
+    h3,h4,h5,h6{--heading-prefix:"13.217"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <a no-external="true" id="project-logo" href="http://aktin.org"><img src="assets/images/aktin-hl7-artdecor-logo.png" alt="AKTIN.org" height="60"/> </a>
+        </div>
+
+        <div id="family-nav">
+          <a no-external="true" id="family-logo" href="http://hl7.org/fhir"><img src="assets/images/fhir-logo-www.png" alt="AKTIN.org" height="60"/> </a>
+        </div>
+        <!-- <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div> -->      
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">AKTIN Notfalldokumentation</span>
+            <br/>
+            <span style="display:inline-block;">2.0.0 - ci-build
+
+
+
+  <img src="../assets/images/deu.svg" alt="Germany flag" title="Germany" height="16"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!-- status-bar -->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" data-toggle="collapse" type="button" class="navbar-toggle">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a href="http://hl7.org/fhir/R4/index.html" class="navbar-brand hidden">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml -->
+
+<ul class="nav navbar-nav">
+  <li>
+    <a href="index.html">Startseite</a>
+  </li>
+  <li>
+    <a href="introduction.html">Einführung</a>
+  </li>
+  <li>
+    <a href="technicalbackground.html">Technischer Hintergrund</a>
+  </li>
+  <li>
+    <a href="scenarios.html">Datenmodelle / Szenarien</a>
+  </li>
+  <li>
+    <a href="emergencydepartment.html">Notaufnahme</a>
+  </li>
+  <li>
+    <a href="prehospital.html">Präklinik</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Technische Artefakte
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profile / Beispiele</a>
+      </li>
+      <li>
+        <a href="fmlmodules.html">FHIR Mapping Language Module</a>
+      </li>
+      <li>
+        <a href="registrymessages.html">Registermeldungen</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminologien</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!-- status-bar -->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href="toc.html"><b>Table of Contents</b></a></li><li><a href="artifacts.html"><b>Artifacts Summary</b></a></li><li><b>Typ Verlegung Entlassung Kombi</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-valueset -->
+<div class="col-12">
+  <!-- ReleaseHeader --><p id="publish-box">AKTIN Notfalldokumentation - Local Development build (v2.0.0) built by the FHIR (HL7&reg; FHIR&reg; Standard) Build Tools. See the <a href="http://aktin.org/fhir/history.html">Directory of published versions</a></p><!-- EndReleaseHeader -->
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="ValueSet-aktin-vs-referral-discharge.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="ValueSet-aktin-vs-referral-discharge.json.html">JSON</a>
+    </li>
+  
+
+
+
+
+</ul>
+
+  <a name="root"> </a>
+  <h2 id="root">ValueSet: Typ Verlegung Entlassung Kombi
+
+  </h2>
+  <table class="colsd" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">http://aktin.org/fhir/ValueSet/aktin-vs-referral-discharge<button data-clipboard-text="http://aktin.org/fhir/ValueSet/aktin-vs-referral-discharge" title="Click to copy URL" class="btn-copy"></button></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">2.0.0<button data-clipboard-text="http://aktin.org/fhir/ValueSet/aktin-vs-referral-discharge|2.0.0" title="Click to copy versioned URL" class="btn-copy"></button></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label for="showChanges" style="margin:0;font-weight:normal">Highlight text changes?</label>
+  
+        <input data-fhir-action="toggle-changes" style="margin:0" id="showChanges" type="checkbox"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Draft
+          
+
+            as of 
+2025-07-31
+
+          
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">TypVerlegungEntlassungKombi</span></td>
+    </tr>
+
+    <tr>
+      <td colspan="6">
+        <i>Other Identifiers:</i> OID:1.2.276.0.76.3.1.195.5.11.30&nbsp;(use:&nbsp;official)
+      </td>
+    </tr>
+
+
+
+
+  </table>
+
+<div data-fhir="generated">
+<p>Typ Verlegung Entlassung Kombi aus den beiden Value Sets</p>
+
+</div>
+
+
+  <p>
+    <b>References</b>
+  </p>
+  
+<ul>
+ <li><a href="StructureDefinition-aktin-pr-aufenthalt.html">Aufenthalt (AKTIN)</a></li>
+ <li><a href="Questionnaire-aktin-qq-nokeda.html">AKTIN Registermeldung als Questionnaire: NoKeda</a></li>
+</ul>
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+  <a name="definition"> </a>
+
+<!-- Content Logical Definition heading in the fragment -->
+  <h3>Logical Definition (CLD)</h3>
+<div data-fhir="generated"><p class="res-header-id"></p><a name="aktin-vs-referral-discharge"> </a><a name="hcaktin-vs-referral-discharge"> </a>
+<div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"></p><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablevalueset.html">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p>
+<ul><li>Import all the codes that are contained in <a href="ValueSet-aktin-vs-referral-actions.html">Typ Verlegung</a></li>
+<li>Import all the codes that are contained in <a href="ValueSet-aktin-vs-discharge-disposition.html">Typ Entlassung</a></li></ul></div>
+
+  <p>&nbsp;</p>
+  <a name="expansion"> </a>
+  <h3 id="expansion">Expansion</h3>
+
+  <div data-fhir="generated"><p class="res-header-id"></p><div style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px"><p>Expansion from tx.fhir.org based on:</p><ul><li><a href="CodeSystem-aktin-cs-andere-entlassungsarten.html">codesystem Andere Entlassungsarten v2.0.0 (CodeSystem)</a><span class="copy-text-inline"><button data-clipboard-text="http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten|2.0.0" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li><li><a href="CodeSystem-aktin-cs-referral-actions.html">codesystem Referral actions v2.0.0 (CodeSystem)</a><span class="copy-text-inline"><button data-clipboard-text="http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions|2.0.0" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li><li>SNOMED CT International edition 01-Jul 2026<span class="copy-text-inline"><button data-clipboard-text="http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20260701" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li><li><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html">codesystem NullFlavor v4.0.0 (CodeSystem)</a><span class="copy-text-inline"><button data-clipboard-text="http://terminology.hl7.org/CodeSystem/v3-NullFlavor|4.0.0" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li><li><a href="ValueSet-aktin-vs-discharge-disposition.html">valueset Typ Entlassung v2.0.0 (ValueSet)</a><span class="copy-text-inline"><button data-clipboard-text="http://aktin.org/fhir/ValueSet/aktin-vs-discharge-disposition|2.0.0" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li><li><a href="ValueSet-aktin-vs-referral-actions.html">valueset Typ Verlegung v2.0.0 (ValueSet)</a><span class="copy-text-inline"><button data-clipboard-text="http://aktin.org/fhir/ValueSet/aktin-vs-referral-actions|2.0.0" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li></ul></div><p>This value set contains 16 concepts</p><table class="codes" data-fhir="generated"><tr><td><b>System</b></td><td style="white-space:nowrap"><b>Code</b></td><td><b>Display (en)</b></td><td><b>Definition</b></td><td><b>JSON</b></td><td><b>XML</b></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions-1"> </a><code>http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="CodeSystem-aktin-cs-referral-actions.html#aktin-cs-referral-actions-1">1</a></td><td>intern - OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;1&quot;, &quot;display&quot;: &quot;intern - OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;1&quot;/&gt;&lt;display value=&quot;intern - OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions-3"> </a><code>http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="CodeSystem-aktin-cs-referral-actions.html#aktin-cs-referral-actions-3">3</a></td><td>intern - Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;3&quot;, &quot;display&quot;: &quot;intern - Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;3&quot;/&gt;&lt;display value=&quot;intern - Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions-7"> </a><code>http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="CodeSystem-aktin-cs-referral-actions.html#aktin-cs-referral-actions-7">7</a></td><td>intern - Beobachtungsstation der Notaufnahme/INZ</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;7&quot;, &quot;display&quot;: &quot;intern - Beobachtungsstation der Notaufnahme/INZ&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;7&quot;/&gt;&lt;display value=&quot;intern - Beobachtungsstation der Notaufnahme/INZ&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions-5"> </a><code>http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="CodeSystem-aktin-cs-referral-actions.html#aktin-cs-referral-actions-5">5</a></td><td>intern - Normalstation</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;5&quot;, &quot;display&quot;: &quot;intern - Normalstation&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;5&quot;/&gt;&lt;display value=&quot;intern - Normalstation&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-37729005"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="http://snomed.info/id/37729005">37729005</a></td><td>Patient transfer, in-hospital</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;37729005&quot;, &quot;display&quot;: &quot;Patient transfer, in-hospital&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;37729005&quot;/&gt;&lt;display value=&quot;Patient transfer, in-hospital&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-429202003"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="http://snomed.info/id/429202003">429202003</a></td><td>Transfer of care to hospital</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;429202003&quot;, &quot;display&quot;: &quot;Transfer of care to hospital&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;429202003&quot;/&gt;&lt;display value=&quot;Transfer of care to hospital&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://terminology.hl7.org/CodeSystem/v3-NullFlavor-OTH"> </a><code>http://terminology.hl7.org/CodeSystem/v3-NullFlavor</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html#v3-NullFlavor-OTH">OTH</a></td><td>Sonstiges</td><td><div><p>**Description:**The actual value is not a member of the set of permitted data values in the constrained value domain of a variable. (e.g., concept not provided by required code system).</p>
+<p><strong>Usage Notes</strong>: This flavor and its specializations are most commonly used with the CD datatype and its flavors. However, it may apply to *any* datatype where the constraints of the type are tighter than can be conveyed. For example, a PQ that is for a true measured amount whose units are not supported in UCUM, a need to convey a REAL when the type has been constrained to INT, etc.</p>
+<p>With coded datatypes, this null flavor may only be used if the vocabulary binding has a coding strength of CNE. By definition, all local codes and original text are part of the value set if the coding strength is CWE.</p>
+</div></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://terminology.hl7.org/CodeSystem/v3-NullFlavor&quot;, &quot;version&quot;: &quot;4.0.0&quot;, &quot;code&quot;: &quot;OTH&quot;, &quot;display&quot;: &quot;Sonstiges&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://terminology.hl7.org/CodeSystem/v3-NullFlavor&quot;/&gt;&lt;version value=&quot;4.0.0&quot;/&gt;&lt;code value=&quot;OTH&quot;/&gt;&lt;display value=&quot;Sonstiges&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten-6"> </a><code>http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="CodeSystem-aktin-cs-andere-entlassungsarten.html#aktin-cs-andere-entlassungsarten-6">6</a></td><td>Kein Arztkontakt</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;6&quot;, &quot;display&quot;: &quot;Kein Arztkontakt&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;6&quot;/&gt;&lt;display value=&quot;Kein Arztkontakt&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-371828006"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="http://snomed.info/id/371828006">371828006</a></td><td>Patient deceased during stay (discharge status = dead)</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;371828006&quot;, &quot;display&quot;: &quot;Patient deceased during stay (discharge status = dead)&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;371828006&quot;/&gt;&lt;display value=&quot;Patient deceased during stay (discharge status = dead)&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-225928004"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="http://snomed.info/id/225928004">225928004</a></td><td>Patient self-discharge against medical advice</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;225928004&quot;, &quot;display&quot;: &quot;Patient self-discharge against medical advice&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;225928004&quot;/&gt;&lt;display value=&quot;Patient self-discharge against medical advice&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-34596002"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="http://snomed.info/id/34596002">34596002</a></td><td>Patient discharge, elopement</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;34596002&quot;, &quot;display&quot;: &quot;Patient discharge, elopement&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;34596002&quot;/&gt;&lt;display value=&quot;Patient discharge, elopement&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-306689006"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="http://snomed.info/id/306689006">306689006</a></td><td>Discharge to home</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;306689006&quot;, &quot;display&quot;: &quot;Discharge to home&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;306689006&quot;/&gt;&lt;display value=&quot;Discharge to home&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-306205009"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="http://snomed.info/id/306205009">306205009</a></td><td>Referral to hospice</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;306205009&quot;, &quot;display&quot;: &quot;Referral to hospice&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;306205009&quot;/&gt;&lt;display value=&quot;Referral to hospice&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-307374004"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="http://snomed.info/id/307374004">307374004</a></td><td>Referral to rehabilitation service</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;307374004&quot;, &quot;display&quot;: &quot;Referral to rehabilitation service&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;307374004&quot;/&gt;&lt;display value=&quot;Referral to rehabilitation service&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-25675004"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="http://snomed.info/id/25675004">25675004</a></td><td>Patient transfer to skilled nursing facility (SNF)</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;25675004&quot;, &quot;display&quot;: &quot;Patient transfer to skilled nursing facility (SNF)&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;25675004&quot;/&gt;&lt;display value=&quot;Patient transfer to skilled nursing facility (SNF)&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-183515008"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">&nbsp;&nbsp;<a href="http://snomed.info/id/183515008">183515008</a></td><td>Referral to physician</td><td></td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;183515008&quot;, &quot;display&quot;: &quot;Referral to physician&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;183515008&quot;/&gt;&lt;display value=&quot;Referral to physician&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr></table></div>
+
+  <hr/>
+  <p>
+    <a href="http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#terminology">Description of the above table(s)</a>.
+  </p>
+
+  
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script src="assets/js/jquery.js" type="text/javascript"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script src="assets/js/jquery-ui.min.js" type="text/javascript"> </script>
+  <script src="assets/js/flags.js" type="text/javascript"> </script>
+
+  <script src="assets/js/window-hash.js" type="text/javascript"> </script>
+  <script src="assets/js/togglechanges.js" type="text/javascript"> </script>
+  <script src="assets/js/requirements-table.js" type="text/javascript"> </script>
+  <a name="bottom"> </a>
+  <div igtool="footer" id="segment-footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
+          Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-11 21:17:00 +0000">
+    2026-12-11
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333"><a name="l958">​</a>
+
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="qa.html">QA Report</a>
+  <!-- <a style="color: #81BEF7" target="_blank" href="http://aktin.org/fhir/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> | -->
+  <a rel="license" style="color: #81BEF7" href="http://hl7.org/fhir/R4/license.html"><img src="cc0.png" alt="CC0" style="border-style: none;"/></a>
+  <!-- <a style="color: #81BEF7" href="todo.html">Search</a> | -->
+  <a style="color: #81BEF7" href="https://github.com/aktin-org/notfalldokumentation" target="_blank">Propose a change<img src="external.png" alt="external" style="vertical-align: baseline"/></a>
+  <div>
+  </div>
+
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script src="assets/js/bootstrap.min.js" type="text/javascript"> </script>
+  <script src="assets/js/respond.min.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard-btn.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor-hover.js" type="text/javascript"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>

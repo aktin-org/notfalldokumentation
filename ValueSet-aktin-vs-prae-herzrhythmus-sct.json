@@ -1,0 +1,51 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "aktin-vs-prae-herzrhythmus-sct",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-prae-herzrhythmus-sct</b></p><a name=\"aktin-vs-prae-herzrhythmus-sct\"> </a><a name=\"hcaktin-vs-prae-herzrhythmus-sct\"> </a><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"http://snomed.info/id/4251000202104\">4251000202104</a></td><td>Regular heart rhythm</td></tr><tr><td><a href=\"http://snomed.info/id/361137007\">361137007</a></td><td>Irregular heart beat</td></tr></table></li></ul></div>"
+  },
+  "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-prae-herzrhythmus-sct",
+  "version" : "2.0.0",
+  "name" : "AKTIN_VS_prae_herzrhythmus_sct",
+  "title" : "Regelmäßigkeit des Herzrhythmus (SNOMED CT)",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "SNOMED-CT-Codes für Regelmäßigkeit des Herzrhythmus in den Zielprofilen der Präklinik. Zielcodes der ConceptMap aktin-cm-prae-herzrhythmus.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "This value set includes content from SNOMED CT, which is copyright © 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement.",
+  "compose" : {
+    "include" : [{
+      "system" : "http://snomed.info/sct",
+      "concept" : [{
+        "code" : "4251000202104",
+        "display" : "Regular heart rhythm"
+      },
+      {
+        "code" : "361137007",
+        "display" : "Irregular heart beat"
+      }]
+    }]
+  }
+}

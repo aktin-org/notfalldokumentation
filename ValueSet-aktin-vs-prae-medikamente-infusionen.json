@@ -1,0 +1,45 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "aktin-vs-prae-medikamente-infusionen",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-prae-medikamente-infusionen</b></p><a name=\"aktin-vs-prae-medikamente-infusionen\"> </a><a name=\"hcaktin-vs-prae-medikamente-infusionen\"> </a><p>This value set includes codes based on the following rules:</p><ul><li>Include all codes defined in <a href=\"CodeSystem-aktin-cs-medikamente.html\"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente</code></a><span title=\"Version is not explicitly stated, which means it is fixed to the version provided in this specification\"> version &#x1F4E6;2.0.0</span></li><li>Include all codes defined in <a href=\"CodeSystem-aktin-cs-infusionen.html\"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen</code></a><span title=\"Version is not explicitly stated, which means it is fixed to the version provided in this specification\"> version &#x1F4E6;2.0.0</span></li></ul></div>"
+  },
+  "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-prae-medikamente-infusionen",
+  "version" : "2.0.0",
+  "name" : "AKTIN_VS_prae_medikamente_infusionen",
+  "title" : "Medikamente und Infusionen (DIVI/MIND 7.1)",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Alle Codes der Wertelisten „Medikamente“ und „Infusionen“ der Spezifikation 7.1.2 (7.1 R2). Die Codes verbinden Wirkstoff und Applikationsweg.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente"
+    },
+    {
+      "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen"
+    }]
+  }
+}

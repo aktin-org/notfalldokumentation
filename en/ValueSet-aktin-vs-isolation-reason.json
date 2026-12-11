@@ -1,0 +1,88 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "aktin-vs-isolation-reason",
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-isolation-reason</b></p><a name=\"aktin-vs-isolation-reason\"> </a><a name=\"hcaktin-vs-isolation-reason\"> </a><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"http://snomed.info/id/32811000119109\">32811000119109</a></td><td>Infection caused by multi antimicrobial drug resistant bacteria (disorder)</td></tr><tr><td><a href=\"http://snomed.info/id/25374005\">25374005</a></td><td>Inflammation of stomach and intestine (disorder)</td></tr><tr><td><a href=\"http://snomed.info/id/56717001\">56717001</a></td><td>Tuberculosis (disorder)</td></tr><tr><td><a href=\"http://snomed.info/id/7180009\">7180009</a></td><td>Meningitis (disorder)</td></tr><tr><td><a href=\"http://snomed.info/id/6142004\">6142004</a></td><td>Influenza (disorder)</td></tr><tr><td><a href=\"http://snomed.info/id/840539006\">840539006</a></td><td>Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder)</td></tr><tr><td><a href=\"http://snomed.info/id/303011007\">303011007</a></td><td>Neutropenic disorder (disorder)</td></tr><tr><td><a href=\"http://snomed.info/id/409522005\">409522005</a></td><td>Standard precautions (procedure)</td></tr><tr><td><a href=\"http://snomed.info/id/6415009\">6415009</a></td><td>Human respiratory syncytial virus (organism)</td></tr><tr><td><a href=\"http://snomed.info/id/74964007\">74964007</a></td><td>Other (qualifier value)</td></tr></table></li></ul></div>"
+  },
+  "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-isolation-reason",
+  "identifier" : [{
+    "use" : "official",
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:1.2.276.0.76.3.1.195.11.25"
+  }],
+  "version" : "2.0.0",
+  "name" : "AKTIN_VS_isolation_reason",
+  "title" : "Isolationsgrund",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2025-05-26T15:59:54+02:00",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Isolationsgrund",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "system" : "http://snomed.info/sct",
+      "concept" : [{
+        "code" : "32811000119109",
+        "display" : "Infection caused by multi antimicrobial drug resistant bacteria (disorder)"
+      },
+      {
+        "code" : "25374005",
+        "display" : "Inflammation of stomach and intestine (disorder)"
+      },
+      {
+        "code" : "56717001",
+        "display" : "Tuberculosis (disorder)"
+      },
+      {
+        "code" : "7180009",
+        "display" : "Meningitis (disorder)"
+      },
+      {
+        "code" : "6142004",
+        "display" : "Influenza (disorder)"
+      },
+      {
+        "code" : "840539006",
+        "display" : "Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder)"
+      },
+      {
+        "code" : "303011007",
+        "display" : "Neutropenic disorder (disorder)"
+      },
+      {
+        "code" : "409522005",
+        "display" : "Standard precautions (procedure)"
+      },
+      {
+        "code" : "6415009",
+        "display" : "Human respiratory syncytial virus (organism)"
+      },
+      {
+        "code" : "74964007",
+        "display" : "Other (qualifier value)"
+      }]
+    }]
+  }
+}

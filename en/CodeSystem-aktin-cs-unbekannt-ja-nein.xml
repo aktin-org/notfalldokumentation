@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-unbekannt-ja-nein"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-unbekannt-ja-nein</b></p><a name="aktin-cs-unbekannt-ja-nein"> </a><a name="hcaktin-cs-unbekannt-ja-nein"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-unbekannt-ja-nein</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap">00<a name="aktin-cs-unbekannt-ja-nein-00"> </a></td><td>unbekannt</td></tr><tr><td style="white-space:nowrap">01<a name="aktin-cs-unbekannt-ja-nein-01"> </a></td><td>Ja</td></tr><tr><td style="white-space:nowrap">02<a name="aktin-cs-unbekannt-ja-nein-02"> </a></td><td>Nein</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-unbekannt-ja-nein"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.9.5.18"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CS_unbekannt_ja_nein"/>
+  <title value="unbekannt / Ja / Nein"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Kodesystem mit den gültigen Kodes der Werteliste „unbekannt / Ja / Nein“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SymptombeginnVor24h, HelmPat."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI)."/>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="3"/>
+  <concept>
+    <code value="00"/>
+    <display value="unbekannt"/>
+  </concept>
+  <concept>
+    <code value="01"/>
+    <display value="Ja"/>
+  </concept>
+  <concept>
+    <code value="02"/>
+    <display value="Nein"/>
+  </concept>
+</CodeSystem>

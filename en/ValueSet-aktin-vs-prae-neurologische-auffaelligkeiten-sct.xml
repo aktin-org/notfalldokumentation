@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-prae-neurologische-auffaelligkeiten-sct"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-prae-neurologische-auffaelligkeiten-sct</b></p><a name="aktin-vs-prae-neurologische-auffaelligkeiten-sct"> </a><a name="hcaktin-vs-prae-neurologische-auffaelligkeiten-sct"> </a><ul><li>Include these codes as defined in <a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href="http://snomed.info/id/281900007">281900007</a></td><td>No abnormality detected</td></tr><tr><td><a href="http://snomed.info/id/280816001">280816001</a></td><td>Facial palsy</td></tr><tr><td><a href="http://snomed.info/id/713512009">713512009</a></td><td>Muscle weakness of upper limb</td></tr><tr><td><a href="http://snomed.info/id/1137412000">1137412000</a></td><td>Weakness of muscle of lower limb</td></tr><tr><td><a href="http://snomed.info/id/63102001">63102001</a></td><td>Visual disturbance</td></tr><tr><td><a href="http://snomed.info/id/29164008">29164008</a></td><td>Disturbance in speech</td></tr><tr><td><a href="http://snomed.info/id/40739000">40739000</a></td><td>Dysphagia</td></tr><tr><td><a href="http://snomed.info/id/85972008">85972008</a></td><td>Sensory disorder</td></tr><tr><td><a href="http://snomed.info/id/404640003">404640003</a></td><td>Dizziness</td></tr><tr><td><a href="http://snomed.info/id/16932000">16932000</a></td><td>Nausea and vomiting</td></tr><tr><td><a href="http://snomed.info/id/25064002">25064002</a></td><td>Headache</td></tr><tr><td><a href="http://snomed.info/id/437986008">437986008</a></td><td>Meningism</td></tr><tr><td><a href="http://snomed.info/id/246586009">246586009</a></td><td>Extensor plantar response</td></tr><tr><td><a href="http://snomed.info/id/60389000">60389000</a></td><td>Paraplegia</td></tr><tr><td><a href="http://snomed.info/id/74964007">74964007</a></td><td>Other</td></tr></table></li></ul></div>
+  </text>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-prae-neurologische-auffaelligkeiten-sct"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_VS_prae_neurologische_auffaelligkeiten_sct"/>
+  <title value="Akute neurologische Auffälligkeiten (SNOMED CT)"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="SNOMED-CT-Codes für Akute neurologische Auffälligkeiten in den Zielprofilen der Präklinik. Zielcodes der ConceptMap aktin-cm-prae-neurologische-auffaelligkeiten."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="This value set includes content from SNOMED CT, which is copyright © 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement."/>
+  <compose>
+    <include>
+      <system value="http://snomed.info/sct"/>
+      <concept>
+        <code value="281900007"/>
+        <display value="No abnormality detected"/>
+      </concept>
+      <concept>
+        <code value="280816001"/>
+        <display value="Facial palsy"/>
+      </concept>
+      <concept>
+        <code value="713512009"/>
+        <display value="Muscle weakness of upper limb"/>
+      </concept>
+      <concept>
+        <code value="1137412000"/>
+        <display value="Weakness of muscle of lower limb"/>
+      </concept>
+      <concept>
+        <code value="63102001"/>
+        <display value="Visual disturbance"/>
+      </concept>
+      <concept>
+        <code value="29164008"/>
+        <display value="Disturbance in speech"/>
+      </concept>
+      <concept>
+        <code value="40739000"/>
+        <display value="Dysphagia"/>
+      </concept>
+      <concept>
+        <code value="85972008"/>
+        <display value="Sensory disorder"/>
+      </concept>
+      <concept>
+        <code value="404640003"/>
+        <display value="Dizziness"/>
+      </concept>
+      <concept>
+        <code value="16932000"/>
+        <display value="Nausea and vomiting"/>
+      </concept>
+      <concept>
+        <code value="25064002"/>
+        <display value="Headache"/>
+      </concept>
+      <concept>
+        <code value="437986008"/>
+        <display value="Meningism"/>
+      </concept>
+      <concept>
+        <code value="246586009"/>
+        <display value="Extensor plantar response"/>
+      </concept>
+      <concept>
+        <code value="60389000"/>
+        <display value="Paraplegia"/>
+      </concept>
+      <concept>
+        <code value="74964007"/>
+        <display value="Other"/>
+      </concept>
+    </include>
+  </compose>
+</ValueSet>

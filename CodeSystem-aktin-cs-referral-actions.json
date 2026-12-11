@@ -1,0 +1,117 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-referral-actions",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "language" : "de-DE",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"de-DE\" lang=\"de-DE\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-referral-actions</b></p><a name=\"aktin-cs-referral-actions\"> </a><a name=\"hcaktin-cs-referral-actions\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\">Language: de-DE</p><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p><b>Properties</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class=\"grid\"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>URI</b></td><td><b>Type</b></td><td><b>Description</b></td></tr><tr><td>status</td><td>status</td><td>http://hl7.org/fhir/concept-properties</td><td>code</td><td>A code that indicates the status of the concept. Values found in this version of the code system are: draft</td></tr></table><p><b>Concepts</b></p><p>This case-insensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>status</b></td></tr><tr><td style=\"white-space:nowrap\">1<a name=\"aktin-cs-referral-actions-1\"> </a></td><td>intern: OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)</td><td>draft</td></tr><tr><td style=\"white-space:nowrap\">2<a name=\"aktin-cs-referral-actions-2\"> </a></td><td>extern: OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)</td><td>draft</td></tr><tr><td style=\"white-space:nowrap\">3<a name=\"aktin-cs-referral-actions-3\"> </a></td><td>intern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)</td><td>draft</td></tr><tr><td style=\"white-space:nowrap\">4<a name=\"aktin-cs-referral-actions-4\"> </a></td><td>extern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)</td><td>draft</td></tr><tr><td style=\"white-space:nowrap\">5<a name=\"aktin-cs-referral-actions-5\"> </a></td><td>intern: Normalstation</td><td>draft</td></tr><tr><td style=\"white-space:nowrap\">6<a name=\"aktin-cs-referral-actions-6\"> </a></td><td>extern: Normalstation</td><td>draft</td></tr><tr><td style=\"white-space:nowrap\">7<a name=\"aktin-cs-referral-actions-7\"> </a></td><td>intern: Beobachtungsstation der Notaufnahme/INZ</td><td>draft</td></tr></table></div>"
+  },
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod",
+    "valuePeriod" : {
+      "start" : "2015-11-17T00:00:00+02:00"
+    }
+  }],
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions",
+  "identifier" : [{
+    "use" : "official",
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:1.2.276.0.76.11.53"
+  }],
+  "version" : "2.0.0",
+  "name" : "Referral_actions",
+  "title" : "Referral actions",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-11T21:17:35+00:00",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Referral actions",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "caseSensitive" : false,
+  "content" : "complete",
+  "count" : 7,
+  "property" : [{
+    "code" : "status",
+    "uri" : "http://hl7.org/fhir/concept-properties",
+    "description" : "A code that indicates the status of the concept. Values found in this version of the code system are: draft",
+    "type" : "code"
+  }],
+  "concept" : [{
+    "code" : "1",
+    "display" : "intern: OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "draft"
+    }]
+  },
+  {
+    "code" : "2",
+    "display" : "extern: OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "draft"
+    }]
+  },
+  {
+    "code" : "3",
+    "display" : "intern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "draft"
+    }]
+  },
+  {
+    "code" : "4",
+    "display" : "extern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "draft"
+    }]
+  },
+  {
+    "code" : "5",
+    "display" : "intern: Normalstation",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "draft"
+    }]
+  },
+  {
+    "code" : "6",
+    "display" : "extern: Normalstation",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "draft"
+    }]
+  },
+  {
+    "code" : "7",
+    "display" : "intern: Beobachtungsstation der Notaufnahme/INZ",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "draft"
+    }]
+  }]
+}

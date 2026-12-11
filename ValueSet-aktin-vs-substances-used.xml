@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-substances-used"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+  </meta>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-substances-used</b></p><a name="aktin-vs-substances-used"> </a><a name="hcaktin-vs-substances-used"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablevalueset.html">Shareable ValueSet</a></p></div><ul><li>Include these codes as defined in <a href="http://loinc.org"><code>http://loinc.org</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href="https://loinc.org/LA28145-3/">LA28145-3</a></td><td>Patient is not influenced by substance use</td></tr><tr><td><a href="https://loinc.org/LA28144-6/">LA28144-6</a></td><td>Unknown substance</td></tr><tr><td><a href="https://loinc.org/LA28139-6/">LA28139-6</a></td><td>Alcohol</td></tr><tr><td><a href="https://loinc.org/LA22650-8/">LA22650-8</a></td><td>Medication</td></tr><tr><td><a href="https://loinc.org/LA28141-2/">LA28141-2</a></td><td>Illegal drug</td></tr><tr><td><a href="https://loinc.org/LA28142-0/">LA28142-0</a></td><td>Multiple substances</td></tr><tr><td><a href="https://loinc.org/LA46-8/">LA46-8</a></td><td>Other</td></tr></table></li></ul></div>
+  </text>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-substances-used"/>
+  <identifier>
+    <use value="official"/>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:1.2.276.0.76.3.1.195.11.23"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="Substance_used"/>
+  <title value="Substanz-Einfluss"/>
+  <status value="active"/>
+  <experimental value="false"/>
+  <date value="2026-12-11T21:17:35+00:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Patient unter Substanz-Einfluss?"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <compose>
+    <include>
+      <system value="http://loinc.org"/>
+      <concept>
+        <code value="LA28145-3"/>
+        <display value="Patient is not influenced by substance use"/>
+      </concept>
+      <concept>
+        <code value="LA28144-6"/>
+        <display value="Unknown substance"/>
+      </concept>
+      <concept>
+        <code value="LA28139-6"/>
+        <display value="Alcohol"/>
+      </concept>
+      <concept>
+        <code value="LA22650-8"/>
+        <display value="Medication"/>
+      </concept>
+      <concept>
+        <code value="LA28141-2"/>
+        <display value="Illegal drug"/>
+      </concept>
+      <concept>
+        <code value="LA28142-0"/>
+        <display value="Multiple substances"/>
+      </concept>
+      <concept>
+        <code value="LA46-8"/>
+        <display value="Other"/>
+      </concept>
+    </include>
+  </compose>
+</ValueSet>

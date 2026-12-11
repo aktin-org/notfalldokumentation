@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-klinische-befunde-atmung"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-klinische-befunde-atmung</b></p><a name="aktin-cs-klinische-befunde-atmung"> </a><a name="hcaktin-cs-klinische-befunde-atmung"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-klinische-befunde-atmung</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap">-1<a name="aktin-cs-klinische-befunde-atmung--1"> </a></td><td>nicht untersucht</td></tr><tr><td style="white-space:nowrap">00<a name="aktin-cs-klinische-befunde-atmung-00"> </a></td><td>unauffällige Spontanatmung</td></tr><tr><td style="white-space:nowrap">01<a name="aktin-cs-klinische-befunde-atmung-01"> </a></td><td>Dyspnoe</td></tr><tr><td style="white-space:nowrap">02<a name="aktin-cs-klinische-befunde-atmung-02"> </a></td><td>Zyanose</td></tr><tr><td style="white-space:nowrap">03<a name="aktin-cs-klinische-befunde-atmung-03"> </a></td><td>Spastik</td></tr><tr><td style="white-space:nowrap">04<a name="aktin-cs-klinische-befunde-atmung-04"> </a></td><td>Rasselgeräusche</td></tr><tr><td style="white-space:nowrap">05<a name="aktin-cs-klinische-befunde-atmung-05"> </a></td><td>Stridor</td></tr><tr><td style="white-space:nowrap">06<a name="aktin-cs-klinische-befunde-atmung-06"> </a></td><td>Atemwegsverlegung</td></tr><tr><td style="white-space:nowrap">07<a name="aktin-cs-klinische-befunde-atmung-07"> </a></td><td>Schnappatmung</td></tr><tr><td style="white-space:nowrap">08<a name="aktin-cs-klinische-befunde-atmung-08"> </a></td><td>Apnoe</td></tr><tr><td style="white-space:nowrap">09<a name="aktin-cs-klinische-befunde-atmung-09"> </a></td><td>Beatmung</td></tr><tr><td style="white-space:nowrap">10<a name="aktin-cs-klinische-befunde-atmung-10"> </a></td><td>Hyperventilation</td></tr><tr><td style="white-space:nowrap">98<a name="aktin-cs-klinische-befunde-atmung-98"> </a></td><td>Sonstige</td></tr><tr><td style="white-space:nowrap">99<a name="aktin-cs-klinische-befunde-atmung-99"> </a></td><td>nicht beurteilbar</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-klinische-befunde-atmung"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.9.5.38"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CS_klinische_befunde_atmung"/>
+  <title value="Klinische Befunde Atmung"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Kodesystem mit den gültigen Kodes der Werteliste „Klinische Befunde Atmung“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Atmung1, Atmung2."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI)."/>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="14"/>
+  <concept>
+    <code value="-1"/>
+    <display value="nicht untersucht"/>
+  </concept>
+  <concept>
+    <code value="00"/>
+    <display value="unauffällige Spontanatmung"/>
+  </concept>
+  <concept>
+    <code value="01"/>
+    <display value="Dyspnoe"/>
+  </concept>
+  <concept>
+    <code value="02"/>
+    <display value="Zyanose"/>
+  </concept>
+  <concept>
+    <code value="03"/>
+    <display value="Spastik"/>
+  </concept>
+  <concept>
+    <code value="04"/>
+    <display value="Rasselgeräusche"/>
+  </concept>
+  <concept>
+    <code value="05"/>
+    <display value="Stridor"/>
+  </concept>
+  <concept>
+    <code value="06"/>
+    <display value="Atemwegsverlegung"/>
+  </concept>
+  <concept>
+    <code value="07"/>
+    <display value="Schnappatmung"/>
+  </concept>
+  <concept>
+    <code value="08"/>
+    <display value="Apnoe"/>
+  </concept>
+  <concept>
+    <code value="09"/>
+    <display value="Beatmung"/>
+  </concept>
+  <concept>
+    <code value="10"/>
+    <display value="Hyperventilation"/>
+  </concept>
+  <concept>
+    <code value="98"/>
+    <display value="Sonstige"/>
+  </concept>
+  <concept>
+    <code value="99"/>
+    <display value="nicht beurteilbar"/>
+  </concept>
+</CodeSystem>

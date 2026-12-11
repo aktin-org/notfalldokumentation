@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-prae-neurologische-auffaelligkeiten"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-prae-neurologische-auffaelligkeiten</b></p><a name="aktin-cm-prae-neurologische-auffaelligkeiten"> </a><a name="hcaktin-cm-prae-neurologische-auffaelligkeiten"> </a><p>Mapping from <a href="ValueSet-aktin-vs-akute-neurologische-auffaelligkeiten-zns-pns.html">Akute neurologische Auffälligkeiten (ZNS, PNS)</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href="CodeSystem-aktin-cs-akute-neurologische-auffaelligkeiten-zns-pns.html">Akute neurologische Auffälligkeiten (ZNS, PNS)</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>00 (keine)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>281900007 (No abnormality detected)</td><td>Der Zielcode ist nicht auf den neurologischen Befund eingeschränkt, der Bezug ergibt sich aus Observation.code.</td></tr><tr><td>01 (Gesichtslähmung (kein Lächeln/hängender Mundwinkel) F)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>280816001 (Facial palsy)</td><td/></tr><tr><td>02 (Motorik Arme (einseitiges Absinken &lt;10s/kein Anheben/keine Bewegung) A)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>713512009 (Muscle weakness of upper limb)</td><td>Der Quellcode fasst Absinken, fehlendes Anheben und fehlende Bewegung zusammen.</td></tr><tr><td>03 (Motorik Beine (einseitiges Absinken &lt;5s/kein Anheben/keine Bewegung))</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>1137412000 (Weakness of muscle of lower limb)</td><td>Der Quellcode fasst Absinken, fehlendes Anheben und fehlende Bewegung zusammen.</td></tr><tr><td>04 (Sehstörung/Doppelbilder)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>63102001 (Visual disturbance)</td><td>Doppelbilder allein wären 24982008 Diplopia.</td></tr><tr><td>05 (Sprachstörung (Aphasie)/Sprechstörung (Dysarthrie) S)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>29164008 (Disturbance in speech)</td><td>Aphasie allein wäre 87486003, Dysarthrie allein 8011004.</td></tr><tr><td>06 (Schluckstörung)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>40739000 (Dysphagia)</td><td/></tr><tr><td>07 (Sensibilitätsstörung)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>85972008 (Sensory disorder)</td><td>Der Zielcode ist als Störung modelliert, der Quellcode als Befund.</td></tr><tr><td>08 (Gangunsicherheit/Schwindel)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower" title="narrower">maps to narrower concept</a></td><td>404640003 (Dizziness)</td><td>Der Zielcode deckt nur den Schwindel ab. Gangunsicherheit allein wäre 22325002 Abnormal gait.</td></tr><tr><td>09 (Herdblick)</td><td colspan="2" style="background-color: #efefef">(not mapped)</td><td style="background-color: #efefef">Kein passender Code im Zielsystem gefunden. Der Quellcode bleibt als zusätzliches Coding erhalten.</td></tr><tr><td>10 (Übelkeit/Erbrechen)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>16932000 (Nausea and vomiting)</td><td/></tr><tr><td>11 (Kopfschmerzen)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>25064002 (Headache)</td><td/></tr><tr><td>12 (Meningismus)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>437986008 (Meningism)</td><td/></tr><tr><td>13 (Babinski Zeichen)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>246586009 (Extensor plantar response)</td><td/></tr><tr><td>14 (Querschnittsymptomatik)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower" title="narrower">maps to narrower concept</a></td><td>60389000 (Paraplegia)</td><td>Der Zielcode deckt nur die Paraplegie ab, nicht jede Querschnittsymptomatik.</td></tr><tr><td>97 (vorbestehendes neurolog. Defizit)</td><td colspan="2" style="background-color: #efefef">(not mapped)</td><td style="background-color: #efefef">Kein passender Code im Zielsystem gefunden. Der Quellcode bleibt als zusätzliches Coding erhalten.</td></tr><tr><td>98 (Sonstige)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>74964007 (Other)</td><td/></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="CodeSystem-aktin-cs-akute-neurologische-auffaelligkeiten-zns-pns.html">Akute neurologische Auffälligkeiten (ZNS, PNS)</a> to<a href="http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-neurologische-auffaelligkeiten"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM_prae_neurologische_auffaelligkeiten"/>
+  <title value="ConceptMap Präklinik: Akute neurologische Auffälligkeiten (DIVI/MIND 7.1) nach SNOMED CT"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „Akute neurologische Auffälligkeiten“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <sourceUri value="http://aktin.org/fhir/ValueSet/aktin-vs-akute-neurologische-auffaelligkeiten-zns-pns"/>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-akute-neurologische-auffaelligkeiten-zns-pns"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="00"/>
+      <display value="keine"/>
+      <target>
+        <code value="281900007"/>
+        <display value="No abnormality detected"/>
+        <equivalence value="wider"/>
+        <comment value="Der Zielcode ist nicht auf den neurologischen Befund eingeschränkt, der Bezug ergibt sich aus Observation.code."/>
+      </target>
+    </element>
+    <element>
+      <code value="01"/>
+      <display value="Gesichtslähmung (kein Lächeln/hängender Mundwinkel) F"/>
+      <target>
+        <code value="280816001"/>
+        <display value="Facial palsy"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="02"/>
+      <display value="Motorik Arme (einseitiges Absinken &lt;10s/kein Anheben/keine Bewegung) A"/>
+      <target>
+        <code value="713512009"/>
+        <display value="Muscle weakness of upper limb"/>
+        <equivalence value="inexact"/>
+        <comment value="Der Quellcode fasst Absinken, fehlendes Anheben und fehlende Bewegung zusammen."/>
+      </target>
+    </element>
+    <element>
+      <code value="03"/>
+      <display value="Motorik Beine (einseitiges Absinken &lt;5s/kein Anheben/keine Bewegung)"/>
+      <target>
+        <code value="1137412000"/>
+        <display value="Weakness of muscle of lower limb"/>
+        <equivalence value="inexact"/>
+        <comment value="Der Quellcode fasst Absinken, fehlendes Anheben und fehlende Bewegung zusammen."/>
+      </target>
+    </element>
+    <element>
+      <code value="04"/>
+      <display value="Sehstörung/Doppelbilder"/>
+      <target>
+        <code value="63102001"/>
+        <display value="Visual disturbance"/>
+        <equivalence value="wider"/>
+        <comment value="Doppelbilder allein wären 24982008 Diplopia."/>
+      </target>
+    </element>
+    <element>
+      <code value="05"/>
+      <display value="Sprachstörung (Aphasie)/Sprechstörung (Dysarthrie) S"/>
+      <target>
+        <code value="29164008"/>
+        <display value="Disturbance in speech"/>
+        <equivalence value="wider"/>
+        <comment value="Aphasie allein wäre 87486003, Dysarthrie allein 8011004."/>
+      </target>
+    </element>
+    <element>
+      <code value="06"/>
+      <display value="Schluckstörung"/>
+      <target>
+        <code value="40739000"/>
+        <display value="Dysphagia"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="07"/>
+      <display value="Sensibilitätsstörung"/>
+      <target>
+        <code value="85972008"/>
+        <display value="Sensory disorder"/>
+        <equivalence value="inexact"/>
+        <comment value="Der Zielcode ist als Störung modelliert, der Quellcode als Befund."/>
+      </target>
+    </element>
+    <element>
+      <code value="08"/>
+      <display value="Gangunsicherheit/Schwindel"/>
+      <target>
+        <code value="404640003"/>
+        <display value="Dizziness"/>
+        <equivalence value="narrower"/>
+        <comment value="Der Zielcode deckt nur den Schwindel ab. Gangunsicherheit allein wäre 22325002 Abnormal gait."/>
+      </target>
+    </element>
+    <element>
+      <code value="09"/>
+      <display value="Herdblick"/>
+      <target>
+        <equivalence value="unmatched"/>
+        <comment value="Kein passender Code im Zielsystem gefunden. Der Quellcode bleibt als zusätzliches Coding erhalten."/>
+      </target>
+    </element>
+    <element>
+      <code value="10"/>
+      <display value="Übelkeit/Erbrechen"/>
+      <target>
+        <code value="16932000"/>
+        <display value="Nausea and vomiting"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="11"/>
+      <display value="Kopfschmerzen"/>
+      <target>
+        <code value="25064002"/>
+        <display value="Headache"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="12"/>
+      <display value="Meningismus"/>
+      <target>
+        <code value="437986008"/>
+        <display value="Meningism"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="13"/>
+      <display value="Babinski Zeichen"/>
+      <target>
+        <code value="246586009"/>
+        <display value="Extensor plantar response"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="14"/>
+      <display value="Querschnittsymptomatik"/>
+      <target>
+        <code value="60389000"/>
+        <display value="Paraplegia"/>
+        <equivalence value="narrower"/>
+        <comment value="Der Zielcode deckt nur die Paraplegie ab, nicht jede Querschnittsymptomatik."/>
+      </target>
+    </element>
+    <element>
+      <code value="97"/>
+      <display value="vorbestehendes neurolog. Defizit"/>
+      <target>
+        <equivalence value="unmatched"/>
+        <comment value="Kein passender Code im Zielsystem gefunden. Der Quellcode bleibt als zusätzliches Coding erhalten."/>
+      </target>
+    </element>
+    <element>
+      <code value="98"/>
+      <display value="Sonstige"/>
+      <target>
+        <code value="74964007"/>
+        <display value="Other"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-akute-neurologische-auffaelligkeiten-zns-pns"/>
+    <target value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+    <element>
+      <code value="-1"/>
+      <display value="nicht untersucht"/>
+      <target>
+        <code value="not-performed"/>
+        <display value="Not Performed"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="99"/>
+      <display value="nicht beurteilbar"/>
+      <target>
+        <code value="unknown"/>
+        <display value="Unknown"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

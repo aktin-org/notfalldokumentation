@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-future-loincs"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <language value="de-DE"/>
+  <text>
+    <status value="generated"/><div xml:lang="de-DE" xmlns="http://www.w3.org/1999/xhtml" lang="de-DE"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-future-loincs</b></p><a name="aktin-cs-future-loincs"> </a><a name="hcaktin-cs-future-loincs"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de-DE</p><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p><b>Properties</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class="grid"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>URI</b></td><td><b>Type</b></td><td><b>Description</b></td></tr><tr><td>status</td><td>status</td><td>http://hl7.org/fhir/concept-properties</td><td>code</td><td>A code that indicates the status of the concept. Values found in this version of the code system are: draft</td></tr><tr><td>effectiveDate</td><td>effectiveDate</td><td>http://hl7.org/fhir/concept-properties</td><td>dateTime</td><td>The date at which the concept was status was last changed. This is calculated based on the highest of 'creation date', 'expiration date', and 'official release date'</td></tr></table><p><b>Concepts</b></p><p>This case-insensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>status</b></td><td><b>effectiveDate</b></td></tr><tr><td style="white-space:nowrap">FLN-11<a name="aktin-cs-future-loincs-FLN-11"> </a></td><td>Ungeplante Vorstellung zum gleichen Vorstellungsgrund innerhalb von 28 Tagen</td><td><div><p>Hat sich der Patient ungeplant zum gleichen Vorstellungsgrund (Leitsymptom) innerhalb von 28 Tagen wieder vorgestellt?</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-12<a name="aktin-cs-future-loincs-FLN-12"> </a></td><td>Zeit seit letzter Vorstellung zum gleichen Vorstellungsgrund</td><td><div><p>Zeitabstand seit letzter Vorstellung zum gleichen Vorstellungsgrund (Leitsymptom) in Stunden oder Tagen</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-13<a name="aktin-cs-future-loincs-FLN-13"> </a></td><td>Direkter Arztkontakt</td><td><div><p>Wurde keine Ersteinschätzung durchgeführt, da ein direkter Arztkontakt erfolgt ist?</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-14<a name="aktin-cs-future-loincs-FLN-14"> </a></td><td>Niedrigste GCS-Summe</td><td><div><p>Die niedrigste GCS-Summe während der Dokumentation</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-15<a name="aktin-cs-future-loincs-FLN-15"> </a></td><td>Erste Schmerzmessung</td><td><div><p>Die niedrigste GCS-Summe während der Dokumentation</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-122<a name="aktin-cs-future-loincs-FLN-122"> </a></td><td>CT-/MR-/DS-Angiographie</td><td><div><p>Wurde und wenn wann wurde ein CT-/MR-/DS-Angiographie im Vergleich zur nativen Bildgebung durchgeführt worden?</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-123<a name="aktin-cs-future-loincs-FLN-123"> </a></td><td>Kombination Typen Verlegung und Entlassung</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Kombination der Typ Verlegung und Typ Entlassung für NoKeda</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-124<a name="aktin-cs-future-loincs-FLN-124"> </a></td><td>Zeitpunkt Entscheidung zur Verlegung / Entlassung</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Der Zeitpunkt, zu dem die Entscheidung zur stationären Verlegung oder ambulanten Entlassung festgelegt wurden.</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-125<a name="aktin-cs-future-loincs-FLN-125"> </a></td><td>Zeitpunkt Patient verlegungs- / entlassungsfähig</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt, zu dem die Behandlung in der Notaufnahme beendet ist und die Befundung/Therapie/deren Dokumentation abgeschlossen wurde. Ab dann wartet der Patient auf ein Bett bzw. auf die Transportgelegenheit in die ambulante Versorgung, unter Umständen bei
+weiterer dokumentationswürdigem Monitoring und Therapie.</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-126<a name="aktin-cs-future-loincs-FLN-126"> </a></td><td>Zeitpunkt Patient verlegt / entlassen nach</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Wann wurde der Patient verlegt oder entlassen?</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-127<a name="aktin-cs-future-loincs-FLN-127"> </a></td><td>Stunde Beginn patientenbezogene Dokumentation</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Volle Stunde, zu der die patientenbezogene Dokumentation begonnen wurde</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-128<a name="aktin-cs-future-loincs-FLN-128"> </a></td><td>Datum Beginn patientenbezogene Dokumentation</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Datum des Beginns der patientenbezogenen Dokumentation</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-129<a name="aktin-cs-future-loincs-FLN-129"> </a></td><td>Zeit zwischen Ankunft und Aufnahme</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Ankunft des Patienten in dem Notfallzentrum und administrativer Aufnahme</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-130<a name="aktin-cs-future-loincs-FLN-130"> </a></td><td>Zeit zwischen Aufnahme und erster Ersteinschätzung</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und erster Ersteinschätzung</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-131<a name="aktin-cs-future-loincs-FLN-131"> </a></td><td>Zeit zwischen Aufnahme und erstem Arztkontakt</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und erstem Arztkontakt</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-132<a name="aktin-cs-future-loincs-FLN-132"> </a></td><td>Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-133<a name="aktin-cs-future-loincs-FLN-133"> </a></td><td>Zeit zwischen Aufnahme und Verlassen des Patienten</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und Verlassen des Patienten</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-134<a name="aktin-cs-future-loincs-FLN-134"> </a></td><td>Zeit bis zum Export</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit [in vollen Stunden] vom Beginn der Vorstellung bis zum Export-Zeitpunkt aus dem Primärsystem; Bei mehr als 28 Tagen (=672 Stunden) Maximalwert angeben.</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-135<a name="aktin-cs-future-loincs-FLN-135"> </a></td><td>Name des EDIS</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Name der lokal verwendeten Software zur primären Datenerfassung (EDIS, emergency department information system); wenn keine ED-Spezialanwendung verwendet wird, das KIS.</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-136<a name="aktin-cs-future-loincs-FLN-136"> </a></td><td>Version des EDIS</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Versionsnummer und/oder Bezeichnung (nach Herstellerangaben) des EDIS (ggf. KIS)</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-137<a name="aktin-cs-future-loincs-FLN-137"> </a></td><td>Zeitpunkt Export aus EDIS</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt wann Datensatz aus dem EDIS an einen weiteren Datennutzer exportiert wurde</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-138<a name="aktin-cs-future-loincs-FLN-138"> </a></td><td>Auslandsreise innerhalb der letzten 12 Monate</td><td><div><p>War der Patient innerhalb der letzten 12 Monate außerhalb Deutschlands</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-139<a name="aktin-cs-future-loincs-FLN-139"> </a></td><td>Besuchte Länder</td><td><div><p>Besuchte Länder in den letzten 12 Monaten</p>
+</div></td><td>draft</td><td>2024-04-30</td></tr></table></div>
+  </text>
+  <extension url="http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod">
+    <valuePeriod>
+      <start value="2023-12-28T00:00:00+02:00"/>
+    </valuePeriod>
+  </extension>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+  <identifier>
+    <use value="official"/>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:1.2.276.0.76.3.1.195.5.98"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="Future_loincs"/>
+  <title value="Zukünftige LOINC Terme"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-11T21:17:35+00:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Dieses Codessystem umfasst zukünftige LOINC Terme zur Nutzung in der Notfalldokumentation.&#xA;&#xA;**Hintergrund**&#xA;&#xA;In der Notfalldokumentation werden gerade bei Registermeldungen Terme verwendet, die noch nicht in LOINC (oder anderswo) verfügbar sind. Allerdings sind die meisten dieser Begriffe Kandidaten,                     um in LOINC als neue Codes aufgenommen zu werden. Um eine sofortige Nutzung von annotierten Termen zu gewährleisten und sie dennoch zu einem späteren Zeitpunkt nach der Einführung der offiziellen LOINC Codes übergangsmäßig zugleich zu verwenden und eine eindeutige Zuordnung zu allen Zeiten zu erlauben, werden die meisten zukünftige LOINC Terme zur Nutzung in der                     Notfalldokumentation hier mit einem &quot;Notfall&quot;-Code versehen.&#xA;&#xA;Die Ersatz-Terme sind zusammengesetzt aus &quot;FLN&quot; für &quot;Future LOINC&quot;, einem Bindestrich und einem Code als Differenzierungskonzept."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="false"/>
+  <content value="complete"/>
+  <count value="23"/>
+  <property>
+    <code value="status"/>
+    <uri value="http://hl7.org/fhir/concept-properties"/>
+    <description value="A code that indicates the status of the concept. Values found in this version of the code system are: draft"/>
+    <type value="code"/>
+  </property>
+  <property>
+    <code value="effectiveDate"/>
+    <uri value="http://hl7.org/fhir/concept-properties"/>
+    <description value="The date at which the concept was status was last changed. This is calculated based on the highest of 'creation date', 'expiration date', and 'official release date'"/>
+    <type value="dateTime"/>
+  </property>
+  <concept>
+    <code value="FLN-11"/>
+    <display value="Ungeplante Vorstellung zum gleichen Vorstellungsgrund innerhalb von 28 Tagen"/>
+    <definition value="Hat sich der Patient ungeplant zum gleichen Vorstellungsgrund (Leitsymptom) innerhalb von 28 Tagen wieder vorgestellt?"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-12"/>
+    <display value="Zeit seit letzter Vorstellung zum gleichen Vorstellungsgrund"/>
+    <definition value="Zeitabstand seit letzter Vorstellung zum gleichen Vorstellungsgrund (Leitsymptom) in Stunden oder Tagen"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-13"/>
+    <display value="Direkter Arztkontakt"/>
+    <definition value="Wurde keine Ersteinschätzung durchgeführt, da ein direkter Arztkontakt erfolgt ist?"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-14"/>
+    <display value="Niedrigste GCS-Summe"/>
+    <definition value="Die niedrigste GCS-Summe während der Dokumentation"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-15"/>
+    <display value="Erste Schmerzmessung"/>
+    <definition value="Die niedrigste GCS-Summe während der Dokumentation"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-122"/>
+    <display value="CT-/MR-/DS-Angiographie"/>
+    <definition value="Wurde und wenn wann wurde ein CT-/MR-/DS-Angiographie im Vergleich zur nativen Bildgebung durchgeführt worden?"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-123"/>
+    <display value="Kombination Typen Verlegung und Entlassung"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Kombination der Typ Verlegung und Typ Entlassung für NoKeda"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-124"/>
+    <display value="Zeitpunkt Entscheidung zur Verlegung / Entlassung"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Der Zeitpunkt, zu dem die Entscheidung zur stationären Verlegung oder ambulanten Entlassung festgelegt wurden. "/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-125"/>
+    <display value="Zeitpunkt Patient verlegungs- / entlassungsfähig"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt, zu dem die Behandlung in der Notaufnahme beendet ist und die Befundung/Therapie/deren Dokumentation abgeschlossen wurde. Ab dann wartet der Patient auf ein Bett bzw. auf die Transportgelegenheit in die ambulante Versorgung, unter Umständen bei&#xA;                        weiterer dokumentationswürdigem Monitoring und Therapie. "/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-126"/>
+    <display value="Zeitpunkt Patient verlegt / entlassen nach"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Wann wurde der Patient verlegt oder entlassen?"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-127"/>
+    <display value="Stunde Beginn patientenbezogene Dokumentation"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Volle Stunde, zu der die patientenbezogene Dokumentation begonnen wurde"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-128"/>
+    <display value="Datum Beginn patientenbezogene Dokumentation"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Datum des Beginns der patientenbezogenen Dokumentation"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-129"/>
+    <display value="Zeit zwischen Ankunft und Aufnahme"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Ankunft des Patienten in dem Notfallzentrum und administrativer Aufnahme"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-130"/>
+    <display value="Zeit zwischen Aufnahme und erster Ersteinschätzung"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und erster Ersteinschätzung"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-131"/>
+    <display value="Zeit zwischen Aufnahme und erstem Arztkontakt"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und erstem Arztkontakt"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-132"/>
+    <display value="Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-133"/>
+    <display value="Zeit zwischen Aufnahme und Verlassen des Patienten"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und Verlassen des Patienten"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-134"/>
+    <display value="Zeit bis zum Export"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit [in vollen Stunden] vom Beginn der Vorstellung bis zum Export-Zeitpunkt aus dem Primärsystem; Bei mehr als 28 Tagen (=672 Stunden) Maximalwert angeben."/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-135"/>
+    <display value="Name des EDIS"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Name der lokal verwendeten Software zur primären Datenerfassung (EDIS, emergency department information system); wenn keine ED-Spezialanwendung verwendet wird, das KIS."/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-136"/>
+    <display value="Version des EDIS"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Versionsnummer und/oder Bezeichnung (nach Herstellerangaben) des EDIS (ggf. KIS)"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-137"/>
+    <display value="Zeitpunkt Export aus EDIS"/>
+    <definition value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt wann Datensatz aus dem EDIS an einen weiteren Datennutzer exportiert wurde"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-138"/>
+    <display value="Auslandsreise innerhalb der letzten 12 Monate"/>
+    <definition value="War der Patient innerhalb der letzten 12 Monate außerhalb Deutschlands"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-139"/>
+    <display value="Besuchte Länder"/>
+    <definition value="Besuchte Länder in den letzten 12 Monaten"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+</CodeSystem>

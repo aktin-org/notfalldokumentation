@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-prae-gcs-verbal"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-prae-gcs-verbal</b></p><a name="aktin-cm-prae-gcs-verbal"> </a><a name="hcaktin-cm-prae-gcs-verbal"> </a><p>Mapping from <a href="ValueSet-aktin-vs-beste-verbale-reaktion.html">Beste verbale Reaktion</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href="CodeSystem-aktin-cs-beste-verbale-reaktion.html">Beste verbale Reaktion</a> to<a href="http://terminology.hl7.org/6.5.0/CodeSystem-v3-loinc.html">Logical Observation Identifiers, Names and Codes (LOINC)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>00 (keine)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>LA6557-8 (No verbal response (&gt;2 yrs); no vocal response (&lt;=2 yrs))</td></tr><tr><td>01 (Laute)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>LA6558-6 (Incomprehensible sounds)</td></tr><tr><td>02 (Wörter)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>LA6559-4 (Inappropriate words)</td></tr><tr><td>03 (Koversationsfähig verwirrt)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>LA6560-2 (Confused)</td></tr><tr><td>04 (Koversationsfähig orientiert)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>LA6561-0 (Oriented)</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="CodeSystem-aktin-cs-beste-verbale-reaktion.html">Beste verbale Reaktion</a> to<a href="http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-verbal"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM_prae_gcs_verbal"/>
+  <title value="ConceptMap Präklinik: GCS beste verbale Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „GCS beste verbale Reaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <sourceUri value="http://aktin.org/fhir/ValueSet/aktin-vs-beste-verbale-reaktion"/>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-beste-verbale-reaktion"/>
+    <target value="http://loinc.org"/>
+    <element>
+      <code value="00"/>
+      <display value="keine"/>
+      <target>
+        <code value="LA6557-8"/>
+        <display value="No verbal response (&gt;2 yrs); no vocal response (&lt;=2 yrs)"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="01"/>
+      <display value="Laute"/>
+      <target>
+        <code value="LA6558-6"/>
+        <display value="Incomprehensible sounds"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="02"/>
+      <display value="Wörter"/>
+      <target>
+        <code value="LA6559-4"/>
+        <display value="Inappropriate words"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="03"/>
+      <display value="Koversationsfähig verwirrt"/>
+      <target>
+        <code value="LA6560-2"/>
+        <display value="Confused"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="04"/>
+      <display value="Koversationsfähig orientiert"/>
+      <target>
+        <code value="LA6561-0"/>
+        <display value="Oriented"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-beste-verbale-reaktion"/>
+    <target value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+    <element>
+      <code value="-1"/>
+      <display value="nicht untersucht"/>
+      <target>
+        <code value="not-performed"/>
+        <display value="Not Performed"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="99"/>
+      <display value="nicht beurteilbar"/>
+      <target>
+        <code value="unknown"/>
+        <display value="Unknown"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

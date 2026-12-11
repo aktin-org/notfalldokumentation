@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-fahrzeug-des-verunfallten"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="extensions"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-fahrzeug-des-verunfallten</b></p><a name="aktin-vs-fahrzeug-des-verunfallten"> </a><a name="hcaktin-vs-fahrzeug-des-verunfallten"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablevalueset.html">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p><ul><li>Include these codes as defined in <a href="http://terminology.hl7.org/6.5.0/CodeSystem-icd10.html"><code>http://hl7.org/fhir/sid/icd-10</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td>V09.3</td><td>Pedestrian injured in unspecified traffic accident</td></tr></table></li><li>Include these codes as defined in <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html"><code>http://terminology.hl7.org/CodeSystem/v3-NullFlavor</code></a><span title="Version is explicitly stated to be 4.0.0"> version &#x1F4CD;4.0.0</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html#v3-NullFlavor-OTH">OTH</a></td><td>Andere</td><td>**Description:**The actual value is not a member of the set of permitted data values in the constrained value domain of a variable. (e.g., concept not provided by required code system).<br/><br/>**Usage Notes**: This flavor and its specializations are most commonly used with the CD datatype and its flavors. However, it may apply to \*any\* datatype where the constraints of the type are tighter than can be conveyed. For example, a PQ that is for a true measured amount whose units are not supported in UCUM, a need to convey a REAL when the type has been constrained to INT, etc.<br/><br/>With coded datatypes, this null flavor may only be used if the vocabulary binding has a coding strength of CNE. By definition, all local codes and original text are part of the value set if the coding strength is CWE.</td></tr></table></li><li>Include these codes as defined in <a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href="http://snomed.info/id/71783008">71783008</a></td><td>Automobile, device (physical object)</td></tr><tr><td><a href="http://snomed.info/id/12247004">12247004</a></td><td>Truck, device (physical object)</td></tr><tr><td><a href="http://snomed.info/id/22674006">22674006</a></td><td>Motor bus, device (physical object)</td></tr><tr><td><a href="http://snomed.info/id/90748009">90748009</a></td><td>Motorcycle, device (physical object)</td></tr><tr><td><a href="http://snomed.info/id/303973000">303973000</a></td><td>Agricultural vehicle (physical object)</td></tr><tr><td><a href="http://snomed.info/id/31493009">31493009</a></td><td>Pedal cycle, device (physical object)</td></tr><tr><td><a href="http://snomed.info/id/705415002">705415002</a></td><td>Assistive cycle (physical object)</td></tr><tr><td><a href="http://snomed.info/id/465073007">465073007</a></td><td>Assistive scooter, electric-motor-driven (physical object)</td></tr><tr><td><a href="http://snomed.info/id/38548008">38548008</a></td><td>Streetcar, device (physical object)</td></tr><tr><td><a href="http://snomed.info/id/62193008">62193008</a></td><td>Railway train, device (physical object)</td></tr><tr><td><a href="http://snomed.info/id/21753002">21753002</a></td><td>Aircraft, device (physical object)</td></tr><tr><td><a href="http://snomed.info/id/12561005">12561005</a></td><td>Watercraft, device (physical object)</td></tr></table></li></ul></div>
+  </text>
+  <extension url="http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod">
+    <valuePeriod>
+      <start value="2024-06-26T13:29:30+02:00"/>
+    </valuePeriod>
+  </extension>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-fahrzeug-des-verunfallten"/>
+  <identifier>
+    <use value="official"/>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:1.2.276.0.76.3.1.195.11.8"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="Fahrzeug_des_verunfallten"/>
+  <title value="Fahrzeug des Verunfallten"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-11T21:17:35+00:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Fahrzeug des Verunfallten"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <immutable value="false"/>
+  <copyright value="This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org."/>
+  <compose>
+    <include>
+      <system value="http://hl7.org/fhir/sid/icd-10"/>
+      <concept>
+        <code value="V09.3"/>
+        <display value="Pedestrian injured in unspecified traffic accident"/>
+      </concept>
+    </include>
+    <include>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-NullFlavor"/>
+      <version value="4.0.0"/>
+      <concept>
+        <code value="OTH"/>
+        <display value="Andere"/>
+      </concept>
+    </include>
+    <include>
+      <system value="http://snomed.info/sct"/>
+      <concept>
+        <code value="71783008"/>
+        <display value="Automobile, device (physical object)"/>
+      </concept>
+      <concept>
+        <code value="12247004"/>
+        <display value="Truck, device (physical object)"/>
+      </concept>
+      <concept>
+        <code value="22674006"/>
+        <display value="Motor bus, device (physical object)"/>
+      </concept>
+      <concept>
+        <code value="90748009"/>
+        <display value="Motorcycle, device (physical object)"/>
+      </concept>
+      <concept>
+        <code value="303973000"/>
+        <display value="Agricultural vehicle (physical object)"/>
+      </concept>
+      <concept>
+        <code value="31493009"/>
+        <display value="Pedal cycle, device (physical object)"/>
+      </concept>
+      <concept>
+        <code value="705415002"/>
+        <display value="Assistive cycle (physical object)"/>
+      </concept>
+      <concept>
+        <code value="465073007"/>
+        <display value="Assistive scooter, electric-motor-driven (physical object)"/>
+      </concept>
+      <concept>
+        <code value="38548008"/>
+        <display value="Streetcar, device (physical object)"/>
+      </concept>
+      <concept>
+        <code value="62193008"/>
+        <display value="Railway train, device (physical object)"/>
+      </concept>
+      <concept>
+        <code value="21753002"/>
+        <display value="Aircraft, device (physical object)"/>
+      </concept>
+      <concept>
+        <code value="12561005"/>
+        <display value="Watercraft, device (physical object)"/>
+      </concept>
+    </include>
+  </compose>
+</ValueSet>

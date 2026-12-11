@@ -1,0 +1,105 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente</b></p><a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente\"> </a><a name=\"hcaktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">01<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-01\"> </a></td><td>ambulante Versorgung, keine Klinikbehandlung notwendig</td></tr><tr><td style=\"white-space:nowrap\">02<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-02\"> </a></td><td>primäre Todesfeststellung (ohne CPR durch das dokumentierende RM)</td></tr><tr><td style=\"white-space:nowrap\">03<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-03\"> </a></td><td>Patient im Einsatzverlauf verstorben</td></tr><tr><td style=\"white-space:nowrap\">04<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-04\"> </a></td><td>Patient lehnt Transport ab</td></tr><tr><td style=\"white-space:nowrap\">05<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-05\"> </a></td><td>Hilfeleistung</td></tr><tr><td style=\"white-space:nowrap\">06<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-06\"> </a></td><td>an ambulanten Sektor verwiesen (ÄBD, Hausarzt etc.)</td></tr><tr><td style=\"white-space:nowrap\">07<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-07\"> </a></td><td>Patientenübergabe an Polizei</td></tr><tr><td style=\"white-space:nowrap\">08<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-08\"> </a></td><td>Unterstützung eines anderen Rettungsmittels</td></tr><tr><td style=\"white-space:nowrap\">09<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-09\"> </a></td><td>First Responder</td></tr><tr><td style=\"white-space:nowrap\">10<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-10\"> </a></td><td>Einsatzabbruch aus Wettergründen</td></tr><tr><td style=\"white-space:nowrap\">11<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-11\"> </a></td><td>Ausfall Rettungsmittel (Eigenunfall, technischer Defekt, Personal erkrankt)</td></tr><tr><td style=\"white-space:nowrap\">12<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-12\"> </a></td><td>Rettungsmittel für Transport nicht geeignet</td></tr><tr><td style=\"white-space:nowrap\">13<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-13\"> </a></td><td>Transport durch Dritte (z.B. Angehörige, Taxi)</td></tr><tr><td style=\"white-space:nowrap\">98<a name=\"aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente-98\"> </a></td><td>sonstige</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.9.5.11"
+  }],
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_grund_fuer_einsatz_ohne_transport_trotz_patiente",
+  "title" : "Grund für Einsatz ohne Transport trotz Patientenkontakt",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Kodesystem mit den gültigen Kodes der Werteliste „Grund für Einsatz ohne Transport trotz Patientenkontakt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: KeinTranspMitPat.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI).",
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 14,
+  "concept" : [{
+    "code" : "01",
+    "display" : "ambulante Versorgung, keine Klinikbehandlung notwendig"
+  },
+  {
+    "code" : "02",
+    "display" : "primäre Todesfeststellung (ohne CPR durch das dokumentierende RM)"
+  },
+  {
+    "code" : "03",
+    "display" : "Patient im Einsatzverlauf verstorben"
+  },
+  {
+    "code" : "04",
+    "display" : "Patient lehnt Transport ab"
+  },
+  {
+    "code" : "05",
+    "display" : "Hilfeleistung"
+  },
+  {
+    "code" : "06",
+    "display" : "an ambulanten Sektor verwiesen (ÄBD, Hausarzt etc.)"
+  },
+  {
+    "code" : "07",
+    "display" : "Patientenübergabe an Polizei"
+  },
+  {
+    "code" : "08",
+    "display" : "Unterstützung eines anderen Rettungsmittels"
+  },
+  {
+    "code" : "09",
+    "display" : "First Responder"
+  },
+  {
+    "code" : "10",
+    "display" : "Einsatzabbruch aus Wettergründen"
+  },
+  {
+    "code" : "11",
+    "display" : "Ausfall Rettungsmittel (Eigenunfall, technischer Defekt, Personal erkrankt)"
+  },
+  {
+    "code" : "12",
+    "display" : "Rettungsmittel für Transport nicht geeignet"
+  },
+  {
+    "code" : "13",
+    "display" : "Transport durch Dritte (z.B. Angehörige, Taxi)"
+  },
+  {
+    "code" : "98",
+    "display" : "sonstige"
+  }]
+}

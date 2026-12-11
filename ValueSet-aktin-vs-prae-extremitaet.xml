@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-prae-extremitaet"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-prae-extremitaet</b></p><a name="aktin-vs-prae-extremitaet"> </a><a name="hcaktin-vs-prae-extremitaet"> </a><ul><li>Include these codes as defined in <a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href="http://snomed.info/id/6921000">6921000</a></td><td>Structure of right upper limb</td></tr><tr><td><a href="http://snomed.info/id/80768000">80768000</a></td><td>Structure of left upper limb</td></tr><tr><td><a href="http://snomed.info/id/62175007">62175007</a></td><td>Structure of right lower limb</td></tr><tr><td><a href="http://snomed.info/id/32153003">32153003</a></td><td>Structure of left lower limb</td></tr></table></li></ul></div>
+  </text>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-prae-extremitaet"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_VS_prae_extremitaet"/>
+  <title value="Extremität mit Seitenangabe"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Die vier Extremitäten mit Seitenangabe für die Kraft der Extremitätenbewegung"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="This value set includes content from SNOMED CT, which is copyright © 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement."/>
+  <compose>
+    <include>
+      <system value="http://snomed.info/sct"/>
+      <concept>
+        <code value="6921000"/>
+        <display value="Structure of right upper limb"/>
+      </concept>
+      <concept>
+        <code value="80768000"/>
+        <display value="Structure of left upper limb"/>
+      </concept>
+      <concept>
+        <code value="62175007"/>
+        <display value="Structure of right lower limb"/>
+      </concept>
+      <concept>
+        <code value="32153003"/>
+        <display value="Structure of left lower limb"/>
+      </concept>
+    </include>
+  </compose>
+</ValueSet>

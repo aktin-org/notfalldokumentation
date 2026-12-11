@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-prae-bewusstseinslage"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-prae-bewusstseinslage</b></p><a name="aktin-cm-prae-bewusstseinslage"> </a><a name="hcaktin-cm-prae-bewusstseinslage"> </a><p>Mapping from <a href="ValueSet-aktin-vs-bewusstseinslage.html">Bewusstseinslage</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href="CodeSystem-aktin-cs-bewusstseinslage.html">Bewusstseinslage</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>01 (analgosediert/Narkose)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>17971005 (Sedated)</td><td>SNOMED CT benennt die Sedierung, die Narkose ist nicht eigens ausgedrückt.</td></tr><tr><td>02 (wach)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>248234008 (Mentally alert)</td><td/></tr><tr><td>03 (reagiert auf Ansprache)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>300202002 (Responds to voice)</td><td/></tr><tr><td>04 (reagiert auf Schmerzreiz)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>450847001 (Responds to pain)</td><td/></tr><tr><td>05 (bewusstlos)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>418107008 (Unconscious)</td><td/></tr><tr><td>98 (Sonstige)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>74964007 (Other)</td><td/></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="CodeSystem-aktin-cs-bewusstseinslage.html">Bewusstseinslage</a> to<a href="http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM_prae_bewusstseinslage"/>
+  <title value="ConceptMap Präklinik: Bewusstseinslage (DIVI/MIND 7.1) nach SNOMED CT"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „Bewusstseinslage“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <sourceUri value="http://aktin.org/fhir/ValueSet/aktin-vs-bewusstseinslage"/>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="01"/>
+      <display value="analgosediert/Narkose"/>
+      <target>
+        <code value="17971005"/>
+        <display value="Sedated"/>
+        <equivalence value="inexact"/>
+        <comment value="SNOMED CT benennt die Sedierung, die Narkose ist nicht eigens ausgedrückt."/>
+      </target>
+    </element>
+    <element>
+      <code value="02"/>
+      <display value="wach"/>
+      <target>
+        <code value="248234008"/>
+        <display value="Mentally alert"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="03"/>
+      <display value="reagiert auf Ansprache"/>
+      <target>
+        <code value="300202002"/>
+        <display value="Responds to voice"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="04"/>
+      <display value="reagiert auf Schmerzreiz"/>
+      <target>
+        <code value="450847001"/>
+        <display value="Responds to pain"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="05"/>
+      <display value="bewusstlos"/>
+      <target>
+        <code value="418107008"/>
+        <display value="Unconscious"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="98"/>
+      <display value="Sonstige"/>
+      <target>
+        <code value="74964007"/>
+        <display value="Other"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage"/>
+    <target value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+    <element>
+      <code value="-1"/>
+      <display value="nicht untersucht"/>
+      <target>
+        <code value="not-performed"/>
+        <display value="Not Performed"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="99"/>
+      <display value="nicht beurteilbar"/>
+      <target>
+        <code value="unknown"/>
+        <display value="Unknown"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

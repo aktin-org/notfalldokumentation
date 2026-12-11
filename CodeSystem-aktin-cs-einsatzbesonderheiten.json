@@ -1,0 +1,136 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-einsatzbesonderheiten",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-einsatzbesonderheiten</b></p><a name=\"aktin-cs-einsatzbesonderheiten\"> </a><a name=\"hcaktin-cs-einsatzbesonderheiten\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-einsatzbesonderheiten</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">00<a name=\"aktin-cs-einsatzbesonderheiten-00\"> </a></td><td>keine</td></tr><tr><td style=\"white-space:nowrap\">01<a name=\"aktin-cs-einsatzbesonderheiten-01\"> </a></td><td>nächste geeignete Klink nicht aufnahmebereit</td></tr><tr><td style=\"white-space:nowrap\">02<a name=\"aktin-cs-einsatzbesonderheiten-02\"> </a></td><td>Pat. lehnt indizierte Maßnahmen ab</td></tr><tr><td style=\"white-space:nowrap\">03<a name=\"aktin-cs-einsatzbesonderheiten-03\"> </a></td><td>bewusster Therapieverzicht</td></tr><tr><td style=\"white-space:nowrap\">04<a name=\"aktin-cs-einsatzbesonderheiten-04\"> </a></td><td>indizierte Maßnahme aufgrund Kontraindikation nicht durchgeführt</td></tr><tr><td style=\"white-space:nowrap\">05<a name=\"aktin-cs-einsatzbesonderheiten-05\"> </a></td><td>Infektionstransport (mit Desinfektionsmaßnahmen)</td></tr><tr><td style=\"white-space:nowrap\">06<a name=\"aktin-cs-einsatzbesonderheiten-06\"> </a></td><td>aufwendiger Infektionstransport - über die reguläre Ausstattung hinausgehende Infektionsschutzmaßnahmen/- ausrüstung erforderlich</td></tr><tr><td style=\"white-space:nowrap\">07<a name=\"aktin-cs-einsatzbesonderheiten-07\"> </a></td><td>Schwerlasttransport</td></tr><tr><td style=\"white-space:nowrap\">08<a name=\"aktin-cs-einsatzbesonderheiten-08\"> </a></td><td>Zwangsunterbringung</td></tr><tr><td style=\"white-space:nowrap\">09<a name=\"aktin-cs-einsatzbesonderheiten-09\"> </a></td><td>aufwendige technische Rettung</td></tr><tr><td style=\"white-space:nowrap\">10<a name=\"aktin-cs-einsatzbesonderheiten-10\"> </a></td><td>Einsatz mit LNA/OrgL</td></tr><tr><td style=\"white-space:nowrap\">11<a name=\"aktin-cs-einsatzbesonderheiten-11\"> </a></td><td>mehrere Patienten</td></tr><tr><td style=\"white-space:nowrap\">12<a name=\"aktin-cs-einsatzbesonderheiten-12\"> </a></td><td>MANV</td></tr><tr><td style=\"white-space:nowrap\">13<a name=\"aktin-cs-einsatzbesonderheiten-13\"> </a></td><td>kein Notarzt in angemessener Zeit verfügbar</td></tr><tr><td style=\"white-space:nowrap\">14<a name=\"aktin-cs-einsatzbesonderheiten-14\"> </a></td><td>erschwerter Patientenzugang</td></tr><tr><td style=\"white-space:nowrap\">15<a name=\"aktin-cs-einsatzbesonderheiten-15\"> </a></td><td>verzögerte Patientenübergabe</td></tr><tr><td style=\"white-space:nowrap\">16<a name=\"aktin-cs-einsatzbesonderheiten-16\"> </a></td><td>Gewalt gegen Einsatzkräfte</td></tr><tr><td style=\"white-space:nowrap\">17<a name=\"aktin-cs-einsatzbesonderheiten-17\"> </a></td><td>Wahl der Zielklinik durch Dritte (z.B. HA, Klinikarzt,...)</td></tr><tr><td style=\"white-space:nowrap\">18<a name=\"aktin-cs-einsatzbesonderheiten-18\"> </a></td><td>Wahl der Zielklinik verursacht durch Patientenwunsch</td></tr><tr><td style=\"white-space:nowrap\">19<a name=\"aktin-cs-einsatzbesonderheiten-19\"> </a></td><td>Einsatzabbruch (dieses Einsatzes) wegen Folgeeinsatz</td></tr><tr><td style=\"white-space:nowrap\">20<a name=\"aktin-cs-einsatzbesonderheiten-20\"> </a></td><td>dieser Einsatz ist ein Folgeeinsatz</td></tr><tr><td style=\"white-space:nowrap\">98<a name=\"aktin-cs-einsatzbesonderheiten-98\"> </a></td><td>Sonstige</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-einsatzbesonderheiten",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.9.5.91"
+  }],
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_einsatzbesonderheiten",
+  "title" : "Einsatzbesonderheiten",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Kodesystem mit den gültigen Kodes der Werteliste „Einsatzbesonderheiten“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Einsatzbesonderheiten.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI).",
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 22,
+  "concept" : [{
+    "code" : "00",
+    "display" : "keine"
+  },
+  {
+    "code" : "01",
+    "display" : "nächste geeignete Klink nicht aufnahmebereit"
+  },
+  {
+    "code" : "02",
+    "display" : "Pat. lehnt indizierte Maßnahmen ab"
+  },
+  {
+    "code" : "03",
+    "display" : "bewusster Therapieverzicht"
+  },
+  {
+    "code" : "04",
+    "display" : "indizierte Maßnahme aufgrund Kontraindikation nicht durchgeführt"
+  },
+  {
+    "code" : "05",
+    "display" : "Infektionstransport (mit Desinfektionsmaßnahmen)"
+  },
+  {
+    "code" : "06",
+    "display" : "aufwendiger Infektionstransport - über die reguläre Ausstattung hinausgehende Infektionsschutzmaßnahmen/- ausrüstung erforderlich"
+  },
+  {
+    "code" : "07",
+    "display" : "Schwerlasttransport"
+  },
+  {
+    "code" : "08",
+    "display" : "Zwangsunterbringung"
+  },
+  {
+    "code" : "09",
+    "display" : "aufwendige technische Rettung"
+  },
+  {
+    "code" : "10",
+    "display" : "Einsatz mit LNA/OrgL"
+  },
+  {
+    "code" : "11",
+    "display" : "mehrere Patienten"
+  },
+  {
+    "code" : "12",
+    "display" : "MANV"
+  },
+  {
+    "code" : "13",
+    "display" : "kein Notarzt in angemessener Zeit verfügbar"
+  },
+  {
+    "code" : "14",
+    "display" : "erschwerter Patientenzugang"
+  },
+  {
+    "code" : "15",
+    "display" : "verzögerte Patientenübergabe"
+  },
+  {
+    "code" : "16",
+    "display" : "Gewalt gegen Einsatzkräfte"
+  },
+  {
+    "code" : "17",
+    "display" : "Wahl der Zielklinik durch Dritte (z.B. HA, Klinikarzt,...)"
+  },
+  {
+    "code" : "18",
+    "display" : "Wahl der Zielklinik verursacht durch Patientenwunsch"
+  },
+  {
+    "code" : "19",
+    "display" : "Einsatzabbruch (dieses Einsatzes) wegen Folgeeinsatz"
+  },
+  {
+    "code" : "20",
+    "display" : "dieser Einsatz ist ein Folgeeinsatz"
+  },
+  {
+    "code" : "98",
+    "display" : "Sonstige"
+  }]
+}

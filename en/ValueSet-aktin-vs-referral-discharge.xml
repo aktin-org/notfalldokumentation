@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-referral-discharge"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-referral-discharge</b></p><a name="aktin-vs-referral-discharge"> </a><a name="hcaktin-vs-referral-discharge"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablevalueset.html">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p><ul><li>Import all the codes that are contained in <a href="ValueSet-aktin-vs-referral-actions.html">Typ Verlegung</a></li><li>Import all the codes that are contained in <a href="ValueSet-aktin-vs-discharge-disposition.html">Typ Entlassung</a></li></ul></div>
+  </text>
+  <extension url="http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod">
+    <valuePeriod>
+      <start value="2025-07-31T12:23:01+02:00"/>
+    </valuePeriod>
+  </extension>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-referral-discharge"/>
+  <identifier>
+    <use value="official"/>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:1.2.276.0.76.3.1.195.5.11.30"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="TypVerlegungEntlassungKombi"/>
+  <title value="Typ Verlegung Entlassung Kombi"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2025-07-31T12:23:59+02:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Typ Verlegung Entlassung Kombi aus den beiden Value Sets"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <immutable value="false"/>
+  <compose>
+    <include>
+      <valueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-referral-actions"/>
+    </include>
+    <include>
+      <valueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-discharge-disposition"/>
+    </include>
+  </compose>
+</ValueSet>

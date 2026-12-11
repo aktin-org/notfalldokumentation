@@ -1,0 +1,112 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-untersuchungsregion",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-untersuchungsregion</b></p><a name=\"aktin-cs-untersuchungsregion\"> </a><a name=\"hcaktin-cs-untersuchungsregion\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">abdomen<a name=\"aktin-cs-untersuchungsregion-abdomen\"> </a></td><td>Abdomen</td></tr><tr><td style=\"white-space:nowrap\">knochen<a name=\"aktin-cs-untersuchungsregion-knochen\"> </a></td><td>Knochen</td></tr><tr><td style=\"white-space:nowrap\">brust<a name=\"aktin-cs-untersuchungsregion-brust\"> </a></td><td>Brust</td></tr><tr><td style=\"white-space:nowrap\">hws<a name=\"aktin-cs-untersuchungsregion-hws\"> </a></td><td>Halswirbelsäule</td></tr><tr><td style=\"white-space:nowrap\">thorax<a name=\"aktin-cs-untersuchungsregion-thorax\"> </a></td><td>Thorax</td></tr><tr><td style=\"white-space:nowrap\">gesicht<a name=\"aktin-cs-untersuchungsregion-gesicht\"> </a></td><td>Gesicht</td></tr><tr><td style=\"white-space:nowrap\">kopf<a name=\"aktin-cs-untersuchungsregion-kopf\"> </a></td><td>Kopf</td></tr><tr><td style=\"white-space:nowrap\">obere-extremitaet<a name=\"aktin-cs-untersuchungsregion-obere-extremitaet\"> </a></td><td>Obere Extremität</td></tr><tr><td style=\"white-space:nowrap\">untere-extremitaet<a name=\"aktin-cs-untersuchungsregion-untere-extremitaet\"> </a></td><td>Untere Extremität</td></tr><tr><td style=\"white-space:nowrap\">lws<a name=\"aktin-cs-untersuchungsregion-lws\"> </a></td><td>Lumbale Wirbelsäule</td></tr><tr><td style=\"white-space:nowrap\">hals<a name=\"aktin-cs-untersuchungsregion-hals\"> </a></td><td>Hals</td></tr><tr><td style=\"white-space:nowrap\">becken<a name=\"aktin-cs-untersuchungsregion-becken\"> </a></td><td>Becken</td></tr><tr><td style=\"white-space:nowrap\">wirbelsaeule<a name=\"aktin-cs-untersuchungsregion-wirbelsaeule\"> </a></td><td>Wirbelsäule</td></tr><tr><td style=\"white-space:nowrap\">bws<a name=\"aktin-cs-untersuchungsregion-bws\"> </a></td><td>Thorakale Wirbelsäule</td></tr><tr><td style=\"white-space:nowrap\">thorakolumbale-ws<a name=\"aktin-cs-untersuchungsregion-thorakolumbale-ws\"> </a></td><td>Thorakolumbale Wirbelsäule</td></tr><tr><td style=\"white-space:nowrap\">ganze-ws<a name=\"aktin-cs-untersuchungsregion-ganze-ws\"> </a></td><td>Gesamte Wirbelsäule</td></tr><tr><td style=\"white-space:nowrap\">ganzkoerper<a name=\"aktin-cs-untersuchungsregion-ganzkoerper\"> </a></td><td>Ganzkörper</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_untersuchungsregion",
+  "title" : "Untersuchungsregion Bildgebung (AKTIN, Entwurf)",
+  "status" : "draft",
+  "experimental" : true,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Vorläufige Codes für die Untersuchungsregion der bildgebenden Diagnostik (Datenelemente 20726 und 20729). Die Konzeptlisten haben in ART-DECOR noch keine Codes.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 17,
+  "concept" : [{
+    "code" : "abdomen",
+    "display" : "Abdomen"
+  },
+  {
+    "code" : "knochen",
+    "display" : "Knochen"
+  },
+  {
+    "code" : "brust",
+    "display" : "Brust"
+  },
+  {
+    "code" : "hws",
+    "display" : "Halswirbelsäule"
+  },
+  {
+    "code" : "thorax",
+    "display" : "Thorax"
+  },
+  {
+    "code" : "gesicht",
+    "display" : "Gesicht"
+  },
+  {
+    "code" : "kopf",
+    "display" : "Kopf"
+  },
+  {
+    "code" : "obere-extremitaet",
+    "display" : "Obere Extremität"
+  },
+  {
+    "code" : "untere-extremitaet",
+    "display" : "Untere Extremität"
+  },
+  {
+    "code" : "lws",
+    "display" : "Lumbale Wirbelsäule"
+  },
+  {
+    "code" : "hals",
+    "display" : "Hals"
+  },
+  {
+    "code" : "becken",
+    "display" : "Becken"
+  },
+  {
+    "code" : "wirbelsaeule",
+    "display" : "Wirbelsäule"
+  },
+  {
+    "code" : "bws",
+    "display" : "Thorakale Wirbelsäule"
+  },
+  {
+    "code" : "thorakolumbale-ws",
+    "display" : "Thorakolumbale Wirbelsäule"
+  },
+  {
+    "code" : "ganze-ws",
+    "display" : "Gesamte Wirbelsäule"
+  },
+  {
+    "code" : "ganzkoerper",
+    "display" : "Ganzkörper"
+  }]
+}

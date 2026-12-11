@@ -1,0 +1,578 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+    <title>Notaufnahme - AKTIN Notfalldokumentation v2.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link rel="stylesheet" href="fhir.css"/>
+
+    <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap-fhir.css"/>
+
+    <!-- Project extras -->
+    <link rel="stylesheet" href="assets/css/pygments-manni.css"/>
+    <link rel="stylesheet" href="assets/css/jquery-ui.css"/>
+  	<link rel="stylesheet" href="assets/css/prism.css"/>
+    <link rel="stylesheet" href="assets/css/liquid.css"/>
+    <link rel="stylesheet" href="assets/css/project.css"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link rel="stylesheet" href="assets/css/artdecor.css"/>
+<link rel="stylesheet" href="assets/css/decor.css"/>
+
+    <script src="fhir-table-scripts.js" type="text/javascript"> </script>
+    <script src="fhir-publisher-scripts.js" type="text/javascript"> </script>
+    <script src="assets/js/direction-management.js" type="text/javascript"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- [if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif] -->
+
+    <!-- Favicons -->
+    <link sizes="144x144" rel="fhir-logo" href="assets/ico/icon-fhir-144.png"/>
+    <link sizes="114x114" rel="fhir-logo" href="assets/ico/icon-fhir-114.png"/>
+    <link sizes="72x72" rel="fhir-logo" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script src="assets/js/prism.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-fhirpath.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-cql.js" type="text/javascript"></script>
+    <script src="assets/js/mermaid-init.js" type="text/javascript"></script>
+    <style type="text/css">h2{--heading-prefix:"5"}
+    h3,h4,h5,h6{--heading-prefix:"5"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <a no-external="true" id="project-logo" href="http://aktin.org"><img src="assets/images/aktin-hl7-artdecor-logo.png" alt="AKTIN.org" height="60"/> </a>
+        </div>
+
+        <div id="family-nav">
+          <a no-external="true" id="family-logo" href="http://hl7.org/fhir"><img src="assets/images/fhir-logo-www.png" alt="AKTIN.org" height="60"/> </a>
+        </div>
+        <!-- <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div> -->      
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">AKTIN Notfalldokumentation</span>
+            <br/>
+            <span style="display:inline-block;">2.0.0 - ci-build
+
+
+
+  <img src="../assets/images/deu.svg" alt="Germany flag" title="Germany" height="16"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!-- status-bar -->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" data-toggle="collapse" type="button" class="navbar-toggle">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a href="http://hl7.org/fhir/R4/index.html" class="navbar-brand hidden">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml -->
+
+<ul class="nav navbar-nav">
+  <li>
+    <a href="index.html">Startseite</a>
+  </li>
+  <li>
+    <a href="introduction.html">Einführung</a>
+  </li>
+  <li>
+    <a href="technicalbackground.html">Technischer Hintergrund</a>
+  </li>
+  <li>
+    <a href="scenarios.html">Datenmodelle / Szenarien</a>
+  </li>
+  <li>
+    <a href="emergencydepartment.html">Notaufnahme</a>
+  </li>
+  <li>
+    <a href="prehospital.html">Präklinik</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Technische Artefakte
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profile / Beispiele</a>
+      </li>
+      <li>
+        <a href="fmlmodules.html">FHIR Mapping Language Module</a>
+      </li>
+      <li>
+        <a href="registrymessages.html">Registermeldungen</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminologien</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!-- status-bar -->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href="toc.html"><b>Table of Contents</b></a></li><li><b>Notaufnahme</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!-- ReleaseHeader --><p id="publish-box">AKTIN Notfalldokumentation - Local Development build (v2.0.0) built by the FHIR (HL7&reg; FHIR&reg; Standard) Build Tools. See the <a href="http://aktin.org/fhir/history.html">Directory of published versions</a></p><!-- EndReleaseHeader -->
+  <h2>Notaufnahme</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown. -->
+</div>
+<h3 id="notaufnahme-hintergrund-und-umsetzung">Notaufnahme: Hintergrund und Umsetzung</h3>
+
+<p>Diese Seite fasst zusammen, was der Leitfaden zur Dokumentation in der Notaufnahme sagt: die Herkunft des Datensatzes, den Stand der Implementierungen, den Weg von den CDA-Leitfäden zu FHIR und die Transaktion des Szenarios. Die Datenelemente der Transaktion stehen auf der Seite <a href="scenarios.html#notaufnahme">Datenmodelle und Szenarien</a>. Das zweite Szenario des Leitfadens beschreibt die Seite <a href="prehospital.html">Präklinische Notfalldokumentation</a>.</p>
+
+<h4 id="der-datensatz-notaufnahme-und-seine-geschichte">Der Datensatz Notaufnahme und seine Geschichte</h4>
+
+<p>Der Datensatz <strong>Notaufnahme</strong> mit seinen abgeleiteten Szenarios hat eine lange Geschichte. Als Papierbögen wurde der Kerndatensatz mit den Modulen Basis, Überwachung, Konsil und Trauma entworfen und 2010 durch das Präsidium der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI) konsentiert.</p>
+
+<p>Im bereits erwähnten AKTIN-Projekt wurden ab 2013 <em>digitale Dokumentationsmodule</em> für das Nationale Notaufnahmeregister entwickelt.</p>
+
+<p>Neben dem <strong>Datensatz</strong> für das Basismodul und das Traumamodul wurden auch <strong>semantische Annotationen</strong> vorgenommen. Die semantische Kodierung erfolgte mit LOINC, ICD10, OPS etc. sowie proprietären Codes. Während der Laufzeit des Projekts konnte die Eignung von SNOMED CT mit einer "Forschungslizenz" evaluiert werden. Da bis zum Ende des Projekts aber noch keine Mitgliedschaft Deutschlands bei SNOMED International bestand, mussten die SNOMED CT Codes zunächst wieder "auf Eis" gelegt und durch andere Codes ersetzt werden.</p>
+
+<p>Seinerzeit wurden schließlich <strong>Leitfäden auf der Basis der HL7 Clinical Document Architecture Release 2 (CDA)</strong> definiert, abgestimmt und veröffentlicht. Der entwickelte HL7-CDA Implementierungsleitfaden für das Basismodul wurde in einem öffentlichen Abstimmungsverfahren im Interoperabilitätsforum positiv bewertet und erstmals im November 2015 veröffentlicht. Im Mai 2017 wurde auch das HL7-CDA des Traumamodul im Abstimmungsverfahren positiv bewertet und veröffentlicht.</p>
+
+<div style="clear:both;"></div>
+<p><img src="Aktinhistory.png" alt="Bisherige Datensätze, Szenarien und Leitfäden (Basis der HL7 Clinical Document Architecture CDA)" style="width:70%" class="figure-img img-responsive img-rounded center-block"/></p>
+<p><i><strong>Abbildung: </strong>Bisherige Datensätze, Szenarien und Leitfäden (Basis der HL7 Clinical Document Architecture CDA)</i></p>
+<div style="clear:both;"></div>
+
+<h4 id="heutige-implementierungen-und-infrastrukturen">Heutige Implementierungen und Infrastrukturen</h4>
+
+<p>Die Spezifikationen sind mittlerweile in 102 universitären und nicht-universitären Notaufnahmen implementiert, die an die AKTIN-Infrastruktur angeschlossen sind. 75 von ihnen stellen Daten für Forschungszwecke zur Verfügung. Mit Ausnahme von Brandenburg, Hamburg und Bremen sind Kliniken aus allen Bundesländern im AKTIN-Notaufnahmeregister vertreten. Der Anschluss weiterer Kliniken ist geplant (<a href="https://www.netzwerk-universitaetsmedizin.de/forschung/aktin/notaufnahmen/wer-ist-schon-dabei">Netzwerk Universitätsmedizin: Wer ist schon dabei?</a>, abgerufen am 11.12.2026).</p>
+
+<div style="clear:both;"></div>
+<p><img src="Aktinkarte.png" alt="Übersicht über die an AKTIN angeschlossenen universitären und nicht-universitären Notaufnahmen im gesamten Bundesgebiet" style="width:50%" class="figure-img img-responsive img-rounded center-block"/></p>
+<p><i><strong>Abbildung: </strong>Übersicht über die an AKTIN angeschlossenen universitären und nicht-universitären Notaufnahmen im gesamten Bundesgebiet</i></p>
+<div style="clear:both;"></div>
+
+<blockquote>
+  <p><strong>Auszug aus "Betrieb einer AKTIN-Infrastruktur und des Notaufnahmeregisters" AKTIN@NUM</strong></p>
+
+  <p>In der AKTIN-Infrastruktur werden Daten aus den jeweiligen Dokumentationssystemen über eine standardisierte Schnittstelle (HL7 CDA) kontinuierlich an ein lokales Data-Warehouse (DWH) übertragen. Im DWH gespeichert, stehen die Daten für die verschiedenen Anwendungen zur Verfügung und bleiben dabei primär im Verantwortungsbereich und unter der Kontrolle der jeweiligen Einrichtung. Anfragen zu spezifischen Forschungsfragen werden den DWHs über einen Broker zur Verfügung gestellt. Gibt die Einrichtung ihre Daten für eine spezifische Anfrage frei, werden diese in einem Aggregator gesammelt erfasst und im Trusted Research Environment aufgearbeitet.“</p>
+
+  <p>– aus <a href="https://www.netzwerk-universitaetsmedizin.de/projekte/aktinnum">AKTIN@NUM</a> – Betrieb einer AKTIN-Infrastruktur und des Notaufnahmeregisters.</p>
+</blockquote>
+
+<p>Die resultierenden Routinedaten dienen der Qualitätssicherung, Public Health Surveillance und Versorgungsforschung in der Akut- und Notfallmedizin, Echtzeitforschung mit dem AKTIN-Register, für Pandemieradar und Notaufnahmeberichte, um nur einige Aspekte zu nennen. Schließlich kann auch die Gesundheitspolitik Nutzen für eine moderne und bedarfsgerechte Krankenhausversorgung daraus ziehen.</p>
+
+<p>Mittlerweile stellt AKTIN@NUM eine Infrastruktur für Echtzeitforschung und Überwachung im Gesundheitswesen dar, speziell in der Notfall- und Akutmedizin. Die Entwicklung und Pflege von Dokumentations- und Interoperabilitätsstandards im Bereich der Akut- und Notfallmedizin sowie eine technische und organisatorische Plattform auf Basis dieser Standards wird weiter vorangetrieben.</p>
+
+<p>Weitere Informationen zur Forschungsinfrastruktur AKTIN@NUM, zur Umsetzung und dem Projekt-Setup sowie den resultierenden Mehrwerten finden sich auf den Seiten des Netzwerks Universitätsmedizin.</p>
+
+<p>Näheres findet sich auch auf den Webseiten des AKTIN e. V., insbesondere die bisherige Umsetzung und der bei Sektion Notfalldokumentation der DIVI.</p>
+
+<h4 id="weiterentwicklungen">Weiterentwicklungen</h4>
+
+<p>Die Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI) hat in vergangenen Jahren den zugrundeliegende Datensatz konsolidiert und mit dem Datensatz für Notaufnahme-Dokumentationssysteme Stand November 2019 eine weitere Version als <strong>Notaufnahmeprotokoll V2020</strong> veröffentlicht, die weitere Aspekte der Notfallversorgung definitorisch aufgenommen hat.</p>
+
+<p>Die neue <strong>Notfalldokumentation 2025</strong> der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin (DIVI) e.V. und des Aktionsbündnis Informations- und Kommunikations-Technologie in Intensiv- und Notfallmedizin (AKTIN) e. V. beschreibt die Notfallaufnahme einschließlich Weiterbehandlung beziehungsweise Verbleib der Patientinnen und Patienten. Den präklinischen Bereich enthält sie noch nicht. Er ist im harmonisierten Datensatz DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 beschrieben, siehe <a href="prehospital.html">Präklinische Notfalldokumentation</a>. Beide Datensätze werden vorerst getrennt geführt. Mit der Fortschreibung zur <strong>Notfalldokumentation 2030</strong> wird der präklinische Bereich aufgenommen, sodass ein umfassender Datensatz für Notfallbehandlungen entsteht. Dieser Leitfaden behandelt beide Bereiche schon jetzt so, als stammten sie aus einem einzigen Datensatz. Bis 2030 sind weitere fachinhaltliche Konsolidierungen geplant.</p>
+
+<p>Als ersten wichtigen Schritt, die Notfalldokumentation 2025 in der Fläche zum Einsatz zu bringen, ist die Bereitstellung der Interoperabilitätsstandards für Datenformate mit den zugehörigen Terminologien</p>
+
+<ul>
+  <li>für das <strong>Szenario Notaufnahmeregister</strong> als <strong>Episodenzusammenfassung Notaufnahme</strong> als FHIR Document Bundle sowie</li>
+  <li>die aus dem <em>Szenario Notaufnahmeregister</em> als <strong>Szenario Nokeda</strong> abgeleitete <strong>Registermeldung Nokeda</strong> für das RKI als Questionnaire/QuestionnaireResponse sowie</li>
+  <li>eine ebenfalls aus dem <em>Szenario Notaufnahmeregister</em> abgeleitete Questionnaire/QuestionnaireResponse zur <strong>Ersteinschätzung</strong>, die zunächst eher eine lehrenden Character hat.</li>
+</ul>
+
+<p>Es ist geplant, dass die Episodenzusammenfassung Notaufnahme erweitert wird und in den kommenden Monaten und Jahren weitere Registermeldungen folgen.</p>
+
+<h4 id="vom-cda-leitfaden-zu-den-fhir-definitionen">Vom CDA-Leitfaden zu den FHIR-Definitionen</h4>
+
+<p>Bereits Anfang des Jahres 2024 wurde ein Kommentierungsverfahren zum <strong>Szenario Notaufnahmeregister</strong> mit den erweiterten Datensatzdefinitionen durchgeführt, welches vor allem von den fachlich-inhaltlichen Expertinnen und Experten begleitet wurde.</p>
+
+<p>Seit August 2024 liegt nun die <strong>technische Umsetzung mit Datenformaten und Terminologien</strong> mit folgender Sammlungen von Artefakten vor:</p>
+
+<ul>
+  <li>das Update des Implementierungsleitfadens der Spezifikation für das <strong>Notaufnahmeregister 2025 CDA</strong> <strong>Episodenzusammenfassung Notaufnahmeregister</strong> auf der Basis der Clinical Document Architecure (CDA) als natürliche Fortschreibung der bestehenden CDA-Implementierungen für den vereinfachten Übergang zur ergänzten Spezifikation,</li>
+  <li>die zugehörigen Updates zu den zu verwendeten <strong>Terminologien</strong> (Value Sets, Code Systeme) zum Einsatz für Implementierungen des Notaufnahmeregisters 2025.</li>
+</ul>
+
+<p>Mit dem hier vorgelegten <strong>FHIR-Implementierungsleitfaden</strong> wird eine Sammlung der Fast Healthcare Interoperability Resources <strong>FHIR-Profile</strong> für das Notaufnahmeregister zur Kommentierung bereitgestellt. Diese Profile sind nun in eine erste umfassende Version des FHIR Implementierungsleitfaden eingebunden, können für neue Implementierungen genutzt werden und stellen die Migration in die FHIR-Welt dar.</p>
+
+<div style="clear:both;"></div>
+<p><img src="CDA-Dokument-Aufbau.png" alt="Aufbau des CDA-Dokuments und Sektionen der Transitionsversion" style="width:80%" class="figure-img img-responsive img-rounded center-block"/></p>
+<p><i><strong>Abbildung: </strong>Aufbau des CDA-Dokuments und Sektionen der Transitionsversion</i></p>
+<div style="clear:both;"></div>
+
+<div style="clear:both;"></div>
+<p><img src="Transitionsversion-CDA-Generationen.png" alt="Die Transitionsversion verbindet Sektionen aus CDA Basis 2017 mit Ergänzungen aus der Episodenzusammenfassung" style="width:80%" class="figure-img img-responsive img-rounded center-block"/></p>
+<p><i><strong>Abbildung: </strong>Die Transitionsversion verbindet Sektionen aus CDA Basis 2017 mit Ergänzungen aus der Episodenzusammenfassung</i></p>
+<div style="clear:both;"></div>
+
+<h4 id="episodenzusammenfassung-statt-registermeldung">Episodenzusammenfassung statt Registermeldung</h4>
+
+<p>Der <a href="technicalbackground.html#registermeldung-vs-episodenzusammenfassung">Technische Hintergrund</a> unterscheidet die klassische Registermeldung von der Zusammenfassung einer Versorgungsepisode. Für das Notaufnahmeregister gilt:</p>
+
+<p>Tatsächlich kommt im Fall des hier fokussierten Szenarios "Notaufnahmeregister" wegen des bereits erwähnten Konzepts, dass die Informationen so wie in der Versorgung entstanden in einem lokalen Data Warehouse (DWH) abgespeichert und zu gegebener Zeit lokal ausgewertet werden, eher einer <strong>Zusammenfassung einer Versorgungsepisode</strong> gleich, wie beispielsweise eine <em>Arztbrief</em> oder ein <em>Entlassbrief</em>. Daher zielen die Leitfäden für das Notaufnahmeregister auf eine <strong>Episodenzusammenfassung</strong> für das Notaufnahmeregister ab.</p>
+
+<p><a name="hdr"></a></p>
+<h4 id="verhältnis-zum-hospital-discharge-report-von-hl7-europe">Verhältnis zum Hospital Discharge Report von HL7 Europe</h4>
+
+<p>Die Episodenzusammenfassung kommt einem Entlassbrief gleich. HL7 Europe erarbeitet mit dem <a href="https://build.fhir.org/ig/hl7-eu/hdr/">Hospital Discharge Report (HDR)</a> einen Leitfaden für Entlassberichte im europäischen Rahmen. Er beruht auf den logischen Modellen von Xt-EHR und soll eine Grundlage des European EHR Exchange Format für Entlassberichte nach der EHDS-Verordnung bilden. Der HDR liegt als Version 1.0.0 mit dem Status „trial-use“ vor und wird weiter fortgeschrieben. Die folgende Einordnung bezieht sich auf den Stand vom Oktober 2026.</p>
+
+<p><strong>Gemeinsamkeiten.</strong> Beide Spezifikationen beschreiben ein FHIR-Dokument auf der Grundlage von FHIR R4: ein Bundle, dessen erste Ressource eine Composition ist. Beide verlangen genau eine Patientin oder einen Patienten und genau einen Aufenthalt, und beide gliedern den Inhalt in Abschnitte mit LOINC-Codes. Sechs Abschnitte tragen in beiden Spezifikationen denselben Code.</p>
+
+<p><strong>Unterschiede.</strong> Die Episodenzusammenfassung ist kein abgeleitetes Profil des HDR, sondern ein spezieller Entlassbrief für die Notaufnahme.</p>
+
+<ul>
+  <li>Der Dokumenttyp ist verschieden: LOINC 97663-9 (Emergency department Discharge summary) gegenüber LOINC 34105-7 (Hospital Discharge summary). Das ist gewollt und kennzeichnet den speziellen Entlassbrief.</li>
+  <li>Der HDR verlangt einen der Abschnitte „Discharge summary“ (18842-5) oder „Hospital course“ (8648-8). Die Episodenzusammenfassung kennt keinen der beiden.</li>
+  <li>Die Einträge des HDR verweisen auf die europäischen Basisprofile von HL7 Europe. Die Profile dieses Leitfadens sind dagegen von ISiK abgeleitet und nicht von den europäischen Basisprofilen. Nach Aussage der gematik werden perspektivisch alle ISiK-Profile an die europäischen Profile angeglichen. Damit nähern sich auch die Profile dieses Leitfadens den europäischen Profilen an.</li>
+  <li>Der HDR richtet sich auf die Entlassung aus dem Krankenhaus. Abschnitte für Zuweisung, Transportmittel und Ersteinschätzung, die für die Notaufnahme kennzeichnend sind, gibt es dort nicht. Das steht einer Überführung nicht entgegen: Die Abschnitte des HDR sind offen geschnitten, weitere Abschnitte sind also erlaubt.</li>
+</ul>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Abschnitt der Episodenzusammenfassung</th>
+      <th>LOINC</th>
+      <th>Entsprechung im HDR</th>
+      <th>LOINC</th>
+      <th>Verhältnis</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vitalparameter und Scores</td>
+      <td>8716-3</td>
+      <td>Vital signs</td>
+      <td>8716-3</td>
+      <td>gleicher Code</td>
+    </tr>
+    <tr>
+      <td>Allergien</td>
+      <td>48765-2</td>
+      <td>Allergies and intolerances</td>
+      <td>48765-2</td>
+      <td>gleicher Code</td>
+    </tr>
+    <tr>
+      <td>Tetanusschutz</td>
+      <td>11369-6</td>
+      <td>Immunizations</td>
+      <td>11369-6</td>
+      <td>gleicher Code, enger gefasst</td>
+    </tr>
+    <tr>
+      <td>Diagnostik</td>
+      <td>30954-2</td>
+      <td>Significant medical test results</td>
+      <td>30954-2</td>
+      <td>gleicher Code</td>
+    </tr>
+    <tr>
+      <td>Weiteres Procedere</td>
+      <td>18776-5</td>
+      <td>Plan of care</td>
+      <td>18776-5</td>
+      <td>gleicher Code</td>
+    </tr>
+    <tr>
+      <td>Medikamentöse Therapie</td>
+      <td>87232-5</td>
+      <td>Pharmacotherapy</td>
+      <td>87232-5</td>
+      <td>gleicher Code, ab Version 2.0.0</td>
+    </tr>
+    <tr>
+      <td>Abschlussdiagnosen</td>
+      <td>11300-1</td>
+      <td>Diagnostic summary</td>
+      <td>11535-2</td>
+      <td>inhaltlich entsprechend, anderer Code</td>
+    </tr>
+    <tr>
+      <td>Prozeduren und Maßnahmen</td>
+      <td>29554-3</td>
+      <td>Significant procedures</td>
+      <td>10185-7</td>
+      <td>inhaltlich entsprechend, anderer Code</td>
+    </tr>
+    <tr>
+      <td>Notfallanamnese</td>
+      <td>10164-2</td>
+      <td>Hospital admission evaluation, Patient health history</td>
+      <td>67851-6, 11329-0</td>
+      <td>teilweise entsprechend</td>
+    </tr>
+    <tr>
+      <td>Verlegung und Entlassung</td>
+      <td>67661-9</td>
+      <td>Discharge details</td>
+      <td>8650-4</td>
+      <td>teilweise entsprechend</td>
+    </tr>
+    <tr>
+      <td>Schwangerschaft</td>
+      <td>10162-6</td>
+      <td>keine eigene Entsprechung</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>Zuweisung</td>
+      <td>11293-8</td>
+      <td>keine</td>
+      <td>&nbsp;</td>
+      <td>nur Notaufnahme</td>
+    </tr>
+    <tr>
+      <td>Transportmittel</td>
+      <td>11459-5</td>
+      <td>keine</td>
+      <td>&nbsp;</td>
+      <td>nur Notaufnahme</td>
+    </tr>
+    <tr>
+      <td>Ersteinschätzung</td>
+      <td>11283-9</td>
+      <td>keine</td>
+      <td>&nbsp;</td>
+      <td>nur Notaufnahme</td>
+    </tr>
+    <tr>
+      <td>Addendum</td>
+      <td>55107-7</td>
+      <td>keine</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Nur der HDR kennt eigene Abschnitte für Warnhinweise, den funktionellen Status, körperliche Befunde, Medizinprodukte und Implantate, die Problemliste, die Entlassmedikation, die Synthese und Anhänge. Die modifizierte Rankin-Skala, im HDR ein Fall für den funktionellen Status, steht in der Episodenzusammenfassung bei den Vitalparametern und Scores.</p>
+
+<p><strong>Abschnittscodes.</strong> Für den Abschnitt „Medikamentöse Therapie“ übernimmt die Episodenzusammenfassung ab Version 2.0.0 den Code des HDR: 87232-5 (Medication administration.brief) statt bisher 29549-3 (Medication administered Narrative). Das ist eine Änderung gegenüber der Version 1.0.0. Implementierungen, die diesen Abschnitt bereits erzeugen oder auswerten, müssen den Code anpassen.</p>
+
+<p>Zwei Abschnitte behalten bewusst ihren eigenen Code.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Abschnitt</th>
+      <th>Code der Episodenzusammenfassung</th>
+      <th>Code im HDR</th>
+      <th>Begründung</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Abschlussdiagnosen</td>
+      <td>11300-1 (ED diagnosis)</td>
+      <td>11535-2 (Diagnostic summary)</td>
+      <td>Der eigene Code benennt die Diagnose der Notaufnahme und ist damit genauer als der HDR-Code, der für die Diagnosen bei Entlassung aus dem Krankenhaus steht.</td>
+    </tr>
+    <tr>
+      <td>Prozeduren und Maßnahmen</td>
+      <td>29554-3 (Procedure Narrative)</td>
+      <td>10185-7 (Hospital discharge procedures Narrative)</td>
+      <td>Der HDR-Code bezieht sich dem Wortlaut nach auf die Entlassung aus dem Krankenhaus und passt nicht zu einer ambulanten Episode in der Notaufnahme. Der eigene Code benennt Prozeduren ohne diesen Bezug und bleibt gegenüber der Version 1.0.0 unverändert.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Beide Abschnitte sind im HDR nicht verpflichtend (Kardinalität 0..1), und die Abschnitte des HDR sind offen geschnitten. Die abweichenden Codes stehen einer Überführung deshalb nicht entgegen. In einem HDR gelten die beiden Abschnitte allerdings als zusätzliche Abschnitte und nicht als „Diagnostic summary“ beziehungsweise „Significant procedures“. Ein System, das Diagnosen oder Prozeduren nur unter dem HDR-Code sucht, findet sie dort nicht.</p>
+
+<p><strong>Folgerung.</strong> Eine Episodenzusammenfassung lässt sich in einen HDR überführen, ist aber nicht ohne Weiteres konform dazu. Für eine formale Konformität sind zwei Schritte nötig: ein Abschnitt zum Verlauf, den der HDR verlangt, und die Vereinbarkeit der Eintragsprofile mit den europäischen Basisprofilen, die mit der Angleichung von ISiK zu erwarten ist. Dazu kommt der Dokumenttyp, der als Kennzeichen des speziellen Entlassbriefs bewusst abweicht. Diese Schritte sind sinnvoll, sobald der HDR abgeschlossen ist und feststeht, wie Deutschland ihn umsetzt.</p>
+
+<h4 id="transaktion-notaufnahmeregister-transitionsversion">Transaktion Notaufnahmeregister Transitionsversion</h4>
+
+<p>Das Szenario Notaufnahme enthält in diesem Leitfaden die Transaktion <strong>Notaufnahmeregister Transitionsversion</strong> (2026) auf Grundlage des Datensatzes Notfalldokumentation. Sie löst die frühere Transaktion Notaufnahmeregister der Gruppe Registermeldungen ab.</p>
+
+<ul>
+  <li>Die Datenelemente mit Kardinalität und Konformanz zeigt die <a href="scenarios.html#notaufnahmeregister">Lesesicht der Transaktion</a>.</li>
+  <li>Aus der Transaktion ist das logische Modell <a href="StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html">Notaufnahmeregister Transitionsversion 2026</a> abgeleitet.</li>
+  <li>Die <a href="ConceptMap-aktin-cm-notaufnahmeregister-transitionsversion.html">ConceptMap</a> ordnet jedes Element den Profilen zu.</li>
+  <li>Das Dokument selbst beschreiben die <a href="profiles.html#bundle--und-composition-profile">Bundle- und Composition-Profile</a>.</li>
+</ul>
+
+<h4 id="profile-modellierungsentscheidungen-und-beispiele">Profile, Modellierungsentscheidungen und Beispiele</h4>
+
+<p>Die Profile des Szenarios stehen unter <a href="profiles.html">Profile und Beispiele</a>. Dort sind auch die <a href="profiles.html#modellierungsentscheidungen-ab-version-200">Modellierungsentscheidungen ab Version 2.0.0</a> beschrieben: die Ableitung von ISiK, die Abbildung von ja, nein und unbekannt bei durchgeführten Prozeduren und die Regel für Anforderungen. Zwei Storyboards und das Beispiel zur Transitionsversion finden sich bei den <a href="profiles.html#beispiel-instanzen">Beispiel-Instanzen</a>.</p>
+
+<h4 id="registermeldungen">Registermeldungen</h4>
+
+<p>Aus den Daten der Notaufnahme werden Registermeldungen als Questionnaires abgeleitet, zum Beispiel die Registermeldung NoKeda. Sie stehen unter <a href="registrymessages.html">Registermeldungen</a>.</p>
+
+<h4 id="quellen">Quellen</h4>
+
+<p><strong>Datensatz und Register</strong></p>
+
+<ul>
+  <li>Walcher F, Kulla M, Klinger S, Röhrig R, Wyen H, Bernhard M et al.: Standardized documentation in emergency departments with the core dataset of the DIVI (Artikel in deutscher Sprache). Unfallchirurg 2012;115(5):457-463. <a href="https://doi.org/10.1007/s00113-012-2220-1">doi:10.1007/s00113-012-2220-1</a></li>
+  <li>Brammen D, Greiner F, Kulla M, Otto R, Schirrmeister W, Thun S et al.: AKTIN – The German Emergency Department Data Registry – real-time data from emergency medicine. Implementation and first results from 15 emergency departments with focus on Federal Joint Committee's guidelines on acuity assessment (Artikel in deutscher Sprache). Med Klin Intensivmed Notfmed 2022;117(1):24-33. <a href="https://doi.org/10.1007/s00063-020-00764-2">doi:10.1007/s00063-020-00764-2</a></li>
+  <li>Hörster AC, Kulla M, Brammen D, Lefering R: Potential for the survey of quality indicators based on a national emergency department registry. A systematic literature search (Artikel in deutscher Sprache). Med Klin Intensivmed Notfmed 2018;113(5):409-417. <a href="https://doi.org/10.1007/s00063-016-0180-x">doi:10.1007/s00063-016-0180-x</a></li>
+  <li>Reng M, Koster J, Schunk D, Fabrizio M, Bonigut M, Dittmar MS, Prückner S, Bax SN, Walcher F, Blaschke S: Einheitliche Präklinische Notfalldokumentation in Deutschland und Herstellung der Interoperabilität zum Datensatz Notaufnahme. DIVI Notfalleinsatzprotokoll und MIND Version 7.0. Notfall + Rettungsmedizin 2026. <a href="https://doi.org/10.1007/s10049-026-01792-9">doi:10.1007/s10049-026-01792-9</a></li>
+  <li><a href="https://build.fhir.org/ig/hl7-eu/hdr/">HL7 Europe: Hospital Discharge Report, Version 1.0.0 (trial-use), laufende Fassung</a></li>
+  <li><a href="https://aktin.art-decor.pub">AKTIN publications website</a>: Datensätze, Szenarien und CDA-Leitfäden der AKTIN Notfalldokumentation aus ART-DECOR</li>
+</ul>
+
+<p><strong>Infrastruktur und Umsetzung</strong></p>
+
+<ul>
+  <li>Blasini R, Majeed RW, Beck J, Michel-Backofen A: Design and Implementation of a FHIR-Based Data Infrastructure from Hospital Information Systems to the German Emergency Department Data Admission Registry AKTIN. Stud Health Technol Inform 2025;327:693-697. <a href="https://doi.org/10.3233/SHTI250437">doi:10.3233/SHTI250437</a></li>
+  <li>Kombeiz A, Bienzeisler J, Ehrentreich S, Röhrig R, Majeed RW: Local Approval Processes in a Federated and Distributed Research Infrastructure – Lessons Learned from the AKTIN-Project. Stud Health Technol Inform 2023;302:362-363. <a href="https://doi.org/10.3233/SHTI230141">doi:10.3233/SHTI230141</a></li>
+  <li><a href="https://www.netzwerk-universitaetsmedizin.de/projekte/aktinnum">AKTIN@NUM: Betrieb einer AKTIN-Infrastruktur und des Notaufnahmeregisters</a>, Netzwerk Universitätsmedizin</li>
+  <li><a href="https://www.netzwerk-universitaetsmedizin.de/forschung/aktin/notaufnahmen/wer-ist-schon-dabei">AKTIN im Netzwerk Universitätsmedizin: Wer ist schon dabei?</a>, Stand der angeschlossenen Notaufnahmen, abgerufen am 11.12.2026</li>
+</ul>
+
+<p><strong>Nutzung der Registerdaten, Beispiele</strong></p>
+
+<ul>
+  <li>Otto R, Blaschke S, Schirrmeister W, Drynda S, Walcher F, Greiner F: Length of stay as quality indicator in emergency departments: analysis of determinants in the German Emergency Department Data Registry (AKTIN registry). Intern Emerg Med 2022;17(4):1199-1209. <a href="https://doi.org/10.1007/s11739-021-02919-1">doi:10.1007/s11739-021-02919-1</a></li>
+  <li>Boender TS, Cai W, Schranz M, Kocher T, Wagner B, Ullrich A et al.: Using routine emergency department data for syndromic surveillance of acute respiratory illness, Germany, week 10 2017 until week 10 2021. Euro Surveill 2022;27(27). <a href="https://doi.org/10.2807/1560-7917.ES.2022.27.27.2100865">doi:10.2807/1560-7917.ES.2022.27.27.2100865</a></li>
+  <li>Schranz M, Rupprecht M, Aigner A, Benning L, Schlump C, Charfeddine N et al.: Establishing Syndromic Surveillance of Acute Coronary Syndrome, Myocardial Infarction, and Stroke: Registry Study Based on Routine Data From German Emergency Departments. JMIR Public Health Surveill 2025;11:e66218. <a href="https://doi.org/10.2196/66218">doi:10.2196/66218</a></li>
+</ul>
+
+<p> </p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script src="assets/js/jquery.js" type="text/javascript"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script src="assets/js/jquery-ui.min.js" type="text/javascript"> </script>
+  <script src="assets/js/flags.js" type="text/javascript"> </script>
+
+  <script src="assets/js/window-hash.js" type="text/javascript"> </script>
+  <script src="assets/js/togglechanges.js" type="text/javascript"> </script>
+  <script src="assets/js/requirements-table.js" type="text/javascript"> </script>
+  <a name="bottom"> </a>
+  <div igtool="footer" id="segment-footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
+          Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-11 21:17:00 +0000">
+    2026-12-11
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333"><a name="l1207">​</a>
+
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="qa.html">QA Report</a>
+  <!-- <a style="color: #81BEF7" target="_blank" href="http://aktin.org/fhir/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> | -->
+  <a rel="license" style="color: #81BEF7" href="http://hl7.org/fhir/R4/license.html"><img src="cc0.png" alt="CC0" style="border-style: none;"/></a>
+  <!-- <a style="color: #81BEF7" href="todo.html">Search</a> | -->
+  <a style="color: #81BEF7" href="https://github.com/aktin-org/notfalldokumentation" target="_blank">Propose a change<img src="external.png" alt="external" style="vertical-align: baseline"/></a>
+  <div>
+  </div>
+
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script src="assets/js/bootstrap.min.js" type="text/javascript"> </script>
+  <script src="assets/js/respond.min.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard-btn.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor-hover.js" type="text/javascript"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>

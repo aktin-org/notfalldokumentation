@@ -1,0 +1,101 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "aktin-vs-untersuchungsregion-roentgen",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablevalueset"]
+  },
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-untersuchungsregion-roentgen</b></p><a name=\"aktin-vs-untersuchungsregion-roentgen\"> </a><a name=\"hcaktin-vs-untersuchungsregion-roentgen\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablevalueset.html\">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p><ul><li>Include these codes as defined in <a href=\"CodeSystem-aktin-cs-untersuchungsregion.html\"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion</code></a><span title=\"Version is not explicitly stated, which means it is fixed to the version provided in this specification\"> version &#x1F4E6;2.0.0</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-abdomen\">abdomen</a></td><td>Abdomen</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-thorax\">thorax</a></td><td>Thorax</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-kopf\">kopf</a></td><td>Kopf</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-obere-extremitaet\">obere-extremitaet</a></td><td>Obere Extremität</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-untere-extremitaet\">untere-extremitaet</a></td><td>Untere Extremität</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-ganze-ws\">ganze-ws</a></td><td>Gesamte Wirbelsäule</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-hws\">hws</a></td><td>Halswirbelsäule</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-bws\">bws</a></td><td>Thorakale Wirbelsäule</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-lws\">lws</a></td><td>Lumbale Wirbelsäule</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-thorakolumbale-ws\">thorakolumbale-ws</a></td><td>Thorakolumbale Wirbelsäule</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-hals\">hals</a></td><td>Hals</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-becken\">becken</a></td><td>Becken</td></tr></table></li><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"http://snomed.info/id/74964007\">74964007</a></td><td>Other (qualifier value)</td></tr></table></li></ul></div>"
+  },
+  "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-untersuchungsregion-roentgen",
+  "version" : "2.0.0",
+  "name" : "AKTIN_VS_untersuchungsregion_roentgen",
+  "title" : "Untersuchungsregion Röntgen (Entwurf)",
+  "status" : "draft",
+  "experimental" : true,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Untersuchungsregion des Röntgens nach der Konzeptliste des Datenelements 20729",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "This value set includes content from SNOMED CT, which is copyright © 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement.",
+  "compose" : {
+    "include" : [{
+      "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion",
+      "concept" : [{
+        "code" : "abdomen",
+        "display" : "Abdomen"
+      },
+      {
+        "code" : "thorax",
+        "display" : "Thorax"
+      },
+      {
+        "code" : "kopf",
+        "display" : "Kopf"
+      },
+      {
+        "code" : "obere-extremitaet",
+        "display" : "Obere Extremität"
+      },
+      {
+        "code" : "untere-extremitaet",
+        "display" : "Untere Extremität"
+      },
+      {
+        "code" : "ganze-ws",
+        "display" : "Gesamte Wirbelsäule"
+      },
+      {
+        "code" : "hws",
+        "display" : "Halswirbelsäule"
+      },
+      {
+        "code" : "bws",
+        "display" : "Thorakale Wirbelsäule"
+      },
+      {
+        "code" : "lws",
+        "display" : "Lumbale Wirbelsäule"
+      },
+      {
+        "code" : "thorakolumbale-ws",
+        "display" : "Thorakolumbale Wirbelsäule"
+      },
+      {
+        "code" : "hals",
+        "display" : "Hals"
+      },
+      {
+        "code" : "becken",
+        "display" : "Becken"
+      }]
+    },
+    {
+      "system" : "http://snomed.info/sct",
+      "concept" : [{
+        "code" : "74964007",
+        "display" : "Other (qualifier value)"
+      }]
+    }]
+  }
+}

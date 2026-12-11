@@ -1,0 +1,118 @@
+{
+  "resourceType" : "ConceptMap",
+  "id" : "aktin-cm-prae-gcs-motorik",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap aktin-cm-prae-gcs-motorik</b></p><a name=\"aktin-cm-prae-gcs-motorik\"> </a><a name=\"hcaktin-cm-prae-gcs-motorik\"> </a><p>Mapping from <a href=\"ValueSet-aktin-vs-beste-motorische-reaktion.html\">Beste motorische Reaktion</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href=\"CodeSystem-aktin-cs-beste-motorische-reaktion.html\">Beste motorische Reaktion</a> to<a href=\"http://terminology.hl7.org/6.5.0/CodeSystem-v3-loinc.html\">Logical Observation Identifiers, Names and Codes (LOINC)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>00 (keine)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>LA6562-8 (No motor response)</td></tr><tr><td>01 (Streckt)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>LA6563-6 (Extension to pain)</td></tr><tr><td>02 (Beugt abnormal)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>LA6564-4 (Flexion to pain)</td></tr><tr><td>03 (Beugt normal)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>LA6565-1 (Withdrawal from pain)</td></tr><tr><td>04 (lokalisiert)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>LA6566-9 (Localizing pain)</td></tr><tr><td>05 (folgt Aufforderung)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>LA6567-7 (Obeys commands)</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href=\"CodeSystem-aktin-cs-beste-motorische-reaktion.html\">Beste motorische Reaktion</a> to<a href=\"http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html\">DataAbsentReason</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>unknown</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-motorik",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM_prae_gcs_motorik",
+  "title" : "ConceptMap Präklinik: GCS beste motorische Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Ordnet die Codes der Werteliste „GCS beste motorische Reaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "sourceUri" : "http://aktin.org/fhir/ValueSet/aktin-vs-beste-motorische-reaktion",
+  "group" : [{
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion",
+    "target" : "http://loinc.org",
+    "element" : [{
+      "code" : "00",
+      "display" : "keine",
+      "target" : [{
+        "code" : "LA6562-8",
+        "display" : "No motor response",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "01",
+      "display" : "Streckt",
+      "target" : [{
+        "code" : "LA6563-6",
+        "display" : "Extension to pain",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "02",
+      "display" : "Beugt abnormal",
+      "target" : [{
+        "code" : "LA6564-4",
+        "display" : "Flexion to pain",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "03",
+      "display" : "Beugt normal",
+      "target" : [{
+        "code" : "LA6565-1",
+        "display" : "Withdrawal from pain",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "04",
+      "display" : "lokalisiert",
+      "target" : [{
+        "code" : "LA6566-9",
+        "display" : "Localizing pain",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "05",
+      "display" : "folgt Aufforderung",
+      "target" : [{
+        "code" : "LA6567-7",
+        "display" : "Obeys commands",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion",
+    "target" : "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+    "element" : [{
+      "code" : "-1",
+      "display" : "nicht untersucht",
+      "target" : [{
+        "code" : "not-performed",
+        "display" : "Not Performed",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "99",
+      "display" : "nicht beurteilbar",
+      "target" : [{
+        "code" : "unknown",
+        "display" : "Unknown",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  }]
+}

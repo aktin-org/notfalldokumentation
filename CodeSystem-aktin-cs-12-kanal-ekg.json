@@ -1,0 +1,68 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-12-kanal-ekg",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-12-kanal-ekg</b></p><a name=\"aktin-cs-12-kanal-ekg\"> </a><a name=\"hcaktin-cs-12-kanal-ekg\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-12-kanal-ekg</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">-1<a name=\"aktin-cs-12-kanal-ekg--1\"> </a></td><td>kein 12-Kanal-EKG durchgeführt</td></tr><tr><td style=\"white-space:nowrap\">01<a name=\"aktin-cs-12-kanal-ekg-01\"> </a></td><td>durch eigenes RM vor Ort</td></tr><tr><td style=\"white-space:nowrap\">02<a name=\"aktin-cs-12-kanal-ekg-02\"> </a></td><td>durch Andere</td></tr><tr><td style=\"white-space:nowrap\">03<a name=\"aktin-cs-12-kanal-ekg-03\"> </a></td><td>telemetrische Übermittlung an Zielklinik</td></tr><tr><td style=\"white-space:nowrap\">04<a name=\"aktin-cs-12-kanal-ekg-04\"> </a></td><td>nicht durchführbar</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-12-kanal-ekg",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.9.5.69"
+  }],
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_12_kanal_ekg",
+  "title" : "12-Kanal-EKG",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Kodesystem mit den gültigen Kodes der Werteliste „12-Kanal-EKG“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: EKG12Kanal.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI).",
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 5,
+  "concept" : [{
+    "code" : "-1",
+    "display" : "kein 12-Kanal-EKG durchgeführt"
+  },
+  {
+    "code" : "01",
+    "display" : "durch eigenes RM vor Ort"
+  },
+  {
+    "code" : "02",
+    "display" : "durch Andere"
+  },
+  {
+    "code" : "03",
+    "display" : "telemetrische Übermittlung an Zielklinik"
+  },
+  {
+    "code" : "04",
+    "display" : "nicht durchführbar"
+  }]
+}

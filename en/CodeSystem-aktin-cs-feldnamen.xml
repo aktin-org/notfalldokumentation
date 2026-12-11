@@ -1,0 +1,1181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-feldnamen"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-feldnamen</b></p><a name="aktin-cs-feldnamen"> </a><a name="hcaktin-cs-feldnamen"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap">Strukturdaten<a name="aktin-cs-feldnamen-Strukturdaten"> </a></td><td>Strukturdaten</td></tr><tr><td style="white-space:nowrap">Protokolltyp<a name="aktin-cs-feldnamen-Protokolltyp"> </a></td><td>Protokolltyp (NA/RD)</td></tr><tr><td style="white-space:nowrap">Standortkennung<a name="aktin-cs-feldnamen-Standortkennung"> </a></td><td>Standort Rettungsmittel (AGS)</td></tr><tr><td style="white-space:nowrap">ProjektID<a name="aktin-cs-feldnamen-ProjektID"> </a></td><td>Projekt-ID</td></tr><tr><td style="white-space:nowrap">Leitstelle<a name="aktin-cs-feldnamen-Leitstelle"> </a></td><td>Heimatleitstelle</td></tr><tr><td style="white-space:nowrap">Softwarekennung<a name="aktin-cs-feldnamen-Softwarekennung"> </a></td><td>Dokumentationssoftware und Version</td></tr><tr><td style="white-space:nowrap">EinsatzNr<a name="aktin-cs-feldnamen-EinsatzNr"> </a></td><td>Einsatznummer</td></tr><tr><td style="white-space:nowrap">PatNr<a name="aktin-cs-feldnamen-PatNr"> </a></td><td>Patientennummer</td></tr><tr><td style="white-space:nowrap">AuftrNr<a name="aktin-cs-feldnamen-AuftrNr"> </a></td><td>Auftragsnummer</td></tr><tr><td style="white-space:nowrap">RettungstechnischeDaten<a name="aktin-cs-feldnamen-RettungstechnischeDaten"> </a></td><td>Rettungstechnische Daten</td></tr><tr><td style="white-space:nowrap">Primaerschluessel<a name="aktin-cs-feldnamen-Primaerschluessel"> </a></td><td>Primärschlüssel (Auftragsnummer Leitstelle)</td></tr><tr><td style="white-space:nowrap">EinsatzArt<a name="aktin-cs-feldnamen-EinsatzArt"> </a></td><td>Einsatzart</td></tr><tr><td style="white-space:nowrap">Gemeindeschluessel<a name="aktin-cs-feldnamen-Gemeindeschluessel"> </a></td><td>Gemeindeschlüssel Einsatzort</td></tr><tr><td style="white-space:nowrap">Postleitzahl<a name="aktin-cs-feldnamen-Postleitzahl"> </a></td><td>Postleitzahl Einsatzort</td></tr><tr><td style="white-space:nowrap">GeoEinsatzort<a name="aktin-cs-feldnamen-GeoEinsatzort"> </a></td><td>Geokoordinaten Einsatzort</td></tr><tr><td style="white-space:nowrap">EinsatzortTyp<a name="aktin-cs-feldnamen-EinsatzortTyp"> </a></td><td>Art des Einsatzortes</td></tr><tr><td style="white-space:nowrap">RDTransport<a name="aktin-cs-feldnamen-RDTransport"> </a></td><td>Transportierendes Rettungsmittel</td></tr><tr><td style="white-space:nowrap">AerztlBegleit<a name="aktin-cs-feldnamen-AerztlBegleit"> </a></td><td>Ärztliche Transportbegleitung</td></tr><tr><td style="white-space:nowrap">NotarztNachgefordert<a name="aktin-cs-feldnamen-NotarztNachgefordert"> </a></td><td>Notarzt nachgefordert</td></tr><tr><td style="white-space:nowrap">TNANachgefordert<a name="aktin-cs-feldnamen-TNANachgefordert"> </a></td><td>Telenotarzt nachgefordert</td></tr><tr><td style="white-space:nowrap">KeinTranspMitPat<a name="aktin-cs-feldnamen-KeinTranspMitPat"> </a></td><td>Kein Transport trotz Patientenkontakt</td></tr><tr><td style="white-space:nowrap">KeinTranspOhnePat<a name="aktin-cs-feldnamen-KeinTranspOhnePat"> </a></td><td>Kein Transport ohne Patientenkontakt</td></tr><tr><td style="white-space:nowrap">DokRM<a name="aktin-cs-feldnamen-DokRM"> </a></td><td>Dokumentierendes Rettungsmittel</td></tr><tr><td style="white-space:nowrap">BeteilRM<a name="aktin-cs-feldnamen-BeteilRM"> </a></td><td>Beteiligte Rettungsmittel</td></tr><tr><td style="white-space:nowrap">AerztlQualifikation<a name="aktin-cs-feldnamen-AerztlQualifikation"> </a></td><td>Ärztliche Qualifikation</td></tr><tr><td style="white-space:nowrap">StatusPersonal<a name="aktin-cs-feldnamen-StatusPersonal"> </a></td><td>Qualifikation Personal</td></tr><tr><td style="white-space:nowrap">EinsatzOrtName<a name="aktin-cs-feldnamen-EinsatzOrtName"> </a></td><td>Einsatzort (Ort)</td></tr><tr><td style="white-space:nowrap">EinsatzStrasseName<a name="aktin-cs-feldnamen-EinsatzStrasseName"> </a></td><td>Einsatzort (Straße)</td></tr><tr><td style="white-space:nowrap">KollapsBeobachtet<a name="aktin-cs-feldnamen-KollapsBeobachtet"> </a></td><td>Kollaps beobachtet</td></tr><tr><td style="white-space:nowrap">AnkunftVorRettungsdienst<a name="aktin-cs-feldnamen-AnkunftVorRettungsdienst"> </a></td><td>Notarzt vor Rettungsdienst eingetroffen</td></tr><tr><td style="white-space:nowrap">NotarztName<a name="aktin-cs-feldnamen-NotarztName"> </a></td><td>Name Notärztin oder Notarzt</td></tr><tr><td style="white-space:nowrap">AssistenzName<a name="aktin-cs-feldnamen-AssistenzName"> </a></td><td>Name Assistenz</td></tr><tr><td style="white-space:nowrap">TeamName<a name="aktin-cs-feldnamen-TeamName"> </a></td><td>Weitere Teammitglieder</td></tr><tr><td style="white-space:nowrap">RufnameFahrzeug<a name="aktin-cs-feldnamen-RufnameFahrzeug"> </a></td><td>Funkrufname Fahrzeug</td></tr><tr><td style="white-space:nowrap">FehleinsatzGrund<a name="aktin-cs-feldnamen-FehleinsatzGrund"> </a></td><td>Grund Fehleinsatz</td></tr><tr><td style="white-space:nowrap">Dokumentierend<a name="aktin-cs-feldnamen-Dokumentierend"> </a></td><td>Dokumentierende Person</td></tr><tr><td style="white-space:nowrap">ZeitenEinsatzablauf<a name="aktin-cs-feldnamen-ZeitenEinsatzablauf"> </a></td><td>Zeiten Einsatzablauf</td></tr><tr><td style="white-space:nowrap">Einsatzdatum<a name="aktin-cs-feldnamen-Einsatzdatum"> </a></td><td>Einsatzdatum</td></tr><tr><td style="white-space:nowrap">SymptombeginnVor24h<a name="aktin-cs-feldnamen-SymptombeginnVor24h"> </a></td><td>Symptombeginn länger als 24 h</td></tr><tr><td style="white-space:nowrap">Symptombeginn<a name="aktin-cs-feldnamen-Symptombeginn"> </a></td><td>Zeitpunkt Symptombeginn</td></tr><tr><td style="white-space:nowrap">SymptombeginnGesichert<a name="aktin-cs-feldnamen-SymptombeginnGesichert"> </a></td><td>Symptombeginn gesichert oder geschätzt</td></tr><tr><td style="white-space:nowrap">ZeitNotfallmeldung<a name="aktin-cs-feldnamen-ZeitNotfallmeldung"> </a></td><td>Eingang Notruf</td></tr><tr><td style="white-space:nowrap">ZeitAlarm<a name="aktin-cs-feldnamen-ZeitAlarm"> </a></td><td>Alarmierung</td></tr><tr><td style="white-space:nowrap">ZeitAusruecken<a name="aktin-cs-feldnamen-ZeitAusruecken"> </a></td><td>Ausrücken (Status 3)</td></tr><tr><td style="white-space:nowrap">ZeitAnkunftEinsatzort<a name="aktin-cs-feldnamen-ZeitAnkunftEinsatzort"> </a></td><td>Ankunft Einsatzort (Status 4)</td></tr><tr><td style="white-space:nowrap">ZeitAnkunftPatientPatientenkontakt<a name="aktin-cs-feldnamen-ZeitAnkunftPatientPatientenkontakt"> </a></td><td>Ankunft beim Patienten</td></tr><tr><td style="white-space:nowrap">ZeitTransportbeginn<a name="aktin-cs-feldnamen-ZeitTransportbeginn"> </a></td><td>Transportbeginn (Status 7)</td></tr><tr><td style="white-space:nowrap">ZeitEintreffenTransportziel<a name="aktin-cs-feldnamen-ZeitEintreffenTransportziel"> </a></td><td>Ankunft Transportziel (Status 8)</td></tr><tr><td style="white-space:nowrap">ZeitUebergabePatient<a name="aktin-cs-feldnamen-ZeitUebergabePatient"> </a></td><td>Patientenübergabe</td></tr><tr><td style="white-space:nowrap">ZeitEinsatzende<a name="aktin-cs-feldnamen-ZeitEinsatzende"> </a></td><td>Einsatzende</td></tr><tr><td style="white-space:nowrap">Patientendaten<a name="aktin-cs-feldnamen-Patientendaten"> </a></td><td>Patientendaten</td></tr><tr><td style="white-space:nowrap">Alter<a name="aktin-cs-feldnamen-Alter"> </a></td><td>Alter</td></tr><tr><td style="white-space:nowrap">ValiditaetAlter<a name="aktin-cs-feldnamen-ValiditaetAlter"> </a></td><td>Alter gesichert oder geschätzt</td></tr><tr><td style="white-space:nowrap">Geschlecht<a name="aktin-cs-feldnamen-Geschlecht"> </a></td><td>Geschlecht</td></tr><tr><td style="white-space:nowrap">PatName<a name="aktin-cs-feldnamen-PatName"> </a></td><td>Nachname</td></tr><tr><td style="white-space:nowrap">PatPseudonym<a name="aktin-cs-feldnamen-PatPseudonym"> </a></td><td>Pseudonym verwendet</td></tr><tr><td style="white-space:nowrap">PatVorname<a name="aktin-cs-feldnamen-PatVorname"> </a></td><td>Vorname</td></tr><tr><td style="white-space:nowrap">PatGebDat<a name="aktin-cs-feldnamen-PatGebDat"> </a></td><td>Geburtsdatum</td></tr><tr><td style="white-space:nowrap">GebDatGeschaetzt<a name="aktin-cs-feldnamen-GebDatGeschaetzt"> </a></td><td>Geburtsdatum geschätzt</td></tr><tr><td style="white-space:nowrap">Strasse<a name="aktin-cs-feldnamen-Strasse"> </a></td><td>Wohnadresse Straße</td></tr><tr><td style="white-space:nowrap">Plz<a name="aktin-cs-feldnamen-Plz"> </a></td><td>Wohnadresse Postleitzahl</td></tr><tr><td style="white-space:nowrap">Ort<a name="aktin-cs-feldnamen-Ort"> </a></td><td>Wohnadresse Ort</td></tr><tr><td style="white-space:nowrap">Kasse<a name="aktin-cs-feldnamen-Kasse"> </a></td><td>Krankenkasse</td></tr><tr><td style="white-space:nowrap">KasseNr<a name="aktin-cs-feldnamen-KasseNr"> </a></td><td>Kassennummer</td></tr><tr><td style="white-space:nowrap">VersNr<a name="aktin-cs-feldnamen-VersNr"> </a></td><td>Versichertennummer</td></tr><tr><td style="white-space:nowrap">Notfallgeschehen<a name="aktin-cs-feldnamen-Notfallgeschehen"> </a></td><td>Notfallgeschehen und Anamnese</td></tr><tr><td style="white-space:nowrap">BMIunter40<a name="aktin-cs-feldnamen-BMIunter40"> </a></td><td>BMI unter 40</td></tr><tr><td style="white-space:nowrap">Versorgungssituation<a name="aktin-cs-feldnamen-Versorgungssituation"> </a></td><td>Versorgungssituation vor dem Notfall</td></tr><tr><td style="white-space:nowrap">AntikoagulanzienVorEreignis<a name="aktin-cs-feldnamen-AntikoagulanzienVorEreignis"> </a></td><td>Antikoagulation vor dem Notfall</td></tr><tr><td style="white-space:nowrap">Ersthelfermassnahmen<a name="aktin-cs-feldnamen-Ersthelfermassnahmen"> </a></td><td>Ersthelfermaßnahmen</td></tr><tr><td style="white-space:nowrap">Dialysepflichtigkeit<a name="aktin-cs-feldnamen-Dialysepflichtigkeit"> </a></td><td>Dialysepflicht</td></tr><tr><td style="white-space:nowrap">Infektiositaet<a name="aktin-cs-feldnamen-Infektiositaet"> </a></td><td>Bekannte Infektiosität</td></tr><tr><td style="white-space:nowrap">VitalProblem<a name="aktin-cs-feldnamen-VitalProblem"> </a></td><td>Vitale Probleme (cABCDE)</td></tr><tr><td style="white-space:nowrap">ErsteMesswerteUndBefunde<a name="aktin-cs-feldnamen-ErsteMesswerteUndBefunde"> </a></td><td>Erste Messwerte und Befunde</td></tr><tr><td style="white-space:nowrap">Bewusstsein1<a name="aktin-cs-feldnamen-Bewusstsein1"> </a></td><td>Bewusstseinslage</td></tr><tr><td style="white-space:nowrap">GlasgowComaScale1<a name="aktin-cs-feldnamen-GlasgowComaScale1"> </a></td><td>GCS</td></tr><tr><td style="white-space:nowrap">NeurologischeAuffaelligkeiten1<a name="aktin-cs-feldnamen-NeurologischeAuffaelligkeiten1"> </a></td><td>Neurologische Auffälligkeiten</td></tr><tr><td style="white-space:nowrap">SystolischerBlutdruck1<a name="aktin-cs-feldnamen-SystolischerBlutdruck1"> </a></td><td>Blutdruck systolisch</td></tr><tr><td style="white-space:nowrap">EKGBefund1<a name="aktin-cs-feldnamen-EKGBefund1"> </a></td><td>EKG-Befund</td></tr><tr><td style="white-space:nowrap">Herzfrequenz1<a name="aktin-cs-feldnamen-Herzfrequenz1"> </a></td><td>Herzfrequenz</td></tr><tr><td style="white-space:nowrap">Atemfrequenz1<a name="aktin-cs-feldnamen-Atemfrequenz1"> </a></td><td>Atemfrequenz</td></tr><tr><td style="white-space:nowrap">Sauerstoffsaettigung1<a name="aktin-cs-feldnamen-Sauerstoffsaettigung1"> </a></td><td>Sauerstoffsättigung (SpO₂)</td></tr><tr><td style="white-space:nowrap">Rekapillarisierungszeit<a name="aktin-cs-feldnamen-Rekapillarisierungszeit"> </a></td><td>Rekapillarisierungszeit</td></tr><tr><td style="white-space:nowrap">Schmerzempfinden1<a name="aktin-cs-feldnamen-Schmerzempfinden1"> </a></td><td>Schmerz (NRS)</td></tr><tr><td style="white-space:nowrap">Schmerzerleben<a name="aktin-cs-feldnamen-Schmerzerleben"> </a></td><td>Schmerz tolerabel</td></tr><tr><td style="white-space:nowrap">Blutzuckerwert1<a name="aktin-cs-feldnamen-Blutzuckerwert1"> </a></td><td>Blutzucker</td></tr><tr><td style="white-space:nowrap">BlutzuckerEinheit<a name="aktin-cs-feldnamen-BlutzuckerEinheit"> </a></td><td>Einheit Blutzucker</td></tr><tr><td style="white-space:nowrap">Temperatur<a name="aktin-cs-feldnamen-Temperatur"> </a></td><td>Körpertemperatur</td></tr><tr><td style="white-space:nowrap">Atmung1<a name="aktin-cs-feldnamen-Atmung1"> </a></td><td>Atmung (klinisch)</td></tr><tr><td style="white-space:nowrap">Hautbefunde<a name="aktin-cs-feldnamen-Hautbefunde"> </a></td><td>Hautbefund</td></tr><tr><td style="white-space:nowrap">Psyche1<a name="aktin-cs-feldnamen-Psyche1"> </a></td><td>Psychischer Zustand</td></tr><tr><td style="white-space:nowrap">Pupillenweite1<a name="aktin-cs-feldnamen-Pupillenweite1"> </a></td><td>Pupillenweite</td></tr><tr><td style="white-space:nowrap">Lichtreaktion1<a name="aktin-cs-feldnamen-Lichtreaktion1"> </a></td><td>Lichtreaktion</td></tr><tr><td style="white-space:nowrap">EtCO2Wert1<a name="aktin-cs-feldnamen-EtCO2Wert1"> </a></td><td>etCO₂ unter Beatmung</td></tr><tr><td style="white-space:nowrap">ZeitErsteWerte<a name="aktin-cs-feldnamen-ZeitErsteWerte"> </a></td><td>Zeitpunkt Erstbefund</td></tr><tr><td style="white-space:nowrap">GCSAugenOeffnen1<a name="aktin-cs-feldnamen-GCSAugenOeffnen1"> </a></td><td>GCS Augenöffnen</td></tr><tr><td style="white-space:nowrap">GCSVerbaleReaktion1<a name="aktin-cs-feldnamen-GCSVerbaleReaktion1"> </a></td><td>GCS verbale Reaktion</td></tr><tr><td style="white-space:nowrap">GCSMotorischArmRechts1<a name="aktin-cs-feldnamen-GCSMotorischArmRechts1"> </a></td><td>GCS Motorik Arm rechts</td></tr><tr><td style="white-space:nowrap">GCSMotorischArmLinks1<a name="aktin-cs-feldnamen-GCSMotorischArmLinks1"> </a></td><td>GCS Motorik Arm links</td></tr><tr><td style="white-space:nowrap">GCSMotorischBeinRechts1<a name="aktin-cs-feldnamen-GCSMotorischBeinRechts1"> </a></td><td>GCS Motorik Bein rechts</td></tr><tr><td style="white-space:nowrap">GCSMotorischBeinLinks1<a name="aktin-cs-feldnamen-GCSMotorischBeinLinks1"> </a></td><td>GCS Motorik Bein links</td></tr><tr><td style="white-space:nowrap">NeurologischeAuffaelligkeitenSonstige1<a name="aktin-cs-feldnamen-NeurologischeAuffaelligkeitenSonstige1"> </a></td><td>Sonstige neurologische Auffälligkeiten</td></tr><tr><td style="white-space:nowrap">ExtremitaetenbewegungArmRechts1<a name="aktin-cs-feldnamen-ExtremitaetenbewegungArmRechts1"> </a></td><td>Kraft Arm rechts</td></tr><tr><td style="white-space:nowrap">ExtremitaetenbewegungArmLinks1<a name="aktin-cs-feldnamen-ExtremitaetenbewegungArmLinks1"> </a></td><td>Kraft Arm links</td></tr><tr><td style="white-space:nowrap">ExtremitaetenbewegungBeinRechts1<a name="aktin-cs-feldnamen-ExtremitaetenbewegungBeinRechts1"> </a></td><td>Kraft Bein rechts</td></tr><tr><td style="white-space:nowrap">ExtremitaetenbewegungBeinLinks1<a name="aktin-cs-feldnamen-ExtremitaetenbewegungBeinLinks1"> </a></td><td>Kraft Bein links</td></tr><tr><td style="white-space:nowrap">PupillenweiteRechts1<a name="aktin-cs-feldnamen-PupillenweiteRechts1"> </a></td><td>Pupillenweite rechts</td></tr><tr><td style="white-space:nowrap">PupillenweiteLinks1<a name="aktin-cs-feldnamen-PupillenweiteLinks1"> </a></td><td>Pupillenweite links</td></tr><tr><td style="white-space:nowrap">LichtreaktionRechts1<a name="aktin-cs-feldnamen-LichtreaktionRechts1"> </a></td><td>Lichtreaktion rechts</td></tr><tr><td style="white-space:nowrap">LichtreaktionLinks1<a name="aktin-cs-feldnamen-LichtreaktionLinks1"> </a></td><td>Lichtreaktion links</td></tr><tr><td style="white-space:nowrap">DiastolischerBlutdruck1<a name="aktin-cs-feldnamen-DiastolischerBlutdruck1"> </a></td><td>Blutdruck diastolisch</td></tr><tr><td style="white-space:nowrap">SauerstoffsaettigungRaumluft1<a name="aktin-cs-feldnamen-SauerstoffsaettigungRaumluft1"> </a></td><td>SpO₂ bei Raumluft gemessen</td></tr><tr><td style="white-space:nowrap">HerzfrequenzRhythmisch1<a name="aktin-cs-feldnamen-HerzfrequenzRhythmisch1"> </a></td><td>Herzaktion rhythmisch</td></tr><tr><td style="white-space:nowrap">qSOFA<a name="aktin-cs-feldnamen-qSOFA"> </a></td><td>qSOFA-Score</td></tr><tr><td style="white-space:nowrap">NEWS2Score<a name="aktin-cs-feldnamen-NEWS2Score"> </a></td><td>NEWS2-Score</td></tr><tr><td style="white-space:nowrap">ErstbefundeVerlegung<a name="aktin-cs-feldnamen-ErstbefundeVerlegung"> </a></td><td>Erstbefunde Verlegung</td></tr><tr><td style="white-space:nowrap">VBeatmung<a name="aktin-cs-feldnamen-VBeatmung"> </a></td><td>Beatmung bei Verlegung</td></tr><tr><td style="white-space:nowrap">VBeatmungDetail<a name="aktin-cs-feldnamen-VBeatmungDetail"> </a></td><td>Differenzierte Beatmung (FiO₂ &gt; 0,4)</td></tr><tr><td style="white-space:nowrap">KatecholaminPflicht<a name="aktin-cs-feldnamen-KatecholaminPflicht"> </a></td><td>Katecholaminpflichtig</td></tr><tr><td style="white-space:nowrap">KatecholaminTherapie<a name="aktin-cs-feldnamen-KatecholaminTherapie"> </a></td><td>Mehr als ein Katecholamin</td></tr><tr><td style="white-space:nowrap">FortlaufendSedierung<a name="aktin-cs-feldnamen-FortlaufendSedierung"> </a></td><td>Laufende Sedierung oder Narkose</td></tr><tr><td style="white-space:nowrap">VigilanzMinderung<a name="aktin-cs-feldnamen-VigilanzMinderung"> </a></td><td>Vigilanzminderung (GCS &lt; 9)</td></tr><tr><td style="white-space:nowrap">InvasivBlutdruck<a name="aktin-cs-feldnamen-InvasivBlutdruck"> </a></td><td>Invasive Blutdruckmessung</td></tr><tr><td style="white-space:nowrap">SpezDevices<a name="aktin-cs-feldnamen-SpezDevices"> </a></td><td>Spezielle Devices</td></tr><tr><td style="white-space:nowrap">AnzahlPerfusor<a name="aktin-cs-feldnamen-AnzahlPerfusor"> </a></td><td>Anzahl Perfusoren</td></tr><tr><td style="white-space:nowrap">EinschaetzungVerlegungsarzt<a name="aktin-cs-feldnamen-EinschaetzungVerlegungsarzt"> </a></td><td>Einschätzung ärztliche Verlegungsbegleitung</td></tr><tr><td style="white-space:nowrap">IndikationArztbegleitung<a name="aktin-cs-feldnamen-IndikationArztbegleitung"> </a></td><td>Indikation Arztbegleitung</td></tr><tr><td style="white-space:nowrap">ZDringlichkeit<a name="aktin-cs-feldnamen-ZDringlichkeit"> </a></td><td>Zeitliche Dringlichkeit</td></tr><tr><td style="white-space:nowrap">IndikationIT<a name="aktin-cs-feldnamen-IndikationIT"> </a></td><td>Indikation Intensivtransport</td></tr><tr><td style="white-space:nowrap">Diagnosen<a name="aktin-cs-feldnamen-Diagnosen"> </a></td><td>Diagnosen</td></tr><tr><td style="white-space:nowrap">Diagnose<a name="aktin-cs-feldnamen-Diagnose"> </a></td><td>Verdachtsdiagnosen</td></tr><tr><td style="white-space:nowrap">DiagnoseSonstige_ZNS<a name="aktin-cs-feldnamen-DiagnoseSonstige_ZNS"> </a></td><td>Sonstige Diagnose ZNS</td></tr><tr><td style="white-space:nowrap">DiagnoseSonstige_HerzKreislauf<a name="aktin-cs-feldnamen-DiagnoseSonstige_HerzKreislauf"> </a></td><td>Sonstige Diagnose Herz-Kreislauf</td></tr><tr><td style="white-space:nowrap">DiagnoseSonstige_Atmung<a name="aktin-cs-feldnamen-DiagnoseSonstige_Atmung"> </a></td><td>Sonstige Diagnose Atmung</td></tr><tr><td style="white-space:nowrap">DiagnoseSonstige_Abdomen<a name="aktin-cs-feldnamen-DiagnoseSonstige_Abdomen"> </a></td><td>Sonstige Diagnose Abdomen</td></tr><tr><td style="white-space:nowrap">DiagnoseSonstige_Psychiatrie<a name="aktin-cs-feldnamen-DiagnoseSonstige_Psychiatrie"> </a></td><td>Sonstige Diagnose Psychiatrie</td></tr><tr><td style="white-space:nowrap">DiagnoseSonstige_Stoffwechsel<a name="aktin-cs-feldnamen-DiagnoseSonstige_Stoffwechsel"> </a></td><td>Sonstige Diagnose Stoffwechsel</td></tr><tr><td style="white-space:nowrap">DiagnoseSonstige_Paediatrie<a name="aktin-cs-feldnamen-DiagnoseSonstige_Paediatrie"> </a></td><td>Sonstige Diagnose Pädiatrie</td></tr><tr><td style="white-space:nowrap">DiagnoseSonstige_Gynaekologie<a name="aktin-cs-feldnamen-DiagnoseSonstige_Gynaekologie"> </a></td><td>Sonstige Diagnose Gynäkologie</td></tr><tr><td style="white-space:nowrap">DiagnoseSonstige_Sonstige<a name="aktin-cs-feldnamen-DiagnoseSonstige_Sonstige"> </a></td><td>Sonstige Diagnose, übrige</td></tr><tr><td style="white-space:nowrap">Heimbeatmung<a name="aktin-cs-feldnamen-Heimbeatmung"> </a></td><td>Heimbeatmung</td></tr><tr><td style="white-space:nowrap">Heimsauerstoff<a name="aktin-cs-feldnamen-Heimsauerstoff"> </a></td><td>Heimsauerstoff</td></tr><tr><td style="white-space:nowrap">Erstdiagnosen<a name="aktin-cs-feldnamen-Erstdiagnosen"> </a></td><td>Erstdiagnosen (Freitext)</td></tr><tr><td style="white-space:nowrap">VerletzungenDetails<a name="aktin-cs-feldnamen-VerletzungenDetails"> </a></td><td>Verletzungen im Detail</td></tr><tr><td style="white-space:nowrap">Verletzungsmuster<a name="aktin-cs-feldnamen-Verletzungsmuster"> </a></td><td>Verletzungsmuster</td></tr><tr><td style="white-space:nowrap">Unfallursache<a name="aktin-cs-feldnamen-Unfallursache"> </a></td><td>Unfallursache</td></tr><tr><td style="white-space:nowrap">Unfallmechanismus<a name="aktin-cs-feldnamen-Unfallmechanismus"> </a></td><td>Unfallmechanismus</td></tr><tr><td style="white-space:nowrap">Unfallhergang<a name="aktin-cs-feldnamen-Unfallhergang"> </a></td><td>Unfallhergang</td></tr><tr><td style="white-space:nowrap">HelmPat<a name="aktin-cs-feldnamen-HelmPat"> </a></td><td>Helm getragen</td></tr><tr><td style="white-space:nowrap">Penetrierend<a name="aktin-cs-feldnamen-Penetrierend"> </a></td><td>Penetrierende Verletzung</td></tr><tr><td style="white-space:nowrap">Instabil<a name="aktin-cs-feldnamen-Instabil"> </a></td><td>Instabile Verletzung</td></tr><tr><td style="white-space:nowrap">SensomotorDefizit<a name="aktin-cs-feldnamen-SensomotorDefizit"> </a></td><td>Sensomotorisches Defizit</td></tr><tr><td style="white-space:nowrap">Amputation<a name="aktin-cs-feldnamen-Amputation"> </a></td><td>Amputation</td></tr><tr><td style="white-space:nowrap">Unfallhergang2<a name="aktin-cs-feldnamen-Unfallhergang2"> </a></td><td>Unfallart (Zusatz)</td></tr><tr><td style="white-space:nowrap">VerletzungenSonstige<a name="aktin-cs-feldnamen-VerletzungenSonstige"> </a></td><td>Sonstige Verletzung</td></tr><tr><td style="white-space:nowrap">GewaltSonstige<a name="aktin-cs-feldnamen-GewaltSonstige"> </a></td><td>Sonstige Gewalteinwirkung</td></tr><tr><td style="white-space:nowrap">Scores<a name="aktin-cs-feldnamen-Scores"> </a></td><td>Scores</td></tr><tr><td style="white-space:nowrap">NACAScore<a name="aktin-cs-feldnamen-NACAScore"> </a></td><td>NACA-Score</td></tr><tr><td style="white-space:nowrap">MNACAScore<a name="aktin-cs-feldnamen-MNACAScore"> </a></td><td>M-NACA-Score (berechnet)</td></tr><tr><td style="white-space:nowrap">RDMassnahmen<a name="aktin-cs-feldnamen-RDMassnahmen"> </a></td><td>Rettungsdienstliche Maßnahmen</td></tr><tr><td style="white-space:nowrap">Airway<a name="aktin-cs-feldnamen-Airway"> </a></td><td>Atemwegsmaßnahmen</td></tr><tr><td style="white-space:nowrap">Atemunterst<a name="aktin-cs-feldnamen-Atemunterst"> </a></td><td>Atemunterstützung und Beatmung</td></tr><tr><td style="white-space:nowrap">CirculationZugang<a name="aktin-cs-feldnamen-CirculationZugang"> </a></td><td>Gefäßzugang</td></tr><tr><td style="white-space:nowrap">SpezMassn<a name="aktin-cs-feldnamen-SpezMassn"> </a></td><td>Spezielle Maßnahmen</td></tr><tr><td style="white-space:nowrap">EKG12Kanal<a name="aktin-cs-feldnamen-EKG12Kanal"> </a></td><td>12-Kanal-EKG</td></tr><tr><td style="white-space:nowrap">Medizintechnik<a name="aktin-cs-feldnamen-Medizintechnik"> </a></td><td>Medizintechnik</td></tr><tr><td style="white-space:nowrap">LagTrans<a name="aktin-cs-feldnamen-LagTrans"> </a></td><td>Lagerung und Rettungstechnik</td></tr><tr><td style="white-space:nowrap">DurchfHeilkundlMassn<a name="aktin-cs-feldnamen-DurchfHeilkundlMassn"> </a></td><td>Eigenverantwortliche heilkundliche Maßnahmen</td></tr><tr><td style="white-space:nowrap">Behandlungspfad<a name="aktin-cs-feldnamen-Behandlungspfad"> </a></td><td>Behandlungspfad</td></tr><tr><td style="white-space:nowrap">Airway2<a name="aktin-cs-feldnamen-Airway2"> </a></td><td>Atemwegsmaßnahmen (Detail)</td></tr><tr><td style="white-space:nowrap">EndotrachealGroesse<a name="aktin-cs-feldnamen-EndotrachealGroesse"> </a></td><td>Tubusgröße</td></tr><tr><td style="white-space:nowrap">SauerstoffgabeLiterMin<a name="aktin-cs-feldnamen-SauerstoffgabeLiterMin"> </a></td><td>Sauerstoff (l/min)</td></tr><tr><td style="white-space:nowrap">IntubationVersuchAnzahl<a name="aktin-cs-feldnamen-IntubationVersuchAnzahl"> </a></td><td>Anzahl Intubationsversuche</td></tr><tr><td style="white-space:nowrap">CirculationZugang2<a name="aktin-cs-feldnamen-CirculationZugang2"> </a></td><td>Vorhandene Zugänge</td></tr><tr><td style="white-space:nowrap">ZugangArt<a name="aktin-cs-feldnamen-ZugangArt"> </a></td><td>Art Gefäßzugang</td></tr><tr><td style="white-space:nowrap">ZugangArtSonstige<a name="aktin-cs-feldnamen-ZugangArtSonstige"> </a></td><td>Art Gefäßzugang, sonstige</td></tr><tr><td style="white-space:nowrap">ZugangOrt<a name="aktin-cs-feldnamen-ZugangOrt"> </a></td><td>Ort Gefäßzugang</td></tr><tr><td style="white-space:nowrap">ZugangOrtSonstige<a name="aktin-cs-feldnamen-ZugangOrtSonstige"> </a></td><td>Ort Gefäßzugang, sonstiger</td></tr><tr><td style="white-space:nowrap">ZugangSeite<a name="aktin-cs-feldnamen-ZugangSeite"> </a></td><td>Seite Gefäßzugang</td></tr><tr><td style="white-space:nowrap">ZugangGroesse<a name="aktin-cs-feldnamen-ZugangGroesse"> </a></td><td>Größe Gefäßzugang</td></tr><tr><td style="white-space:nowrap">ZugangGroesseSonstige<a name="aktin-cs-feldnamen-ZugangGroesseSonstige"> </a></td><td>Größe Gefäßzugang, sonstige</td></tr><tr><td style="white-space:nowrap">ZugangAnzahl<a name="aktin-cs-feldnamen-ZugangAnzahl"> </a></td><td>Anzahl Gefäßzugänge</td></tr><tr><td style="white-space:nowrap">ZugangErschwert<a name="aktin-cs-feldnamen-ZugangErschwert"> </a></td><td>Zugang erschwert</td></tr><tr><td style="white-space:nowrap">Beatmung<a name="aktin-cs-feldnamen-Beatmung"> </a></td><td>Beatmungsform</td></tr><tr><td style="white-space:nowrap">BeatmungFiO2<a name="aktin-cs-feldnamen-BeatmungFiO2"> </a></td><td>FiO₂ maximal</td></tr><tr><td style="white-space:nowrap">BeatmungAF<a name="aktin-cs-feldnamen-BeatmungAF"> </a></td><td>Beatmungsfrequenz maximal</td></tr><tr><td style="white-space:nowrap">BeatmungAMV<a name="aktin-cs-feldnamen-BeatmungAMV"> </a></td><td>Atemminutenvolumen maximal</td></tr><tr><td style="white-space:nowrap">BeatmungPEEP<a name="aktin-cs-feldnamen-BeatmungPEEP"> </a></td><td>PEEP maximal</td></tr><tr><td style="white-space:nowrap">BeatmungPmax<a name="aktin-cs-feldnamen-BeatmungPmax"> </a></td><td>Spitzendruck maximal</td></tr><tr><td style="white-space:nowrap">DefiArtGeraet<a name="aktin-cs-feldnamen-DefiArtGeraet"> </a></td><td>Art des Defibrillators</td></tr><tr><td style="white-space:nowrap">DefiSchockZ1<a name="aktin-cs-feldnamen-DefiSchockZ1"> </a></td><td>Zeitpunkt erster Schock</td></tr><tr><td style="white-space:nowrap">DefiSchockAnzahl<a name="aktin-cs-feldnamen-DefiSchockAnzahl"> </a></td><td>Anzahl Schocks</td></tr><tr><td style="white-space:nowrap">DefiSchockEnergie<a name="aktin-cs-feldnamen-DefiSchockEnergie"> </a></td><td>Energie maximal</td></tr><tr><td style="white-space:nowrap">MassnahmenWeitere<a name="aktin-cs-feldnamen-MassnahmenWeitere"> </a></td><td>Weitere Maßnahmen</td></tr><tr><td style="white-space:nowrap">MassnahmenLagerungSonstige<a name="aktin-cs-feldnamen-MassnahmenLagerungSonstige"> </a></td><td>Lagerung, sonstige</td></tr><tr><td style="white-space:nowrap">MassnahmenSpritzenpumpenAnzahl<a name="aktin-cs-feldnamen-MassnahmenSpritzenpumpenAnzahl"> </a></td><td>Anzahl Spritzenpumpen</td></tr><tr><td style="white-space:nowrap">MassnahmenSonstige<a name="aktin-cs-feldnamen-MassnahmenSonstige"> </a></td><td>Sonstige Maßnahmen</td></tr><tr><td style="white-space:nowrap">DurchfHeilkundlMassnText<a name="aktin-cs-feldnamen-DurchfHeilkundlMassnText"> </a></td><td>Heilkundliche Maßnahmen (Freitext)</td></tr><tr><td style="white-space:nowrap">MedikamentoeseTherapie<a name="aktin-cs-feldnamen-MedikamentoeseTherapie"> </a></td><td>Medikamentöse Therapie</td></tr><tr><td style="white-space:nowrap">MedikamentengabeEintrag<a name="aktin-cs-feldnamen-MedikamentengabeEintrag"> </a></td><td>Einzelne Medikamentengabe</td></tr><tr><td style="white-space:nowrap">InfusionsgabeEintrag<a name="aktin-cs-feldnamen-InfusionsgabeEintrag"> </a></td><td>Einzelne Infusionsgabe</td></tr><tr><td style="white-space:nowrap">GefaesszugangEintrag<a name="aktin-cs-feldnamen-GefaesszugangEintrag"> </a></td><td>Einzelner Gefäßzugang</td></tr><tr><td style="white-space:nowrap">Medikamentengabe<a name="aktin-cs-feldnamen-Medikamentengabe"> </a></td><td>Medikamente</td></tr><tr><td style="white-space:nowrap">Infusionsgabe<a name="aktin-cs-feldnamen-Infusionsgabe"> </a></td><td>Infusionen</td></tr><tr><td style="white-space:nowrap">MedikamentengabeDosis<a name="aktin-cs-feldnamen-MedikamentengabeDosis"> </a></td><td>Dosis</td></tr><tr><td style="white-space:nowrap">InfusionsgabeMenge<a name="aktin-cs-feldnamen-InfusionsgabeMenge"> </a></td><td>Infusionsmenge</td></tr><tr><td style="white-space:nowrap">Lysetherapie<a name="aktin-cs-feldnamen-Lysetherapie"> </a></td><td>Lysetherapie</td></tr><tr><td style="white-space:nowrap">LysetherapieBeginn<a name="aktin-cs-feldnamen-LysetherapieBeginn"> </a></td><td>Beginn Lysetherapie</td></tr><tr><td style="white-space:nowrap">AbschlussBefundeBT<a name="aktin-cs-feldnamen-AbschlussBefundeBT"> </a></td><td>Abschlussbefunde bei Transport</td></tr><tr><td style="white-space:nowrap">Bewusstsein2<a name="aktin-cs-feldnamen-Bewusstsein2"> </a></td><td>Bewusstseinslage</td></tr><tr><td style="white-space:nowrap">GlasgowComaScale2<a name="aktin-cs-feldnamen-GlasgowComaScale2"> </a></td><td>GCS</td></tr><tr><td style="white-space:nowrap">NeurologischeAuffaelligkeiten2<a name="aktin-cs-feldnamen-NeurologischeAuffaelligkeiten2"> </a></td><td>Neurologische Auffälligkeiten</td></tr><tr><td style="white-space:nowrap">SystolischerBlutdruck2<a name="aktin-cs-feldnamen-SystolischerBlutdruck2"> </a></td><td>Blutdruck systolisch</td></tr><tr><td style="white-space:nowrap">EKGBefund2<a name="aktin-cs-feldnamen-EKGBefund2"> </a></td><td>EKG-Befund</td></tr><tr><td style="white-space:nowrap">Herzfrequenz2<a name="aktin-cs-feldnamen-Herzfrequenz2"> </a></td><td>Herzfrequenz</td></tr><tr><td style="white-space:nowrap">Atemfrequenz2<a name="aktin-cs-feldnamen-Atemfrequenz2"> </a></td><td>Atemfrequenz</td></tr><tr><td style="white-space:nowrap">Sauerstoffsaettigung2<a name="aktin-cs-feldnamen-Sauerstoffsaettigung2"> </a></td><td>Sauerstoffsättigung (SpO₂)</td></tr><tr><td style="white-space:nowrap">Schmerzempfinden2<a name="aktin-cs-feldnamen-Schmerzempfinden2"> </a></td><td>Schmerz (NRS)</td></tr><tr><td style="white-space:nowrap">Atmung2<a name="aktin-cs-feldnamen-Atmung2"> </a></td><td>Atmung (klinisch)</td></tr><tr><td style="white-space:nowrap">Psyche2<a name="aktin-cs-feldnamen-Psyche2"> </a></td><td>Psychischer Zustand</td></tr><tr><td style="white-space:nowrap">Pupillenweite2<a name="aktin-cs-feldnamen-Pupillenweite2"> </a></td><td>Pupillenweite</td></tr><tr><td style="white-space:nowrap">Lichtreaktion2<a name="aktin-cs-feldnamen-Lichtreaktion2"> </a></td><td>Lichtreaktion</td></tr><tr><td style="white-space:nowrap">SoSiTransport<a name="aktin-cs-feldnamen-SoSiTransport"> </a></td><td>Sondersignal bei Transport</td></tr><tr><td style="white-space:nowrap">OrtPatUeberg<a name="aktin-cs-feldnamen-OrtPatUeberg"> </a></td><td>Übergabeort</td></tr><tr><td style="white-space:nowrap">ZeitWerte2<a name="aktin-cs-feldnamen-ZeitWerte2"> </a></td><td>Zeitpunkt Abschlussbefund</td></tr><tr><td style="white-space:nowrap">NeurologieVerlauf<a name="aktin-cs-feldnamen-NeurologieVerlauf"> </a></td><td>Neurologischer Verlauf</td></tr><tr><td style="white-space:nowrap">GCSWert2<a name="aktin-cs-feldnamen-GCSWert2"> </a></td><td>GCS-Summe</td></tr><tr><td style="white-space:nowrap">NeurologischeAuffaelligkeitenSonstige2<a name="aktin-cs-feldnamen-NeurologischeAuffaelligkeitenSonstige2"> </a></td><td>Sonstige neurologische Auffälligkeiten</td></tr><tr><td style="white-space:nowrap">ExtremitaetenbewegungArmRechts2<a name="aktin-cs-feldnamen-ExtremitaetenbewegungArmRechts2"> </a></td><td>Kraft Arm rechts</td></tr><tr><td style="white-space:nowrap">ExtremitaetenbewegungArmLinks2<a name="aktin-cs-feldnamen-ExtremitaetenbewegungArmLinks2"> </a></td><td>Kraft Arm links</td></tr><tr><td style="white-space:nowrap">ExtremitaetenbewegungBeinRechts2<a name="aktin-cs-feldnamen-ExtremitaetenbewegungBeinRechts2"> </a></td><td>Kraft Bein rechts</td></tr><tr><td style="white-space:nowrap">ExtremitaetenbewegungBeinLinks2<a name="aktin-cs-feldnamen-ExtremitaetenbewegungBeinLinks2"> </a></td><td>Kraft Bein links</td></tr><tr><td style="white-space:nowrap">PupillenweiteRechts2<a name="aktin-cs-feldnamen-PupillenweiteRechts2"> </a></td><td>Pupillenweite rechts</td></tr><tr><td style="white-space:nowrap">PupillenweiteLinks2<a name="aktin-cs-feldnamen-PupillenweiteLinks2"> </a></td><td>Pupillenweite links</td></tr><tr><td style="white-space:nowrap">LichtreaktionRechts2<a name="aktin-cs-feldnamen-LichtreaktionRechts2"> </a></td><td>Lichtreaktion rechts</td></tr><tr><td style="white-space:nowrap">LichtreaktionLinks2<a name="aktin-cs-feldnamen-LichtreaktionLinks2"> </a></td><td>Lichtreaktion links</td></tr><tr><td style="white-space:nowrap">DiastolischerBlutdruck2<a name="aktin-cs-feldnamen-DiastolischerBlutdruck2"> </a></td><td>Blutdruck diastolisch</td></tr><tr><td style="white-space:nowrap">SauerstoffsaettigungRaumluft2<a name="aktin-cs-feldnamen-SauerstoffsaettigungRaumluft2"> </a></td><td>SpO₂ bei Raumluft gemessen</td></tr><tr><td style="white-space:nowrap">HerzfrequenzRhythmisch2<a name="aktin-cs-feldnamen-HerzfrequenzRhythmisch2"> </a></td><td>Herzaktion rhythmisch</td></tr><tr><td style="white-space:nowrap">OrtPatUebergSonstige<a name="aktin-cs-feldnamen-OrtPatUebergSonstige"> </a></td><td>Übergabeort, sonstiger</td></tr><tr><td style="white-space:nowrap">UebergVerzoegert<a name="aktin-cs-feldnamen-UebergVerzoegert"> </a></td><td>Übergabe verzögert</td></tr><tr><td style="white-space:nowrap">UebergName<a name="aktin-cs-feldnamen-UebergName"> </a></td><td>Übernehmende Person</td></tr><tr><td style="white-space:nowrap">Bemerkungen<a name="aktin-cs-feldnamen-Bemerkungen"> </a></td><td>Bemerkungen</td></tr><tr><td style="white-space:nowrap">AbschlussBefundeBTAV<a name="aktin-cs-feldnamen-AbschlussBefundeBTAV"> </a></td><td>Abschlussbefunde bei Transport und ambulanter Versorgung</td></tr><tr><td style="white-space:nowrap">Blutzuckerwert2<a name="aktin-cs-feldnamen-Blutzuckerwert2"> </a></td><td>Blutzucker (letzter Wert)</td></tr><tr><td style="white-space:nowrap">EtCO2Wert2<a name="aktin-cs-feldnamen-EtCO2Wert2"> </a></td><td>etCO₂ (letzter Wert)</td></tr><tr><td style="white-space:nowrap">Zielklinik<a name="aktin-cs-feldnamen-Zielklinik"> </a></td><td>Zielklinik</td></tr><tr><td style="white-space:nowrap">NummerZK<a name="aktin-cs-feldnamen-NummerZK"> </a></td><td>Kennung Zielklinik</td></tr><tr><td style="white-space:nowrap">AnmeldungPatient<a name="aktin-cs-feldnamen-AnmeldungPatient"> </a></td><td>Voranmeldung erfolgt</td></tr><tr><td style="white-space:nowrap">AnmeldungWo<a name="aktin-cs-feldnamen-AnmeldungWo"> </a></td><td>Voranmeldung bei Ressource</td></tr><tr><td style="white-space:nowrap">AnmeldungWoSonstige<a name="aktin-cs-feldnamen-AnmeldungWoSonstige"> </a></td><td>Voranmeldung, sonstige Ressource</td></tr><tr><td style="white-space:nowrap">Transportziel<a name="aktin-cs-feldnamen-Transportziel"> </a></td><td>Transportziel (Freitext)</td></tr><tr><td style="white-space:nowrap">EinsatzBesonderheiten<a name="aktin-cs-feldnamen-EinsatzBesonderheiten"> </a></td><td>Einsatzbesonderheiten</td></tr><tr><td style="white-space:nowrap">Einsatzbesonderheiten<a name="aktin-cs-feldnamen-Einsatzbesonderheiten"> </a></td><td>Einsatzbesonderheiten</td></tr><tr><td style="white-space:nowrap">PreEmergencyStatus<a name="aktin-cs-feldnamen-PreEmergencyStatus"> </a></td><td>Zustand vor dem Notfall</td></tr><tr><td style="white-space:nowrap">Reanimation<a name="aktin-cs-feldnamen-Reanimation"> </a></td><td>Reanimation</td></tr><tr><td style="white-space:nowrap">Reanimationssituation<a name="aktin-cs-feldnamen-Reanimationssituation"> </a></td><td>Reanimationssituation</td></tr><tr><td style="white-space:nowrap">ReanimationDetails<a name="aktin-cs-feldnamen-ReanimationDetails"> </a></td><td>Reanimation im Detail</td></tr><tr><td style="white-space:nowrap">Reanimationstechnik<a name="aktin-cs-feldnamen-Reanimationstechnik"> </a></td><td>Reanimationstechnik</td></tr><tr><td style="white-space:nowrap">URKRSTST<a name="aktin-cs-feldnamen-URKRSTST"> </a></td><td>Vermutete Ursache Kreislaufstillstand</td></tr><tr><td style="white-space:nowrap">SPORT<a name="aktin-cs-feldnamen-SPORT"> </a></td><td>Zusammenhang mit Sport</td></tr><tr><td style="white-space:nowrap">ZEOFR<a name="aktin-cs-feldnamen-ZEOFR"> </a></td><td>Eintreffen First Responder</td></tr><tr><td style="white-space:nowrap">ZCKB<a name="aktin-cs-feldnamen-ZCKB"> </a></td><td>Kollaps beobachtet durch</td></tr><tr><td style="white-space:nowrap">ZCHDM<a name="aktin-cs-feldnamen-ZCHDM"> </a></td><td>Herzdruckmassage begonnen durch</td></tr><tr><td style="white-space:nowrap">ZCDEFI<a name="aktin-cs-feldnamen-ZCDEFI"> </a></td><td>Erste Defibrillation durch</td></tr><tr><td style="white-space:nowrap">ZHDM<a name="aktin-cs-feldnamen-ZHDM"> </a></td><td>Beginn Herzdruckmassage</td></tr><tr><td style="white-space:nowrap">ZDEFI1<a name="aktin-cs-feldnamen-ZDEFI1"> </a></td><td>Zeitpunkt erste Defibrillation</td></tr><tr><td style="white-space:nowrap">ZROSC1<a name="aktin-cs-feldnamen-ZROSC1"> </a></td><td>Zeitpunkt erster ROSC</td></tr><tr><td style="white-space:nowrap">ROSC<a name="aktin-cs-feldnamen-ROSC"> </a></td><td>ROSC erreicht</td></tr><tr><td style="white-space:nowrap">KHAUF<a name="aktin-cs-feldnamen-KHAUF"> </a></td><td>Zustand bei Klinikaufnahme</td></tr><tr><td style="white-space:nowrap">ZTOD<a name="aktin-cs-feldnamen-ZTOD"> </a></td><td>Ende der Reanimationsmaßnahmen</td></tr><tr><td style="white-space:nowrap">ReanimationJa<a name="aktin-cs-feldnamen-ReanimationJa"> </a></td><td>Reanimationsverlauf</td></tr><tr><td style="white-space:nowrap">ReanimationFeedback<a name="aktin-cs-feldnamen-ReanimationFeedback"> </a></td><td>Feedbacksystem eingesetzt</td></tr><tr><td style="white-space:nowrap">ReanimationTelefon<a name="aktin-cs-feldnamen-ReanimationTelefon"> </a></td><td>Telefonreanimation</td></tr><tr><td style="white-space:nowrap">ReanimationNein<a name="aktin-cs-feldnamen-ReanimationNein"> </a></td><td>Grund keine Reanimation</td></tr><tr><td style="white-space:nowrap">ReanimationNeinSonstige<a name="aktin-cs-feldnamen-ReanimationNeinSonstige"> </a></td><td>Grund keine Reanimation, sonstiger</td></tr><tr><td style="white-space:nowrap">UrsacheSonstige<a name="aktin-cs-feldnamen-UrsacheSonstige"> </a></td><td>Ursache, sonstige</td></tr><tr><td style="white-space:nowrap">KollapsBeobachtetSonstige<a name="aktin-cs-feldnamen-KollapsBeobachtetSonstige"> </a></td><td>Kollaps beobachtet durch, sonstige</td></tr><tr><td style="white-space:nowrap">BeginnHDMSonstige<a name="aktin-cs-feldnamen-BeginnHDMSonstige"> </a></td><td>Herzdruckmassage begonnen durch, sonstige</td></tr><tr><td style="white-space:nowrap">ErsteDefiSonstige<a name="aktin-cs-feldnamen-ErsteDefiSonstige"> </a></td><td>Erste Defibrillation durch, sonstige</td></tr><tr><td style="white-space:nowrap">TodInfo<a name="aktin-cs-feldnamen-TodInfo"> </a></td><td>Todesumstände</td></tr><tr><td style="white-space:nowrap">TodArt<a name="aktin-cs-feldnamen-TodArt"> </a></td><td>Todesart</td></tr><tr><td style="white-space:nowrap">TodZeit<a name="aktin-cs-feldnamen-TodZeit"> </a></td><td>Todeszeitpunkt</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.9.5.1"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CS_feldnamen"/>
+  <title value="Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Kodesystem mit den Kapitel- und Feldnamen (Spalte „Kapitel-/Feldname“) des Datensatzes DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 als Kodes."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI)."/>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="283"/>
+  <concept>
+    <code value="Strukturdaten"/>
+    <display value="Strukturdaten"/>
+  </concept>
+  <concept>
+    <code value="Protokolltyp"/>
+    <display value="Protokolltyp (NA/RD)"/>
+  </concept>
+  <concept>
+    <code value="Standortkennung"/>
+    <display value="Standort Rettungsmittel (AGS)"/>
+  </concept>
+  <concept>
+    <code value="ProjektID"/>
+    <display value="Projekt-ID"/>
+  </concept>
+  <concept>
+    <code value="Leitstelle"/>
+    <display value="Heimatleitstelle"/>
+  </concept>
+  <concept>
+    <code value="Softwarekennung"/>
+    <display value="Dokumentationssoftware und Version"/>
+  </concept>
+  <concept>
+    <code value="EinsatzNr"/>
+    <display value="Einsatznummer"/>
+  </concept>
+  <concept>
+    <code value="PatNr"/>
+    <display value="Patientennummer"/>
+  </concept>
+  <concept>
+    <code value="AuftrNr"/>
+    <display value="Auftragsnummer"/>
+  </concept>
+  <concept>
+    <code value="RettungstechnischeDaten"/>
+    <display value="Rettungstechnische Daten"/>
+  </concept>
+  <concept>
+    <code value="Primaerschluessel"/>
+    <display value="Primärschlüssel (Auftragsnummer Leitstelle)"/>
+  </concept>
+  <concept>
+    <code value="EinsatzArt"/>
+    <display value="Einsatzart"/>
+  </concept>
+  <concept>
+    <code value="Gemeindeschluessel"/>
+    <display value="Gemeindeschlüssel Einsatzort"/>
+  </concept>
+  <concept>
+    <code value="Postleitzahl"/>
+    <display value="Postleitzahl Einsatzort"/>
+  </concept>
+  <concept>
+    <code value="GeoEinsatzort"/>
+    <display value="Geokoordinaten Einsatzort"/>
+  </concept>
+  <concept>
+    <code value="EinsatzortTyp"/>
+    <display value="Art des Einsatzortes"/>
+  </concept>
+  <concept>
+    <code value="RDTransport"/>
+    <display value="Transportierendes Rettungsmittel"/>
+  </concept>
+  <concept>
+    <code value="AerztlBegleit"/>
+    <display value="Ärztliche Transportbegleitung"/>
+  </concept>
+  <concept>
+    <code value="NotarztNachgefordert"/>
+    <display value="Notarzt nachgefordert"/>
+  </concept>
+  <concept>
+    <code value="TNANachgefordert"/>
+    <display value="Telenotarzt nachgefordert"/>
+  </concept>
+  <concept>
+    <code value="KeinTranspMitPat"/>
+    <display value="Kein Transport trotz Patientenkontakt"/>
+  </concept>
+  <concept>
+    <code value="KeinTranspOhnePat"/>
+    <display value="Kein Transport ohne Patientenkontakt"/>
+  </concept>
+  <concept>
+    <code value="DokRM"/>
+    <display value="Dokumentierendes Rettungsmittel"/>
+  </concept>
+  <concept>
+    <code value="BeteilRM"/>
+    <display value="Beteiligte Rettungsmittel"/>
+  </concept>
+  <concept>
+    <code value="AerztlQualifikation"/>
+    <display value="Ärztliche Qualifikation"/>
+  </concept>
+  <concept>
+    <code value="StatusPersonal"/>
+    <display value="Qualifikation Personal"/>
+  </concept>
+  <concept>
+    <code value="EinsatzOrtName"/>
+    <display value="Einsatzort (Ort)"/>
+  </concept>
+  <concept>
+    <code value="EinsatzStrasseName"/>
+    <display value="Einsatzort (Straße)"/>
+  </concept>
+  <concept>
+    <code value="KollapsBeobachtet"/>
+    <display value="Kollaps beobachtet"/>
+  </concept>
+  <concept>
+    <code value="AnkunftVorRettungsdienst"/>
+    <display value="Notarzt vor Rettungsdienst eingetroffen"/>
+  </concept>
+  <concept>
+    <code value="NotarztName"/>
+    <display value="Name Notärztin oder Notarzt"/>
+  </concept>
+  <concept>
+    <code value="AssistenzName"/>
+    <display value="Name Assistenz"/>
+  </concept>
+  <concept>
+    <code value="TeamName"/>
+    <display value="Weitere Teammitglieder"/>
+  </concept>
+  <concept>
+    <code value="RufnameFahrzeug"/>
+    <display value="Funkrufname Fahrzeug"/>
+  </concept>
+  <concept>
+    <code value="FehleinsatzGrund"/>
+    <display value="Grund Fehleinsatz"/>
+  </concept>
+  <concept>
+    <code value="Dokumentierend"/>
+    <display value="Dokumentierende Person"/>
+  </concept>
+  <concept>
+    <code value="ZeitenEinsatzablauf"/>
+    <display value="Zeiten Einsatzablauf"/>
+  </concept>
+  <concept>
+    <code value="Einsatzdatum"/>
+    <display value="Einsatzdatum"/>
+  </concept>
+  <concept>
+    <code value="SymptombeginnVor24h"/>
+    <display value="Symptombeginn länger als 24 h"/>
+  </concept>
+  <concept>
+    <code value="Symptombeginn"/>
+    <display value="Zeitpunkt Symptombeginn"/>
+  </concept>
+  <concept>
+    <code value="SymptombeginnGesichert"/>
+    <display value="Symptombeginn gesichert oder geschätzt"/>
+  </concept>
+  <concept>
+    <code value="ZeitNotfallmeldung"/>
+    <display value="Eingang Notruf"/>
+  </concept>
+  <concept>
+    <code value="ZeitAlarm"/>
+    <display value="Alarmierung"/>
+  </concept>
+  <concept>
+    <code value="ZeitAusruecken"/>
+    <display value="Ausrücken (Status 3)"/>
+  </concept>
+  <concept>
+    <code value="ZeitAnkunftEinsatzort"/>
+    <display value="Ankunft Einsatzort (Status 4)"/>
+  </concept>
+  <concept>
+    <code value="ZeitAnkunftPatientPatientenkontakt"/>
+    <display value="Ankunft beim Patienten"/>
+  </concept>
+  <concept>
+    <code value="ZeitTransportbeginn"/>
+    <display value="Transportbeginn (Status 7)"/>
+  </concept>
+  <concept>
+    <code value="ZeitEintreffenTransportziel"/>
+    <display value="Ankunft Transportziel (Status 8)"/>
+  </concept>
+  <concept>
+    <code value="ZeitUebergabePatient"/>
+    <display value="Patientenübergabe"/>
+  </concept>
+  <concept>
+    <code value="ZeitEinsatzende"/>
+    <display value="Einsatzende"/>
+  </concept>
+  <concept>
+    <code value="Patientendaten"/>
+    <display value="Patientendaten"/>
+  </concept>
+  <concept>
+    <code value="Alter"/>
+    <display value="Alter"/>
+  </concept>
+  <concept>
+    <code value="ValiditaetAlter"/>
+    <display value="Alter gesichert oder geschätzt"/>
+  </concept>
+  <concept>
+    <code value="Geschlecht"/>
+    <display value="Geschlecht"/>
+  </concept>
+  <concept>
+    <code value="PatName"/>
+    <display value="Nachname"/>
+  </concept>
+  <concept>
+    <code value="PatPseudonym"/>
+    <display value="Pseudonym verwendet"/>
+  </concept>
+  <concept>
+    <code value="PatVorname"/>
+    <display value="Vorname"/>
+  </concept>
+  <concept>
+    <code value="PatGebDat"/>
+    <display value="Geburtsdatum"/>
+  </concept>
+  <concept>
+    <code value="GebDatGeschaetzt"/>
+    <display value="Geburtsdatum geschätzt"/>
+  </concept>
+  <concept>
+    <code value="Strasse"/>
+    <display value="Wohnadresse Straße"/>
+  </concept>
+  <concept>
+    <code value="Plz"/>
+    <display value="Wohnadresse Postleitzahl"/>
+  </concept>
+  <concept>
+    <code value="Ort"/>
+    <display value="Wohnadresse Ort"/>
+  </concept>
+  <concept>
+    <code value="Kasse"/>
+    <display value="Krankenkasse"/>
+  </concept>
+  <concept>
+    <code value="KasseNr"/>
+    <display value="Kassennummer"/>
+  </concept>
+  <concept>
+    <code value="VersNr"/>
+    <display value="Versichertennummer"/>
+  </concept>
+  <concept>
+    <code value="Notfallgeschehen"/>
+    <display value="Notfallgeschehen und Anamnese"/>
+  </concept>
+  <concept>
+    <code value="BMIunter40"/>
+    <display value="BMI unter 40"/>
+  </concept>
+  <concept>
+    <code value="Versorgungssituation"/>
+    <display value="Versorgungssituation vor dem Notfall"/>
+  </concept>
+  <concept>
+    <code value="AntikoagulanzienVorEreignis"/>
+    <display value="Antikoagulation vor dem Notfall"/>
+  </concept>
+  <concept>
+    <code value="Ersthelfermassnahmen"/>
+    <display value="Ersthelfermaßnahmen"/>
+  </concept>
+  <concept>
+    <code value="Dialysepflichtigkeit"/>
+    <display value="Dialysepflicht"/>
+  </concept>
+  <concept>
+    <code value="Infektiositaet"/>
+    <display value="Bekannte Infektiosität"/>
+  </concept>
+  <concept>
+    <code value="VitalProblem"/>
+    <display value="Vitale Probleme (cABCDE)"/>
+  </concept>
+  <concept>
+    <code value="ErsteMesswerteUndBefunde"/>
+    <display value="Erste Messwerte und Befunde"/>
+  </concept>
+  <concept>
+    <code value="Bewusstsein1"/>
+    <display value="Bewusstseinslage"/>
+  </concept>
+  <concept>
+    <code value="GlasgowComaScale1"/>
+    <display value="GCS"/>
+  </concept>
+  <concept>
+    <code value="NeurologischeAuffaelligkeiten1"/>
+    <display value="Neurologische Auffälligkeiten"/>
+  </concept>
+  <concept>
+    <code value="SystolischerBlutdruck1"/>
+    <display value="Blutdruck systolisch"/>
+  </concept>
+  <concept>
+    <code value="EKGBefund1"/>
+    <display value="EKG-Befund"/>
+  </concept>
+  <concept>
+    <code value="Herzfrequenz1"/>
+    <display value="Herzfrequenz"/>
+  </concept>
+  <concept>
+    <code value="Atemfrequenz1"/>
+    <display value="Atemfrequenz"/>
+  </concept>
+  <concept>
+    <code value="Sauerstoffsaettigung1"/>
+    <display value="Sauerstoffsättigung (SpO₂)"/>
+  </concept>
+  <concept>
+    <code value="Rekapillarisierungszeit"/>
+    <display value="Rekapillarisierungszeit"/>
+  </concept>
+  <concept>
+    <code value="Schmerzempfinden1"/>
+    <display value="Schmerz (NRS)"/>
+  </concept>
+  <concept>
+    <code value="Schmerzerleben"/>
+    <display value="Schmerz tolerabel"/>
+  </concept>
+  <concept>
+    <code value="Blutzuckerwert1"/>
+    <display value="Blutzucker"/>
+  </concept>
+  <concept>
+    <code value="BlutzuckerEinheit"/>
+    <display value="Einheit Blutzucker"/>
+  </concept>
+  <concept>
+    <code value="Temperatur"/>
+    <display value="Körpertemperatur"/>
+  </concept>
+  <concept>
+    <code value="Atmung1"/>
+    <display value="Atmung (klinisch)"/>
+  </concept>
+  <concept>
+    <code value="Hautbefunde"/>
+    <display value="Hautbefund"/>
+  </concept>
+  <concept>
+    <code value="Psyche1"/>
+    <display value="Psychischer Zustand"/>
+  </concept>
+  <concept>
+    <code value="Pupillenweite1"/>
+    <display value="Pupillenweite"/>
+  </concept>
+  <concept>
+    <code value="Lichtreaktion1"/>
+    <display value="Lichtreaktion"/>
+  </concept>
+  <concept>
+    <code value="EtCO2Wert1"/>
+    <display value="etCO₂ unter Beatmung"/>
+  </concept>
+  <concept>
+    <code value="ZeitErsteWerte"/>
+    <display value="Zeitpunkt Erstbefund"/>
+  </concept>
+  <concept>
+    <code value="GCSAugenOeffnen1"/>
+    <display value="GCS Augenöffnen"/>
+  </concept>
+  <concept>
+    <code value="GCSVerbaleReaktion1"/>
+    <display value="GCS verbale Reaktion"/>
+  </concept>
+  <concept>
+    <code value="GCSMotorischArmRechts1"/>
+    <display value="GCS Motorik Arm rechts"/>
+  </concept>
+  <concept>
+    <code value="GCSMotorischArmLinks1"/>
+    <display value="GCS Motorik Arm links"/>
+  </concept>
+  <concept>
+    <code value="GCSMotorischBeinRechts1"/>
+    <display value="GCS Motorik Bein rechts"/>
+  </concept>
+  <concept>
+    <code value="GCSMotorischBeinLinks1"/>
+    <display value="GCS Motorik Bein links"/>
+  </concept>
+  <concept>
+    <code value="NeurologischeAuffaelligkeitenSonstige1"/>
+    <display value="Sonstige neurologische Auffälligkeiten"/>
+  </concept>
+  <concept>
+    <code value="ExtremitaetenbewegungArmRechts1"/>
+    <display value="Kraft Arm rechts"/>
+  </concept>
+  <concept>
+    <code value="ExtremitaetenbewegungArmLinks1"/>
+    <display value="Kraft Arm links"/>
+  </concept>
+  <concept>
+    <code value="ExtremitaetenbewegungBeinRechts1"/>
+    <display value="Kraft Bein rechts"/>
+  </concept>
+  <concept>
+    <code value="ExtremitaetenbewegungBeinLinks1"/>
+    <display value="Kraft Bein links"/>
+  </concept>
+  <concept>
+    <code value="PupillenweiteRechts1"/>
+    <display value="Pupillenweite rechts"/>
+  </concept>
+  <concept>
+    <code value="PupillenweiteLinks1"/>
+    <display value="Pupillenweite links"/>
+  </concept>
+  <concept>
+    <code value="LichtreaktionRechts1"/>
+    <display value="Lichtreaktion rechts"/>
+  </concept>
+  <concept>
+    <code value="LichtreaktionLinks1"/>
+    <display value="Lichtreaktion links"/>
+  </concept>
+  <concept>
+    <code value="DiastolischerBlutdruck1"/>
+    <display value="Blutdruck diastolisch"/>
+  </concept>
+  <concept>
+    <code value="SauerstoffsaettigungRaumluft1"/>
+    <display value="SpO₂ bei Raumluft gemessen"/>
+  </concept>
+  <concept>
+    <code value="HerzfrequenzRhythmisch1"/>
+    <display value="Herzaktion rhythmisch"/>
+  </concept>
+  <concept>
+    <code value="qSOFA"/>
+    <display value="qSOFA-Score"/>
+  </concept>
+  <concept>
+    <code value="NEWS2Score"/>
+    <display value="NEWS2-Score"/>
+  </concept>
+  <concept>
+    <code value="ErstbefundeVerlegung"/>
+    <display value="Erstbefunde Verlegung"/>
+  </concept>
+  <concept>
+    <code value="VBeatmung"/>
+    <display value="Beatmung bei Verlegung"/>
+  </concept>
+  <concept>
+    <code value="VBeatmungDetail"/>
+    <display value="Differenzierte Beatmung (FiO₂ &gt; 0,4)"/>
+  </concept>
+  <concept>
+    <code value="KatecholaminPflicht"/>
+    <display value="Katecholaminpflichtig"/>
+  </concept>
+  <concept>
+    <code value="KatecholaminTherapie"/>
+    <display value="Mehr als ein Katecholamin"/>
+  </concept>
+  <concept>
+    <code value="FortlaufendSedierung"/>
+    <display value="Laufende Sedierung oder Narkose"/>
+  </concept>
+  <concept>
+    <code value="VigilanzMinderung"/>
+    <display value="Vigilanzminderung (GCS &lt; 9)"/>
+  </concept>
+  <concept>
+    <code value="InvasivBlutdruck"/>
+    <display value="Invasive Blutdruckmessung"/>
+  </concept>
+  <concept>
+    <code value="SpezDevices"/>
+    <display value="Spezielle Devices"/>
+  </concept>
+  <concept>
+    <code value="AnzahlPerfusor"/>
+    <display value="Anzahl Perfusoren"/>
+  </concept>
+  <concept>
+    <code value="EinschaetzungVerlegungsarzt"/>
+    <display value="Einschätzung ärztliche Verlegungsbegleitung"/>
+  </concept>
+  <concept>
+    <code value="IndikationArztbegleitung"/>
+    <display value="Indikation Arztbegleitung"/>
+  </concept>
+  <concept>
+    <code value="ZDringlichkeit"/>
+    <display value="Zeitliche Dringlichkeit"/>
+  </concept>
+  <concept>
+    <code value="IndikationIT"/>
+    <display value="Indikation Intensivtransport"/>
+  </concept>
+  <concept>
+    <code value="Diagnosen"/>
+    <display value="Diagnosen"/>
+  </concept>
+  <concept>
+    <code value="Diagnose"/>
+    <display value="Verdachtsdiagnosen"/>
+  </concept>
+  <concept>
+    <code value="DiagnoseSonstige_ZNS"/>
+    <display value="Sonstige Diagnose ZNS"/>
+  </concept>
+  <concept>
+    <code value="DiagnoseSonstige_HerzKreislauf"/>
+    <display value="Sonstige Diagnose Herz-Kreislauf"/>
+  </concept>
+  <concept>
+    <code value="DiagnoseSonstige_Atmung"/>
+    <display value="Sonstige Diagnose Atmung"/>
+  </concept>
+  <concept>
+    <code value="DiagnoseSonstige_Abdomen"/>
+    <display value="Sonstige Diagnose Abdomen"/>
+  </concept>
+  <concept>
+    <code value="DiagnoseSonstige_Psychiatrie"/>
+    <display value="Sonstige Diagnose Psychiatrie"/>
+  </concept>
+  <concept>
+    <code value="DiagnoseSonstige_Stoffwechsel"/>
+    <display value="Sonstige Diagnose Stoffwechsel"/>
+  </concept>
+  <concept>
+    <code value="DiagnoseSonstige_Paediatrie"/>
+    <display value="Sonstige Diagnose Pädiatrie"/>
+  </concept>
+  <concept>
+    <code value="DiagnoseSonstige_Gynaekologie"/>
+    <display value="Sonstige Diagnose Gynäkologie"/>
+  </concept>
+  <concept>
+    <code value="DiagnoseSonstige_Sonstige"/>
+    <display value="Sonstige Diagnose, übrige"/>
+  </concept>
+  <concept>
+    <code value="Heimbeatmung"/>
+    <display value="Heimbeatmung"/>
+  </concept>
+  <concept>
+    <code value="Heimsauerstoff"/>
+    <display value="Heimsauerstoff"/>
+  </concept>
+  <concept>
+    <code value="Erstdiagnosen"/>
+    <display value="Erstdiagnosen (Freitext)"/>
+  </concept>
+  <concept>
+    <code value="VerletzungenDetails"/>
+    <display value="Verletzungen im Detail"/>
+  </concept>
+  <concept>
+    <code value="Verletzungsmuster"/>
+    <display value="Verletzungsmuster"/>
+  </concept>
+  <concept>
+    <code value="Unfallursache"/>
+    <display value="Unfallursache"/>
+  </concept>
+  <concept>
+    <code value="Unfallmechanismus"/>
+    <display value="Unfallmechanismus"/>
+  </concept>
+  <concept>
+    <code value="Unfallhergang"/>
+    <display value="Unfallhergang"/>
+  </concept>
+  <concept>
+    <code value="HelmPat"/>
+    <display value="Helm getragen"/>
+  </concept>
+  <concept>
+    <code value="Penetrierend"/>
+    <display value="Penetrierende Verletzung"/>
+  </concept>
+  <concept>
+    <code value="Instabil"/>
+    <display value="Instabile Verletzung"/>
+  </concept>
+  <concept>
+    <code value="SensomotorDefizit"/>
+    <display value="Sensomotorisches Defizit"/>
+  </concept>
+  <concept>
+    <code value="Amputation"/>
+    <display value="Amputation"/>
+  </concept>
+  <concept>
+    <code value="Unfallhergang2"/>
+    <display value="Unfallart (Zusatz)"/>
+  </concept>
+  <concept>
+    <code value="VerletzungenSonstige"/>
+    <display value="Sonstige Verletzung"/>
+  </concept>
+  <concept>
+    <code value="GewaltSonstige"/>
+    <display value="Sonstige Gewalteinwirkung"/>
+  </concept>
+  <concept>
+    <code value="Scores"/>
+    <display value="Scores"/>
+  </concept>
+  <concept>
+    <code value="NACAScore"/>
+    <display value="NACA-Score"/>
+  </concept>
+  <concept>
+    <code value="MNACAScore"/>
+    <display value="M-NACA-Score (berechnet)"/>
+  </concept>
+  <concept>
+    <code value="RDMassnahmen"/>
+    <display value="Rettungsdienstliche Maßnahmen"/>
+  </concept>
+  <concept>
+    <code value="Airway"/>
+    <display value="Atemwegsmaßnahmen"/>
+  </concept>
+  <concept>
+    <code value="Atemunterst"/>
+    <display value="Atemunterstützung und Beatmung"/>
+  </concept>
+  <concept>
+    <code value="CirculationZugang"/>
+    <display value="Gefäßzugang"/>
+  </concept>
+  <concept>
+    <code value="SpezMassn"/>
+    <display value="Spezielle Maßnahmen"/>
+  </concept>
+  <concept>
+    <code value="EKG12Kanal"/>
+    <display value="12-Kanal-EKG"/>
+  </concept>
+  <concept>
+    <code value="Medizintechnik"/>
+    <display value="Medizintechnik"/>
+  </concept>
+  <concept>
+    <code value="LagTrans"/>
+    <display value="Lagerung und Rettungstechnik"/>
+  </concept>
+  <concept>
+    <code value="DurchfHeilkundlMassn"/>
+    <display value="Eigenverantwortliche heilkundliche Maßnahmen"/>
+  </concept>
+  <concept>
+    <code value="Behandlungspfad"/>
+    <display value="Behandlungspfad"/>
+  </concept>
+  <concept>
+    <code value="Airway2"/>
+    <display value="Atemwegsmaßnahmen (Detail)"/>
+  </concept>
+  <concept>
+    <code value="EndotrachealGroesse"/>
+    <display value="Tubusgröße"/>
+  </concept>
+  <concept>
+    <code value="SauerstoffgabeLiterMin"/>
+    <display value="Sauerstoff (l/min)"/>
+  </concept>
+  <concept>
+    <code value="IntubationVersuchAnzahl"/>
+    <display value="Anzahl Intubationsversuche"/>
+  </concept>
+  <concept>
+    <code value="CirculationZugang2"/>
+    <display value="Vorhandene Zugänge"/>
+  </concept>
+  <concept>
+    <code value="ZugangArt"/>
+    <display value="Art Gefäßzugang"/>
+  </concept>
+  <concept>
+    <code value="ZugangArtSonstige"/>
+    <display value="Art Gefäßzugang, sonstige"/>
+  </concept>
+  <concept>
+    <code value="ZugangOrt"/>
+    <display value="Ort Gefäßzugang"/>
+  </concept>
+  <concept>
+    <code value="ZugangOrtSonstige"/>
+    <display value="Ort Gefäßzugang, sonstiger"/>
+  </concept>
+  <concept>
+    <code value="ZugangSeite"/>
+    <display value="Seite Gefäßzugang"/>
+  </concept>
+  <concept>
+    <code value="ZugangGroesse"/>
+    <display value="Größe Gefäßzugang"/>
+  </concept>
+  <concept>
+    <code value="ZugangGroesseSonstige"/>
+    <display value="Größe Gefäßzugang, sonstige"/>
+  </concept>
+  <concept>
+    <code value="ZugangAnzahl"/>
+    <display value="Anzahl Gefäßzugänge"/>
+  </concept>
+  <concept>
+    <code value="ZugangErschwert"/>
+    <display value="Zugang erschwert"/>
+  </concept>
+  <concept>
+    <code value="Beatmung"/>
+    <display value="Beatmungsform"/>
+  </concept>
+  <concept>
+    <code value="BeatmungFiO2"/>
+    <display value="FiO₂ maximal"/>
+  </concept>
+  <concept>
+    <code value="BeatmungAF"/>
+    <display value="Beatmungsfrequenz maximal"/>
+  </concept>
+  <concept>
+    <code value="BeatmungAMV"/>
+    <display value="Atemminutenvolumen maximal"/>
+  </concept>
+  <concept>
+    <code value="BeatmungPEEP"/>
+    <display value="PEEP maximal"/>
+  </concept>
+  <concept>
+    <code value="BeatmungPmax"/>
+    <display value="Spitzendruck maximal"/>
+  </concept>
+  <concept>
+    <code value="DefiArtGeraet"/>
+    <display value="Art des Defibrillators"/>
+  </concept>
+  <concept>
+    <code value="DefiSchockZ1"/>
+    <display value="Zeitpunkt erster Schock"/>
+  </concept>
+  <concept>
+    <code value="DefiSchockAnzahl"/>
+    <display value="Anzahl Schocks"/>
+  </concept>
+  <concept>
+    <code value="DefiSchockEnergie"/>
+    <display value="Energie maximal"/>
+  </concept>
+  <concept>
+    <code value="MassnahmenWeitere"/>
+    <display value="Weitere Maßnahmen"/>
+  </concept>
+  <concept>
+    <code value="MassnahmenLagerungSonstige"/>
+    <display value="Lagerung, sonstige"/>
+  </concept>
+  <concept>
+    <code value="MassnahmenSpritzenpumpenAnzahl"/>
+    <display value="Anzahl Spritzenpumpen"/>
+  </concept>
+  <concept>
+    <code value="MassnahmenSonstige"/>
+    <display value="Sonstige Maßnahmen"/>
+  </concept>
+  <concept>
+    <code value="DurchfHeilkundlMassnText"/>
+    <display value="Heilkundliche Maßnahmen (Freitext)"/>
+  </concept>
+  <concept>
+    <code value="MedikamentoeseTherapie"/>
+    <display value="Medikamentöse Therapie"/>
+  </concept>
+  <concept>
+    <code value="MedikamentengabeEintrag"/>
+    <display value="Einzelne Medikamentengabe"/>
+  </concept>
+  <concept>
+    <code value="InfusionsgabeEintrag"/>
+    <display value="Einzelne Infusionsgabe"/>
+  </concept>
+  <concept>
+    <code value="GefaesszugangEintrag"/>
+    <display value="Einzelner Gefäßzugang"/>
+  </concept>
+  <concept>
+    <code value="Medikamentengabe"/>
+    <display value="Medikamente"/>
+  </concept>
+  <concept>
+    <code value="Infusionsgabe"/>
+    <display value="Infusionen"/>
+  </concept>
+  <concept>
+    <code value="MedikamentengabeDosis"/>
+    <display value="Dosis"/>
+  </concept>
+  <concept>
+    <code value="InfusionsgabeMenge"/>
+    <display value="Infusionsmenge"/>
+  </concept>
+  <concept>
+    <code value="Lysetherapie"/>
+    <display value="Lysetherapie"/>
+  </concept>
+  <concept>
+    <code value="LysetherapieBeginn"/>
+    <display value="Beginn Lysetherapie"/>
+  </concept>
+  <concept>
+    <code value="AbschlussBefundeBT"/>
+    <display value="Abschlussbefunde bei Transport"/>
+  </concept>
+  <concept>
+    <code value="Bewusstsein2"/>
+    <display value="Bewusstseinslage"/>
+  </concept>
+  <concept>
+    <code value="GlasgowComaScale2"/>
+    <display value="GCS"/>
+  </concept>
+  <concept>
+    <code value="NeurologischeAuffaelligkeiten2"/>
+    <display value="Neurologische Auffälligkeiten"/>
+  </concept>
+  <concept>
+    <code value="SystolischerBlutdruck2"/>
+    <display value="Blutdruck systolisch"/>
+  </concept>
+  <concept>
+    <code value="EKGBefund2"/>
+    <display value="EKG-Befund"/>
+  </concept>
+  <concept>
+    <code value="Herzfrequenz2"/>
+    <display value="Herzfrequenz"/>
+  </concept>
+  <concept>
+    <code value="Atemfrequenz2"/>
+    <display value="Atemfrequenz"/>
+  </concept>
+  <concept>
+    <code value="Sauerstoffsaettigung2"/>
+    <display value="Sauerstoffsättigung (SpO₂)"/>
+  </concept>
+  <concept>
+    <code value="Schmerzempfinden2"/>
+    <display value="Schmerz (NRS)"/>
+  </concept>
+  <concept>
+    <code value="Atmung2"/>
+    <display value="Atmung (klinisch)"/>
+  </concept>
+  <concept>
+    <code value="Psyche2"/>
+    <display value="Psychischer Zustand"/>
+  </concept>
+  <concept>
+    <code value="Pupillenweite2"/>
+    <display value="Pupillenweite"/>
+  </concept>
+  <concept>
+    <code value="Lichtreaktion2"/>
+    <display value="Lichtreaktion"/>
+  </concept>
+  <concept>
+    <code value="SoSiTransport"/>
+    <display value="Sondersignal bei Transport"/>
+  </concept>
+  <concept>
+    <code value="OrtPatUeberg"/>
+    <display value="Übergabeort"/>
+  </concept>
+  <concept>
+    <code value="ZeitWerte2"/>
+    <display value="Zeitpunkt Abschlussbefund"/>
+  </concept>
+  <concept>
+    <code value="NeurologieVerlauf"/>
+    <display value="Neurologischer Verlauf"/>
+  </concept>
+  <concept>
+    <code value="GCSWert2"/>
+    <display value="GCS-Summe"/>
+  </concept>
+  <concept>
+    <code value="NeurologischeAuffaelligkeitenSonstige2"/>
+    <display value="Sonstige neurologische Auffälligkeiten"/>
+  </concept>
+  <concept>
+    <code value="ExtremitaetenbewegungArmRechts2"/>
+    <display value="Kraft Arm rechts"/>
+  </concept>
+  <concept>
+    <code value="ExtremitaetenbewegungArmLinks2"/>
+    <display value="Kraft Arm links"/>
+  </concept>
+  <concept>
+    <code value="ExtremitaetenbewegungBeinRechts2"/>
+    <display value="Kraft Bein rechts"/>
+  </concept>
+  <concept>
+    <code value="ExtremitaetenbewegungBeinLinks2"/>
+    <display value="Kraft Bein links"/>
+  </concept>
+  <concept>
+    <code value="PupillenweiteRechts2"/>
+    <display value="Pupillenweite rechts"/>
+  </concept>
+  <concept>
+    <code value="PupillenweiteLinks2"/>
+    <display value="Pupillenweite links"/>
+  </concept>
+  <concept>
+    <code value="LichtreaktionRechts2"/>
+    <display value="Lichtreaktion rechts"/>
+  </concept>
+  <concept>
+    <code value="LichtreaktionLinks2"/>
+    <display value="Lichtreaktion links"/>
+  </concept>
+  <concept>
+    <code value="DiastolischerBlutdruck2"/>
+    <display value="Blutdruck diastolisch"/>
+  </concept>
+  <concept>
+    <code value="SauerstoffsaettigungRaumluft2"/>
+    <display value="SpO₂ bei Raumluft gemessen"/>
+  </concept>
+  <concept>
+    <code value="HerzfrequenzRhythmisch2"/>
+    <display value="Herzaktion rhythmisch"/>
+  </concept>
+  <concept>
+    <code value="OrtPatUebergSonstige"/>
+    <display value="Übergabeort, sonstiger"/>
+  </concept>
+  <concept>
+    <code value="UebergVerzoegert"/>
+    <display value="Übergabe verzögert"/>
+  </concept>
+  <concept>
+    <code value="UebergName"/>
+    <display value="Übernehmende Person"/>
+  </concept>
+  <concept>
+    <code value="Bemerkungen"/>
+    <display value="Bemerkungen"/>
+  </concept>
+  <concept>
+    <code value="AbschlussBefundeBTAV"/>
+    <display value="Abschlussbefunde bei Transport und ambulanter Versorgung"/>
+  </concept>
+  <concept>
+    <code value="Blutzuckerwert2"/>
+    <display value="Blutzucker (letzter Wert)"/>
+  </concept>
+  <concept>
+    <code value="EtCO2Wert2"/>
+    <display value="etCO₂ (letzter Wert)"/>
+  </concept>
+  <concept>
+    <code value="Zielklinik"/>
+    <display value="Zielklinik"/>
+  </concept>
+  <concept>
+    <code value="NummerZK"/>
+    <display value="Kennung Zielklinik"/>
+  </concept>
+  <concept>
+    <code value="AnmeldungPatient"/>
+    <display value="Voranmeldung erfolgt"/>
+  </concept>
+  <concept>
+    <code value="AnmeldungWo"/>
+    <display value="Voranmeldung bei Ressource"/>
+  </concept>
+  <concept>
+    <code value="AnmeldungWoSonstige"/>
+    <display value="Voranmeldung, sonstige Ressource"/>
+  </concept>
+  <concept>
+    <code value="Transportziel"/>
+    <display value="Transportziel (Freitext)"/>
+  </concept>
+  <concept>
+    <code value="EinsatzBesonderheiten"/>
+    <display value="Einsatzbesonderheiten"/>
+  </concept>
+  <concept>
+    <code value="Einsatzbesonderheiten"/>
+    <display value="Einsatzbesonderheiten"/>
+  </concept>
+  <concept>
+    <code value="PreEmergencyStatus"/>
+    <display value="Zustand vor dem Notfall"/>
+  </concept>
+  <concept>
+    <code value="Reanimation"/>
+    <display value="Reanimation"/>
+  </concept>
+  <concept>
+    <code value="Reanimationssituation"/>
+    <display value="Reanimationssituation"/>
+  </concept>
+  <concept>
+    <code value="ReanimationDetails"/>
+    <display value="Reanimation im Detail"/>
+  </concept>
+  <concept>
+    <code value="Reanimationstechnik"/>
+    <display value="Reanimationstechnik"/>
+  </concept>
+  <concept>
+    <code value="URKRSTST"/>
+    <display value="Vermutete Ursache Kreislaufstillstand"/>
+  </concept>
+  <concept>
+    <code value="SPORT"/>
+    <display value="Zusammenhang mit Sport"/>
+  </concept>
+  <concept>
+    <code value="ZEOFR"/>
+    <display value="Eintreffen First Responder"/>
+  </concept>
+  <concept>
+    <code value="ZCKB"/>
+    <display value="Kollaps beobachtet durch"/>
+  </concept>
+  <concept>
+    <code value="ZCHDM"/>
+    <display value="Herzdruckmassage begonnen durch"/>
+  </concept>
+  <concept>
+    <code value="ZCDEFI"/>
+    <display value="Erste Defibrillation durch"/>
+  </concept>
+  <concept>
+    <code value="ZHDM"/>
+    <display value="Beginn Herzdruckmassage"/>
+  </concept>
+  <concept>
+    <code value="ZDEFI1"/>
+    <display value="Zeitpunkt erste Defibrillation"/>
+  </concept>
+  <concept>
+    <code value="ZROSC1"/>
+    <display value="Zeitpunkt erster ROSC"/>
+  </concept>
+  <concept>
+    <code value="ROSC"/>
+    <display value="ROSC erreicht"/>
+  </concept>
+  <concept>
+    <code value="KHAUF"/>
+    <display value="Zustand bei Klinikaufnahme"/>
+  </concept>
+  <concept>
+    <code value="ZTOD"/>
+    <display value="Ende der Reanimationsmaßnahmen"/>
+  </concept>
+  <concept>
+    <code value="ReanimationJa"/>
+    <display value="Reanimationsverlauf"/>
+  </concept>
+  <concept>
+    <code value="ReanimationFeedback"/>
+    <display value="Feedbacksystem eingesetzt"/>
+  </concept>
+  <concept>
+    <code value="ReanimationTelefon"/>
+    <display value="Telefonreanimation"/>
+  </concept>
+  <concept>
+    <code value="ReanimationNein"/>
+    <display value="Grund keine Reanimation"/>
+  </concept>
+  <concept>
+    <code value="ReanimationNeinSonstige"/>
+    <display value="Grund keine Reanimation, sonstiger"/>
+  </concept>
+  <concept>
+    <code value="UrsacheSonstige"/>
+    <display value="Ursache, sonstige"/>
+  </concept>
+  <concept>
+    <code value="KollapsBeobachtetSonstige"/>
+    <display value="Kollaps beobachtet durch, sonstige"/>
+  </concept>
+  <concept>
+    <code value="BeginnHDMSonstige"/>
+    <display value="Herzdruckmassage begonnen durch, sonstige"/>
+  </concept>
+  <concept>
+    <code value="ErsteDefiSonstige"/>
+    <display value="Erste Defibrillation durch, sonstige"/>
+  </concept>
+  <concept>
+    <code value="TodInfo"/>
+    <display value="Todesumstände"/>
+  </concept>
+  <concept>
+    <code value="TodArt"/>
+    <display value="Todesart"/>
+  </concept>
+  <concept>
+    <code value="TodZeit"/>
+    <display value="Todeszeitpunkt"/>
+  </concept>
+</CodeSystem>

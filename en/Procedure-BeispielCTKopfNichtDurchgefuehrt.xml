@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Procedure xmlns="http://hl7.org/fhir">
+  <id value="BeispielCTKopfNichtDurchgefuehrt"/>
+  <meta>
+    <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-ct-kopf-durchgefuhrt"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="extensions"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: Procedure BeispielCTKopfNichtDurchgefuehrt</b></p><a name="BeispielCTKopfNichtDurchgefuehrt"> </a><a name="hcBeispielCTKopfNichtDurchgefuehrt"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-ct-kopf-durchgefuhrt.html">CT Kopf durchgeführt (AKTIN)</a></p></div><p><b>status</b>: Not Done</p><p><b>category</b>: <span title="Codes:{http://snomed.info/sct 363679005}">Imaging (procedure)</span></p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 303653007}">Computed tomography of head (procedure)</span></p><p><b>subject</b>: <a href="https://simplifier.net/resolve?scope=de.ihe-d.terminology@3.0.1&amp;canonical=http://fhir.de/packages/de.ihe-d.terminology/Patient/BeispielPatient">Patient/BeispielPatient</a></p><p><b>performed</b>: Absent because: not-applicable</p></div>
+  </text>
+  <status value="not-done"/>
+  <category>
+    <coding>
+      <system value="http://snomed.info/sct"/>
+      <code value="363679005"/>
+      <display value="Imaging (procedure)"/>
+    </coding>
+  </category>
+  <code>
+    <coding>
+      <system value="http://snomed.info/sct"/>
+      <code value="303653007"/>
+      <display value="Computed tomography of head (procedure)"/>
+    </coding>
+  </code>
+  <subject>
+    <reference value="Patient/BeispielPatient"/>
+  </subject>
+  <performedDateTime>
+    <extension url="http://hl7.org/fhir/StructureDefinition/data-absent-reason">
+      <valueCode value="not-applicable"/>
+    </extension>
+  </performedDateTime>
+</Procedure>

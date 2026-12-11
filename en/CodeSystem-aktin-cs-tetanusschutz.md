@@ -1,0 +1,66 @@
+# Tetanusschutz (AKTIN, Entwurf) - AKTIN Notfalldokumentation v2.0.0
+
+## CodeSystem: Tetanusschutz (AKTIN, Entwurf) (Experimental) 
+
+This Code system is referenced in the definition of the following value sets:
+
+* [Tetanusschutz (Entwurf)](ValueSet-aktin-vs-tetanusschutz.md)
+
+-------
+
+ [Description of the above table(s)](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#terminology). 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-tetanusschutz",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-tetanusschutz",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_tetanusschutz",
+  "title" : "Tetanusschutz (AKTIN, Entwurf)",
+  "status" : "draft",
+  "experimental" : true,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Vorläufige Codes für den Tetanusschutz. Die Konzeptliste des Datenelements 6 hat in ART-DECOR noch keine Codes.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 2,
+  "concept" : [{
+    "code" : "1",
+    "display" : "Patient hat Tetanusschutz"
+  },
+  {
+    "code" : "0",
+    "display" : "Patient hat keinen Tetanusschutz"
+  }]
+}
+
+```

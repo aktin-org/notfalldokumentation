@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-prae-psychischer-zustand"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-prae-psychischer-zustand</b></p><a name="aktin-cm-prae-psychischer-zustand"> </a><a name="hcaktin-cm-prae-psychischer-zustand"> </a><p>Mapping from <a href="ValueSet-aktin-vs-psychischer-zustand.html">Psychischer Zustand</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href="CodeSystem-aktin-cs-psychischer-zustand.html">Psychischer Zustand</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>00 (unauffällig)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>281900007 (No abnormality detected)</td><td>Der Zielcode ist nicht auf den psychischen Befund eingeschränkt, der Bezug ergibt sich aus Observation.code.</td></tr><tr><td>01 (aggressiv)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>61372001 (Aggressive behavior)</td><td/></tr><tr><td>02 (depressiv)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>366979004 (Depressed mood)</td><td/></tr><tr><td>03 (wahnhaft)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>2073000 (Delusion)</td><td/></tr><tr><td>04 (verwirrt)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>286933003 (Confusional state)</td><td/></tr><tr><td>05 (verlangsamt)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>398991009 (Motor retardation)</td><td>Der Zielcode bezeichnet die motorische Verlangsamung.</td></tr><tr><td>06 (manisch)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>231494001 (Mania)</td><td/></tr><tr><td>07 (erregt)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>24199005 (Feeling agitated)</td><td/></tr><tr><td>08 (ängstlich)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>48694002 (Anxiety)</td><td/></tr><tr><td>09 (suizidal)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>6471006 (Suicidal thoughts)</td><td>Der Zielcode bezeichnet Suizidgedanken. Ein erhöhtes Suizidrisiko wäre 225444004.</td></tr><tr><td>10 (motorisch unruhig)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>47295007 (Psychomotor agitation)</td><td/></tr><tr><td>98 (Sonstige)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>74964007 (Other)</td><td/></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="CodeSystem-aktin-cs-psychischer-zustand.html">Psychischer Zustand</a> to<a href="http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-psychischer-zustand"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM_prae_psychischer_zustand"/>
+  <title value="ConceptMap Präklinik: Psychischer Zustand (DIVI/MIND 7.1) nach SNOMED CT"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „Psychischer Zustand“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <sourceUri value="http://aktin.org/fhir/ValueSet/aktin-vs-psychischer-zustand"/>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-psychischer-zustand"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="00"/>
+      <display value="unauffällig"/>
+      <target>
+        <code value="281900007"/>
+        <display value="No abnormality detected"/>
+        <equivalence value="wider"/>
+        <comment value="Der Zielcode ist nicht auf den psychischen Befund eingeschränkt, der Bezug ergibt sich aus Observation.code."/>
+      </target>
+    </element>
+    <element>
+      <code value="01"/>
+      <display value="aggressiv"/>
+      <target>
+        <code value="61372001"/>
+        <display value="Aggressive behavior"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="02"/>
+      <display value="depressiv"/>
+      <target>
+        <code value="366979004"/>
+        <display value="Depressed mood"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="03"/>
+      <display value="wahnhaft"/>
+      <target>
+        <code value="2073000"/>
+        <display value="Delusion"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="04"/>
+      <display value="verwirrt"/>
+      <target>
+        <code value="286933003"/>
+        <display value="Confusional state"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="05"/>
+      <display value="verlangsamt"/>
+      <target>
+        <code value="398991009"/>
+        <display value="Motor retardation"/>
+        <equivalence value="inexact"/>
+        <comment value="Der Zielcode bezeichnet die motorische Verlangsamung."/>
+      </target>
+    </element>
+    <element>
+      <code value="06"/>
+      <display value="manisch"/>
+      <target>
+        <code value="231494001"/>
+        <display value="Mania"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="07"/>
+      <display value="erregt"/>
+      <target>
+        <code value="24199005"/>
+        <display value="Feeling agitated"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="08"/>
+      <display value="ängstlich"/>
+      <target>
+        <code value="48694002"/>
+        <display value="Anxiety"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="09"/>
+      <display value="suizidal"/>
+      <target>
+        <code value="6471006"/>
+        <display value="Suicidal thoughts"/>
+        <equivalence value="inexact"/>
+        <comment value="Der Zielcode bezeichnet Suizidgedanken. Ein erhöhtes Suizidrisiko wäre 225444004."/>
+      </target>
+    </element>
+    <element>
+      <code value="10"/>
+      <display value="motorisch unruhig"/>
+      <target>
+        <code value="47295007"/>
+        <display value="Psychomotor agitation"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="98"/>
+      <display value="Sonstige"/>
+      <target>
+        <code value="74964007"/>
+        <display value="Other"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-psychischer-zustand"/>
+    <target value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+    <element>
+      <code value="-1"/>
+      <display value="nicht untersucht"/>
+      <target>
+        <code value="not-performed"/>
+        <display value="Not Performed"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="99"/>
+      <display value="nicht beurteilbar"/>
+      <target>
+        <code value="unknown"/>
+        <display value="Unknown"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

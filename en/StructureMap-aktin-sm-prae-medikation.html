@@ -1,0 +1,457 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+    <title>aktin-sm-prae-medikation - AKTIN Notfalldokumentation v2.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link rel="stylesheet" href="fhir.css"/>
+
+    <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap-fhir.css"/>
+
+    <!-- Project extras -->
+    <link rel="stylesheet" href="assets/css/pygments-manni.css"/>
+    <link rel="stylesheet" href="assets/css/jquery-ui.css"/>
+  	<link rel="stylesheet" href="assets/css/prism.css"/>
+    <link rel="stylesheet" href="assets/css/liquid.css"/>
+    <link rel="stylesheet" href="assets/css/project.css"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link rel="stylesheet" href="assets/css/artdecor.css"/>
+<link rel="stylesheet" href="assets/css/decor.css"/>
+
+    <script src="fhir-table-scripts.js" type="text/javascript"> </script>
+    <script src="fhir-publisher-scripts.js" type="text/javascript"> </script>
+    <script src="assets/js/direction-management.js" type="text/javascript"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- [if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif] -->
+
+    <!-- Favicons -->
+    <link sizes="144x144" rel="fhir-logo" href="assets/ico/icon-fhir-144.png"/>
+    <link sizes="114x114" rel="fhir-logo" href="assets/ico/icon-fhir-114.png"/>
+    <link sizes="72x72" rel="fhir-logo" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script src="assets/js/prism.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-fhirpath.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-cql.js" type="text/javascript"></script>
+    <script src="assets/js/mermaid-init.js" type="text/javascript"></script>
+    <style type="text/css">h2{--heading-prefix:"13.373"}
+    h3,h4,h5,h6{--heading-prefix:"13.373"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <a no-external="true" id="project-logo" href="http://aktin.org"><img src="assets/images/aktin-hl7-artdecor-logo.png" alt="AKTIN.org" height="60"/> </a>
+        </div>
+
+        <div id="family-nav">
+          <a no-external="true" id="family-logo" href="http://hl7.org/fhir"><img src="assets/images/fhir-logo-www.png" alt="AKTIN.org" height="60"/> </a>
+        </div>
+        <!-- <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div> -->      
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">AKTIN Notfalldokumentation</span>
+            <br/>
+            <span style="display:inline-block;">2.0.0 - ci-build
+
+
+
+  <img src="../assets/images/deu.svg" alt="Germany flag" title="Germany" height="16"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!-- status-bar -->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" data-toggle="collapse" type="button" class="navbar-toggle">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a href="http://hl7.org/fhir/R4/index.html" class="navbar-brand hidden">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml -->
+
+<ul class="nav navbar-nav">
+  <li>
+    <a href="index.html">Startseite</a>
+  </li>
+  <li>
+    <a href="introduction.html">Einführung</a>
+  </li>
+  <li>
+    <a href="technicalbackground.html">Technischer Hintergrund</a>
+  </li>
+  <li>
+    <a href="scenarios.html">Datenmodelle / Szenarien</a>
+  </li>
+  <li>
+    <a href="emergencydepartment.html">Notaufnahme</a>
+  </li>
+  <li>
+    <a href="prehospital.html">Präklinik</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Technische Artefakte
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profile / Beispiele</a>
+      </li>
+      <li>
+        <a href="fmlmodules.html">FHIR Mapping Language Module</a>
+      </li>
+      <li>
+        <a href="registrymessages.html">Registermeldungen</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminologien</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!-- status-bar -->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href="toc.html"><b>Table of Contents</b></a></li><li><a href="artifacts.html"><b>Artifacts Summary</b></a></li><li><b>aktin-sm-prae-medikation</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-canonical -->
+<div class="col-12">
+  <!-- ReleaseHeader --><p id="publish-box">AKTIN Notfalldokumentation - Local Development build (v2.0.0) built by the FHIR (HL7&reg; FHIR&reg; Standard) Build Tools. See the <a href="http://aktin.org/fhir/history.html">Directory of published versions</a></p><!-- EndReleaseHeader -->
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="StructureMap-aktin-sm-prae-medikation.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="StructureMap-aktin-sm-prae-medikation.json.html">JSON</a>
+    </li>
+  
+
+
+
+
+</ul>
+
+  <a name="root"> </a>
+
+
+  <h2 id="root">StructureMap: aktin-sm-prae-medikation
+
+  </h2>
+
+  <table class="colsd" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation<button data-clipboard-text="http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation" title="Click to copy URL" class="btn-copy"></button></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">2.0.0<button data-clipboard-text="http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation|2.0.0" title="Click to copy versioned URL" class="btn-copy"></button></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label for="showChanges" style="margin:0;font-weight:normal">Highlight text changes?</label>
+  
+        <input data-fhir-action="toggle-changes" style="margin:0" id="showChanges" type="checkbox"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Draft
+          
+
+            as of 
+2026-12-11
+
+          
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">aktin-sm-prae-medikation</span></td>
+    </tr>
+
+
+
+
+  </table>
+
+
+<div data-fhir="generated">
+<p>Medikation aus dem Notfalleinsatzprotokoll: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement</p>
+
+</div>
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+<!-- <p>
+  Formats: <a href="StructureMap-aktin-sm-prae-medikation.xml.html">XML</a>, <a href="StructureMap-aktin-sm-prae-medikation.json.html">JSON</a>, <a href="StructureMap-aktin-sm-prae-medikation.ttl.html">Turtle</a>
+  </p> -->
+
+  
+
+
+  <div data-fhir="generated"><p class="res-header-id"></p><a name="aktin-sm-prae-medikation"> </a><a name="hcaktin-sm-prae-medikation"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><pre class="fml">
+<b>map</b><span style="color: navy"> "</span>http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation<span style="color: navy">" = "</span>aktin-sm-prae-medikation<span style="color: navy">"
+
+</span><span style="color: navy">// </span><span style="color: green">Medikation aus dem Notfalleinsatzprotokoll: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement</span>
+
+<b>uses</b><span style="color: navy"> "</span><a href="http://hl7.org/fhir/R4/questionnaireresponse.html" title="QuestionnaireResponse">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style="color: navy">" </span><b>alias </b>QuestionnaireResponse <b>as </b><b>source</b>
+<b>uses</b><span style="color: navy"> "</span><a href="http://hl7.org/fhir/R4/bundle.html" title="Bundle">http://hl7.org/fhir/StructureDefinition/Bundle</a><span style="color: navy">" </span><b>alias </b>Bundle <b>as </b><b>target</b>
+<b>uses</b><span style="color: navy"> "</span><a href="http://hl7.org/fhir/R4/medicationadministration.html" title="MedicationAdministration">http://hl7.org/fhir/StructureDefinition/MedicationAdministration</a><span style="color: navy">" </span><b>alias </b>MedicationAdministration <b>as </b><b>target</b>
+<b>uses</b><span style="color: navy"> "</span><a href="http://hl7.org/fhir/R4/medicationstatement.html" title="MedicationStatement">http://hl7.org/fhir/StructureDefinition/MedicationStatement</a><span style="color: navy">" </span><b>alias </b>MedicationStatement <b>as </b><b>target</b>
+
+<span style="color: navy">// </span><span style="color: green">Entwurf, noch nicht mit einer Mapping-Engine ausgeführt.</span>
+<span style="color: navy">// </span><span style="color: green">Quelle: QuestionnaireResponse zum Questionnaire</span>
+<span style="color: navy">// </span><span style="color: green">http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll</span>
+<span style="color: navy">// </span><span style="color: green">Gruppe "Medikamentöse Therapie" (5199) mit den wiederholbaren Untergruppen</span>
+<span style="color: navy">// </span><span style="color: green">- "Einzelne Medikamentengabe" (5281): Medikamente (5200), Dosis (5202)</span>
+<span style="color: navy">// </span><span style="color: green">- "Einzelne Infusionsgabe" (5282):    Infusionen (5201), Infusionsmenge (5203)</span>
+<span style="color: navy">// </span><span style="color: green">Ziel:   Bundle mit je einer Ressource pro Untergruppe:</span>
+<span style="color: navy">// </span><span style="color: green">- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,</span>
+<span style="color: navy">// </span><span style="color: green">zum Beispiel 1001iv = Fentanyl i.v.</span>
+<span style="color: navy">// </span><span style="color: green">- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx</span>
+<span style="color: navy">// </span><span style="color: green">("vorbehandelt mit ..."), zum Beispiel 1097xx.</span>
+<span style="color: navy">// </span><span style="color: green">Übersetzung der Codes:</span>
+<span style="color: navy">// </span><span style="color: green">- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)</span>
+<span style="color: navy">// </span><span style="color: green">- ATC:              ConceptMap aktin-cm-medikamente-atc</span>
+<span style="color: navy">// </span><span style="color: green">- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg</span>
+<span style="color: navy">// </span><span style="color: green">Dosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum</span>
+<span style="color: navy">// </span><span style="color: green">Medikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.</span>
+<b>group </b>Medikation<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle<span style="color: navy">)</span><span style="color: navy"> {
+</span>  qr<span style="color: navy"><b> -&gt; </b></span>bundle.type = <span style="color: blue">'collection'</span> <i>"bundleTyp"</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Gruppe Medikamentöse Therapie (5199)</span>
+  qr.item<b> as </b><span style="color: maroon">kapitel</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5199'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    <span style="color: navy">// </span><span style="color: green">Einzelne Medikamentengabe (5281) und Einzelne Infusionsgabe (5282), je Gabe eine Untergruppe</span>
+    kapitel.item<b> as </b><span style="color: maroon">eintrag</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5281') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5282')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      <span style="color: navy">// </span><span style="color: green">Medikamente (5200) beziehungsweise Infusionen (5201)</span>
+      eintrag.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5200') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5201')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        <span style="color: navy">// </span><span style="color: green">Gabe im Einsatz: Code endet nicht auf xx</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code.endsWith('xx').not()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'MedicationAdministration'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">gabe</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>Medikationsgabe<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">eintrag</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">gabe</span><span style="color: navy">)</span> <i>"gabeFuellen"</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>"gabe"</i><span style="color: navy">;</span>
+        <span style="color: navy">// </span><span style="color: green">Vorbehandlung: Code endet auf xx</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code.endsWith('xx')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'MedicationStatement'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">vorbehandlung</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>Vorbehandlung<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">eintrag</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">vorbehandlung</span><span style="color: navy">)</span> <i>"vorbehandlungFuellen"</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>"vorbehandlung"</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>"medikamentOderInfusion"</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>"einzelneGabe"</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>"medikamentoeseTherapie"</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><b>group </b>Medikationsgabe<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">eintrag</span>, <b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">gabe</span><span style="color: navy"> : </span>MedicationAdministration<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> gabe.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe'</span> <i>"profil"</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span>gabe.status = <span style="color: blue">'completed'</span> <i>"status"</i><span style="color: navy">;</span>
+  qr.subject<b> as </b><span style="color: maroon">patient</span><span style="color: navy"><b> -&gt; </b></span>gabe.subject = <span style="color: maroon">patient</span> <i>"patient"</i><span style="color: navy">;</span>
+  qr.encounter<b> as </b><span style="color: maroon">einsatz</span><span style="color: navy"><b> -&gt; </b></span>gabe.context = <span style="color: maroon">einsatz</span> <i>"einsatz"</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Das Protokoll kennt keinen Zeitpunkt je Gabe. Vorläufig gilt der Zeitpunkt der Dokumentation.</span>
+  qr.authored<b> as </b><span style="color: maroon">zeit</span><span style="color: navy"><b> -&gt; </b></span>gabe.effective = <span style="color: maroon">zeit</span> <i>"zeitpunkt"</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Medikament: ursprünglicher Code der Spezifikation plus Wirkstoff (SNOMED CT) und ATC-Code aus den ConceptMaps</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">code</span><span style="color: navy"><b> -&gt; </b></span>gabe.medication = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">medikament</span><b> then</b><span style="color: navy"> {
+</span>    code<span style="color: navy"><b> -&gt; </b></span>medikament.coding = <span style="color: maroon">code</span> <i>"codeDerSpezifikation"</i><span style="color: navy">;</span>
+    code<span style="color: navy"><b> -&gt; </b></span>medikament.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">code</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>"wirkstoff"</i><span style="color: navy">;</span>
+    code<span style="color: navy"><b> -&gt; </b></span>medikament.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">code</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-atc'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>"atc"</i><span style="color: navy">;</span>
+    code.display<b> as </b><span style="color: maroon">anzeige</span><span style="color: navy"><b> -&gt; </b></span>medikament.text = <span style="color: maroon">anzeige</span> <i>"text"</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>"medikament"</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Dosierung: Applikationsweg aus demselben Code, Dosis (5202) oder Infusionsmenge (5203) aus derselben Untergruppe</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span>gabe.dosage<b> as </b><span style="color: maroon">dosierung</span><b> then</b><span style="color: navy"> {
+</span>    antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">code</span><span style="color: navy"><b> -&gt; </b></span>dosierung.route = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">weg</span><b> then</b><span style="color: navy"> {
+</span>      code<span style="color: navy"><b> -&gt; </b></span>weg.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">code</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-applikationsweg'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>"applikationsweg"</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>"weg"</i><span style="color: navy">;</span>
+    eintrag.item<b> as </b><span style="color: maroon">angabe</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5202') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5203')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      angabe.answer<b> as </b><span style="color: maroon">wert</span><b> then</b><span style="color: navy"> {
+</span>        wert.value<b> as </b><span style="color: maroon">text</span><span style="color: navy"><b> -&gt; </b></span>dosierung.text = <span style="color: maroon">text</span> <i>"dosisText"</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>"dosisAntwort"</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>"dosisOderMenge"</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>"dosierung"</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><b>group </b>Vorbehandlung<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">eintrag</span>, <b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">vorbehandlung</span><span style="color: navy"> : </span>MedicationStatement<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> vorbehandlung.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-vorbehandlung'</span> <i>"profil"</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span>vorbehandlung.status = <span style="color: blue">'unknown'</span> <i>"status"</i><span style="color: navy">;</span>
+  qr.subject<b> as </b><span style="color: maroon">patient</span><span style="color: navy"><b> -&gt; </b></span>vorbehandlung.subject = <span style="color: maroon">patient</span> <i>"patient"</i><span style="color: navy">;</span>
+  qr.encounter<b> as </b><span style="color: maroon">einsatz</span><span style="color: navy"><b> -&gt; </b></span>vorbehandlung.context = <span style="color: maroon">einsatz</span> <i>"einsatz"</i><span style="color: navy">;</span>
+  qr.authored<b> as </b><span style="color: maroon">zeit</span><span style="color: navy"><b> -&gt; </b></span>vorbehandlung.dateAsserted = <span style="color: maroon">zeit</span> <i>"dokumentiertAm"</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Ein Zeitpunkt der Vorbehandlung ist nicht dokumentiert: effective[x] mit data-absent-reason</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> vorbehandlung.effective = <b>create</b><span style="color: navy">(</span><span style="color: blue">'dateTime'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">zeitpunkt</span><span style="color: navy">, </span> zeitpunkt.extension<b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.url = <span style="color: blue">'http://hl7.org/fhir/StructureDefinition/data-absent-reason'</span><span style="color: navy">, </span> grund.value = <b>cast</b><span style="color: navy">(</span><span style="color: blue">'unknown'</span><span style="color: navy">, </span><span style="color: blue">'code'</span><span style="color: navy">)</span> <i>"zeitpunktUnbekannt"</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Medikament: ursprünglicher Code der Spezifikation plus Wirkstoffgruppe (SNOMED CT) und ATC-Code aus den ConceptMaps, kein Applikationsweg</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">code</span><span style="color: navy"><b> -&gt; </b></span>vorbehandlung.medication = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">medikament</span><b> then</b><span style="color: navy"> {
+</span>    code<span style="color: navy"><b> -&gt; </b></span>medikament.coding = <span style="color: maroon">code</span> <i>"codeDerSpezifikation"</i><span style="color: navy">;</span>
+    code<span style="color: navy"><b> -&gt; </b></span>medikament.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">code</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>"wirkstoff"</i><span style="color: navy">;</span>
+    code<span style="color: navy"><b> -&gt; </b></span>medikament.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">code</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-atc'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>"atc"</i><span style="color: navy">;</span>
+    code.display<b> as </b><span style="color: maroon">anzeige</span><span style="color: navy"><b> -&gt; </b></span>medikament.text = <span style="color: maroon">anzeige</span> <i>"text"</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>"medikament"</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Dosis oder Menge aus derselben Untergruppe, falls dokumentiert</span>
+  eintrag.item<b> as </b><span style="color: maroon">angabe</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5202') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5203')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    angabe.answer<b> as </b><span style="color: maroon">wert</span><span style="color: navy"><b> -&gt; </b></span>vorbehandlung.dosage<b> as </b><span style="color: maroon">dosierung</span><b> then</b><span style="color: navy"> {
+</span>      wert.value<b> as </b><span style="color: maroon">text</span><span style="color: navy"><b> -&gt; </b></span>dosierung.text = <span style="color: maroon">text</span> <i>"dosisText"</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>"dosisAntwort"</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>"dosisOderMenge"</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span></pre></div>
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script src="assets/js/jquery.js" type="text/javascript"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script src="assets/js/jquery-ui.min.js" type="text/javascript"> </script>
+  <script src="assets/js/flags.js" type="text/javascript"> </script>
+
+  <script src="assets/js/window-hash.js" type="text/javascript"> </script>
+  <script src="assets/js/togglechanges.js" type="text/javascript"> </script>
+  <script src="assets/js/requirements-table.js" type="text/javascript"> </script>
+  <a name="bottom"> </a>
+  <div igtool="footer" id="segment-footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
+          Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-11 21:17:00 +0000">
+    2026-12-11
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333"><a name="l1685">​</a>
+
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="qa.html">QA Report</a>
+  <!-- <a style="color: #81BEF7" target="_blank" href="http://aktin.org/fhir/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> | -->
+  <a rel="license" style="color: #81BEF7" href="http://hl7.org/fhir/R4/license.html"><img src="cc0.png" alt="CC0" style="border-style: none;"/></a>
+  <!-- <a style="color: #81BEF7" href="todo.html">Search</a> | -->
+  <a style="color: #81BEF7" href="https://github.com/aktin-org/notfalldokumentation" target="_blank">Propose a change<img src="external.png" alt="external" style="vertical-align: baseline"/></a>
+  <div>
+  </div>
+
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script src="assets/js/bootstrap.min.js" type="text/javascript"> </script>
+  <script src="assets/js/respond.min.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard-btn.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor-hover.js" type="text/javascript"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>

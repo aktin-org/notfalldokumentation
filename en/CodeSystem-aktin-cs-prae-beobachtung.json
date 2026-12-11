@@ -1,0 +1,56 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-prae-beobachtung",
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-prae-beobachtung</b></p><a name=\"aktin-cs-prae-beobachtung\"> </a><a name=\"hcaktin-cs-prae-beobachtung\"> </a><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-prae-beobachtung</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style=\"white-space:nowrap\">schmerz-tolerabel<a name=\"aktin-cs-prae-beobachtung-schmerz-tolerabel\"> </a></td><td>Schmerz tolerabel</td><td>Subjektiver Bedarf nach einer Schmerztherapie: Schmerz tolerabel oder nicht tolerabel</td></tr><tr><td style=\"white-space:nowrap\">qsofa<a name=\"aktin-cs-prae-beobachtung-qsofa\"> </a></td><td>qSOFA-Score</td><td>quick Sequential Organ Failure Assessment, Wertebereich 0 bis 3</td></tr><tr><td style=\"white-space:nowrap\">news2<a name=\"aktin-cs-prae-beobachtung-news2\"> </a></td><td>NEWS2-Score</td><td>National Early Warning Score 2, Wertebereich 0 bis 20</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-beobachtung",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_prae_beobachtung",
+  "title" : "Beobachtungen Präklinik ohne Standardcode",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Vorläufige Codes für Beobachtungen der Präklinik, für die noch kein geprüfter SNOMED-CT- oder LOINC-Code festgelegt ist. Die Codes werden ersetzt, sobald ein Standardcode bestimmt ist.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 3,
+  "concept" : [{
+    "code" : "schmerz-tolerabel",
+    "display" : "Schmerz tolerabel",
+    "definition" : "Subjektiver Bedarf nach einer Schmerztherapie: Schmerz tolerabel oder nicht tolerabel"
+  },
+  {
+    "code" : "qsofa",
+    "display" : "qSOFA-Score",
+    "definition" : "quick Sequential Organ Failure Assessment, Wertebereich 0 bis 3"
+  },
+  {
+    "code" : "news2",
+    "display" : "NEWS2-Score",
+    "definition" : "National Early Warning Score 2, Wertebereich 0 bis 20"
+  }]
+}

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-prae-atmung"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-prae-atmung</b></p><a name="aktin-cm-prae-atmung"> </a><a name="hcaktin-cm-prae-atmung"> </a><p>Mapping from <a href="ValueSet-aktin-vs-klinische-befunde-atmung.html">Klinische Befunde Atmung</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href="CodeSystem-aktin-cs-klinische-befunde-atmung.html">Klinische Befunde Atmung</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>00 (unauffällige Spontanatmung)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>276888009 (Normal spontaneous respiration)</td><td/></tr><tr><td>01 (Dyspnoe)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>267036007 (Dyspnea)</td><td/></tr><tr><td>02 (Zyanose)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>3415004 (Cyanosis)</td><td/></tr><tr><td>03 (Spastik)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>4386001 (Bronchospasm)</td><td>Gemeint ist die Spastik als Auskultationsbefund, der Zielcode bezeichnet den Bronchospasmus.</td></tr><tr><td>04 (Rasselgeräusche)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>48409008 (Respiratory crackles)</td><td/></tr><tr><td>05 (Stridor)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>70407001 (Stridor)</td><td/></tr><tr><td>06 (Atemwegsverlegung)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>79688008 (Respiratory obstruction)</td><td/></tr><tr><td>07 (Schnappatmung)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>430546009 (Agonal respiration)</td><td/></tr><tr><td>08 (Apnoe)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>1023001 (Apnea)</td><td/></tr><tr><td>09 (Beatmung)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto" title="relatedto">is related to</a></td><td>40617009 (Artificial ventilation)</td><td>Der Zielcode ist eine Prozedur und kein Befund. Ein Befundcode für den beatmeten Zustand ist noch zu bestimmen.</td></tr><tr><td>10 (Hyperventilation)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>68978004 (Hyperventilation)</td><td/></tr><tr><td>98 (Sonstige)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>74964007 (Other)</td><td/></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="CodeSystem-aktin-cs-klinische-befunde-atmung.html">Klinische Befunde Atmung</a> to<a href="http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-atmung"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM_prae_atmung"/>
+  <title value="ConceptMap Präklinik: Klinische Befunde Atmung (DIVI/MIND 7.1) nach SNOMED CT"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „Klinische Befunde Atmung“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <sourceUri value="http://aktin.org/fhir/ValueSet/aktin-vs-klinische-befunde-atmung"/>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-klinische-befunde-atmung"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="00"/>
+      <display value="unauffällige Spontanatmung"/>
+      <target>
+        <code value="276888009"/>
+        <display value="Normal spontaneous respiration"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="01"/>
+      <display value="Dyspnoe"/>
+      <target>
+        <code value="267036007"/>
+        <display value="Dyspnea"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="02"/>
+      <display value="Zyanose"/>
+      <target>
+        <code value="3415004"/>
+        <display value="Cyanosis"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="03"/>
+      <display value="Spastik"/>
+      <target>
+        <code value="4386001"/>
+        <display value="Bronchospasm"/>
+        <equivalence value="inexact"/>
+        <comment value="Gemeint ist die Spastik als Auskultationsbefund, der Zielcode bezeichnet den Bronchospasmus."/>
+      </target>
+    </element>
+    <element>
+      <code value="04"/>
+      <display value="Rasselgeräusche"/>
+      <target>
+        <code value="48409008"/>
+        <display value="Respiratory crackles"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="05"/>
+      <display value="Stridor"/>
+      <target>
+        <code value="70407001"/>
+        <display value="Stridor"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="06"/>
+      <display value="Atemwegsverlegung"/>
+      <target>
+        <code value="79688008"/>
+        <display value="Respiratory obstruction"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="07"/>
+      <display value="Schnappatmung"/>
+      <target>
+        <code value="430546009"/>
+        <display value="Agonal respiration"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="08"/>
+      <display value="Apnoe"/>
+      <target>
+        <code value="1023001"/>
+        <display value="Apnea"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="09"/>
+      <display value="Beatmung"/>
+      <target>
+        <code value="40617009"/>
+        <display value="Artificial ventilation"/>
+        <equivalence value="relatedto"/>
+        <comment value="Der Zielcode ist eine Prozedur und kein Befund. Ein Befundcode für den beatmeten Zustand ist noch zu bestimmen."/>
+      </target>
+    </element>
+    <element>
+      <code value="10"/>
+      <display value="Hyperventilation"/>
+      <target>
+        <code value="68978004"/>
+        <display value="Hyperventilation"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="98"/>
+      <display value="Sonstige"/>
+      <target>
+        <code value="74964007"/>
+        <display value="Other"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-klinische-befunde-atmung"/>
+    <target value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+    <element>
+      <code value="-1"/>
+      <display value="nicht untersucht"/>
+      <target>
+        <code value="not-performed"/>
+        <display value="Not Performed"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="99"/>
+      <display value="nicht beurteilbar"/>
+      <target>
+        <code value="unknown"/>
+        <display value="Unknown"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

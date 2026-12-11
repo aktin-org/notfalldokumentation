@@ -1,0 +1,110 @@
+{
+  "resourceType" : "ConceptMap",
+  "id" : "aktin-cm-prae-pupillenweite-seite",
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap aktin-cm-prae-pupillenweite-seite</b></p><a name=\"aktin-cm-prae-pupillenweite-seite\"> </a><a name=\"hcaktin-cm-prae-pupillenweite-seite\"> </a><p>Mapping from <a href=\"ValueSet-aktin-vs-pupillenweite-rechts.html\">Pupillenweite rechts</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href=\"CodeSystem-aktin-cs-pupillenweite-rechts.html\">Pupillenweite rechts</a> to<a href=\"http://hl7.org/fhir/R4/codesystem-snomedct.html\">SNOMED CT (all versions)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>00 (keine)</td><td colspan=\"2\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Kein passender Code im Zielsystem gefunden. Der Quellcode bleibt als zusätzliches Coding erhalten.</td></tr><tr><td>01 (eng)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>301939004 (Constricted pupil)</td><td/></tr><tr><td>02 (mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>420335002 (Medium size pupil)</td><td/></tr><tr><td>03 (weit)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>37125009 (Dilated pupil)</td><td/></tr><tr><td>04 (entrundet)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td>271732006 (Pupil irregular)</td><td>Die Entrundung ist keine Weite. Der Zielcode ist im Value Set aktin-vs-pupillenweite nicht enthalten.</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href=\"CodeSystem-aktin-cs-pupillenweite-rechts.html\">Pupillenweite rechts</a> to<a href=\"http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html\">DataAbsentReason</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>unknown</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM_prae_pupillenweite_seite",
+  "title" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Ordnet die Codes der Werteliste „Pupillenweite je Seite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "sourceUri" : "http://aktin.org/fhir/ValueSet/aktin-vs-pupillenweite-rechts",
+  "group" : [{
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts",
+    "target" : "http://snomed.info/sct",
+    "element" : [{
+      "code" : "00",
+      "display" : "keine",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Kein passender Code im Zielsystem gefunden. Der Quellcode bleibt als zusätzliches Coding erhalten."
+      }]
+    },
+    {
+      "code" : "01",
+      "display" : "eng",
+      "target" : [{
+        "code" : "301939004",
+        "display" : "Constricted pupil",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "02",
+      "display" : "mittel",
+      "target" : [{
+        "code" : "420335002",
+        "display" : "Medium size pupil",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "03",
+      "display" : "weit",
+      "target" : [{
+        "code" : "37125009",
+        "display" : "Dilated pupil",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "04",
+      "display" : "entrundet",
+      "target" : [{
+        "code" : "271732006",
+        "display" : "Pupil irregular",
+        "equivalence" : "relatedto",
+        "comment" : "Die Entrundung ist keine Weite. Der Zielcode ist im Value Set aktin-vs-pupillenweite nicht enthalten."
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts",
+    "target" : "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+    "element" : [{
+      "code" : "-1",
+      "display" : "nicht untersucht",
+      "target" : [{
+        "code" : "not-performed",
+        "display" : "Not Performed",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "99",
+      "display" : "nicht beurteilbar",
+      "target" : [{
+        "code" : "unknown",
+        "display" : "Unknown",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  }]
+}

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-snomed-postcoordinations"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <language value="de-DE"/>
+  <text>
+    <status value="generated"/><div xml:lang="de-DE" xmlns="http://www.w3.org/1999/xhtml" lang="de-DE"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-snomed-postcoordinations</b></p><a name="aktin-cs-snomed-postcoordinations"> </a><a name="hcaktin-cs-snomed-postcoordinations"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de-DE</p><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p><b>Properties</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class="grid"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>URI</b></td><td><b>Type</b></td><td><b>Description</b></td></tr><tr><td>status</td><td>status</td><td>http://hl7.org/fhir/concept-properties</td><td>code</td><td>A code that indicates the status of the concept. Values found in this version of the code system are: draft</td></tr><tr><td>effectiveDate</td><td>effectiveDate</td><td>http://hl7.org/fhir/concept-properties</td><td>dateTime</td><td>The date at which the concept was status was last changed. This is calculated based on the highest of 'creation date', 'expiration date', and 'official release date'</td></tr></table><p><b>Concepts</b></p><p>This case-insensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>status</b></td><td><b>effectiveDate</b></td><td><b>English (United States) (English (United States), en)</b></td></tr><tr><td style="white-space:nowrap">SCTPOCC-44301001<a name="aktin-cs-snomed-postcoordinations-SCTPOCC-44301001"> </a></td><td>Verdacht auf Suizid</td><td>413350009:246090004=44301001,408729009=415684004 |Finding with explicit context|:|Associated finding|=|Suicide|,|Finding context|=|Suspected|</td><td>draft</td><td>2023-12-30</td><td>Suspected suicide</td></tr><tr><td style="white-space:nowrap">SCTPOCC-52684005<a name="aktin-cs-snomed-postcoordinations-SCTPOCC-52684005"> </a></td><td>Verdacht auf Gewaltverbrechen</td><td>413350009:246090004=52684005,408729009=415684004 |Finding with explicit context|:|Associated finding|=|Assault|,|Finding context|=|Suspected|</td><td>draft</td><td>2023-12-30</td><td>Suspected assault</td></tr><tr><td style="white-space:nowrap">SCTPOCC-49499008<a name="aktin-cs-snomed-postcoordinations-SCTPOCC-49499008"> </a></td><td>MTS-Indikatoren ROT</td><td>713011005:363702006=225334002,260870009=49499008 |Assessment using Manchester Triage System|:|Has focus|=|Intervention regime|,|Priority|=|Stat|</td><td>draft</td><td>2023-12-30</td><td>MTS Indicators RED</td></tr><tr><td style="white-space:nowrap">SCTPOCC-25876001<a name="aktin-cs-snomed-postcoordinations-SCTPOCC-25876001"> </a></td><td>MTS-Indikatoren ORANGE</td><td>713011005:363702006=225334002,260870009=25876001 |Assessment using Manchester Triage System|:|Has focus|=|Intervention regime|,|Priority|=|Emergency|</td><td>draft</td><td>2023-12-30</td><td>MTS Indicators ORANGE</td></tr><tr><td style="white-space:nowrap">SCTPOCC-103391001<a name="aktin-cs-snomed-postcoordinations-SCTPOCC-103391001"> </a></td><td>MTS-Indikatoren GELB</td><td>713011005:363702006=225334002,260870009=103391001 |Assessment using Manchester Triage System|:|Has focus|=|Intervention regime|,|Priority|=|Urgency|</td><td>draft</td><td>2023-12-30</td><td>MTS Indicators YELLOW</td></tr><tr><td style="white-space:nowrap">SCTPOCC-394848005<a name="aktin-cs-snomed-postcoordinations-SCTPOCC-394848005"> </a></td><td>MTS-Indikatoren GRÜN</td><td>713011005:363702006=225334002,260870009=394848005 |Assessment using Manchester Triage System|:|Has focus|=|Intervention regime|,|Priority|=|Normal priority|</td><td>draft</td><td>2023-12-30</td><td>MTS Indicators GREEN</td></tr><tr><td style="white-space:nowrap">SCTPOCC-1269489004<a name="aktin-cs-snomed-postcoordinations-SCTPOCC-1269489004"> </a></td><td>MTS-Präsentationsdiagramm</td><td>713011005:116680003=1269489004 |Assessment using Manchester Triage System|:|Is a|=|Chief complaint|</td><td>draft</td><td>2023-12-30</td><td>MTS Presentation diagramm</td></tr><tr><td style="white-space:nowrap">SCTPOCC-713012003<a name="aktin-cs-snomed-postcoordinations-SCTPOCC-713012003"> </a></td><td>ESI-Triagefaktoren</td><td>713012003:116680003=1269489004 |Assessment using Emergency Severity Index |:|Is a|=|Chief complaint|</td><td>draft</td><td>2023-12-30</td><td>ESI Triage factors</td></tr></table></div>
+  </text>
+  <extension url="http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod">
+    <valuePeriod>
+      <start value="2023-12-30T00:00:00+02:00"/>
+    </valuePeriod>
+  </extension>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations"/>
+  <identifier>
+    <use value="official"/>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:1.2.276.0.76.3.1.195.5.99"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="Snomed_postcoordinations"/>
+  <title value="SNOMED-CT Postkoordinierte Terme"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-11T21:17:35+00:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Dieses Codessystem umfasst SNOMED-CT Postkoordinierte Terme zur Nutzung in der Notfalldokumentation.&#xA;&#xA;**Hintergrund**&#xA;&#xA;In der Notfalldokumentation werden SNOMED-CT Postkoordinierte Terme verwendet, was an sich kein problem darstellt, wenn diese als &quot;String-Konstanten&quot; in Value Sets oder                     Terminologieassoziationen aufgefasst werden. Allerdings sind die meisten dieser Begriffe Kandidaten, um in SNOMED International als präkoordinierte aufgenommen zu werden. Um eine sofortige Nutzung von SNOMED-CT Postkoordinierten Terme zu gewährleisten und sie dennoch zu einem späteren Zeitpunkt nach der Einführung der präkoordinierten Termen übergangsmäßig zugleich zu verwenden                     und eine Eindeutige Zuordnung zu allen Zeiten zu erlauben, werden die meisten SNOMED-CT Postkoordinierte Terme zur Nutzung in der Notfalldokumentation hier mit einem &quot;Notfall&quot;-Code versehen.&#xA;&#xA;Die Ersatz-Terme sind zusammengesetzt aus &quot;SCT-POCC&quot; für SNOMED-CT Postkoordiniertes Konzept, einem Bindestrich und dem Fokuskonzept oder Differenzierungskonzept aus dem SNOMED-CT                     Ausdruck."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="false"/>
+  <content value="complete"/>
+  <count value="8"/>
+  <property>
+    <code value="status"/>
+    <uri value="http://hl7.org/fhir/concept-properties"/>
+    <description value="A code that indicates the status of the concept. Values found in this version of the code system are: draft"/>
+    <type value="code"/>
+  </property>
+  <property>
+    <code value="effectiveDate"/>
+    <uri value="http://hl7.org/fhir/concept-properties"/>
+    <description value="The date at which the concept was status was last changed. This is calculated based on the highest of 'creation date', 'expiration date', and 'official release date'"/>
+    <type value="dateTime"/>
+  </property>
+  <concept>
+    <code value="SCTPOCC-44301001"/>
+    <display value="Verdacht auf Suizid"/>
+    <definition value="413350009:246090004=44301001,408729009=415684004 |Finding with explicit context|:|Associated finding|=|Suicide|,|Finding context|=|Suspected|"/>
+    <designation>
+      <language value="en-US"/>
+      <use>
+        <system value="http://snomed.info/sct"/>
+        <code value="900000000000013009"/>
+        <display value="Synonym"/>
+      </use>
+      <value value="Suspected suicide"/>
+    </designation>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2023-12-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="SCTPOCC-52684005"/>
+    <display value="Verdacht auf Gewaltverbrechen"/>
+    <definition value="413350009:246090004=52684005,408729009=415684004 |Finding with explicit context|:|Associated finding|=|Assault|,|Finding context|=|Suspected|"/>
+    <designation>
+      <language value="en-US"/>
+      <use>
+        <system value="http://snomed.info/sct"/>
+        <code value="900000000000013009"/>
+        <display value="Synonym"/>
+      </use>
+      <value value="Suspected assault"/>
+    </designation>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2023-12-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="SCTPOCC-49499008"/>
+    <display value="MTS-Indikatoren ROT"/>
+    <definition value="713011005:363702006=225334002,260870009=49499008 |Assessment using Manchester Triage System|:|Has focus|=|Intervention regime|,|Priority|=|Stat|"/>
+    <designation>
+      <language value="en-US"/>
+      <use>
+        <system value="http://snomed.info/sct"/>
+        <code value="900000000000013009"/>
+        <display value="Synonym"/>
+      </use>
+      <value value="MTS Indicators RED"/>
+    </designation>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2023-12-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="SCTPOCC-25876001"/>
+    <display value="MTS-Indikatoren ORANGE"/>
+    <definition value="713011005:363702006=225334002,260870009=25876001 |Assessment using Manchester Triage System|:|Has focus|=|Intervention regime|,|Priority|=|Emergency|"/>
+    <designation>
+      <language value="en-US"/>
+      <use>
+        <system value="http://snomed.info/sct"/>
+        <code value="900000000000013009"/>
+        <display value="Synonym"/>
+      </use>
+      <value value="MTS Indicators ORANGE"/>
+    </designation>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2023-12-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="SCTPOCC-103391001"/>
+    <display value="MTS-Indikatoren GELB"/>
+    <definition value="713011005:363702006=225334002,260870009=103391001 |Assessment using Manchester Triage System|:|Has focus|=|Intervention regime|,|Priority|=|Urgency|"/>
+    <designation>
+      <language value="en-US"/>
+      <use>
+        <system value="http://snomed.info/sct"/>
+        <code value="900000000000013009"/>
+        <display value="Synonym"/>
+      </use>
+      <value value="MTS Indicators YELLOW"/>
+    </designation>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2023-12-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="SCTPOCC-394848005"/>
+    <display value="MTS-Indikatoren GRÜN"/>
+    <definition value="713011005:363702006=225334002,260870009=394848005 |Assessment using Manchester Triage System|:|Has focus|=|Intervention regime|,|Priority|=|Normal priority|"/>
+    <designation>
+      <language value="en-US"/>
+      <use>
+        <system value="http://snomed.info/sct"/>
+        <code value="900000000000013009"/>
+        <display value="Synonym"/>
+      </use>
+      <value value="MTS Indicators GREEN"/>
+    </designation>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2023-12-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="SCTPOCC-1269489004"/>
+    <display value="MTS-Präsentationsdiagramm"/>
+    <definition value="713011005:116680003=1269489004 |Assessment using Manchester Triage System|:|Is a|=|Chief complaint|"/>
+    <designation>
+      <language value="en-US"/>
+      <use>
+        <system value="http://snomed.info/sct"/>
+        <code value="900000000000013009"/>
+        <display value="Synonym"/>
+      </use>
+      <value value="MTS Presentation diagramm"/>
+    </designation>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2023-12-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="SCTPOCC-713012003"/>
+    <display value="ESI-Triagefaktoren"/>
+    <definition value="713012003:116680003=1269489004 |Assessment using Emergency Severity Index |:|Is a|=|Chief complaint|"/>
+    <designation>
+      <language value="en-US"/>
+      <use>
+        <system value="http://snomed.info/sct"/>
+        <code value="900000000000013009"/>
+        <display value="Synonym"/>
+      </use>
+      <value value="ESI Triage factors"/>
+    </designation>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2023-12-30"/>
+    </property>
+  </concept>
+</CodeSystem>
