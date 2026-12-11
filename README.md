@@ -32,6 +32,8 @@ Der Arbeitsstand wird bei jedem Push mit GitHub Actions gebaut (`.github/workflo
 
 Die veröffentlichten Fassungen stehen weiterhin auf der [AKTIN publications website](https://aktin.art-decor.pub).
 
+Im Repository steht in `sushi-config.yaml` immer `releaseLabel: ci-build`. Für eine Veröffentlichung wird ein Git-Tag der Form `<version>-<etikett>` gesetzt, zum Beispiel `2.0.0-ballot`. Der Workflow baut diesen Stand mit dem Etikett aus dem Tag und hängt `full-ig.zip` und `package.tgz` an ein GitHub-Release. Zulässige Etiketten sind `ballot`, `trial-use`, `release`, `update`, `draft` und `qa-preview`.
+
 ## Aufbau des Repositories
 
 | Pfad | Inhalt |
@@ -41,6 +43,10 @@ Die veröffentlichten Fassungen stehen weiterhin auf der [AKTIN publications web
 | `input/fsh/TerminologieNA/` | Code Systems und Value Sets des Szenarios Notaufnahme |
 | `input/fsh/Terminologie71/` | Code Systems und Value Sets des Datensatzes DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 |
 | `input/fsh/Mappings-crafted/` | ConceptMaps |
+| `input/fsh/praeklinik-crafted/` | Profile, ConceptMaps und Terminologien der Priorität 1 für das Szenario Präklinik |
+| `input/maps/` | Module der FHIR Mapping Language (FML) |
+| `translationstests/` | Testfälle für die FML-Transformationen, Ablauf siehe [README](translationstests/README.md) |
+| `.github/workflows/` | Build mit GitHub Actions |
 | `input/fsh/Questionnaires-generated/` | Questionnaires: Registermeldungen und Erfassung Notfalleinsatzprotokoll |
 | `input/pagecontent/` | Seiten des Leitfadens als Markdown |
 | `input/includes/` | Lesesichten der ART-DECOR-Transaktionen und weitere Bausteine der Seiten |
