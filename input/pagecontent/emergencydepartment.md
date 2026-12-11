@@ -148,6 +148,7 @@ Aus den Daten der Notaufnahme werden Registermeldungen als Questionnaires abgele
 
 **Infrastruktur und Umsetzung**
 
+* Kombeiz A, Hoy W, Hüning S, Heidemeyer H, Triefenbach L, Sacic N, Schirrmeister W, Walcher F, Brammen D, Röhrig R, Majeed RW, Bienzeisler J: Implementation report of the AKTIN Software Framework for federated health data networks in emergency care. NPJ Digit Med 2026;9(1), online veröffentlicht am 09.12.2026. [doi:10.1038/s41746-026-03527-z](https://doi.org/10.1038/s41746-026-03527-z)
 * Blasini R, Majeed RW, Beck J, Michel-Backofen A: Design and Implementation of a FHIR-Based Data Infrastructure from Hospital Information Systems to the German Emergency Department Data Admission Registry AKTIN. Stud Health Technol Inform 2025;327:693-697. [doi:10.3233/SHTI250437](https://doi.org/10.3233/SHTI250437)
 * Kombeiz A, Bienzeisler J, Ehrentreich S, Röhrig R, Majeed RW: Local Approval Processes in a Federated and Distributed Research Infrastructure – Lessons Learned from the AKTIN-Project. Stud Health Technol Inform 2023;302:362-363. [doi:10.3233/SHTI230141](https://doi.org/10.3233/SHTI230141)
 * [AKTIN@NUM: Betrieb einer AKTIN-Infrastruktur und des Notaufnahmeregisters](https://www.netzwerk-universitaetsmedizin.de/projekte/aktinnum), Netzwerk Universitätsmedizin
