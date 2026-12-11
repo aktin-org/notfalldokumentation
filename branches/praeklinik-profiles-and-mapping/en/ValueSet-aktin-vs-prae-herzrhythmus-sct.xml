@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-prae-herzrhythmus-sct"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-prae-herzrhythmus-sct</b></p><a name="aktin-vs-prae-herzrhythmus-sct"> </a><a name="hcaktin-vs-prae-herzrhythmus-sct"> </a><ul><li>Include these codes as defined in <a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href="http://snomed.info/id/4251000202104">4251000202104</a></td><td>Regular heart rhythm</td></tr><tr><td><a href="http://snomed.info/id/361137007">361137007</a></td><td>Irregular heart beat</td></tr></table></li></ul></div>
+  </text>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-prae-herzrhythmus-sct"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_VS_prae_herzrhythmus_sct"/>
+  <title value="Regelmäßigkeit des Herzrhythmus (SNOMED CT)"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="SNOMED-CT-Codes für Regelmäßigkeit des Herzrhythmus in den Zielprofilen der Präklinik. Zielcodes der ConceptMap aktin-cm-prae-herzrhythmus."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="This value set includes content from SNOMED CT, which is copyright © 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement."/>
+  <compose>
+    <include>
+      <system value="http://snomed.info/sct"/>
+      <concept>
+        <code value="4251000202104"/>
+        <display value="Regular heart rhythm"/>
+      </concept>
+      <concept>
+        <code value="361137007"/>
+        <display value="Irregular heart beat"/>
+      </concept>
+    </include>
+  </compose>
+</ValueSet>

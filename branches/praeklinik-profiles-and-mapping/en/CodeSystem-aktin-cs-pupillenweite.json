@@ -1,0 +1,61 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-pupillenweite",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-pupillenweite</b></p><a name=\"aktin-cs-pupillenweite\"> </a><a name=\"hcaktin-cs-pupillenweite\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">D<a name=\"aktin-cs-pupillenweite-D\"> </a></td><td>weit</td></tr><tr><td style=\"white-space:nowrap\">M<a name=\"aktin-cs-pupillenweite-M\"> </a></td><td>mittel</td></tr><tr><td style=\"white-space:nowrap\">C<a name=\"aktin-cs-pupillenweite-C\"> </a></td><td>eng</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite",
+  "identifier" : [{
+    "use" : "official",
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:1.2.276.0.76.3.1.195.5.49"
+  }],
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_pupillenweite",
+  "title" : "Pupillenweite (AKTIN)",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Lokale Codes für die Pupillenweite im Datensatz Notfalldokumentation",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 3,
+  "concept" : [{
+    "code" : "D",
+    "display" : "weit"
+  },
+  {
+    "code" : "M",
+    "display" : "mittel"
+  },
+  {
+    "code" : "C",
+    "display" : "eng"
+  }]
+}

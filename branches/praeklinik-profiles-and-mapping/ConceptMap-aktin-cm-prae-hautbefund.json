@@ -1,0 +1,156 @@
+{
+  "resourceType" : "ConceptMap",
+  "id" : "aktin-cm-prae-hautbefund",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap aktin-cm-prae-hautbefund</b></p><a name=\"aktin-cm-prae-hautbefund\"> </a><a name=\"hcaktin-cm-prae-hautbefund\"> </a><p>Mapping from <a href=\"ValueSet-aktin-vs-hautbefunde.html\">Hautbefunde</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href=\"CodeSystem-aktin-cs-hautbefunde.html\">Hautbefunde</a> to<a href=\"http://hl7.org/fhir/R4/codesystem-snomedct.html\">SNOMED CT (all versions)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>00 (unauffällig)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>225544001 (Skin appearance normal)</td><td/></tr><tr><td>01 (Kalt-Schweissigkeit)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td>102598000 (Clammy skin)</td><td>Der Zielcode bezeichnet die feucht-kühle Haut.</td></tr><tr><td>02 (Stehende Hautfalten)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>425244000 (Decreased skin turgor)</td><td/></tr><tr><td>03 (Ödeme)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>267038008 (Edema)</td><td/></tr><tr><td>04 (blass/fahl)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>398979000 (Pale complexion)</td><td/></tr><tr><td>05 (Dekubitus)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>1163215007 (Pressure injury)</td><td/></tr><tr><td>06 (Exanthem/Erythem)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td>271807003 (Eruption)</td><td>Der Zielcode deckt das Exanthem ab. Das Erythem allein wäre 247441003 Erythema.</td></tr><tr><td>07 (Marmorierung)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>406128001 (Mottling of skin)</td><td/></tr><tr><td>08 (Ikterus)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>18165001 (Jaundice)</td><td/></tr><tr><td>98 (Sonstige)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>74964007 (Other)</td><td/></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href=\"CodeSystem-aktin-cs-hautbefunde.html\">Hautbefunde</a> to<a href=\"http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html\">DataAbsentReason</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>unknown</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-hautbefund",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM_prae_hautbefund",
+  "title" : "ConceptMap Präklinik: Hautbefunde (DIVI/MIND 7.1) nach SNOMED CT",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Ordnet die Codes der Werteliste „Hautbefunde“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "sourceUri" : "http://aktin.org/fhir/ValueSet/aktin-vs-hautbefunde",
+  "group" : [{
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-hautbefunde",
+    "target" : "http://snomed.info/sct",
+    "element" : [{
+      "code" : "00",
+      "display" : "unauffällig",
+      "target" : [{
+        "code" : "225544001",
+        "display" : "Skin appearance normal",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "01",
+      "display" : "Kalt-Schweissigkeit",
+      "target" : [{
+        "code" : "102598000",
+        "display" : "Clammy skin",
+        "equivalence" : "inexact",
+        "comment" : "Der Zielcode bezeichnet die feucht-kühle Haut."
+      }]
+    },
+    {
+      "code" : "02",
+      "display" : "Stehende Hautfalten",
+      "target" : [{
+        "code" : "425244000",
+        "display" : "Decreased skin turgor",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "03",
+      "display" : "Ödeme",
+      "target" : [{
+        "code" : "267038008",
+        "display" : "Edema",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "04",
+      "display" : "blass/fahl",
+      "target" : [{
+        "code" : "398979000",
+        "display" : "Pale complexion",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "05",
+      "display" : "Dekubitus",
+      "target" : [{
+        "code" : "1163215007",
+        "display" : "Pressure injury",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "06",
+      "display" : "Exanthem/Erythem",
+      "target" : [{
+        "code" : "271807003",
+        "display" : "Eruption",
+        "equivalence" : "inexact",
+        "comment" : "Der Zielcode deckt das Exanthem ab. Das Erythem allein wäre 247441003 Erythema."
+      }]
+    },
+    {
+      "code" : "07",
+      "display" : "Marmorierung",
+      "target" : [{
+        "code" : "406128001",
+        "display" : "Mottling of skin",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "08",
+      "display" : "Ikterus",
+      "target" : [{
+        "code" : "18165001",
+        "display" : "Jaundice",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "98",
+      "display" : "Sonstige",
+      "target" : [{
+        "code" : "74964007",
+        "display" : "Other",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-hautbefunde",
+    "target" : "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+    "element" : [{
+      "code" : "-1",
+      "display" : "nicht untersucht",
+      "target" : [{
+        "code" : "not-performed",
+        "display" : "Not Performed",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "99",
+      "display" : "nicht beurteilbar",
+      "target" : [{
+        "code" : "unknown",
+        "display" : "Unknown",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  }]
+}

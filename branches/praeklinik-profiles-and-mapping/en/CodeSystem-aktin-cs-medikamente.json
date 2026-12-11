@@ -1,0 +1,1833 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-medikamente",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-medikamente</b></p><a name=\"aktin-cs-medikamente\"> </a><a name=\"hcaktin-cs-medikamente\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">1001iv<a name=\"aktin-cs-medikamente-1001iv\"> </a></td><td>Fentanyl i.v.</td></tr><tr><td style=\"white-space:nowrap\">1001io<a name=\"aktin-cs-medikamente-1001io\"> </a></td><td>Fentanyl i.o.</td></tr><tr><td style=\"white-space:nowrap\">1001im<a name=\"aktin-cs-medikamente-1001im\"> </a></td><td>Fentanyl i.m.</td></tr><tr><td style=\"white-space:nowrap\">1001sc<a name=\"aktin-cs-medikamente-1001sc\"> </a></td><td>Fentanyl s.c.</td></tr><tr><td style=\"white-space:nowrap\">1001nl<a name=\"aktin-cs-medikamente-1001nl\"> </a></td><td>Fentanyl nasal</td></tr><tr><td style=\"white-space:nowrap\">1001sl<a name=\"aktin-cs-medikamente-1001sl\"> </a></td><td>Fentanyl sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1001td<a name=\"aktin-cs-medikamente-1001td\"> </a></td><td>Fentanyl transdermal</td></tr><tr><td style=\"white-space:nowrap\">1002iv<a name=\"aktin-cs-medikamente-1002iv\"> </a></td><td>Morphin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1002io<a name=\"aktin-cs-medikamente-1002io\"> </a></td><td>Morphin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1002im<a name=\"aktin-cs-medikamente-1002im\"> </a></td><td>Morphin i.m.</td></tr><tr><td style=\"white-space:nowrap\">1002sc<a name=\"aktin-cs-medikamente-1002sc\"> </a></td><td>Morphin s.c.</td></tr><tr><td style=\"white-space:nowrap\">1002nl<a name=\"aktin-cs-medikamente-1002nl\"> </a></td><td>Morphin nasal</td></tr><tr><td style=\"white-space:nowrap\">1002po<a name=\"aktin-cs-medikamente-1002po\"> </a></td><td>Morphin oral</td></tr><tr><td style=\"white-space:nowrap\">1002td<a name=\"aktin-cs-medikamente-1002td\"> </a></td><td>Morphin transdermal</td></tr><tr><td style=\"white-space:nowrap\">1003iv<a name=\"aktin-cs-medikamente-1003iv\"> </a></td><td>Piritramid i.v.</td></tr><tr><td style=\"white-space:nowrap\">1003io<a name=\"aktin-cs-medikamente-1003io\"> </a></td><td>Piritramid i.o.</td></tr><tr><td style=\"white-space:nowrap\">1003im<a name=\"aktin-cs-medikamente-1003im\"> </a></td><td>Piritramid i.m.</td></tr><tr><td style=\"white-space:nowrap\">1003sc<a name=\"aktin-cs-medikamente-1003sc\"> </a></td><td>Piritramid s.c.</td></tr><tr><td style=\"white-space:nowrap\">1004iv<a name=\"aktin-cs-medikamente-1004iv\"> </a></td><td>Sufentanil i.v.</td></tr><tr><td style=\"white-space:nowrap\">1004io<a name=\"aktin-cs-medikamente-1004io\"> </a></td><td>Sufentanil i.o.</td></tr><tr><td style=\"white-space:nowrap\">1004nl<a name=\"aktin-cs-medikamente-1004nl\"> </a></td><td>Sufentanil nasal</td></tr><tr><td style=\"white-space:nowrap\">1004sl<a name=\"aktin-cs-medikamente-1004sl\"> </a></td><td>Sufentanil sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1005iv<a name=\"aktin-cs-medikamente-1005iv\"> </a></td><td>anderes Opioid i.v.</td></tr><tr><td style=\"white-space:nowrap\">1005io<a name=\"aktin-cs-medikamente-1005io\"> </a></td><td>anderes Opioid i.o.</td></tr><tr><td style=\"white-space:nowrap\">1005im<a name=\"aktin-cs-medikamente-1005im\"> </a></td><td>anderes Opioid i.m.</td></tr><tr><td style=\"white-space:nowrap\">1005sc<a name=\"aktin-cs-medikamente-1005sc\"> </a></td><td>anderes Opioid s.c.</td></tr><tr><td style=\"white-space:nowrap\">1005nl<a name=\"aktin-cs-medikamente-1005nl\"> </a></td><td>anderes Opioid nasal</td></tr><tr><td style=\"white-space:nowrap\">1005po<a name=\"aktin-cs-medikamente-1005po\"> </a></td><td>anderes Opioid oral</td></tr><tr><td style=\"white-space:nowrap\">1005sl<a name=\"aktin-cs-medikamente-1005sl\"> </a></td><td>anderes Opioid sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1005rl<a name=\"aktin-cs-medikamente-1005rl\"> </a></td><td>anderes Opioid rektal</td></tr><tr><td style=\"white-space:nowrap\">1005td<a name=\"aktin-cs-medikamente-1005td\"> </a></td><td>anderes Opioid transdermal</td></tr><tr><td style=\"white-space:nowrap\">1006iv<a name=\"aktin-cs-medikamente-1006iv\"> </a></td><td>Metamizol i.v.</td></tr><tr><td style=\"white-space:nowrap\">1006io<a name=\"aktin-cs-medikamente-1006io\"> </a></td><td>Metamizol i.o.</td></tr><tr><td style=\"white-space:nowrap\">1006po<a name=\"aktin-cs-medikamente-1006po\"> </a></td><td>Metamizol oral</td></tr><tr><td style=\"white-space:nowrap\">1007iv<a name=\"aktin-cs-medikamente-1007iv\"> </a></td><td>Paracetamol i.v.</td></tr><tr><td style=\"white-space:nowrap\">1007io<a name=\"aktin-cs-medikamente-1007io\"> </a></td><td>Paracetamol i.o.</td></tr><tr><td style=\"white-space:nowrap\">1007po<a name=\"aktin-cs-medikamente-1007po\"> </a></td><td>Paracetamol oral</td></tr><tr><td style=\"white-space:nowrap\">1007rl<a name=\"aktin-cs-medikamente-1007rl\"> </a></td><td>Paracetamol rektal</td></tr><tr><td style=\"white-space:nowrap\">1008iv<a name=\"aktin-cs-medikamente-1008iv\"> </a></td><td>Oxycodon i.v.</td></tr><tr><td style=\"white-space:nowrap\">1008io<a name=\"aktin-cs-medikamente-1008io\"> </a></td><td>Oxycodon i.o.</td></tr><tr><td style=\"white-space:nowrap\">1008sc<a name=\"aktin-cs-medikamente-1008sc\"> </a></td><td>Oxycodon s.c.</td></tr><tr><td style=\"white-space:nowrap\">1008po<a name=\"aktin-cs-medikamente-1008po\"> </a></td><td>Oxycodon oral</td></tr><tr><td style=\"white-space:nowrap\">1008sl<a name=\"aktin-cs-medikamente-1008sl\"> </a></td><td>Oxycodon sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1009iv<a name=\"aktin-cs-medikamente-1009iv\"> </a></td><td>Ketamin/Esketamin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1009io<a name=\"aktin-cs-medikamente-1009io\"> </a></td><td>Ketamin/Esketamin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1009im<a name=\"aktin-cs-medikamente-1009im\"> </a></td><td>Ketamin/Esketamin i.m.</td></tr><tr><td style=\"white-space:nowrap\">1009sc<a name=\"aktin-cs-medikamente-1009sc\"> </a></td><td>Ketamin/Esketamin s.c.</td></tr><tr><td style=\"white-space:nowrap\">1009nl<a name=\"aktin-cs-medikamente-1009nl\"> </a></td><td>Ketamin/Esketamin nasal</td></tr><tr><td style=\"white-space:nowrap\">1009ih<a name=\"aktin-cs-medikamente-1009ih\"> </a></td><td>Ketamin/Esketamin inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1009rl<a name=\"aktin-cs-medikamente-1009rl\"> </a></td><td>Ketamin/Esketamin rektal</td></tr><tr><td style=\"white-space:nowrap\">1010iv<a name=\"aktin-cs-medikamente-1010iv\"> </a></td><td>NSAID (z.B. Ibuprofen, Diclofenac) i.v.</td></tr><tr><td style=\"white-space:nowrap\">1010io<a name=\"aktin-cs-medikamente-1010io\"> </a></td><td>NSAID (z.B. Ibuprofen, Diclofenac) i.o.</td></tr><tr><td style=\"white-space:nowrap\">1010po<a name=\"aktin-cs-medikamente-1010po\"> </a></td><td>NSAID (z.B. Ibuprofen, Diclofenac) oral</td></tr><tr><td style=\"white-space:nowrap\">1010rl<a name=\"aktin-cs-medikamente-1010rl\"> </a></td><td>NSAID (z.B. Ibuprofen, Diclofenac) rektal</td></tr><tr><td style=\"white-space:nowrap\">1011sc<a name=\"aktin-cs-medikamente-1011sc\"> </a></td><td>Lokalanästhetikum (z.B. Lidocain) s.c.</td></tr><tr><td style=\"white-space:nowrap\">1011td<a name=\"aktin-cs-medikamente-1011td\"> </a></td><td>Lokalanästhetikum (z.B. Lidocain) transdermal</td></tr><tr><td style=\"white-space:nowrap\">1097xx<a name=\"aktin-cs-medikamente-1097xx\"> </a></td><td>vorbehandelt mit Analgetika (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">1098iv<a name=\"aktin-cs-medikamente-1098iv\"> </a></td><td>sonstiges Analgetikum i.v.</td></tr><tr><td style=\"white-space:nowrap\">1098io<a name=\"aktin-cs-medikamente-1098io\"> </a></td><td>sonstiges Analgetikum i.o.</td></tr><tr><td style=\"white-space:nowrap\">1098im<a name=\"aktin-cs-medikamente-1098im\"> </a></td><td>sonstiges Analgetikum i.m.</td></tr><tr><td style=\"white-space:nowrap\">1098sc<a name=\"aktin-cs-medikamente-1098sc\"> </a></td><td>sonstiges Analgetikum s.c.</td></tr><tr><td style=\"white-space:nowrap\">1098nl<a name=\"aktin-cs-medikamente-1098nl\"> </a></td><td>sonstiges Analgetikum nasal</td></tr><tr><td style=\"white-space:nowrap\">1098ih<a name=\"aktin-cs-medikamente-1098ih\"> </a></td><td>sonstiges Analgetikum inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1098po<a name=\"aktin-cs-medikamente-1098po\"> </a></td><td>sonstiges Analgetikum oral</td></tr><tr><td style=\"white-space:nowrap\">1098sl<a name=\"aktin-cs-medikamente-1098sl\"> </a></td><td>sonstiges Analgetikum sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1098rl<a name=\"aktin-cs-medikamente-1098rl\"> </a></td><td>sonstiges Analgetikum rektal</td></tr><tr><td style=\"white-space:nowrap\">1098td<a name=\"aktin-cs-medikamente-1098td\"> </a></td><td>sonstiges Analgetikum transdermal</td></tr><tr><td style=\"white-space:nowrap\">1101iv<a name=\"aktin-cs-medikamente-1101iv\"> </a></td><td>Betablocker i.v.</td></tr><tr><td style=\"white-space:nowrap\">1101io<a name=\"aktin-cs-medikamente-1101io\"> </a></td><td>Betablocker i.o.</td></tr><tr><td style=\"white-space:nowrap\">1101po<a name=\"aktin-cs-medikamente-1101po\"> </a></td><td>Betablocker oral</td></tr><tr><td style=\"white-space:nowrap\">1102iv<a name=\"aktin-cs-medikamente-1102iv\"> </a></td><td>Amiodaron i.v.</td></tr><tr><td style=\"white-space:nowrap\">1102io<a name=\"aktin-cs-medikamente-1102io\"> </a></td><td>Amiodaron i.o.</td></tr><tr><td style=\"white-space:nowrap\">1102po<a name=\"aktin-cs-medikamente-1102po\"> </a></td><td>Amiodaron oral</td></tr><tr><td style=\"white-space:nowrap\">1103iv<a name=\"aktin-cs-medikamente-1103iv\"> </a></td><td>Adenosin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1103io<a name=\"aktin-cs-medikamente-1103io\"> </a></td><td>Adenosin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1104iv<a name=\"aktin-cs-medikamente-1104iv\"> </a></td><td>Atropin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1104io<a name=\"aktin-cs-medikamente-1104io\"> </a></td><td>Atropin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1105iv<a name=\"aktin-cs-medikamente-1105iv\"> </a></td><td>Verapamil i.v.</td></tr><tr><td style=\"white-space:nowrap\">1105io<a name=\"aktin-cs-medikamente-1105io\"> </a></td><td>Verapamil i.o.</td></tr><tr><td style=\"white-space:nowrap\">1105po<a name=\"aktin-cs-medikamente-1105po\"> </a></td><td>Verapamil oral</td></tr><tr><td style=\"white-space:nowrap\">1106iv<a name=\"aktin-cs-medikamente-1106iv\"> </a></td><td>Ajmalin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1106io<a name=\"aktin-cs-medikamente-1106io\"> </a></td><td>Ajmalin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1107iv<a name=\"aktin-cs-medikamente-1107iv\"> </a></td><td>Digitalisglykosid i.v.</td></tr><tr><td style=\"white-space:nowrap\">1107io<a name=\"aktin-cs-medikamente-1107io\"> </a></td><td>Digitalisglykosid i.o.</td></tr><tr><td style=\"white-space:nowrap\">1108iv<a name=\"aktin-cs-medikamente-1108iv\"> </a></td><td>Lidocain i.v.</td></tr><tr><td style=\"white-space:nowrap\">1108io<a name=\"aktin-cs-medikamente-1108io\"> </a></td><td>Lidocain i.o.</td></tr><tr><td style=\"white-space:nowrap\">1197xx<a name=\"aktin-cs-medikamente-1197xx\"> </a></td><td>vorbehandelt mit Antiarrhythmika (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">1198iv<a name=\"aktin-cs-medikamente-1198iv\"> </a></td><td>sonstiges Antiarrhythmikum i.v.</td></tr><tr><td style=\"white-space:nowrap\">1198io<a name=\"aktin-cs-medikamente-1198io\"> </a></td><td>sonstiges Antiarrhythmikum i.o.</td></tr><tr><td style=\"white-space:nowrap\">1198im<a name=\"aktin-cs-medikamente-1198im\"> </a></td><td>sonstiges Antiarrhythmikum i.m.</td></tr><tr><td style=\"white-space:nowrap\">1198sc<a name=\"aktin-cs-medikamente-1198sc\"> </a></td><td>sonstiges Antiarrhythmikum s.c.</td></tr><tr><td style=\"white-space:nowrap\">1198nl<a name=\"aktin-cs-medikamente-1198nl\"> </a></td><td>sonstiges Antiarrhythmikum nasal</td></tr><tr><td style=\"white-space:nowrap\">1198ih<a name=\"aktin-cs-medikamente-1198ih\"> </a></td><td>sonstiges Antiarrhythmikum inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1198po<a name=\"aktin-cs-medikamente-1198po\"> </a></td><td>sonstiges Antiarrhythmikum oral</td></tr><tr><td style=\"white-space:nowrap\">1198sl<a name=\"aktin-cs-medikamente-1198sl\"> </a></td><td>sonstiges Antiarrhythmikum sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1198rl<a name=\"aktin-cs-medikamente-1198rl\"> </a></td><td>sonstiges Antiarrhythmikum rektal</td></tr><tr><td style=\"white-space:nowrap\">1198td<a name=\"aktin-cs-medikamente-1198td\"> </a></td><td>sonstiges Antiarrhythmikum transdermal</td></tr><tr><td style=\"white-space:nowrap\">1201iv<a name=\"aktin-cs-medikamente-1201iv\"> </a></td><td>Flumazenil i.v.</td></tr><tr><td style=\"white-space:nowrap\">1201io<a name=\"aktin-cs-medikamente-1201io\"> </a></td><td>Flumazenil i.o.</td></tr><tr><td style=\"white-space:nowrap\">1201nl<a name=\"aktin-cs-medikamente-1201nl\"> </a></td><td>Flumazenil nasal</td></tr><tr><td style=\"white-space:nowrap\">1202po<a name=\"aktin-cs-medikamente-1202po\"> </a></td><td>Carbo medicinalis (Kohle) oral</td></tr><tr><td style=\"white-space:nowrap\">1203iv<a name=\"aktin-cs-medikamente-1203iv\"> </a></td><td>Naloxon i.v.</td></tr><tr><td style=\"white-space:nowrap\">1203io<a name=\"aktin-cs-medikamente-1203io\"> </a></td><td>Naloxon i.o.</td></tr><tr><td style=\"white-space:nowrap\">1203im<a name=\"aktin-cs-medikamente-1203im\"> </a></td><td>Naloxon i.m.</td></tr><tr><td style=\"white-space:nowrap\">1203sc<a name=\"aktin-cs-medikamente-1203sc\"> </a></td><td>Naloxon s.c.</td></tr><tr><td style=\"white-space:nowrap\">1203nl<a name=\"aktin-cs-medikamente-1203nl\"> </a></td><td>Naloxon nasal</td></tr><tr><td style=\"white-space:nowrap\">1204iv<a name=\"aktin-cs-medikamente-1204iv\"> </a></td><td>Physostigmin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1204io<a name=\"aktin-cs-medikamente-1204io\"> </a></td><td>Physostigmin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1205iv<a name=\"aktin-cs-medikamente-1205iv\"> </a></td><td>Atropin (als Antidot) i.v.</td></tr><tr><td style=\"white-space:nowrap\">1205io<a name=\"aktin-cs-medikamente-1205io\"> </a></td><td>Atropin (als Antidot) i.o.</td></tr><tr><td style=\"white-space:nowrap\">1206iv<a name=\"aktin-cs-medikamente-1206iv\"> </a></td><td>Obidoxim i.v.</td></tr><tr><td style=\"white-space:nowrap\">1206io<a name=\"aktin-cs-medikamente-1206io\"> </a></td><td>Obidoxim i.o.</td></tr><tr><td style=\"white-space:nowrap\">1207iv<a name=\"aktin-cs-medikamente-1207iv\"> </a></td><td>Hydroxocobalamin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1207io<a name=\"aktin-cs-medikamente-1207io\"> </a></td><td>Hydroxocobalamin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1208iv<a name=\"aktin-cs-medikamente-1208iv\"> </a></td><td>Natriumthiosulfat i.v.</td></tr><tr><td style=\"white-space:nowrap\">1208io<a name=\"aktin-cs-medikamente-1208io\"> </a></td><td>Natriumthiosulfat i.o.</td></tr><tr><td style=\"white-space:nowrap\">1209iv<a name=\"aktin-cs-medikamente-1209iv\"> </a></td><td>4-Dimethylaminophenol (4-DMAP) i.v.</td></tr><tr><td style=\"white-space:nowrap\">1209io<a name=\"aktin-cs-medikamente-1209io\"> </a></td><td>4-Dimethylaminophenol (4-DMAP) i.o.</td></tr><tr><td style=\"white-space:nowrap\">1210iv<a name=\"aktin-cs-medikamente-1210iv\"> </a></td><td>Toloniumchlorid (Toluidinblau) i.v.</td></tr><tr><td style=\"white-space:nowrap\">1210io<a name=\"aktin-cs-medikamente-1210io\"> </a></td><td>Toloniumchlorid (Toluidinblau) i.o.</td></tr><tr><td style=\"white-space:nowrap\">1211iv<a name=\"aktin-cs-medikamente-1211iv\"> </a></td><td>Methylthioniniumchlorid (Methylenblau) i.v.</td></tr><tr><td style=\"white-space:nowrap\">1211io<a name=\"aktin-cs-medikamente-1211io\"> </a></td><td>Methylthioniniumchlorid (Methylenblau) i.o.</td></tr><tr><td style=\"white-space:nowrap\">1297xx<a name=\"aktin-cs-medikamente-1297xx\"> </a></td><td>vorbehandelt mit Antidota (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">1298iv<a name=\"aktin-cs-medikamente-1298iv\"> </a></td><td>sonstiges Antidot i.v.</td></tr><tr><td style=\"white-space:nowrap\">1298io<a name=\"aktin-cs-medikamente-1298io\"> </a></td><td>sonstiges Antidot i.o.</td></tr><tr><td style=\"white-space:nowrap\">1298im<a name=\"aktin-cs-medikamente-1298im\"> </a></td><td>sonstiges Antidot i.m.</td></tr><tr><td style=\"white-space:nowrap\">1298sc<a name=\"aktin-cs-medikamente-1298sc\"> </a></td><td>sonstiges Antidot s.c.</td></tr><tr><td style=\"white-space:nowrap\">1298nl<a name=\"aktin-cs-medikamente-1298nl\"> </a></td><td>sonstiges Antidot nasal</td></tr><tr><td style=\"white-space:nowrap\">1298ih<a name=\"aktin-cs-medikamente-1298ih\"> </a></td><td>sonstiges Antidot inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1298po<a name=\"aktin-cs-medikamente-1298po\"> </a></td><td>sonstiges Antidot oral</td></tr><tr><td style=\"white-space:nowrap\">1298sl<a name=\"aktin-cs-medikamente-1298sl\"> </a></td><td>sonstiges Antidot sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1298rl<a name=\"aktin-cs-medikamente-1298rl\"> </a></td><td>sonstiges Antidot rektal</td></tr><tr><td style=\"white-space:nowrap\">1298td<a name=\"aktin-cs-medikamente-1298td\"> </a></td><td>sonstiges Antidot transdermal</td></tr><tr><td style=\"white-space:nowrap\">1301iv<a name=\"aktin-cs-medikamente-1301iv\"> </a></td><td>Dimenhydrinat i.v.</td></tr><tr><td style=\"white-space:nowrap\">1301io<a name=\"aktin-cs-medikamente-1301io\"> </a></td><td>Dimenhydrinat i.o.</td></tr><tr><td style=\"white-space:nowrap\">1301po<a name=\"aktin-cs-medikamente-1301po\"> </a></td><td>Dimenhydrinat oral</td></tr><tr><td style=\"white-space:nowrap\">1301rl<a name=\"aktin-cs-medikamente-1301rl\"> </a></td><td>Dimenhydrinat rektal</td></tr><tr><td style=\"white-space:nowrap\">1302iv<a name=\"aktin-cs-medikamente-1302iv\"> </a></td><td>Metoclopramid i.v.</td></tr><tr><td style=\"white-space:nowrap\">1302io<a name=\"aktin-cs-medikamente-1302io\"> </a></td><td>Metoclopramid i.o.</td></tr><tr><td style=\"white-space:nowrap\">1302po<a name=\"aktin-cs-medikamente-1302po\"> </a></td><td>Metoclopramid oral</td></tr><tr><td style=\"white-space:nowrap\">1303iv<a name=\"aktin-cs-medikamente-1303iv\"> </a></td><td>5HT3 Antagonist (z. B. Ondansetron) i.v.</td></tr><tr><td style=\"white-space:nowrap\">1303io<a name=\"aktin-cs-medikamente-1303io\"> </a></td><td>5HT3 Antagonist (z. B. Ondansetron) i.o.</td></tr><tr><td style=\"white-space:nowrap\">1303po<a name=\"aktin-cs-medikamente-1303po\"> </a></td><td>5HT3 Antagonist (z. B. Ondansetron) oral</td></tr><tr><td style=\"white-space:nowrap\">1303rl<a name=\"aktin-cs-medikamente-1303rl\"> </a></td><td>5HT3 Antagonist (z. B. Ondansetron) rektal</td></tr><tr><td style=\"white-space:nowrap\">1397xx<a name=\"aktin-cs-medikamente-1397xx\"> </a></td><td>vorbehandelt mit Antiemetika (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">1398iv<a name=\"aktin-cs-medikamente-1398iv\"> </a></td><td>sonstiges Antiemetikum i.v.</td></tr><tr><td style=\"white-space:nowrap\">1398io<a name=\"aktin-cs-medikamente-1398io\"> </a></td><td>sonstiges Antiemetikum i.o.</td></tr><tr><td style=\"white-space:nowrap\">1398im<a name=\"aktin-cs-medikamente-1398im\"> </a></td><td>sonstiges Antiemetikum i.m.</td></tr><tr><td style=\"white-space:nowrap\">1398sc<a name=\"aktin-cs-medikamente-1398sc\"> </a></td><td>sonstiges Antiemetikum s.c.</td></tr><tr><td style=\"white-space:nowrap\">1398nl<a name=\"aktin-cs-medikamente-1398nl\"> </a></td><td>sonstiges Antiemetikum nasal</td></tr><tr><td style=\"white-space:nowrap\">1398ih<a name=\"aktin-cs-medikamente-1398ih\"> </a></td><td>sonstiges Antiemetikum inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1398po<a name=\"aktin-cs-medikamente-1398po\"> </a></td><td>sonstiges Antiemetikum oral</td></tr><tr><td style=\"white-space:nowrap\">1398sl<a name=\"aktin-cs-medikamente-1398sl\"> </a></td><td>sonstiges Antiemetikum sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1398rl<a name=\"aktin-cs-medikamente-1398rl\"> </a></td><td>sonstiges Antiemetikum rektal</td></tr><tr><td style=\"white-space:nowrap\">1398td<a name=\"aktin-cs-medikamente-1398td\"> </a></td><td>sonstiges Antiemetikum transdermal</td></tr><tr><td style=\"white-space:nowrap\">1401iv<a name=\"aktin-cs-medikamente-1401iv\"> </a></td><td>Clonazepam i.v.</td></tr><tr><td style=\"white-space:nowrap\">1401io<a name=\"aktin-cs-medikamente-1401io\"> </a></td><td>Clonazepam i.o.</td></tr><tr><td style=\"white-space:nowrap\">1402iv<a name=\"aktin-cs-medikamente-1402iv\"> </a></td><td>Diazepam i.v.</td></tr><tr><td style=\"white-space:nowrap\">1402io<a name=\"aktin-cs-medikamente-1402io\"> </a></td><td>Diazepam i.o.</td></tr><tr><td style=\"white-space:nowrap\">1402im<a name=\"aktin-cs-medikamente-1402im\"> </a></td><td>Diazepam i.m.</td></tr><tr><td style=\"white-space:nowrap\">1402sc<a name=\"aktin-cs-medikamente-1402sc\"> </a></td><td>Diazepam s.c.</td></tr><tr><td style=\"white-space:nowrap\">1402po<a name=\"aktin-cs-medikamente-1402po\"> </a></td><td>Diazepam oral</td></tr><tr><td style=\"white-space:nowrap\">1402sl<a name=\"aktin-cs-medikamente-1402sl\"> </a></td><td>Diazepam sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1402nl<a name=\"aktin-cs-medikamente-1402nl\"> </a></td><td>Diazepam nasal</td></tr><tr><td style=\"white-space:nowrap\">1402rl<a name=\"aktin-cs-medikamente-1402rl\"> </a></td><td>Diazepam rektal</td></tr><tr><td style=\"white-space:nowrap\">1403iv<a name=\"aktin-cs-medikamente-1403iv\"> </a></td><td>Lorazepam i.v.</td></tr><tr><td style=\"white-space:nowrap\">1403io<a name=\"aktin-cs-medikamente-1403io\"> </a></td><td>Lorazepam i.o.</td></tr><tr><td style=\"white-space:nowrap\">1403im<a name=\"aktin-cs-medikamente-1403im\"> </a></td><td>Lorazepam i.m.</td></tr><tr><td style=\"white-space:nowrap\">1403sc<a name=\"aktin-cs-medikamente-1403sc\"> </a></td><td>Lorazepam s.c.</td></tr><tr><td style=\"white-space:nowrap\">1403po<a name=\"aktin-cs-medikamente-1403po\"> </a></td><td>Lorazepam oral</td></tr><tr><td style=\"white-space:nowrap\">1403sl<a name=\"aktin-cs-medikamente-1403sl\"> </a></td><td>Lorazepam sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1403nl<a name=\"aktin-cs-medikamente-1403nl\"> </a></td><td>Lorazepam nasal</td></tr><tr><td style=\"white-space:nowrap\">1403rl<a name=\"aktin-cs-medikamente-1403rl\"> </a></td><td>Lorazepam rektal</td></tr><tr><td style=\"white-space:nowrap\">1404iv<a name=\"aktin-cs-medikamente-1404iv\"> </a></td><td>Midazolam i.v.</td></tr><tr><td style=\"white-space:nowrap\">1404io<a name=\"aktin-cs-medikamente-1404io\"> </a></td><td>Midazolam i.o.</td></tr><tr><td style=\"white-space:nowrap\">1404im<a name=\"aktin-cs-medikamente-1404im\"> </a></td><td>Midazolam i.m.</td></tr><tr><td style=\"white-space:nowrap\">1404sc<a name=\"aktin-cs-medikamente-1404sc\"> </a></td><td>Midazolam s.c.</td></tr><tr><td style=\"white-space:nowrap\">1404po<a name=\"aktin-cs-medikamente-1404po\"> </a></td><td>Midazolam oral</td></tr><tr><td style=\"white-space:nowrap\">1404sl<a name=\"aktin-cs-medikamente-1404sl\"> </a></td><td>Midazolam sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1404nl<a name=\"aktin-cs-medikamente-1404nl\"> </a></td><td>Midazolam nasal</td></tr><tr><td style=\"white-space:nowrap\">1404rl<a name=\"aktin-cs-medikamente-1404rl\"> </a></td><td>Midazolam rektal</td></tr><tr><td style=\"white-space:nowrap\">1405iv<a name=\"aktin-cs-medikamente-1405iv\"> </a></td><td>Phenytoin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1405io<a name=\"aktin-cs-medikamente-1405io\"> </a></td><td>Phenytoin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1406iv<a name=\"aktin-cs-medikamente-1406iv\"> </a></td><td>Levetiracetam i.v.</td></tr><tr><td style=\"white-space:nowrap\">1406io<a name=\"aktin-cs-medikamente-1406io\"> </a></td><td>Levetiracetam i.o.</td></tr><tr><td style=\"white-space:nowrap\">1497xx<a name=\"aktin-cs-medikamente-1497xx\"> </a></td><td>vorbehandelt mit Sedativa/Antiepileptika (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">1498iv<a name=\"aktin-cs-medikamente-1498iv\"> </a></td><td>sonstiges Sedativum/Antiepileptikum i.v.</td></tr><tr><td style=\"white-space:nowrap\">1498io<a name=\"aktin-cs-medikamente-1498io\"> </a></td><td>sonstiges Sedativum/Antiepileptikum i.o.</td></tr><tr><td style=\"white-space:nowrap\">1498im<a name=\"aktin-cs-medikamente-1498im\"> </a></td><td>sonstiges Sedativum/Antiepileptikum i.m.</td></tr><tr><td style=\"white-space:nowrap\">1498sc<a name=\"aktin-cs-medikamente-1498sc\"> </a></td><td>sonstiges Sedativum/Antiepileptikum s.c.</td></tr><tr><td style=\"white-space:nowrap\">1498nl<a name=\"aktin-cs-medikamente-1498nl\"> </a></td><td>sonstiges Sedativum/Antiepileptikum nasal</td></tr><tr><td style=\"white-space:nowrap\">1498ih<a name=\"aktin-cs-medikamente-1498ih\"> </a></td><td>sonstiges Sedativum/Antiepileptikum inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1498po<a name=\"aktin-cs-medikamente-1498po\"> </a></td><td>sonstiges Sedativum/Antiepileptikum oral</td></tr><tr><td style=\"white-space:nowrap\">1498sl<a name=\"aktin-cs-medikamente-1498sl\"> </a></td><td>sonstiges Sedativum/Antiepileptikum sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1498rl<a name=\"aktin-cs-medikamente-1498rl\"> </a></td><td>sonstiges Sedativum/Antiepileptikum rektal</td></tr><tr><td style=\"white-space:nowrap\">1498td<a name=\"aktin-cs-medikamente-1498td\"> </a></td><td>sonstiges Sedativum/Antiepileptikum transdermal</td></tr><tr><td style=\"white-space:nowrap\">1501iv<a name=\"aktin-cs-medikamente-1501iv\"> </a></td><td>Urapidil i.v.</td></tr><tr><td style=\"white-space:nowrap\">1501io<a name=\"aktin-cs-medikamente-1501io\"> </a></td><td>Urapidil i.o.</td></tr><tr><td style=\"white-space:nowrap\">1502iv<a name=\"aktin-cs-medikamente-1502iv\"> </a></td><td>Glyceroltrinitrat i.v.</td></tr><tr><td style=\"white-space:nowrap\">1502io<a name=\"aktin-cs-medikamente-1502io\"> </a></td><td>Glyceroltrinitrat i.o.</td></tr><tr><td style=\"white-space:nowrap\">1502sl<a name=\"aktin-cs-medikamente-1502sl\"> </a></td><td>Glyceroltrinitrat sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1503iv<a name=\"aktin-cs-medikamente-1503iv\"> </a></td><td>Clonidin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1503io<a name=\"aktin-cs-medikamente-1503io\"> </a></td><td>Clonidin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1503po<a name=\"aktin-cs-medikamente-1503po\"> </a></td><td>Clonidin oral</td></tr><tr><td style=\"white-space:nowrap\">1597xx<a name=\"aktin-cs-medikamente-1597xx\"> </a></td><td>vorbehandelt mit Antihypertensiva/Vasodilatantien (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">1598iv<a name=\"aktin-cs-medikamente-1598iv\"> </a></td><td>sonstiges Antihypertensivum/Vasodilatans i.v.</td></tr><tr><td style=\"white-space:nowrap\">1598io<a name=\"aktin-cs-medikamente-1598io\"> </a></td><td>sonstiges Antihypertensivum/Vasodilatans i.o.</td></tr><tr><td style=\"white-space:nowrap\">1598im<a name=\"aktin-cs-medikamente-1598im\"> </a></td><td>sonstiges Antihypertensivum/Vasodilatans i.m.</td></tr><tr><td style=\"white-space:nowrap\">1598sc<a name=\"aktin-cs-medikamente-1598sc\"> </a></td><td>sonstiges Antihypertensivum/Vasodilatans s.c.</td></tr><tr><td style=\"white-space:nowrap\">1598nl<a name=\"aktin-cs-medikamente-1598nl\"> </a></td><td>sonstiges Antihypertensivum/Vasodilatans nasal</td></tr><tr><td style=\"white-space:nowrap\">1598ih<a name=\"aktin-cs-medikamente-1598ih\"> </a></td><td>sonstiges Antihypertensivum/Vasodilatans inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1598po<a name=\"aktin-cs-medikamente-1598po\"> </a></td><td>sonstiges Antihypertensivum/Vasodilatans oral</td></tr><tr><td style=\"white-space:nowrap\">1598sl<a name=\"aktin-cs-medikamente-1598sl\"> </a></td><td>sonstiges Antihypertensivum/Vasodilatans sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1598rl<a name=\"aktin-cs-medikamente-1598rl\"> </a></td><td>sonstiges Antihypertensivum/Vasodilatans rektal</td></tr><tr><td style=\"white-space:nowrap\">1598td<a name=\"aktin-cs-medikamente-1598td\"> </a></td><td>sonstiges Antihypertensivum/Vasodilatans transdermal</td></tr><tr><td style=\"white-space:nowrap\">1601iv<a name=\"aktin-cs-medikamente-1601iv\"> </a></td><td>Salbutamol i.v.</td></tr><tr><td style=\"white-space:nowrap\">1601io<a name=\"aktin-cs-medikamente-1601io\"> </a></td><td>Salbutamol i.o.</td></tr><tr><td style=\"white-space:nowrap\">1601ih<a name=\"aktin-cs-medikamente-1601ih\"> </a></td><td>Salbutamol inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1602iv<a name=\"aktin-cs-medikamente-1602iv\"> </a></td><td>Reproterol i.v.</td></tr><tr><td style=\"white-space:nowrap\">1602io<a name=\"aktin-cs-medikamente-1602io\"> </a></td><td>Reproterol i.o.</td></tr><tr><td style=\"white-space:nowrap\">1602ih<a name=\"aktin-cs-medikamente-1602ih\"> </a></td><td>Reproterol inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1603iv<a name=\"aktin-cs-medikamente-1603iv\"> </a></td><td>Ipratropiumbromid i.v.</td></tr><tr><td style=\"white-space:nowrap\">1603io<a name=\"aktin-cs-medikamente-1603io\"> </a></td><td>Ipratropiumbromid i.o.</td></tr><tr><td style=\"white-space:nowrap\">1603im<a name=\"aktin-cs-medikamente-1603im\"> </a></td><td>Ipratropiumbromid i.m.</td></tr><tr><td style=\"white-space:nowrap\">1603sc<a name=\"aktin-cs-medikamente-1603sc\"> </a></td><td>Ipratropiumbromid s.c.</td></tr><tr><td style=\"white-space:nowrap\">1603ih<a name=\"aktin-cs-medikamente-1603ih\"> </a></td><td>Ipratropiumbromid inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1604iv<a name=\"aktin-cs-medikamente-1604iv\"> </a></td><td>Theophyllin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1604io<a name=\"aktin-cs-medikamente-1604io\"> </a></td><td>Theophyllin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1604po<a name=\"aktin-cs-medikamente-1604po\"> </a></td><td>Theophyllin oral</td></tr><tr><td style=\"white-space:nowrap\">1697xx<a name=\"aktin-cs-medikamente-1697xx\"> </a></td><td>vorbehandelt mit Brochodilatantien (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">1698iv<a name=\"aktin-cs-medikamente-1698iv\"> </a></td><td>sonstiges Bronchodilatans i.v.</td></tr><tr><td style=\"white-space:nowrap\">1698io<a name=\"aktin-cs-medikamente-1698io\"> </a></td><td>sonstiges Bronchodilatans i.o.</td></tr><tr><td style=\"white-space:nowrap\">1698im<a name=\"aktin-cs-medikamente-1698im\"> </a></td><td>sonstiges Bronchodilatans i.m.</td></tr><tr><td style=\"white-space:nowrap\">1698sc<a name=\"aktin-cs-medikamente-1698sc\"> </a></td><td>sonstiges Bronchodilatans s.c.</td></tr><tr><td style=\"white-space:nowrap\">1698nl<a name=\"aktin-cs-medikamente-1698nl\"> </a></td><td>sonstiges Bronchodilatans nasal</td></tr><tr><td style=\"white-space:nowrap\">1698ih<a name=\"aktin-cs-medikamente-1698ih\"> </a></td><td>sonstiges Bronchodilatans inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1698po<a name=\"aktin-cs-medikamente-1698po\"> </a></td><td>sonstiges Bronchodilatans oral</td></tr><tr><td style=\"white-space:nowrap\">1698sl<a name=\"aktin-cs-medikamente-1698sl\"> </a></td><td>sonstiges Bronchodilatans sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1698rl<a name=\"aktin-cs-medikamente-1698rl\"> </a></td><td>sonstiges Bronchodilatans rektal</td></tr><tr><td style=\"white-space:nowrap\">1698td<a name=\"aktin-cs-medikamente-1698td\"> </a></td><td>sonstiges Bronchodilatans transdermal</td></tr><tr><td style=\"white-space:nowrap\">1701iv<a name=\"aktin-cs-medikamente-1701iv\"> </a></td><td>Furosemid i.v.</td></tr><tr><td style=\"white-space:nowrap\">1701io<a name=\"aktin-cs-medikamente-1701io\"> </a></td><td>Furosemid i.o.</td></tr><tr><td style=\"white-space:nowrap\">1797xx<a name=\"aktin-cs-medikamente-1797xx\"> </a></td><td>vorbehandelt mit Diuretika (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">1798iv<a name=\"aktin-cs-medikamente-1798iv\"> </a></td><td>sonstiges Diuretikum i.v.</td></tr><tr><td style=\"white-space:nowrap\">1798io<a name=\"aktin-cs-medikamente-1798io\"> </a></td><td>sonstiges Diuretikum i.o.</td></tr><tr><td style=\"white-space:nowrap\">1798im<a name=\"aktin-cs-medikamente-1798im\"> </a></td><td>sonstiges Diuretikum i.m.</td></tr><tr><td style=\"white-space:nowrap\">1798sc<a name=\"aktin-cs-medikamente-1798sc\"> </a></td><td>sonstiges Diuretikum s.c.</td></tr><tr><td style=\"white-space:nowrap\">1798nl<a name=\"aktin-cs-medikamente-1798nl\"> </a></td><td>sonstiges Diuretikum nasal</td></tr><tr><td style=\"white-space:nowrap\">1798ih<a name=\"aktin-cs-medikamente-1798ih\"> </a></td><td>sonstiges Diuretikum inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1798po<a name=\"aktin-cs-medikamente-1798po\"> </a></td><td>sonstiges Diuretikum oral</td></tr><tr><td style=\"white-space:nowrap\">1798sl<a name=\"aktin-cs-medikamente-1798sl\"> </a></td><td>sonstiges Diuretikum sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1798rl<a name=\"aktin-cs-medikamente-1798rl\"> </a></td><td>sonstiges Diuretikum rektal</td></tr><tr><td style=\"white-space:nowrap\">1798td<a name=\"aktin-cs-medikamente-1798td\"> </a></td><td>sonstiges Diuretikum transdermal</td></tr><tr><td style=\"white-space:nowrap\">1801iv<a name=\"aktin-cs-medikamente-1801iv\"> </a></td><td>Epinephrin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1801io<a name=\"aktin-cs-medikamente-1801io\"> </a></td><td>Epinephrin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1801im<a name=\"aktin-cs-medikamente-1801im\"> </a></td><td>Epinephrin i.m.</td></tr><tr><td style=\"white-space:nowrap\">1801sc<a name=\"aktin-cs-medikamente-1801sc\"> </a></td><td>Epinephrin s.c.</td></tr><tr><td style=\"white-space:nowrap\">1801nl<a name=\"aktin-cs-medikamente-1801nl\"> </a></td><td>Epinephrin nasal</td></tr><tr><td style=\"white-space:nowrap\">1801ih<a name=\"aktin-cs-medikamente-1801ih\"> </a></td><td>Epinephrin inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1802iv<a name=\"aktin-cs-medikamente-1802iv\"> </a></td><td>Norepinephrin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1802io<a name=\"aktin-cs-medikamente-1802io\"> </a></td><td>Norepinephrin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1803iv<a name=\"aktin-cs-medikamente-1803iv\"> </a></td><td>Cafedrin/Theoadrenalin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1803io<a name=\"aktin-cs-medikamente-1803io\"> </a></td><td>Cafedrin/Theoadrenalin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1804iv<a name=\"aktin-cs-medikamente-1804iv\"> </a></td><td>Dobutamin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1804io<a name=\"aktin-cs-medikamente-1804io\"> </a></td><td>Dobutamin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1805iv<a name=\"aktin-cs-medikamente-1805iv\"> </a></td><td>Vasopressin i.v.</td></tr><tr><td style=\"white-space:nowrap\">1805io<a name=\"aktin-cs-medikamente-1805io\"> </a></td><td>Vasopressin i.o.</td></tr><tr><td style=\"white-space:nowrap\">1897xx<a name=\"aktin-cs-medikamente-1897xx\"> </a></td><td>vorbehandelt mit Katecholaminen (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">1898iv<a name=\"aktin-cs-medikamente-1898iv\"> </a></td><td>sonstige Katecholamine i.v.</td></tr><tr><td style=\"white-space:nowrap\">1898io<a name=\"aktin-cs-medikamente-1898io\"> </a></td><td>sonstige Katecholamine i.o.</td></tr><tr><td style=\"white-space:nowrap\">1898im<a name=\"aktin-cs-medikamente-1898im\"> </a></td><td>sonstige Katecholamine i.m.</td></tr><tr><td style=\"white-space:nowrap\">1898sc<a name=\"aktin-cs-medikamente-1898sc\"> </a></td><td>sonstige Katecholamine s.c.</td></tr><tr><td style=\"white-space:nowrap\">1898nl<a name=\"aktin-cs-medikamente-1898nl\"> </a></td><td>sonstige Katecholamine nasal</td></tr><tr><td style=\"white-space:nowrap\">1898ih<a name=\"aktin-cs-medikamente-1898ih\"> </a></td><td>sonstige Katecholamine inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1898po<a name=\"aktin-cs-medikamente-1898po\"> </a></td><td>sonstige Katecholamine oral</td></tr><tr><td style=\"white-space:nowrap\">1898sl<a name=\"aktin-cs-medikamente-1898sl\"> </a></td><td>sonstige Katecholamine sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1898rl<a name=\"aktin-cs-medikamente-1898rl\"> </a></td><td>sonstige Katecholamine rektal</td></tr><tr><td style=\"white-space:nowrap\">1898td<a name=\"aktin-cs-medikamente-1898td\"> </a></td><td>sonstige Katecholamine transdermal</td></tr><tr><td style=\"white-space:nowrap\">1901iv<a name=\"aktin-cs-medikamente-1901iv\"> </a></td><td>Dexametason i.v.</td></tr><tr><td style=\"white-space:nowrap\">1901io<a name=\"aktin-cs-medikamente-1901io\"> </a></td><td>Dexametason i.o.</td></tr><tr><td style=\"white-space:nowrap\">1901ih<a name=\"aktin-cs-medikamente-1901ih\"> </a></td><td>Dexametason inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1902iv<a name=\"aktin-cs-medikamente-1902iv\"> </a></td><td>Methyl-/Prednisolon i.v.</td></tr><tr><td style=\"white-space:nowrap\">1902io<a name=\"aktin-cs-medikamente-1902io\"> </a></td><td>Methyl-/Prednisolon i.o.</td></tr><tr><td style=\"white-space:nowrap\">1902ih<a name=\"aktin-cs-medikamente-1902ih\"> </a></td><td>Methyl-/Prednisolon inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1902rl<a name=\"aktin-cs-medikamente-1902rl\"> </a></td><td>Methyl-/Prednisolon rektal</td></tr><tr><td style=\"white-space:nowrap\">1997xx<a name=\"aktin-cs-medikamente-1997xx\"> </a></td><td>vorbehandelt mit Kortikosteroiden (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">1998iv<a name=\"aktin-cs-medikamente-1998iv\"> </a></td><td>sonstiges Corticoid i.v.</td></tr><tr><td style=\"white-space:nowrap\">1998io<a name=\"aktin-cs-medikamente-1998io\"> </a></td><td>sonstiges Corticoid i.o.</td></tr><tr><td style=\"white-space:nowrap\">1998im<a name=\"aktin-cs-medikamente-1998im\"> </a></td><td>sonstiges Corticoid i.m.</td></tr><tr><td style=\"white-space:nowrap\">1998sc<a name=\"aktin-cs-medikamente-1998sc\"> </a></td><td>sonstiges Corticoid s.c.</td></tr><tr><td style=\"white-space:nowrap\">1998nl<a name=\"aktin-cs-medikamente-1998nl\"> </a></td><td>sonstiges Corticoid nasal</td></tr><tr><td style=\"white-space:nowrap\">1998ih<a name=\"aktin-cs-medikamente-1998ih\"> </a></td><td>sonstiges Corticoid inhalativ</td></tr><tr><td style=\"white-space:nowrap\">1998po<a name=\"aktin-cs-medikamente-1998po\"> </a></td><td>sonstiges Corticoid oral</td></tr><tr><td style=\"white-space:nowrap\">1998sl<a name=\"aktin-cs-medikamente-1998sl\"> </a></td><td>sonstiges Corticoid sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">1998rl<a name=\"aktin-cs-medikamente-1998rl\"> </a></td><td>sonstiges Corticoid rektal</td></tr><tr><td style=\"white-space:nowrap\">1998td<a name=\"aktin-cs-medikamente-1998td\"> </a></td><td>sonstiges Corticoid transdermal</td></tr><tr><td style=\"white-space:nowrap\">2001iv<a name=\"aktin-cs-medikamente-2001iv\"> </a></td><td>Suxamethonium i.v.</td></tr><tr><td style=\"white-space:nowrap\">2001io<a name=\"aktin-cs-medikamente-2001io\"> </a></td><td>Suxamethonium i.o.</td></tr><tr><td style=\"white-space:nowrap\">2001im<a name=\"aktin-cs-medikamente-2001im\"> </a></td><td>Suxamethonium i.m.</td></tr><tr><td style=\"white-space:nowrap\">2002iv<a name=\"aktin-cs-medikamente-2002iv\"> </a></td><td>Rocuronium i.v.</td></tr><tr><td style=\"white-space:nowrap\">2002io<a name=\"aktin-cs-medikamente-2002io\"> </a></td><td>Rocuronium i.o.</td></tr><tr><td style=\"white-space:nowrap\">2097xx<a name=\"aktin-cs-medikamente-2097xx\"> </a></td><td>vorbehandelt mit Muskelrelaxantien (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">2098iv<a name=\"aktin-cs-medikamente-2098iv\"> </a></td><td>sonstiges Muskelrelaxans i.v.</td></tr><tr><td style=\"white-space:nowrap\">2098io<a name=\"aktin-cs-medikamente-2098io\"> </a></td><td>sonstiges Muskelrelaxans i.o.</td></tr><tr><td style=\"white-space:nowrap\">2098im<a name=\"aktin-cs-medikamente-2098im\"> </a></td><td>sonstiges Muskelrelaxans i.m.</td></tr><tr><td style=\"white-space:nowrap\">2098sc<a name=\"aktin-cs-medikamente-2098sc\"> </a></td><td>sonstiges Muskelrelaxans s.c.</td></tr><tr><td style=\"white-space:nowrap\">2098nl<a name=\"aktin-cs-medikamente-2098nl\"> </a></td><td>sonstiges Muskelrelaxans nasal</td></tr><tr><td style=\"white-space:nowrap\">2098ih<a name=\"aktin-cs-medikamente-2098ih\"> </a></td><td>sonstiges Muskelrelaxans inhalativ</td></tr><tr><td style=\"white-space:nowrap\">2098po<a name=\"aktin-cs-medikamente-2098po\"> </a></td><td>sonstiges Muskelrelaxans oral</td></tr><tr><td style=\"white-space:nowrap\">2098sl<a name=\"aktin-cs-medikamente-2098sl\"> </a></td><td>sonstiges Muskelrelaxans sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">2098rl<a name=\"aktin-cs-medikamente-2098rl\"> </a></td><td>sonstiges Muskelrelaxans rektal</td></tr><tr><td style=\"white-space:nowrap\">2098td<a name=\"aktin-cs-medikamente-2098td\"> </a></td><td>sonstiges Muskelrelaxans transdermal</td></tr><tr><td style=\"white-space:nowrap\">2101iv<a name=\"aktin-cs-medikamente-2101iv\"> </a></td><td>Etomidat i.v.</td></tr><tr><td style=\"white-space:nowrap\">2101io<a name=\"aktin-cs-medikamente-2101io\"> </a></td><td>Etomidat i.o.</td></tr><tr><td style=\"white-space:nowrap\">2102iv<a name=\"aktin-cs-medikamente-2102iv\"> </a></td><td>Propofol i.v.</td></tr><tr><td style=\"white-space:nowrap\">2102io<a name=\"aktin-cs-medikamente-2102io\"> </a></td><td>Propofol i.o.</td></tr><tr><td style=\"white-space:nowrap\">2103iv<a name=\"aktin-cs-medikamente-2103iv\"> </a></td><td>Thiopental i.v.</td></tr><tr><td style=\"white-space:nowrap\">2103io<a name=\"aktin-cs-medikamente-2103io\"> </a></td><td>Thiopental i.o.</td></tr><tr><td style=\"white-space:nowrap\">2197xx<a name=\"aktin-cs-medikamente-2197xx\"> </a></td><td>vorbehandelt mit Narkotika (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">2198iv<a name=\"aktin-cs-medikamente-2198iv\"> </a></td><td>sonstiges Narkotikum i.v.</td></tr><tr><td style=\"white-space:nowrap\">2198io<a name=\"aktin-cs-medikamente-2198io\"> </a></td><td>sonstiges Narkotikum i.o.</td></tr><tr><td style=\"white-space:nowrap\">2198im<a name=\"aktin-cs-medikamente-2198im\"> </a></td><td>sonstiges Narkotikum i.m.</td></tr><tr><td style=\"white-space:nowrap\">2198sc<a name=\"aktin-cs-medikamente-2198sc\"> </a></td><td>sonstiges Narkotikum s.c.</td></tr><tr><td style=\"white-space:nowrap\">2198nl<a name=\"aktin-cs-medikamente-2198nl\"> </a></td><td>sonstiges Narkotikum nasal</td></tr><tr><td style=\"white-space:nowrap\">2198ih<a name=\"aktin-cs-medikamente-2198ih\"> </a></td><td>sonstiges Narkotikum inhalativ</td></tr><tr><td style=\"white-space:nowrap\">2198po<a name=\"aktin-cs-medikamente-2198po\"> </a></td><td>sonstiges Narkotikum oral</td></tr><tr><td style=\"white-space:nowrap\">2198sl<a name=\"aktin-cs-medikamente-2198sl\"> </a></td><td>sonstiges Narkotikum sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">2198rl<a name=\"aktin-cs-medikamente-2198rl\"> </a></td><td>sonstiges Narkotikum rektal</td></tr><tr><td style=\"white-space:nowrap\">2198td<a name=\"aktin-cs-medikamente-2198td\"> </a></td><td>sonstiges Narkotikum transdermal</td></tr><tr><td style=\"white-space:nowrap\">2201iv<a name=\"aktin-cs-medikamente-2201iv\"> </a></td><td>Haloperidol i.v.</td></tr><tr><td style=\"white-space:nowrap\">2201io<a name=\"aktin-cs-medikamente-2201io\"> </a></td><td>Haloperidol i.o.</td></tr><tr><td style=\"white-space:nowrap\">2201im<a name=\"aktin-cs-medikamente-2201im\"> </a></td><td>Haloperidol i.m.</td></tr><tr><td style=\"white-space:nowrap\">2202iv<a name=\"aktin-cs-medikamente-2202iv\"> </a></td><td>Promethazin i.v.</td></tr><tr><td style=\"white-space:nowrap\">2202io<a name=\"aktin-cs-medikamente-2202io\"> </a></td><td>Promethazin i.o.</td></tr><tr><td style=\"white-space:nowrap\">2202im<a name=\"aktin-cs-medikamente-2202im\"> </a></td><td>Promethazin i.m.</td></tr><tr><td style=\"white-space:nowrap\">2297xx<a name=\"aktin-cs-medikamente-2297xx\"> </a></td><td>vorbehandelt mit Psychopharmaka (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">2298iv<a name=\"aktin-cs-medikamente-2298iv\"> </a></td><td>sonstige Psychopharmaka i.v.</td></tr><tr><td style=\"white-space:nowrap\">2298io<a name=\"aktin-cs-medikamente-2298io\"> </a></td><td>sonstige Psychopharmaka i.o.</td></tr><tr><td style=\"white-space:nowrap\">2298im<a name=\"aktin-cs-medikamente-2298im\"> </a></td><td>sonstige Psychopharmaka i.m.</td></tr><tr><td style=\"white-space:nowrap\">2298sc<a name=\"aktin-cs-medikamente-2298sc\"> </a></td><td>sonstige Psychopharmaka s.c.</td></tr><tr><td style=\"white-space:nowrap\">2298nl<a name=\"aktin-cs-medikamente-2298nl\"> </a></td><td>sonstige Psychopharmaka nasal</td></tr><tr><td style=\"white-space:nowrap\">2298ih<a name=\"aktin-cs-medikamente-2298ih\"> </a></td><td>sonstige Psychopharmaka inhalativ</td></tr><tr><td style=\"white-space:nowrap\">2298po<a name=\"aktin-cs-medikamente-2298po\"> </a></td><td>sonstige Psychopharmaka oral</td></tr><tr><td style=\"white-space:nowrap\">2298sl<a name=\"aktin-cs-medikamente-2298sl\"> </a></td><td>sonstige Psychopharmaka sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">2298rl<a name=\"aktin-cs-medikamente-2298rl\"> </a></td><td>sonstige Psychopharmaka rektal</td></tr><tr><td style=\"white-space:nowrap\">2298td<a name=\"aktin-cs-medikamente-2298td\"> </a></td><td>sonstige Psychopharmaka transdermal</td></tr><tr><td style=\"white-space:nowrap\">2301iv<a name=\"aktin-cs-medikamente-2301iv\"> </a></td><td>UF Heparin i.v.</td></tr><tr><td style=\"white-space:nowrap\">2301io<a name=\"aktin-cs-medikamente-2301io\"> </a></td><td>UF Heparin i.o.</td></tr><tr><td style=\"white-space:nowrap\">2301sc<a name=\"aktin-cs-medikamente-2301sc\"> </a></td><td>UF Heparin s.c.</td></tr><tr><td style=\"white-space:nowrap\">2302sc<a name=\"aktin-cs-medikamente-2302sc\"> </a></td><td>NM Heparin s.c.</td></tr><tr><td style=\"white-space:nowrap\">2397xx<a name=\"aktin-cs-medikamente-2397xx\"> </a></td><td>vorbehandelt mit Antikoagluanzien (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">2398iv<a name=\"aktin-cs-medikamente-2398iv\"> </a></td><td>sonstige Antikoagulanzien i.v.</td></tr><tr><td style=\"white-space:nowrap\">2398io<a name=\"aktin-cs-medikamente-2398io\"> </a></td><td>sonstige Antikoagulanzien i.o.</td></tr><tr><td style=\"white-space:nowrap\">2398im<a name=\"aktin-cs-medikamente-2398im\"> </a></td><td>sonstige Antikoagulanzien i.m.</td></tr><tr><td style=\"white-space:nowrap\">2398sc<a name=\"aktin-cs-medikamente-2398sc\"> </a></td><td>sonstige Antikoagulanzien s.c.</td></tr><tr><td style=\"white-space:nowrap\">2398po<a name=\"aktin-cs-medikamente-2398po\"> </a></td><td>sonstige Antikoagulanzien oral</td></tr><tr><td style=\"white-space:nowrap\">2401iv<a name=\"aktin-cs-medikamente-2401iv\"> </a></td><td>Acetylsalicylsäure i.v.</td></tr><tr><td style=\"white-space:nowrap\">2401io<a name=\"aktin-cs-medikamente-2401io\"> </a></td><td>Acetylsalicylsäure i.o.</td></tr><tr><td style=\"white-space:nowrap\">2401po<a name=\"aktin-cs-medikamente-2401po\"> </a></td><td>Acetylsalicylsäure oral</td></tr><tr><td style=\"white-space:nowrap\">2402iv<a name=\"aktin-cs-medikamente-2402iv\"> </a></td><td>Clopidogrel o.a. i.v.</td></tr><tr><td style=\"white-space:nowrap\">2402io<a name=\"aktin-cs-medikamente-2402io\"> </a></td><td>Clopidogrel o.a. i.o.</td></tr><tr><td style=\"white-space:nowrap\">2402po<a name=\"aktin-cs-medikamente-2402po\"> </a></td><td>Clopidogrel o.a. oral</td></tr><tr><td style=\"white-space:nowrap\">2497xx<a name=\"aktin-cs-medikamente-2497xx\"> </a></td><td>vorbehandelt mit TZ-Aggregationshemmern (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">2498iv<a name=\"aktin-cs-medikamente-2498iv\"> </a></td><td>sonstige TZ-Aggregationshemmer i.v.</td></tr><tr><td style=\"white-space:nowrap\">2498io<a name=\"aktin-cs-medikamente-2498io\"> </a></td><td>sonstige TZ-Aggregationshemmer i.o.</td></tr><tr><td style=\"white-space:nowrap\">2498im<a name=\"aktin-cs-medikamente-2498im\"> </a></td><td>sonstige TZ-Aggregationshemmer i.m.</td></tr><tr><td style=\"white-space:nowrap\">2498sc<a name=\"aktin-cs-medikamente-2498sc\"> </a></td><td>sonstige TZ-Aggregationshemmer s.c.</td></tr><tr><td style=\"white-space:nowrap\">2498po<a name=\"aktin-cs-medikamente-2498po\"> </a></td><td>sonstige TZ-Aggregationshemmer oral</td></tr><tr><td style=\"white-space:nowrap\">2498sl<a name=\"aktin-cs-medikamente-2498sl\"> </a></td><td>sonstige TZ-Aggregationshemmer sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">2601iv<a name=\"aktin-cs-medikamente-2601iv\"> </a></td><td>Tenecteplase i.v.</td></tr><tr><td style=\"white-space:nowrap\">2601io<a name=\"aktin-cs-medikamente-2601io\"> </a></td><td>Tenecteplase i.o.</td></tr><tr><td style=\"white-space:nowrap\">2602iv<a name=\"aktin-cs-medikamente-2602iv\"> </a></td><td>Alteplase i.v.</td></tr><tr><td style=\"white-space:nowrap\">2602io<a name=\"aktin-cs-medikamente-2602io\"> </a></td><td>Alteplase i.o.</td></tr><tr><td style=\"white-space:nowrap\">2603iv<a name=\"aktin-cs-medikamente-2603iv\"> </a></td><td>Reteplase i.v.</td></tr><tr><td style=\"white-space:nowrap\">2603io<a name=\"aktin-cs-medikamente-2603io\"> </a></td><td>Reteplase i.o.</td></tr><tr><td style=\"white-space:nowrap\">2697xx<a name=\"aktin-cs-medikamente-2697xx\"> </a></td><td>vorbehandelt mit sonstigen Thrombolytika (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">2698iv<a name=\"aktin-cs-medikamente-2698iv\"> </a></td><td>sonstiges Thrombolytikum i.v.</td></tr><tr><td style=\"white-space:nowrap\">2698io<a name=\"aktin-cs-medikamente-2698io\"> </a></td><td>sonstiges Thrombolytikum i.o.</td></tr><tr><td style=\"white-space:nowrap\">2698im<a name=\"aktin-cs-medikamente-2698im\"> </a></td><td>sonstiges Thrombolytikum i.m.</td></tr><tr><td style=\"white-space:nowrap\">2698sc<a name=\"aktin-cs-medikamente-2698sc\"> </a></td><td>sonstiges Thrombolytikum s.c.</td></tr><tr><td style=\"white-space:nowrap\">2501iv<a name=\"aktin-cs-medikamente-2501iv\"> </a></td><td>Glukose i.v.</td></tr><tr><td style=\"white-space:nowrap\">2501io<a name=\"aktin-cs-medikamente-2501io\"> </a></td><td>Glukose i.o.</td></tr><tr><td style=\"white-space:nowrap\">2501po<a name=\"aktin-cs-medikamente-2501po\"> </a></td><td>Glukose oral</td></tr><tr><td style=\"white-space:nowrap\">2502iv<a name=\"aktin-cs-medikamente-2502iv\"> </a></td><td>H1 Blocker (z.B. Dimetinden) i.v.</td></tr><tr><td style=\"white-space:nowrap\">2502io<a name=\"aktin-cs-medikamente-2502io\"> </a></td><td>H1 Blocker (z.B. Dimetinden) i.o.</td></tr><tr><td style=\"white-space:nowrap\">2502po<a name=\"aktin-cs-medikamente-2502po\"> </a></td><td>H1 Blocker (z.B. Dimetinden) oral</td></tr><tr><td style=\"white-space:nowrap\">2503iv<a name=\"aktin-cs-medikamente-2503iv\"> </a></td><td>H2 Blocker (z.B. Ranitidin) i.v.</td></tr><tr><td style=\"white-space:nowrap\">2503io<a name=\"aktin-cs-medikamente-2503io\"> </a></td><td>H2 Blocker (z.B. Ranitidin) i.o.</td></tr><tr><td style=\"white-space:nowrap\">2503po<a name=\"aktin-cs-medikamente-2503po\"> </a></td><td>H2 Blocker (z.B. Ranitidin) oral</td></tr><tr><td style=\"white-space:nowrap\">2504iv<a name=\"aktin-cs-medikamente-2504iv\"> </a></td><td>Butylscopolamin i.v.</td></tr><tr><td style=\"white-space:nowrap\">2504io<a name=\"aktin-cs-medikamente-2504io\"> </a></td><td>Butylscopolamin i.o.</td></tr><tr><td style=\"white-space:nowrap\">2504po<a name=\"aktin-cs-medikamente-2504po\"> </a></td><td>Butylscopolamin oral</td></tr><tr><td style=\"white-space:nowrap\">2505iv<a name=\"aktin-cs-medikamente-2505iv\"> </a></td><td>Antibiotikum (z. B. Ceftriaxon) i.v.</td></tr><tr><td style=\"white-space:nowrap\">2505io<a name=\"aktin-cs-medikamente-2505io\"> </a></td><td>Antibiotikum (z. B. Ceftriaxon) i.o.</td></tr><tr><td style=\"white-space:nowrap\">2505po<a name=\"aktin-cs-medikamente-2505po\"> </a></td><td>Antibiotikum (z. B. Ceftriaxon) oral</td></tr><tr><td style=\"white-space:nowrap\">2506iv<a name=\"aktin-cs-medikamente-2506iv\"> </a></td><td>Biperiden i.v.</td></tr><tr><td style=\"white-space:nowrap\">2506io<a name=\"aktin-cs-medikamente-2506io\"> </a></td><td>Biperiden i.o.</td></tr><tr><td style=\"white-space:nowrap\">2506po<a name=\"aktin-cs-medikamente-2506po\"> </a></td><td>Biperiden oral</td></tr><tr><td style=\"white-space:nowrap\">2507iv<a name=\"aktin-cs-medikamente-2507iv\"> </a></td><td>Oxytocin i.v.</td></tr><tr><td style=\"white-space:nowrap\">2507io<a name=\"aktin-cs-medikamente-2507io\"> </a></td><td>Oxytocin i.o.</td></tr><tr><td style=\"white-space:nowrap\">2507nl<a name=\"aktin-cs-medikamente-2507nl\"> </a></td><td>Oxytocin nasal</td></tr><tr><td style=\"white-space:nowrap\">2508iv<a name=\"aktin-cs-medikamente-2508iv\"> </a></td><td>Fenoterol (als Tokolytikum) i.v.</td></tr><tr><td style=\"white-space:nowrap\">2508io<a name=\"aktin-cs-medikamente-2508io\"> </a></td><td>Fenoterol (als Tokolytikum) i.o.</td></tr><tr><td style=\"white-space:nowrap\">2508ih<a name=\"aktin-cs-medikamente-2508ih\"> </a></td><td>Fenoterol (als Tokolytikum) inhalativ</td></tr><tr><td style=\"white-space:nowrap\">2509iv<a name=\"aktin-cs-medikamente-2509iv\"> </a></td><td>Kaliumchlorid i.v.</td></tr><tr><td style=\"white-space:nowrap\">2509io<a name=\"aktin-cs-medikamente-2509io\"> </a></td><td>Kaliumchlorid i.o.</td></tr><tr><td style=\"white-space:nowrap\">2509po<a name=\"aktin-cs-medikamente-2509po\"> </a></td><td>Kaliumchlorid oral</td></tr><tr><td style=\"white-space:nowrap\">2510iv<a name=\"aktin-cs-medikamente-2510iv\"> </a></td><td>Calciumgluconat i.v.</td></tr><tr><td style=\"white-space:nowrap\">2510io<a name=\"aktin-cs-medikamente-2510io\"> </a></td><td>Calciumgluconat i.o.</td></tr><tr><td style=\"white-space:nowrap\">2510td<a name=\"aktin-cs-medikamente-2510td\"> </a></td><td>Calciumgluconat transdermal</td></tr><tr><td style=\"white-space:nowrap\">2511iv<a name=\"aktin-cs-medikamente-2511iv\"> </a></td><td>Magnesiumsulfat i.v.</td></tr><tr><td style=\"white-space:nowrap\">2511io<a name=\"aktin-cs-medikamente-2511io\"> </a></td><td>Magnesiumsulfat i.o.</td></tr><tr><td style=\"white-space:nowrap\">2512iv<a name=\"aktin-cs-medikamente-2512iv\"> </a></td><td>Insulin i.v.</td></tr><tr><td style=\"white-space:nowrap\">2512io<a name=\"aktin-cs-medikamente-2512io\"> </a></td><td>Insulin i.o.</td></tr><tr><td style=\"white-space:nowrap\">2512sc<a name=\"aktin-cs-medikamente-2512sc\"> </a></td><td>Insulin s.c.</td></tr><tr><td style=\"white-space:nowrap\">2513iv<a name=\"aktin-cs-medikamente-2513iv\"> </a></td><td>Tranexamsäure i.v.</td></tr><tr><td style=\"white-space:nowrap\">2513io<a name=\"aktin-cs-medikamente-2513io\"> </a></td><td>Tranexamsäure i.o.</td></tr><tr><td style=\"white-space:nowrap\">2513nl<a name=\"aktin-cs-medikamente-2513nl\"> </a></td><td>Tranexamsäure nasal</td></tr><tr><td style=\"white-space:nowrap\">2514iv<a name=\"aktin-cs-medikamente-2514iv\"> </a></td><td>Natriumhydrogencarbonat i.v.</td></tr><tr><td style=\"white-space:nowrap\">2514io<a name=\"aktin-cs-medikamente-2514io\"> </a></td><td>Natriumhydrogencarbonat i.o.</td></tr><tr><td style=\"white-space:nowrap\">2515iv<a name=\"aktin-cs-medikamente-2515iv\"> </a></td><td>Erythrozytenkonzentrat i.v.</td></tr><tr><td style=\"white-space:nowrap\">2515io<a name=\"aktin-cs-medikamente-2515io\"> </a></td><td>Erythrozytenkonzentrat i.o.</td></tr><tr><td style=\"white-space:nowrap\">2516iv<a name=\"aktin-cs-medikamente-2516iv\"> </a></td><td>FFP i.v.</td></tr><tr><td style=\"white-space:nowrap\">2516io<a name=\"aktin-cs-medikamente-2516io\"> </a></td><td>FFP i.o.</td></tr><tr><td style=\"white-space:nowrap\">2517iv<a name=\"aktin-cs-medikamente-2517iv\"> </a></td><td>PPSB i.v.</td></tr><tr><td style=\"white-space:nowrap\">2517io<a name=\"aktin-cs-medikamente-2517io\"> </a></td><td>PPSB i.o.</td></tr><tr><td style=\"white-space:nowrap\">2518iv<a name=\"aktin-cs-medikamente-2518iv\"> </a></td><td>Fibronogen i.v.</td></tr><tr><td style=\"white-space:nowrap\">2518io<a name=\"aktin-cs-medikamente-2518io\"> </a></td><td>Fibronogen i.o.</td></tr><tr><td style=\"white-space:nowrap\">2519iv<a name=\"aktin-cs-medikamente-2519iv\"> </a></td><td>Lyoplasma i.v.</td></tr><tr><td style=\"white-space:nowrap\">2519io<a name=\"aktin-cs-medikamente-2519io\"> </a></td><td>Lyoplasma i.o.</td></tr><tr><td style=\"white-space:nowrap\">2520iv<a name=\"aktin-cs-medikamente-2520iv\"> </a></td><td>Thiamin i.v.</td></tr><tr><td style=\"white-space:nowrap\">2520io<a name=\"aktin-cs-medikamente-2520io\"> </a></td><td>Thiamin i.o.</td></tr><tr><td style=\"white-space:nowrap\">2521po<a name=\"aktin-cs-medikamente-2521po\"> </a></td><td>Simethicon oral</td></tr><tr><td style=\"white-space:nowrap\">2522nl<a name=\"aktin-cs-medikamente-2522nl\"> </a></td><td>abschwellende Nasentropfen (z.B. Xylometazolin) nasal</td></tr><tr><td style=\"white-space:nowrap\">2597xx<a name=\"aktin-cs-medikamente-2597xx\"> </a></td><td>vorbehandelt mit sonstigen Medikamenten (sämtliche Applikationsformen)</td></tr><tr><td style=\"white-space:nowrap\">2598iv<a name=\"aktin-cs-medikamente-2598iv\"> </a></td><td>sonstige Medikamente i.v.</td></tr><tr><td style=\"white-space:nowrap\">2598io<a name=\"aktin-cs-medikamente-2598io\"> </a></td><td>sonstige Medikamente i.o.</td></tr><tr><td style=\"white-space:nowrap\">2598im<a name=\"aktin-cs-medikamente-2598im\"> </a></td><td>sonstige Medikamente i.m.</td></tr><tr><td style=\"white-space:nowrap\">2598sc<a name=\"aktin-cs-medikamente-2598sc\"> </a></td><td>sonstige Medikamente s.c.</td></tr><tr><td style=\"white-space:nowrap\">2598nl<a name=\"aktin-cs-medikamente-2598nl\"> </a></td><td>sonstige Medikamente nasal</td></tr><tr><td style=\"white-space:nowrap\">2598ih<a name=\"aktin-cs-medikamente-2598ih\"> </a></td><td>sonstige Medikamente inhalativ</td></tr><tr><td style=\"white-space:nowrap\">2598po<a name=\"aktin-cs-medikamente-2598po\"> </a></td><td>sonstige Medikamente oral</td></tr><tr><td style=\"white-space:nowrap\">2598sl<a name=\"aktin-cs-medikamente-2598sl\"> </a></td><td>sonstige Medikamente sublingual/bukkal</td></tr><tr><td style=\"white-space:nowrap\">2598rl<a name=\"aktin-cs-medikamente-2598rl\"> </a></td><td>sonstige Medikamente rektal</td></tr><tr><td style=\"white-space:nowrap\">2598td<a name=\"aktin-cs-medikamente-2598td\"> </a></td><td>sonstige Medikamente transdermal</td></tr><tr><td style=\"white-space:nowrap\">999999<a name=\"aktin-cs-medikamente-999999\"> </a></td><td>kein Medikament</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.9.5.83"
+  }],
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_medikamente",
+  "title" : "Medikamente",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Kodesystem mit den gültigen Kodes der Werteliste „Medikamente“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Medikamentengabe.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI).",
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 446,
+  "concept" : [{
+    "code" : "1001iv",
+    "display" : "Fentanyl i.v."
+  },
+  {
+    "code" : "1001io",
+    "display" : "Fentanyl i.o."
+  },
+  {
+    "code" : "1001im",
+    "display" : "Fentanyl i.m."
+  },
+  {
+    "code" : "1001sc",
+    "display" : "Fentanyl s.c."
+  },
+  {
+    "code" : "1001nl",
+    "display" : "Fentanyl nasal"
+  },
+  {
+    "code" : "1001sl",
+    "display" : "Fentanyl sublingual/bukkal"
+  },
+  {
+    "code" : "1001td",
+    "display" : "Fentanyl transdermal"
+  },
+  {
+    "code" : "1002iv",
+    "display" : "Morphin i.v."
+  },
+  {
+    "code" : "1002io",
+    "display" : "Morphin i.o."
+  },
+  {
+    "code" : "1002im",
+    "display" : "Morphin i.m."
+  },
+  {
+    "code" : "1002sc",
+    "display" : "Morphin s.c."
+  },
+  {
+    "code" : "1002nl",
+    "display" : "Morphin nasal"
+  },
+  {
+    "code" : "1002po",
+    "display" : "Morphin oral"
+  },
+  {
+    "code" : "1002td",
+    "display" : "Morphin transdermal"
+  },
+  {
+    "code" : "1003iv",
+    "display" : "Piritramid i.v."
+  },
+  {
+    "code" : "1003io",
+    "display" : "Piritramid i.o."
+  },
+  {
+    "code" : "1003im",
+    "display" : "Piritramid i.m."
+  },
+  {
+    "code" : "1003sc",
+    "display" : "Piritramid s.c."
+  },
+  {
+    "code" : "1004iv",
+    "display" : "Sufentanil i.v."
+  },
+  {
+    "code" : "1004io",
+    "display" : "Sufentanil i.o."
+  },
+  {
+    "code" : "1004nl",
+    "display" : "Sufentanil nasal"
+  },
+  {
+    "code" : "1004sl",
+    "display" : "Sufentanil sublingual/bukkal"
+  },
+  {
+    "code" : "1005iv",
+    "display" : "anderes Opioid i.v."
+  },
+  {
+    "code" : "1005io",
+    "display" : "anderes Opioid i.o."
+  },
+  {
+    "code" : "1005im",
+    "display" : "anderes Opioid i.m."
+  },
+  {
+    "code" : "1005sc",
+    "display" : "anderes Opioid s.c."
+  },
+  {
+    "code" : "1005nl",
+    "display" : "anderes Opioid nasal"
+  },
+  {
+    "code" : "1005po",
+    "display" : "anderes Opioid oral"
+  },
+  {
+    "code" : "1005sl",
+    "display" : "anderes Opioid sublingual/bukkal"
+  },
+  {
+    "code" : "1005rl",
+    "display" : "anderes Opioid rektal"
+  },
+  {
+    "code" : "1005td",
+    "display" : "anderes Opioid transdermal"
+  },
+  {
+    "code" : "1006iv",
+    "display" : "Metamizol i.v."
+  },
+  {
+    "code" : "1006io",
+    "display" : "Metamizol i.o."
+  },
+  {
+    "code" : "1006po",
+    "display" : "Metamizol oral"
+  },
+  {
+    "code" : "1007iv",
+    "display" : "Paracetamol i.v."
+  },
+  {
+    "code" : "1007io",
+    "display" : "Paracetamol i.o."
+  },
+  {
+    "code" : "1007po",
+    "display" : "Paracetamol oral"
+  },
+  {
+    "code" : "1007rl",
+    "display" : "Paracetamol rektal"
+  },
+  {
+    "code" : "1008iv",
+    "display" : "Oxycodon i.v."
+  },
+  {
+    "code" : "1008io",
+    "display" : "Oxycodon i.o."
+  },
+  {
+    "code" : "1008sc",
+    "display" : "Oxycodon s.c."
+  },
+  {
+    "code" : "1008po",
+    "display" : "Oxycodon oral"
+  },
+  {
+    "code" : "1008sl",
+    "display" : "Oxycodon sublingual/bukkal"
+  },
+  {
+    "code" : "1009iv",
+    "display" : "Ketamin/Esketamin i.v."
+  },
+  {
+    "code" : "1009io",
+    "display" : "Ketamin/Esketamin i.o."
+  },
+  {
+    "code" : "1009im",
+    "display" : "Ketamin/Esketamin i.m."
+  },
+  {
+    "code" : "1009sc",
+    "display" : "Ketamin/Esketamin s.c."
+  },
+  {
+    "code" : "1009nl",
+    "display" : "Ketamin/Esketamin nasal"
+  },
+  {
+    "code" : "1009ih",
+    "display" : "Ketamin/Esketamin inhalativ"
+  },
+  {
+    "code" : "1009rl",
+    "display" : "Ketamin/Esketamin rektal"
+  },
+  {
+    "code" : "1010iv",
+    "display" : "NSAID (z.B. Ibuprofen, Diclofenac) i.v."
+  },
+  {
+    "code" : "1010io",
+    "display" : "NSAID (z.B. Ibuprofen, Diclofenac) i.o."
+  },
+  {
+    "code" : "1010po",
+    "display" : "NSAID (z.B. Ibuprofen, Diclofenac) oral"
+  },
+  {
+    "code" : "1010rl",
+    "display" : "NSAID (z.B. Ibuprofen, Diclofenac) rektal"
+  },
+  {
+    "code" : "1011sc",
+    "display" : "Lokalanästhetikum (z.B. Lidocain) s.c."
+  },
+  {
+    "code" : "1011td",
+    "display" : "Lokalanästhetikum (z.B. Lidocain) transdermal"
+  },
+  {
+    "code" : "1097xx",
+    "display" : "vorbehandelt mit Analgetika (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "1098iv",
+    "display" : "sonstiges Analgetikum i.v."
+  },
+  {
+    "code" : "1098io",
+    "display" : "sonstiges Analgetikum i.o."
+  },
+  {
+    "code" : "1098im",
+    "display" : "sonstiges Analgetikum i.m."
+  },
+  {
+    "code" : "1098sc",
+    "display" : "sonstiges Analgetikum s.c."
+  },
+  {
+    "code" : "1098nl",
+    "display" : "sonstiges Analgetikum nasal"
+  },
+  {
+    "code" : "1098ih",
+    "display" : "sonstiges Analgetikum inhalativ"
+  },
+  {
+    "code" : "1098po",
+    "display" : "sonstiges Analgetikum oral"
+  },
+  {
+    "code" : "1098sl",
+    "display" : "sonstiges Analgetikum sublingual/bukkal"
+  },
+  {
+    "code" : "1098rl",
+    "display" : "sonstiges Analgetikum rektal"
+  },
+  {
+    "code" : "1098td",
+    "display" : "sonstiges Analgetikum transdermal"
+  },
+  {
+    "code" : "1101iv",
+    "display" : "Betablocker i.v."
+  },
+  {
+    "code" : "1101io",
+    "display" : "Betablocker i.o."
+  },
+  {
+    "code" : "1101po",
+    "display" : "Betablocker oral"
+  },
+  {
+    "code" : "1102iv",
+    "display" : "Amiodaron i.v."
+  },
+  {
+    "code" : "1102io",
+    "display" : "Amiodaron i.o."
+  },
+  {
+    "code" : "1102po",
+    "display" : "Amiodaron oral"
+  },
+  {
+    "code" : "1103iv",
+    "display" : "Adenosin i.v."
+  },
+  {
+    "code" : "1103io",
+    "display" : "Adenosin i.o."
+  },
+  {
+    "code" : "1104iv",
+    "display" : "Atropin i.v."
+  },
+  {
+    "code" : "1104io",
+    "display" : "Atropin i.o."
+  },
+  {
+    "code" : "1105iv",
+    "display" : "Verapamil i.v."
+  },
+  {
+    "code" : "1105io",
+    "display" : "Verapamil i.o."
+  },
+  {
+    "code" : "1105po",
+    "display" : "Verapamil oral"
+  },
+  {
+    "code" : "1106iv",
+    "display" : "Ajmalin i.v."
+  },
+  {
+    "code" : "1106io",
+    "display" : "Ajmalin i.o."
+  },
+  {
+    "code" : "1107iv",
+    "display" : "Digitalisglykosid i.v."
+  },
+  {
+    "code" : "1107io",
+    "display" : "Digitalisglykosid i.o."
+  },
+  {
+    "code" : "1108iv",
+    "display" : "Lidocain i.v."
+  },
+  {
+    "code" : "1108io",
+    "display" : "Lidocain i.o."
+  },
+  {
+    "code" : "1197xx",
+    "display" : "vorbehandelt mit Antiarrhythmika (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "1198iv",
+    "display" : "sonstiges Antiarrhythmikum i.v."
+  },
+  {
+    "code" : "1198io",
+    "display" : "sonstiges Antiarrhythmikum i.o."
+  },
+  {
+    "code" : "1198im",
+    "display" : "sonstiges Antiarrhythmikum i.m."
+  },
+  {
+    "code" : "1198sc",
+    "display" : "sonstiges Antiarrhythmikum s.c."
+  },
+  {
+    "code" : "1198nl",
+    "display" : "sonstiges Antiarrhythmikum nasal"
+  },
+  {
+    "code" : "1198ih",
+    "display" : "sonstiges Antiarrhythmikum inhalativ"
+  },
+  {
+    "code" : "1198po",
+    "display" : "sonstiges Antiarrhythmikum oral"
+  },
+  {
+    "code" : "1198sl",
+    "display" : "sonstiges Antiarrhythmikum sublingual/bukkal"
+  },
+  {
+    "code" : "1198rl",
+    "display" : "sonstiges Antiarrhythmikum rektal"
+  },
+  {
+    "code" : "1198td",
+    "display" : "sonstiges Antiarrhythmikum transdermal"
+  },
+  {
+    "code" : "1201iv",
+    "display" : "Flumazenil i.v."
+  },
+  {
+    "code" : "1201io",
+    "display" : "Flumazenil i.o."
+  },
+  {
+    "code" : "1201nl",
+    "display" : "Flumazenil nasal"
+  },
+  {
+    "code" : "1202po",
+    "display" : "Carbo medicinalis (Kohle) oral"
+  },
+  {
+    "code" : "1203iv",
+    "display" : "Naloxon i.v."
+  },
+  {
+    "code" : "1203io",
+    "display" : "Naloxon i.o."
+  },
+  {
+    "code" : "1203im",
+    "display" : "Naloxon i.m."
+  },
+  {
+    "code" : "1203sc",
+    "display" : "Naloxon s.c."
+  },
+  {
+    "code" : "1203nl",
+    "display" : "Naloxon nasal"
+  },
+  {
+    "code" : "1204iv",
+    "display" : "Physostigmin i.v."
+  },
+  {
+    "code" : "1204io",
+    "display" : "Physostigmin i.o."
+  },
+  {
+    "code" : "1205iv",
+    "display" : "Atropin (als Antidot) i.v."
+  },
+  {
+    "code" : "1205io",
+    "display" : "Atropin (als Antidot) i.o."
+  },
+  {
+    "code" : "1206iv",
+    "display" : "Obidoxim i.v."
+  },
+  {
+    "code" : "1206io",
+    "display" : "Obidoxim i.o."
+  },
+  {
+    "code" : "1207iv",
+    "display" : "Hydroxocobalamin i.v."
+  },
+  {
+    "code" : "1207io",
+    "display" : "Hydroxocobalamin i.o."
+  },
+  {
+    "code" : "1208iv",
+    "display" : "Natriumthiosulfat i.v."
+  },
+  {
+    "code" : "1208io",
+    "display" : "Natriumthiosulfat i.o."
+  },
+  {
+    "code" : "1209iv",
+    "display" : "4-Dimethylaminophenol (4-DMAP) i.v."
+  },
+  {
+    "code" : "1209io",
+    "display" : "4-Dimethylaminophenol (4-DMAP) i.o."
+  },
+  {
+    "code" : "1210iv",
+    "display" : "Toloniumchlorid (Toluidinblau) i.v."
+  },
+  {
+    "code" : "1210io",
+    "display" : "Toloniumchlorid (Toluidinblau) i.o."
+  },
+  {
+    "code" : "1211iv",
+    "display" : "Methylthioniniumchlorid (Methylenblau) i.v."
+  },
+  {
+    "code" : "1211io",
+    "display" : "Methylthioniniumchlorid (Methylenblau) i.o."
+  },
+  {
+    "code" : "1297xx",
+    "display" : "vorbehandelt mit Antidota (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "1298iv",
+    "display" : "sonstiges Antidot i.v."
+  },
+  {
+    "code" : "1298io",
+    "display" : "sonstiges Antidot i.o."
+  },
+  {
+    "code" : "1298im",
+    "display" : "sonstiges Antidot i.m."
+  },
+  {
+    "code" : "1298sc",
+    "display" : "sonstiges Antidot s.c."
+  },
+  {
+    "code" : "1298nl",
+    "display" : "sonstiges Antidot nasal"
+  },
+  {
+    "code" : "1298ih",
+    "display" : "sonstiges Antidot inhalativ"
+  },
+  {
+    "code" : "1298po",
+    "display" : "sonstiges Antidot oral"
+  },
+  {
+    "code" : "1298sl",
+    "display" : "sonstiges Antidot sublingual/bukkal"
+  },
+  {
+    "code" : "1298rl",
+    "display" : "sonstiges Antidot rektal"
+  },
+  {
+    "code" : "1298td",
+    "display" : "sonstiges Antidot transdermal"
+  },
+  {
+    "code" : "1301iv",
+    "display" : "Dimenhydrinat i.v."
+  },
+  {
+    "code" : "1301io",
+    "display" : "Dimenhydrinat i.o."
+  },
+  {
+    "code" : "1301po",
+    "display" : "Dimenhydrinat oral"
+  },
+  {
+    "code" : "1301rl",
+    "display" : "Dimenhydrinat rektal"
+  },
+  {
+    "code" : "1302iv",
+    "display" : "Metoclopramid i.v."
+  },
+  {
+    "code" : "1302io",
+    "display" : "Metoclopramid i.o."
+  },
+  {
+    "code" : "1302po",
+    "display" : "Metoclopramid oral"
+  },
+  {
+    "code" : "1303iv",
+    "display" : "5HT3 Antagonist (z. B. Ondansetron) i.v."
+  },
+  {
+    "code" : "1303io",
+    "display" : "5HT3 Antagonist (z. B. Ondansetron) i.o."
+  },
+  {
+    "code" : "1303po",
+    "display" : "5HT3 Antagonist (z. B. Ondansetron) oral"
+  },
+  {
+    "code" : "1303rl",
+    "display" : "5HT3 Antagonist (z. B. Ondansetron) rektal"
+  },
+  {
+    "code" : "1397xx",
+    "display" : "vorbehandelt mit Antiemetika (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "1398iv",
+    "display" : "sonstiges Antiemetikum i.v."
+  },
+  {
+    "code" : "1398io",
+    "display" : "sonstiges Antiemetikum i.o."
+  },
+  {
+    "code" : "1398im",
+    "display" : "sonstiges Antiemetikum i.m."
+  },
+  {
+    "code" : "1398sc",
+    "display" : "sonstiges Antiemetikum s.c."
+  },
+  {
+    "code" : "1398nl",
+    "display" : "sonstiges Antiemetikum nasal"
+  },
+  {
+    "code" : "1398ih",
+    "display" : "sonstiges Antiemetikum inhalativ"
+  },
+  {
+    "code" : "1398po",
+    "display" : "sonstiges Antiemetikum oral"
+  },
+  {
+    "code" : "1398sl",
+    "display" : "sonstiges Antiemetikum sublingual/bukkal"
+  },
+  {
+    "code" : "1398rl",
+    "display" : "sonstiges Antiemetikum rektal"
+  },
+  {
+    "code" : "1398td",
+    "display" : "sonstiges Antiemetikum transdermal"
+  },
+  {
+    "code" : "1401iv",
+    "display" : "Clonazepam i.v."
+  },
+  {
+    "code" : "1401io",
+    "display" : "Clonazepam i.o."
+  },
+  {
+    "code" : "1402iv",
+    "display" : "Diazepam i.v."
+  },
+  {
+    "code" : "1402io",
+    "display" : "Diazepam i.o."
+  },
+  {
+    "code" : "1402im",
+    "display" : "Diazepam i.m."
+  },
+  {
+    "code" : "1402sc",
+    "display" : "Diazepam s.c."
+  },
+  {
+    "code" : "1402po",
+    "display" : "Diazepam oral"
+  },
+  {
+    "code" : "1402sl",
+    "display" : "Diazepam sublingual/bukkal"
+  },
+  {
+    "code" : "1402nl",
+    "display" : "Diazepam nasal"
+  },
+  {
+    "code" : "1402rl",
+    "display" : "Diazepam rektal"
+  },
+  {
+    "code" : "1403iv",
+    "display" : "Lorazepam i.v."
+  },
+  {
+    "code" : "1403io",
+    "display" : "Lorazepam i.o."
+  },
+  {
+    "code" : "1403im",
+    "display" : "Lorazepam i.m."
+  },
+  {
+    "code" : "1403sc",
+    "display" : "Lorazepam s.c."
+  },
+  {
+    "code" : "1403po",
+    "display" : "Lorazepam oral"
+  },
+  {
+    "code" : "1403sl",
+    "display" : "Lorazepam sublingual/bukkal"
+  },
+  {
+    "code" : "1403nl",
+    "display" : "Lorazepam nasal"
+  },
+  {
+    "code" : "1403rl",
+    "display" : "Lorazepam rektal"
+  },
+  {
+    "code" : "1404iv",
+    "display" : "Midazolam i.v."
+  },
+  {
+    "code" : "1404io",
+    "display" : "Midazolam i.o."
+  },
+  {
+    "code" : "1404im",
+    "display" : "Midazolam i.m."
+  },
+  {
+    "code" : "1404sc",
+    "display" : "Midazolam s.c."
+  },
+  {
+    "code" : "1404po",
+    "display" : "Midazolam oral"
+  },
+  {
+    "code" : "1404sl",
+    "display" : "Midazolam sublingual/bukkal"
+  },
+  {
+    "code" : "1404nl",
+    "display" : "Midazolam nasal"
+  },
+  {
+    "code" : "1404rl",
+    "display" : "Midazolam rektal"
+  },
+  {
+    "code" : "1405iv",
+    "display" : "Phenytoin i.v."
+  },
+  {
+    "code" : "1405io",
+    "display" : "Phenytoin i.o."
+  },
+  {
+    "code" : "1406iv",
+    "display" : "Levetiracetam i.v."
+  },
+  {
+    "code" : "1406io",
+    "display" : "Levetiracetam i.o."
+  },
+  {
+    "code" : "1497xx",
+    "display" : "vorbehandelt mit Sedativa/Antiepileptika (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "1498iv",
+    "display" : "sonstiges Sedativum/Antiepileptikum i.v."
+  },
+  {
+    "code" : "1498io",
+    "display" : "sonstiges Sedativum/Antiepileptikum i.o."
+  },
+  {
+    "code" : "1498im",
+    "display" : "sonstiges Sedativum/Antiepileptikum i.m."
+  },
+  {
+    "code" : "1498sc",
+    "display" : "sonstiges Sedativum/Antiepileptikum s.c."
+  },
+  {
+    "code" : "1498nl",
+    "display" : "sonstiges Sedativum/Antiepileptikum nasal"
+  },
+  {
+    "code" : "1498ih",
+    "display" : "sonstiges Sedativum/Antiepileptikum inhalativ"
+  },
+  {
+    "code" : "1498po",
+    "display" : "sonstiges Sedativum/Antiepileptikum oral"
+  },
+  {
+    "code" : "1498sl",
+    "display" : "sonstiges Sedativum/Antiepileptikum sublingual/bukkal"
+  },
+  {
+    "code" : "1498rl",
+    "display" : "sonstiges Sedativum/Antiepileptikum rektal"
+  },
+  {
+    "code" : "1498td",
+    "display" : "sonstiges Sedativum/Antiepileptikum transdermal"
+  },
+  {
+    "code" : "1501iv",
+    "display" : "Urapidil i.v."
+  },
+  {
+    "code" : "1501io",
+    "display" : "Urapidil i.o."
+  },
+  {
+    "code" : "1502iv",
+    "display" : "Glyceroltrinitrat i.v."
+  },
+  {
+    "code" : "1502io",
+    "display" : "Glyceroltrinitrat i.o."
+  },
+  {
+    "code" : "1502sl",
+    "display" : "Glyceroltrinitrat sublingual/bukkal"
+  },
+  {
+    "code" : "1503iv",
+    "display" : "Clonidin i.v."
+  },
+  {
+    "code" : "1503io",
+    "display" : "Clonidin i.o."
+  },
+  {
+    "code" : "1503po",
+    "display" : "Clonidin oral"
+  },
+  {
+    "code" : "1597xx",
+    "display" : "vorbehandelt mit Antihypertensiva/Vasodilatantien (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "1598iv",
+    "display" : "sonstiges Antihypertensivum/Vasodilatans i.v."
+  },
+  {
+    "code" : "1598io",
+    "display" : "sonstiges Antihypertensivum/Vasodilatans i.o."
+  },
+  {
+    "code" : "1598im",
+    "display" : "sonstiges Antihypertensivum/Vasodilatans i.m."
+  },
+  {
+    "code" : "1598sc",
+    "display" : "sonstiges Antihypertensivum/Vasodilatans s.c."
+  },
+  {
+    "code" : "1598nl",
+    "display" : "sonstiges Antihypertensivum/Vasodilatans nasal"
+  },
+  {
+    "code" : "1598ih",
+    "display" : "sonstiges Antihypertensivum/Vasodilatans inhalativ"
+  },
+  {
+    "code" : "1598po",
+    "display" : "sonstiges Antihypertensivum/Vasodilatans oral"
+  },
+  {
+    "code" : "1598sl",
+    "display" : "sonstiges Antihypertensivum/Vasodilatans sublingual/bukkal"
+  },
+  {
+    "code" : "1598rl",
+    "display" : "sonstiges Antihypertensivum/Vasodilatans rektal"
+  },
+  {
+    "code" : "1598td",
+    "display" : "sonstiges Antihypertensivum/Vasodilatans transdermal"
+  },
+  {
+    "code" : "1601iv",
+    "display" : "Salbutamol i.v."
+  },
+  {
+    "code" : "1601io",
+    "display" : "Salbutamol i.o."
+  },
+  {
+    "code" : "1601ih",
+    "display" : "Salbutamol inhalativ"
+  },
+  {
+    "code" : "1602iv",
+    "display" : "Reproterol i.v."
+  },
+  {
+    "code" : "1602io",
+    "display" : "Reproterol i.o."
+  },
+  {
+    "code" : "1602ih",
+    "display" : "Reproterol inhalativ"
+  },
+  {
+    "code" : "1603iv",
+    "display" : "Ipratropiumbromid i.v."
+  },
+  {
+    "code" : "1603io",
+    "display" : "Ipratropiumbromid i.o."
+  },
+  {
+    "code" : "1603im",
+    "display" : "Ipratropiumbromid i.m."
+  },
+  {
+    "code" : "1603sc",
+    "display" : "Ipratropiumbromid s.c."
+  },
+  {
+    "code" : "1603ih",
+    "display" : "Ipratropiumbromid inhalativ"
+  },
+  {
+    "code" : "1604iv",
+    "display" : "Theophyllin i.v."
+  },
+  {
+    "code" : "1604io",
+    "display" : "Theophyllin i.o."
+  },
+  {
+    "code" : "1604po",
+    "display" : "Theophyllin oral"
+  },
+  {
+    "code" : "1697xx",
+    "display" : "vorbehandelt mit Brochodilatantien (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "1698iv",
+    "display" : "sonstiges Bronchodilatans i.v."
+  },
+  {
+    "code" : "1698io",
+    "display" : "sonstiges Bronchodilatans i.o."
+  },
+  {
+    "code" : "1698im",
+    "display" : "sonstiges Bronchodilatans i.m."
+  },
+  {
+    "code" : "1698sc",
+    "display" : "sonstiges Bronchodilatans s.c."
+  },
+  {
+    "code" : "1698nl",
+    "display" : "sonstiges Bronchodilatans nasal"
+  },
+  {
+    "code" : "1698ih",
+    "display" : "sonstiges Bronchodilatans inhalativ"
+  },
+  {
+    "code" : "1698po",
+    "display" : "sonstiges Bronchodilatans oral"
+  },
+  {
+    "code" : "1698sl",
+    "display" : "sonstiges Bronchodilatans sublingual/bukkal"
+  },
+  {
+    "code" : "1698rl",
+    "display" : "sonstiges Bronchodilatans rektal"
+  },
+  {
+    "code" : "1698td",
+    "display" : "sonstiges Bronchodilatans transdermal"
+  },
+  {
+    "code" : "1701iv",
+    "display" : "Furosemid i.v."
+  },
+  {
+    "code" : "1701io",
+    "display" : "Furosemid i.o."
+  },
+  {
+    "code" : "1797xx",
+    "display" : "vorbehandelt mit Diuretika (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "1798iv",
+    "display" : "sonstiges Diuretikum i.v."
+  },
+  {
+    "code" : "1798io",
+    "display" : "sonstiges Diuretikum i.o."
+  },
+  {
+    "code" : "1798im",
+    "display" : "sonstiges Diuretikum i.m."
+  },
+  {
+    "code" : "1798sc",
+    "display" : "sonstiges Diuretikum s.c."
+  },
+  {
+    "code" : "1798nl",
+    "display" : "sonstiges Diuretikum nasal"
+  },
+  {
+    "code" : "1798ih",
+    "display" : "sonstiges Diuretikum inhalativ"
+  },
+  {
+    "code" : "1798po",
+    "display" : "sonstiges Diuretikum oral"
+  },
+  {
+    "code" : "1798sl",
+    "display" : "sonstiges Diuretikum sublingual/bukkal"
+  },
+  {
+    "code" : "1798rl",
+    "display" : "sonstiges Diuretikum rektal"
+  },
+  {
+    "code" : "1798td",
+    "display" : "sonstiges Diuretikum transdermal"
+  },
+  {
+    "code" : "1801iv",
+    "display" : "Epinephrin i.v."
+  },
+  {
+    "code" : "1801io",
+    "display" : "Epinephrin i.o."
+  },
+  {
+    "code" : "1801im",
+    "display" : "Epinephrin i.m."
+  },
+  {
+    "code" : "1801sc",
+    "display" : "Epinephrin s.c."
+  },
+  {
+    "code" : "1801nl",
+    "display" : "Epinephrin nasal"
+  },
+  {
+    "code" : "1801ih",
+    "display" : "Epinephrin inhalativ"
+  },
+  {
+    "code" : "1802iv",
+    "display" : "Norepinephrin i.v."
+  },
+  {
+    "code" : "1802io",
+    "display" : "Norepinephrin i.o."
+  },
+  {
+    "code" : "1803iv",
+    "display" : "Cafedrin/Theoadrenalin i.v."
+  },
+  {
+    "code" : "1803io",
+    "display" : "Cafedrin/Theoadrenalin i.o."
+  },
+  {
+    "code" : "1804iv",
+    "display" : "Dobutamin i.v."
+  },
+  {
+    "code" : "1804io",
+    "display" : "Dobutamin i.o."
+  },
+  {
+    "code" : "1805iv",
+    "display" : "Vasopressin i.v."
+  },
+  {
+    "code" : "1805io",
+    "display" : "Vasopressin i.o."
+  },
+  {
+    "code" : "1897xx",
+    "display" : "vorbehandelt mit Katecholaminen (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "1898iv",
+    "display" : "sonstige Katecholamine i.v."
+  },
+  {
+    "code" : "1898io",
+    "display" : "sonstige Katecholamine i.o."
+  },
+  {
+    "code" : "1898im",
+    "display" : "sonstige Katecholamine i.m."
+  },
+  {
+    "code" : "1898sc",
+    "display" : "sonstige Katecholamine s.c."
+  },
+  {
+    "code" : "1898nl",
+    "display" : "sonstige Katecholamine nasal"
+  },
+  {
+    "code" : "1898ih",
+    "display" : "sonstige Katecholamine inhalativ"
+  },
+  {
+    "code" : "1898po",
+    "display" : "sonstige Katecholamine oral"
+  },
+  {
+    "code" : "1898sl",
+    "display" : "sonstige Katecholamine sublingual/bukkal"
+  },
+  {
+    "code" : "1898rl",
+    "display" : "sonstige Katecholamine rektal"
+  },
+  {
+    "code" : "1898td",
+    "display" : "sonstige Katecholamine transdermal"
+  },
+  {
+    "code" : "1901iv",
+    "display" : "Dexametason i.v."
+  },
+  {
+    "code" : "1901io",
+    "display" : "Dexametason i.o."
+  },
+  {
+    "code" : "1901ih",
+    "display" : "Dexametason inhalativ"
+  },
+  {
+    "code" : "1902iv",
+    "display" : "Methyl-/Prednisolon i.v."
+  },
+  {
+    "code" : "1902io",
+    "display" : "Methyl-/Prednisolon i.o."
+  },
+  {
+    "code" : "1902ih",
+    "display" : "Methyl-/Prednisolon inhalativ"
+  },
+  {
+    "code" : "1902rl",
+    "display" : "Methyl-/Prednisolon rektal"
+  },
+  {
+    "code" : "1997xx",
+    "display" : "vorbehandelt mit Kortikosteroiden (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "1998iv",
+    "display" : "sonstiges Corticoid i.v."
+  },
+  {
+    "code" : "1998io",
+    "display" : "sonstiges Corticoid i.o."
+  },
+  {
+    "code" : "1998im",
+    "display" : "sonstiges Corticoid i.m."
+  },
+  {
+    "code" : "1998sc",
+    "display" : "sonstiges Corticoid s.c."
+  },
+  {
+    "code" : "1998nl",
+    "display" : "sonstiges Corticoid nasal"
+  },
+  {
+    "code" : "1998ih",
+    "display" : "sonstiges Corticoid inhalativ"
+  },
+  {
+    "code" : "1998po",
+    "display" : "sonstiges Corticoid oral"
+  },
+  {
+    "code" : "1998sl",
+    "display" : "sonstiges Corticoid sublingual/bukkal"
+  },
+  {
+    "code" : "1998rl",
+    "display" : "sonstiges Corticoid rektal"
+  },
+  {
+    "code" : "1998td",
+    "display" : "sonstiges Corticoid transdermal"
+  },
+  {
+    "code" : "2001iv",
+    "display" : "Suxamethonium i.v."
+  },
+  {
+    "code" : "2001io",
+    "display" : "Suxamethonium i.o."
+  },
+  {
+    "code" : "2001im",
+    "display" : "Suxamethonium i.m."
+  },
+  {
+    "code" : "2002iv",
+    "display" : "Rocuronium i.v."
+  },
+  {
+    "code" : "2002io",
+    "display" : "Rocuronium i.o."
+  },
+  {
+    "code" : "2097xx",
+    "display" : "vorbehandelt mit Muskelrelaxantien (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "2098iv",
+    "display" : "sonstiges Muskelrelaxans i.v."
+  },
+  {
+    "code" : "2098io",
+    "display" : "sonstiges Muskelrelaxans i.o."
+  },
+  {
+    "code" : "2098im",
+    "display" : "sonstiges Muskelrelaxans i.m."
+  },
+  {
+    "code" : "2098sc",
+    "display" : "sonstiges Muskelrelaxans s.c."
+  },
+  {
+    "code" : "2098nl",
+    "display" : "sonstiges Muskelrelaxans nasal"
+  },
+  {
+    "code" : "2098ih",
+    "display" : "sonstiges Muskelrelaxans inhalativ"
+  },
+  {
+    "code" : "2098po",
+    "display" : "sonstiges Muskelrelaxans oral"
+  },
+  {
+    "code" : "2098sl",
+    "display" : "sonstiges Muskelrelaxans sublingual/bukkal"
+  },
+  {
+    "code" : "2098rl",
+    "display" : "sonstiges Muskelrelaxans rektal"
+  },
+  {
+    "code" : "2098td",
+    "display" : "sonstiges Muskelrelaxans transdermal"
+  },
+  {
+    "code" : "2101iv",
+    "display" : "Etomidat i.v."
+  },
+  {
+    "code" : "2101io",
+    "display" : "Etomidat i.o."
+  },
+  {
+    "code" : "2102iv",
+    "display" : "Propofol i.v."
+  },
+  {
+    "code" : "2102io",
+    "display" : "Propofol i.o."
+  },
+  {
+    "code" : "2103iv",
+    "display" : "Thiopental i.v."
+  },
+  {
+    "code" : "2103io",
+    "display" : "Thiopental i.o."
+  },
+  {
+    "code" : "2197xx",
+    "display" : "vorbehandelt mit Narkotika (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "2198iv",
+    "display" : "sonstiges Narkotikum i.v."
+  },
+  {
+    "code" : "2198io",
+    "display" : "sonstiges Narkotikum i.o."
+  },
+  {
+    "code" : "2198im",
+    "display" : "sonstiges Narkotikum i.m."
+  },
+  {
+    "code" : "2198sc",
+    "display" : "sonstiges Narkotikum s.c."
+  },
+  {
+    "code" : "2198nl",
+    "display" : "sonstiges Narkotikum nasal"
+  },
+  {
+    "code" : "2198ih",
+    "display" : "sonstiges Narkotikum inhalativ"
+  },
+  {
+    "code" : "2198po",
+    "display" : "sonstiges Narkotikum oral"
+  },
+  {
+    "code" : "2198sl",
+    "display" : "sonstiges Narkotikum sublingual/bukkal"
+  },
+  {
+    "code" : "2198rl",
+    "display" : "sonstiges Narkotikum rektal"
+  },
+  {
+    "code" : "2198td",
+    "display" : "sonstiges Narkotikum transdermal"
+  },
+  {
+    "code" : "2201iv",
+    "display" : "Haloperidol i.v."
+  },
+  {
+    "code" : "2201io",
+    "display" : "Haloperidol i.o."
+  },
+  {
+    "code" : "2201im",
+    "display" : "Haloperidol i.m."
+  },
+  {
+    "code" : "2202iv",
+    "display" : "Promethazin i.v."
+  },
+  {
+    "code" : "2202io",
+    "display" : "Promethazin i.o."
+  },
+  {
+    "code" : "2202im",
+    "display" : "Promethazin i.m."
+  },
+  {
+    "code" : "2297xx",
+    "display" : "vorbehandelt mit Psychopharmaka (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "2298iv",
+    "display" : "sonstige Psychopharmaka i.v."
+  },
+  {
+    "code" : "2298io",
+    "display" : "sonstige Psychopharmaka i.o."
+  },
+  {
+    "code" : "2298im",
+    "display" : "sonstige Psychopharmaka i.m."
+  },
+  {
+    "code" : "2298sc",
+    "display" : "sonstige Psychopharmaka s.c."
+  },
+  {
+    "code" : "2298nl",
+    "display" : "sonstige Psychopharmaka nasal"
+  },
+  {
+    "code" : "2298ih",
+    "display" : "sonstige Psychopharmaka inhalativ"
+  },
+  {
+    "code" : "2298po",
+    "display" : "sonstige Psychopharmaka oral"
+  },
+  {
+    "code" : "2298sl",
+    "display" : "sonstige Psychopharmaka sublingual/bukkal"
+  },
+  {
+    "code" : "2298rl",
+    "display" : "sonstige Psychopharmaka rektal"
+  },
+  {
+    "code" : "2298td",
+    "display" : "sonstige Psychopharmaka transdermal"
+  },
+  {
+    "code" : "2301iv",
+    "display" : "UF Heparin i.v."
+  },
+  {
+    "code" : "2301io",
+    "display" : "UF Heparin i.o."
+  },
+  {
+    "code" : "2301sc",
+    "display" : "UF Heparin s.c."
+  },
+  {
+    "code" : "2302sc",
+    "display" : "NM Heparin s.c."
+  },
+  {
+    "code" : "2397xx",
+    "display" : "vorbehandelt mit Antikoagluanzien (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "2398iv",
+    "display" : "sonstige Antikoagulanzien i.v."
+  },
+  {
+    "code" : "2398io",
+    "display" : "sonstige Antikoagulanzien i.o."
+  },
+  {
+    "code" : "2398im",
+    "display" : "sonstige Antikoagulanzien i.m."
+  },
+  {
+    "code" : "2398sc",
+    "display" : "sonstige Antikoagulanzien s.c."
+  },
+  {
+    "code" : "2398po",
+    "display" : "sonstige Antikoagulanzien oral"
+  },
+  {
+    "code" : "2401iv",
+    "display" : "Acetylsalicylsäure i.v."
+  },
+  {
+    "code" : "2401io",
+    "display" : "Acetylsalicylsäure i.o."
+  },
+  {
+    "code" : "2401po",
+    "display" : "Acetylsalicylsäure oral"
+  },
+  {
+    "code" : "2402iv",
+    "display" : "Clopidogrel o.a. i.v."
+  },
+  {
+    "code" : "2402io",
+    "display" : "Clopidogrel o.a. i.o."
+  },
+  {
+    "code" : "2402po",
+    "display" : "Clopidogrel o.a. oral"
+  },
+  {
+    "code" : "2497xx",
+    "display" : "vorbehandelt mit TZ-Aggregationshemmern (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "2498iv",
+    "display" : "sonstige TZ-Aggregationshemmer i.v."
+  },
+  {
+    "code" : "2498io",
+    "display" : "sonstige TZ-Aggregationshemmer i.o."
+  },
+  {
+    "code" : "2498im",
+    "display" : "sonstige TZ-Aggregationshemmer i.m."
+  },
+  {
+    "code" : "2498sc",
+    "display" : "sonstige TZ-Aggregationshemmer s.c."
+  },
+  {
+    "code" : "2498po",
+    "display" : "sonstige TZ-Aggregationshemmer oral"
+  },
+  {
+    "code" : "2498sl",
+    "display" : "sonstige TZ-Aggregationshemmer sublingual/bukkal"
+  },
+  {
+    "code" : "2601iv",
+    "display" : "Tenecteplase i.v."
+  },
+  {
+    "code" : "2601io",
+    "display" : "Tenecteplase i.o."
+  },
+  {
+    "code" : "2602iv",
+    "display" : "Alteplase i.v."
+  },
+  {
+    "code" : "2602io",
+    "display" : "Alteplase i.o."
+  },
+  {
+    "code" : "2603iv",
+    "display" : "Reteplase i.v."
+  },
+  {
+    "code" : "2603io",
+    "display" : "Reteplase i.o."
+  },
+  {
+    "code" : "2697xx",
+    "display" : "vorbehandelt mit sonstigen Thrombolytika (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "2698iv",
+    "display" : "sonstiges Thrombolytikum i.v."
+  },
+  {
+    "code" : "2698io",
+    "display" : "sonstiges Thrombolytikum i.o."
+  },
+  {
+    "code" : "2698im",
+    "display" : "sonstiges Thrombolytikum i.m."
+  },
+  {
+    "code" : "2698sc",
+    "display" : "sonstiges Thrombolytikum s.c."
+  },
+  {
+    "code" : "2501iv",
+    "display" : "Glukose i.v."
+  },
+  {
+    "code" : "2501io",
+    "display" : "Glukose i.o."
+  },
+  {
+    "code" : "2501po",
+    "display" : "Glukose oral"
+  },
+  {
+    "code" : "2502iv",
+    "display" : "H1 Blocker (z.B. Dimetinden) i.v."
+  },
+  {
+    "code" : "2502io",
+    "display" : "H1 Blocker (z.B. Dimetinden) i.o."
+  },
+  {
+    "code" : "2502po",
+    "display" : "H1 Blocker (z.B. Dimetinden) oral"
+  },
+  {
+    "code" : "2503iv",
+    "display" : "H2 Blocker (z.B. Ranitidin) i.v."
+  },
+  {
+    "code" : "2503io",
+    "display" : "H2 Blocker (z.B. Ranitidin) i.o."
+  },
+  {
+    "code" : "2503po",
+    "display" : "H2 Blocker (z.B. Ranitidin) oral"
+  },
+  {
+    "code" : "2504iv",
+    "display" : "Butylscopolamin i.v."
+  },
+  {
+    "code" : "2504io",
+    "display" : "Butylscopolamin i.o."
+  },
+  {
+    "code" : "2504po",
+    "display" : "Butylscopolamin oral"
+  },
+  {
+    "code" : "2505iv",
+    "display" : "Antibiotikum (z. B. Ceftriaxon) i.v."
+  },
+  {
+    "code" : "2505io",
+    "display" : "Antibiotikum (z. B. Ceftriaxon) i.o."
+  },
+  {
+    "code" : "2505po",
+    "display" : "Antibiotikum (z. B. Ceftriaxon) oral"
+  },
+  {
+    "code" : "2506iv",
+    "display" : "Biperiden i.v."
+  },
+  {
+    "code" : "2506io",
+    "display" : "Biperiden i.o."
+  },
+  {
+    "code" : "2506po",
+    "display" : "Biperiden oral"
+  },
+  {
+    "code" : "2507iv",
+    "display" : "Oxytocin i.v."
+  },
+  {
+    "code" : "2507io",
+    "display" : "Oxytocin i.o."
+  },
+  {
+    "code" : "2507nl",
+    "display" : "Oxytocin nasal"
+  },
+  {
+    "code" : "2508iv",
+    "display" : "Fenoterol (als Tokolytikum) i.v."
+  },
+  {
+    "code" : "2508io",
+    "display" : "Fenoterol (als Tokolytikum) i.o."
+  },
+  {
+    "code" : "2508ih",
+    "display" : "Fenoterol (als Tokolytikum) inhalativ"
+  },
+  {
+    "code" : "2509iv",
+    "display" : "Kaliumchlorid i.v."
+  },
+  {
+    "code" : "2509io",
+    "display" : "Kaliumchlorid i.o."
+  },
+  {
+    "code" : "2509po",
+    "display" : "Kaliumchlorid oral"
+  },
+  {
+    "code" : "2510iv",
+    "display" : "Calciumgluconat i.v."
+  },
+  {
+    "code" : "2510io",
+    "display" : "Calciumgluconat i.o."
+  },
+  {
+    "code" : "2510td",
+    "display" : "Calciumgluconat transdermal"
+  },
+  {
+    "code" : "2511iv",
+    "display" : "Magnesiumsulfat i.v."
+  },
+  {
+    "code" : "2511io",
+    "display" : "Magnesiumsulfat i.o."
+  },
+  {
+    "code" : "2512iv",
+    "display" : "Insulin i.v."
+  },
+  {
+    "code" : "2512io",
+    "display" : "Insulin i.o."
+  },
+  {
+    "code" : "2512sc",
+    "display" : "Insulin s.c."
+  },
+  {
+    "code" : "2513iv",
+    "display" : "Tranexamsäure i.v."
+  },
+  {
+    "code" : "2513io",
+    "display" : "Tranexamsäure i.o."
+  },
+  {
+    "code" : "2513nl",
+    "display" : "Tranexamsäure nasal"
+  },
+  {
+    "code" : "2514iv",
+    "display" : "Natriumhydrogencarbonat i.v."
+  },
+  {
+    "code" : "2514io",
+    "display" : "Natriumhydrogencarbonat i.o."
+  },
+  {
+    "code" : "2515iv",
+    "display" : "Erythrozytenkonzentrat i.v."
+  },
+  {
+    "code" : "2515io",
+    "display" : "Erythrozytenkonzentrat i.o."
+  },
+  {
+    "code" : "2516iv",
+    "display" : "FFP i.v."
+  },
+  {
+    "code" : "2516io",
+    "display" : "FFP i.o."
+  },
+  {
+    "code" : "2517iv",
+    "display" : "PPSB i.v."
+  },
+  {
+    "code" : "2517io",
+    "display" : "PPSB i.o."
+  },
+  {
+    "code" : "2518iv",
+    "display" : "Fibronogen i.v."
+  },
+  {
+    "code" : "2518io",
+    "display" : "Fibronogen i.o."
+  },
+  {
+    "code" : "2519iv",
+    "display" : "Lyoplasma i.v."
+  },
+  {
+    "code" : "2519io",
+    "display" : "Lyoplasma i.o."
+  },
+  {
+    "code" : "2520iv",
+    "display" : "Thiamin i.v."
+  },
+  {
+    "code" : "2520io",
+    "display" : "Thiamin i.o."
+  },
+  {
+    "code" : "2521po",
+    "display" : "Simethicon oral"
+  },
+  {
+    "code" : "2522nl",
+    "display" : "abschwellende Nasentropfen (z.B. Xylometazolin) nasal"
+  },
+  {
+    "code" : "2597xx",
+    "display" : "vorbehandelt mit sonstigen Medikamenten (sämtliche Applikationsformen)"
+  },
+  {
+    "code" : "2598iv",
+    "display" : "sonstige Medikamente i.v."
+  },
+  {
+    "code" : "2598io",
+    "display" : "sonstige Medikamente i.o."
+  },
+  {
+    "code" : "2598im",
+    "display" : "sonstige Medikamente i.m."
+  },
+  {
+    "code" : "2598sc",
+    "display" : "sonstige Medikamente s.c."
+  },
+  {
+    "code" : "2598nl",
+    "display" : "sonstige Medikamente nasal"
+  },
+  {
+    "code" : "2598ih",
+    "display" : "sonstige Medikamente inhalativ"
+  },
+  {
+    "code" : "2598po",
+    "display" : "sonstige Medikamente oral"
+  },
+  {
+    "code" : "2598sl",
+    "display" : "sonstige Medikamente sublingual/bukkal"
+  },
+  {
+    "code" : "2598rl",
+    "display" : "sonstige Medikamente rektal"
+  },
+  {
+    "code" : "2598td",
+    "display" : "sonstige Medikamente transdermal"
+  },
+  {
+    "code" : "999999",
+    "display" : "kein Medikament"
+  }]
+}

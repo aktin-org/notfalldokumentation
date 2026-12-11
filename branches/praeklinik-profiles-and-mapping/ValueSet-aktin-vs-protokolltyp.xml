@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-protokolltyp"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+  </meta>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-protokolltyp</b></p><a name="aktin-vs-protokolltyp"> </a><a name="hcaktin-vs-protokolltyp"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablevalueset.html">Shareable ValueSet</a></p></div><ul><li>Include all codes defined in <a href="CodeSystem-aktin-cs-protokolltyp.html"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-protokolltyp</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2.0.0</span></li></ul></div>
+  </text>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-protokolltyp"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.9.11.1"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_VS_protokolltyp"/>
+  <title value="Notarztprotokoll / Rettungsdienstprotokoll"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Value Set für die Werteliste „Notarztprotokoll / Rettungsdienstprotokoll“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2))."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI)."/>
+  <compose>
+    <include>
+      <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-protokolltyp"/>
+    </include>
+  </compose>
+</ValueSet>

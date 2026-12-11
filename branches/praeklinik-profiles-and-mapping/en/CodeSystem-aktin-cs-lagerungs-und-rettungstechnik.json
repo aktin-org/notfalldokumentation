@@ -1,0 +1,109 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-lagerungs-und-rettungstechnik",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-lagerungs-und-rettungstechnik</b></p><a name=\"aktin-cs-lagerungs-und-rettungstechnik\"> </a><a name=\"hcaktin-cs-lagerungs-und-rettungstechnik\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-lagerungs-und-rettungstechnik</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">-1<a name=\"aktin-cs-lagerungs-und-rettungstechnik--1\"> </a></td><td>keine Lagerungs- und Rettungstechnik</td></tr><tr><td style=\"white-space:nowrap\">01<a name=\"aktin-cs-lagerungs-und-rettungstechnik-01\"> </a></td><td>OK Hochlagerung</td></tr><tr><td style=\"white-space:nowrap\">02<a name=\"aktin-cs-lagerungs-und-rettungstechnik-02\"> </a></td><td>Flachlagerung</td></tr><tr><td style=\"white-space:nowrap\">03<a name=\"aktin-cs-lagerungs-und-rettungstechnik-03\"> </a></td><td>Schocklagerung</td></tr><tr><td style=\"white-space:nowrap\">04<a name=\"aktin-cs-lagerungs-und-rettungstechnik-04\"> </a></td><td>stabile Seitenlage</td></tr><tr><td style=\"white-space:nowrap\">05<a name=\"aktin-cs-lagerungs-und-rettungstechnik-05\"> </a></td><td>sitzender Transport</td></tr><tr><td style=\"white-space:nowrap\">06<a name=\"aktin-cs-lagerungs-und-rettungstechnik-06\"> </a></td><td>Cervicalstütze/HWS-Immobilisation</td></tr><tr><td style=\"white-space:nowrap\">07<a name=\"aktin-cs-lagerungs-und-rettungstechnik-07\"> </a></td><td>Spineboard</td></tr><tr><td style=\"white-space:nowrap\">08<a name=\"aktin-cs-lagerungs-und-rettungstechnik-08\"> </a></td><td>Schaufeltrage</td></tr><tr><td style=\"white-space:nowrap\">09<a name=\"aktin-cs-lagerungs-und-rettungstechnik-09\"> </a></td><td>Vakuummatratze</td></tr><tr><td style=\"white-space:nowrap\">10<a name=\"aktin-cs-lagerungs-und-rettungstechnik-10\"> </a></td><td>(Extremitäten-)Schienung</td></tr><tr><td style=\"white-space:nowrap\">11<a name=\"aktin-cs-lagerungs-und-rettungstechnik-11\"> </a></td><td>Reposition</td></tr><tr><td style=\"white-space:nowrap\">12<a name=\"aktin-cs-lagerungs-und-rettungstechnik-12\"> </a></td><td>Verband</td></tr><tr><td style=\"white-space:nowrap\">13<a name=\"aktin-cs-lagerungs-und-rettungstechnik-13\"> </a></td><td>Beckenschlinge</td></tr><tr><td style=\"white-space:nowrap\">98<a name=\"aktin-cs-lagerungs-und-rettungstechnik-98\"> </a></td><td>Sonstige</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-lagerungs-und-rettungstechnik",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.9.5.71"
+  }],
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_lagerungs_und_rettungstechnik",
+  "title" : "Lagerungs- und Rettungstechnik",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Kodesystem mit den gültigen Kodes der Werteliste „Lagerungs- und Rettungstechnik“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: LagTrans.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI).",
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 15,
+  "concept" : [{
+    "code" : "-1",
+    "display" : "keine Lagerungs- und Rettungstechnik"
+  },
+  {
+    "code" : "01",
+    "display" : "OK Hochlagerung"
+  },
+  {
+    "code" : "02",
+    "display" : "Flachlagerung"
+  },
+  {
+    "code" : "03",
+    "display" : "Schocklagerung"
+  },
+  {
+    "code" : "04",
+    "display" : "stabile Seitenlage"
+  },
+  {
+    "code" : "05",
+    "display" : "sitzender Transport"
+  },
+  {
+    "code" : "06",
+    "display" : "Cervicalstütze/HWS-Immobilisation"
+  },
+  {
+    "code" : "07",
+    "display" : "Spineboard"
+  },
+  {
+    "code" : "08",
+    "display" : "Schaufeltrage"
+  },
+  {
+    "code" : "09",
+    "display" : "Vakuummatratze"
+  },
+  {
+    "code" : "10",
+    "display" : "(Extremitäten-)Schienung"
+  },
+  {
+    "code" : "11",
+    "display" : "Reposition"
+  },
+  {
+    "code" : "12",
+    "display" : "Verband"
+  },
+  {
+    "code" : "13",
+    "display" : "Beckenschlinge"
+  },
+  {
+    "code" : "98",
+    "display" : "Sonstige"
+  }]
+}

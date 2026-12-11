@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-referral-actions"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/>
+  </text>
+  <extension url="http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod">
+    <valuePeriod>
+      <start value="2015-11-17T00:00:00+02:00"/>
+    </valuePeriod>
+  </extension>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions"/>
+  <identifier>
+    <use value="official"/>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:1.2.276.0.76.11.53"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="Referral_actions"/>
+  <title value="Referral actions"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-11T21:05:12+00:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Referral actions"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="false"/>
+  <content value="complete"/>
+  <count value="7"/>
+  <property>
+    <code value="status"/>
+    <uri value="http://hl7.org/fhir/concept-properties"/>
+    <description value="A code that indicates the status of the concept. Values found in this version of the code system are: draft"/>
+    <type value="code"/>
+  </property>
+  <concept>
+    <code value="1"/>
+    <display value="intern: OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="2"/>
+    <display value="extern: OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="3"/>
+    <display value="intern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="4"/>
+    <display value="extern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="5"/>
+    <display value="intern: Normalstation"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="6"/>
+    <display value="extern: Normalstation"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="7"/>
+    <display value="intern: Beobachtungsstation der Notaufnahme/INZ"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+  </concept>
+</CodeSystem>

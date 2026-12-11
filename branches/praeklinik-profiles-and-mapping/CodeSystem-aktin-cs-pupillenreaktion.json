@@ -1,0 +1,60 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-pupillenreaktion",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-pupillenreaktion</b></p><a name=\"aktin-cs-pupillenreaktion\"> </a><a name=\"hcaktin-cs-pupillenreaktion\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenreaktion</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">B<a name=\"aktin-cs-pupillenreaktion-B\"> </a></td><td>prompt</td></tr><tr><td style=\"white-space:nowrap\">D<a name=\"aktin-cs-pupillenreaktion-D\"> </a></td><td>träge</td></tr><tr><td style=\"white-space:nowrap\">A<a name=\"aktin-cs-pupillenreaktion-A\"> </a></td><td>keine</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenreaktion",
+  "identifier" : [{
+    "use" : "official",
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:1.2.276.0.76.3.1.195.5.50"
+  }],
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_pupillenreaktion",
+  "title" : "Pupillenreaktion (AKTIN)",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Lokale Codes für die Pupillenreaktion im Datensatz Notfalldokumentation",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 3,
+  "concept" : [{
+    "code" : "B",
+    "display" : "prompt"
+  },
+  {
+    "code" : "D",
+    "display" : "träge"
+  },
+  {
+    "code" : "A",
+    "display" : "keine"
+  }]
+}

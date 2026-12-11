@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-tetanusschutz"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-tetanusschutz</b></p><a name="aktin-cs-tetanusschutz"> </a><a name="hcaktin-cs-tetanusschutz"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-tetanusschutz</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap">1<a name="aktin-cs-tetanusschutz-1"> </a></td><td>Patient hat Tetanusschutz</td></tr><tr><td style="white-space:nowrap">0<a name="aktin-cs-tetanusschutz-0"> </a></td><td>Patient hat keinen Tetanusschutz</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-tetanusschutz"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CS_tetanusschutz"/>
+  <title value="Tetanusschutz (AKTIN, Entwurf)"/>
+  <status value="draft"/>
+  <experimental value="true"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Vorläufige Codes für den Tetanusschutz. Die Konzeptliste des Datenelements 6 hat in ART-DECOR noch keine Codes."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="2"/>
+  <concept>
+    <code value="1"/>
+    <display value="Patient hat Tetanusschutz"/>
+  </concept>
+  <concept>
+    <code value="0"/>
+    <display value="Patient hat keinen Tetanusschutz"/>
+  </concept>
+</CodeSystem>

@@ -1,0 +1,157 @@
+# Sonographie angefordert (AKTIN) - AKTIN Notfalldokumentation v2.0.0
+
+## Resource Profile: Sonographie angefordert (AKTIN) 
+
+**Usages:**
+
+* Refer to this Profile: [Composition (Episodenzusammenfassung Notaufnahmeregister)](StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.md)
+
+You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/org.aktin.notfalldokumentation|current/StructureDefinition/StructureDefinition-aktin-pr-sonographie-angefordert.json)
+
+### Formal Views of Profile Content
+
+ [Description Differentials, Snapshots, and other representations](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
+
+ 
+
+Other representations of profile: [CSV](../StructureDefinition-aktin-pr-sonographie-angefordert.csv), [Excel](../StructureDefinition-aktin-pr-sonographie-angefordert.xlsx), [Schematron](../StructureDefinition-aktin-pr-sonographie-angefordert.sch) 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "StructureDefinition",
+  "id" : "aktin-pr-sonographie-angefordert",
+  "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-sonographie-angefordert",
+  "version" : "2.0.0",
+  "name" : "AKTIN_PR_sonographie_angefordert",
+  "title" : "Sonographie angefordert (AKTIN)",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Wurde eine Sonographie angefordert?",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "purpose" : "Hinweise, bitte beachten\n\nDieses AKTIN-Profil zu 'ServiceRequest' ist direkt abgeleitet vom Profil des bekannten Bausteins 'MII_PR_Bildgebung_Anforderung_Bildgebung'.\nEs gibt die formalen Erfordernisse an, welche die AKTIN-spezifischen Eigenschaften\nzum existierendes Profil zusätzlich vorhanden sein müssen und welche Constraints gelten.\nDiese sind im 'Differential View' direkt ersichtlich.\n\nEs dient dem Aufzeigen der semantischen Annotationen des zugrundeliegenden Konzepts und optional der Bindung\nder Valusets an Antwort-Auswahllisten, kodierten Zusatzinformationen und Maßeinheiten.",
+  "fhirVersion" : "4.0.1",
+  "mapping" : [{
+    "identity" : "workflow",
+    "uri" : "http://hl7.org/fhir/workflow",
+    "name" : "Workflow Pattern"
+  },
+  {
+    "identity" : "v2",
+    "uri" : "http://hl7.org/v2",
+    "name" : "HL7 v2 Mapping"
+  },
+  {
+    "identity" : "rim",
+    "uri" : "http://hl7.org/v3",
+    "name" : "RIM Mapping"
+  },
+  {
+    "identity" : "w5",
+    "uri" : "http://hl7.org/fhir/fivews",
+    "name" : "FiveWs Pattern Mapping"
+  },
+  {
+    "identity" : "quick",
+    "uri" : "http://siframework.org/cqf",
+    "name" : "Quality Improvement and Clinical Knowledge (QUICK)"
+  }],
+  "kind" : "resource",
+  "abstract" : false,
+  "type" : "ServiceRequest",
+  "baseDefinition" : "http://hl7.org/fhir/StructureDefinition/ServiceRequest",
+  "derivation" : "constraint",
+  "differential" : {
+    "element" : [{
+      "id" : "ServiceRequest",
+      "path" : "ServiceRequest",
+      "definition" : "Wurde eine Sonographie angefordert?",
+      "comment" : "Profil ist Übersicht über AKTIN-spezifische Gegebenheiten"
+    },
+    {
+      "id" : "ServiceRequest.identifier",
+      "path" : "ServiceRequest.identifier",
+      "mustSupport" : true
+    },
+    {
+      "id" : "ServiceRequest.intent",
+      "path" : "ServiceRequest.intent",
+      "patternCode" : "order",
+      "mustSupport" : true
+    },
+    {
+      "id" : "ServiceRequest.category",
+      "path" : "ServiceRequest.category",
+      "min" : 1,
+      "max" : "1",
+      "mustSupport" : true
+    },
+    {
+      "id" : "ServiceRequest.category.coding",
+      "path" : "ServiceRequest.category.coding",
+      "patternCoding" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "363679005",
+        "display" : "Imaging (procedure)"
+      }
+    },
+    {
+      "id" : "ServiceRequest.code",
+      "path" : "ServiceRequest.code",
+      "min" : 1,
+      "mustSupport" : true
+    },
+    {
+      "id" : "ServiceRequest.code.coding",
+      "path" : "ServiceRequest.code.coding",
+      "patternCoding" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "16310003",
+        "display" : "Ultrasonography (procedure)"
+      },
+      "mustSupport" : true
+    },
+    {
+      "id" : "ServiceRequest.subject",
+      "path" : "ServiceRequest.subject",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-patient"]
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "ServiceRequest.authoredOn",
+      "path" : "ServiceRequest.authoredOn",
+      "short" : "Zeitpunkt, wann Maßnahme angefordert wurde",
+      "min" : 1,
+      "mustSupport" : true
+    }]
+  }
+}
+
+```

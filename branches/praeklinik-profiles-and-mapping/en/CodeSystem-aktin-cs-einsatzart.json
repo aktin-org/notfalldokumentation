@@ -1,0 +1,97 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-einsatzart",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-einsatzart</b></p><a name=\"aktin-cs-einsatzart\"> </a><a name=\"hcaktin-cs-einsatzart\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-einsatzart</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">01<a name=\"aktin-cs-einsatzart-01\"> </a></td><td>Notfallrettung - Primäreinsatz nur mit (physisch anwesendem) NA</td></tr><tr><td style=\"white-space:nowrap\">02<a name=\"aktin-cs-einsatzart-02\"> </a></td><td>Notfallrettung - Primäreinsatz nur mit TNA</td></tr><tr><td style=\"white-space:nowrap\">03<a name=\"aktin-cs-einsatzart-03\"> </a></td><td>Notfallrettung - Primäreinsatz mit (physisch anwesendem) NA und TNA</td></tr><tr><td style=\"white-space:nowrap\">04<a name=\"aktin-cs-einsatzart-04\"> </a></td><td>Notfallrettung - Primäreinsatz ohne NA</td></tr><tr><td style=\"white-space:nowrap\">05<a name=\"aktin-cs-einsatzart-05\"> </a></td><td>Notfallrettung - Verlegung nur mit (physisch anwesendem) NA</td></tr><tr><td style=\"white-space:nowrap\">06<a name=\"aktin-cs-einsatzart-06\"> </a></td><td>Notfallrettung - Verlegung nur mit TNA</td></tr><tr><td style=\"white-space:nowrap\">07<a name=\"aktin-cs-einsatzart-07\"> </a></td><td>Notfallrettung - Verlegung mit (physisch anwesendem) NA und TNA</td></tr><tr><td style=\"white-space:nowrap\">08<a name=\"aktin-cs-einsatzart-08\"> </a></td><td>Notfallrettung - Verlegung ohne NA</td></tr><tr><td style=\"white-space:nowrap\">09<a name=\"aktin-cs-einsatzart-09\"> </a></td><td>Intensivtransport</td></tr><tr><td style=\"white-space:nowrap\">10<a name=\"aktin-cs-einsatzart-10\"> </a></td><td>Krankentransport</td></tr><tr><td style=\"white-space:nowrap\">11<a name=\"aktin-cs-einsatzart-11\"> </a></td><td>Dienstfahrt</td></tr><tr><td style=\"white-space:nowrap\">12<a name=\"aktin-cs-einsatzart-12\"> </a></td><td>Pause</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-einsatzart",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.9.5.4"
+  }],
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_einsatzart",
+  "title" : "Einsatzart",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Kodesystem mit den gültigen Kodes der Werteliste „Einsatzart“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: EinsatzArt.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI).",
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 12,
+  "concept" : [{
+    "code" : "01",
+    "display" : "Notfallrettung - Primäreinsatz nur mit (physisch anwesendem) NA"
+  },
+  {
+    "code" : "02",
+    "display" : "Notfallrettung - Primäreinsatz nur mit TNA"
+  },
+  {
+    "code" : "03",
+    "display" : "Notfallrettung - Primäreinsatz mit (physisch anwesendem) NA und TNA"
+  },
+  {
+    "code" : "04",
+    "display" : "Notfallrettung - Primäreinsatz ohne NA"
+  },
+  {
+    "code" : "05",
+    "display" : "Notfallrettung - Verlegung nur mit (physisch anwesendem) NA"
+  },
+  {
+    "code" : "06",
+    "display" : "Notfallrettung - Verlegung nur mit TNA"
+  },
+  {
+    "code" : "07",
+    "display" : "Notfallrettung - Verlegung mit (physisch anwesendem) NA und TNA"
+  },
+  {
+    "code" : "08",
+    "display" : "Notfallrettung - Verlegung ohne NA"
+  },
+  {
+    "code" : "09",
+    "display" : "Intensivtransport"
+  },
+  {
+    "code" : "10",
+    "display" : "Krankentransport"
+  },
+  {
+    "code" : "11",
+    "display" : "Dienstfahrt"
+  },
+  {
+    "code" : "12",
+    "display" : "Pause"
+  }]
+}

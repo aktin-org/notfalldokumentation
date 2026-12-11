@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel</b></p><a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel"> </a><a name="hcaktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap">01<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-01"> </a></td><td>NEF</td></tr><tr><td style="white-space:nowrap">02<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-02"> </a></td><td>RTW</td></tr><tr><td style="white-space:nowrap">03<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-03"> </a></td><td>KTW</td></tr><tr><td style="white-space:nowrap">04<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-04"> </a></td><td>NAW</td></tr><tr><td style="white-space:nowrap">05<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-05"> </a></td><td>RTH</td></tr><tr><td style="white-space:nowrap">06<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-06"> </a></td><td>ITH</td></tr><tr><td style="white-space:nowrap">07<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-07"> </a></td><td>ITW</td></tr><tr><td style="white-space:nowrap">08<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-08"> </a></td><td>Langstreckenflugzeug</td></tr><tr><td style="white-space:nowrap">09<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-09"> </a></td><td>Ambulanzflugzeug</td></tr><tr><td style="white-space:nowrap">10<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-10"> </a></td><td>First Responder</td></tr><tr><td style="white-space:nowrap">11<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-11"> </a></td><td>Bergrettung</td></tr><tr><td style="white-space:nowrap">12<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-12"> </a></td><td>Wasserrettung</td></tr><tr><td style="white-space:nowrap">13<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-13"> </a></td><td>Selbstfahrender NA</td></tr><tr><td style="white-space:nowrap">14<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-14"> </a></td><td>Telenotarzt</td></tr><tr><td style="white-space:nowrap">15<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-15"> </a></td><td>Single Responder (Gemeinde-NotSan, REF, AEF,...)</td></tr><tr><td style="white-space:nowrap">16<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-16"> </a></td><td>LNA</td></tr><tr><td style="white-space:nowrap">17<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-17"> </a></td><td>OrgL</td></tr><tr><td style="white-space:nowrap">18<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-18"> </a></td><td>N-KTW</td></tr><tr><td style="white-space:nowrap">19<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-19"> </a></td><td>MIC</td></tr><tr><td style="white-space:nowrap">20<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-20"> </a></td><td>S-RTW (Schwerlast)</td></tr><tr><td style="white-space:nowrap">21<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-21"> </a></td><td>Ersthelfer-App</td></tr><tr><td style="white-space:nowrap">98<a name="aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel-98"> </a></td><td>Sonstige</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.9.5.14"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CS_typen_der_am_einsatz_beteiligten_rettungsmittel"/>
+  <title value="Typen der am Einsatz beteiligten Rettungsmittel"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Kodesystem mit den gültigen Kodes der Werteliste „Typen der am Einsatz beteiligten Rettungsmittel“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: BeteilRM."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI)."/>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="22"/>
+  <concept>
+    <code value="01"/>
+    <display value="NEF"/>
+  </concept>
+  <concept>
+    <code value="02"/>
+    <display value="RTW"/>
+  </concept>
+  <concept>
+    <code value="03"/>
+    <display value="KTW"/>
+  </concept>
+  <concept>
+    <code value="04"/>
+    <display value="NAW"/>
+  </concept>
+  <concept>
+    <code value="05"/>
+    <display value="RTH"/>
+  </concept>
+  <concept>
+    <code value="06"/>
+    <display value="ITH"/>
+  </concept>
+  <concept>
+    <code value="07"/>
+    <display value="ITW"/>
+  </concept>
+  <concept>
+    <code value="08"/>
+    <display value="Langstreckenflugzeug"/>
+  </concept>
+  <concept>
+    <code value="09"/>
+    <display value="Ambulanzflugzeug"/>
+  </concept>
+  <concept>
+    <code value="10"/>
+    <display value="First Responder"/>
+  </concept>
+  <concept>
+    <code value="11"/>
+    <display value="Bergrettung"/>
+  </concept>
+  <concept>
+    <code value="12"/>
+    <display value="Wasserrettung"/>
+  </concept>
+  <concept>
+    <code value="13"/>
+    <display value="Selbstfahrender NA"/>
+  </concept>
+  <concept>
+    <code value="14"/>
+    <display value="Telenotarzt"/>
+  </concept>
+  <concept>
+    <code value="15"/>
+    <display value="Single Responder (Gemeinde-NotSan, REF, AEF,...)"/>
+  </concept>
+  <concept>
+    <code value="16"/>
+    <display value="LNA"/>
+  </concept>
+  <concept>
+    <code value="17"/>
+    <display value="OrgL"/>
+  </concept>
+  <concept>
+    <code value="18"/>
+    <display value="N-KTW"/>
+  </concept>
+  <concept>
+    <code value="19"/>
+    <display value="MIC"/>
+  </concept>
+  <concept>
+    <code value="20"/>
+    <display value="S-RTW (Schwerlast)"/>
+  </concept>
+  <concept>
+    <code value="21"/>
+    <display value="Ersthelfer-App"/>
+  </concept>
+  <concept>
+    <code value="98"/>
+    <display value="Sonstige"/>
+  </concept>
+</CodeSystem>

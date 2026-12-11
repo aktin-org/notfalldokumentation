@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-emergencyseverityindex"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-emergencyseverityindex</b></p><a name="aktin-vs-emergencyseverityindex"> </a><a name="hcaktin-vs-emergencyseverityindex"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablevalueset.html">Shareable ValueSet</a></p></div><ul><li>Include all codes defined in <a href="CodeSystem-aktin-cs-emergencyseverityindex.html"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-emergencyseverityindex</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2.0.0</span></li></ul></div>
+  </text>
+  <extension url="http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod">
+    <valuePeriod>
+      <start value="2024-08-16T17:47:00+02:00"/>
+    </valuePeriod>
+  </extension>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-emergencyseverityindex"/>
+  <identifier>
+    <use value="official"/>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:1.2.276.0.76.11.45"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="Emergencyseverityindex"/>
+  <title value="Emergency Severity Index"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-11T21:05:12+00:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Emergency Severity Index"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <immutable value="false"/>
+  <compose>
+    <include>
+      <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-emergencyseverityindex"/>
+    </include>
+  </compose>
+</ValueSet>

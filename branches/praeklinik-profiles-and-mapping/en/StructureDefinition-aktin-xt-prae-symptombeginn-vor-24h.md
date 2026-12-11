@@ -1,0 +1,106 @@
+# Symptombeginn länger als 24 Stunden - AKTIN Notfalldokumentation v2.0.0
+
+## Extension: Symptombeginn länger als 24 Stunden 
+
+**Context of Use**
+
+**Usage info**
+
+**Usages:**
+
+* Use this Extension: [Verdachtsdiagnose (Präklinik)](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.md)
+
+You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/org.aktin.notfalldokumentation|current/StructureDefinition/StructureDefinition-aktin-xt-prae-symptombeginn-vor-24h.json)
+
+### Formal Views of Extension Content
+
+ [Description Differentials, Snapshots, and other representations](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
+
+ 
+
+Other representations of profile: [CSV](../StructureDefinition-aktin-xt-prae-symptombeginn-vor-24h.csv), [Excel](../StructureDefinition-aktin-xt-prae-symptombeginn-vor-24h.xlsx), [Schematron](../StructureDefinition-aktin-xt-prae-symptombeginn-vor-24h.sch) 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "StructureDefinition",
+  "id" : "aktin-xt-prae-symptombeginn-vor-24h",
+  "url" : "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h",
+  "version" : "2.0.0",
+  "name" : "AKTIN_XT_prae_symptombeginn_vor_24h",
+  "title" : "Symptombeginn länger als 24 Stunden",
+  "status" : "active",
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Gibt an, ob die Symptome länger als 24 Stunden bestehen: ja, nein oder unbekannt (SymptombeginnVor24h, 5039).",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "fhirVersion" : "4.0.1",
+  "mapping" : [{
+    "identity" : "rim",
+    "uri" : "http://hl7.org/v3",
+    "name" : "RIM Mapping"
+  }],
+  "kind" : "complex-type",
+  "abstract" : false,
+  "context" : [{
+    "type" : "element",
+    "expression" : "Condition"
+  }],
+  "type" : "Extension",
+  "baseDefinition" : "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation" : "constraint",
+  "differential" : {
+    "element" : [{
+      "id" : "Extension",
+      "path" : "Extension",
+      "short" : "Symptombeginn länger als 24 Stunden",
+      "definition" : "Gibt an, ob die Symptome länger als 24 Stunden bestehen: ja, nein oder unbekannt (SymptombeginnVor24h, 5039)."
+    },
+    {
+      "id" : "Extension.extension",
+      "path" : "Extension.extension",
+      "max" : "0"
+    },
+    {
+      "id" : "Extension.url",
+      "path" : "Extension.url",
+      "fixedUri" : "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h"
+    },
+    {
+      "id" : "Extension.value[x]",
+      "path" : "Extension.value[x]",
+      "min" : 1,
+      "type" : [{
+        "code" : "Coding"
+      }],
+      "binding" : {
+        "strength" : "required",
+        "valueSet" : "http://aktin.org/fhir/ValueSet/aktin-vs-unbekannt-ja-nein"
+      }
+    }]
+  }
+}
+
+```

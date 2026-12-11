@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-prae-hautbefund"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-prae-hautbefund</b></p><a name="aktin-cm-prae-hautbefund"> </a><a name="hcaktin-cm-prae-hautbefund"> </a><p>Mapping from <a href="ValueSet-aktin-vs-hautbefunde.html">Hautbefunde</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href="CodeSystem-aktin-cs-hautbefunde.html">Hautbefunde</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>00 (unauffällig)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>225544001 (Skin appearance normal)</td><td/></tr><tr><td>01 (Kalt-Schweissigkeit)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>102598000 (Clammy skin)</td><td>Der Zielcode bezeichnet die feucht-kühle Haut.</td></tr><tr><td>02 (Stehende Hautfalten)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>425244000 (Decreased skin turgor)</td><td/></tr><tr><td>03 (Ödeme)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>267038008 (Edema)</td><td/></tr><tr><td>04 (blass/fahl)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>398979000 (Pale complexion)</td><td/></tr><tr><td>05 (Dekubitus)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>1163215007 (Pressure injury)</td><td/></tr><tr><td>06 (Exanthem/Erythem)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>271807003 (Eruption)</td><td>Der Zielcode deckt das Exanthem ab. Das Erythem allein wäre 247441003 Erythema.</td></tr><tr><td>07 (Marmorierung)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>406128001 (Mottling of skin)</td><td/></tr><tr><td>08 (Ikterus)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>18165001 (Jaundice)</td><td/></tr><tr><td>98 (Sonstige)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>74964007 (Other)</td><td/></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="CodeSystem-aktin-cs-hautbefunde.html">Hautbefunde</a> to<a href="http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-hautbefund"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM_prae_hautbefund"/>
+  <title value="ConceptMap Präklinik: Hautbefunde (DIVI/MIND 7.1) nach SNOMED CT"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „Hautbefunde“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <sourceUri value="http://aktin.org/fhir/ValueSet/aktin-vs-hautbefunde"/>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-hautbefunde"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="00"/>
+      <display value="unauffällig"/>
+      <target>
+        <code value="225544001"/>
+        <display value="Skin appearance normal"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="01"/>
+      <display value="Kalt-Schweissigkeit"/>
+      <target>
+        <code value="102598000"/>
+        <display value="Clammy skin"/>
+        <equivalence value="inexact"/>
+        <comment value="Der Zielcode bezeichnet die feucht-kühle Haut."/>
+      </target>
+    </element>
+    <element>
+      <code value="02"/>
+      <display value="Stehende Hautfalten"/>
+      <target>
+        <code value="425244000"/>
+        <display value="Decreased skin turgor"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="03"/>
+      <display value="Ödeme"/>
+      <target>
+        <code value="267038008"/>
+        <display value="Edema"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="04"/>
+      <display value="blass/fahl"/>
+      <target>
+        <code value="398979000"/>
+        <display value="Pale complexion"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="05"/>
+      <display value="Dekubitus"/>
+      <target>
+        <code value="1163215007"/>
+        <display value="Pressure injury"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="06"/>
+      <display value="Exanthem/Erythem"/>
+      <target>
+        <code value="271807003"/>
+        <display value="Eruption"/>
+        <equivalence value="inexact"/>
+        <comment value="Der Zielcode deckt das Exanthem ab. Das Erythem allein wäre 247441003 Erythema."/>
+      </target>
+    </element>
+    <element>
+      <code value="07"/>
+      <display value="Marmorierung"/>
+      <target>
+        <code value="406128001"/>
+        <display value="Mottling of skin"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="08"/>
+      <display value="Ikterus"/>
+      <target>
+        <code value="18165001"/>
+        <display value="Jaundice"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="98"/>
+      <display value="Sonstige"/>
+      <target>
+        <code value="74964007"/>
+        <display value="Other"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-hautbefunde"/>
+    <target value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+    <element>
+      <code value="-1"/>
+      <display value="nicht untersucht"/>
+      <target>
+        <code value="not-performed"/>
+        <display value="Not Performed"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="99"/>
+      <display value="nicht beurteilbar"/>
+      <target>
+        <code value="unknown"/>
+        <display value="Unknown"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

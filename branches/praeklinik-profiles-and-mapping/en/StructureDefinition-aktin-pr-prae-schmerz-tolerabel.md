@@ -1,0 +1,238 @@
+# Schmerz tolerabel (Präklinik) - AKTIN Notfalldokumentation v2.0.0
+
+## Resource Profile: Schmerz tolerabel (Präklinik) 
+
+**Usages:**
+
+* This Profile is not used by any profiles in this Specification
+
+You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/org.aktin.notfalldokumentation|current/StructureDefinition/StructureDefinition-aktin-pr-prae-schmerz-tolerabel.json)
+
+### Formal Views of Profile Content
+
+ [Description Differentials, Snapshots, and other representations](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
+
+ 
+
+Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-schmerz-tolerabel.csv), [Excel](../StructureDefinition-aktin-pr-prae-schmerz-tolerabel.xlsx), [Schematron](../StructureDefinition-aktin-pr-prae-schmerz-tolerabel.sch) 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "StructureDefinition",
+  "id" : "aktin-pr-prae-schmerz-tolerabel",
+  "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-schmerz-tolerabel",
+  "version" : "2.0.0",
+  "name" : "AKTIN_PR_prae_schmerz_tolerabel",
+  "title" : "Schmerz tolerabel (Präklinik)",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Subjektiver Bedarf nach einer Schmerztherapie: Schmerz tolerabel oder nicht tolerabel",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "fhirVersion" : "4.0.1",
+  "mapping" : [{
+    "identity" : "workflow",
+    "uri" : "http://hl7.org/fhir/workflow",
+    "name" : "Workflow Pattern"
+  },
+  {
+    "identity" : "sct-concept",
+    "uri" : "http://snomed.info/conceptdomain",
+    "name" : "SNOMED CT Concept Domain Binding"
+  },
+  {
+    "identity" : "v2",
+    "uri" : "http://hl7.org/v2",
+    "name" : "HL7 v2 Mapping"
+  },
+  {
+    "identity" : "rim",
+    "uri" : "http://hl7.org/v3",
+    "name" : "RIM Mapping"
+  },
+  {
+    "identity" : "w5",
+    "uri" : "http://hl7.org/fhir/fivews",
+    "name" : "FiveWs Pattern Mapping"
+  },
+  {
+    "identity" : "sct-attr",
+    "uri" : "http://snomed.org/attributebinding",
+    "name" : "SNOMED CT Attribute Binding"
+  }],
+  "kind" : "resource",
+  "abstract" : false,
+  "type" : "Observation",
+  "baseDefinition" : "http://hl7.org/fhir/StructureDefinition/Observation",
+  "derivation" : "constraint",
+  "differential" : {
+    "element" : [{
+      "id" : "Observation",
+      "path" : "Observation",
+      "comment" : "Abbildung: Schmerzerleben (5085): 00 tolerabel = true, 01 nicht tolerabel = false. Für die Beobachtung ist noch kein SNOMED-CT- oder LOINC-Code festgelegt, deshalb ein vorläufiger Code aus aktin-cs-prae-beobachtung. Die Schmerzstärke selbst folgt dem Profil aktin-pr-vitalsigns-schmerz."
+    },
+    {
+      "id" : "Observation.status",
+      "path" : "Observation.status",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.category",
+      "path" : "Observation.category",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "value",
+          "path" : "coding.system"
+        }],
+        "rules" : "open"
+      },
+      "min" : 2,
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.category:art",
+      "path" : "Observation.category",
+      "sliceName" : "art",
+      "min" : 1,
+      "max" : "1",
+      "patternCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code" : "survey",
+          "display" : "Survey"
+        }]
+      },
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.category:befundzeitpunkt",
+      "path" : "Observation.category",
+      "sliceName" : "befundzeitpunkt",
+      "short" : "Erstbefund oder Abschlussbefund bei Übergabe",
+      "min" : 1,
+      "max" : "1",
+      "mustSupport" : true,
+      "binding" : {
+        "strength" : "required",
+        "valueSet" : "http://aktin.org/fhir/ValueSet/aktin-vs-prae-befundzeitpunkt"
+      }
+    },
+    {
+      "id" : "Observation.category:befundzeitpunkt.coding",
+      "path" : "Observation.category.coding",
+      "min" : 1,
+      "max" : "1",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.category:befundzeitpunkt.coding.system",
+      "path" : "Observation.category.coding.system",
+      "min" : 1,
+      "patternUri" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+    },
+    {
+      "id" : "Observation.category:befundzeitpunkt.coding.code",
+      "path" : "Observation.category.coding.code",
+      "min" : 1
+    },
+    {
+      "id" : "Observation.code",
+      "path" : "Observation.code",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code.coding",
+      "path" : "Observation.code.coding",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "pattern",
+          "path" : "$this"
+        }],
+        "rules" : "open"
+      },
+      "min" : 1,
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code.coding:AKTIN",
+      "path" : "Observation.code.coding",
+      "sliceName" : "AKTIN",
+      "min" : 1,
+      "max" : "1",
+      "patternCoding" : {
+        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-beobachtung",
+        "code" : "schmerz-tolerabel",
+        "display" : "Schmerz tolerabel"
+      },
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.subject",
+      "path" : "Observation.subject",
+      "min" : 1,
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-patient"]
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.encounter",
+      "path" : "Observation.encounter",
+      "min" : 1,
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-einsatz"]
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.effective[x]",
+      "path" : "Observation.effective[x]",
+      "short" : "Zeitpunkt Erstbefund (5095) beziehungsweise Zeitpunkt Abschlussbefund (5222)",
+      "type" : [{
+        "code" : "dateTime"
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.value[x]",
+      "path" : "Observation.value[x]",
+      "type" : [{
+        "code" : "boolean"
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.dataAbsentReason",
+      "path" : "Observation.dataAbsentReason",
+      "mustSupport" : true
+    }]
+  }
+}
+
+```

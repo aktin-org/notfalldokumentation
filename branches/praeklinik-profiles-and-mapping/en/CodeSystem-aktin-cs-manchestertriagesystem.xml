@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-manchestertriagesystem"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/>
+  </text>
+  <extension url="http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod">
+    <valuePeriod>
+      <start value="2015-03-03T00:00:00+02:00"/>
+    </valuePeriod>
+  </extension>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-manchestertriagesystem"/>
+  <identifier>
+    <use value="official"/>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:1.2.276.0.76.5.438"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="Manchestertriagesystem"/>
+  <title value="Manchester-Triage-System"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-11T21:05:12+00:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Manchester-Triage-System"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <content value="complete"/>
+  <count value="5"/>
+  <property>
+    <code value="status"/>
+    <uri value="http://hl7.org/fhir/concept-properties"/>
+    <description value="A code that indicates the status of the concept. Values found in this version of the code system are: active"/>
+    <type value="code"/>
+  </property>
+  <property>
+    <code value="effectiveDate"/>
+    <uri value="http://hl7.org/fhir/concept-properties"/>
+    <description value="The date at which the concept was status was last changed. This is calculated based on the highest of 'creation date', 'expiration date', and 'official release date'"/>
+    <type value="dateTime"/>
+  </property>
+  <concept>
+    <code value="1"/>
+    <display value="sofort - rot - 0 Minuten"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="active"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2015-03-03"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="2"/>
+    <display value="sehr dringend - orange - 10 Minuten"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="active"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2015-03-03"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="3"/>
+    <display value="dringend - gelb - 30 Minuten"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="active"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2015-03-03"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="4"/>
+    <display value="normal - grün - 90 Minuten"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="active"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2015-03-03"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="5"/>
+    <display value="nicht dringend - blau - 120 Minuten"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="active"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2015-03-03"/>
+    </property>
+  </concept>
+</CodeSystem>

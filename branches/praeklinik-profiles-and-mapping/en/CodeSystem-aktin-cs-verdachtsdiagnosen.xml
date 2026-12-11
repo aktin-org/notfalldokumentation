@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-verdachtsdiagnosen"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-verdachtsdiagnosen</b></p><a name="aktin-cs-verdachtsdiagnosen"> </a><a name="hcaktin-cs-verdachtsdiagnosen"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap">1100<a name="aktin-cs-verdachtsdiagnosen-1100"> </a></td><td>Hirninfarkt, TIA, intrakranielle Blutung (1101 bis 1104)</td></tr><tr><td style="white-space:nowrap">1101<a name="aktin-cs-verdachtsdiagnosen-1101"> </a></td><td>TIA</td></tr><tr><td style="white-space:nowrap">1102<a name="aktin-cs-verdachtsdiagnosen-1102"> </a></td><td>Hirninfarkt</td></tr><tr><td style="white-space:nowrap">1103<a name="aktin-cs-verdachtsdiagnosen-1103"> </a></td><td>ICB (klin. Diagn.)</td></tr><tr><td style="white-space:nowrap">1104<a name="aktin-cs-verdachtsdiagnosen-1104"> </a></td><td>SAB (klin. Diagn.)</td></tr><tr><td style="white-space:nowrap">1105<a name="aktin-cs-verdachtsdiagnosen-1105"> </a></td><td>Krampfanfall</td></tr><tr><td style="white-space:nowrap">1106<a name="aktin-cs-verdachtsdiagnosen-1106"> </a></td><td>Fieberkrampf</td></tr><tr><td style="white-space:nowrap">1107<a name="aktin-cs-verdachtsdiagnosen-1107"> </a></td><td>Status Epilepticus</td></tr><tr><td style="white-space:nowrap">1108<a name="aktin-cs-verdachtsdiagnosen-1108"> </a></td><td>Meningitis - Encephalitis</td></tr><tr><td style="white-space:nowrap">1198<a name="aktin-cs-verdachtsdiagnosen-1198"> </a></td><td>sonstige Erkrankung ZNS</td></tr><tr><td style="white-space:nowrap">1201<a name="aktin-cs-verdachtsdiagnosen-1201"> </a></td><td>ACS</td></tr><tr><td style="white-space:nowrap">1202<a name="aktin-cs-verdachtsdiagnosen-1202"> </a></td><td>STEMI VW</td></tr><tr><td style="white-space:nowrap">1203<a name="aktin-cs-verdachtsdiagnosen-1203"> </a></td><td>STEMI HW</td></tr><tr><td style="white-space:nowrap">1204<a name="aktin-cs-verdachtsdiagnosen-1204"> </a></td><td>Thoraxschmerz unklarer Genese</td></tr><tr><td style="white-space:nowrap">1205<a name="aktin-cs-verdachtsdiagnosen-1205"> </a></td><td>Kardiogener Schock</td></tr><tr><td style="white-space:nowrap">1206<a name="aktin-cs-verdachtsdiagnosen-1206"> </a></td><td>tachykarde Rhythmusstörung</td></tr><tr><td style="white-space:nowrap">1207<a name="aktin-cs-verdachtsdiagnosen-1207"> </a></td><td>bradykarde Rhythmusstörung</td></tr><tr><td style="white-space:nowrap">1208<a name="aktin-cs-verdachtsdiagnosen-1208"> </a></td><td>PM-Fehlfunktion</td></tr><tr><td style="white-space:nowrap">1209<a name="aktin-cs-verdachtsdiagnosen-1209"> </a></td><td>ICD-Fehlfunktion</td></tr><tr><td style="white-space:nowrap">1210<a name="aktin-cs-verdachtsdiagnosen-1210"> </a></td><td>Lungenembolie</td></tr><tr><td style="white-space:nowrap">1211<a name="aktin-cs-verdachtsdiagnosen-1211"> </a></td><td>Herzinsuffizienz</td></tr><tr><td style="white-space:nowrap">1212<a name="aktin-cs-verdachtsdiagnosen-1212"> </a></td><td>Lungenödem</td></tr><tr><td style="white-space:nowrap">1213<a name="aktin-cs-verdachtsdiagnosen-1213"> </a></td><td>hypertensive Entgleisung</td></tr><tr><td style="white-space:nowrap">1214<a name="aktin-cs-verdachtsdiagnosen-1214"> </a></td><td>hypertensiver Notfall</td></tr><tr><td style="white-space:nowrap">1215<a name="aktin-cs-verdachtsdiagnosen-1215"> </a></td><td>Aortenaneurysma/-dissektion</td></tr><tr><td style="white-space:nowrap">1216<a name="aktin-cs-verdachtsdiagnosen-1216"> </a></td><td>Hypotonie</td></tr><tr><td style="white-space:nowrap">1217<a name="aktin-cs-verdachtsdiagnosen-1217"> </a></td><td>orthostatische Fehlregulation</td></tr><tr><td style="white-space:nowrap">1218<a name="aktin-cs-verdachtsdiagnosen-1218"> </a></td><td>Synkope</td></tr><tr><td style="white-space:nowrap">1219<a name="aktin-cs-verdachtsdiagnosen-1219"> </a></td><td>Thrombose/arterieller Verschluss</td></tr><tr><td style="white-space:nowrap">1220<a name="aktin-cs-verdachtsdiagnosen-1220"> </a></td><td>Herz-Kreislauf-Stillstand</td></tr><tr><td style="white-space:nowrap">1221<a name="aktin-cs-verdachtsdiagnosen-1221"> </a></td><td>hämorrhagischer Schock</td></tr><tr><td style="white-space:nowrap">1298<a name="aktin-cs-verdachtsdiagnosen-1298"> </a></td><td>sonstige Erkrankung Herz-Kreislauf</td></tr><tr><td style="white-space:nowrap">1301<a name="aktin-cs-verdachtsdiagnosen-1301"> </a></td><td>Asthma (Anfall)</td></tr><tr><td style="white-space:nowrap">1302<a name="aktin-cs-verdachtsdiagnosen-1302"> </a></td><td>Status Asthmaticus</td></tr><tr><td style="white-space:nowrap">1303<a name="aktin-cs-verdachtsdiagnosen-1303"> </a></td><td>exacerbierte COPD</td></tr><tr><td style="white-space:nowrap">1304<a name="aktin-cs-verdachtsdiagnosen-1304"> </a></td><td>Aspiration</td></tr><tr><td style="white-space:nowrap">1305<a name="aktin-cs-verdachtsdiagnosen-1305"> </a></td><td>Pneumonie/Bronchitis</td></tr><tr><td style="white-space:nowrap">1306<a name="aktin-cs-verdachtsdiagnosen-1306"> </a></td><td>Epiglottitis</td></tr><tr><td style="white-space:nowrap">1307<a name="aktin-cs-verdachtsdiagnosen-1307"> </a></td><td>Pseudokrupp</td></tr><tr><td style="white-space:nowrap">1308<a name="aktin-cs-verdachtsdiagnosen-1308"> </a></td><td>anderer respiratorischer Infekt</td></tr><tr><td style="white-space:nowrap">1309<a name="aktin-cs-verdachtsdiagnosen-1309"> </a></td><td>Hyperventilationssyndrom</td></tr><tr><td style="white-space:nowrap">1310<a name="aktin-cs-verdachtsdiagnosen-1310"> </a></td><td>Spontanpneumothorax</td></tr><tr><td style="white-space:nowrap">1311<a name="aktin-cs-verdachtsdiagnosen-1311"> </a></td><td>Hämoptysis</td></tr><tr><td style="white-space:nowrap">1312<a name="aktin-cs-verdachtsdiagnosen-1312"> </a></td><td>Dyspnoe unklarer Ursache</td></tr><tr><td style="white-space:nowrap">1398<a name="aktin-cs-verdachtsdiagnosen-1398"> </a></td><td>sonstige Erkrankung Atmung</td></tr><tr><td style="white-space:nowrap">1401<a name="aktin-cs-verdachtsdiagnosen-1401"> </a></td><td>akutes Abdomen</td></tr><tr><td style="white-space:nowrap">1402<a name="aktin-cs-verdachtsdiagnosen-1402"> </a></td><td>obere GI Blutung</td></tr><tr><td style="white-space:nowrap">1403<a name="aktin-cs-verdachtsdiagnosen-1403"> </a></td><td>untere GI Blutung</td></tr><tr><td style="white-space:nowrap">1404<a name="aktin-cs-verdachtsdiagnosen-1404"> </a></td><td>Kolik (Galle, Niere,...)</td></tr><tr><td style="white-space:nowrap">1405<a name="aktin-cs-verdachtsdiagnosen-1405"> </a></td><td>(Infektiöse) Gastroenteritis</td></tr><tr><td style="white-space:nowrap">1406<a name="aktin-cs-verdachtsdiagnosen-1406"> </a></td><td>Mesenterialinfarkt</td></tr><tr><td style="white-space:nowrap">1498<a name="aktin-cs-verdachtsdiagnosen-1498"> </a></td><td>sonstige Erkrankung Abdomen</td></tr><tr><td style="white-space:nowrap">1501<a name="aktin-cs-verdachtsdiagnosen-1501"> </a></td><td>Depression, Angst</td></tr><tr><td style="white-space:nowrap">1502<a name="aktin-cs-verdachtsdiagnosen-1502"> </a></td><td>Manie, Psychose</td></tr><tr><td style="white-space:nowrap">1503<a name="aktin-cs-verdachtsdiagnosen-1503"> </a></td><td>Entzugssymptomatik, Delir</td></tr><tr><td style="white-space:nowrap">1504<a name="aktin-cs-verdachtsdiagnosen-1504"> </a></td><td>Suizidalität</td></tr><tr><td style="white-space:nowrap">1505<a name="aktin-cs-verdachtsdiagnosen-1505"> </a></td><td>psychosoziale Krise</td></tr><tr><td style="white-space:nowrap">1598<a name="aktin-cs-verdachtsdiagnosen-1598"> </a></td><td>sonstige Erkrankung Psychiatrie</td></tr><tr><td style="white-space:nowrap">1601<a name="aktin-cs-verdachtsdiagnosen-1601"> </a></td><td>Hypoglykämie</td></tr><tr><td style="white-space:nowrap">1602<a name="aktin-cs-verdachtsdiagnosen-1602"> </a></td><td>Hyperglykämie</td></tr><tr><td style="white-space:nowrap">1603<a name="aktin-cs-verdachtsdiagnosen-1603"> </a></td><td>Urämie/ANV</td></tr><tr><td style="white-space:nowrap">1604<a name="aktin-cs-verdachtsdiagnosen-1604"> </a></td><td>Exsikkose</td></tr><tr><td style="white-space:nowrap">1605<a name="aktin-cs-verdachtsdiagnosen-1605"> </a></td><td>Elektrolytstörungen</td></tr><tr><td style="white-space:nowrap">1698<a name="aktin-cs-verdachtsdiagnosen-1698"> </a></td><td>sonstige Erkrankung Stoffwechsel</td></tr><tr><td style="white-space:nowrap">1701<a name="aktin-cs-verdachtsdiagnosen-1701"> </a></td><td>Schwangerschaft &gt; 35. SSW (zur Entbindung in die Klinik)</td></tr><tr><td style="white-space:nowrap">1702<a name="aktin-cs-verdachtsdiagnosen-1702"> </a></td><td>Schwangerschaftskomplikation (z. B. Eklampsie)</td></tr><tr><td style="white-space:nowrap">1703<a name="aktin-cs-verdachtsdiagnosen-1703"> </a></td><td>Präklinische Geburt</td></tr><tr><td style="white-space:nowrap">1704<a name="aktin-cs-verdachtsdiagnosen-1704"> </a></td><td>Extrauterine Gravidität</td></tr><tr><td style="white-space:nowrap">1705<a name="aktin-cs-verdachtsdiagnosen-1705"> </a></td><td>vaginale Blutung</td></tr><tr><td style="white-space:nowrap">1798<a name="aktin-cs-verdachtsdiagnosen-1798"> </a></td><td>sonstige Erkrankung Gynäkologie</td></tr><tr><td style="white-space:nowrap">1801<a name="aktin-cs-verdachtsdiagnosen-1801"> </a></td><td>Anaphylaxie Grad 1/2</td></tr><tr><td style="white-space:nowrap">1802<a name="aktin-cs-verdachtsdiagnosen-1802"> </a></td><td>Anaphylaxie Grad 3/4</td></tr><tr><td style="white-space:nowrap">1803<a name="aktin-cs-verdachtsdiagnosen-1803"> </a></td><td>Intoxikation Alkohol</td></tr><tr><td style="white-space:nowrap">1804<a name="aktin-cs-verdachtsdiagnosen-1804"> </a></td><td>Intoxikation Drogen</td></tr><tr><td style="white-space:nowrap">1805<a name="aktin-cs-verdachtsdiagnosen-1805"> </a></td><td>Intoxikation Medikamente</td></tr><tr><td style="white-space:nowrap">1806<a name="aktin-cs-verdachtsdiagnosen-1806"> </a></td><td>sonstige Intoxikation</td></tr><tr><td style="white-space:nowrap">1807<a name="aktin-cs-verdachtsdiagnosen-1807"> </a></td><td>akzidentelle Intoxikation</td></tr><tr><td style="white-space:nowrap">1808<a name="aktin-cs-verdachtsdiagnosen-1808"> </a></td><td>Sepsis/sept. Schock</td></tr><tr><td style="white-space:nowrap">1809<a name="aktin-cs-verdachtsdiagnosen-1809"> </a></td><td>Hochkontagiöse Erreger (SARS, HKLE,...)</td></tr><tr><td style="white-space:nowrap">1810<a name="aktin-cs-verdachtsdiagnosen-1810"> </a></td><td>sonstige Infektionserkrankungen</td></tr><tr><td style="white-space:nowrap">1811<a name="aktin-cs-verdachtsdiagnosen-1811"> </a></td><td>Hitzeerschöpfung, Hitzschlag</td></tr><tr><td style="white-space:nowrap">1812<a name="aktin-cs-verdachtsdiagnosen-1812"> </a></td><td>Unterkühlung/Erfrierung</td></tr><tr><td style="white-space:nowrap">1813<a name="aktin-cs-verdachtsdiagnosen-1813"> </a></td><td>SIDS</td></tr><tr><td style="white-space:nowrap">1814<a name="aktin-cs-verdachtsdiagnosen-1814"> </a></td><td>akute Lumbago</td></tr><tr><td style="white-space:nowrap">1815<a name="aktin-cs-verdachtsdiagnosen-1815"> </a></td><td>Palliative Situation</td></tr><tr><td style="white-space:nowrap">1816<a name="aktin-cs-verdachtsdiagnosen-1816"> </a></td><td>medizinische Behandlungskomplikation</td></tr><tr><td style="white-space:nowrap">1817<a name="aktin-cs-verdachtsdiagnosen-1817"> </a></td><td>Epistaxis/HNO-Erkrankung</td></tr><tr><td style="white-space:nowrap">1818<a name="aktin-cs-verdachtsdiagnosen-1818"> </a></td><td>urologische Erkrankung</td></tr><tr><td style="white-space:nowrap">1819<a name="aktin-cs-verdachtsdiagnosen-1819"> </a></td><td>Augenerkrankung</td></tr><tr><td style="white-space:nowrap">1820<a name="aktin-cs-verdachtsdiagnosen-1820"> </a></td><td>sonstiger akuter Schmerzzustand</td></tr><tr><td style="white-space:nowrap">1821<a name="aktin-cs-verdachtsdiagnosen-1821"> </a></td><td>Schock unklarer Genese</td></tr><tr><td style="white-space:nowrap">1822<a name="aktin-cs-verdachtsdiagnosen-1822"> </a></td><td>Erysipel</td></tr><tr><td style="white-space:nowrap">1898<a name="aktin-cs-verdachtsdiagnosen-1898"> </a></td><td>sonstige Erkrankung</td></tr><tr><td style="white-space:nowrap">1899<a name="aktin-cs-verdachtsdiagnosen-1899"> </a></td><td>führendes soziales Problem</td></tr><tr><td style="white-space:nowrap">9999<a name="aktin-cs-verdachtsdiagnosen-9999"> </a></td><td>keine Erkrankung/Verletzung feststellbar</td></tr><tr><td style="white-space:nowrap">2001<a name="aktin-cs-verdachtsdiagnosen-2001"> </a></td><td>leicht</td></tr><tr><td style="white-space:nowrap">2002<a name="aktin-cs-verdachtsdiagnosen-2002"> </a></td><td>mittel</td></tr><tr><td style="white-space:nowrap">2003<a name="aktin-cs-verdachtsdiagnosen-2003"> </a></td><td>schwer</td></tr><tr><td style="white-space:nowrap">2004<a name="aktin-cs-verdachtsdiagnosen-2004"> </a></td><td>lebensbedrohlich oder tödlich</td></tr><tr><td style="white-space:nowrap">2101<a name="aktin-cs-verdachtsdiagnosen-2101"> </a></td><td>leicht</td></tr><tr><td style="white-space:nowrap">2102<a name="aktin-cs-verdachtsdiagnosen-2102"> </a></td><td>mittel</td></tr><tr><td style="white-space:nowrap">2103<a name="aktin-cs-verdachtsdiagnosen-2103"> </a></td><td>schwer</td></tr><tr><td style="white-space:nowrap">2104<a name="aktin-cs-verdachtsdiagnosen-2104"> </a></td><td>lebensbedrohlich oder tödlich</td></tr><tr><td style="white-space:nowrap">2201<a name="aktin-cs-verdachtsdiagnosen-2201"> </a></td><td>leicht</td></tr><tr><td style="white-space:nowrap">2202<a name="aktin-cs-verdachtsdiagnosen-2202"> </a></td><td>mittel</td></tr><tr><td style="white-space:nowrap">2203<a name="aktin-cs-verdachtsdiagnosen-2203"> </a></td><td>schwer</td></tr><tr><td style="white-space:nowrap">2204<a name="aktin-cs-verdachtsdiagnosen-2204"> </a></td><td>lebensbedrohlich oder tödlich</td></tr><tr><td style="white-space:nowrap">2301<a name="aktin-cs-verdachtsdiagnosen-2301"> </a></td><td>leicht</td></tr><tr><td style="white-space:nowrap">2302<a name="aktin-cs-verdachtsdiagnosen-2302"> </a></td><td>mittel</td></tr><tr><td style="white-space:nowrap">2303<a name="aktin-cs-verdachtsdiagnosen-2303"> </a></td><td>schwer</td></tr><tr><td style="white-space:nowrap">2304<a name="aktin-cs-verdachtsdiagnosen-2304"> </a></td><td>lebensbedrohlich oder tödlich</td></tr><tr><td style="white-space:nowrap">2401<a name="aktin-cs-verdachtsdiagnosen-2401"> </a></td><td>leicht</td></tr><tr><td style="white-space:nowrap">2402<a name="aktin-cs-verdachtsdiagnosen-2402"> </a></td><td>mittel</td></tr><tr><td style="white-space:nowrap">2403<a name="aktin-cs-verdachtsdiagnosen-2403"> </a></td><td>schwer</td></tr><tr><td style="white-space:nowrap">2404<a name="aktin-cs-verdachtsdiagnosen-2404"> </a></td><td>lebensbedrohlich oder tödlich</td></tr><tr><td style="white-space:nowrap">2501<a name="aktin-cs-verdachtsdiagnosen-2501"> </a></td><td>leicht</td></tr><tr><td style="white-space:nowrap">2502<a name="aktin-cs-verdachtsdiagnosen-2502"> </a></td><td>mittel</td></tr><tr><td style="white-space:nowrap">2503<a name="aktin-cs-verdachtsdiagnosen-2503"> </a></td><td>schwer</td></tr><tr><td style="white-space:nowrap">2504<a name="aktin-cs-verdachtsdiagnosen-2504"> </a></td><td>lebensbedrohlich oder tödlich</td></tr><tr><td style="white-space:nowrap">2601<a name="aktin-cs-verdachtsdiagnosen-2601"> </a></td><td>leicht</td></tr><tr><td style="white-space:nowrap">2602<a name="aktin-cs-verdachtsdiagnosen-2602"> </a></td><td>mittel</td></tr><tr><td style="white-space:nowrap">2603<a name="aktin-cs-verdachtsdiagnosen-2603"> </a></td><td>schwer</td></tr><tr><td style="white-space:nowrap">2604<a name="aktin-cs-verdachtsdiagnosen-2604"> </a></td><td>lebensbedrohlich oder tödlich</td></tr><tr><td style="white-space:nowrap">2701<a name="aktin-cs-verdachtsdiagnosen-2701"> </a></td><td>leicht</td></tr><tr><td style="white-space:nowrap">2702<a name="aktin-cs-verdachtsdiagnosen-2702"> </a></td><td>mittel</td></tr><tr><td style="white-space:nowrap">2703<a name="aktin-cs-verdachtsdiagnosen-2703"> </a></td><td>schwer</td></tr><tr><td style="white-space:nowrap">2704<a name="aktin-cs-verdachtsdiagnosen-2704"> </a></td><td>lebensbedrohlich oder tödlich</td></tr><tr><td style="white-space:nowrap">2801<a name="aktin-cs-verdachtsdiagnosen-2801"> </a></td><td>leicht</td></tr><tr><td style="white-space:nowrap">2802<a name="aktin-cs-verdachtsdiagnosen-2802"> </a></td><td>mittel</td></tr><tr><td style="white-space:nowrap">2803<a name="aktin-cs-verdachtsdiagnosen-2803"> </a></td><td>schwer</td></tr><tr><td style="white-space:nowrap">2804<a name="aktin-cs-verdachtsdiagnosen-2804"> </a></td><td>lebensbedrohlich oder tödlich</td></tr><tr><td style="white-space:nowrap">2901<a name="aktin-cs-verdachtsdiagnosen-2901"> </a></td><td>leicht</td></tr><tr><td style="white-space:nowrap">2902<a name="aktin-cs-verdachtsdiagnosen-2902"> </a></td><td>mittel</td></tr><tr><td style="white-space:nowrap">2903<a name="aktin-cs-verdachtsdiagnosen-2903"> </a></td><td>schwer</td></tr><tr><td style="white-space:nowrap">2904<a name="aktin-cs-verdachtsdiagnosen-2904"> </a></td><td>lebensbedrohlich oder tödlich</td></tr><tr><td style="white-space:nowrap">2911<a name="aktin-cs-verdachtsdiagnosen-2911"> </a></td><td>leicht</td></tr><tr><td style="white-space:nowrap">2912<a name="aktin-cs-verdachtsdiagnosen-2912"> </a></td><td>mittel</td></tr><tr><td style="white-space:nowrap">2913<a name="aktin-cs-verdachtsdiagnosen-2913"> </a></td><td>schwer</td></tr><tr><td style="white-space:nowrap">2914<a name="aktin-cs-verdachtsdiagnosen-2914"> </a></td><td>lebensbedrohlich oder tödlich</td></tr><tr><td style="white-space:nowrap">3001<a name="aktin-cs-verdachtsdiagnosen-3001"> </a></td><td>Verbrennung/Verbrühung</td></tr><tr><td style="white-space:nowrap">3002<a name="aktin-cs-verdachtsdiagnosen-3002"> </a></td><td>Inhalationstrauma/Rauchgasinhalation</td></tr><tr><td style="white-space:nowrap">3003<a name="aktin-cs-verdachtsdiagnosen-3003"> </a></td><td>Elektrounfall</td></tr><tr><td style="white-space:nowrap">3004<a name="aktin-cs-verdachtsdiagnosen-3004"> </a></td><td>Verätzung</td></tr><tr><td style="white-space:nowrap">3005<a name="aktin-cs-verdachtsdiagnosen-3005"> </a></td><td>(Beinahe-) Ertrinken</td></tr><tr><td style="white-space:nowrap">3006<a name="aktin-cs-verdachtsdiagnosen-3006"> </a></td><td>Tauchunfall</td></tr><tr><td style="white-space:nowrap">3098<a name="aktin-cs-verdachtsdiagnosen-3098"> </a></td><td>Sonstige</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.9.5.53"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CS_verdachtsdiagnosen"/>
+  <title value="Verdachtsdiagnosen"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Kodesystem mit den gültigen Kodes der Werteliste „Verdachtsdiagnosen“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Diagnose."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI)."/>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="146"/>
+  <concept>
+    <code value="1100"/>
+    <display value="Hirninfarkt, TIA, intrakranielle Blutung (1101 bis 1104)"/>
+  </concept>
+  <concept>
+    <code value="1101"/>
+    <display value="TIA"/>
+  </concept>
+  <concept>
+    <code value="1102"/>
+    <display value="Hirninfarkt"/>
+  </concept>
+  <concept>
+    <code value="1103"/>
+    <display value="ICB (klin. Diagn.)"/>
+  </concept>
+  <concept>
+    <code value="1104"/>
+    <display value="SAB (klin. Diagn.)"/>
+  </concept>
+  <concept>
+    <code value="1105"/>
+    <display value="Krampfanfall"/>
+  </concept>
+  <concept>
+    <code value="1106"/>
+    <display value="Fieberkrampf"/>
+  </concept>
+  <concept>
+    <code value="1107"/>
+    <display value="Status Epilepticus"/>
+  </concept>
+  <concept>
+    <code value="1108"/>
+    <display value="Meningitis - Encephalitis"/>
+  </concept>
+  <concept>
+    <code value="1198"/>
+    <display value="sonstige Erkrankung ZNS"/>
+  </concept>
+  <concept>
+    <code value="1201"/>
+    <display value="ACS"/>
+  </concept>
+  <concept>
+    <code value="1202"/>
+    <display value="STEMI VW"/>
+  </concept>
+  <concept>
+    <code value="1203"/>
+    <display value="STEMI HW"/>
+  </concept>
+  <concept>
+    <code value="1204"/>
+    <display value="Thoraxschmerz unklarer Genese"/>
+  </concept>
+  <concept>
+    <code value="1205"/>
+    <display value="Kardiogener Schock"/>
+  </concept>
+  <concept>
+    <code value="1206"/>
+    <display value="tachykarde Rhythmusstörung"/>
+  </concept>
+  <concept>
+    <code value="1207"/>
+    <display value="bradykarde Rhythmusstörung"/>
+  </concept>
+  <concept>
+    <code value="1208"/>
+    <display value="PM-Fehlfunktion"/>
+  </concept>
+  <concept>
+    <code value="1209"/>
+    <display value="ICD-Fehlfunktion"/>
+  </concept>
+  <concept>
+    <code value="1210"/>
+    <display value="Lungenembolie"/>
+  </concept>
+  <concept>
+    <code value="1211"/>
+    <display value="Herzinsuffizienz"/>
+  </concept>
+  <concept>
+    <code value="1212"/>
+    <display value="Lungenödem"/>
+  </concept>
+  <concept>
+    <code value="1213"/>
+    <display value="hypertensive Entgleisung"/>
+  </concept>
+  <concept>
+    <code value="1214"/>
+    <display value="hypertensiver Notfall"/>
+  </concept>
+  <concept>
+    <code value="1215"/>
+    <display value="Aortenaneurysma/-dissektion"/>
+  </concept>
+  <concept>
+    <code value="1216"/>
+    <display value="Hypotonie"/>
+  </concept>
+  <concept>
+    <code value="1217"/>
+    <display value="orthostatische Fehlregulation"/>
+  </concept>
+  <concept>
+    <code value="1218"/>
+    <display value="Synkope"/>
+  </concept>
+  <concept>
+    <code value="1219"/>
+    <display value="Thrombose/arterieller Verschluss"/>
+  </concept>
+  <concept>
+    <code value="1220"/>
+    <display value="Herz-Kreislauf-Stillstand"/>
+  </concept>
+  <concept>
+    <code value="1221"/>
+    <display value="hämorrhagischer Schock"/>
+  </concept>
+  <concept>
+    <code value="1298"/>
+    <display value="sonstige Erkrankung Herz-Kreislauf"/>
+  </concept>
+  <concept>
+    <code value="1301"/>
+    <display value="Asthma (Anfall)"/>
+  </concept>
+  <concept>
+    <code value="1302"/>
+    <display value="Status Asthmaticus"/>
+  </concept>
+  <concept>
+    <code value="1303"/>
+    <display value="exacerbierte COPD"/>
+  </concept>
+  <concept>
+    <code value="1304"/>
+    <display value="Aspiration"/>
+  </concept>
+  <concept>
+    <code value="1305"/>
+    <display value="Pneumonie/Bronchitis"/>
+  </concept>
+  <concept>
+    <code value="1306"/>
+    <display value="Epiglottitis"/>
+  </concept>
+  <concept>
+    <code value="1307"/>
+    <display value="Pseudokrupp"/>
+  </concept>
+  <concept>
+    <code value="1308"/>
+    <display value="anderer respiratorischer Infekt"/>
+  </concept>
+  <concept>
+    <code value="1309"/>
+    <display value="Hyperventilationssyndrom"/>
+  </concept>
+  <concept>
+    <code value="1310"/>
+    <display value="Spontanpneumothorax"/>
+  </concept>
+  <concept>
+    <code value="1311"/>
+    <display value="Hämoptysis"/>
+  </concept>
+  <concept>
+    <code value="1312"/>
+    <display value="Dyspnoe unklarer Ursache"/>
+  </concept>
+  <concept>
+    <code value="1398"/>
+    <display value="sonstige Erkrankung Atmung"/>
+  </concept>
+  <concept>
+    <code value="1401"/>
+    <display value="akutes Abdomen"/>
+  </concept>
+  <concept>
+    <code value="1402"/>
+    <display value="obere GI Blutung"/>
+  </concept>
+  <concept>
+    <code value="1403"/>
+    <display value="untere GI Blutung"/>
+  </concept>
+  <concept>
+    <code value="1404"/>
+    <display value="Kolik (Galle, Niere,...)"/>
+  </concept>
+  <concept>
+    <code value="1405"/>
+    <display value="(Infektiöse) Gastroenteritis"/>
+  </concept>
+  <concept>
+    <code value="1406"/>
+    <display value="Mesenterialinfarkt"/>
+  </concept>
+  <concept>
+    <code value="1498"/>
+    <display value="sonstige Erkrankung Abdomen"/>
+  </concept>
+  <concept>
+    <code value="1501"/>
+    <display value="Depression, Angst"/>
+  </concept>
+  <concept>
+    <code value="1502"/>
+    <display value="Manie, Psychose"/>
+  </concept>
+  <concept>
+    <code value="1503"/>
+    <display value="Entzugssymptomatik, Delir"/>
+  </concept>
+  <concept>
+    <code value="1504"/>
+    <display value="Suizidalität"/>
+  </concept>
+  <concept>
+    <code value="1505"/>
+    <display value="psychosoziale Krise"/>
+  </concept>
+  <concept>
+    <code value="1598"/>
+    <display value="sonstige Erkrankung Psychiatrie"/>
+  </concept>
+  <concept>
+    <code value="1601"/>
+    <display value="Hypoglykämie"/>
+  </concept>
+  <concept>
+    <code value="1602"/>
+    <display value="Hyperglykämie"/>
+  </concept>
+  <concept>
+    <code value="1603"/>
+    <display value="Urämie/ANV"/>
+  </concept>
+  <concept>
+    <code value="1604"/>
+    <display value="Exsikkose"/>
+  </concept>
+  <concept>
+    <code value="1605"/>
+    <display value="Elektrolytstörungen"/>
+  </concept>
+  <concept>
+    <code value="1698"/>
+    <display value="sonstige Erkrankung Stoffwechsel"/>
+  </concept>
+  <concept>
+    <code value="1701"/>
+    <display value="Schwangerschaft &gt; 35. SSW (zur Entbindung in die Klinik)"/>
+  </concept>
+  <concept>
+    <code value="1702"/>
+    <display value="Schwangerschaftskomplikation (z. B. Eklampsie)"/>
+  </concept>
+  <concept>
+    <code value="1703"/>
+    <display value="Präklinische Geburt"/>
+  </concept>
+  <concept>
+    <code value="1704"/>
+    <display value="Extrauterine Gravidität"/>
+  </concept>
+  <concept>
+    <code value="1705"/>
+    <display value="vaginale Blutung"/>
+  </concept>
+  <concept>
+    <code value="1798"/>
+    <display value="sonstige Erkrankung Gynäkologie"/>
+  </concept>
+  <concept>
+    <code value="1801"/>
+    <display value="Anaphylaxie Grad 1/2"/>
+  </concept>
+  <concept>
+    <code value="1802"/>
+    <display value="Anaphylaxie Grad 3/4"/>
+  </concept>
+  <concept>
+    <code value="1803"/>
+    <display value="Intoxikation Alkohol"/>
+  </concept>
+  <concept>
+    <code value="1804"/>
+    <display value="Intoxikation Drogen"/>
+  </concept>
+  <concept>
+    <code value="1805"/>
+    <display value="Intoxikation Medikamente"/>
+  </concept>
+  <concept>
+    <code value="1806"/>
+    <display value="sonstige Intoxikation"/>
+  </concept>
+  <concept>
+    <code value="1807"/>
+    <display value="akzidentelle Intoxikation"/>
+  </concept>
+  <concept>
+    <code value="1808"/>
+    <display value="Sepsis/sept. Schock"/>
+  </concept>
+  <concept>
+    <code value="1809"/>
+    <display value="Hochkontagiöse Erreger (SARS, HKLE,...)"/>
+  </concept>
+  <concept>
+    <code value="1810"/>
+    <display value="sonstige Infektionserkrankungen"/>
+  </concept>
+  <concept>
+    <code value="1811"/>
+    <display value="Hitzeerschöpfung, Hitzschlag"/>
+  </concept>
+  <concept>
+    <code value="1812"/>
+    <display value="Unterkühlung/Erfrierung"/>
+  </concept>
+  <concept>
+    <code value="1813"/>
+    <display value="SIDS"/>
+  </concept>
+  <concept>
+    <code value="1814"/>
+    <display value="akute Lumbago"/>
+  </concept>
+  <concept>
+    <code value="1815"/>
+    <display value="Palliative Situation"/>
+  </concept>
+  <concept>
+    <code value="1816"/>
+    <display value="medizinische Behandlungskomplikation"/>
+  </concept>
+  <concept>
+    <code value="1817"/>
+    <display value="Epistaxis/HNO-Erkrankung"/>
+  </concept>
+  <concept>
+    <code value="1818"/>
+    <display value="urologische Erkrankung"/>
+  </concept>
+  <concept>
+    <code value="1819"/>
+    <display value="Augenerkrankung"/>
+  </concept>
+  <concept>
+    <code value="1820"/>
+    <display value="sonstiger akuter Schmerzzustand"/>
+  </concept>
+  <concept>
+    <code value="1821"/>
+    <display value="Schock unklarer Genese"/>
+  </concept>
+  <concept>
+    <code value="1822"/>
+    <display value="Erysipel"/>
+  </concept>
+  <concept>
+    <code value="1898"/>
+    <display value="sonstige Erkrankung"/>
+  </concept>
+  <concept>
+    <code value="1899"/>
+    <display value="führendes soziales Problem"/>
+  </concept>
+  <concept>
+    <code value="9999"/>
+    <display value="keine Erkrankung/Verletzung feststellbar"/>
+  </concept>
+  <concept>
+    <code value="2001"/>
+    <display value="leicht"/>
+  </concept>
+  <concept>
+    <code value="2002"/>
+    <display value="mittel"/>
+  </concept>
+  <concept>
+    <code value="2003"/>
+    <display value="schwer"/>
+  </concept>
+  <concept>
+    <code value="2004"/>
+    <display value="lebensbedrohlich oder tödlich"/>
+  </concept>
+  <concept>
+    <code value="2101"/>
+    <display value="leicht"/>
+  </concept>
+  <concept>
+    <code value="2102"/>
+    <display value="mittel"/>
+  </concept>
+  <concept>
+    <code value="2103"/>
+    <display value="schwer"/>
+  </concept>
+  <concept>
+    <code value="2104"/>
+    <display value="lebensbedrohlich oder tödlich"/>
+  </concept>
+  <concept>
+    <code value="2201"/>
+    <display value="leicht"/>
+  </concept>
+  <concept>
+    <code value="2202"/>
+    <display value="mittel"/>
+  </concept>
+  <concept>
+    <code value="2203"/>
+    <display value="schwer"/>
+  </concept>
+  <concept>
+    <code value="2204"/>
+    <display value="lebensbedrohlich oder tödlich"/>
+  </concept>
+  <concept>
+    <code value="2301"/>
+    <display value="leicht"/>
+  </concept>
+  <concept>
+    <code value="2302"/>
+    <display value="mittel"/>
+  </concept>
+  <concept>
+    <code value="2303"/>
+    <display value="schwer"/>
+  </concept>
+  <concept>
+    <code value="2304"/>
+    <display value="lebensbedrohlich oder tödlich"/>
+  </concept>
+  <concept>
+    <code value="2401"/>
+    <display value="leicht"/>
+  </concept>
+  <concept>
+    <code value="2402"/>
+    <display value="mittel"/>
+  </concept>
+  <concept>
+    <code value="2403"/>
+    <display value="schwer"/>
+  </concept>
+  <concept>
+    <code value="2404"/>
+    <display value="lebensbedrohlich oder tödlich"/>
+  </concept>
+  <concept>
+    <code value="2501"/>
+    <display value="leicht"/>
+  </concept>
+  <concept>
+    <code value="2502"/>
+    <display value="mittel"/>
+  </concept>
+  <concept>
+    <code value="2503"/>
+    <display value="schwer"/>
+  </concept>
+  <concept>
+    <code value="2504"/>
+    <display value="lebensbedrohlich oder tödlich"/>
+  </concept>
+  <concept>
+    <code value="2601"/>
+    <display value="leicht"/>
+  </concept>
+  <concept>
+    <code value="2602"/>
+    <display value="mittel"/>
+  </concept>
+  <concept>
+    <code value="2603"/>
+    <display value="schwer"/>
+  </concept>
+  <concept>
+    <code value="2604"/>
+    <display value="lebensbedrohlich oder tödlich"/>
+  </concept>
+  <concept>
+    <code value="2701"/>
+    <display value="leicht"/>
+  </concept>
+  <concept>
+    <code value="2702"/>
+    <display value="mittel"/>
+  </concept>
+  <concept>
+    <code value="2703"/>
+    <display value="schwer"/>
+  </concept>
+  <concept>
+    <code value="2704"/>
+    <display value="lebensbedrohlich oder tödlich"/>
+  </concept>
+  <concept>
+    <code value="2801"/>
+    <display value="leicht"/>
+  </concept>
+  <concept>
+    <code value="2802"/>
+    <display value="mittel"/>
+  </concept>
+  <concept>
+    <code value="2803"/>
+    <display value="schwer"/>
+  </concept>
+  <concept>
+    <code value="2804"/>
+    <display value="lebensbedrohlich oder tödlich"/>
+  </concept>
+  <concept>
+    <code value="2901"/>
+    <display value="leicht"/>
+  </concept>
+  <concept>
+    <code value="2902"/>
+    <display value="mittel"/>
+  </concept>
+  <concept>
+    <code value="2903"/>
+    <display value="schwer"/>
+  </concept>
+  <concept>
+    <code value="2904"/>
+    <display value="lebensbedrohlich oder tödlich"/>
+  </concept>
+  <concept>
+    <code value="2911"/>
+    <display value="leicht"/>
+  </concept>
+  <concept>
+    <code value="2912"/>
+    <display value="mittel"/>
+  </concept>
+  <concept>
+    <code value="2913"/>
+    <display value="schwer"/>
+  </concept>
+  <concept>
+    <code value="2914"/>
+    <display value="lebensbedrohlich oder tödlich"/>
+  </concept>
+  <concept>
+    <code value="3001"/>
+    <display value="Verbrennung/Verbrühung"/>
+  </concept>
+  <concept>
+    <code value="3002"/>
+    <display value="Inhalationstrauma/Rauchgasinhalation"/>
+  </concept>
+  <concept>
+    <code value="3003"/>
+    <display value="Elektrounfall"/>
+  </concept>
+  <concept>
+    <code value="3004"/>
+    <display value="Verätzung"/>
+  </concept>
+  <concept>
+    <code value="3005"/>
+    <display value="(Beinahe-) Ertrinken"/>
+  </concept>
+  <concept>
+    <code value="3006"/>
+    <display value="Tauchunfall"/>
+  </concept>
+  <concept>
+    <code value="3098"/>
+    <display value="Sonstige"/>
+  </concept>
+</CodeSystem>

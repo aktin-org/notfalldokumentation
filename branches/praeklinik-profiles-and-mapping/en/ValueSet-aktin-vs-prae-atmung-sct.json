@@ -1,0 +1,92 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "aktin-vs-prae-atmung-sct",
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-prae-atmung-sct</b></p><a name=\"aktin-vs-prae-atmung-sct\"> </a><a name=\"hcaktin-vs-prae-atmung-sct\"> </a><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"http://snomed.info/id/276888009\">276888009</a></td><td>Normal spontaneous respiration</td></tr><tr><td><a href=\"http://snomed.info/id/267036007\">267036007</a></td><td>Dyspnea</td></tr><tr><td><a href=\"http://snomed.info/id/3415004\">3415004</a></td><td>Cyanosis</td></tr><tr><td><a href=\"http://snomed.info/id/4386001\">4386001</a></td><td>Bronchospasm</td></tr><tr><td><a href=\"http://snomed.info/id/48409008\">48409008</a></td><td>Respiratory crackles</td></tr><tr><td><a href=\"http://snomed.info/id/70407001\">70407001</a></td><td>Stridor</td></tr><tr><td><a href=\"http://snomed.info/id/79688008\">79688008</a></td><td>Respiratory obstruction</td></tr><tr><td><a href=\"http://snomed.info/id/430546009\">430546009</a></td><td>Agonal respiration</td></tr><tr><td><a href=\"http://snomed.info/id/1023001\">1023001</a></td><td>Apnea</td></tr><tr><td><a href=\"http://snomed.info/id/40617009\">40617009</a></td><td>Artificial ventilation</td></tr><tr><td><a href=\"http://snomed.info/id/68978004\">68978004</a></td><td>Hyperventilation</td></tr><tr><td><a href=\"http://snomed.info/id/74964007\">74964007</a></td><td>Other</td></tr></table></li></ul></div>"
+  },
+  "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-prae-atmung-sct",
+  "version" : "2.0.0",
+  "name" : "AKTIN_VS_prae_atmung_sct",
+  "title" : "Klinische Befunde Atmung (SNOMED CT)",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "SNOMED-CT-Codes für Klinische Befunde Atmung in den Zielprofilen der Präklinik. Zielcodes der ConceptMap aktin-cm-prae-atmung.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "This value set includes content from SNOMED CT, which is copyright © 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement.",
+  "compose" : {
+    "include" : [{
+      "system" : "http://snomed.info/sct",
+      "concept" : [{
+        "code" : "276888009",
+        "display" : "Normal spontaneous respiration"
+      },
+      {
+        "code" : "267036007",
+        "display" : "Dyspnea"
+      },
+      {
+        "code" : "3415004",
+        "display" : "Cyanosis"
+      },
+      {
+        "code" : "4386001",
+        "display" : "Bronchospasm"
+      },
+      {
+        "code" : "48409008",
+        "display" : "Respiratory crackles"
+      },
+      {
+        "code" : "70407001",
+        "display" : "Stridor"
+      },
+      {
+        "code" : "79688008",
+        "display" : "Respiratory obstruction"
+      },
+      {
+        "code" : "430546009",
+        "display" : "Agonal respiration"
+      },
+      {
+        "code" : "1023001",
+        "display" : "Apnea"
+      },
+      {
+        "code" : "40617009",
+        "display" : "Artificial ventilation"
+      },
+      {
+        "code" : "68978004",
+        "display" : "Hyperventilation"
+      },
+      {
+        "code" : "74964007",
+        "display" : "Other"
+      }]
+    }]
+  }
+}

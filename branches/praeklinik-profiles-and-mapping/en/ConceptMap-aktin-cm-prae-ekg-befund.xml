@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-prae-ekg-befund"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-prae-ekg-befund</b></p><a name="aktin-cm-prae-ekg-befund"> </a><a name="hcaktin-cm-prae-ekg-befund"> </a><p>Mapping from <a href="ValueSet-aktin-vs-ekg-befund.html">EKG-Befund</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href="CodeSystem-aktin-cs-ekg-befund.html">EKG-Befund</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>01 (Sinusrhythmus)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>64730000 (Normal sinus rhythm)</td><td>Der Zielcode bezeichnet den normalen Sinusrhythmus, der Quellcode jeden Sinusrhythmus.</td></tr><tr><td>02 (absolute Arrhythmie)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>49436004 (Atrial fibrillation)</td><td>Die absolute Arrhythmie ist als Vorhofflimmern abgebildet.</td></tr><tr><td>03 (AV-Block II)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>195042002 (Second degree atrioventricular block)</td><td/></tr><tr><td>04 (AV-Block III)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>27885002 (Complete atrioventricular block)</td><td/></tr><tr><td>05 (schmale QRS-Tachykardie)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>6456007 (Supraventricular tachycardia)</td><td>SNOMED CT kennt keinen Code für die Schmalkomplextachykardie als EKG-Beschreibung.</td></tr><tr><td>06 (breite QRS-Tachykardie)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower" title="narrower">maps to narrower concept</a></td><td>1220643007 (Regular wide QRS complex tachycardia)</td><td>Der Zielcode deckt nur die regelmäßige Breitkomplextachykardie ab.</td></tr><tr><td>07 (Kammerflimmern)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>71908006 (Ventricular fibrillation)</td><td/></tr><tr><td>08 (pulslose elektrische Aktivität)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>234172002 (Pulseless electrical activity)</td><td/></tr><tr><td>09 (Asystolie)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>397829000 (Asystole)</td><td/></tr><tr><td>10 (Schrittmacherrhythmus)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>10370003 (Rhythm from artificial pacing)</td><td/></tr><tr><td>11 (signifikante ST-Hebungen)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>76388001 (ST segment elevation)</td><td>Die Einschränkung auf signifikante Hebungen ist im Zielcode nicht enthalten.</td></tr><tr><td>12 (Schenkelblock)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>6374002 (Bundle branch block)</td><td/></tr><tr><td>98 (Sonstige)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>74964007 (Other)</td><td/></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="CodeSystem-aktin-cs-ekg-befund.html">EKG-Befund</a> to<a href="http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (kein EKG durchgeführt)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht durchführbar/nicht beurteilbar)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-ekg-befund"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM_prae_ekg_befund"/>
+  <title value="ConceptMap Präklinik: EKG-Befund (DIVI/MIND 7.1) nach SNOMED CT"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „EKG-Befund“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <sourceUri value="http://aktin.org/fhir/ValueSet/aktin-vs-ekg-befund"/>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-ekg-befund"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="01"/>
+      <display value="Sinusrhythmus"/>
+      <target>
+        <code value="64730000"/>
+        <display value="Normal sinus rhythm"/>
+        <equivalence value="inexact"/>
+        <comment value="Der Zielcode bezeichnet den normalen Sinusrhythmus, der Quellcode jeden Sinusrhythmus."/>
+      </target>
+    </element>
+    <element>
+      <code value="02"/>
+      <display value="absolute Arrhythmie"/>
+      <target>
+        <code value="49436004"/>
+        <display value="Atrial fibrillation"/>
+        <equivalence value="inexact"/>
+        <comment value="Die absolute Arrhythmie ist als Vorhofflimmern abgebildet."/>
+      </target>
+    </element>
+    <element>
+      <code value="03"/>
+      <display value="AV-Block II"/>
+      <target>
+        <code value="195042002"/>
+        <display value="Second degree atrioventricular block"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="04"/>
+      <display value="AV-Block III"/>
+      <target>
+        <code value="27885002"/>
+        <display value="Complete atrioventricular block"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="05"/>
+      <display value="schmale QRS-Tachykardie"/>
+      <target>
+        <code value="6456007"/>
+        <display value="Supraventricular tachycardia"/>
+        <equivalence value="inexact"/>
+        <comment value="SNOMED CT kennt keinen Code für die Schmalkomplextachykardie als EKG-Beschreibung."/>
+      </target>
+    </element>
+    <element>
+      <code value="06"/>
+      <display value="breite QRS-Tachykardie"/>
+      <target>
+        <code value="1220643007"/>
+        <display value="Regular wide QRS complex tachycardia"/>
+        <equivalence value="narrower"/>
+        <comment value="Der Zielcode deckt nur die regelmäßige Breitkomplextachykardie ab."/>
+      </target>
+    </element>
+    <element>
+      <code value="07"/>
+      <display value="Kammerflimmern"/>
+      <target>
+        <code value="71908006"/>
+        <display value="Ventricular fibrillation"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="08"/>
+      <display value="pulslose elektrische Aktivität"/>
+      <target>
+        <code value="234172002"/>
+        <display value="Pulseless electrical activity"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="09"/>
+      <display value="Asystolie"/>
+      <target>
+        <code value="397829000"/>
+        <display value="Asystole"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="10"/>
+      <display value="Schrittmacherrhythmus"/>
+      <target>
+        <code value="10370003"/>
+        <display value="Rhythm from artificial pacing"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="11"/>
+      <display value="signifikante ST-Hebungen"/>
+      <target>
+        <code value="76388001"/>
+        <display value="ST segment elevation"/>
+        <equivalence value="wider"/>
+        <comment value="Die Einschränkung auf signifikante Hebungen ist im Zielcode nicht enthalten."/>
+      </target>
+    </element>
+    <element>
+      <code value="12"/>
+      <display value="Schenkelblock"/>
+      <target>
+        <code value="6374002"/>
+        <display value="Bundle branch block"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="98"/>
+      <display value="Sonstige"/>
+      <target>
+        <code value="74964007"/>
+        <display value="Other"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-ekg-befund"/>
+    <target value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+    <element>
+      <code value="-1"/>
+      <display value="kein EKG durchgeführt"/>
+      <target>
+        <code value="not-performed"/>
+        <display value="Not Performed"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="99"/>
+      <display value="nicht durchführbar/nicht beurteilbar"/>
+      <target>
+        <code value="unknown"/>
+        <display value="Unknown"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

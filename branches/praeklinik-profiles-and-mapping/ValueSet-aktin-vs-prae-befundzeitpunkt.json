@@ -1,0 +1,42 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "aktin-vs-prae-befundzeitpunkt",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-prae-befundzeitpunkt</b></p><a name=\"aktin-vs-prae-befundzeitpunkt\"> </a><a name=\"hcaktin-vs-prae-befundzeitpunkt\"> </a><ul><li>Include all codes defined in <a href=\"CodeSystem-aktin-cs-prae-befundzeitpunkt.html\"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt</code></a><span title=\"Version is not explicitly stated, which means it is fixed to the version provided in this specification\"> version &#x1F4E6;2.0.0</span></li></ul></div>"
+  },
+  "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-prae-befundzeitpunkt",
+  "version" : "2.0.0",
+  "name" : "AKTIN_VS_prae_befundzeitpunkt",
+  "title" : "Befundzeitpunkt Präklinik",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Erstbefund oder Abschlussbefund bei Übergabe",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+    }]
+  }
+}

@@ -1,0 +1,4336 @@
+# Medikamente und Infusionen (DIVI/MIND 7.1) nach Wirkstoff (SNOMED CT) - AKTIN Notfalldokumentation v2.0.0
+
+## ConceptMap: Medikamente und Infusionen (DIVI/MIND 7.1) nach Wirkstoff (SNOMED CT) 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "ConceptMap",
+  "id" : "aktin-cm-medikamente-wirkstoff",
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff",
+  "identifier" : {
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.9.22.1"
+  },
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM_medikamente_wirkstoff",
+  "title" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach Wirkstoff (SNOMED CT)",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Ordnet die Codes der Wertelisten „Medikamente“ und „Infusionen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), dem Wirkstoff oder der Stoffklasse in SNOMED CT zu. Ziel ist Medication.code beziehungsweise medicationCodeableConcept. Die Codes der Spezifikation verbinden Wirkstoff und Applikationsweg, der Applikationsweg steht in der ConceptMap aktin-cm-medikamente-applikationsweg. Grundlage ist die ConceptMap MindMedikamentengabe2SnomedAtc von Till Koch (Repository till-ko/de-ems, Stand 30.10.2026), hier in zwei ConceptMaps aufgeteilt, an die Codes des Datensatzes 7.1.2 angepasst und geprüft.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "group" : [{
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente",
+    "target" : "http://snomed.info/sct",
+    "element" : [{
+      "code" : "1001iv",
+      "display" : "Fentanyl i.v.",
+      "target" : [{
+        "code" : "373492002",
+        "display" : "Fentanyl",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1001io",
+      "display" : "Fentanyl i.o.",
+      "target" : [{
+        "code" : "373492002",
+        "display" : "Fentanyl",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1001im",
+      "display" : "Fentanyl i.m.",
+      "target" : [{
+        "code" : "373492002",
+        "display" : "Fentanyl",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1001sc",
+      "display" : "Fentanyl s.c.",
+      "target" : [{
+        "code" : "373492002",
+        "display" : "Fentanyl",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1001nl",
+      "display" : "Fentanyl nasal",
+      "target" : [{
+        "code" : "373492002",
+        "display" : "Fentanyl",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1001sl",
+      "display" : "Fentanyl sublingual/bukkal",
+      "target" : [{
+        "code" : "373492002",
+        "display" : "Fentanyl",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1001td",
+      "display" : "Fentanyl transdermal",
+      "target" : [{
+        "code" : "373492002",
+        "display" : "Fentanyl",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1002iv",
+      "display" : "Morphin i.v.",
+      "target" : [{
+        "code" : "373529000",
+        "display" : "Morphine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1002io",
+      "display" : "Morphin i.o.",
+      "target" : [{
+        "code" : "373529000",
+        "display" : "Morphine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1002im",
+      "display" : "Morphin i.m.",
+      "target" : [{
+        "code" : "373529000",
+        "display" : "Morphine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1002sc",
+      "display" : "Morphin s.c.",
+      "target" : [{
+        "code" : "373529000",
+        "display" : "Morphine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1002nl",
+      "display" : "Morphin nasal",
+      "target" : [{
+        "code" : "373529000",
+        "display" : "Morphine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1002po",
+      "display" : "Morphin oral",
+      "target" : [{
+        "code" : "373529000",
+        "display" : "Morphine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1002td",
+      "display" : "Morphin transdermal",
+      "target" : [{
+        "code" : "373529000",
+        "display" : "Morphine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1003iv",
+      "display" : "Piritramid i.v.",
+      "target" : [{
+        "code" : "707837002",
+        "display" : "Piritramide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1003io",
+      "display" : "Piritramid i.o.",
+      "target" : [{
+        "code" : "707837002",
+        "display" : "Piritramide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1003im",
+      "display" : "Piritramid i.m.",
+      "target" : [{
+        "code" : "707837002",
+        "display" : "Piritramide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1003sc",
+      "display" : "Piritramid s.c.",
+      "target" : [{
+        "code" : "707837002",
+        "display" : "Piritramide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1004iv",
+      "display" : "Sufentanil i.v.",
+      "target" : [{
+        "code" : "49998007",
+        "display" : "Sufentanil",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1004io",
+      "display" : "Sufentanil i.o.",
+      "target" : [{
+        "code" : "49998007",
+        "display" : "Sufentanil",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1004nl",
+      "display" : "Sufentanil nasal",
+      "target" : [{
+        "code" : "49998007",
+        "display" : "Sufentanil",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1004sl",
+      "display" : "Sufentanil sublingual/bukkal",
+      "target" : [{
+        "code" : "49998007",
+        "display" : "Sufentanil",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1005iv",
+      "display" : "anderes Opioid i.v.",
+      "target" : [{
+        "code" : "404642006",
+        "display" : "Opioid receptor agonist",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen allgemeinen Stoffbegriff „Opioid“; Zuordnung zum Opioid-Rezeptor-Agonisten als näherungsweise Klassenabbildung."
+      }]
+    },
+    {
+      "code" : "1005io",
+      "display" : "anderes Opioid i.o.",
+      "target" : [{
+        "code" : "404642006",
+        "display" : "Opioid receptor agonist",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen allgemeinen Stoffbegriff „Opioid“; Zuordnung zum Opioid-Rezeptor-Agonisten als näherungsweise Klassenabbildung."
+      }]
+    },
+    {
+      "code" : "1005im",
+      "display" : "anderes Opioid i.m.",
+      "target" : [{
+        "code" : "404642006",
+        "display" : "Opioid receptor agonist",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen allgemeinen Stoffbegriff „Opioid“; Zuordnung zum Opioid-Rezeptor-Agonisten als näherungsweise Klassenabbildung."
+      }]
+    },
+    {
+      "code" : "1005sc",
+      "display" : "anderes Opioid s.c.",
+      "target" : [{
+        "code" : "404642006",
+        "display" : "Opioid receptor agonist",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen allgemeinen Stoffbegriff „Opioid“; Zuordnung zum Opioid-Rezeptor-Agonisten als näherungsweise Klassenabbildung."
+      }]
+    },
+    {
+      "code" : "1005nl",
+      "display" : "anderes Opioid nasal",
+      "target" : [{
+        "code" : "404642006",
+        "display" : "Opioid receptor agonist",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen allgemeinen Stoffbegriff „Opioid“; Zuordnung zum Opioid-Rezeptor-Agonisten als näherungsweise Klassenabbildung."
+      }]
+    },
+    {
+      "code" : "1005po",
+      "display" : "anderes Opioid oral",
+      "target" : [{
+        "code" : "404642006",
+        "display" : "Opioid receptor agonist",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen allgemeinen Stoffbegriff „Opioid“; Zuordnung zum Opioid-Rezeptor-Agonisten als näherungsweise Klassenabbildung."
+      }]
+    },
+    {
+      "code" : "1005sl",
+      "display" : "anderes Opioid sublingual/bukkal",
+      "target" : [{
+        "code" : "404642006",
+        "display" : "Opioid receptor agonist",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen allgemeinen Stoffbegriff „Opioid“; Zuordnung zum Opioid-Rezeptor-Agonisten als näherungsweise Klassenabbildung."
+      }]
+    },
+    {
+      "code" : "1005rl",
+      "display" : "anderes Opioid rektal",
+      "target" : [{
+        "code" : "404642006",
+        "display" : "Opioid receptor agonist",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen allgemeinen Stoffbegriff „Opioid“; Zuordnung zum Opioid-Rezeptor-Agonisten als näherungsweise Klassenabbildung."
+      }]
+    },
+    {
+      "code" : "1005td",
+      "display" : "anderes Opioid transdermal",
+      "target" : [{
+        "code" : "404642006",
+        "display" : "Opioid receptor agonist",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen allgemeinen Stoffbegriff „Opioid“; Zuordnung zum Opioid-Rezeptor-Agonisten als näherungsweise Klassenabbildung."
+      }]
+    },
+    {
+      "code" : "1006iv",
+      "display" : "Metamizol i.v.",
+      "target" : [{
+        "code" : "780831000",
+        "display" : "Metamizole",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1006io",
+      "display" : "Metamizol i.o.",
+      "target" : [{
+        "code" : "780831000",
+        "display" : "Metamizole",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1006po",
+      "display" : "Metamizol oral",
+      "target" : [{
+        "code" : "780831000",
+        "display" : "Metamizole",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1007iv",
+      "display" : "Paracetamol i.v.",
+      "target" : [{
+        "code" : "387517004",
+        "display" : "Acetaminophen",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1007io",
+      "display" : "Paracetamol i.o.",
+      "target" : [{
+        "code" : "387517004",
+        "display" : "Acetaminophen",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1007po",
+      "display" : "Paracetamol oral",
+      "target" : [{
+        "code" : "387517004",
+        "display" : "Acetaminophen",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1007rl",
+      "display" : "Paracetamol rektal",
+      "target" : [{
+        "code" : "387517004",
+        "display" : "Acetaminophen",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1008iv",
+      "display" : "Oxycodon i.v.",
+      "target" : [{
+        "code" : "55452001",
+        "display" : "Oxycodone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1008io",
+      "display" : "Oxycodon i.o.",
+      "target" : [{
+        "code" : "55452001",
+        "display" : "Oxycodone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1008sc",
+      "display" : "Oxycodon s.c.",
+      "target" : [{
+        "code" : "55452001",
+        "display" : "Oxycodone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1008po",
+      "display" : "Oxycodon oral",
+      "target" : [{
+        "code" : "55452001",
+        "display" : "Oxycodone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1008sl",
+      "display" : "Oxycodon sublingual/bukkal",
+      "target" : [{
+        "code" : "55452001",
+        "display" : "Oxycodone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1009iv",
+      "display" : "Ketamin/Esketamin i.v.",
+      "target" : [{
+        "code" : "373464007",
+        "display" : "Ketamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1009io",
+      "display" : "Ketamin/Esketamin i.o.",
+      "target" : [{
+        "code" : "373464007",
+        "display" : "Ketamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1009im",
+      "display" : "Ketamin/Esketamin i.m.",
+      "target" : [{
+        "code" : "373464007",
+        "display" : "Ketamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1009sc",
+      "display" : "Ketamin/Esketamin s.c.",
+      "target" : [{
+        "code" : "373464007",
+        "display" : "Ketamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1009nl",
+      "display" : "Ketamin/Esketamin nasal",
+      "target" : [{
+        "code" : "373464007",
+        "display" : "Ketamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1009ih",
+      "display" : "Ketamin/Esketamin inhalativ",
+      "target" : [{
+        "code" : "373464007",
+        "display" : "Ketamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1009rl",
+      "display" : "Ketamin/Esketamin rektal",
+      "target" : [{
+        "code" : "373464007",
+        "display" : "Ketamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1010iv",
+      "display" : "NSAID (z.B. Ibuprofen, Diclofenac) i.v.",
+      "target" : [{
+        "code" : "372665008",
+        "display" : "Non-steroidal anti-inflammatory agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1010io",
+      "display" : "NSAID (z.B. Ibuprofen, Diclofenac) i.o.",
+      "target" : [{
+        "code" : "372665008",
+        "display" : "Non-steroidal anti-inflammatory agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1010po",
+      "display" : "NSAID (z.B. Ibuprofen, Diclofenac) oral",
+      "target" : [{
+        "code" : "372665008",
+        "display" : "Non-steroidal anti-inflammatory agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1010rl",
+      "display" : "NSAID (z.B. Ibuprofen, Diclofenac) rektal",
+      "target" : [{
+        "code" : "372665008",
+        "display" : "Non-steroidal anti-inflammatory agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1011sc",
+      "display" : "Lokalanästhetikum (z.B. Lidocain) s.c.",
+      "target" : [{
+        "code" : "373477003",
+        "display" : "Local anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1011td",
+      "display" : "Lokalanästhetikum (z.B. Lidocain) transdermal",
+      "target" : [{
+        "code" : "373477003",
+        "display" : "Local anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1097xx",
+      "display" : "vorbehandelt mit Analgetika (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "373265006",
+        "display" : "Analgesic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1098iv",
+      "display" : "sonstiges Analgetikum i.v.",
+      "target" : [{
+        "code" : "373265006",
+        "display" : "Analgesic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1098io",
+      "display" : "sonstiges Analgetikum i.o.",
+      "target" : [{
+        "code" : "373265006",
+        "display" : "Analgesic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1098im",
+      "display" : "sonstiges Analgetikum i.m.",
+      "target" : [{
+        "code" : "373265006",
+        "display" : "Analgesic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1098sc",
+      "display" : "sonstiges Analgetikum s.c.",
+      "target" : [{
+        "code" : "373265006",
+        "display" : "Analgesic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1098nl",
+      "display" : "sonstiges Analgetikum nasal",
+      "target" : [{
+        "code" : "373265006",
+        "display" : "Analgesic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1098ih",
+      "display" : "sonstiges Analgetikum inhalativ",
+      "target" : [{
+        "code" : "373265006",
+        "display" : "Analgesic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1098po",
+      "display" : "sonstiges Analgetikum oral",
+      "target" : [{
+        "code" : "373265006",
+        "display" : "Analgesic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1098sl",
+      "display" : "sonstiges Analgetikum sublingual/bukkal",
+      "target" : [{
+        "code" : "373265006",
+        "display" : "Analgesic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1098rl",
+      "display" : "sonstiges Analgetikum rektal",
+      "target" : [{
+        "code" : "373265006",
+        "display" : "Analgesic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1098td",
+      "display" : "sonstiges Analgetikum transdermal",
+      "target" : [{
+        "code" : "373265006",
+        "display" : "Analgesic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1101iv",
+      "display" : "Betablocker i.v.",
+      "target" : [{
+        "code" : "373254001",
+        "display" : "Beta adrenergic receptor antagonist",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1101io",
+      "display" : "Betablocker i.o.",
+      "target" : [{
+        "code" : "373254001",
+        "display" : "Beta adrenergic receptor antagonist",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1101po",
+      "display" : "Betablocker oral",
+      "target" : [{
+        "code" : "373254001",
+        "display" : "Beta adrenergic receptor antagonist",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1102iv",
+      "display" : "Amiodaron i.v.",
+      "target" : [{
+        "code" : "372821002",
+        "display" : "Amiodarone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1102io",
+      "display" : "Amiodaron i.o.",
+      "target" : [{
+        "code" : "372821002",
+        "display" : "Amiodarone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1102po",
+      "display" : "Amiodaron oral",
+      "target" : [{
+        "code" : "372821002",
+        "display" : "Amiodarone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1103iv",
+      "display" : "Adenosin i.v.",
+      "target" : [{
+        "code" : "35431001",
+        "display" : "Adenosine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1103io",
+      "display" : "Adenosin i.o.",
+      "target" : [{
+        "code" : "35431001",
+        "display" : "Adenosine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1104iv",
+      "display" : "Atropin i.v.",
+      "target" : [{
+        "code" : "372832002",
+        "display" : "Atropine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1104io",
+      "display" : "Atropin i.o.",
+      "target" : [{
+        "code" : "372832002",
+        "display" : "Atropine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1105iv",
+      "display" : "Verapamil i.v.",
+      "target" : [{
+        "code" : "372754009",
+        "display" : "Verapamil",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1105io",
+      "display" : "Verapamil i.o.",
+      "target" : [{
+        "code" : "372754009",
+        "display" : "Verapamil",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1105po",
+      "display" : "Verapamil oral",
+      "target" : [{
+        "code" : "372754009",
+        "display" : "Verapamil",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1106iv",
+      "display" : "Ajmalin i.v.",
+      "target" : [{
+        "code" : "1156230005",
+        "display" : "Ajmaline",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1106io",
+      "display" : "Ajmalin i.o.",
+      "target" : [{
+        "code" : "1156230005",
+        "display" : "Ajmaline",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1107iv",
+      "display" : "Digitalisglykosid i.v.",
+      "target" : [{
+        "code" : "86922003",
+        "display" : "Plant cardiac glycoside",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für pflanzliche Herzglykoside."
+      }]
+    },
+    {
+      "code" : "1107io",
+      "display" : "Digitalisglykosid i.o.",
+      "target" : [{
+        "code" : "86922003",
+        "display" : "Plant cardiac glycoside",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für pflanzliche Herzglykoside."
+      }]
+    },
+    {
+      "code" : "1108iv",
+      "display" : "Lidocain i.v.",
+      "target" : [{
+        "code" : "387480006",
+        "display" : "Lidocaine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1108io",
+      "display" : "Lidocain i.o.",
+      "target" : [{
+        "code" : "387480006",
+        "display" : "Lidocaine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1197xx",
+      "display" : "vorbehandelt mit Antiarrhythmika (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "372813008",
+        "display" : "Antiarrhythmic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1198iv",
+      "display" : "sonstiges Antiarrhythmikum i.v.",
+      "target" : [{
+        "code" : "372813008",
+        "display" : "Antiarrhythmic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1198io",
+      "display" : "sonstiges Antiarrhythmikum i.o.",
+      "target" : [{
+        "code" : "372813008",
+        "display" : "Antiarrhythmic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1198im",
+      "display" : "sonstiges Antiarrhythmikum i.m.",
+      "target" : [{
+        "code" : "372813008",
+        "display" : "Antiarrhythmic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1198sc",
+      "display" : "sonstiges Antiarrhythmikum s.c.",
+      "target" : [{
+        "code" : "372813008",
+        "display" : "Antiarrhythmic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1198nl",
+      "display" : "sonstiges Antiarrhythmikum nasal",
+      "target" : [{
+        "code" : "372813008",
+        "display" : "Antiarrhythmic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1198ih",
+      "display" : "sonstiges Antiarrhythmikum inhalativ",
+      "target" : [{
+        "code" : "372813008",
+        "display" : "Antiarrhythmic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1198po",
+      "display" : "sonstiges Antiarrhythmikum oral",
+      "target" : [{
+        "code" : "372813008",
+        "display" : "Antiarrhythmic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1198sl",
+      "display" : "sonstiges Antiarrhythmikum sublingual/bukkal",
+      "target" : [{
+        "code" : "372813008",
+        "display" : "Antiarrhythmic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1198rl",
+      "display" : "sonstiges Antiarrhythmikum rektal",
+      "target" : [{
+        "code" : "372813008",
+        "display" : "Antiarrhythmic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1198td",
+      "display" : "sonstiges Antiarrhythmikum transdermal",
+      "target" : [{
+        "code" : "372813008",
+        "display" : "Antiarrhythmic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1201iv",
+      "display" : "Flumazenil i.v.",
+      "target" : [{
+        "code" : "387575000",
+        "display" : "Flumazenil",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1201io",
+      "display" : "Flumazenil i.o.",
+      "target" : [{
+        "code" : "387575000",
+        "display" : "Flumazenil",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1201nl",
+      "display" : "Flumazenil nasal",
+      "target" : [{
+        "code" : "387575000",
+        "display" : "Flumazenil",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1202po",
+      "display" : "Carbo medicinalis (Kohle) oral",
+      "target" : [{
+        "code" : "32519007",
+        "display" : "Activated charcoal",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1203iv",
+      "display" : "Naloxon i.v.",
+      "target" : [{
+        "code" : "372890007",
+        "display" : "Naloxone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1203io",
+      "display" : "Naloxon i.o.",
+      "target" : [{
+        "code" : "372890007",
+        "display" : "Naloxone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1203im",
+      "display" : "Naloxon i.m.",
+      "target" : [{
+        "code" : "372890007",
+        "display" : "Naloxone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1203sc",
+      "display" : "Naloxon s.c.",
+      "target" : [{
+        "code" : "372890007",
+        "display" : "Naloxone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1203nl",
+      "display" : "Naloxon nasal",
+      "target" : [{
+        "code" : "372890007",
+        "display" : "Naloxone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1204iv",
+      "display" : "Physostigmin i.v.",
+      "target" : [{
+        "code" : "373347005",
+        "display" : "Physostigmine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1204io",
+      "display" : "Physostigmin i.o.",
+      "target" : [{
+        "code" : "373347005",
+        "display" : "Physostigmine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1205iv",
+      "display" : "Atropin (als Antidot) i.v.",
+      "target" : [{
+        "code" : "372832002",
+        "display" : "Atropine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1205io",
+      "display" : "Atropin (als Antidot) i.o.",
+      "target" : [{
+        "code" : "372832002",
+        "display" : "Atropine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1206iv",
+      "display" : "Obidoxim i.v.",
+      "target" : [{
+        "code" : "1156241007",
+        "display" : "Obidoxime",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1206io",
+      "display" : "Obidoxim i.o.",
+      "target" : [{
+        "code" : "1156241007",
+        "display" : "Obidoxime",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1207iv",
+      "display" : "Hydroxocobalamin i.v.",
+      "target" : [{
+        "code" : "1217428002",
+        "display" : "Hydroxocobalamin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1207io",
+      "display" : "Hydroxocobalamin i.o.",
+      "target" : [{
+        "code" : "1217428002",
+        "display" : "Hydroxocobalamin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1208iv",
+      "display" : "Natriumthiosulfat i.v.",
+      "target" : [{
+        "code" : "387209006",
+        "display" : "Sodium thiosulfate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1208io",
+      "display" : "Natriumthiosulfat i.o.",
+      "target" : [{
+        "code" : "387209006",
+        "display" : "Sodium thiosulfate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1209iv",
+      "display" : "4-Dimethylaminophenol (4-DMAP) i.v.",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider",
+        "comment" : "Für 4-DMAP existiert kein eigener SNOMED-CT-Begriff; Zuordnung zum Oberbegriff Antidot."
+      }]
+    },
+    {
+      "code" : "1209io",
+      "display" : "4-Dimethylaminophenol (4-DMAP) i.o.",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider",
+        "comment" : "Für 4-DMAP existiert kein eigener SNOMED-CT-Begriff; Zuordnung zum Oberbegriff Antidot."
+      }]
+    },
+    {
+      "code" : "1210iv",
+      "display" : "Toloniumchlorid (Toluidinblau) i.v.",
+      "target" : [{
+        "code" : "29522004",
+        "display" : "Tolonium chloride",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1210io",
+      "display" : "Toloniumchlorid (Toluidinblau) i.o.",
+      "target" : [{
+        "code" : "29522004",
+        "display" : "Tolonium chloride",
+        "equivalence" : "wider",
+        "comment" : "Aus den übrigen Codes desselben Wirkstoffs abgeleitet."
+      }]
+    },
+    {
+      "code" : "1211iv",
+      "display" : "Methylthioniniumchlorid (Methylenblau) i.v.",
+      "target" : [{
+        "code" : "6725000",
+        "display" : "Methylene blue",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1211io",
+      "display" : "Methylthioniniumchlorid (Methylenblau) i.o.",
+      "target" : [{
+        "code" : "6725000",
+        "display" : "Methylene blue",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1297xx",
+      "display" : "vorbehandelt mit Antidota (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1298iv",
+      "display" : "sonstiges Antidot i.v.",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1298io",
+      "display" : "sonstiges Antidot i.o.",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1298im",
+      "display" : "sonstiges Antidot i.m.",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1298sc",
+      "display" : "sonstiges Antidot s.c.",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1298nl",
+      "display" : "sonstiges Antidot nasal",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1298ih",
+      "display" : "sonstiges Antidot inhalativ",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1298po",
+      "display" : "sonstiges Antidot oral",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1298sl",
+      "display" : "sonstiges Antidot sublingual/bukkal",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1298rl",
+      "display" : "sonstiges Antidot rektal",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1298td",
+      "display" : "sonstiges Antidot transdermal",
+      "target" : [{
+        "code" : "372892004",
+        "display" : "Antidote",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1301iv",
+      "display" : "Dimenhydrinat i.v.",
+      "target" : [{
+        "code" : "387469006",
+        "display" : "Dimenhydrinate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1301io",
+      "display" : "Dimenhydrinat i.o.",
+      "target" : [{
+        "code" : "387469006",
+        "display" : "Dimenhydrinate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1301po",
+      "display" : "Dimenhydrinat oral",
+      "target" : [{
+        "code" : "387469006",
+        "display" : "Dimenhydrinate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1301rl",
+      "display" : "Dimenhydrinat rektal",
+      "target" : [{
+        "code" : "387469006",
+        "display" : "Dimenhydrinate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1302iv",
+      "display" : "Metoclopramid i.v.",
+      "target" : [{
+        "code" : "372776000",
+        "display" : "Metoclopramide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1302io",
+      "display" : "Metoclopramid i.o.",
+      "target" : [{
+        "code" : "372776000",
+        "display" : "Metoclopramide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1302po",
+      "display" : "Metoclopramid oral",
+      "target" : [{
+        "code" : "372776000",
+        "display" : "Metoclopramide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1303iv",
+      "display" : "5HT3 Antagonist (z. B. Ondansetron) i.v.",
+      "target" : [{
+        "code" : "372487007",
+        "display" : "Ondansetron",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1303io",
+      "display" : "5HT3 Antagonist (z. B. Ondansetron) i.o.",
+      "target" : [{
+        "code" : "372487007",
+        "display" : "Ondansetron",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1303po",
+      "display" : "5HT3 Antagonist (z. B. Ondansetron) oral",
+      "target" : [{
+        "code" : "372487007",
+        "display" : "Ondansetron",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1303rl",
+      "display" : "5HT3 Antagonist (z. B. Ondansetron) rektal",
+      "target" : [{
+        "code" : "372487007",
+        "display" : "Ondansetron",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1397xx",
+      "display" : "vorbehandelt mit Antiemetika (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "773875006",
+        "display" : "Antiemetic therapeutic role",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen Stoffbegriff „Antiemetikum“; Zuordnung zur therapeutischen Rolle."
+      }]
+    },
+    {
+      "code" : "1398iv",
+      "display" : "sonstiges Antiemetikum i.v.",
+      "target" : [{
+        "code" : "773875006",
+        "display" : "Antiemetic therapeutic role",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen Stoffbegriff „Antiemetikum“; Zuordnung zur therapeutischen Rolle."
+      }]
+    },
+    {
+      "code" : "1398io",
+      "display" : "sonstiges Antiemetikum i.o.",
+      "target" : [{
+        "code" : "773875006",
+        "display" : "Antiemetic therapeutic role",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen Stoffbegriff „Antiemetikum“; Zuordnung zur therapeutischen Rolle."
+      }]
+    },
+    {
+      "code" : "1398im",
+      "display" : "sonstiges Antiemetikum i.m.",
+      "target" : [{
+        "code" : "773875006",
+        "display" : "Antiemetic therapeutic role",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen Stoffbegriff „Antiemetikum“; Zuordnung zur therapeutischen Rolle."
+      }]
+    },
+    {
+      "code" : "1398sc",
+      "display" : "sonstiges Antiemetikum s.c.",
+      "target" : [{
+        "code" : "773875006",
+        "display" : "Antiemetic therapeutic role",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen Stoffbegriff „Antiemetikum“; Zuordnung zur therapeutischen Rolle."
+      }]
+    },
+    {
+      "code" : "1398nl",
+      "display" : "sonstiges Antiemetikum nasal",
+      "target" : [{
+        "code" : "773875006",
+        "display" : "Antiemetic therapeutic role",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen Stoffbegriff „Antiemetikum“; Zuordnung zur therapeutischen Rolle."
+      }]
+    },
+    {
+      "code" : "1398ih",
+      "display" : "sonstiges Antiemetikum inhalativ",
+      "target" : [{
+        "code" : "773875006",
+        "display" : "Antiemetic therapeutic role",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen Stoffbegriff „Antiemetikum“; Zuordnung zur therapeutischen Rolle."
+      }]
+    },
+    {
+      "code" : "1398po",
+      "display" : "sonstiges Antiemetikum oral",
+      "target" : [{
+        "code" : "773875006",
+        "display" : "Antiemetic therapeutic role",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen Stoffbegriff „Antiemetikum“; Zuordnung zur therapeutischen Rolle."
+      }]
+    },
+    {
+      "code" : "1398sl",
+      "display" : "sonstiges Antiemetikum sublingual/bukkal",
+      "target" : [{
+        "code" : "773875006",
+        "display" : "Antiemetic therapeutic role",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen Stoffbegriff „Antiemetikum“; Zuordnung zur therapeutischen Rolle."
+      }]
+    },
+    {
+      "code" : "1398rl",
+      "display" : "sonstiges Antiemetikum rektal",
+      "target" : [{
+        "code" : "773875006",
+        "display" : "Antiemetic therapeutic role",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen Stoffbegriff „Antiemetikum“; Zuordnung zur therapeutischen Rolle."
+      }]
+    },
+    {
+      "code" : "1398td",
+      "display" : "sonstiges Antiemetikum transdermal",
+      "target" : [{
+        "code" : "773875006",
+        "display" : "Antiemetic therapeutic role",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen Stoffbegriff „Antiemetikum“; Zuordnung zur therapeutischen Rolle."
+      }]
+    },
+    {
+      "code" : "1401iv",
+      "display" : "Clonazepam i.v.",
+      "target" : [{
+        "code" : "387383007",
+        "display" : "Clonazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1401io",
+      "display" : "Clonazepam i.o.",
+      "target" : [{
+        "code" : "387383007",
+        "display" : "Clonazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1402iv",
+      "display" : "Diazepam i.v.",
+      "target" : [{
+        "code" : "387264003",
+        "display" : "Diazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1402io",
+      "display" : "Diazepam i.o.",
+      "target" : [{
+        "code" : "387264003",
+        "display" : "Diazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1402im",
+      "display" : "Diazepam i.m.",
+      "target" : [{
+        "code" : "387264003",
+        "display" : "Diazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1402sc",
+      "display" : "Diazepam s.c.",
+      "target" : [{
+        "code" : "387264003",
+        "display" : "Diazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1402po",
+      "display" : "Diazepam oral",
+      "target" : [{
+        "code" : "387264003",
+        "display" : "Diazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1402sl",
+      "display" : "Diazepam sublingual/bukkal",
+      "target" : [{
+        "code" : "387264003",
+        "display" : "Diazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1402nl",
+      "display" : "Diazepam nasal",
+      "target" : [{
+        "code" : "387264003",
+        "display" : "Diazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1402rl",
+      "display" : "Diazepam rektal",
+      "target" : [{
+        "code" : "387264003",
+        "display" : "Diazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1403iv",
+      "display" : "Lorazepam i.v.",
+      "target" : [{
+        "code" : "387106007",
+        "display" : "Lorazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1403io",
+      "display" : "Lorazepam i.o.",
+      "target" : [{
+        "code" : "387106007",
+        "display" : "Lorazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1403im",
+      "display" : "Lorazepam i.m.",
+      "target" : [{
+        "code" : "387106007",
+        "display" : "Lorazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1403sc",
+      "display" : "Lorazepam s.c.",
+      "target" : [{
+        "code" : "387106007",
+        "display" : "Lorazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1403po",
+      "display" : "Lorazepam oral",
+      "target" : [{
+        "code" : "387106007",
+        "display" : "Lorazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1403sl",
+      "display" : "Lorazepam sublingual/bukkal",
+      "target" : [{
+        "code" : "387106007",
+        "display" : "Lorazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1403nl",
+      "display" : "Lorazepam nasal",
+      "target" : [{
+        "code" : "387106007",
+        "display" : "Lorazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1403rl",
+      "display" : "Lorazepam rektal",
+      "target" : [{
+        "code" : "387106007",
+        "display" : "Lorazepam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1404iv",
+      "display" : "Midazolam i.v.",
+      "target" : [{
+        "code" : "373476007",
+        "display" : "Midazolam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1404io",
+      "display" : "Midazolam i.o.",
+      "target" : [{
+        "code" : "373476007",
+        "display" : "Midazolam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1404im",
+      "display" : "Midazolam i.m.",
+      "target" : [{
+        "code" : "373476007",
+        "display" : "Midazolam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1404sc",
+      "display" : "Midazolam s.c.",
+      "target" : [{
+        "code" : "373476007",
+        "display" : "Midazolam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1404po",
+      "display" : "Midazolam oral",
+      "target" : [{
+        "code" : "373476007",
+        "display" : "Midazolam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1404sl",
+      "display" : "Midazolam sublingual/bukkal",
+      "target" : [{
+        "code" : "373476007",
+        "display" : "Midazolam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1404nl",
+      "display" : "Midazolam nasal",
+      "target" : [{
+        "code" : "373476007",
+        "display" : "Midazolam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1404rl",
+      "display" : "Midazolam rektal",
+      "target" : [{
+        "code" : "373476007",
+        "display" : "Midazolam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1405iv",
+      "display" : "Phenytoin i.v.",
+      "target" : [{
+        "code" : "387220006",
+        "display" : "Phenytoin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1405io",
+      "display" : "Phenytoin i.o.",
+      "target" : [{
+        "code" : "387220006",
+        "display" : "Phenytoin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1406iv",
+      "display" : "Levetiracetam i.v.",
+      "target" : [{
+        "code" : "387000003",
+        "display" : "Levetiracetam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1406io",
+      "display" : "Levetiracetam i.o.",
+      "target" : [{
+        "code" : "387000003",
+        "display" : "Levetiracetam",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1497xx",
+      "display" : "vorbehandelt mit Sedativa/Antiepileptika (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "372614000",
+        "display" : "Sedative",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1498iv",
+      "display" : "sonstiges Sedativum/Antiepileptikum i.v.",
+      "target" : [{
+        "code" : "255632006",
+        "display" : "Anticonvulsant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1498io",
+      "display" : "sonstiges Sedativum/Antiepileptikum i.o.",
+      "target" : [{
+        "code" : "255632006",
+        "display" : "Anticonvulsant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1498im",
+      "display" : "sonstiges Sedativum/Antiepileptikum i.m.",
+      "target" : [{
+        "code" : "255632006",
+        "display" : "Anticonvulsant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1498sc",
+      "display" : "sonstiges Sedativum/Antiepileptikum s.c.",
+      "target" : [{
+        "code" : "255632006",
+        "display" : "Anticonvulsant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1498nl",
+      "display" : "sonstiges Sedativum/Antiepileptikum nasal",
+      "target" : [{
+        "code" : "255632006",
+        "display" : "Anticonvulsant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1498ih",
+      "display" : "sonstiges Sedativum/Antiepileptikum inhalativ",
+      "target" : [{
+        "code" : "255632006",
+        "display" : "Anticonvulsant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1498po",
+      "display" : "sonstiges Sedativum/Antiepileptikum oral",
+      "target" : [{
+        "code" : "255632006",
+        "display" : "Anticonvulsant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1498sl",
+      "display" : "sonstiges Sedativum/Antiepileptikum sublingual/bukkal",
+      "target" : [{
+        "code" : "255632006",
+        "display" : "Anticonvulsant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1498rl",
+      "display" : "sonstiges Sedativum/Antiepileptikum rektal",
+      "target" : [{
+        "code" : "255632006",
+        "display" : "Anticonvulsant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1498td",
+      "display" : "sonstiges Sedativum/Antiepileptikum transdermal",
+      "target" : [{
+        "code" : "255632006",
+        "display" : "Anticonvulsant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1501iv",
+      "display" : "Urapidil i.v.",
+      "target" : [{
+        "code" : "698807007",
+        "display" : "Urapidil",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1501io",
+      "display" : "Urapidil i.o.",
+      "target" : [{
+        "code" : "698807007",
+        "display" : "Urapidil",
+        "equivalence" : "wider",
+        "comment" : "Aus den übrigen Codes desselben Wirkstoffs abgeleitet."
+      }]
+    },
+    {
+      "code" : "1502iv",
+      "display" : "Glyceroltrinitrat i.v.",
+      "target" : [{
+        "code" : "387404004",
+        "display" : "Nitroglycerin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1502io",
+      "display" : "Glyceroltrinitrat i.o.",
+      "target" : [{
+        "code" : "387404004",
+        "display" : "Nitroglycerin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1502sl",
+      "display" : "Glyceroltrinitrat sublingual/bukkal",
+      "target" : [{
+        "code" : "387404004",
+        "display" : "Nitroglycerin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1503iv",
+      "display" : "Clonidin i.v.",
+      "target" : [{
+        "code" : "372805007",
+        "display" : "Clonidine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1503io",
+      "display" : "Clonidin i.o.",
+      "target" : [{
+        "code" : "372805007",
+        "display" : "Clonidine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1503po",
+      "display" : "Clonidin oral",
+      "target" : [{
+        "code" : "372805007",
+        "display" : "Clonidine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1597xx",
+      "display" : "vorbehandelt mit Antihypertensiva/Vasodilatantien (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "372586001",
+        "display" : "Hypotensive agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1598iv",
+      "display" : "sonstiges Antihypertensivum/Vasodilatans i.v.",
+      "target" : [{
+        "code" : "372787008",
+        "display" : "Vasodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1598io",
+      "display" : "sonstiges Antihypertensivum/Vasodilatans i.o.",
+      "target" : [{
+        "code" : "372787008",
+        "display" : "Vasodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1598im",
+      "display" : "sonstiges Antihypertensivum/Vasodilatans i.m.",
+      "target" : [{
+        "code" : "372787008",
+        "display" : "Vasodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1598sc",
+      "display" : "sonstiges Antihypertensivum/Vasodilatans s.c.",
+      "target" : [{
+        "code" : "372787008",
+        "display" : "Vasodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1598nl",
+      "display" : "sonstiges Antihypertensivum/Vasodilatans nasal",
+      "target" : [{
+        "code" : "372787008",
+        "display" : "Vasodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1598ih",
+      "display" : "sonstiges Antihypertensivum/Vasodilatans inhalativ",
+      "target" : [{
+        "code" : "372787008",
+        "display" : "Vasodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1598po",
+      "display" : "sonstiges Antihypertensivum/Vasodilatans oral",
+      "target" : [{
+        "code" : "372787008",
+        "display" : "Vasodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1598sl",
+      "display" : "sonstiges Antihypertensivum/Vasodilatans sublingual/bukkal",
+      "target" : [{
+        "code" : "372787008",
+        "display" : "Vasodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1598rl",
+      "display" : "sonstiges Antihypertensivum/Vasodilatans rektal",
+      "target" : [{
+        "code" : "372787008",
+        "display" : "Vasodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1598td",
+      "display" : "sonstiges Antihypertensivum/Vasodilatans transdermal",
+      "target" : [{
+        "code" : "372787008",
+        "display" : "Vasodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1601iv",
+      "display" : "Salbutamol i.v.",
+      "target" : [{
+        "code" : "372897005",
+        "display" : "Albuterol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1601io",
+      "display" : "Salbutamol i.o.",
+      "target" : [{
+        "code" : "372897005",
+        "display" : "Albuterol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1601ih",
+      "display" : "Salbutamol inhalativ",
+      "target" : [{
+        "code" : "372897005",
+        "display" : "Albuterol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1602iv",
+      "display" : "Reproterol i.v.",
+      "target" : [{
+        "code" : "396465005",
+        "display" : "Reproterol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1602io",
+      "display" : "Reproterol i.o.",
+      "target" : [{
+        "code" : "396465005",
+        "display" : "Reproterol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1602ih",
+      "display" : "Reproterol inhalativ",
+      "target" : [{
+        "code" : "396465005",
+        "display" : "Reproterol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1603iv",
+      "display" : "Ipratropiumbromid i.v.",
+      "target" : [{
+        "code" : "386881005",
+        "display" : "Ipratropium bromide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1603io",
+      "display" : "Ipratropiumbromid i.o.",
+      "target" : [{
+        "code" : "386881005",
+        "display" : "Ipratropium bromide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1603im",
+      "display" : "Ipratropiumbromid i.m.",
+      "target" : [{
+        "code" : "386881005",
+        "display" : "Ipratropium bromide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1603sc",
+      "display" : "Ipratropiumbromid s.c.",
+      "target" : [{
+        "code" : "386881005",
+        "display" : "Ipratropium bromide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1603ih",
+      "display" : "Ipratropiumbromid inhalativ",
+      "target" : [{
+        "code" : "386881005",
+        "display" : "Ipratropium bromide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1604iv",
+      "display" : "Theophyllin i.v.",
+      "target" : [{
+        "code" : "372810006",
+        "display" : "Theophylline",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1604io",
+      "display" : "Theophyllin i.o.",
+      "target" : [{
+        "code" : "372810006",
+        "display" : "Theophylline",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1604po",
+      "display" : "Theophyllin oral",
+      "target" : [{
+        "code" : "372810006",
+        "display" : "Theophylline",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1697xx",
+      "display" : "vorbehandelt mit Brochodilatantien (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "372580007",
+        "display" : "Bronchodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1698iv",
+      "display" : "sonstiges Bronchodilatans i.v.",
+      "target" : [{
+        "code" : "372580007",
+        "display" : "Bronchodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1698io",
+      "display" : "sonstiges Bronchodilatans i.o.",
+      "target" : [{
+        "code" : "372580007",
+        "display" : "Bronchodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1698im",
+      "display" : "sonstiges Bronchodilatans i.m.",
+      "target" : [{
+        "code" : "372580007",
+        "display" : "Bronchodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1698sc",
+      "display" : "sonstiges Bronchodilatans s.c.",
+      "target" : [{
+        "code" : "372580007",
+        "display" : "Bronchodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1698nl",
+      "display" : "sonstiges Bronchodilatans nasal",
+      "target" : [{
+        "code" : "372580007",
+        "display" : "Bronchodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1698ih",
+      "display" : "sonstiges Bronchodilatans inhalativ",
+      "target" : [{
+        "code" : "372580007",
+        "display" : "Bronchodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1698po",
+      "display" : "sonstiges Bronchodilatans oral",
+      "target" : [{
+        "code" : "372580007",
+        "display" : "Bronchodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1698sl",
+      "display" : "sonstiges Bronchodilatans sublingual/bukkal",
+      "target" : [{
+        "code" : "372580007",
+        "display" : "Bronchodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1698rl",
+      "display" : "sonstiges Bronchodilatans rektal",
+      "target" : [{
+        "code" : "372580007",
+        "display" : "Bronchodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1698td",
+      "display" : "sonstiges Bronchodilatans transdermal",
+      "target" : [{
+        "code" : "372580007",
+        "display" : "Bronchodilator",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1701iv",
+      "display" : "Furosemid i.v.",
+      "target" : [{
+        "code" : "387475002",
+        "display" : "Furosemide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1701io",
+      "display" : "Furosemid i.o.",
+      "target" : [{
+        "code" : "387475002",
+        "display" : "Furosemide",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1797xx",
+      "display" : "vorbehandelt mit Diuretika (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "372695000",
+        "display" : "Diuretic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1798iv",
+      "display" : "sonstiges Diuretikum i.v.",
+      "target" : [{
+        "code" : "372695000",
+        "display" : "Diuretic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1798io",
+      "display" : "sonstiges Diuretikum i.o.",
+      "target" : [{
+        "code" : "372695000",
+        "display" : "Diuretic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1798im",
+      "display" : "sonstiges Diuretikum i.m.",
+      "target" : [{
+        "code" : "372695000",
+        "display" : "Diuretic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1798sc",
+      "display" : "sonstiges Diuretikum s.c.",
+      "target" : [{
+        "code" : "372695000",
+        "display" : "Diuretic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1798nl",
+      "display" : "sonstiges Diuretikum nasal",
+      "target" : [{
+        "code" : "372695000",
+        "display" : "Diuretic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1798ih",
+      "display" : "sonstiges Diuretikum inhalativ",
+      "target" : [{
+        "code" : "372695000",
+        "display" : "Diuretic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1798po",
+      "display" : "sonstiges Diuretikum oral",
+      "target" : [{
+        "code" : "372695000",
+        "display" : "Diuretic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1798sl",
+      "display" : "sonstiges Diuretikum sublingual/bukkal",
+      "target" : [{
+        "code" : "372695000",
+        "display" : "Diuretic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1798rl",
+      "display" : "sonstiges Diuretikum rektal",
+      "target" : [{
+        "code" : "372695000",
+        "display" : "Diuretic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1798td",
+      "display" : "sonstiges Diuretikum transdermal",
+      "target" : [{
+        "code" : "372695000",
+        "display" : "Diuretic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1801iv",
+      "display" : "Epinephrin i.v.",
+      "target" : [{
+        "code" : "387362001",
+        "display" : "Epinephrine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1801io",
+      "display" : "Epinephrin i.o.",
+      "target" : [{
+        "code" : "387362001",
+        "display" : "Epinephrine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1801im",
+      "display" : "Epinephrin i.m.",
+      "target" : [{
+        "code" : "387362001",
+        "display" : "Epinephrine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1801sc",
+      "display" : "Epinephrin s.c.",
+      "target" : [{
+        "code" : "387362001",
+        "display" : "Epinephrine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1801nl",
+      "display" : "Epinephrin nasal",
+      "target" : [{
+        "code" : "387362001",
+        "display" : "Epinephrine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1801ih",
+      "display" : "Epinephrin inhalativ",
+      "target" : [{
+        "code" : "387362001",
+        "display" : "Epinephrine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1802iv",
+      "display" : "Norepinephrin i.v.",
+      "target" : [{
+        "code" : "45555007",
+        "display" : "Norepinephrine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1802io",
+      "display" : "Norepinephrin i.o.",
+      "target" : [{
+        "code" : "45555007",
+        "display" : "Norepinephrine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1803iv",
+      "display" : "Cafedrin/Theoadrenalin i.v.",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen eigenen Begriff für Cafedrin/Theodrenalin; Zuordnung zur Stoffklasse der Katecholamine."
+      }]
+    },
+    {
+      "code" : "1803io",
+      "display" : "Cafedrin/Theoadrenalin i.o.",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider",
+        "comment" : "SNOMED CT enthält keinen eigenen Begriff für Cafedrin/Theodrenalin; Zuordnung zur Stoffklasse der Katecholamine."
+      }]
+    },
+    {
+      "code" : "1804iv",
+      "display" : "Dobutamin i.v.",
+      "target" : [{
+        "code" : "387145002",
+        "display" : "Dobutamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1804io",
+      "display" : "Dobutamin i.o.",
+      "target" : [{
+        "code" : "387145002",
+        "display" : "Dobutamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1805iv",
+      "display" : "Vasopressin i.v.",
+      "target" : [{
+        "code" : "77671006",
+        "display" : "Antidiuretic hormone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1805io",
+      "display" : "Vasopressin i.o.",
+      "target" : [{
+        "code" : "77671006",
+        "display" : "Antidiuretic hormone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1897xx",
+      "display" : "vorbehandelt mit Katecholaminen (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1898iv",
+      "display" : "sonstige Katecholamine i.v.",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1898io",
+      "display" : "sonstige Katecholamine i.o.",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1898im",
+      "display" : "sonstige Katecholamine i.m.",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1898sc",
+      "display" : "sonstige Katecholamine s.c.",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1898nl",
+      "display" : "sonstige Katecholamine nasal",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1898ih",
+      "display" : "sonstige Katecholamine inhalativ",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1898po",
+      "display" : "sonstige Katecholamine oral",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1898sl",
+      "display" : "sonstige Katecholamine sublingual/bukkal",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1898rl",
+      "display" : "sonstige Katecholamine rektal",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1898td",
+      "display" : "sonstige Katecholamine transdermal",
+      "target" : [{
+        "code" : "34582008",
+        "display" : "Catecholamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1901iv",
+      "display" : "Dexametason i.v.",
+      "target" : [{
+        "code" : "372584003",
+        "display" : "Dexamethasone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1901io",
+      "display" : "Dexametason i.o.",
+      "target" : [{
+        "code" : "372584003",
+        "display" : "Dexamethasone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1901ih",
+      "display" : "Dexametason inhalativ",
+      "target" : [{
+        "code" : "372584003",
+        "display" : "Dexamethasone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1902iv",
+      "display" : "Methyl-/Prednisolon i.v.",
+      "target" : [{
+        "code" : "116593003",
+        "display" : "Methylprednisolone",
+        "equivalence" : "wider",
+        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+      },
+      {
+        "code" : "116601002",
+        "display" : "Prednisolone",
+        "equivalence" : "wider",
+        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+      }]
+    },
+    {
+      "code" : "1902io",
+      "display" : "Methyl-/Prednisolon i.o.",
+      "target" : [{
+        "code" : "116593003",
+        "display" : "Methylprednisolone",
+        "equivalence" : "wider",
+        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+      },
+      {
+        "code" : "116601002",
+        "display" : "Prednisolone",
+        "equivalence" : "wider",
+        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+      }]
+    },
+    {
+      "code" : "1902ih",
+      "display" : "Methyl-/Prednisolon inhalativ",
+      "target" : [{
+        "code" : "116593003",
+        "display" : "Methylprednisolone",
+        "equivalence" : "wider",
+        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+      },
+      {
+        "code" : "116601002",
+        "display" : "Prednisolone",
+        "equivalence" : "wider",
+        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+      }]
+    },
+    {
+      "code" : "1902rl",
+      "display" : "Methyl-/Prednisolon rektal",
+      "target" : [{
+        "code" : "116593003",
+        "display" : "Methylprednisolone",
+        "equivalence" : "wider",
+        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+      },
+      {
+        "code" : "116601002",
+        "display" : "Prednisolone",
+        "equivalence" : "wider",
+        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+      }]
+    },
+    {
+      "code" : "1997xx",
+      "display" : "vorbehandelt mit Kortikosteroiden (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1998iv",
+      "display" : "sonstiges Corticoid i.v.",
+      "target" : [{
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1998io",
+      "display" : "sonstiges Corticoid i.o.",
+      "target" : [{
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1998im",
+      "display" : "sonstiges Corticoid i.m.",
+      "target" : [{
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1998sc",
+      "display" : "sonstiges Corticoid s.c.",
+      "target" : [{
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1998nl",
+      "display" : "sonstiges Corticoid nasal",
+      "target" : [{
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1998ih",
+      "display" : "sonstiges Corticoid inhalativ",
+      "target" : [{
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1998po",
+      "display" : "sonstiges Corticoid oral",
+      "target" : [{
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1998sl",
+      "display" : "sonstiges Corticoid sublingual/bukkal",
+      "target" : [{
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1998rl",
+      "display" : "sonstiges Corticoid rektal",
+      "target" : [{
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "1998td",
+      "display" : "sonstiges Corticoid transdermal",
+      "target" : [{
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2001iv",
+      "display" : "Suxamethonium i.v.",
+      "target" : [{
+        "code" : "372724004",
+        "display" : "Succinylcholine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2001io",
+      "display" : "Suxamethonium i.o.",
+      "target" : [{
+        "code" : "372724004",
+        "display" : "Succinylcholine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2001im",
+      "display" : "Suxamethonium i.m.",
+      "target" : [{
+        "code" : "372724004",
+        "display" : "Succinylcholine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2002iv",
+      "display" : "Rocuronium i.v.",
+      "target" : [{
+        "code" : "372494005",
+        "display" : "Rocuronium",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2002io",
+      "display" : "Rocuronium i.o.",
+      "target" : [{
+        "code" : "372494005",
+        "display" : "Rocuronium",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2097xx",
+      "display" : "vorbehandelt mit Muskelrelaxantien (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "372666009",
+        "display" : "Skeletal muscle relaxant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2098iv",
+      "display" : "sonstiges Muskelrelaxans i.v.",
+      "target" : [{
+        "code" : "372666009",
+        "display" : "Skeletal muscle relaxant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2098io",
+      "display" : "sonstiges Muskelrelaxans i.o.",
+      "target" : [{
+        "code" : "372666009",
+        "display" : "Skeletal muscle relaxant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2098im",
+      "display" : "sonstiges Muskelrelaxans i.m.",
+      "target" : [{
+        "code" : "372666009",
+        "display" : "Skeletal muscle relaxant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2098sc",
+      "display" : "sonstiges Muskelrelaxans s.c.",
+      "target" : [{
+        "code" : "372666009",
+        "display" : "Skeletal muscle relaxant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2098nl",
+      "display" : "sonstiges Muskelrelaxans nasal",
+      "target" : [{
+        "code" : "372666009",
+        "display" : "Skeletal muscle relaxant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2098ih",
+      "display" : "sonstiges Muskelrelaxans inhalativ",
+      "target" : [{
+        "code" : "372666009",
+        "display" : "Skeletal muscle relaxant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2098po",
+      "display" : "sonstiges Muskelrelaxans oral",
+      "target" : [{
+        "code" : "372666009",
+        "display" : "Skeletal muscle relaxant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2098sl",
+      "display" : "sonstiges Muskelrelaxans sublingual/bukkal",
+      "target" : [{
+        "code" : "372666009",
+        "display" : "Skeletal muscle relaxant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2098rl",
+      "display" : "sonstiges Muskelrelaxans rektal",
+      "target" : [{
+        "code" : "372666009",
+        "display" : "Skeletal muscle relaxant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2098td",
+      "display" : "sonstiges Muskelrelaxans transdermal",
+      "target" : [{
+        "code" : "372666009",
+        "display" : "Skeletal muscle relaxant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2101iv",
+      "display" : "Etomidat i.v.",
+      "target" : [{
+        "code" : "387218008",
+        "display" : "Etomidate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2101io",
+      "display" : "Etomidat i.o.",
+      "target" : [{
+        "code" : "387218008",
+        "display" : "Etomidate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2102iv",
+      "display" : "Propofol i.v.",
+      "target" : [{
+        "code" : "387423006",
+        "display" : "Propofol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2102io",
+      "display" : "Propofol i.o.",
+      "target" : [{
+        "code" : "387423006",
+        "display" : "Propofol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2103iv",
+      "display" : "Thiopental i.v.",
+      "target" : [{
+        "code" : "412605006",
+        "display" : "Thiopental",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2103io",
+      "display" : "Thiopental i.o.",
+      "target" : [{
+        "code" : "412605006",
+        "display" : "Thiopental",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2197xx",
+      "display" : "vorbehandelt mit Narkotika (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "373288007",
+        "display" : "General anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2198iv",
+      "display" : "sonstiges Narkotikum i.v.",
+      "target" : [{
+        "code" : "373288007",
+        "display" : "General anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2198io",
+      "display" : "sonstiges Narkotikum i.o.",
+      "target" : [{
+        "code" : "373288007",
+        "display" : "General anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2198im",
+      "display" : "sonstiges Narkotikum i.m.",
+      "target" : [{
+        "code" : "373288007",
+        "display" : "General anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2198sc",
+      "display" : "sonstiges Narkotikum s.c.",
+      "target" : [{
+        "code" : "373288007",
+        "display" : "General anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2198nl",
+      "display" : "sonstiges Narkotikum nasal",
+      "target" : [{
+        "code" : "373288007",
+        "display" : "General anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2198ih",
+      "display" : "sonstiges Narkotikum inhalativ",
+      "target" : [{
+        "code" : "373288007",
+        "display" : "General anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2198po",
+      "display" : "sonstiges Narkotikum oral",
+      "target" : [{
+        "code" : "373288007",
+        "display" : "General anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2198sl",
+      "display" : "sonstiges Narkotikum sublingual/bukkal",
+      "target" : [{
+        "code" : "373288007",
+        "display" : "General anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2198rl",
+      "display" : "sonstiges Narkotikum rektal",
+      "target" : [{
+        "code" : "373288007",
+        "display" : "General anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2198td",
+      "display" : "sonstiges Narkotikum transdermal",
+      "target" : [{
+        "code" : "373288007",
+        "display" : "General anesthetic",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2201iv",
+      "display" : "Haloperidol i.v.",
+      "target" : [{
+        "code" : "386837002",
+        "display" : "Haloperidol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2201io",
+      "display" : "Haloperidol i.o.",
+      "target" : [{
+        "code" : "386837002",
+        "display" : "Haloperidol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2201im",
+      "display" : "Haloperidol i.m.",
+      "target" : [{
+        "code" : "386837002",
+        "display" : "Haloperidol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2202iv",
+      "display" : "Promethazin i.v.",
+      "target" : [{
+        "code" : "372871004",
+        "display" : "Promethazine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2202io",
+      "display" : "Promethazin i.o.",
+      "target" : [{
+        "code" : "372871004",
+        "display" : "Promethazine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2202im",
+      "display" : "Promethazin i.m.",
+      "target" : [{
+        "code" : "372871004",
+        "display" : "Promethazine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2297xx",
+      "display" : "vorbehandelt mit Psychopharmaka (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "372482001",
+        "display" : "Anti-psychotic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2298iv",
+      "display" : "sonstige Psychopharmaka i.v.",
+      "target" : [{
+        "code" : "372482001",
+        "display" : "Anti-psychotic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2298io",
+      "display" : "sonstige Psychopharmaka i.o.",
+      "target" : [{
+        "code" : "372482001",
+        "display" : "Anti-psychotic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2298im",
+      "display" : "sonstige Psychopharmaka i.m.",
+      "target" : [{
+        "code" : "372482001",
+        "display" : "Anti-psychotic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2298sc",
+      "display" : "sonstige Psychopharmaka s.c.",
+      "target" : [{
+        "code" : "372482001",
+        "display" : "Anti-psychotic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2298nl",
+      "display" : "sonstige Psychopharmaka nasal",
+      "target" : [{
+        "code" : "372482001",
+        "display" : "Anti-psychotic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2298ih",
+      "display" : "sonstige Psychopharmaka inhalativ",
+      "target" : [{
+        "code" : "372482001",
+        "display" : "Anti-psychotic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2298po",
+      "display" : "sonstige Psychopharmaka oral",
+      "target" : [{
+        "code" : "372482001",
+        "display" : "Anti-psychotic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2298sl",
+      "display" : "sonstige Psychopharmaka sublingual/bukkal",
+      "target" : [{
+        "code" : "372482001",
+        "display" : "Anti-psychotic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2298rl",
+      "display" : "sonstige Psychopharmaka rektal",
+      "target" : [{
+        "code" : "372482001",
+        "display" : "Anti-psychotic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2298td",
+      "display" : "sonstige Psychopharmaka transdermal",
+      "target" : [{
+        "code" : "372482001",
+        "display" : "Anti-psychotic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2301iv",
+      "display" : "UF Heparin i.v.",
+      "target" : [{
+        "code" : "372877000",
+        "display" : "Heparin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2301io",
+      "display" : "UF Heparin i.o.",
+      "target" : [{
+        "code" : "372877000",
+        "display" : "Heparin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2301sc",
+      "display" : "UF Heparin s.c.",
+      "target" : [{
+        "code" : "372877000",
+        "display" : "Heparin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2302sc",
+      "display" : "NM Heparin s.c.",
+      "target" : [{
+        "code" : "372877000",
+        "display" : "Heparin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2397xx",
+      "display" : "vorbehandelt mit Antikoagluanzien (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "372862008",
+        "display" : "Anticoagulant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2398iv",
+      "display" : "sonstige Antikoagulanzien i.v.",
+      "target" : [{
+        "code" : "372862008",
+        "display" : "Anticoagulant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2398io",
+      "display" : "sonstige Antikoagulanzien i.o.",
+      "target" : [{
+        "code" : "372862008",
+        "display" : "Anticoagulant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2398im",
+      "display" : "sonstige Antikoagulanzien i.m.",
+      "target" : [{
+        "code" : "372862008",
+        "display" : "Anticoagulant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2398sc",
+      "display" : "sonstige Antikoagulanzien s.c.",
+      "target" : [{
+        "code" : "372862008",
+        "display" : "Anticoagulant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2398po",
+      "display" : "sonstige Antikoagulanzien oral",
+      "target" : [{
+        "code" : "372862008",
+        "display" : "Anticoagulant",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2401iv",
+      "display" : "Acetylsalicylsäure i.v.",
+      "target" : [{
+        "code" : "387458008",
+        "display" : "Aspirin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2401io",
+      "display" : "Acetylsalicylsäure i.o.",
+      "target" : [{
+        "code" : "387458008",
+        "display" : "Aspirin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2401po",
+      "display" : "Acetylsalicylsäure oral",
+      "target" : [{
+        "code" : "387458008",
+        "display" : "Aspirin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2402iv",
+      "display" : "Clopidogrel o.a. i.v.",
+      "target" : [{
+        "code" : "386952008",
+        "display" : "Clopidogrel",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2402io",
+      "display" : "Clopidogrel o.a. i.o.",
+      "target" : [{
+        "code" : "386952008",
+        "display" : "Clopidogrel",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2402po",
+      "display" : "Clopidogrel o.a. oral",
+      "target" : [{
+        "code" : "386952008",
+        "display" : "Clopidogrel",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2497xx",
+      "display" : "vorbehandelt mit TZ-Aggregationshemmern (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "771452004",
+        "display" : "Platelet aggregation inhibitor",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2498iv",
+      "display" : "sonstige TZ-Aggregationshemmer i.v.",
+      "target" : [{
+        "code" : "771452004",
+        "display" : "Platelet aggregation inhibitor",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2498io",
+      "display" : "sonstige TZ-Aggregationshemmer i.o.",
+      "target" : [{
+        "code" : "771452004",
+        "display" : "Platelet aggregation inhibitor",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2498im",
+      "display" : "sonstige TZ-Aggregationshemmer i.m.",
+      "target" : [{
+        "code" : "771452004",
+        "display" : "Platelet aggregation inhibitor",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2498sc",
+      "display" : "sonstige TZ-Aggregationshemmer s.c.",
+      "target" : [{
+        "code" : "771452004",
+        "display" : "Platelet aggregation inhibitor",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2498po",
+      "display" : "sonstige TZ-Aggregationshemmer oral",
+      "target" : [{
+        "code" : "771452004",
+        "display" : "Platelet aggregation inhibitor",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2498sl",
+      "display" : "sonstige TZ-Aggregationshemmer sublingual/bukkal",
+      "target" : [{
+        "code" : "771452004",
+        "display" : "Platelet aggregation inhibitor",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2601iv",
+      "display" : "Tenecteplase i.v.",
+      "target" : [{
+        "code" : "387066007",
+        "display" : "Tenecteplase",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2601io",
+      "display" : "Tenecteplase i.o.",
+      "target" : [{
+        "code" : "387066007",
+        "display" : "Tenecteplase",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2602iv",
+      "display" : "Alteplase i.v.",
+      "target" : [{
+        "code" : "387152000",
+        "display" : "Alteplase",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2602io",
+      "display" : "Alteplase i.o.",
+      "target" : [{
+        "code" : "387152000",
+        "display" : "Alteplase",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2603iv",
+      "display" : "Reteplase i.v.",
+      "target" : [{
+        "code" : "386957002",
+        "display" : "Reteplase",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2603io",
+      "display" : "Reteplase i.o.",
+      "target" : [{
+        "code" : "386957002",
+        "display" : "Reteplase",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2697xx",
+      "display" : "vorbehandelt mit sonstigen Thrombolytika (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "372742009",
+        "display" : "Thrombolytic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2698iv",
+      "display" : "sonstiges Thrombolytikum i.v.",
+      "target" : [{
+        "code" : "372742009",
+        "display" : "Thrombolytic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2698io",
+      "display" : "sonstiges Thrombolytikum i.o.",
+      "target" : [{
+        "code" : "372742009",
+        "display" : "Thrombolytic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2698im",
+      "display" : "sonstiges Thrombolytikum i.m.",
+      "target" : [{
+        "code" : "372742009",
+        "display" : "Thrombolytic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2698sc",
+      "display" : "sonstiges Thrombolytikum s.c.",
+      "target" : [{
+        "code" : "372742009",
+        "display" : "Thrombolytic agent",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2501iv",
+      "display" : "Glukose i.v.",
+      "target" : [{
+        "code" : "67079006",
+        "display" : "Glucose",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2501io",
+      "display" : "Glukose i.o.",
+      "target" : [{
+        "code" : "67079006",
+        "display" : "Glucose",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2501po",
+      "display" : "Glukose oral",
+      "target" : [{
+        "code" : "67079006",
+        "display" : "Glucose",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2502iv",
+      "display" : "H1 Blocker (z.B. Dimetinden) i.v.",
+      "target" : [{
+        "code" : "373228009",
+        "display" : "Histamine H1 receptor antagonist",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2502io",
+      "display" : "H1 Blocker (z.B. Dimetinden) i.o.",
+      "target" : [{
+        "code" : "373228009",
+        "display" : "Histamine H1 receptor antagonist",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2502po",
+      "display" : "H1 Blocker (z.B. Dimetinden) oral",
+      "target" : [{
+        "code" : "373228009",
+        "display" : "Histamine H1 receptor antagonist",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2503iv",
+      "display" : "H2 Blocker (z.B. Ranitidin) i.v.",
+      "target" : [{
+        "code" : "372524001",
+        "display" : "Histamine H2 receptor antagonist",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2503io",
+      "display" : "H2 Blocker (z.B. Ranitidin) i.o.",
+      "target" : [{
+        "code" : "372524001",
+        "display" : "Histamine H2 receptor antagonist",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2503po",
+      "display" : "H2 Blocker (z.B. Ranitidin) oral",
+      "target" : [{
+        "code" : "372524001",
+        "display" : "Histamine H2 receptor antagonist",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2504iv",
+      "display" : "Butylscopolamin i.v.",
+      "target" : [{
+        "code" : "1156229000",
+        "display" : "Butylscopolamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2504io",
+      "display" : "Butylscopolamin i.o.",
+      "target" : [{
+        "code" : "1156229000",
+        "display" : "Butylscopolamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2504po",
+      "display" : "Butylscopolamin oral",
+      "target" : [{
+        "code" : "1156229000",
+        "display" : "Butylscopolamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2505iv",
+      "display" : "Antibiotikum (z. B. Ceftriaxon) i.v.",
+      "target" : [{
+        "code" : "768681000",
+        "display" : "Antibacterial",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für Antibiotika; MIND nennt beispielhaft Ceftriaxon."
+      }]
+    },
+    {
+      "code" : "2505io",
+      "display" : "Antibiotikum (z. B. Ceftriaxon) i.o.",
+      "target" : [{
+        "code" : "768681000",
+        "display" : "Antibacterial",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für Antibiotika; MIND nennt beispielhaft Ceftriaxon."
+      }]
+    },
+    {
+      "code" : "2505po",
+      "display" : "Antibiotikum (z. B. Ceftriaxon) oral",
+      "target" : [{
+        "code" : "768681000",
+        "display" : "Antibacterial",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für Antibiotika; MIND nennt beispielhaft Ceftriaxon."
+      }]
+    },
+    {
+      "code" : "2506iv",
+      "display" : "Biperiden i.v.",
+      "target" : [{
+        "code" : "387359004",
+        "display" : "Biperiden",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2506io",
+      "display" : "Biperiden i.o.",
+      "target" : [{
+        "code" : "387359004",
+        "display" : "Biperiden",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2506po",
+      "display" : "Biperiden oral",
+      "target" : [{
+        "code" : "387359004",
+        "display" : "Biperiden",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2507iv",
+      "display" : "Oxytocin i.v.",
+      "target" : [{
+        "code" : "112115002",
+        "display" : "Oxytocin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2507io",
+      "display" : "Oxytocin i.o.",
+      "target" : [{
+        "code" : "112115002",
+        "display" : "Oxytocin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2507nl",
+      "display" : "Oxytocin nasal",
+      "target" : [{
+        "code" : "112115002",
+        "display" : "Oxytocin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2508iv",
+      "display" : "Fenoterol (als Tokolytikum) i.v.",
+      "target" : [{
+        "code" : "395976006",
+        "display" : "Fenoterol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2508io",
+      "display" : "Fenoterol (als Tokolytikum) i.o.",
+      "target" : [{
+        "code" : "395976006",
+        "display" : "Fenoterol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2508ih",
+      "display" : "Fenoterol (als Tokolytikum) inhalativ",
+      "target" : [{
+        "code" : "395976006",
+        "display" : "Fenoterol",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2509iv",
+      "display" : "Kaliumchlorid i.v.",
+      "target" : [{
+        "code" : "8631001",
+        "display" : "Potassium chloride",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2509io",
+      "display" : "Kaliumchlorid i.o.",
+      "target" : [{
+        "code" : "8631001",
+        "display" : "Potassium chloride",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2509po",
+      "display" : "Kaliumchlorid oral",
+      "target" : [{
+        "code" : "8631001",
+        "display" : "Potassium chloride",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2510iv",
+      "display" : "Calciumgluconat i.v.",
+      "target" : [{
+        "code" : "387292008",
+        "display" : "Calcium gluconate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2510io",
+      "display" : "Calciumgluconat i.o.",
+      "target" : [{
+        "code" : "387292008",
+        "display" : "Calcium gluconate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2510td",
+      "display" : "Calciumgluconat transdermal",
+      "target" : [{
+        "code" : "387292008",
+        "display" : "Calcium gluconate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2511iv",
+      "display" : "Magnesiumsulfat i.v.",
+      "target" : [{
+        "code" : "387202002",
+        "display" : "Magnesium sulfate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2511io",
+      "display" : "Magnesiumsulfat i.o.",
+      "target" : [{
+        "code" : "387202002",
+        "display" : "Magnesium sulfate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2512iv",
+      "display" : "Insulin i.v.",
+      "target" : [{
+        "code" : "67866001",
+        "display" : "Insulin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2512io",
+      "display" : "Insulin i.o.",
+      "target" : [{
+        "code" : "67866001",
+        "display" : "Insulin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2512sc",
+      "display" : "Insulin s.c.",
+      "target" : [{
+        "code" : "67866001",
+        "display" : "Insulin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2513iv",
+      "display" : "Tranexamsäure i.v.",
+      "target" : [{
+        "code" : "386960009",
+        "display" : "Tranexamic acid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2513io",
+      "display" : "Tranexamsäure i.o.",
+      "target" : [{
+        "code" : "386960009",
+        "display" : "Tranexamic acid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2513nl",
+      "display" : "Tranexamsäure nasal",
+      "target" : [{
+        "code" : "386960009",
+        "display" : "Tranexamic acid",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2514iv",
+      "display" : "Natriumhydrogencarbonat i.v.",
+      "target" : [{
+        "code" : "387319002",
+        "display" : "Sodium bicarbonate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2514io",
+      "display" : "Natriumhydrogencarbonat i.o.",
+      "target" : [{
+        "code" : "387319002",
+        "display" : "Sodium bicarbonate",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2515iv",
+      "display" : "Erythrozytenkonzentrat i.v.",
+      "target" : [{
+        "code" : "431069006",
+        "display" : "Packed red blood cells",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2515io",
+      "display" : "Erythrozytenkonzentrat i.o.",
+      "target" : [{
+        "code" : "431069006",
+        "display" : "Packed red blood cells",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2516iv",
+      "display" : "FFP i.v.",
+      "target" : [{
+        "code" : "346447007",
+        "display" : "Fresh frozen plasma",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2516io",
+      "display" : "FFP i.o.",
+      "target" : [{
+        "code" : "346447007",
+        "display" : "Fresh frozen plasma",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2517iv",
+      "display" : "PPSB i.v.",
+      "target" : [{
+        "code" : "54144004",
+        "display" : "Factor IX complex",
+        "equivalence" : "wider",
+        "comment" : "PPSB entspricht dem Prothrombinkomplex; SNOMED-CT-Begriff „Factor IX complex“."
+      }]
+    },
+    {
+      "code" : "2517io",
+      "display" : "PPSB i.o.",
+      "target" : [{
+        "code" : "54144004",
+        "display" : "Factor IX complex",
+        "equivalence" : "wider",
+        "comment" : "PPSB entspricht dem Prothrombinkomplex; SNOMED-CT-Begriff „Factor IX complex“."
+      }]
+    },
+    {
+      "code" : "2518iv",
+      "display" : "Fibronogen i.v.",
+      "target" : [{
+        "code" : "23295004",
+        "display" : "Coagulation factor I",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2518io",
+      "display" : "Fibronogen i.o.",
+      "target" : [{
+        "code" : "23295004",
+        "display" : "Coagulation factor I",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2519iv",
+      "display" : "Lyoplasma i.v.",
+      "target" : [{
+        "code" : "84879009",
+        "display" : "Human plasma, blood product",
+        "equivalence" : "wider",
+        "comment" : "Lyoplasma ist gefriergetrocknetes Humanplasma; Zuordnung zu Humanplasma."
+      }]
+    },
+    {
+      "code" : "2519io",
+      "display" : "Lyoplasma i.o.",
+      "target" : [{
+        "code" : "84879009",
+        "display" : "Human plasma, blood product",
+        "equivalence" : "wider",
+        "comment" : "Lyoplasma ist gefriergetrocknetes Humanplasma; Zuordnung zu Humanplasma."
+      }]
+    },
+    {
+      "code" : "2520iv",
+      "display" : "Thiamin i.v.",
+      "target" : [{
+        "code" : "259659006",
+        "display" : "Thiamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2520io",
+      "display" : "Thiamin i.o.",
+      "target" : [{
+        "code" : "259659006",
+        "display" : "Thiamine",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2521po",
+      "display" : "Simethicon oral",
+      "target" : [{
+        "code" : "387442005",
+        "display" : "Simethicone",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2522nl",
+      "display" : "abschwellende Nasentropfen (z.B. Xylometazolin) nasal",
+      "target" : [{
+        "code" : "372841007",
+        "display" : "Xylometazoline",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "2597xx",
+      "display" : "vorbehandelt mit sonstigen Medikamenten (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "373873005",
+        "display" : "Pharmaceutical / biologic product",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+      }]
+    },
+    {
+      "code" : "2598iv",
+      "display" : "sonstige Medikamente i.v.",
+      "target" : [{
+        "code" : "373873005",
+        "display" : "Pharmaceutical / biologic product",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+      }]
+    },
+    {
+      "code" : "2598io",
+      "display" : "sonstige Medikamente i.o.",
+      "target" : [{
+        "code" : "373873005",
+        "display" : "Pharmaceutical / biologic product",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+      }]
+    },
+    {
+      "code" : "2598im",
+      "display" : "sonstige Medikamente i.m.",
+      "target" : [{
+        "code" : "373873005",
+        "display" : "Pharmaceutical / biologic product",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+      }]
+    },
+    {
+      "code" : "2598sc",
+      "display" : "sonstige Medikamente s.c.",
+      "target" : [{
+        "code" : "373873005",
+        "display" : "Pharmaceutical / biologic product",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+      }]
+    },
+    {
+      "code" : "2598nl",
+      "display" : "sonstige Medikamente nasal",
+      "target" : [{
+        "code" : "373873005",
+        "display" : "Pharmaceutical / biologic product",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+      }]
+    },
+    {
+      "code" : "2598ih",
+      "display" : "sonstige Medikamente inhalativ",
+      "target" : [{
+        "code" : "373873005",
+        "display" : "Pharmaceutical / biologic product",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+      }]
+    },
+    {
+      "code" : "2598po",
+      "display" : "sonstige Medikamente oral",
+      "target" : [{
+        "code" : "373873005",
+        "display" : "Pharmaceutical / biologic product",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+      }]
+    },
+    {
+      "code" : "2598sl",
+      "display" : "sonstige Medikamente sublingual/bukkal",
+      "target" : [{
+        "code" : "373873005",
+        "display" : "Pharmaceutical / biologic product",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+      }]
+    },
+    {
+      "code" : "2598rl",
+      "display" : "sonstige Medikamente rektal",
+      "target" : [{
+        "code" : "373873005",
+        "display" : "Pharmaceutical / biologic product",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+      }]
+    },
+    {
+      "code" : "2598td",
+      "display" : "sonstige Medikamente transdermal",
+      "target" : [{
+        "code" : "373873005",
+        "display" : "Pharmaceutical / biologic product",
+        "equivalence" : "wider",
+        "comment" : "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen",
+    "target" : "http://snomed.info/sct",
+    "element" : [{
+      "code" : "999999",
+      "display" : "keine Infusion",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Kein Medikament, daher kein Ziel."
+      }]
+    },
+    {
+      "code" : "3001iv",
+      "display" : "Isotone Kochsalzlösung i.v.",
+      "target" : [{
+        "code" : "387390002",
+        "display" : "Sodium chloride",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "3001io",
+      "display" : "Isotone Kochsalzlösung i.o.",
+      "target" : [{
+        "code" : "387390002",
+        "display" : "Sodium chloride",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "3001sc",
+      "display" : "Isotone Kochsalzlösung s.c.",
+      "target" : [{
+        "code" : "387390002",
+        "display" : "Sodium chloride",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "3002iv",
+      "display" : "Vollelektrolytlösung i.v.",
+      "target" : [{
+        "code" : "312061002",
+        "display" : "Electrolyte-containing product",
+        "equivalence" : "wider",
+        "comment" : "Vollelektrolytlösung als elektrolythaltiges Infusionsprodukt."
+      }]
+    },
+    {
+      "code" : "3002io",
+      "display" : "Vollelektrolytlösung i.o.",
+      "target" : [{
+        "code" : "312061002",
+        "display" : "Electrolyte-containing product",
+        "equivalence" : "wider",
+        "comment" : "Vollelektrolytlösung als elektrolythaltiges Infusionsprodukt."
+      }]
+    },
+    {
+      "code" : "3002sc",
+      "display" : "Vollelektrolytlösung s.c.",
+      "target" : [{
+        "code" : "312061002",
+        "display" : "Electrolyte-containing product",
+        "equivalence" : "wider",
+        "comment" : "Vollelektrolytlösung als elektrolythaltiges Infusionsprodukt."
+      }]
+    },
+    {
+      "code" : "3097xx",
+      "display" : "vorbehandelt mit Kristalloid (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "312061002",
+        "display" : "Electrolyte-containing product",
+        "equivalence" : "wider",
+        "comment" : "Kristalloide als elektrolythaltige Infusionslösungen."
+      }]
+    },
+    {
+      "code" : "3098iv",
+      "display" : "sonstiges Kristalloid i.v.",
+      "target" : [{
+        "code" : "312061002",
+        "display" : "Electrolyte-containing product",
+        "equivalence" : "wider",
+        "comment" : "Kristalloide als elektrolythaltige Infusionslösungen."
+      }]
+    },
+    {
+      "code" : "3098io",
+      "display" : "sonstiges Kristalloid i.o.",
+      "target" : [{
+        "code" : "312061002",
+        "display" : "Electrolyte-containing product",
+        "equivalence" : "wider",
+        "comment" : "Kristalloide als elektrolythaltige Infusionslösungen."
+      }]
+    },
+    {
+      "code" : "3098sc",
+      "display" : "sonstiges Kristalloid s.c.",
+      "target" : [{
+        "code" : "312061002",
+        "display" : "Electrolyte-containing product",
+        "equivalence" : "wider",
+        "comment" : "Kristalloide als elektrolythaltige Infusionslösungen."
+      }]
+    },
+    {
+      "code" : "3101iv",
+      "display" : "HÄS i.v.",
+      "target" : [{
+        "code" : "418938005",
+        "display" : "Hydroxyethyl starch",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "3101io",
+      "display" : "HÄS i.o.",
+      "target" : [{
+        "code" : "418938005",
+        "display" : "Hydroxyethyl starch",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "3102iv",
+      "display" : "SVR/Hyperosmol. NaCl i.v.",
+      "target" : [{
+        "code" : "373766008",
+        "display" : "Hypertonic saline",
+        "equivalence" : "wider",
+        "comment" : "SVR/hyperosmolares NaCl als hypertonische Kochsalzlösung."
+      }]
+    },
+    {
+      "code" : "3102io",
+      "display" : "SVR/Hyperosmol. NaCl i.o.",
+      "target" : [{
+        "code" : "373766008",
+        "display" : "Hypertonic saline",
+        "equivalence" : "wider",
+        "comment" : "SVR/hyperosmolares NaCl als hypertonische Kochsalzlösung."
+      }]
+    },
+    {
+      "code" : "3103iv",
+      "display" : "Gelatine i.v.",
+      "target" : [{
+        "code" : "373531009",
+        "display" : "Gelatin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "3103io",
+      "display" : "Gelatine i.o.",
+      "target" : [{
+        "code" : "373531009",
+        "display" : "Gelatin",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "3197xx",
+      "display" : "vorbehandelt mit Kolloid (sämtliche Applikationsformen)",
+      "target" : [{
+        "code" : "372600000",
+        "display" : "Plasma substitutes",
+        "equivalence" : "wider",
+        "comment" : "Kolloide als Plasmaersatzmittel."
+      }]
+    },
+    {
+      "code" : "3198iv",
+      "display" : "sonstige i.v.",
+      "target" : [{
+        "code" : "385229008",
+        "display" : "Solution for infusion",
+        "equivalence" : "wider",
+        "comment" : "Zielbegriff ist eine Darreichungsform und kein Wirkstoff. Zuordnung zu prüfen."
+      }]
+    },
+    {
+      "code" : "3198io",
+      "display" : "sonstige i.o.",
+      "target" : [{
+        "code" : "385229008",
+        "display" : "Solution for infusion",
+        "equivalence" : "wider",
+        "comment" : "Zielbegriff ist eine Darreichungsform und kein Wirkstoff. Zuordnung zu prüfen."
+      }]
+    },
+    {
+      "code" : "3198sc",
+      "display" : "sonstige s.c.",
+      "target" : [{
+        "code" : "385229008",
+        "display" : "Solution for infusion",
+        "equivalence" : "wider",
+        "comment" : "Zielbegriff ist eine Darreichungsform und kein Wirkstoff. Zuordnung zu prüfen."
+      }]
+    }]
+  }]
+}
+
+```

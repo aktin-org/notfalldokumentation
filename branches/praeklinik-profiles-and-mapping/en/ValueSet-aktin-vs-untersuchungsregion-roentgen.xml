@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-untersuchungsregion-roentgen"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-untersuchungsregion-roentgen</b></p><a name="aktin-vs-untersuchungsregion-roentgen"> </a><a name="hcaktin-vs-untersuchungsregion-roentgen"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablevalueset.html">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p><ul><li>Include these codes as defined in <a href="CodeSystem-aktin-cs-untersuchungsregion.html"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2.0.0</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href="CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-abdomen">abdomen</a></td><td>Abdomen</td></tr><tr><td><a href="CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-thorax">thorax</a></td><td>Thorax</td></tr><tr><td><a href="CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-kopf">kopf</a></td><td>Kopf</td></tr><tr><td><a href="CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-obere-extremitaet">obere-extremitaet</a></td><td>Obere Extremität</td></tr><tr><td><a href="CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-untere-extremitaet">untere-extremitaet</a></td><td>Untere Extremität</td></tr><tr><td><a href="CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-ganze-ws">ganze-ws</a></td><td>Gesamte Wirbelsäule</td></tr><tr><td><a href="CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-hws">hws</a></td><td>Halswirbelsäule</td></tr><tr><td><a href="CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-bws">bws</a></td><td>Thorakale Wirbelsäule</td></tr><tr><td><a href="CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-lws">lws</a></td><td>Lumbale Wirbelsäule</td></tr><tr><td><a href="CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-thorakolumbale-ws">thorakolumbale-ws</a></td><td>Thorakolumbale Wirbelsäule</td></tr><tr><td><a href="CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-hals">hals</a></td><td>Hals</td></tr><tr><td><a href="CodeSystem-aktin-cs-untersuchungsregion.html#aktin-cs-untersuchungsregion-becken">becken</a></td><td>Becken</td></tr></table></li><li>Include these codes as defined in <a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href="http://snomed.info/id/74964007">74964007</a></td><td>Other (qualifier value)</td></tr></table></li></ul></div>
+  </text>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-untersuchungsregion-roentgen"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_VS_untersuchungsregion_roentgen"/>
+  <title value="Untersuchungsregion Röntgen (Entwurf)"/>
+  <status value="draft"/>
+  <experimental value="true"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Untersuchungsregion des Röntgens nach der Konzeptliste des Datenelements 20729"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="This value set includes content from SNOMED CT, which is copyright © 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement."/>
+  <compose>
+    <include>
+      <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion"/>
+      <concept>
+        <code value="abdomen"/>
+        <display value="Abdomen"/>
+      </concept>
+      <concept>
+        <code value="thorax"/>
+        <display value="Thorax"/>
+      </concept>
+      <concept>
+        <code value="kopf"/>
+        <display value="Kopf"/>
+      </concept>
+      <concept>
+        <code value="obere-extremitaet"/>
+        <display value="Obere Extremität"/>
+      </concept>
+      <concept>
+        <code value="untere-extremitaet"/>
+        <display value="Untere Extremität"/>
+      </concept>
+      <concept>
+        <code value="ganze-ws"/>
+        <display value="Gesamte Wirbelsäule"/>
+      </concept>
+      <concept>
+        <code value="hws"/>
+        <display value="Halswirbelsäule"/>
+      </concept>
+      <concept>
+        <code value="bws"/>
+        <display value="Thorakale Wirbelsäule"/>
+      </concept>
+      <concept>
+        <code value="lws"/>
+        <display value="Lumbale Wirbelsäule"/>
+      </concept>
+      <concept>
+        <code value="thorakolumbale-ws"/>
+        <display value="Thorakolumbale Wirbelsäule"/>
+      </concept>
+      <concept>
+        <code value="hals"/>
+        <display value="Hals"/>
+      </concept>
+      <concept>
+        <code value="becken"/>
+        <display value="Becken"/>
+      </concept>
+    </include>
+    <include>
+      <system value="http://snomed.info/sct"/>
+      <concept>
+        <code value="74964007"/>
+        <display value="Other (qualifier value)"/>
+      </concept>
+    </include>
+  </compose>
+</ValueSet>

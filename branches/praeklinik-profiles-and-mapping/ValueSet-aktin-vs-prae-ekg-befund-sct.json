@@ -1,0 +1,95 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "aktin-vs-prae-ekg-befund-sct",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-prae-ekg-befund-sct</b></p><a name=\"aktin-vs-prae-ekg-befund-sct\"> </a><a name=\"hcaktin-vs-prae-ekg-befund-sct\"> </a><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"http://snomed.info/id/64730000\">64730000</a></td><td>Normal sinus rhythm</td></tr><tr><td><a href=\"http://snomed.info/id/49436004\">49436004</a></td><td>Atrial fibrillation</td></tr><tr><td><a href=\"http://snomed.info/id/195042002\">195042002</a></td><td>Second degree atrioventricular block</td></tr><tr><td><a href=\"http://snomed.info/id/27885002\">27885002</a></td><td>Complete atrioventricular block</td></tr><tr><td><a href=\"http://snomed.info/id/6456007\">6456007</a></td><td>Supraventricular tachycardia</td></tr><tr><td><a href=\"http://snomed.info/id/1220643007\">1220643007</a></td><td>Regular wide QRS complex tachycardia</td></tr><tr><td><a href=\"http://snomed.info/id/71908006\">71908006</a></td><td>Ventricular fibrillation</td></tr><tr><td><a href=\"http://snomed.info/id/234172002\">234172002</a></td><td>Pulseless electrical activity</td></tr><tr><td><a href=\"http://snomed.info/id/397829000\">397829000</a></td><td>Asystole</td></tr><tr><td><a href=\"http://snomed.info/id/10370003\">10370003</a></td><td>Rhythm from artificial pacing</td></tr><tr><td><a href=\"http://snomed.info/id/76388001\">76388001</a></td><td>ST segment elevation</td></tr><tr><td><a href=\"http://snomed.info/id/6374002\">6374002</a></td><td>Bundle branch block</td></tr><tr><td><a href=\"http://snomed.info/id/74964007\">74964007</a></td><td>Other</td></tr></table></li></ul></div>"
+  },
+  "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-prae-ekg-befund-sct",
+  "version" : "2.0.0",
+  "name" : "AKTIN_VS_prae_ekg_befund_sct",
+  "title" : "EKG-Befund (SNOMED CT)",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "SNOMED-CT-Codes für EKG-Befund in den Zielprofilen der Präklinik. Zielcodes der ConceptMap aktin-cm-prae-ekg-befund.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "This value set includes content from SNOMED CT, which is copyright © 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement.",
+  "compose" : {
+    "include" : [{
+      "system" : "http://snomed.info/sct",
+      "concept" : [{
+        "code" : "64730000",
+        "display" : "Normal sinus rhythm"
+      },
+      {
+        "code" : "49436004",
+        "display" : "Atrial fibrillation"
+      },
+      {
+        "code" : "195042002",
+        "display" : "Second degree atrioventricular block"
+      },
+      {
+        "code" : "27885002",
+        "display" : "Complete atrioventricular block"
+      },
+      {
+        "code" : "6456007",
+        "display" : "Supraventricular tachycardia"
+      },
+      {
+        "code" : "1220643007",
+        "display" : "Regular wide QRS complex tachycardia"
+      },
+      {
+        "code" : "71908006",
+        "display" : "Ventricular fibrillation"
+      },
+      {
+        "code" : "234172002",
+        "display" : "Pulseless electrical activity"
+      },
+      {
+        "code" : "397829000",
+        "display" : "Asystole"
+      },
+      {
+        "code" : "10370003",
+        "display" : "Rhythm from artificial pacing"
+      },
+      {
+        "code" : "76388001",
+        "display" : "ST segment elevation"
+      },
+      {
+        "code" : "6374002",
+        "display" : "Bundle branch block"
+      },
+      {
+        "code" : "74964007",
+        "display" : "Other"
+      }]
+    }]
+  }
+}

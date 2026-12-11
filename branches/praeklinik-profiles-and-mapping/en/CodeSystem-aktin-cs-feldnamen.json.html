@@ -1,0 +1,1514 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+    <title>Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 - JSON Representation - AKTIN Notfalldokumentation v2.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link rel="stylesheet" href="fhir.css"/>
+
+    <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap-fhir.css"/>
+
+    <!-- Project extras -->
+    <link rel="stylesheet" href="assets/css/pygments-manni.css"/>
+    <link rel="stylesheet" href="assets/css/jquery-ui.css"/>
+  	<link rel="stylesheet" href="assets/css/prism.css"/>
+    <link rel="stylesheet" href="assets/css/liquid.css"/>
+    <link rel="stylesheet" href="assets/css/project.css"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link rel="stylesheet" href="assets/css/artdecor.css"/>
+<link rel="stylesheet" href="assets/css/decor.css"/>
+
+    <script src="fhir-table-scripts.js" type="text/javascript"> </script>
+    <script src="fhir-publisher-scripts.js" type="text/javascript"> </script>
+    <script src="assets/js/direction-management.js" type="text/javascript"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- [if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif] -->
+
+    <!-- Favicons -->
+    <link sizes="144x144" rel="fhir-logo" href="assets/ico/icon-fhir-144.png"/>
+    <link sizes="114x114" rel="fhir-logo" href="assets/ico/icon-fhir-114.png"/>
+    <link sizes="72x72" rel="fhir-logo" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script src="assets/js/prism.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-fhirpath.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-cql.js" type="text/javascript"></script>
+    <script src="assets/js/mermaid-init.js" type="text/javascript"></script>
+    <style type="text/css">h2{--heading-prefix:"13.282"}
+    h3,h4,h5,h6{--heading-prefix:"13.282"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <a no-external="true" id="project-logo" href="http://aktin.org"><img src="assets/images/aktin-hl7-artdecor-logo.png" alt="AKTIN.org" height="60"/> </a>
+        </div>
+
+        <div id="family-nav">
+          <a no-external="true" id="family-logo" href="http://hl7.org/fhir"><img src="assets/images/fhir-logo-www.png" alt="AKTIN.org" height="60"/> </a>
+        </div>
+        <!-- <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div> -->      
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">AKTIN Notfalldokumentation</span>
+            <br/>
+            <span style="display:inline-block;">2.0.0 - ballot
+
+
+
+  <img src="../assets/images/deu.svg" alt="Germany flag" title="Germany" height="16"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!-- status-bar -->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" data-toggle="collapse" type="button" class="navbar-toggle">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a href="http://hl7.org/fhir/R4/index.html" class="navbar-brand hidden">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml -->
+
+<ul class="nav navbar-nav">
+  <li>
+    <a href="index.html">Startseite</a>
+  </li>
+  <li>
+    <a href="introduction.html">Einführung</a>
+  </li>
+  <li>
+    <a href="technicalbackground.html">Technischer Hintergrund</a>
+  </li>
+  <li>
+    <a href="scenarios.html">Datenmodelle / Szenarien</a>
+  </li>
+  <li>
+    <a href="emergencydepartment.html">Notaufnahme</a>
+  </li>
+  <li>
+    <a href="prehospital.html">Präklinik</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Technische Artefakte
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profile / Beispiele</a>
+      </li>
+      <li>
+        <a href="fmlmodules.html">FHIR Mapping Language Module</a>
+      </li>
+      <li>
+        <a href="registrymessages.html">Registermeldungen</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminologien</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!-- status-bar -->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href="toc.html"><b>Table of Contents</b></a></li><li><a href="artifacts.html"><b>Artifacts Summary</b></a></li><li><b>Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-instance-format -->
+<div style="counter-reset: section 8" class="col-12">
+<!-- ReleaseHeader --><p id="publish-box">AKTIN Notfalldokumentation - Local Development build (v2.0.0) built by the FHIR (HL7&reg; FHIR&reg; Standard) Build Tools. See the <a href="http://aktin.org/fhir/history.html">Directory of published versions</a></p><!-- EndReleaseHeader -->
+
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li>
+    <a href="CodeSystem-aktin-cs-feldnamen.html">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="CodeSystem-aktin-cs-feldnamen.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li class="active">
+      <a href="#">JSON</a>
+    </li>
+  
+
+
+
+
+</ul>
+
+
+<a name="root"> </a>
+
+
+
+<h2 id="root">: Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1</h2>
+
+  <table class="colsd" data-fhir="generated">
+    <tr>
+
+      <td colspan="2">
+        
+          Draft
+          
+
+            as of 
+2026-12-14
+
+          
+        
+      </td>
+
+    </tr>
+  </table>
+
+
+<p><a href="CodeSystem-aktin-cs-feldnamen.json" no-download="true">Raw json</a> | <a href="CodeSystem-aktin-cs-feldnamen.json">Download</a></p>
+
+  <!-- insert intro if present -->
+  
+
+
+
+  <pre style="white-space: pre; text-wrap: nowrap; width: auto;" class="json" data-fhir="generated"><code style="white-space: pre; text-wrap: nowrap;">{
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem">resourceType</a>" : "CodeSystem",
+  "<a href="http://hl7.org/fhir/R4/resource.html#Resource.id">id</a>" : "aktin-cs-feldnamen",
+  "<a href="http://hl7.org/fhir/R4/resource.html#Resource.meta">meta</a>" : {
+    "<a href="http://hl7.org/fhir/R4/datatypes.html#Meta#Meta.profile">profile</a>" : [
+      <a href="http://hl7.org/fhir/R4/shareablecodesystem.html" class="targetLink" aria-label="Link to the referenced resource (repeats the reference, can be ignored)">&#x1F517;</a> "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
+    ]
+  },
+  "<a href="http://hl7.org/fhir/R4/resource.html#Resource.language">language</a>" : "en",
+  "<a href="http://hl7.org/fhir/R4/domainresource.html#DomainResource.text">text</a>" : {
+    "<a href="http://hl7.org/fhir/R4/datatypes.html#Narrative#Narrative.status">status</a>" : "generated",
+    "<a href="http://hl7.org/fhir/R4/datatypes.html#Narrative#Narrative.div">div</a>" : "&lt;div xmlns=\"http://www.w3.org/1999/xhtml\"&gt;&lt;p class=\"res-header-id\"&gt;&lt;b&gt;Generated Narrative: CodeSystem aktin-cs-feldnamen&lt;/b&gt;&lt;/p&gt;&lt;a name=\"aktin-cs-feldnamen\"&gt; &lt;/a&gt;&lt;a name=\"hcaktin-cs-feldnamen\"&gt; &lt;/a&gt;&lt;div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"&gt;&lt;p style=\"margin-bottom: 0px\"/&gt;&lt;p style=\"margin-bottom: 0px\"&gt;Profile: &lt;a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\"&gt;Shareable CodeSystem&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;&lt;p&gt;This case-sensitive code system &lt;code&gt;http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen&lt;/code&gt; defines the following codes:&lt;/p&gt;&lt;table class=\"codes\"&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;&lt;b&gt;Code&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Display&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Strukturdaten&lt;a name=\"aktin-cs-feldnamen-Strukturdaten\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Strukturdaten&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Protokolltyp&lt;a name=\"aktin-cs-feldnamen-Protokolltyp\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Protokolltyp (NA/RD)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Standortkennung&lt;a name=\"aktin-cs-feldnamen-Standortkennung\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Standort Rettungsmittel (AGS)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ProjektID&lt;a name=\"aktin-cs-feldnamen-ProjektID\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Projekt-ID&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Leitstelle&lt;a name=\"aktin-cs-feldnamen-Leitstelle\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Heimatleitstelle&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Softwarekennung&lt;a name=\"aktin-cs-feldnamen-Softwarekennung\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Dokumentationssoftware und Version&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EinsatzNr&lt;a name=\"aktin-cs-feldnamen-EinsatzNr\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einsatznummer&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;PatNr&lt;a name=\"aktin-cs-feldnamen-PatNr\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Patientennummer&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;AuftrNr&lt;a name=\"aktin-cs-feldnamen-AuftrNr\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Auftragsnummer&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;RettungstechnischeDaten&lt;a name=\"aktin-cs-feldnamen-RettungstechnischeDaten\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Rettungstechnische Daten&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Primaerschluessel&lt;a name=\"aktin-cs-feldnamen-Primaerschluessel\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Primärschlüssel (Auftragsnummer Leitstelle)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EinsatzArt&lt;a name=\"aktin-cs-feldnamen-EinsatzArt\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einsatzart&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Gemeindeschluessel&lt;a name=\"aktin-cs-feldnamen-Gemeindeschluessel\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Gemeindeschlüssel Einsatzort&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Postleitzahl&lt;a name=\"aktin-cs-feldnamen-Postleitzahl\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Postleitzahl Einsatzort&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GeoEinsatzort&lt;a name=\"aktin-cs-feldnamen-GeoEinsatzort\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Geokoordinaten Einsatzort&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EinsatzortTyp&lt;a name=\"aktin-cs-feldnamen-EinsatzortTyp\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Art des Einsatzortes&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;RDTransport&lt;a name=\"aktin-cs-feldnamen-RDTransport\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Transportierendes Rettungsmittel&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;AerztlBegleit&lt;a name=\"aktin-cs-feldnamen-AerztlBegleit\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Ärztliche Transportbegleitung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;NotarztNachgefordert&lt;a name=\"aktin-cs-feldnamen-NotarztNachgefordert\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Notarzt nachgefordert&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;TNANachgefordert&lt;a name=\"aktin-cs-feldnamen-TNANachgefordert\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Telenotarzt nachgefordert&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;KeinTranspMitPat&lt;a name=\"aktin-cs-feldnamen-KeinTranspMitPat\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kein Transport trotz Patientenkontakt&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;KeinTranspOhnePat&lt;a name=\"aktin-cs-feldnamen-KeinTranspOhnePat\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kein Transport ohne Patientenkontakt&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DokRM&lt;a name=\"aktin-cs-feldnamen-DokRM\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Dokumentierendes Rettungsmittel&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;BeteilRM&lt;a name=\"aktin-cs-feldnamen-BeteilRM\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Beteiligte Rettungsmittel&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;AerztlQualifikation&lt;a name=\"aktin-cs-feldnamen-AerztlQualifikation\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Ärztliche Qualifikation&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;StatusPersonal&lt;a name=\"aktin-cs-feldnamen-StatusPersonal\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Qualifikation Personal&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EinsatzOrtName&lt;a name=\"aktin-cs-feldnamen-EinsatzOrtName\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einsatzort (Ort)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EinsatzStrasseName&lt;a name=\"aktin-cs-feldnamen-EinsatzStrasseName\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einsatzort (Straße)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;KollapsBeobachtet&lt;a name=\"aktin-cs-feldnamen-KollapsBeobachtet\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kollaps beobachtet&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;AnkunftVorRettungsdienst&lt;a name=\"aktin-cs-feldnamen-AnkunftVorRettungsdienst\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Notarzt vor Rettungsdienst eingetroffen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;NotarztName&lt;a name=\"aktin-cs-feldnamen-NotarztName\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Name Notärztin oder Notarzt&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;AssistenzName&lt;a name=\"aktin-cs-feldnamen-AssistenzName\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Name Assistenz&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;TeamName&lt;a name=\"aktin-cs-feldnamen-TeamName\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Weitere Teammitglieder&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;RufnameFahrzeug&lt;a name=\"aktin-cs-feldnamen-RufnameFahrzeug\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Funkrufname Fahrzeug&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;FehleinsatzGrund&lt;a name=\"aktin-cs-feldnamen-FehleinsatzGrund\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Grund Fehleinsatz&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Dokumentierend&lt;a name=\"aktin-cs-feldnamen-Dokumentierend\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Dokumentierende Person&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZeitenEinsatzablauf&lt;a name=\"aktin-cs-feldnamen-ZeitenEinsatzablauf\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zeiten Einsatzablauf&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Einsatzdatum&lt;a name=\"aktin-cs-feldnamen-Einsatzdatum\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einsatzdatum&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;SymptombeginnVor24h&lt;a name=\"aktin-cs-feldnamen-SymptombeginnVor24h\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Symptombeginn länger als 24 h&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Symptombeginn&lt;a name=\"aktin-cs-feldnamen-Symptombeginn\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zeitpunkt Symptombeginn&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;SymptombeginnGesichert&lt;a name=\"aktin-cs-feldnamen-SymptombeginnGesichert\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Symptombeginn gesichert oder geschätzt&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZeitNotfallmeldung&lt;a name=\"aktin-cs-feldnamen-ZeitNotfallmeldung\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Eingang Notruf&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZeitAlarm&lt;a name=\"aktin-cs-feldnamen-ZeitAlarm\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Alarmierung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZeitAusruecken&lt;a name=\"aktin-cs-feldnamen-ZeitAusruecken\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Ausrücken (Status 3)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZeitAnkunftEinsatzort&lt;a name=\"aktin-cs-feldnamen-ZeitAnkunftEinsatzort\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Ankunft Einsatzort (Status 4)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZeitAnkunftPatientPatientenkontakt&lt;a name=\"aktin-cs-feldnamen-ZeitAnkunftPatientPatientenkontakt\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Ankunft beim Patienten&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZeitTransportbeginn&lt;a name=\"aktin-cs-feldnamen-ZeitTransportbeginn\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Transportbeginn (Status 7)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZeitEintreffenTransportziel&lt;a name=\"aktin-cs-feldnamen-ZeitEintreffenTransportziel\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Ankunft Transportziel (Status 8)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZeitUebergabePatient&lt;a name=\"aktin-cs-feldnamen-ZeitUebergabePatient\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Patientenübergabe&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZeitEinsatzende&lt;a name=\"aktin-cs-feldnamen-ZeitEinsatzende\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einsatzende&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Patientendaten&lt;a name=\"aktin-cs-feldnamen-Patientendaten\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Patientendaten&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Alter&lt;a name=\"aktin-cs-feldnamen-Alter\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Alter&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ValiditaetAlter&lt;a name=\"aktin-cs-feldnamen-ValiditaetAlter\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Alter gesichert oder geschätzt&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Geschlecht&lt;a name=\"aktin-cs-feldnamen-Geschlecht\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Geschlecht&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;PatName&lt;a name=\"aktin-cs-feldnamen-PatName\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Nachname&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;PatPseudonym&lt;a name=\"aktin-cs-feldnamen-PatPseudonym\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Pseudonym verwendet&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;PatVorname&lt;a name=\"aktin-cs-feldnamen-PatVorname\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Vorname&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;PatGebDat&lt;a name=\"aktin-cs-feldnamen-PatGebDat\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Geburtsdatum&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GebDatGeschaetzt&lt;a name=\"aktin-cs-feldnamen-GebDatGeschaetzt\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Geburtsdatum geschätzt&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Strasse&lt;a name=\"aktin-cs-feldnamen-Strasse\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Wohnadresse Straße&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Plz&lt;a name=\"aktin-cs-feldnamen-Plz\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Wohnadresse Postleitzahl&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Ort&lt;a name=\"aktin-cs-feldnamen-Ort\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Wohnadresse Ort&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Kasse&lt;a name=\"aktin-cs-feldnamen-Kasse\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Krankenkasse&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;KasseNr&lt;a name=\"aktin-cs-feldnamen-KasseNr\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kassennummer&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;VersNr&lt;a name=\"aktin-cs-feldnamen-VersNr\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Versichertennummer&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Notfallgeschehen&lt;a name=\"aktin-cs-feldnamen-Notfallgeschehen\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Notfallgeschehen und Anamnese&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;BMIunter40&lt;a name=\"aktin-cs-feldnamen-BMIunter40\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;BMI unter 40&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Versorgungssituation&lt;a name=\"aktin-cs-feldnamen-Versorgungssituation\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Versorgungssituation vor dem Notfall&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;AntikoagulanzienVorEreignis&lt;a name=\"aktin-cs-feldnamen-AntikoagulanzienVorEreignis\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Antikoagulation vor dem Notfall&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Ersthelfermassnahmen&lt;a name=\"aktin-cs-feldnamen-Ersthelfermassnahmen\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Ersthelfermaßnahmen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Dialysepflichtigkeit&lt;a name=\"aktin-cs-feldnamen-Dialysepflichtigkeit\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Dialysepflicht&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Infektiositaet&lt;a name=\"aktin-cs-feldnamen-Infektiositaet\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Bekannte Infektiosität&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;VitalProblem&lt;a name=\"aktin-cs-feldnamen-VitalProblem\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Vitale Probleme (cABCDE)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ErsteMesswerteUndBefunde&lt;a name=\"aktin-cs-feldnamen-ErsteMesswerteUndBefunde\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Erste Messwerte und Befunde&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Bewusstsein1&lt;a name=\"aktin-cs-feldnamen-Bewusstsein1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Bewusstseinslage&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GlasgowComaScale1&lt;a name=\"aktin-cs-feldnamen-GlasgowComaScale1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;GCS&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;NeurologischeAuffaelligkeiten1&lt;a name=\"aktin-cs-feldnamen-NeurologischeAuffaelligkeiten1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Neurologische Auffälligkeiten&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;SystolischerBlutdruck1&lt;a name=\"aktin-cs-feldnamen-SystolischerBlutdruck1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Blutdruck systolisch&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EKGBefund1&lt;a name=\"aktin-cs-feldnamen-EKGBefund1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;EKG-Befund&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Herzfrequenz1&lt;a name=\"aktin-cs-feldnamen-Herzfrequenz1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Herzfrequenz&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Atemfrequenz1&lt;a name=\"aktin-cs-feldnamen-Atemfrequenz1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Atemfrequenz&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Sauerstoffsaettigung1&lt;a name=\"aktin-cs-feldnamen-Sauerstoffsaettigung1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sauerstoffsättigung (SpO₂)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Rekapillarisierungszeit&lt;a name=\"aktin-cs-feldnamen-Rekapillarisierungszeit\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Rekapillarisierungszeit&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Schmerzempfinden1&lt;a name=\"aktin-cs-feldnamen-Schmerzempfinden1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Schmerz (NRS)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Schmerzerleben&lt;a name=\"aktin-cs-feldnamen-Schmerzerleben\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Schmerz tolerabel&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Blutzuckerwert1&lt;a name=\"aktin-cs-feldnamen-Blutzuckerwert1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Blutzucker&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;BlutzuckerEinheit&lt;a name=\"aktin-cs-feldnamen-BlutzuckerEinheit\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einheit Blutzucker&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Temperatur&lt;a name=\"aktin-cs-feldnamen-Temperatur\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Körpertemperatur&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Atmung1&lt;a name=\"aktin-cs-feldnamen-Atmung1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Atmung (klinisch)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Hautbefunde&lt;a name=\"aktin-cs-feldnamen-Hautbefunde\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Hautbefund&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Psyche1&lt;a name=\"aktin-cs-feldnamen-Psyche1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Psychischer Zustand&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Pupillenweite1&lt;a name=\"aktin-cs-feldnamen-Pupillenweite1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Pupillenweite&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Lichtreaktion1&lt;a name=\"aktin-cs-feldnamen-Lichtreaktion1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Lichtreaktion&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EtCO2Wert1&lt;a name=\"aktin-cs-feldnamen-EtCO2Wert1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;etCO₂ unter Beatmung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZeitErsteWerte&lt;a name=\"aktin-cs-feldnamen-ZeitErsteWerte\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zeitpunkt Erstbefund&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GCSAugenOeffnen1&lt;a name=\"aktin-cs-feldnamen-GCSAugenOeffnen1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;GCS Augenöffnen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GCSVerbaleReaktion1&lt;a name=\"aktin-cs-feldnamen-GCSVerbaleReaktion1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;GCS verbale Reaktion&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GCSMotorischArmRechts1&lt;a name=\"aktin-cs-feldnamen-GCSMotorischArmRechts1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;GCS Motorik Arm rechts&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GCSMotorischArmLinks1&lt;a name=\"aktin-cs-feldnamen-GCSMotorischArmLinks1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;GCS Motorik Arm links&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GCSMotorischBeinRechts1&lt;a name=\"aktin-cs-feldnamen-GCSMotorischBeinRechts1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;GCS Motorik Bein rechts&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GCSMotorischBeinLinks1&lt;a name=\"aktin-cs-feldnamen-GCSMotorischBeinLinks1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;GCS Motorik Bein links&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;NeurologischeAuffaelligkeitenSonstige1&lt;a name=\"aktin-cs-feldnamen-NeurologischeAuffaelligkeitenSonstige1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige neurologische Auffälligkeiten&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ExtremitaetenbewegungArmRechts1&lt;a name=\"aktin-cs-feldnamen-ExtremitaetenbewegungArmRechts1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kraft Arm rechts&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ExtremitaetenbewegungArmLinks1&lt;a name=\"aktin-cs-feldnamen-ExtremitaetenbewegungArmLinks1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kraft Arm links&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ExtremitaetenbewegungBeinRechts1&lt;a name=\"aktin-cs-feldnamen-ExtremitaetenbewegungBeinRechts1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kraft Bein rechts&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ExtremitaetenbewegungBeinLinks1&lt;a name=\"aktin-cs-feldnamen-ExtremitaetenbewegungBeinLinks1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kraft Bein links&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;PupillenweiteRechts1&lt;a name=\"aktin-cs-feldnamen-PupillenweiteRechts1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Pupillenweite rechts&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;PupillenweiteLinks1&lt;a name=\"aktin-cs-feldnamen-PupillenweiteLinks1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Pupillenweite links&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;LichtreaktionRechts1&lt;a name=\"aktin-cs-feldnamen-LichtreaktionRechts1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Lichtreaktion rechts&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;LichtreaktionLinks1&lt;a name=\"aktin-cs-feldnamen-LichtreaktionLinks1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Lichtreaktion links&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DiastolischerBlutdruck1&lt;a name=\"aktin-cs-feldnamen-DiastolischerBlutdruck1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Blutdruck diastolisch&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;SauerstoffsaettigungRaumluft1&lt;a name=\"aktin-cs-feldnamen-SauerstoffsaettigungRaumluft1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;SpO₂ bei Raumluft gemessen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;HerzfrequenzRhythmisch1&lt;a name=\"aktin-cs-feldnamen-HerzfrequenzRhythmisch1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Herzaktion rhythmisch&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;qSOFA&lt;a name=\"aktin-cs-feldnamen-qSOFA\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;qSOFA-Score&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;NEWS2Score&lt;a name=\"aktin-cs-feldnamen-NEWS2Score\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;NEWS2-Score&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ErstbefundeVerlegung&lt;a name=\"aktin-cs-feldnamen-ErstbefundeVerlegung\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Erstbefunde Verlegung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;VBeatmung&lt;a name=\"aktin-cs-feldnamen-VBeatmung\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Beatmung bei Verlegung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;VBeatmungDetail&lt;a name=\"aktin-cs-feldnamen-VBeatmungDetail\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Differenzierte Beatmung (FiO₂ &amp;gt; 0,4)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;KatecholaminPflicht&lt;a name=\"aktin-cs-feldnamen-KatecholaminPflicht\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Katecholaminpflichtig&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;KatecholaminTherapie&lt;a name=\"aktin-cs-feldnamen-KatecholaminTherapie\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Mehr als ein Katecholamin&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;FortlaufendSedierung&lt;a name=\"aktin-cs-feldnamen-FortlaufendSedierung\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Laufende Sedierung oder Narkose&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;VigilanzMinderung&lt;a name=\"aktin-cs-feldnamen-VigilanzMinderung\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Vigilanzminderung (GCS &amp;lt; 9)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;InvasivBlutdruck&lt;a name=\"aktin-cs-feldnamen-InvasivBlutdruck\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Invasive Blutdruckmessung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;SpezDevices&lt;a name=\"aktin-cs-feldnamen-SpezDevices\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Spezielle Devices&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;AnzahlPerfusor&lt;a name=\"aktin-cs-feldnamen-AnzahlPerfusor\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Anzahl Perfusoren&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EinschaetzungVerlegungsarzt&lt;a name=\"aktin-cs-feldnamen-EinschaetzungVerlegungsarzt\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einschätzung ärztliche Verlegungsbegleitung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;IndikationArztbegleitung&lt;a name=\"aktin-cs-feldnamen-IndikationArztbegleitung\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Indikation Arztbegleitung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZDringlichkeit&lt;a name=\"aktin-cs-feldnamen-ZDringlichkeit\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zeitliche Dringlichkeit&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;IndikationIT&lt;a name=\"aktin-cs-feldnamen-IndikationIT\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Indikation Intensivtransport&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Diagnosen&lt;a name=\"aktin-cs-feldnamen-Diagnosen\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Diagnosen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Diagnose&lt;a name=\"aktin-cs-feldnamen-Diagnose\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Verdachtsdiagnosen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DiagnoseSonstige_ZNS&lt;a name=\"aktin-cs-feldnamen-DiagnoseSonstige_ZNS\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige Diagnose ZNS&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DiagnoseSonstige_HerzKreislauf&lt;a name=\"aktin-cs-feldnamen-DiagnoseSonstige_HerzKreislauf\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige Diagnose Herz-Kreislauf&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DiagnoseSonstige_Atmung&lt;a name=\"aktin-cs-feldnamen-DiagnoseSonstige_Atmung\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige Diagnose Atmung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DiagnoseSonstige_Abdomen&lt;a name=\"aktin-cs-feldnamen-DiagnoseSonstige_Abdomen\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige Diagnose Abdomen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DiagnoseSonstige_Psychiatrie&lt;a name=\"aktin-cs-feldnamen-DiagnoseSonstige_Psychiatrie\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige Diagnose Psychiatrie&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DiagnoseSonstige_Stoffwechsel&lt;a name=\"aktin-cs-feldnamen-DiagnoseSonstige_Stoffwechsel\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige Diagnose Stoffwechsel&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DiagnoseSonstige_Paediatrie&lt;a name=\"aktin-cs-feldnamen-DiagnoseSonstige_Paediatrie\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige Diagnose Pädiatrie&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DiagnoseSonstige_Gynaekologie&lt;a name=\"aktin-cs-feldnamen-DiagnoseSonstige_Gynaekologie\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige Diagnose Gynäkologie&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DiagnoseSonstige_Sonstige&lt;a name=\"aktin-cs-feldnamen-DiagnoseSonstige_Sonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige Diagnose, übrige&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Heimbeatmung&lt;a name=\"aktin-cs-feldnamen-Heimbeatmung\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Heimbeatmung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Heimsauerstoff&lt;a name=\"aktin-cs-feldnamen-Heimsauerstoff\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Heimsauerstoff&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Erstdiagnosen&lt;a name=\"aktin-cs-feldnamen-Erstdiagnosen\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Erstdiagnosen (Freitext)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;VerletzungenDetails&lt;a name=\"aktin-cs-feldnamen-VerletzungenDetails\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Verletzungen im Detail&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Verletzungsmuster&lt;a name=\"aktin-cs-feldnamen-Verletzungsmuster\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Verletzungsmuster&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Unfallursache&lt;a name=\"aktin-cs-feldnamen-Unfallursache\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Unfallursache&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Unfallmechanismus&lt;a name=\"aktin-cs-feldnamen-Unfallmechanismus\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Unfallmechanismus&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Unfallhergang&lt;a name=\"aktin-cs-feldnamen-Unfallhergang\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Unfallhergang&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;HelmPat&lt;a name=\"aktin-cs-feldnamen-HelmPat\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Helm getragen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Penetrierend&lt;a name=\"aktin-cs-feldnamen-Penetrierend\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Penetrierende Verletzung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Instabil&lt;a name=\"aktin-cs-feldnamen-Instabil\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Instabile Verletzung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;SensomotorDefizit&lt;a name=\"aktin-cs-feldnamen-SensomotorDefizit\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sensomotorisches Defizit&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Amputation&lt;a name=\"aktin-cs-feldnamen-Amputation\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Amputation&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Unfallhergang2&lt;a name=\"aktin-cs-feldnamen-Unfallhergang2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Unfallart (Zusatz)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;VerletzungenSonstige&lt;a name=\"aktin-cs-feldnamen-VerletzungenSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige Verletzung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GewaltSonstige&lt;a name=\"aktin-cs-feldnamen-GewaltSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige Gewalteinwirkung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Scores&lt;a name=\"aktin-cs-feldnamen-Scores\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Scores&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;NACAScore&lt;a name=\"aktin-cs-feldnamen-NACAScore\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;NACA-Score&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;MNACAScore&lt;a name=\"aktin-cs-feldnamen-MNACAScore\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;M-NACA-Score (berechnet)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;RDMassnahmen&lt;a name=\"aktin-cs-feldnamen-RDMassnahmen\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Rettungsdienstliche Maßnahmen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Airway&lt;a name=\"aktin-cs-feldnamen-Airway\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Atemwegsmaßnahmen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Atemunterst&lt;a name=\"aktin-cs-feldnamen-Atemunterst\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Atemunterstützung und Beatmung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;CirculationZugang&lt;a name=\"aktin-cs-feldnamen-CirculationZugang\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Gefäßzugang&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;SpezMassn&lt;a name=\"aktin-cs-feldnamen-SpezMassn\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Spezielle Maßnahmen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EKG12Kanal&lt;a name=\"aktin-cs-feldnamen-EKG12Kanal\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;12-Kanal-EKG&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Medizintechnik&lt;a name=\"aktin-cs-feldnamen-Medizintechnik\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Medizintechnik&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;LagTrans&lt;a name=\"aktin-cs-feldnamen-LagTrans\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Lagerung und Rettungstechnik&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DurchfHeilkundlMassn&lt;a name=\"aktin-cs-feldnamen-DurchfHeilkundlMassn\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Eigenverantwortliche heilkundliche Maßnahmen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Behandlungspfad&lt;a name=\"aktin-cs-feldnamen-Behandlungspfad\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Behandlungspfad&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Airway2&lt;a name=\"aktin-cs-feldnamen-Airway2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Atemwegsmaßnahmen (Detail)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EndotrachealGroesse&lt;a name=\"aktin-cs-feldnamen-EndotrachealGroesse\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Tubusgröße&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;SauerstoffgabeLiterMin&lt;a name=\"aktin-cs-feldnamen-SauerstoffgabeLiterMin\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sauerstoff (l/min)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;IntubationVersuchAnzahl&lt;a name=\"aktin-cs-feldnamen-IntubationVersuchAnzahl\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Anzahl Intubationsversuche&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;CirculationZugang2&lt;a name=\"aktin-cs-feldnamen-CirculationZugang2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Vorhandene Zugänge&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZugangArt&lt;a name=\"aktin-cs-feldnamen-ZugangArt\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Art Gefäßzugang&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZugangArtSonstige&lt;a name=\"aktin-cs-feldnamen-ZugangArtSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Art Gefäßzugang, sonstige&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZugangOrt&lt;a name=\"aktin-cs-feldnamen-ZugangOrt\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Ort Gefäßzugang&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZugangOrtSonstige&lt;a name=\"aktin-cs-feldnamen-ZugangOrtSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Ort Gefäßzugang, sonstiger&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZugangSeite&lt;a name=\"aktin-cs-feldnamen-ZugangSeite\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Seite Gefäßzugang&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZugangGroesse&lt;a name=\"aktin-cs-feldnamen-ZugangGroesse\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Größe Gefäßzugang&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZugangGroesseSonstige&lt;a name=\"aktin-cs-feldnamen-ZugangGroesseSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Größe Gefäßzugang, sonstige&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZugangAnzahl&lt;a name=\"aktin-cs-feldnamen-ZugangAnzahl\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Anzahl Gefäßzugänge&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZugangErschwert&lt;a name=\"aktin-cs-feldnamen-ZugangErschwert\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zugang erschwert&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Beatmung&lt;a name=\"aktin-cs-feldnamen-Beatmung\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Beatmungsform&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;BeatmungFiO2&lt;a name=\"aktin-cs-feldnamen-BeatmungFiO2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;FiO₂ maximal&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;BeatmungAF&lt;a name=\"aktin-cs-feldnamen-BeatmungAF\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Beatmungsfrequenz maximal&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;BeatmungAMV&lt;a name=\"aktin-cs-feldnamen-BeatmungAMV\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Atemminutenvolumen maximal&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;BeatmungPEEP&lt;a name=\"aktin-cs-feldnamen-BeatmungPEEP\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;PEEP maximal&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;BeatmungPmax&lt;a name=\"aktin-cs-feldnamen-BeatmungPmax\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Spitzendruck maximal&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DefiArtGeraet&lt;a name=\"aktin-cs-feldnamen-DefiArtGeraet\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Art des Defibrillators&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DefiSchockZ1&lt;a name=\"aktin-cs-feldnamen-DefiSchockZ1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zeitpunkt erster Schock&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DefiSchockAnzahl&lt;a name=\"aktin-cs-feldnamen-DefiSchockAnzahl\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Anzahl Schocks&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DefiSchockEnergie&lt;a name=\"aktin-cs-feldnamen-DefiSchockEnergie\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Energie maximal&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;MassnahmenWeitere&lt;a name=\"aktin-cs-feldnamen-MassnahmenWeitere\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Weitere Maßnahmen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;MassnahmenLagerungSonstige&lt;a name=\"aktin-cs-feldnamen-MassnahmenLagerungSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Lagerung, sonstige&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;MassnahmenSpritzenpumpenAnzahl&lt;a name=\"aktin-cs-feldnamen-MassnahmenSpritzenpumpenAnzahl\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Anzahl Spritzenpumpen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;MassnahmenSonstige&lt;a name=\"aktin-cs-feldnamen-MassnahmenSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige Maßnahmen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DurchfHeilkundlMassnText&lt;a name=\"aktin-cs-feldnamen-DurchfHeilkundlMassnText\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Heilkundliche Maßnahmen (Freitext)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;MedikamentoeseTherapie&lt;a name=\"aktin-cs-feldnamen-MedikamentoeseTherapie\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Medikamentöse Therapie&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;MedikamentengabeEintrag&lt;a name=\"aktin-cs-feldnamen-MedikamentengabeEintrag\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einzelne Medikamentengabe&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;InfusionsgabeEintrag&lt;a name=\"aktin-cs-feldnamen-InfusionsgabeEintrag\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einzelne Infusionsgabe&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GefaesszugangEintrag&lt;a name=\"aktin-cs-feldnamen-GefaesszugangEintrag\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einzelner Gefäßzugang&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Medikamentengabe&lt;a name=\"aktin-cs-feldnamen-Medikamentengabe\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Medikamente&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Infusionsgabe&lt;a name=\"aktin-cs-feldnamen-Infusionsgabe\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Infusionen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;MedikamentengabeDosis&lt;a name=\"aktin-cs-feldnamen-MedikamentengabeDosis\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Dosis&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;InfusionsgabeMenge&lt;a name=\"aktin-cs-feldnamen-InfusionsgabeMenge\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Infusionsmenge&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Lysetherapie&lt;a name=\"aktin-cs-feldnamen-Lysetherapie\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Lysetherapie&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;LysetherapieBeginn&lt;a name=\"aktin-cs-feldnamen-LysetherapieBeginn\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Beginn Lysetherapie&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;AbschlussBefundeBT&lt;a name=\"aktin-cs-feldnamen-AbschlussBefundeBT\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Abschlussbefunde bei Transport&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Bewusstsein2&lt;a name=\"aktin-cs-feldnamen-Bewusstsein2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Bewusstseinslage&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GlasgowComaScale2&lt;a name=\"aktin-cs-feldnamen-GlasgowComaScale2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;GCS&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;NeurologischeAuffaelligkeiten2&lt;a name=\"aktin-cs-feldnamen-NeurologischeAuffaelligkeiten2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Neurologische Auffälligkeiten&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;SystolischerBlutdruck2&lt;a name=\"aktin-cs-feldnamen-SystolischerBlutdruck2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Blutdruck systolisch&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EKGBefund2&lt;a name=\"aktin-cs-feldnamen-EKGBefund2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;EKG-Befund&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Herzfrequenz2&lt;a name=\"aktin-cs-feldnamen-Herzfrequenz2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Herzfrequenz&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Atemfrequenz2&lt;a name=\"aktin-cs-feldnamen-Atemfrequenz2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Atemfrequenz&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Sauerstoffsaettigung2&lt;a name=\"aktin-cs-feldnamen-Sauerstoffsaettigung2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sauerstoffsättigung (SpO₂)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Schmerzempfinden2&lt;a name=\"aktin-cs-feldnamen-Schmerzempfinden2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Schmerz (NRS)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Atmung2&lt;a name=\"aktin-cs-feldnamen-Atmung2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Atmung (klinisch)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Psyche2&lt;a name=\"aktin-cs-feldnamen-Psyche2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Psychischer Zustand&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Pupillenweite2&lt;a name=\"aktin-cs-feldnamen-Pupillenweite2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Pupillenweite&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Lichtreaktion2&lt;a name=\"aktin-cs-feldnamen-Lichtreaktion2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Lichtreaktion&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;SoSiTransport&lt;a name=\"aktin-cs-feldnamen-SoSiTransport\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sondersignal bei Transport&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;OrtPatUeberg&lt;a name=\"aktin-cs-feldnamen-OrtPatUeberg\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Übergabeort&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZeitWerte2&lt;a name=\"aktin-cs-feldnamen-ZeitWerte2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zeitpunkt Abschlussbefund&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;NeurologieVerlauf&lt;a name=\"aktin-cs-feldnamen-NeurologieVerlauf\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Neurologischer Verlauf&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;GCSWert2&lt;a name=\"aktin-cs-feldnamen-GCSWert2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;GCS-Summe&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;NeurologischeAuffaelligkeitenSonstige2&lt;a name=\"aktin-cs-feldnamen-NeurologischeAuffaelligkeitenSonstige2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Sonstige neurologische Auffälligkeiten&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ExtremitaetenbewegungArmRechts2&lt;a name=\"aktin-cs-feldnamen-ExtremitaetenbewegungArmRechts2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kraft Arm rechts&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ExtremitaetenbewegungArmLinks2&lt;a name=\"aktin-cs-feldnamen-ExtremitaetenbewegungArmLinks2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kraft Arm links&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ExtremitaetenbewegungBeinRechts2&lt;a name=\"aktin-cs-feldnamen-ExtremitaetenbewegungBeinRechts2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kraft Bein rechts&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ExtremitaetenbewegungBeinLinks2&lt;a name=\"aktin-cs-feldnamen-ExtremitaetenbewegungBeinLinks2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kraft Bein links&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;PupillenweiteRechts2&lt;a name=\"aktin-cs-feldnamen-PupillenweiteRechts2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Pupillenweite rechts&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;PupillenweiteLinks2&lt;a name=\"aktin-cs-feldnamen-PupillenweiteLinks2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Pupillenweite links&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;LichtreaktionRechts2&lt;a name=\"aktin-cs-feldnamen-LichtreaktionRechts2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Lichtreaktion rechts&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;LichtreaktionLinks2&lt;a name=\"aktin-cs-feldnamen-LichtreaktionLinks2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Lichtreaktion links&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;DiastolischerBlutdruck2&lt;a name=\"aktin-cs-feldnamen-DiastolischerBlutdruck2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Blutdruck diastolisch&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;SauerstoffsaettigungRaumluft2&lt;a name=\"aktin-cs-feldnamen-SauerstoffsaettigungRaumluft2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;SpO₂ bei Raumluft gemessen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;HerzfrequenzRhythmisch2&lt;a name=\"aktin-cs-feldnamen-HerzfrequenzRhythmisch2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Herzaktion rhythmisch&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;OrtPatUebergSonstige&lt;a name=\"aktin-cs-feldnamen-OrtPatUebergSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Übergabeort, sonstiger&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;UebergVerzoegert&lt;a name=\"aktin-cs-feldnamen-UebergVerzoegert\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Übergabe verzögert&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;UebergName&lt;a name=\"aktin-cs-feldnamen-UebergName\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Übernehmende Person&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Bemerkungen&lt;a name=\"aktin-cs-feldnamen-Bemerkungen\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Bemerkungen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;AbschlussBefundeBTAV&lt;a name=\"aktin-cs-feldnamen-AbschlussBefundeBTAV\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Abschlussbefunde bei Transport und ambulanter Versorgung&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Blutzuckerwert2&lt;a name=\"aktin-cs-feldnamen-Blutzuckerwert2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Blutzucker (letzter Wert)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EtCO2Wert2&lt;a name=\"aktin-cs-feldnamen-EtCO2Wert2\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;etCO₂ (letzter Wert)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Zielklinik&lt;a name=\"aktin-cs-feldnamen-Zielklinik\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zielklinik&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;NummerZK&lt;a name=\"aktin-cs-feldnamen-NummerZK\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kennung Zielklinik&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;AnmeldungPatient&lt;a name=\"aktin-cs-feldnamen-AnmeldungPatient\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Voranmeldung erfolgt&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;AnmeldungWo&lt;a name=\"aktin-cs-feldnamen-AnmeldungWo\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Voranmeldung bei Ressource&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;AnmeldungWoSonstige&lt;a name=\"aktin-cs-feldnamen-AnmeldungWoSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Voranmeldung, sonstige Ressource&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Transportziel&lt;a name=\"aktin-cs-feldnamen-Transportziel\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Transportziel (Freitext)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;EinsatzBesonderheiten&lt;a name=\"aktin-cs-feldnamen-EinsatzBesonderheiten\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einsatzbesonderheiten&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Einsatzbesonderheiten&lt;a name=\"aktin-cs-feldnamen-Einsatzbesonderheiten\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Einsatzbesonderheiten&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;PreEmergencyStatus&lt;a name=\"aktin-cs-feldnamen-PreEmergencyStatus\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zustand vor dem Notfall&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Reanimation&lt;a name=\"aktin-cs-feldnamen-Reanimation\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Reanimation&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Reanimationssituation&lt;a name=\"aktin-cs-feldnamen-Reanimationssituation\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Reanimationssituation&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ReanimationDetails&lt;a name=\"aktin-cs-feldnamen-ReanimationDetails\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Reanimation im Detail&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;Reanimationstechnik&lt;a name=\"aktin-cs-feldnamen-Reanimationstechnik\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Reanimationstechnik&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;URKRSTST&lt;a name=\"aktin-cs-feldnamen-URKRSTST\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Vermutete Ursache Kreislaufstillstand&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;SPORT&lt;a name=\"aktin-cs-feldnamen-SPORT\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zusammenhang mit Sport&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZEOFR&lt;a name=\"aktin-cs-feldnamen-ZEOFR\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Eintreffen First Responder&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZCKB&lt;a name=\"aktin-cs-feldnamen-ZCKB\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kollaps beobachtet durch&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZCHDM&lt;a name=\"aktin-cs-feldnamen-ZCHDM\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Herzdruckmassage begonnen durch&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZCDEFI&lt;a name=\"aktin-cs-feldnamen-ZCDEFI\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Erste Defibrillation durch&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZHDM&lt;a name=\"aktin-cs-feldnamen-ZHDM\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Beginn Herzdruckmassage&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZDEFI1&lt;a name=\"aktin-cs-feldnamen-ZDEFI1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zeitpunkt erste Defibrillation&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZROSC1&lt;a name=\"aktin-cs-feldnamen-ZROSC1\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zeitpunkt erster ROSC&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ROSC&lt;a name=\"aktin-cs-feldnamen-ROSC\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;ROSC erreicht&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;KHAUF&lt;a name=\"aktin-cs-feldnamen-KHAUF\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Zustand bei Klinikaufnahme&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ZTOD&lt;a name=\"aktin-cs-feldnamen-ZTOD\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Ende der Reanimationsmaßnahmen&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ReanimationJa&lt;a name=\"aktin-cs-feldnamen-ReanimationJa\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Reanimationsverlauf&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ReanimationFeedback&lt;a name=\"aktin-cs-feldnamen-ReanimationFeedback\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Feedbacksystem eingesetzt&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ReanimationTelefon&lt;a name=\"aktin-cs-feldnamen-ReanimationTelefon\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Telefonreanimation&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ReanimationNein&lt;a name=\"aktin-cs-feldnamen-ReanimationNein\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Grund keine Reanimation&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ReanimationNeinSonstige&lt;a name=\"aktin-cs-feldnamen-ReanimationNeinSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Grund keine Reanimation, sonstiger&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;UrsacheSonstige&lt;a name=\"aktin-cs-feldnamen-UrsacheSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Ursache, sonstige&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;KollapsBeobachtetSonstige&lt;a name=\"aktin-cs-feldnamen-KollapsBeobachtetSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Kollaps beobachtet durch, sonstige&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;BeginnHDMSonstige&lt;a name=\"aktin-cs-feldnamen-BeginnHDMSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Herzdruckmassage begonnen durch, sonstige&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;ErsteDefiSonstige&lt;a name=\"aktin-cs-feldnamen-ErsteDefiSonstige\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Erste Defibrillation durch, sonstige&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;TodInfo&lt;a name=\"aktin-cs-feldnamen-TodInfo\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Todesumstände&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;TodArt&lt;a name=\"aktin-cs-feldnamen-TodArt\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Todesart&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=\"white-space:nowrap\"&gt;TodZeit&lt;a name=\"aktin-cs-feldnamen-TodZeit\"&gt; &lt;/a&gt;&lt;/td&gt;&lt;td&gt;Todeszeitpunkt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;"
+  },
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.url">url</a>" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.identifier">identifier</a>" : [
+    {
+      "<a href="http://hl7.org/fhir/R4/datatypes.html#Identifier#Identifier.system">system</a>" : "urn:ietf:rfc:3986",
+      "<a href="http://hl7.org/fhir/R4/datatypes.html#Identifier#Identifier.value">value</a>" : "urn:oid:2.16.840.1.113883.2.6.60.9.5.1"
+    }
+  ],
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.version">version</a>" : "2.0.0",
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.name">name</a>" : "AKTIN_CS_feldnamen",
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.title">title</a>" : "Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1",
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.status">status</a>" : "draft",
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.experimental">experimental</a>" : false,
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.date">date</a>" : "2026-12-14",
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.publisher">publisher</a>" : "AKTIN e.V.",
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.contact">contact</a>" : [
+    {
+      "<a href="http://hl7.org/fhir/R4/metadatatypes.html#ContactDetail#ContactDetail.name">name</a>" : "AKTIN e.V.",
+      "<a href="http://hl7.org/fhir/R4/metadatatypes.html#ContactDetail#ContactDetail.telecom">telecom</a>" : [
+        {
+          "<a href="http://hl7.org/fhir/R4/datatypes.html#ContactPoint#ContactPoint.system">system</a>" : "url",
+          "<a href="http://hl7.org/fhir/R4/datatypes.html#ContactPoint#ContactPoint.value">value</a>" : "https://www.aktin.org"
+        }
+      ]
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/metadatatypes.html#ContactDetail#ContactDetail.name">name</a>" : "AKTIN e.V.",
+      "<a href="http://hl7.org/fhir/R4/metadatatypes.html#ContactDetail#ContactDetail.telecom">telecom</a>" : [
+        {
+          "<a href="http://hl7.org/fhir/R4/datatypes.html#ContactPoint#ContactPoint.system">system</a>" : "url",
+          "<a href="http://hl7.org/fhir/R4/datatypes.html#ContactPoint#ContactPoint.value">value</a>" : "https://www.aktin.org/"
+        }
+      ]
+    }
+  ],
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.description">description</a>" : "Kodesystem mit den Kapitel- und Feldnamen (Spalte „Kapitel-/Feldname“) des Datensatzes DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 als Kodes.",
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.jurisdiction">jurisdiction</a>" : [
+    {
+      "<a href="http://hl7.org/fhir/R4/datatypes.html#CodeableConcept#CodeableConcept.coding">coding</a>" : [
+        {
+          "<a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.system">system</a>" : "urn:iso:std:iso:3166",
+          "<a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.code">code</a>" : "DEU"
+        }
+      ]
+    }
+  ],
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.copyright">copyright</a>" : "Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI).",
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.caseSensitive">caseSensitive</a>" : true,
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.content">content</a>" : "complete",
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.count">count</a>" : 283,
+  "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept">concept</a>" : [
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Strukturdaten",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Strukturdaten"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Protokolltyp",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Protokolltyp (NA/RD)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Standortkennung",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Standort Rettungsmittel (AGS)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ProjektID",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Projekt-ID"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Leitstelle",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Heimatleitstelle"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Softwarekennung",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Dokumentationssoftware und Version"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EinsatzNr",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einsatznummer"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "PatNr",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Patientennummer"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "AuftrNr",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Auftragsnummer"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "RettungstechnischeDaten",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Rettungstechnische Daten"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Primaerschluessel",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Primärschlüssel (Auftragsnummer Leitstelle)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EinsatzArt",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einsatzart"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Gemeindeschluessel",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Gemeindeschlüssel Einsatzort"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Postleitzahl",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Postleitzahl Einsatzort"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GeoEinsatzort",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Geokoordinaten Einsatzort"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EinsatzortTyp",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Art des Einsatzortes"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "RDTransport",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Transportierendes Rettungsmittel"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "AerztlBegleit",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Ärztliche Transportbegleitung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "NotarztNachgefordert",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Notarzt nachgefordert"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "TNANachgefordert",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Telenotarzt nachgefordert"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "KeinTranspMitPat",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kein Transport trotz Patientenkontakt"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "KeinTranspOhnePat",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kein Transport ohne Patientenkontakt"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DokRM",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Dokumentierendes Rettungsmittel"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "BeteilRM",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Beteiligte Rettungsmittel"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "AerztlQualifikation",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Ärztliche Qualifikation"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "StatusPersonal",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Qualifikation Personal"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EinsatzOrtName",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einsatzort (Ort)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EinsatzStrasseName",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einsatzort (Straße)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "KollapsBeobachtet",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kollaps beobachtet"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "AnkunftVorRettungsdienst",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Notarzt vor Rettungsdienst eingetroffen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "NotarztName",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Name Notärztin oder Notarzt"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "AssistenzName",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Name Assistenz"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "TeamName",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Weitere Teammitglieder"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "RufnameFahrzeug",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Funkrufname Fahrzeug"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "FehleinsatzGrund",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Grund Fehleinsatz"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Dokumentierend",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Dokumentierende Person"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZeitenEinsatzablauf",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zeiten Einsatzablauf"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Einsatzdatum",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einsatzdatum"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "SymptombeginnVor24h",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Symptombeginn länger als 24 h"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Symptombeginn",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zeitpunkt Symptombeginn"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "SymptombeginnGesichert",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Symptombeginn gesichert oder geschätzt"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZeitNotfallmeldung",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Eingang Notruf"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZeitAlarm",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Alarmierung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZeitAusruecken",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Ausrücken (Status 3)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZeitAnkunftEinsatzort",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Ankunft Einsatzort (Status 4)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZeitAnkunftPatientPatientenkontakt",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Ankunft beim Patienten"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZeitTransportbeginn",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Transportbeginn (Status 7)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZeitEintreffenTransportziel",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Ankunft Transportziel (Status 8)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZeitUebergabePatient",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Patientenübergabe"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZeitEinsatzende",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einsatzende"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Patientendaten",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Patientendaten"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Alter",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Alter"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ValiditaetAlter",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Alter gesichert oder geschätzt"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Geschlecht",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Geschlecht"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "PatName",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Nachname"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "PatPseudonym",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Pseudonym verwendet"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "PatVorname",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Vorname"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "PatGebDat",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Geburtsdatum"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GebDatGeschaetzt",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Geburtsdatum geschätzt"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Strasse",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Wohnadresse Straße"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Plz",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Wohnadresse Postleitzahl"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Ort",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Wohnadresse Ort"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Kasse",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Krankenkasse"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "KasseNr",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kassennummer"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "VersNr",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Versichertennummer"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Notfallgeschehen",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Notfallgeschehen und Anamnese"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "BMIunter40",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "BMI unter 40"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Versorgungssituation",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Versorgungssituation vor dem Notfall"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "AntikoagulanzienVorEreignis",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Antikoagulation vor dem Notfall"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Ersthelfermassnahmen",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Ersthelfermaßnahmen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Dialysepflichtigkeit",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Dialysepflicht"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Infektiositaet",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Bekannte Infektiosität"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "VitalProblem",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Vitale Probleme (cABCDE)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ErsteMesswerteUndBefunde",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Erste Messwerte und Befunde"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Bewusstsein1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Bewusstseinslage"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GlasgowComaScale1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "GCS"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "NeurologischeAuffaelligkeiten1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Neurologische Auffälligkeiten"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "SystolischerBlutdruck1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Blutdruck systolisch"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EKGBefund1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "EKG-Befund"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Herzfrequenz1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Herzfrequenz"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Atemfrequenz1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Atemfrequenz"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Sauerstoffsaettigung1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sauerstoffsättigung (SpO₂)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Rekapillarisierungszeit",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Rekapillarisierungszeit"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Schmerzempfinden1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Schmerz (NRS)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Schmerzerleben",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Schmerz tolerabel"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Blutzuckerwert1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Blutzucker"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "BlutzuckerEinheit",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einheit Blutzucker"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Temperatur",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Körpertemperatur"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Atmung1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Atmung (klinisch)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Hautbefunde",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Hautbefund"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Psyche1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Psychischer Zustand"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Pupillenweite1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Pupillenweite"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Lichtreaktion1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Lichtreaktion"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EtCO2Wert1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "etCO₂ unter Beatmung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZeitErsteWerte",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zeitpunkt Erstbefund"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GCSAugenOeffnen1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "GCS Augenöffnen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GCSVerbaleReaktion1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "GCS verbale Reaktion"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GCSMotorischArmRechts1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "GCS Motorik Arm rechts"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GCSMotorischArmLinks1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "GCS Motorik Arm links"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GCSMotorischBeinRechts1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "GCS Motorik Bein rechts"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GCSMotorischBeinLinks1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "GCS Motorik Bein links"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "NeurologischeAuffaelligkeitenSonstige1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige neurologische Auffälligkeiten"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ExtremitaetenbewegungArmRechts1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kraft Arm rechts"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ExtremitaetenbewegungArmLinks1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kraft Arm links"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ExtremitaetenbewegungBeinRechts1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kraft Bein rechts"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ExtremitaetenbewegungBeinLinks1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kraft Bein links"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "PupillenweiteRechts1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Pupillenweite rechts"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "PupillenweiteLinks1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Pupillenweite links"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "LichtreaktionRechts1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Lichtreaktion rechts"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "LichtreaktionLinks1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Lichtreaktion links"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DiastolischerBlutdruck1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Blutdruck diastolisch"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "SauerstoffsaettigungRaumluft1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "SpO₂ bei Raumluft gemessen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "HerzfrequenzRhythmisch1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Herzaktion rhythmisch"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "qSOFA",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "qSOFA-Score"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "NEWS2Score",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "NEWS2-Score"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ErstbefundeVerlegung",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Erstbefunde Verlegung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "VBeatmung",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Beatmung bei Verlegung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "VBeatmungDetail",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Differenzierte Beatmung (FiO₂ &gt; 0,4)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "KatecholaminPflicht",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Katecholaminpflichtig"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "KatecholaminTherapie",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Mehr als ein Katecholamin"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "FortlaufendSedierung",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Laufende Sedierung oder Narkose"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "VigilanzMinderung",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Vigilanzminderung (GCS &lt; 9)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "InvasivBlutdruck",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Invasive Blutdruckmessung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "SpezDevices",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Spezielle Devices"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "AnzahlPerfusor",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Anzahl Perfusoren"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EinschaetzungVerlegungsarzt",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einschätzung ärztliche Verlegungsbegleitung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "IndikationArztbegleitung",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Indikation Arztbegleitung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZDringlichkeit",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zeitliche Dringlichkeit"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "IndikationIT",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Indikation Intensivtransport"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Diagnosen",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Diagnosen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Diagnose",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Verdachtsdiagnosen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DiagnoseSonstige_ZNS",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige Diagnose ZNS"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DiagnoseSonstige_HerzKreislauf",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige Diagnose Herz-Kreislauf"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DiagnoseSonstige_Atmung",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige Diagnose Atmung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DiagnoseSonstige_Abdomen",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige Diagnose Abdomen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DiagnoseSonstige_Psychiatrie",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige Diagnose Psychiatrie"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DiagnoseSonstige_Stoffwechsel",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige Diagnose Stoffwechsel"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DiagnoseSonstige_Paediatrie",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige Diagnose Pädiatrie"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DiagnoseSonstige_Gynaekologie",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige Diagnose Gynäkologie"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DiagnoseSonstige_Sonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige Diagnose, übrige"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Heimbeatmung",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Heimbeatmung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Heimsauerstoff",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Heimsauerstoff"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Erstdiagnosen",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Erstdiagnosen (Freitext)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "VerletzungenDetails",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Verletzungen im Detail"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Verletzungsmuster",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Verletzungsmuster"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Unfallursache",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Unfallursache"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Unfallmechanismus",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Unfallmechanismus"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Unfallhergang",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Unfallhergang"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "HelmPat",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Helm getragen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Penetrierend",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Penetrierende Verletzung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Instabil",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Instabile Verletzung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "SensomotorDefizit",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sensomotorisches Defizit"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Amputation",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Amputation"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Unfallhergang2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Unfallart (Zusatz)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "VerletzungenSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige Verletzung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GewaltSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige Gewalteinwirkung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Scores",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Scores"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "NACAScore",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "NACA-Score"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "MNACAScore",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "M-NACA-Score (berechnet)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "RDMassnahmen",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Rettungsdienstliche Maßnahmen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Airway",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Atemwegsmaßnahmen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Atemunterst",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Atemunterstützung und Beatmung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "CirculationZugang",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Gefäßzugang"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "SpezMassn",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Spezielle Maßnahmen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EKG12Kanal",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "12-Kanal-EKG"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Medizintechnik",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Medizintechnik"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "LagTrans",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Lagerung und Rettungstechnik"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DurchfHeilkundlMassn",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Eigenverantwortliche heilkundliche Maßnahmen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Behandlungspfad",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Behandlungspfad"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Airway2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Atemwegsmaßnahmen (Detail)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EndotrachealGroesse",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Tubusgröße"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "SauerstoffgabeLiterMin",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sauerstoff (l/min)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "IntubationVersuchAnzahl",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Anzahl Intubationsversuche"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "CirculationZugang2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Vorhandene Zugänge"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZugangArt",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Art Gefäßzugang"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZugangArtSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Art Gefäßzugang, sonstige"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZugangOrt",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Ort Gefäßzugang"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZugangOrtSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Ort Gefäßzugang, sonstiger"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZugangSeite",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Seite Gefäßzugang"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZugangGroesse",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Größe Gefäßzugang"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZugangGroesseSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Größe Gefäßzugang, sonstige"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZugangAnzahl",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Anzahl Gefäßzugänge"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZugangErschwert",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zugang erschwert"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Beatmung",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Beatmungsform"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "BeatmungFiO2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "FiO₂ maximal"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "BeatmungAF",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Beatmungsfrequenz maximal"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "BeatmungAMV",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Atemminutenvolumen maximal"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "BeatmungPEEP",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "PEEP maximal"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "BeatmungPmax",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Spitzendruck maximal"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DefiArtGeraet",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Art des Defibrillators"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DefiSchockZ1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zeitpunkt erster Schock"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DefiSchockAnzahl",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Anzahl Schocks"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DefiSchockEnergie",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Energie maximal"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "MassnahmenWeitere",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Weitere Maßnahmen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "MassnahmenLagerungSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Lagerung, sonstige"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "MassnahmenSpritzenpumpenAnzahl",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Anzahl Spritzenpumpen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "MassnahmenSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige Maßnahmen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DurchfHeilkundlMassnText",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Heilkundliche Maßnahmen (Freitext)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "MedikamentoeseTherapie",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Medikamentöse Therapie"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "MedikamentengabeEintrag",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einzelne Medikamentengabe"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "InfusionsgabeEintrag",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einzelne Infusionsgabe"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GefaesszugangEintrag",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einzelner Gefäßzugang"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Medikamentengabe",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Medikamente"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Infusionsgabe",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Infusionen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "MedikamentengabeDosis",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Dosis"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "InfusionsgabeMenge",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Infusionsmenge"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Lysetherapie",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Lysetherapie"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "LysetherapieBeginn",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Beginn Lysetherapie"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "AbschlussBefundeBT",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Abschlussbefunde bei Transport"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Bewusstsein2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Bewusstseinslage"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GlasgowComaScale2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "GCS"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "NeurologischeAuffaelligkeiten2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Neurologische Auffälligkeiten"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "SystolischerBlutdruck2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Blutdruck systolisch"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EKGBefund2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "EKG-Befund"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Herzfrequenz2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Herzfrequenz"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Atemfrequenz2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Atemfrequenz"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Sauerstoffsaettigung2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sauerstoffsättigung (SpO₂)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Schmerzempfinden2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Schmerz (NRS)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Atmung2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Atmung (klinisch)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Psyche2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Psychischer Zustand"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Pupillenweite2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Pupillenweite"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Lichtreaktion2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Lichtreaktion"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "SoSiTransport",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sondersignal bei Transport"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "OrtPatUeberg",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Übergabeort"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZeitWerte2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zeitpunkt Abschlussbefund"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "NeurologieVerlauf",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Neurologischer Verlauf"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "GCSWert2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "GCS-Summe"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "NeurologischeAuffaelligkeitenSonstige2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Sonstige neurologische Auffälligkeiten"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ExtremitaetenbewegungArmRechts2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kraft Arm rechts"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ExtremitaetenbewegungArmLinks2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kraft Arm links"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ExtremitaetenbewegungBeinRechts2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kraft Bein rechts"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ExtremitaetenbewegungBeinLinks2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kraft Bein links"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "PupillenweiteRechts2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Pupillenweite rechts"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "PupillenweiteLinks2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Pupillenweite links"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "LichtreaktionRechts2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Lichtreaktion rechts"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "LichtreaktionLinks2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Lichtreaktion links"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "DiastolischerBlutdruck2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Blutdruck diastolisch"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "SauerstoffsaettigungRaumluft2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "SpO₂ bei Raumluft gemessen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "HerzfrequenzRhythmisch2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Herzaktion rhythmisch"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "OrtPatUebergSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Übergabeort, sonstiger"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "UebergVerzoegert",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Übergabe verzögert"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "UebergName",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Übernehmende Person"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Bemerkungen",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Bemerkungen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "AbschlussBefundeBTAV",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Abschlussbefunde bei Transport und ambulanter Versorgung"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Blutzuckerwert2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Blutzucker (letzter Wert)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EtCO2Wert2",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "etCO₂ (letzter Wert)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Zielklinik",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zielklinik"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "NummerZK",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kennung Zielklinik"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "AnmeldungPatient",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Voranmeldung erfolgt"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "AnmeldungWo",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Voranmeldung bei Ressource"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "AnmeldungWoSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Voranmeldung, sonstige Ressource"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Transportziel",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Transportziel (Freitext)"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "EinsatzBesonderheiten",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einsatzbesonderheiten"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Einsatzbesonderheiten",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Einsatzbesonderheiten"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "PreEmergencyStatus",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zustand vor dem Notfall"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Reanimation",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Reanimation"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Reanimationssituation",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Reanimationssituation"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ReanimationDetails",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Reanimation im Detail"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "Reanimationstechnik",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Reanimationstechnik"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "URKRSTST",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Vermutete Ursache Kreislaufstillstand"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "SPORT",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zusammenhang mit Sport"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZEOFR",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Eintreffen First Responder"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZCKB",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kollaps beobachtet durch"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZCHDM",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Herzdruckmassage begonnen durch"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZCDEFI",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Erste Defibrillation durch"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZHDM",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Beginn Herzdruckmassage"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZDEFI1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zeitpunkt erste Defibrillation"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZROSC1",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zeitpunkt erster ROSC"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ROSC",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "ROSC erreicht"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "KHAUF",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Zustand bei Klinikaufnahme"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ZTOD",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Ende der Reanimationsmaßnahmen"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ReanimationJa",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Reanimationsverlauf"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ReanimationFeedback",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Feedbacksystem eingesetzt"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ReanimationTelefon",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Telefonreanimation"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ReanimationNein",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Grund keine Reanimation"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ReanimationNeinSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Grund keine Reanimation, sonstiger"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "UrsacheSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Ursache, sonstige"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "KollapsBeobachtetSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Kollaps beobachtet durch, sonstige"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "BeginnHDMSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Herzdruckmassage begonnen durch, sonstige"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "ErsteDefiSonstige",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Erste Defibrillation durch, sonstige"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "TodInfo",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Todesumstände"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "TodArt",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Todesart"
+    },
+    {
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.code">code</a>" : "TodZeit",
+      "<a href="http://hl7.org/fhir/R4/codesystem.html#CodeSystem.concept.display">display</a>" : "Todeszeitpunkt"
+    }
+  ]
+}</code></pre>
+
+
+  <!-- insert notes if present -->
+  
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script src="assets/js/jquery.js" type="text/javascript"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script src="assets/js/jquery-ui.min.js" type="text/javascript"> </script>
+  <script src="assets/js/flags.js" type="text/javascript"> </script>
+
+  <script src="assets/js/window-hash.js" type="text/javascript"> </script>
+  <script src="assets/js/togglechanges.js" type="text/javascript"> </script>
+  <script src="assets/js/requirements-table.js" type="text/javascript"> </script>
+  <a name="bottom"> </a>
+  <div igtool="footer" id="segment-footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
+          Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-11 21:05:00 +0000">
+    2026-12-11
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333"><a name="l2250">​</a>
+
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="qa.html">QA Report</a>
+  <!-- <a style="color: #81BEF7" target="_blank" href="http://aktin.org/fhir/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> | -->
+  <a rel="license" style="color: #81BEF7" href="http://hl7.org/fhir/R4/license.html"><img src="cc0.png" alt="CC0" style="border-style: none;"/></a>
+  <!-- <a style="color: #81BEF7" href="todo.html">Search</a> | -->
+  <a style="color: #81BEF7" href="https://github.com/aktin-org/notfalldokumentation" target="_blank">Propose a change<img src="external.png" alt="external" style="vertical-align: baseline"/></a>
+  <div>
+  </div>
+
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script src="assets/js/bootstrap.min.js" type="text/javascript"> </script>
+  <script src="assets/js/respond.min.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard-btn.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor-hover.js" type="text/javascript"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>

@@ -1,0 +1,1311 @@
+{
+  "resourceType" : "ConceptMap",
+  "id" : "aktin-cm-notaufnahmeregister-transitionsversion",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap aktin-cm-notaufnahmeregister-transitionsversion</b></p><a name=\"aktin-cm-notaufnahmeregister-transitionsversion\"> </a><a name=\"hcaktin-cm-notaufnahmeregister-transitionsversion\"> </a><p>This mapping does not specify any particular context of use.</p><br/><p><b>Group 1 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-patient.html\">Patient (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Patient\">aktin-lm-notaufnahmeregister-transitionsversion.Patient</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-patient.html#s-Patient\">Patient</a></td><td>0..*</td><td></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Patient.Anschrift\">aktin-lm-notaufnahmeregister-transitionsversion.Patient.Anschrift</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-patient.html#s-Patient.address\">Patient.address</a></td><td>0..*</td><td>Address</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Patient.Anschrift.Postleitzahl\">aktin-lm-notaufnahmeregister-transitionsversion.Patient.Anschrift.Postleitzahl</a></td><td>1..1</td><td>string</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-patient.html#s-Patient.address.postalCode\">Patient.address.postalCode</a></td><td>0..1</td><td>string</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Patient.Identifikatoren\">aktin-lm-notaufnahmeregister-transitionsversion.Patient.Identifikatoren</a></td><td>1..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-patient.html#s-Patient.identifier\">Patient.identifier</a></td><td>0..*</td><td>Identifier</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Patient.Identifikatoren.PatientenId\">aktin-lm-notaufnahmeregister-transitionsversion.Patient.Identifikatoren.PatientenId</a></td><td>0..1</td><td>Identifier</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-patient.html#s-Patient.identifier:Patientennummer\">Patient.identifier:Patientennummer</a></td><td>0..1</td><td>Identifier</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-kostentrager.html\">Kostenträger (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager\">aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-kostentrager.html#s-Coverage\">Coverage</a></td><td>0..*</td><td></td><td>Selbstzahler: ISiKVersicherungsverhaeltnisSelbstzahler</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager.Kostentrager\">aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager.Kostentrager</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-kostentrager.html#s-Coverage.payor\">Coverage.payor</a></td><td>1..2</td><td>Reference</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager.Kostentrager.Name\">aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager.Kostentrager.Name</a></td><td>0..1</td><td>string</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-kostentrager.html#s-Coverage.payor.display\">Coverage.payor.display</a></td><td>1..1</td><td>string</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager.Versicherungsverhaltnis\">aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager.Versicherungsverhaltnis</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-kostentrager.html#s-Coverage\">Coverage</a></td><td>0..*</td><td></td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager.Versicherungsverhaltnis.Identifikation\">aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager.Versicherungsverhaltnis.Identifikation</a></td><td>0..1</td><td>Identifier</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-kostentrager.html#s-Coverage.subscriber.identifier.value\">Coverage.subscriber.identifier.value</a></td><td>1..1</td><td>string</td><td>zusätzlich Patient.identifier:VersichertenId</td></tr></table><hr/><p><b>Group 3 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-aufenthalt.html\">Aufenthalt (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-aufenthalt.html#s-Encounter\">Encounter</a></td><td>0..*</td><td></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Aufnahmezeitpunkt\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Aufnahmezeitpunkt</a></td><td>0..1</td><td>dateTime</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-aufenthalt.html#s-Encounter.period.start\">Encounter.period.start</a></td><td>0..1</td><td>dateTime</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Fallnummer\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Fallnummer</a></td><td>0..1</td><td>Identifier</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-aufenthalt.html#s-Encounter.identifier:Aufnahmenummer\">Encounter.identifier:Aufnahmenummer</a></td><td>0..1</td><td>Identifier</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Episodennummer\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Episodennummer</a></td><td>1..1</td><td>Identifier</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-aufenthalt.html#s-Encounter.identifier:Episodennummer\">Encounter.identifier:Episodennummer</a></td><td>1..1</td><td>Identifier</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.ZeitpunktErsterArztkontakt\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.ZeitpunktErsterArztkontakt</a></td><td>1..1</td><td>dateTime</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-aufenthalt.html#s-Encounter.participant.period.start\">Encounter.participant.period.start</a></td><td>0..1</td><td>dateTime</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.FuhrendeAbschlussdiagnoseqSequenznummer\">aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.FuhrendeAbschlussdiagnoseqSequenznummer</a></td><td>0..1</td><td>Count</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-aufenthalt.html#s-Encounter.diagnosis.rank\">Encounter.diagnosis.rank</a></td><td>0..1</td><td>positiveInt</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-aufenthalt.html#s-Encounter.hospitalization\">Encounter.hospitalization</a></td><td>0..1</td><td>BackboneElement</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.TypVerlegung\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.TypVerlegung</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-aufenthalt.html#s-Encounter.hospitalization.dischargeDisposition\">Encounter.hospitalization.dischargeDisposition</a></td><td>0..1</td><td>CodeableConcept</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.TypEntlassung\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.TypEntlassung</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-aufenthalt.html#s-Encounter.hospitalization.dischargeDisposition\">Encounter.hospitalization.dischargeDisposition</a></td><td>0..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 4 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-zuweisung.html\">Zuweisung (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.ZuweisungZurNotaufnahme\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.ZuweisungZurNotaufnahme</a></td><td>1..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-zuweisung.html#s-Observation\">Observation</a></td><td>0..*</td><td></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.ZuweisungZurNotaufnahme.Zuweisung\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.ZuweisungZurNotaufnahme.Zuweisung</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-zuweisung.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 5 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html\">Composition (Episodenzusammenfassung Notaufnahmeregister)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Transport\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Transport</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionTransportmittel\">Composition.section:sectionTransportmittel</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionErsteinschatzung\">Composition.section:sectionErsteinschatzung</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese</a></td><td>1..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionNotfallanamnese\">Composition.section:sectionNotfallanamnese</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.BeschwerdenBeiVorstellung\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.BeschwerdenBeiVorstellung</a></td><td>1..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionNotfallanamnese\">Composition.section:sectionNotfallanamnese</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.BeschwerdenBeiVorstellung.BeschwerdenBeiVorstellungFreitext\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.BeschwerdenBeiVorstellung.BeschwerdenBeiVorstellungFreitext</a></td><td>1..1</td><td>string</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionNotfallanamnese.text\">Composition.section:sectionNotfallanamnese.text</a></td><td>1..1</td><td>Narrative</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.NotfallanamneseDesPatienten\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.NotfallanamneseDesPatienten</a></td><td>1..1</td><td>markdown</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionNotfallanamnese.text\">Composition.section:sectionNotfallanamnese.text</a></td><td>1..1</td><td>Narrative</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionNotfallanamnese\">Composition.section:sectionNotfallanamnese</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient\">aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionAllergien\">Composition.section:sectionAllergien</a></td><td>0..1</td><td>BackboneElement</td><td>mit sectionSchwangerschaft und sectionTetanusschutz</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AbgeleiteteInformationenZurWeitergabe\">aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AbgeleiteteInformationenZurWeitergabe</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionAllergien\">Composition.section:sectionAllergien</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter</a></td><td>1..*</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionVitalparameter\">Composition.section:sectionVitalparameter</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Zeitpunkt\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Zeitpunkt</a></td><td>1..1</td><td>dateTime</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionVitalparameter\">Composition.section:sectionVitalparameter</a></td><td>0..1</td><td>BackboneElement</td><td>Observation.effective[x] der einzelnen Vitalparameter</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Scores\">aktin-lm-notaufnahmeregister-transitionsversion.Scores</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionVitalparameter\">Composition.section:sectionVitalparameter</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionDiagnostik\">Composition.section:sectionDiagnostik</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionDiagnostik\">Composition.section:sectionDiagnostik</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionDiagnostik\">Composition.section:sectionDiagnostik</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen\">aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen</a></td><td>1..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionMassnahmen\">Composition.section:sectionMassnahmen</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.MedikamentoseTherapie\">aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.MedikamentoseTherapie</a></td><td>0..*</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionPharmakotherapie\">Composition.section:sectionPharmakotherapie</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.MedikamentoseTherapie.Medikation\">aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.MedikamentoseTherapie.Medikation</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionPharmakotherapie.entry\">Composition.section:sectionPharmakotherapie.entry</a></td><td>1..*</td><td>Reference</td><td>ISiKMedikationsVerabreichung</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen\">aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionAbschlussdiagnosen\">Composition.section:sectionAbschlussdiagnosen</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.WeiteresProcedereTherapieempfehlungWeiterbehandler\">aktin-lm-notaufnahmeregister-transitionsversion.WeiteresProcedereTherapieempfehlungWeiterbehandler</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionProcedere\">Composition.section:sectionProcedere</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.WeiteresProcedereTherapieempfehlungWeiterbehandler.Procedere\">aktin-lm-notaufnahmeregister-transitionsversion.WeiteresProcedereTherapieempfehlungWeiterbehandler.Procedere</a></td><td>0..1</td><td>markdown</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionProcedere.text\">Composition.section:sectionProcedere.text</a></td><td>1..1</td><td>Narrative</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen\">aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionAddendumDokument\">Composition.section:sectionAddendumDokument</a></td><td>0..1</td><td>BackboneElement</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.BerechneteZeitintervalle\">aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.BerechneteZeitintervalle</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.html#s-Composition.section:sectionAddendumDokument\">Composition.section:sectionAddendumDokument</a></td><td>0..1</td><td>BackboneElement</td><td/></tr></table><hr/><p><b>Group 6 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-transportmittel.html\">Transportmittel (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Transport.Transportmittel\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Transport.Transportmittel</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-transportmittel.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 7 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-medizinische-begleitung.html\">Medizinische Begleitung (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Transport.MedizinischeBegleitung\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Transport.MedizinischeBegleitung</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-medizinische-begleitung.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 8 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-ergebnis-der-ersteinschatzung.html\">Ergebnis der Ersteinschätzung (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung</a></td><td>1..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-ergebnis-der-ersteinschatzung.html#s-Observation\">Observation</a></td><td>0..*</td><td></td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ErgebnisDerErsteinschatzung\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ErgebnisDerErsteinschatzung</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-ergebnis-der-ersteinschatzung.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>Quantity, CodeableConcept, string, boolean, integer, Range, Ratio, SampledData, time, dateTime, Period</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ZeitpunktDerErsteinschatzung\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ZeitpunktDerErsteinschatzung</a></td><td>1..1</td><td>dateTime</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-ergebnis-der-ersteinschatzung.html#s-Observation.effective_x_\">Observation.effective[x]</a></td><td>1..1</td><td>dateTime</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.VerwendetesErsteinschatzungssystem\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.VerwendetesErsteinschatzungssystem</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-ergebnis-der-ersteinschatzung.html#s-Observation.method\">Observation.method</a></td><td>1..1</td><td>CodeableConcept</td><td>Zielelement zu prüfen</td></tr></table><hr/><p><b>Group 9 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-manchester-triage-system.html\">Manchester Triage System (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-manchester-triage-system.html#s-Observation\">Observation</a></td><td>0..*</td><td></td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsprasentationsdiagramm\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsprasentationsdiagramm</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-manchester-triage-system.html#s-Observation\">Observation</a></td><td>0..*</td><td></td><td>MTS-Präsentationsdiagramm</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-manchester-triage-system.html#s-Observation\">Observation</a></td><td>0..*</td><td></td><td>MTS-Indikator</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator.MtsindikatorenRot\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator.MtsindikatorenRot</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-manchester-triage-system.html#s-Observation\">Observation</a></td><td>0..*</td><td></td><td>MTS-Indikatoren ROT</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator.MtsindikatorenOrange\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator.MtsindikatorenOrange</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-manchester-triage-system.html#s-Observation\">Observation</a></td><td>0..*</td><td></td><td>MTS-Indikatoren ORANGE</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator.MtsindikatorenGelb\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator.MtsindikatorenGelb</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-manchester-triage-system.html#s-Observation\">Observation</a></td><td>0..*</td><td></td><td>MTS-Indikatoren GELB</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator.MtsindikatorenGrun\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator.MtsindikatorenGrun</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-manchester-triage-system.html#s-Observation\">Observation</a></td><td>0..*</td><td></td><td>MTS-Indikatoren GRÜN</td></tr></table><hr/><p><b>Group 10 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-esitriage.html\">ESI-Triage (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.Esitriage\">aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.Esitriage</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-esitriage.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>1..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 11 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-beschwerden-bei-vorstellung-cedis.html\">Beschwerden bei Vorstellung CEDIS (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.BeschwerdenBeiVorstellung.BeschwerdenBeiVorstellungCedis\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.BeschwerdenBeiVorstellung.BeschwerdenBeiVorstellungCedis</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-beschwerden-bei-vorstellung-cedis.html#s-Condition.code\">Condition.code</a></td><td>0..1</td><td>CodeableConcept</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.BeschwerdenBeiVorstellung.Ereigniseintritt\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.BeschwerdenBeiVorstellung.Ereigniseintritt</a></td><td>0..1</td><td>dateTime</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-beschwerden-bei-vorstellung-cedis.html#s-Condition.onset_x_\">Condition.onset[x]</a></td><td>1..1</td><td>dateTime</td><td>Zielelement zu prüfen</td></tr></table><hr/><p><b>Group 12 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-unfallursache.html\">Unfallursache (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese.Unfallursache\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese.Unfallursache</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-unfallursache.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 13 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-fahrzeug-des-verunfallten.html\">Fahrzeug des Verunfallten (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese.FahrzeugDesVerunfallten\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese.FahrzeugDesVerunfallten</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-fahrzeug-des-verunfallten.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 14 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-unfallkinetik.html\">Unfallkinetik (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese.Unfallkinetik\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese.Unfallkinetik</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-unfallkinetik.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 15 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-unfallart-trauma-register.html\">Unfallart TraumaRegister (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese.UnfallartTraumaregister\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese.UnfallartTraumaregister</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-unfallart-trauma-register.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 16 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-verdacht-auf-alkohol-drogen-medikamenteneinfluss.html\">Verdacht auf Alkohol-, Drogen-, Medikamenteneinfluss? (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.VerdachtAufAlkoholDrogenMedikamenteneinflussq\">aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.VerdachtAufAlkoholDrogenMedikamenteneinflussq</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-verdacht-auf-alkohol-drogen-medikamenteneinfluss.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>Quantity, CodeableConcept, string, boolean, integer, Range, Ratio, SampledData, time, dateTime, Period</td></tr></table><hr/><p><b>Group 17 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-allergie.html\">Allergie (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien\">aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-allergie.html#s-AllergyIntolerance\">AllergyIntolerance</a></td><td>0..*</td><td></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AllergieBeschreibung\">aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AllergieBeschreibung</a></td><td>1..1</td><td>markdown</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-allergie.html#s-AllergyIntolerance.code.text\">AllergyIntolerance.code.text</a></td><td>1..1</td><td>string</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.Agens\">aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.Agens</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-allergie.html#s-AllergyIntolerance.code.coding\">AllergyIntolerance.code.coding</a></td><td>0..*</td><td>Coding</td></tr></table><hr/><p><b>Group 18 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-antibiotikaallergie.html\">Antibiotikaallergie (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AbgeleiteteInformationenZurWeitergabe.Antibiotikaallergie\">aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AbgeleiteteInformationenZurWeitergabe.Antibiotikaallergie</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-antibiotikaallergie.html#s-AllergyIntolerance.verificationStatus\">AllergyIntolerance.verificationStatus</a></td><td>1..1</td><td>CodeableConcept</td><td>ja = confirmed, nein = refuted</td></tr></table><hr/><p><b>Group 19 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-kontrastmittelallergie.html\">Kontrastmittelallergie (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AbgeleiteteInformationenZurWeitergabe.Kontrastmittelallergie\">aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AbgeleiteteInformationenZurWeitergabe.Kontrastmittelallergie</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-kontrastmittelallergie.html#s-AllergyIntolerance.verificationStatus\">AllergyIntolerance.verificationStatus</a></td><td>1..1</td><td>CodeableConcept</td><td>ja = confirmed, nein = refuted</td></tr></table><hr/><p><b>Group 20 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-schwangerschaftsstatus.html\">Schwangerschaftsstatus (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Schwangerschaft\">aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Schwangerschaft</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-schwangerschaftsstatus.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>1..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 21 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-tetanusschutz.html\">Tetanusschutz (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Tetanusschutz\">aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Tetanusschutz</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-tetanusschutz.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 22 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-vitalsigns-atemfrequenz.html\">Atemfrequenz</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Atemfrequenz\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Atemfrequenz</a></td><td>0..1</td><td>Quantity</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-atemfrequenz.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>Quantity, CodeableConcept, string, boolean, integer, Range, Ratio, SampledData, time, dateTime, Period</td></tr></table><hr/><p><b>Group 23 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung.html\">Pulsoximetrische Sauerstoffsättigung</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.PulsoximetrischeSauerstoffsattigung\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.PulsoximetrischeSauerstoffsattigung</a></td><td>0..1</td><td>Quantity</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>Quantity, CodeableConcept, string, boolean, integer, Range, Ratio, SampledData, time, dateTime, Period</td></tr></table><hr/><p><b>Group 24 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-vitalsigns-blutdruck.html\">Blutdruck</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Blutdruck\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Blutdruck</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-blutdruck.html#s-Observation\">Observation</a></td><td>0..*</td><td></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Blutdruck.SystolischerBlutdruck\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Blutdruck.SystolischerBlutdruck</a></td><td>0..1</td><td>Quantity</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-blutdruck.html#s-Observation.component:SystolicBP\">Observation.component:SystolicBP</a></td><td>1..1</td><td>BackboneElement</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Blutdruck.DiastolischerBlutdruck\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Blutdruck.DiastolischerBlutdruck</a></td><td>0..1</td><td>Quantity</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-blutdruck.html#s-Observation.component:DiastolicBP\">Observation.component:DiastolicBP</a></td><td>1..1</td><td>BackboneElement</td></tr></table><hr/><p><b>Group 25 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-vitalsigns-herzfrequenz.html\">Herzfrequenz</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Herzfrequenz\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Herzfrequenz</a></td><td>0..1</td><td>Quantity</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-herzfrequenz.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>Quantity, CodeableConcept, string, boolean, integer, Range, Ratio, SampledData, time, dateTime, Period</td></tr></table><hr/><p><b>Group 26 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-vitalsigns-pulsfrequenz.html\">Pulsfrequenz</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Puls\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Puls</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-pulsfrequenz.html#s-Observation\">Observation</a></td><td>0..*</td><td></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Puls.Pulsfrequenz\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Puls.Pulsfrequenz</a></td><td>0..1</td><td>Quantity</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-pulsfrequenz.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>Quantity</td></tr></table><hr/><p><b>Group 27 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-pupillenweite.html\">Pupillenweite (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenweite\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenweite</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-pupillenweite.html#s-Observation\">Observation</a></td><td>0..*</td><td></td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenweite.PupillenweiteRechts\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenweite.PupillenweiteRechts</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-pupillenweite.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td><td>bodySite = 52378001 (rechts)</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenweite.PupillenweiteLinks\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenweite.PupillenweiteLinks</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-pupillenweite.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td><td>bodySite = 16089004 (links)</td></tr></table><hr/><p><b>Group 28 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-pupillenreaktion.html\">Pupillenreaktion (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenreaktion\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenreaktion</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-pupillenreaktion.html#s-Observation\">Observation</a></td><td>0..*</td><td></td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenreaktion.PupillenreaktionRechts\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenreaktion.PupillenreaktionRechts</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-pupillenreaktion.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td><td>bodySite = 52378001 (rechts)</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenreaktion.PupillenreaktionLinks\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenreaktion.PupillenreaktionLinks</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-pupillenreaktion.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td><td>bodySite = 16089004 (links)</td></tr></table><hr/><p><b>Group 29 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-vitalsigns-korperkerntemperatur.html\">Körperkerntemperatur</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Korperkerntemperatur\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Korperkerntemperatur</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-korperkerntemperatur.html#s-Observation\">Observation</a></td><td>0..*</td><td></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Korperkerntemperatur.Korperkerntemperatur\">aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Korperkerntemperatur.Korperkerntemperatur</a></td><td>0..1</td><td>Quantity</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-korperkerntemperatur.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>Quantity, CodeableConcept, string, boolean, integer, Range, Ratio, SampledData, time, dateTime, Period</td></tr></table><hr/><p><b>Group 30 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html\">Glasgow Coma Scale (GCS)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs\">aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html#s-Observation\">Observation</a></td><td>0..*</td><td></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs.GcsAugenoffnen\">aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs.GcsAugenoffnen</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html#s-Observation.component:Eye\">Observation.component:Eye</a></td><td>0..1</td><td>BackboneElement</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs.GcsVerbaleAntwort\">aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs.GcsVerbaleAntwort</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html#s-Observation.component:Verbal\">Observation.component:Verbal</a></td><td>0..1</td><td>BackboneElement</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs.GcsMotorischeAntwort\">aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs.GcsMotorischeAntwort</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html#s-Observation.component:Motor\">Observation.component:Motor</a></td><td>0..1</td><td>BackboneElement</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs.GcsSumme\">aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs.GcsSumme</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>1..1</td><td>Quantity</td></tr></table><hr/><p><b>Group 31 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-modified-rankin-scale.html\">Modified Rankin Skala (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Scores.ModifiedRankinSkalaScore\">aktin-lm-notaufnahmeregister-transitionsversion.Scores.ModifiedRankinSkalaScore</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-modified-rankin-scale.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 32 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-vitalsigns-schmerz.html\">Schmerzmessung</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Scores.Schmerzmessung\">aktin-lm-notaufnahmeregister-transitionsversion.Scores.Schmerzmessung</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-schmerz.html#s-Observation\">Observation</a></td><td>0..*</td><td></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Scores.Schmerzmessung.NumerischenRatingSkala\">aktin-lm-notaufnahmeregister-transitionsversion.Scores.Schmerzmessung.NumerischenRatingSkala</a></td><td>0..1</td><td>Quantity</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-vitalsigns-schmerz.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>0..1</td><td>Quantity</td></tr></table><hr/><p><b>Group 33 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-mrt.html\">Magnetresonanztomographie (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik.Magnetresonanztomographie\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik.Magnetresonanztomographie</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-mrt.html#s-Procedure\">Procedure</a></td><td>0..*</td><td></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik.Magnetresonanztomographie.Untersuchungsregion\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik.Magnetresonanztomographie.Untersuchungsregion</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-mrt.html#s-Procedure.bodySite\">Procedure.bodySite</a></td><td>0..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 34 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-roentgen.html\">Röntgen (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik.Rontgen\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik.Rontgen</a></td><td>0..*</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-roentgen.html#s-Procedure\">Procedure</a></td><td>0..*</td><td></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik.Rontgen.Untersuchungsregion\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik.Rontgen.Untersuchungsregion</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-roentgen.html#s-Procedure.bodySite\">Procedure.bodySite</a></td><td>0..1</td><td>CodeableConcept</td></tr></table><hr/><p><b>Group 35 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-mikrobiologie-angefordert.html\">Mikrobiologie angefordert (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.MikrobiologieAngefordert\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.MikrobiologieAngefordert</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-mikrobiologie-angefordert.html#s-ServiceRequest\">ServiceRequest</a></td><td>0..*</td><td></td><td>ja = ServiceRequest vorhanden</td></tr></table><hr/><p><b>Group 36 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-bga-angefordert.html\">BGA angefordert (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.BgaAngefordert\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.BgaAngefordert</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-bga-angefordert.html#s-ServiceRequest\">ServiceRequest</a></td><td>0..*</td><td></td><td>ja = ServiceRequest vorhanden</td></tr></table><hr/><p><b>Group 37 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-ekg-angefordert.html\">EKG angefordert (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.EkgAngefordert\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.EkgAngefordert</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-ekg-angefordert.html#s-ServiceRequest\">ServiceRequest</a></td><td>0..*</td><td></td><td>ja = ServiceRequest vorhanden</td></tr></table><hr/><p><b>Group 38 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-sonographie-angefordert.html\">Sonographie angefordert (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.SonographieAngefordert\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.SonographieAngefordert</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-sonographie-angefordert.html#s-ServiceRequest\">ServiceRequest</a></td><td>0..*</td><td></td><td>ja = ServiceRequest vorhanden</td></tr></table><hr/><p><b>Group 39 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-rontgenthorax-angefordert.html\">Röntgenthorax angefordert (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.RontgenthoraxAngefordert\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.RontgenthoraxAngefordert</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-rontgenthorax-angefordert.html#s-ServiceRequest\">ServiceRequest</a></td><td>0..*</td><td></td><td>ja = ServiceRequest vorhanden</td></tr></table><hr/><p><b>Group 40 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-rontgenthorax-durchgefuhrt.html\">Röntgen-Thorax durchgeführt (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.RontgenthoraxDurchgefuhrt\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.RontgenthoraxDurchgefuhrt</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-rontgenthorax-durchgefuhrt.html#s-Procedure\">Procedure</a></td><td>0..*</td><td></td><td>ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert</td></tr></table><hr/><p><b>Group 41 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-rontgenbecken-durchgefuhrt.html\">Röntgen-Becken durchgeführt (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.RontgenbeckenDurchgefuhrt\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.RontgenbeckenDurchgefuhrt</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-rontgenbecken-durchgefuhrt.html#s-Procedure\">Procedure</a></td><td>0..*</td><td></td><td>ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert</td></tr></table><hr/><p><b>Group 42 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-rontgenwirbelsaule-durchgefuhrt.html\">Röntgen-Wirbelsäule durchgeführt (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.RontgenwirbelsauleDurchgefuhrt\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.RontgenwirbelsauleDurchgefuhrt</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-rontgenwirbelsaule-durchgefuhrt.html#s-Procedure\">Procedure</a></td><td>0..*</td><td></td><td>ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert</td></tr></table><hr/><p><b>Group 43 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-ct-kopf-durchgefuhrt.html\">CT Kopf durchgeführt (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtKopfDurchgefuhrt\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtKopfDurchgefuhrt</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-ct-kopf-durchgefuhrt.html#s-Procedure\">Procedure</a></td><td>0..*</td><td></td><td>ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert</td></tr></table><hr/><p><b>Group 44 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-ct-hws-durchgefuhrt.html\">CT HWS durchgeführt (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtHwsDurchgefuhrt\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtHwsDurchgefuhrt</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-ct-hws-durchgefuhrt.html#s-Procedure\">Procedure</a></td><td>0..*</td><td></td><td>ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert</td></tr></table><hr/><p><b>Group 45 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-ct-thorax-durchgefuhrt.html\">CT Thorax durchgeführt (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtThoraxDurchgefuhrt\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtThoraxDurchgefuhrt</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-ct-thorax-durchgefuhrt.html#s-Procedure\">Procedure</a></td><td>0..*</td><td></td><td>ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert</td></tr></table><hr/><p><b>Group 46 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-ct-abdomen-durchgefuhrt.html\">CT Abdomen durchgeführt (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtAbdomenDurchgefuhrt\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtAbdomenDurchgefuhrt</a></td><td>0..1</td><td>boolean</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-ct-abdomen-durchgefuhrt.html#s-Procedure\">Procedure</a></td><td>0..*</td><td></td><td>ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert</td></tr></table><hr/><p><b>Group 47 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-ct-bzw-mr-bzw-dsangiographie.html\">CT- bzw. MR- bzw. DS-Angiographie (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtBzwMrBzwDsangiographie\">aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtBzwMrBzwDsangiographie</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-ct-bzw-mr-bzw-dsangiographie.html#s-Procedure.code\">Procedure.code</a></td><td>1..1</td><td>CodeableConcept</td><td>Angabe über Procedure.code; nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status)</td></tr></table><hr/><p><b>Group 48 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-isolation.html\">Isolation (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.Isolation\">aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.Isolation</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-isolation.html#s-Procedure\">Procedure</a></td><td>0..*</td><td></td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.Isolation.Isolation\">aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.Isolation.Isolation</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-isolation.html#s-Procedure\">Procedure</a></td><td>0..*</td><td></td><td>ja = Procedure vorhanden</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.Isolation.IsolationBegrundung\">aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.Isolation.IsolationBegrundung</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-isolation.html#s-Procedure.reasonCode\">Procedure.reasonCode</a></td><td>0..1</td><td>CodeableConcept</td><td/></tr></table><hr/><p><b>Group 49 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-abschlussdiagnose.html\">Abschlussdiagnose (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Comment</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose\">aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose</a></td><td>0..*</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-abschlussdiagnose.html#s-Condition\">Condition</a></td><td>0..*</td><td></td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.FreitextAbschlussdiagnose\">aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.FreitextAbschlussdiagnose</a></td><td>0..1</td><td>markdown</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-abschlussdiagnose.html#s-Condition.code.text\">Condition.code.text</a></td><td>0..1</td><td>string</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.Icd10\">aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.Icd10</a></td><td>1..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-abschlussdiagnose.html#s-Condition.code.coding:ICD-10-GM\">Condition.code.coding:ICD-10-GM</a></td><td>0..1</td><td>Coding</td><td/></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.Icd10Sekundardiagnose\">aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.Icd10Sekundardiagnose</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-abschlussdiagnose.html#s-Condition.code.coding:ICD-10-GM\">Condition.code.coding:ICD-10-GM</a></td><td>0..1</td><td>Coding</td><td>eigene Condition mit extension:related auf die Primärdiagnose</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.Zusatzkennzeichen\">aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.Zusatzkennzeichen</a></td><td>0..1</td><td>CodeableConcept</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-abschlussdiagnose.html#s-Condition.code.coding:ICD-10-GM.extension:Diagnosesicherheit\">Condition.code.coding:ICD-10-GM.extension:Diagnosesicherheit</a></td><td>0..1</td><td>Extension</td><td/></tr></table><hr/><p><b>Group 50 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-zeitpunkt-entscheidung-zur-verlegung-entlassung.html\">Zeitpunkt Entscheidung zur Verlegung / Entlassung (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.ZeitpunktEntscheidungZurVerlegungEntlassung\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.ZeitpunktEntscheidungZurVerlegungEntlassung</a></td><td>0..1</td><td>dateTime</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-zeitpunkt-entscheidung-zur-verlegung-entlassung.html#s-Observation.effective_x_\">Observation.effective[x]</a></td><td>1..1</td><td>dateTime</td></tr></table><hr/><p><b>Group 51 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-zeitpunkt-patient-verlegungs-entlassungsfahig.html\">Zeitpunkt Patient verlegungs- / entlassungsfähig (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.ZeitpunktPatientVerlegungsEntlassungsfahig\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.ZeitpunktPatientVerlegungsEntlassungsfahig</a></td><td>0..1</td><td>dateTime</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-zeitpunkt-patient-verlegungs-entlassungsfahig.html#s-Observation.effective_x_\">Observation.effective[x]</a></td><td>1..1</td><td>dateTime</td></tr></table><hr/><p><b>Group 52 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-zeitpunkt-patient-verlegt-entlassen-nach.html\">Zeitpunkt Patient verlegt / entlassen nach (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.ZeitpunktPatientVerlegtEntlassenNach\">aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.ZeitpunktPatientVerlegtEntlassenNach</a></td><td>0..1</td><td>dateTime</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-zeitpunkt-patient-verlegt-entlassen-nach.html#s-Observation.effective_x_\">Observation.effective[x]</a></td><td>1..1</td><td>dateTime</td></tr></table><hr/><p><b>Group 53 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-zeit-bis-zum-export.html\">Zeit bis zum Export (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.BerechneteZeitintervalle.ZeitBisZumExport\">aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.BerechneteZeitintervalle.ZeitBisZumExport</a></td><td>0..1</td><td>Quantity</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-zeit-bis-zum-export.html#s-Observation.value_x_\">Observation.value[x]</a></td><td>1..1</td><td>Quantity</td></tr></table><hr/><p><b>Group 54 </b>Mapping from <a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html\">Notaufnahmeregister Transitionsversion 2026</a> to<a href=\"StructureDefinition-aktin-pr-edis.html\">EDIS (AKTIN)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Card.</b></td><td><b>Type</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Card.</b></td><td><b>Type</b></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.Datenbereitstellung\">aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.Datenbereitstellung</a></td><td>0..1</td><td>BackboneElement</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-relatedto\" title=\"relatedto\">is related to</a></td><td><a href=\"StructureDefinition-aktin-pr-edis.html#s-Device\">Device</a></td><td>0..*</td><td></td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.Datenbereitstellung.NameDesEdis\">aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.Datenbereitstellung.NameDesEdis</a></td><td>0..1</td><td>string</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-edis.html#s-Device.deviceName.name\">Device.deviceName.name</a></td><td>1..1</td><td>string</td></tr><tr><td><a href=\"StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion.html#s-aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.Datenbereitstellung.VersionDesEdis\">aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.Datenbereitstellung.VersionDesEdis</a></td><td>0..1</td><td>string</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td><a href=\"StructureDefinition-aktin-pr-edis.html#s-Device.version.value\">Device.version.value</a></td><td>1..1</td><td>string</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-notaufnahmeregister-transitionsversion",
+  "version" : "2.0.0",
+  "name" : "AktinConceptMapNotaufnahmeregisterTransitionsversion",
+  "title" : "AKTIN Mapping Notaufnahmeregister Transitionsversion",
+  "status" : "draft",
+  "experimental" : true,
+  "date" : "2026-12-11T21:05:12+00:00",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Mapping der Elemente des logischen Modells Notaufnahmeregister Transitionsversion (ART-DECOR-Transaktion 2.16.840.1.113883.2.6.60.3.4.60) auf die Profile und Elemente der Episodenzusammenfassung Notaufnahmeregister.\n\nNoch ohne Zielprofil und deshalb hier nicht aufgeführt: Direkter Arztkontakt (21559); Wildcard: Diagnostik (29601); Klinisch relevante Zeitangaben (29608); Zeitpunkt (29603); Zeitraum (29609); Code (29604); Wert (29605); Definitorischer Link (29606); Wildcard: Therapie (29610); Klinisch relevante Zeitangaben (29613); Zeitpunkt (29614); Zeitraum (29615); Code (29612); Definitorischer Link (29611).",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "group" : [{
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-patient",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Patient",
+      "display" : "Patient (10002)",
+      "target" : [{
+        "code" : "Patient",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Patient.Anschrift",
+      "display" : "Anschrift (20119)",
+      "target" : [{
+        "code" : "Patient.address",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Patient.Anschrift.Postleitzahl",
+      "display" : "Postleitzahl (20123)",
+      "target" : [{
+        "code" : "Patient.address.postalCode",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Patient.Identifikatoren",
+      "display" : "Identifikatoren (20187)",
+      "target" : [{
+        "code" : "Patient.identifier",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Patient.Identifikatoren.PatientenId",
+      "display" : "Patienten ID (3)",
+      "target" : [{
+        "code" : "Patient.identifier:Patientennummer",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-kostentrager",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager",
+      "display" : "Hauptkostenträger (20096)",
+      "target" : [{
+        "code" : "Coverage",
+        "equivalence" : "relatedto",
+        "comment" : "Selbstzahler: ISiKVersicherungsverhaeltnisSelbstzahler"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager.Kostentrager",
+      "display" : "Kostenträger (21578)",
+      "target" : [{
+        "code" : "Coverage.payor",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager.Kostentrager.Name",
+      "display" : "Name (21579)",
+      "target" : [{
+        "code" : "Coverage.payor.display",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager.Versicherungsverhaltnis",
+      "display" : "Versicherungsverhältnis (21581)",
+      "target" : [{
+        "code" : "Coverage",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Hauptkostentrager.Versicherungsverhaltnis.Identifikation",
+      "display" : "Identifikation (21582)",
+      "target" : [{
+        "code" : "Coverage.subscriber.identifier.value",
+        "equivalence" : "equivalent",
+        "comment" : "zusätzlich Patient.identifier:VersichertenId"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-aufenthalt",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen",
+      "display" : "Administrative Aufnahmeinformationen (20099)",
+      "target" : [{
+        "code" : "Encounter",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Aufnahmezeitpunkt",
+      "display" : "Aufnahmezeitpunkt (58)",
+      "target" : [{
+        "code" : "Encounter.period.start",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Fallnummer",
+      "display" : "Fallnummer (20094)",
+      "target" : [{
+        "code" : "Encounter.identifier:Aufnahmenummer",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Episodennummer",
+      "display" : "Episodennummer (20093)",
+      "target" : [{
+        "code" : "Encounter.identifier:Episodennummer",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.ZeitpunktErsterArztkontakt",
+      "display" : "Zeitpunkt erster Arztkontakt (37)",
+      "target" : [{
+        "code" : "Encounter.participant.period.start",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.FuhrendeAbschlussdiagnoseqSequenznummer",
+      "display" : "Führende Abschlussdiagnose? / Sequenznummer (20023)",
+      "target" : [{
+        "code" : "Encounter.diagnosis.rank",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen",
+      "display" : "Administrative Verlegungs-/Entlassungsinformationen (21607)",
+      "target" : [{
+        "code" : "Encounter.hospitalization",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.TypVerlegung",
+      "display" : "Typ Verlegung (20021)",
+      "target" : [{
+        "code" : "Encounter.hospitalization.dischargeDisposition",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.TypEntlassung",
+      "display" : "Typ Entlassung (20022)",
+      "target" : [{
+        "code" : "Encounter.hospitalization.dischargeDisposition",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-zuweisung",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.ZuweisungZurNotaufnahme",
+      "display" : "Zuweisung zur Notaufnahme (10017)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.ZuweisungZurNotaufnahme.Zuweisung",
+      "display" : "Zuweisung (22)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-episodenzusammenfassung-notaufnahmeregister",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Transport",
+      "display" : "Transport (10005)",
+      "target" : [{
+        "code" : "Composition.section:sectionTransportmittel",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung",
+      "display" : "Ersteinschätzung (10029)",
+      "target" : [{
+        "code" : "Composition.section:sectionErsteinschatzung",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese",
+      "display" : "Notfallanamnese (10030)",
+      "target" : [{
+        "code" : "Composition.section:sectionNotfallanamnese",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.BeschwerdenBeiVorstellung",
+      "display" : "Beschwerden bei Vorstellung (10034)",
+      "target" : [{
+        "code" : "Composition.section:sectionNotfallanamnese",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.BeschwerdenBeiVorstellung.BeschwerdenBeiVorstellungFreitext",
+      "display" : "Beschwerden bei Vorstellung (Freitext) (36)",
+      "target" : [{
+        "code" : "Composition.section:sectionNotfallanamnese.text",
+        "equivalence" : "wider"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.NotfallanamneseDesPatienten",
+      "display" : "Notfallanamnese des Patienten (40)",
+      "target" : [{
+        "code" : "Composition.section:sectionNotfallanamnese.text",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese",
+      "display" : "Unfall-Anamnese (20154)",
+      "target" : [{
+        "code" : "Composition.section:sectionNotfallanamnese",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient",
+      "display" : "Klinische Basisdaten Patient (10016)",
+      "target" : [{
+        "code" : "Composition.section:sectionAllergien",
+        "equivalence" : "relatedto",
+        "comment" : "mit sectionSchwangerschaft und sectionTetanusschutz"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AbgeleiteteInformationenZurWeitergabe",
+      "display" : "Abgeleitete Informationen zur Weitergabe (29219)",
+      "target" : [{
+        "code" : "Composition.section:sectionAllergien",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter",
+      "display" : "Vitalparameter (10006)",
+      "target" : [{
+        "code" : "Composition.section:sectionVitalparameter",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Zeitpunkt",
+      "display" : "Zeitpunkt (20366)",
+      "target" : [{
+        "code" : "Composition.section:sectionVitalparameter",
+        "equivalence" : "relatedto",
+        "comment" : "Observation.effective[x] der einzelnen Vitalparameter"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Scores",
+      "display" : "Scores (20207)",
+      "target" : [{
+        "code" : "Composition.section:sectionVitalparameter",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik",
+      "display" : "Diagnostik (10011)",
+      "target" : [{
+        "code" : "Composition.section:sectionDiagnostik",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik",
+      "display" : "Bildgebende Diagnostik (20720)",
+      "target" : [{
+        "code" : "Composition.section:sectionDiagnostik",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe",
+      "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe (21762)",
+      "target" : [{
+        "code" : "Composition.section:sectionDiagnostik",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen",
+      "display" : "Maßnahmen (22159)",
+      "target" : [{
+        "code" : "Composition.section:sectionMassnahmen",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.MedikamentoseTherapie",
+      "display" : "Medikamentöse Therapie (20668)",
+      "target" : [{
+        "code" : "Composition.section:sectionPharmakotherapie",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.MedikamentoseTherapie.Medikation",
+      "display" : "Medikation (30086)",
+      "target" : [{
+        "code" : "Composition.section:sectionPharmakotherapie.entry",
+        "equivalence" : "relatedto",
+        "comment" : "ISiKMedikationsVerabreichung"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen",
+      "display" : "Abschlussdiagnosen (10018)",
+      "target" : [{
+        "code" : "Composition.section:sectionAbschlussdiagnosen",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.WeiteresProcedereTherapieempfehlungWeiterbehandler",
+      "display" : "Weiteres Procedere / Therapieempfehlung / Weiterbehandler (10014)",
+      "target" : [{
+        "code" : "Composition.section:sectionProcedere",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.WeiteresProcedereTherapieempfehlungWeiterbehandler.Procedere",
+      "display" : "Procedere (46)",
+      "target" : [{
+        "code" : "Composition.section:sectionProcedere.text",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen",
+      "display" : "Dokumentationsinformationen (21743)",
+      "target" : [{
+        "code" : "Composition.section:sectionAddendumDokument",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.BerechneteZeitintervalle",
+      "display" : "Berechnete Zeitintervalle (21755)",
+      "target" : [{
+        "code" : "Composition.section:sectionAddendumDokument",
+        "equivalence" : "relatedto"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-transportmittel",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Transport.Transportmittel",
+      "display" : "Transportmittel (20139)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-medizinische-begleitung",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeAufnahmeinformationen.Transport.MedizinischeBegleitung",
+      "display" : "Medizinische Begleitung (20140)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-ergebnis-der-ersteinschatzung",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung",
+      "display" : "Parameter der Ersteinschätzung (29249)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ErgebnisDerErsteinschatzung",
+      "display" : "Ergebnis der Ersteinschätzung (21746)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ZeitpunktDerErsteinschatzung",
+      "display" : "Zeitpunkt der Ersteinschätzung (770)",
+      "target" : [{
+        "code" : "Observation.effective[x]",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.VerwendetesErsteinschatzungssystem",
+      "display" : "verwendetes Ersteinschätzungssystem (804)",
+      "target" : [{
+        "code" : "Observation.method",
+        "equivalence" : "relatedto",
+        "comment" : "Zielelement zu prüfen"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-manchester-triage-system",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem",
+      "display" : "Manchester Triage System (21715)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsprasentationsdiagramm",
+      "display" : "MTS-Präsentationsdiagramm (21074)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto",
+        "comment" : "MTS-Präsentationsdiagramm"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator",
+      "display" : "MTS-Indikator (22156)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto",
+        "comment" : "MTS-Indikator"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator.MtsindikatorenRot",
+      "display" : "MTS-Indikatoren ROT (21047)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto",
+        "comment" : "MTS-Indikatoren ROT"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator.MtsindikatorenOrange",
+      "display" : "MTS-Indikatoren ORANGE (21048)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto",
+        "comment" : "MTS-Indikatoren ORANGE"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator.MtsindikatorenGelb",
+      "display" : "MTS-Indikatoren GELB (21049)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto",
+        "comment" : "MTS-Indikatoren GELB"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.ManchesterTriageSystem.Mtsindikator.MtsindikatorenGrun",
+      "display" : "MTS-Indikatoren GRÜN (21050)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto",
+        "comment" : "MTS-Indikatoren GRÜN"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-esitriage",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung.Esitriage",
+      "display" : "ESI-Triage (21073)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-beschwerden-bei-vorstellung-cedis",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.BeschwerdenBeiVorstellung.BeschwerdenBeiVorstellungCedis",
+      "display" : "Beschwerden bei Vorstellung (CEDIS) (805)",
+      "target" : [{
+        "code" : "Condition.code",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.BeschwerdenBeiVorstellung.Ereigniseintritt",
+      "display" : "Ereigniseintritt (20101)",
+      "target" : [{
+        "code" : "Condition.onset[x]",
+        "equivalence" : "equivalent",
+        "comment" : "Zielelement zu prüfen"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallursache",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese.Unfallursache",
+      "display" : "Unfallursache (20156)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-fahrzeug-des-verunfallten",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese.FahrzeugDesVerunfallten",
+      "display" : "Fahrzeug des Verunfallten (20278)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallkinetik",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese.Unfallkinetik",
+      "display" : "Unfallkinetik (20280)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallart-trauma-register",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.Unfallanamnese.UnfallartTraumaregister",
+      "display" : "Unfallart TraumaRegister (21748)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-verdacht-auf-alkohol-drogen-medikamenteneinfluss",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Notfallanamnese.VerdachtAufAlkoholDrogenMedikamenteneinflussq",
+      "display" : "Verdacht auf Alkohol-, Drogen-, Medikamenteneinfluss? (20365)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-allergie",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien",
+      "display" : "Allergien (10009)",
+      "target" : [{
+        "code" : "AllergyIntolerance",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AllergieBeschreibung",
+      "display" : "Allergie Beschreibung (35)",
+      "target" : [{
+        "code" : "AllergyIntolerance.code.text",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.Agens",
+      "display" : "Agens (21593)",
+      "target" : [{
+        "code" : "AllergyIntolerance.code.coding",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-antibiotikaallergie",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AbgeleiteteInformationenZurWeitergabe.Antibiotikaallergie",
+      "display" : "Antibiotikaallergie (21598)",
+      "target" : [{
+        "code" : "AllergyIntolerance.verificationStatus",
+        "equivalence" : "equivalent",
+        "comment" : "ja = confirmed, nein = refuted"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-kontrastmittelallergie",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AbgeleiteteInformationenZurWeitergabe.Kontrastmittelallergie",
+      "display" : "Kontrastmittelallergie (21599)",
+      "target" : [{
+        "code" : "AllergyIntolerance.verificationStatus",
+        "equivalence" : "equivalent",
+        "comment" : "ja = confirmed, nein = refuted"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-schwangerschaftsstatus",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Schwangerschaft",
+      "display" : "Schwangerschaft (5)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-tetanusschutz",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Tetanusschutz",
+      "display" : "Tetanusschutz (6)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-atemfrequenz",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Atemfrequenz",
+      "display" : "Atemfrequenz (9)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.PulsoximetrischeSauerstoffsattigung",
+      "display" : "Pulsoximetrische Sauerstoffsättigung (10)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-blutdruck",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Blutdruck",
+      "display" : "Blutdruck (20141)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Blutdruck.SystolischerBlutdruck",
+      "display" : "Systolischer Blutdruck (11)",
+      "target" : [{
+        "code" : "Observation.component:SystolicBP",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Blutdruck.DiastolischerBlutdruck",
+      "display" : "Diastolischer Blutdruck (20143)",
+      "target" : [{
+        "code" : "Observation.component:DiastolicBP",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-herzfrequenz",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Herzfrequenz",
+      "display" : "Herzfrequenz (12)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-pulsfrequenz",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Puls",
+      "display" : "Puls (20146)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Puls.Pulsfrequenz",
+      "display" : "Pulsfrequenz (20282)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenweite",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenweite",
+      "display" : "Pupillenweite (10032)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenweite.PupillenweiteRechts",
+      "display" : "Pupillenweite (rechts) (18)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent",
+        "comment" : "bodySite = 52378001 (rechts)"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenweite.PupillenweiteLinks",
+      "display" : "Pupillenweite (links) (20018)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent",
+        "comment" : "bodySite = 16089004 (links)"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenreaktion",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenreaktion",
+      "display" : "Pupillenreaktion (10033)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenreaktion.PupillenreaktionRechts",
+      "display" : "Pupillenreaktion (rechts) (19)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent",
+        "comment" : "bodySite = 52378001 (rechts)"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Pupillenreaktion.PupillenreaktionLinks",
+      "display" : "Pupillenreaktion (links) (20019)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent",
+        "comment" : "bodySite = 16089004 (links)"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-korperkerntemperatur",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Korperkerntemperatur",
+      "display" : "Körperkerntemperatur (20)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Vitalparameter.Korperkerntemperatur.Korperkerntemperatur",
+      "display" : "Körperkerntemperatur (20050)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-glasgow-coma-scale",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs",
+      "display" : "Glasgow Coma Scale (GCS) (10007)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs.GcsAugenoffnen",
+      "display" : "GCS Augenöffnen (13)",
+      "target" : [{
+        "code" : "Observation.component:Eye",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs.GcsVerbaleAntwort",
+      "display" : "GCS verbale Antwort (14)",
+      "target" : [{
+        "code" : "Observation.component:Verbal",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs.GcsMotorischeAntwort",
+      "display" : "GCS motorische Antwort (16)",
+      "target" : [{
+        "code" : "Observation.component:Motor",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Scores.GlasgowComaScaleGcs.GcsSumme",
+      "display" : "GCS Summe (17)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-modified-rankin-scale",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Scores.ModifiedRankinSkalaScore",
+      "display" : "modified Rankin Skala Score (114)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-schmerz",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Scores.Schmerzmessung",
+      "display" : "Schmerzmessung (20815)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Scores.Schmerzmessung.NumerischenRatingSkala",
+      "display" : "Numerischen Rating Skala (21)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-mrt",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik.Magnetresonanztomographie",
+      "display" : "Magnetresonanztomographie (20727)",
+      "target" : [{
+        "code" : "Procedure",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik.Magnetresonanztomographie.Untersuchungsregion",
+      "display" : "Untersuchungsregion (20726)",
+      "target" : [{
+        "code" : "Procedure.bodySite",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-roentgen",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik.Rontgen",
+      "display" : "Röntgen (20728)",
+      "target" : [{
+        "code" : "Procedure",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.BildgebendeDiagnostik.Rontgen.Untersuchungsregion",
+      "display" : "Untersuchungsregion (20729)",
+      "target" : [{
+        "code" : "Procedure.bodySite",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-mikrobiologie-angefordert",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.MikrobiologieAngefordert",
+      "display" : "Mikrobiologie angefordert (21764)",
+      "target" : [{
+        "code" : "ServiceRequest",
+        "equivalence" : "equivalent",
+        "comment" : "ja = ServiceRequest vorhanden"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-bga-angefordert",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.BgaAngefordert",
+      "display" : "BGA angefordert (29264)",
+      "target" : [{
+        "code" : "ServiceRequest",
+        "equivalence" : "equivalent",
+        "comment" : "ja = ServiceRequest vorhanden"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-ekg-angefordert",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.EkgAngefordert",
+      "display" : "EKG angefordert (29265)",
+      "target" : [{
+        "code" : "ServiceRequest",
+        "equivalence" : "equivalent",
+        "comment" : "ja = ServiceRequest vorhanden"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-sonographie-angefordert",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.SonographieAngefordert",
+      "display" : "Sonographie angefordert (29266)",
+      "target" : [{
+        "code" : "ServiceRequest",
+        "equivalence" : "equivalent",
+        "comment" : "ja = ServiceRequest vorhanden"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-rontgenthorax-angefordert",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.RontgenthoraxAngefordert",
+      "display" : "Röntgenthorax angefordert (29267)",
+      "target" : [{
+        "code" : "ServiceRequest",
+        "equivalence" : "equivalent",
+        "comment" : "ja = ServiceRequest vorhanden"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-rontgenthorax-durchgefuhrt",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.RontgenthoraxDurchgefuhrt",
+      "display" : "Röntgen-Thorax durchgeführt (21964)",
+      "target" : [{
+        "code" : "Procedure",
+        "equivalence" : "equivalent",
+        "comment" : "ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-rontgenbecken-durchgefuhrt",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.RontgenbeckenDurchgefuhrt",
+      "display" : "Röntgen-Becken durchgeführt (21966)",
+      "target" : [{
+        "code" : "Procedure",
+        "equivalence" : "equivalent",
+        "comment" : "ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-rontgenwirbelsaule-durchgefuhrt",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.RontgenwirbelsauleDurchgefuhrt",
+      "display" : "Röntgen-Wirbelsäule durchgeführt (21968)",
+      "target" : [{
+        "code" : "Procedure",
+        "equivalence" : "equivalent",
+        "comment" : "ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-ct-kopf-durchgefuhrt",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtKopfDurchgefuhrt",
+      "display" : "CT Kopf durchgeführt (21972)",
+      "target" : [{
+        "code" : "Procedure",
+        "equivalence" : "equivalent",
+        "comment" : "ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-ct-hws-durchgefuhrt",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtHwsDurchgefuhrt",
+      "display" : "CT HWS durchgeführt (21974)",
+      "target" : [{
+        "code" : "Procedure",
+        "equivalence" : "equivalent",
+        "comment" : "ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-ct-thorax-durchgefuhrt",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtThoraxDurchgefuhrt",
+      "display" : "CT Thorax durchgeführt (21976)",
+      "target" : [{
+        "code" : "Procedure",
+        "equivalence" : "equivalent",
+        "comment" : "ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-ct-abdomen-durchgefuhrt",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtAbdomenDurchgefuhrt",
+      "display" : "CT Abdomen durchgeführt (21978)",
+      "target" : [{
+        "code" : "Procedure",
+        "equivalence" : "equivalent",
+        "comment" : "ja = status completed, nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status); keine Procedure = nicht dokumentiert"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-ct-bzw-mr-bzw-dsangiographie",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.AbgeleiteteInformationenUberDiagnostikZurWeitergabe.CtBzwMrBzwDsangiographie",
+      "display" : "CT- bzw. MR- bzw. DS-Angiographie (22056)",
+      "target" : [{
+        "code" : "Procedure.code",
+        "equivalence" : "equivalent",
+        "comment" : "Angabe über Procedure.code; nein = status not-done, unbekannt = status unknown (aktin-vs-prozedur-status)"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-isolation",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.Isolation",
+      "display" : "Isolation (10004)",
+      "target" : [{
+        "code" : "Procedure",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.Isolation.Isolation",
+      "display" : "Isolation (7)",
+      "target" : [{
+        "code" : "Procedure",
+        "equivalence" : "equivalent",
+        "comment" : "ja = Procedure vorhanden"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.Isolation.IsolationBegrundung",
+      "display" : "Isolation Begründung (8)",
+      "target" : [{
+        "code" : "Procedure.reasonCode",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-abschlussdiagnose",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose",
+      "display" : "Abschlussdiagnose (10012)",
+      "target" : [{
+        "code" : "Condition",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.FreitextAbschlussdiagnose",
+      "display" : "Freitext Abschlussdiagnose (42)",
+      "target" : [{
+        "code" : "Condition.code.text",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.Icd10",
+      "display" : "ICD-10 (44)",
+      "target" : [{
+        "code" : "Condition.code.coding:ICD-10-GM",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.Icd10Sekundardiagnose",
+      "display" : "ICD-10 Sekundärdiagnose (29508)",
+      "target" : [{
+        "code" : "Condition.code.coding:ICD-10-GM",
+        "equivalence" : "relatedto",
+        "comment" : "eigene Condition mit extension:related auf die Primärdiagnose"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Abschlussdiagnosen.Abschlussdiagnose.Zusatzkennzeichen",
+      "display" : "Zusatzkennzeichen (20024)",
+      "target" : [{
+        "code" : "Condition.code.coding:ICD-10-GM.extension:Diagnosesicherheit",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-zeitpunkt-entscheidung-zur-verlegung-entlassung",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.ZeitpunktEntscheidungZurVerlegungEntlassung",
+      "display" : "Zeitpunkt Entscheidung zur Verlegung / Entlassung (20237)",
+      "target" : [{
+        "code" : "Observation.effective[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-zeitpunkt-patient-verlegungs-entlassungsfahig",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.ZeitpunktPatientVerlegungsEntlassungsfahig",
+      "display" : "Zeitpunkt Patient verlegungs- / entlassungsfähig (20814)",
+      "target" : [{
+        "code" : "Observation.effective[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-zeitpunkt-patient-verlegt-entlassen-nach",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.AdministrativeVerlegungsentlassungsinformationen.ZeitpunktPatientVerlegtEntlassenNach",
+      "display" : "Zeitpunkt Patient verlegt / entlassen nach (882)",
+      "target" : [{
+        "code" : "Observation.effective[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-zeit-bis-zum-export",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.BerechneteZeitintervalle.ZeitBisZumExport",
+      "display" : "Zeit bis zum Export (21742)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-edis",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.Datenbereitstellung",
+      "display" : "Datenbereitstellung (21739)",
+      "target" : [{
+        "code" : "Device",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.Datenbereitstellung.NameDesEdis",
+      "display" : "Name des EDIS (21738)",
+      "target" : [{
+        "code" : "Device.deviceName.name",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.Datenbereitstellung.VersionDesEdis",
+      "display" : "Version des EDIS (21740)",
+      "target" : [{
+        "code" : "Device.version.value",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  }]
+}

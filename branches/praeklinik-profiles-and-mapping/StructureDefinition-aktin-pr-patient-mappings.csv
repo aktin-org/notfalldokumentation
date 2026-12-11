@@ -1,0 +1,148 @@
+"Id","rim","cda","w5","v2","loinc"
+"","","","","",""
+"Patient","Entity. Role, or Act
+Patient[classCode=PAT]","ClinicalDocument.recordTarget.patientRole","","",""
+"Patient.id","","","","",""
+"Patient.meta","","","","",""
+"Patient.implicitRules","","","","",""
+"Patient.language","","","","",""
+"Patient.text","Act.text?","","","",""
+"Patient.contained","N/A","","","",""
+"Patient.extension","N/A","","","",""
+"Patient.modifierExtension","N/A","","","",""
+"Patient.identifier","id",".id","FiveWs.identifier","PID-3",""
+"Patient.identifier:Patientennummer","id",".id","FiveWs.identifier","PID-3",""
+"Patient.identifier:Patientennummer.id","n/a","","","",""
+"Patient.identifier:Patientennummer.extension","n/a
+N/A","","","",""
+"Patient.identifier:Patientennummer.use","n/a
+Role.code or implied by context","","","N/A",""
+"Patient.identifier:Patientennummer.type","n/a
+CD
+Role.code or implied by context","","","CE/CNE/CWE
+CX.5",""
+"Patient.identifier:Patientennummer.system","n/a
+II.root or Role.id.root","","","CX.4 / EI-2-4",""
+"Patient.identifier:Patientennummer.value","n/a
+II.extension or II.root if system indicates OID or GUID (Or Role.id.extension or root)","","","CX.1 / EI.1",""
+"Patient.identifier:Patientennummer.period","n/a
+IVL<TS>[lowClosed=""true"" and highClosed=""true""] or URG<TS>[lowClosed=""true"" and highClosed=""true""]
+Role.effectiveTime or implied by context","","","DR
+CX.7 + CX.8",""
+"Patient.identifier:Patientennummer.assigner","n/a
+The target of a resource reference is a RIM entry point (Act, Role, or Entity)
+II.assigningAuthorityName but note that this is an improper use by the definition of the field.  Also Role.scoper","","","CX.4 / (CX.4,CX.9,CX.10)",""
+"Patient.identifier:VersichertenId","id",".id","FiveWs.identifier","PID-3",""
+"Patient.identifier:VersichertenId.id","n/a","","","",""
+"Patient.identifier:VersichertenId.extension","n/a
+N/A","","","",""
+"Patient.identifier:VersichertenId.use","n/a
+Role.code or implied by context","","","N/A",""
+"Patient.identifier:VersichertenId.type","n/a
+CD
+Role.code or implied by context","","","CE/CNE/CWE
+CX.5",""
+"Patient.identifier:VersichertenId.system","n/a
+II.root or Role.id.root","","","CX.4 / EI-2-4",""
+"Patient.identifier:VersichertenId.value","n/a
+II.extension or II.root if system indicates OID or GUID (Or Role.id.extension or root)","","","CX.1 / EI.1",""
+"Patient.identifier:VersichertenId.period","n/a
+IVL<TS>[lowClosed=""true"" and highClosed=""true""] or URG<TS>[lowClosed=""true"" and highClosed=""true""]
+Role.effectiveTime or implied by context","","","DR
+CX.7 + CX.8",""
+"Patient.identifier:VersichertenId.assigner","n/a
+The target of a resource reference is a RIM entry point (Act, Role, or Entity)
+II.assigningAuthorityName but note that this is an improper use by the definition of the field.  Also Role.scoper","","","CX.4 / (CX.4,CX.9,CX.10)",""
+"Patient.identifier:Versichertennummer_PKV","id",".id","FiveWs.identifier","PID-3",""
+"Patient.active","statusCode","n/a","FiveWs.status","",""
+"Patient.name","name",".patient.name","","PID-5, PID-9",""
+"Patient.telecom","telecom",".telecom","","PID-13, PID-14, PID-40",""
+"Patient.gender","player[classCode=PSN|ANM and determinerCode=INSTANCE]/administrativeGender",".patient.administrativeGenderCode","","PID-8",""
+"Patient.birthDate","player[classCode=PSN|ANM and determinerCode=INSTANCE]/birthTime",".patient.birthTime","","PID-7","21112-8"
+"Patient.deceased[x]","player[classCode=PSN|ANM and determinerCode=INSTANCE]/deceasedInd, player[classCode=PSN|ANM and determinerCode=INSTANCE]/deceasedTime","n/a","","PID-30  (bool) and PID-29 (datetime)",""
+"Patient.address","addr",".addr","","PID-11",""
+"Patient.address.id","n/a","","","",""
+"Patient.address.extension","n/a
+N/A","","","",""
+"Patient.address.extension:Stadtteil","n/a
+N/A
+ADXP[partType=PRE]","","","",""
+"Patient.address.use","n/a
+unique(./use)","","","XAD.7",""
+"Patient.address.type","n/a
+unique(./use)","","","XAD.18",""
+"Patient.address.text","n/a
+./formatted","","","XAD.1 + XAD.2 + XAD.3 + XAD.4 + XAD.5 + XAD.6",""
+"Patient.address.line","n/a
+AD.part[parttype = AL]","","","XAD.1 + XAD.2 (note: XAD.1 and XAD.2 have different meanings for a company address than for a person address)",""
+"Patient.address.line.id","n/a","","","",""
+"Patient.address.line.extension","n/a
+N/A","","","",""
+"Patient.address.line.extension:Strasse","n/a
+N/A
+ADXP[partType=STR]","","","",""
+"Patient.address.line.extension:Hausnummer","n/a
+N/A
+ADXP[partType=BNR]","","","",""
+"Patient.address.line.extension:Adresszusatz","n/a
+N/A
+ADXP[partType=ADL]","","","",""
+"Patient.address.line.extension:Postfach","n/a
+N/A
+ADXP[partType=POB]","","","",""
+"Patient.address.line.value","","","","",""
+"Patient.address.city","n/a
+AD.part[parttype = CTY]","","","XAD.3",""
+"Patient.address.district","n/a
+AD.part[parttype = CNT | CPA]","","","XAD.9",""
+"Patient.address.state","n/a
+AD.part[parttype = STA]","","","XAD.4",""
+"Patient.address.postalCode","n/a
+AD.part[parttype = ZIP]","","","XAD.5",""
+"Patient.address.country","n/a
+AD.part[parttype = CNT]","","","XAD.6",""
+"Patient.address.country.id","n/a","","","",""
+"Patient.address.country.extension","n/a
+N/A","","","",""
+"Patient.address.country.extension:countryCode","n/a
+N/A
+SC.code","","","",""
+"Patient.address.country.extension:countryCode.id","n/a","","","",""
+"Patient.address.country.extension:countryCode.extension","n/a
+N/A","","","",""
+"Patient.address.country.extension:countryCode.url","N/A","","","",""
+"Patient.address.country.extension:countryCode.value[x]","n/a
+N/A","","","",""
+"Patient.address.country.value","","","","",""
+"Patient.address.period","n/a
+IVL<TS>[lowClosed=""true"" and highClosed=""true""] or URG<TS>[lowClosed=""true"" and highClosed=""true""]
+./usablePeriod[type=""IVL<TS>""]","","","DR
+XAD.12 / XAD.13 + XAD.14",""
+"Patient.maritalStatus","player[classCode=PSN]/maritalStatusCode",".patient.maritalStatusCode","","PID-16",""
+"Patient.multipleBirth[x]","player[classCode=PSN|ANM and determinerCode=INSTANCE]/multipleBirthInd,  player[classCode=PSN|ANM and determinerCode=INSTANCE]/multipleBirthOrderNumber","n/a","","PID-24 (bool), PID-25 (integer)",""
+"Patient.photo","player[classCode=PSN|ANM and determinerCode=INSTANCE]/desc","n/a","","OBX-5 - needs a profile",""
+"Patient.contact","player[classCode=PSN|ANM and determinerCode=INSTANCE]/scopedRole[classCode=CON]","n/a","","",""
+"Patient.contact.id","n/a","","","",""
+"Patient.contact.extension","n/a","","","",""
+"Patient.contact.modifierExtension","N/A","","","",""
+"Patient.contact.relationship","code","n/a","","NK1-7, NK1-3",""
+"Patient.contact.name","name","n/a","","NK1-2",""
+"Patient.contact.telecom","telecom","n/a","","NK1-5, NK1-6, NK1-40",""
+"Patient.contact.address","addr","n/a","","NK1-4",""
+"Patient.contact.gender","player[classCode=PSN|ANM and determinerCode=INSTANCE]/administrativeGender","n/a","","NK1-15",""
+"Patient.contact.organization","scoper","n/a","","NK1-13, NK1-30, NK1-31, NK1-32, NK1-41",""
+"Patient.contact.period","effectiveTime","n/a","","",""
+"Patient.communication","LanguageCommunication","patient.languageCommunication","","",""
+"Patient.communication.id","n/a","","","",""
+"Patient.communication.extension","n/a","","","",""
+"Patient.communication.modifierExtension","N/A","","","",""
+"Patient.communication.language","player[classCode=PSN|ANM and determinerCode=INSTANCE]/languageCommunication/code",".languageCode","","PID-15, LAN-2",""
+"Patient.communication.preferred","preferenceInd",".preferenceInd","","PID-15",""
+"Patient.generalPractitioner","subjectOf.CareEvent.performer.AssignedEntity","n/a","","PD1-4",""
+"Patient.managingOrganization","scoper",".providerOrganization","","",""
+"Patient.link","outboundLink","n/a","","",""
+"Patient.link.id","n/a","","","",""
+"Patient.link.extension","n/a","","","",""
+"Patient.link.modifierExtension","N/A","","","",""
+"Patient.link.other","id","n/a","","PID-3, MRG-1",""
+"Patient.link.type","typeCode","n/a","","",""

@@ -1,0 +1,871 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<StructureMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-sm-prae-medikation"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: StructureMap aktin-sm-prae-medikation</b></p><a name="aktin-sm-prae-medikation"> </a><a name="hcaktin-sm-prae-medikation"> </a><pre class="fml">
+<b>map</b><span style="color: navy"> &quot;</span>http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation<span style="color: navy">&quot; = &quot;</span>aktin-sm-prae-medikation<span style="color: navy">&quot;
+
+</span><span style="color: navy">// </span><span style="color: green">Medikation aus dem Notfalleinsatzprotokoll: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement</span>
+
+<b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/questionnaireresponse.html" title="QuestionnaireResponse">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style="color: navy">&quot; </span><b>alias </b>QuestionnaireResponse <b>as </b><b>source</b>
+<b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/bundle.html" title="Bundle">http://hl7.org/fhir/StructureDefinition/Bundle</a><span style="color: navy">&quot; </span><b>alias </b>Bundle <b>as </b><b>target</b>
+<b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/medicationadministration.html" title="MedicationAdministration">http://hl7.org/fhir/StructureDefinition/MedicationAdministration</a><span style="color: navy">&quot; </span><b>alias </b>MedicationAdministration <b>as </b><b>target</b>
+<b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/medicationstatement.html" title="MedicationStatement">http://hl7.org/fhir/StructureDefinition/MedicationStatement</a><span style="color: navy">&quot; </span><b>alias </b>MedicationStatement <b>as </b><b>target</b>
+
+<span style="color: navy">// </span><span style="color: green">Entwurf, noch nicht mit einer Mapping-Engine ausgeführt.</span>
+<span style="color: navy">// </span><span style="color: green">Quelle: QuestionnaireResponse zum Questionnaire</span>
+<span style="color: navy">// </span><span style="color: green">http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll</span>
+<span style="color: navy">// </span><span style="color: green">Gruppe &quot;Medikamentöse Therapie&quot; (5199) mit den wiederholbaren Untergruppen</span>
+<span style="color: navy">// </span><span style="color: green">- &quot;Einzelne Medikamentengabe&quot; (5281): Medikamente (5200), Dosis (5202)</span>
+<span style="color: navy">// </span><span style="color: green">- &quot;Einzelne Infusionsgabe&quot; (5282):    Infusionen (5201), Infusionsmenge (5203)</span>
+<span style="color: navy">// </span><span style="color: green">Ziel:   Bundle mit je einer Ressource pro Untergruppe:</span>
+<span style="color: navy">// </span><span style="color: green">- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,</span>
+<span style="color: navy">// </span><span style="color: green">zum Beispiel 1001iv = Fentanyl i.v.</span>
+<span style="color: navy">// </span><span style="color: green">- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx</span>
+<span style="color: navy">// </span><span style="color: green">(&quot;vorbehandelt mit ...&quot;), zum Beispiel 1097xx.</span>
+<span style="color: navy">// </span><span style="color: green">Übersetzung der Codes:</span>
+<span style="color: navy">// </span><span style="color: green">- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)</span>
+<span style="color: navy">// </span><span style="color: green">- ATC:              ConceptMap aktin-cm-medikamente-atc</span>
+<span style="color: navy">// </span><span style="color: green">- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg</span>
+<span style="color: navy">// </span><span style="color: green">Dosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum</span>
+<span style="color: navy">// </span><span style="color: green">Medikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.</span>
+<b>group </b>Medikation<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle<span style="color: navy">)</span><span style="color: navy"> {
+</span>  qr<span style="color: navy"><b> -&gt; </b></span>bundle.type = <span style="color: blue">'collection'</span> <i>&quot;bundleTyp&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Gruppe Medikamentöse Therapie (5199)</span>
+  qr.item<b> as </b><span style="color: maroon">kapitel</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5199'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    <span style="color: navy">// </span><span style="color: green">Einzelne Medikamentengabe (5281) und Einzelne Infusionsgabe (5282), je Gabe eine Untergruppe</span>
+    kapitel.item<b> as </b><span style="color: maroon">eintrag</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5281') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5282')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      <span style="color: navy">// </span><span style="color: green">Medikamente (5200) beziehungsweise Infusionen (5201)</span>
+      eintrag.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5200') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5201')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        <span style="color: navy">// </span><span style="color: green">Gabe im Einsatz: Code endet nicht auf xx</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code.endsWith('xx').not()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'MedicationAdministration'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">gabe</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>Medikationsgabe<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">eintrag</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">gabe</span><span style="color: navy">)</span> <i>&quot;gabeFuellen&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;gabe&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">// </span><span style="color: green">Vorbehandlung: Code endet auf xx</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code.endsWith('xx')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'MedicationStatement'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">vorbehandlung</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>Vorbehandlung<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">eintrag</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">vorbehandlung</span><span style="color: navy">)</span> <i>&quot;vorbehandlungFuellen&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;vorbehandlung&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;medikamentOderInfusion&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;einzelneGabe&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;medikamentoeseTherapie&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><b>group </b>Medikationsgabe<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">eintrag</span>, <b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">gabe</span><span style="color: navy"> : </span>MedicationAdministration<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> gabe.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span>gabe.status = <span style="color: blue">'completed'</span> <i>&quot;status&quot;</i><span style="color: navy">;</span>
+  qr.subject<b> as </b><span style="color: maroon">patient</span><span style="color: navy"><b> -&gt; </b></span>gabe.subject = <span style="color: maroon">patient</span> <i>&quot;patient&quot;</i><span style="color: navy">;</span>
+  qr.encounter<b> as </b><span style="color: maroon">einsatz</span><span style="color: navy"><b> -&gt; </b></span>gabe.context = <span style="color: maroon">einsatz</span> <i>&quot;einsatz&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Das Protokoll kennt keinen Zeitpunkt je Gabe. Vorläufig gilt der Zeitpunkt der Dokumentation.</span>
+  qr.authored<b> as </b><span style="color: maroon">zeit</span><span style="color: navy"><b> -&gt; </b></span>gabe.effective = <span style="color: maroon">zeit</span> <i>&quot;zeitpunkt&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Medikament: ursprünglicher Code der Spezifikation plus Wirkstoff (SNOMED CT) und ATC-Code aus den ConceptMaps</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">code</span><span style="color: navy"><b> -&gt; </b></span>gabe.medication = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">medikament</span><b> then</b><span style="color: navy"> {
+</span>    code<span style="color: navy"><b> -&gt; </b></span>medikament.coding = <span style="color: maroon">code</span> <i>&quot;codeDerSpezifikation&quot;</i><span style="color: navy">;</span>
+    code<span style="color: navy"><b> -&gt; </b></span>medikament.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">code</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;wirkstoff&quot;</i><span style="color: navy">;</span>
+    code<span style="color: navy"><b> -&gt; </b></span>medikament.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">code</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-atc'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;atc&quot;</i><span style="color: navy">;</span>
+    code.display<b> as </b><span style="color: maroon">anzeige</span><span style="color: navy"><b> -&gt; </b></span>medikament.text = <span style="color: maroon">anzeige</span> <i>&quot;text&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;medikament&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Dosierung: Applikationsweg aus demselben Code, Dosis (5202) oder Infusionsmenge (5203) aus derselben Untergruppe</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span>gabe.dosage<b> as </b><span style="color: maroon">dosierung</span><b> then</b><span style="color: navy"> {
+</span>    antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">code</span><span style="color: navy"><b> -&gt; </b></span>dosierung.route = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">weg</span><b> then</b><span style="color: navy"> {
+</span>      code<span style="color: navy"><b> -&gt; </b></span>weg.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">code</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-applikationsweg'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;applikationsweg&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;weg&quot;</i><span style="color: navy">;</span>
+    eintrag.item<b> as </b><span style="color: maroon">angabe</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5202') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5203')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      angabe.answer<b> as </b><span style="color: maroon">wert</span><b> then</b><span style="color: navy"> {
+</span>        wert.value<b> as </b><span style="color: maroon">text</span><span style="color: navy"><b> -&gt; </b></span>dosierung.text = <span style="color: maroon">text</span> <i>&quot;dosisText&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;dosisAntwort&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;dosisOderMenge&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;dosierung&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><b>group </b>Vorbehandlung<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">eintrag</span>, <b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">vorbehandlung</span><span style="color: navy"> : </span>MedicationStatement<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> vorbehandlung.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-vorbehandlung'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span>vorbehandlung.status = <span style="color: blue">'unknown'</span> <i>&quot;status&quot;</i><span style="color: navy">;</span>
+  qr.subject<b> as </b><span style="color: maroon">patient</span><span style="color: navy"><b> -&gt; </b></span>vorbehandlung.subject = <span style="color: maroon">patient</span> <i>&quot;patient&quot;</i><span style="color: navy">;</span>
+  qr.encounter<b> as </b><span style="color: maroon">einsatz</span><span style="color: navy"><b> -&gt; </b></span>vorbehandlung.context = <span style="color: maroon">einsatz</span> <i>&quot;einsatz&quot;</i><span style="color: navy">;</span>
+  qr.authored<b> as </b><span style="color: maroon">zeit</span><span style="color: navy"><b> -&gt; </b></span>vorbehandlung.dateAsserted = <span style="color: maroon">zeit</span> <i>&quot;dokumentiertAm&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Ein Zeitpunkt der Vorbehandlung ist nicht dokumentiert: effective[x] mit data-absent-reason</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> vorbehandlung.effective = <b>create</b><span style="color: navy">(</span><span style="color: blue">'dateTime'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">zeitpunkt</span><span style="color: navy">, </span> zeitpunkt.extension<b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.url = <span style="color: blue">'http://hl7.org/fhir/StructureDefinition/data-absent-reason'</span><span style="color: navy">, </span> grund.value = <b>cast</b><span style="color: navy">(</span><span style="color: blue">'unknown'</span><span style="color: navy">, </span><span style="color: blue">'code'</span><span style="color: navy">)</span> <i>&quot;zeitpunktUnbekannt&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Medikament: ursprünglicher Code der Spezifikation plus Wirkstoffgruppe (SNOMED CT) und ATC-Code aus den ConceptMaps, kein Applikationsweg</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">code</span><span style="color: navy"><b> -&gt; </b></span>vorbehandlung.medication = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">medikament</span><b> then</b><span style="color: navy"> {
+</span>    code<span style="color: navy"><b> -&gt; </b></span>medikament.coding = <span style="color: maroon">code</span> <i>&quot;codeDerSpezifikation&quot;</i><span style="color: navy">;</span>
+    code<span style="color: navy"><b> -&gt; </b></span>medikament.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">code</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;wirkstoff&quot;</i><span style="color: navy">;</span>
+    code<span style="color: navy"><b> -&gt; </b></span>medikament.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">code</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-atc'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;atc&quot;</i><span style="color: navy">;</span>
+    code.display<b> as </b><span style="color: maroon">anzeige</span><span style="color: navy"><b> -&gt; </b></span>medikament.text = <span style="color: maroon">anzeige</span> <i>&quot;text&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;medikament&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Dosis oder Menge aus derselben Untergruppe, falls dokumentiert</span>
+  eintrag.item<b> as </b><span style="color: maroon">angabe</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5202') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5203')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    angabe.answer<b> as </b><span style="color: maroon">wert</span><span style="color: navy"><b> -&gt; </b></span>vorbehandlung.dosage<b> as </b><span style="color: maroon">dosierung</span><b> then</b><span style="color: navy"> {
+</span>      wert.value<b> as </b><span style="color: maroon">text</span><span style="color: navy"><b> -&gt; </b></span>dosierung.text = <span style="color: maroon">text</span> <i>&quot;dosisText&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;dosisAntwort&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;dosisOderMenge&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span></pre></div>
+  </text>
+  <url value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation"/>
+  <version value="2.0.0"/>
+  <name value="aktin-sm-prae-medikation"/>
+  <status value="draft"/>
+  <date value="2026-12-11T21:05:12+00:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Medikation aus dem Notfalleinsatzprotokoll: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <structure>
+    <url value="http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse"/>
+    <mode value="source"/>
+    <alias value="QuestionnaireResponse"/>
+  </structure>
+  <structure>
+    <url value="http://hl7.org/fhir/StructureDefinition/Bundle"/>
+    <mode value="target"/>
+    <alias value="Bundle"/>
+  </structure>
+  <structure>
+    <url value="http://hl7.org/fhir/StructureDefinition/MedicationAdministration"/>
+    <mode value="target"/>
+    <alias value="MedicationAdministration"/>
+  </structure>
+  <structure>
+    <url value="http://hl7.org/fhir/StructureDefinition/MedicationStatement"/>
+    <mode value="target"/>
+    <alias value="MedicationStatement"/>
+  </structure>
+  <group>
+    <name value="Medikation"/>
+    <typeMode value="none"/>
+    <documentation value="Entwurf, noch nicht mit einer Mapping-Engine ausgeführt.&#xD;&#xA;Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Gruppe &quot;Medikamentöse Therapie&quot; (5199) mit den wiederholbaren Untergruppen&#xD;&#xA;- &quot;Einzelne Medikamentengabe&quot; (5281): Medikamente (5200), Dosis (5202)&#xD;&#xA;- &quot;Einzelne Infusionsgabe&quot; (5282):    Infusionen (5201), Infusionsmenge (5203)&#xD;&#xA;Ziel:   Bundle mit je einer Ressource pro Untergruppe:&#xD;&#xA;- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,&#xD;&#xA;zum Beispiel 1001iv = Fentanyl i.v.&#xD;&#xA;- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx&#xD;&#xA;(&quot;vorbehandelt mit ...&quot;), zum Beispiel 1097xx.&#xD;&#xA;Übersetzung der Codes:&#xD;&#xA;- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)&#xD;&#xA;- ATC:              ConceptMap aktin-cm-medikamente-atc&#xD;&#xA;- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg&#xD;&#xA;Dosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum&#xD;&#xA;Medikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten."/>
+    <input>
+      <name value="qr"/>
+      <type value="QuestionnaireResponse"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="bundle"/>
+      <type value="Bundle"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="bundleTyp"/>
+      <source>
+        <context value="qr"/>
+      </source>
+      <target>
+        <context value="bundle"/>
+        <contextType value="variable"/>
+        <element value="type"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="collection"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="medikamentoeseTherapie"/>
+      <source>
+        <context value="qr"/>
+        <element value="item"/>
+        <variable value="kapitel"/>
+        <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5199'"/>
+      </source>
+      <rule>
+        <name value="einzelneGabe"/>
+        <source>
+          <context value="kapitel"/>
+          <element value="item"/>
+          <variable value="eintrag"/>
+          <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5281') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5282')"/>
+        </source>
+        <rule>
+          <name value="medikamentOderInfusion"/>
+          <source>
+            <context value="eintrag"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5200') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5201')"/>
+          </source>
+          <rule>
+            <name value="gabe"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="value.code.endsWith('xx').not()"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="gabe"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="MedicationAdministration"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="gabeFuellen"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Medikationsgabe"/>
+                <variable value="qr"/>
+                <variable value="eintrag"/>
+                <variable value="antwort"/>
+                <variable value="gabe"/>
+              </dependent>
+            </rule>
+            <documentation value="Gabe im Einsatz: Code endet nicht auf xx"/>
+          </rule>
+          <rule>
+            <name value="vorbehandlung"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="value.code.endsWith('xx')"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="vorbehandlung"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="MedicationStatement"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="vorbehandlungFuellen"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Vorbehandlung"/>
+                <variable value="qr"/>
+                <variable value="eintrag"/>
+                <variable value="antwort"/>
+                <variable value="vorbehandlung"/>
+              </dependent>
+            </rule>
+            <documentation value="Vorbehandlung: Code endet auf xx"/>
+          </rule>
+          <documentation value="Medikamente (5200) beziehungsweise Infusionen (5201)"/>
+        </rule>
+        <documentation value="Einzelne Medikamentengabe (5281) und Einzelne Infusionsgabe (5282), je Gabe eine Untergruppe"/>
+      </rule>
+      <documentation value="Gruppe Medikamentöse Therapie (5199)"/>
+    </rule>
+  </group>
+  <group>
+    <name value="Medikationsgabe"/>
+    <typeMode value="none"/>
+    <input>
+      <name value="qr"/>
+      <type value="QuestionnaireResponse"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="eintrag"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="gabe"/>
+      <type value="MedicationAdministration"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="gabe"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="status"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="gabe"/>
+        <contextType value="variable"/>
+        <element value="status"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="completed"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="patient"/>
+      <source>
+        <context value="qr"/>
+        <element value="subject"/>
+        <variable value="patient"/>
+      </source>
+      <target>
+        <context value="gabe"/>
+        <contextType value="variable"/>
+        <element value="subject"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="patient"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="einsatz"/>
+      <source>
+        <context value="qr"/>
+        <element value="encounter"/>
+        <variable value="einsatz"/>
+      </source>
+      <target>
+        <context value="gabe"/>
+        <contextType value="variable"/>
+        <element value="context"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="einsatz"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="zeitpunkt"/>
+      <source>
+        <context value="qr"/>
+        <element value="authored"/>
+        <variable value="zeit"/>
+      </source>
+      <target>
+        <context value="gabe"/>
+        <contextType value="variable"/>
+        <element value="effective"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="zeit"/>
+        </parameter>
+      </target>
+      <documentation value="Das Protokoll kennt keinen Zeitpunkt je Gabe. Vorläufig gilt der Zeitpunkt der Dokumentation."/>
+    </rule>
+    <rule>
+      <name value="medikament"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Coding"/>
+        <element value="value"/>
+        <variable value="code"/>
+      </source>
+      <target>
+        <context value="gabe"/>
+        <contextType value="variable"/>
+        <element value="medication"/>
+        <variable value="medikament"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <rule>
+        <name value="codeDerSpezifikation"/>
+        <source>
+          <context value="code"/>
+        </source>
+        <target>
+          <context value="medikament"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueId value="code"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="wirkstoff"/>
+        <source>
+          <context value="code"/>
+        </source>
+        <target>
+          <context value="medikament"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="code"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="atc"/>
+        <source>
+          <context value="code"/>
+        </source>
+        <target>
+          <context value="medikament"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="code"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-atc"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="text"/>
+        <source>
+          <context value="code"/>
+          <element value="display"/>
+          <variable value="anzeige"/>
+        </source>
+        <target>
+          <context value="medikament"/>
+          <contextType value="variable"/>
+          <element value="text"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueId value="anzeige"/>
+          </parameter>
+        </target>
+      </rule>
+      <documentation value="Medikament: ursprünglicher Code der Spezifikation plus Wirkstoff (SNOMED CT) und ATC-Code aus den ConceptMaps"/>
+    </rule>
+    <rule>
+      <name value="dosierung"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="gabe"/>
+        <contextType value="variable"/>
+        <element value="dosage"/>
+        <variable value="dosierung"/>
+      </target>
+      <rule>
+        <name value="weg"/>
+        <source>
+          <context value="antwort"/>
+          <type value="Coding"/>
+          <element value="value"/>
+          <variable value="code"/>
+        </source>
+        <target>
+          <context value="dosierung"/>
+          <contextType value="variable"/>
+          <element value="route"/>
+          <variable value="weg"/>
+          <transform value="create"/>
+          <parameter>
+            <valueString value="CodeableConcept"/>
+          </parameter>
+        </target>
+        <rule>
+          <name value="applikationsweg"/>
+          <source>
+            <context value="code"/>
+          </source>
+          <target>
+            <context value="weg"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <transform value="translate"/>
+            <parameter>
+              <valueId value="code"/>
+            </parameter>
+            <parameter>
+              <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-applikationsweg"/>
+            </parameter>
+            <parameter>
+              <valueString value="Coding"/>
+            </parameter>
+          </target>
+        </rule>
+      </rule>
+      <rule>
+        <name value="dosisOderMenge"/>
+        <source>
+          <context value="eintrag"/>
+          <element value="item"/>
+          <variable value="angabe"/>
+          <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5202') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5203')"/>
+        </source>
+        <rule>
+          <name value="dosisAntwort"/>
+          <source>
+            <context value="angabe"/>
+            <element value="answer"/>
+            <variable value="wert"/>
+          </source>
+          <rule>
+            <name value="dosisText"/>
+            <source>
+              <context value="wert"/>
+              <element value="value"/>
+              <variable value="text"/>
+            </source>
+            <target>
+              <context value="dosierung"/>
+              <contextType value="variable"/>
+              <element value="text"/>
+              <transform value="copy"/>
+              <parameter>
+                <valueId value="text"/>
+              </parameter>
+            </target>
+          </rule>
+        </rule>
+      </rule>
+      <documentation value="Dosierung: Applikationsweg aus demselben Code, Dosis (5202) oder Infusionsmenge (5203) aus derselben Untergruppe"/>
+    </rule>
+  </group>
+  <group>
+    <name value="Vorbehandlung"/>
+    <typeMode value="none"/>
+    <input>
+      <name value="qr"/>
+      <type value="QuestionnaireResponse"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="eintrag"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="vorbehandlung"/>
+      <type value="MedicationStatement"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="vorbehandlung"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-vorbehandlung"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="status"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="vorbehandlung"/>
+        <contextType value="variable"/>
+        <element value="status"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="unknown"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="patient"/>
+      <source>
+        <context value="qr"/>
+        <element value="subject"/>
+        <variable value="patient"/>
+      </source>
+      <target>
+        <context value="vorbehandlung"/>
+        <contextType value="variable"/>
+        <element value="subject"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="patient"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="einsatz"/>
+      <source>
+        <context value="qr"/>
+        <element value="encounter"/>
+        <variable value="einsatz"/>
+      </source>
+      <target>
+        <context value="vorbehandlung"/>
+        <contextType value="variable"/>
+        <element value="context"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="einsatz"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="dokumentiertAm"/>
+      <source>
+        <context value="qr"/>
+        <element value="authored"/>
+        <variable value="zeit"/>
+      </source>
+      <target>
+        <context value="vorbehandlung"/>
+        <contextType value="variable"/>
+        <element value="dateAsserted"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="zeit"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="zeitpunktUnbekannt"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="vorbehandlung"/>
+        <contextType value="variable"/>
+        <element value="effective"/>
+        <variable value="zeitpunkt"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="dateTime"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="zeitpunkt"/>
+        <contextType value="variable"/>
+        <element value="extension"/>
+        <variable value="grund"/>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="url"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://hl7.org/fhir/StructureDefinition/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <transform value="cast"/>
+        <parameter>
+          <valueString value="unknown"/>
+        </parameter>
+        <parameter>
+          <valueString value="code"/>
+        </parameter>
+      </target>
+      <documentation value="Ein Zeitpunkt der Vorbehandlung ist nicht dokumentiert: effective[x] mit data-absent-reason"/>
+    </rule>
+    <rule>
+      <name value="medikament"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Coding"/>
+        <element value="value"/>
+        <variable value="code"/>
+      </source>
+      <target>
+        <context value="vorbehandlung"/>
+        <contextType value="variable"/>
+        <element value="medication"/>
+        <variable value="medikament"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <rule>
+        <name value="codeDerSpezifikation"/>
+        <source>
+          <context value="code"/>
+        </source>
+        <target>
+          <context value="medikament"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueId value="code"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="wirkstoff"/>
+        <source>
+          <context value="code"/>
+        </source>
+        <target>
+          <context value="medikament"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="code"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="atc"/>
+        <source>
+          <context value="code"/>
+        </source>
+        <target>
+          <context value="medikament"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="code"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-atc"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="text"/>
+        <source>
+          <context value="code"/>
+          <element value="display"/>
+          <variable value="anzeige"/>
+        </source>
+        <target>
+          <context value="medikament"/>
+          <contextType value="variable"/>
+          <element value="text"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueId value="anzeige"/>
+          </parameter>
+        </target>
+      </rule>
+      <documentation value="Medikament: ursprünglicher Code der Spezifikation plus Wirkstoffgruppe (SNOMED CT) und ATC-Code aus den ConceptMaps, kein Applikationsweg"/>
+    </rule>
+    <rule>
+      <name value="dosisOderMenge"/>
+      <source>
+        <context value="eintrag"/>
+        <element value="item"/>
+        <variable value="angabe"/>
+        <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5202') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5203')"/>
+      </source>
+      <rule>
+        <name value="dosisAntwort"/>
+        <source>
+          <context value="angabe"/>
+          <element value="answer"/>
+          <variable value="wert"/>
+        </source>
+        <target>
+          <context value="vorbehandlung"/>
+          <contextType value="variable"/>
+          <element value="dosage"/>
+          <variable value="dosierung"/>
+        </target>
+        <rule>
+          <name value="dosisText"/>
+          <source>
+            <context value="wert"/>
+            <element value="value"/>
+            <variable value="text"/>
+          </source>
+          <target>
+            <context value="dosierung"/>
+            <contextType value="variable"/>
+            <element value="text"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueId value="text"/>
+            </parameter>
+          </target>
+        </rule>
+      </rule>
+      <documentation value="Dosis oder Menge aus derselben Untergruppe, falls dokumentiert"/>
+    </rule>
+  </group>
+</StructureMap>

@@ -1,0 +1,2365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Questionnaire xmlns="http://hl7.org/fhir">
+  <id value="aktin-qq-nokeda"/>
+  <meta>
+    <lastUpdated value="2025-07-31T10:12:34Z"/>
+    <source value="https://art-decor.org/fhir/4.0/aktin-"/>
+    <tag>
+      <system value="http://hl7.org/fhir/FHIR-version"/>
+      <code value="4.0.1"/>
+    </tag>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/>
+  </text>
+  <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+    <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+  </extension>
+  <url value="http://aktin.org/fhir/Questionnaire/aktin-qq-nokeda"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.3.26.3"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_Registermeldung_NoKeda"/>
+  <title value="AKTIN Registermeldung als Questionnaire: NoKeda"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2025-07-31T10:12:34Z"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="AKTIN Registermeldung als Questionnaire: NoKeda.&#xA;&#xA;Szenario mit Datenelementen&#xA;aus dem Datensatz Notfalldokumentation (2025) zur Übermittlung der Daten für NoKeda.&#xA;&#xA;&#xA;Entwickelt durch die Sektion Notfalldokumentation der Deutschen Interdisziplinären&#xA;Vereinigung&#xA;für Intensiv- und Notfallmedizin e.V. (DIVI), das Aktionsbündnis für&#xA;Informations- und&#xA;Kommunikationstechnologie in Intensiv- und Notfallmedizin (AKTIN),&#xA;die Universität Magdeburg&#xA;und dem RWTH Aachen, dem Robert-Koch-Institut (RKI) und HL7 Deutschland."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="Expertenkonsens DIVI Sektion Notfalldokumentation "/>
+  <effectivePeriod>
+    <start value="2025-07-31T10:12:34Z"/>
+  </effectivePeriod>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.6.60.3.2.9.10002"/>
+    <text value="Patient"/>
+    <type value="group"/>
+    <required value="true"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <item>
+      <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+        <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.65"/>
+      <text value="Geschlecht"/>
+      <type value="choice"/>
+      <required value="true"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <answerValueSet value="http://terminology.hl7.org/ValueSet/v3-AdministrativeGender"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20187"/>
+      <text value="Identifikatoren"/>
+      <type value="group"/>
+      <required value="true"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.3"/>
+        <text value="Patienten ID"/>
+        <type value="string"/>
+        <required value="true"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21734"/>
+      <text value="Abgeleitete Daten zur Weitergabe"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/minLength">
+          <valueInteger value="3"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21745"/>
+        <code>
+          <system value="http://loinc.org"/>
+          <code value="45401-7"/>
+          <display value="Postal code [Location]"/>
+        </code>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="184102003"/>
+          <display value="Patient postal code (observable entity)"/>
+        </code>
+        <text value="Postleitzahl dreistellig"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <maxLength value="3"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21745-help"/>
+          <text value="Automatisch berechnet aus Postleitzahl durch Angabe nur der ersten drei Stellen">
+            <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+              <valueMarkdown value="Automatisch berechnet aus Postleitzahl durch Angabe nur der ersten drei Stellen"/>
+            </extension>
+          </text>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+          <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21735"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="424144002"/>
+          <display value="Current chronological age (observable entity)"/>
+        </code>
+        <text value="Alter in NoKeda-Kategorien"/>
+        <type value="choice"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-age-in-categories"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21735-help"/>
+          <text value="Automatische Berechnung als vollendetes Lebensjahr durch Aufnahmedatum - Geburtsdatum = Alter in Jahren primär berechnete Werte &gt;150 als fehlend behandeln.  ">
+            <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+              <valueMarkdown value="Automatische Berechnung als vollendetes Lebensjahr durch Aufnahmedatum - Geburtsdatum = Alter in Jahren&#xA;&#xA;                                 &#xA;&#xA;primär berechnete Werte &gt;150 als fehlend behandeln.&#xA;&#xA;&#xA;                             &#xA;&#xA;                             &#xA;&#xA; "/>
+            </extension>
+          </text>
+          <type value="display"/>
+        </item>
+      </item>
+    </item>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20099"/>
+    <text value="Administrative Aufnahmeinformationen"/>
+    <type value="group"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20678"/>
+      <text value="Einrichtung"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20679"/>
+        <text value="BSNR"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20680"/>
+        <text value="Institutionskennzeichen"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.58"/>
+      <text value="Aufnahmezeitpunkt"/>
+      <type value="dateTime"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+          <valueCodeableConcept>
+            <coding>
+              <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+              <code value="help"/>
+              <display value="Help-Button"/>
+            </coding>
+            <text value="Help-Button"/>
+          </valueCodeableConcept>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.58-help"/>
+        <text value="Dieser Zeitpunkt kann je nach Prozess in der Notaufnahme vor oder nach der Ersteinschätzung oder dem Arztkontakt erfolgen und stellt damit nicht automatisch den minimalen Zeitstempel einer Episode dar. In Notaufnahmen gibt es folgende bekannte Prozesse: 1. Aufnahme -&gt; Ersteinschätzung -&gt; Arztkontakt 2. Ersteinschätzung -&gt; Aufnahme -&gt; Arztkontakt 3. Ersteinschätzung -&gt; Arztkontakt -&gt; Aufnahme 4. Arztkontakt -&gt; Aufnahme -&gt; Ersteinschätzung 5. Arztkontakt -&gt; Ersteinschätzung -&gt; Aufnahme">
+          <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+            <valueMarkdown value="Dieser Zeitpunkt kann je nach Prozess in der Notaufnahme vor oder nach der Ersteinschätzung oder dem Arztkontakt erfolgen und stellt damit nicht automatisch den minimalen Zeitstempel einer Episode dar. &#xA;&#xA;In Notaufnahmen gibt es folgende bekannte Prozesse:&#xA;1. Aufnahme -&gt; Ersteinschätzung                         -&gt; Arztkontakt&#xA;2. Ersteinschätzung -&gt; Aufnahme -&gt; Arztkontakt&#xA;3. Ersteinschätzung -&gt; Arztkontakt -&gt; Aufnahme&#xA;4. Arztkontakt -&gt; Aufnahme -&gt; Ersteinschätzung &#xA;5. Arztkontakt -&gt; Ersteinschätzung -&gt; Aufnahme"/>
+          </extension>
+        </text>
+        <type value="display"/>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.10017"/>
+      <text value="Zuweisung zur Notaufnahme"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+          <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.22"/>
+        <text value="Zuweisung"/>
+        <type value="choice"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-referral-setting"/>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.10005"/>
+      <text value="Transport"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+          <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20139"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="424483007"/>
+          <display value="Transportation details (observable entity)"/>
+        </code>
+        <text value="Transportmittel"/>
+        <type value="choice"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://www.aktin.org/fhir/ValueSet/aktin-vs-transportmethod"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+          <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20140"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="424483007"/>
+          <display value="Transportation details (observable entity)"/>
+        </code>
+        <text value="Medizinische Begleitung"/>
+        <type value="choice"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-patient-escort"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20140-help"/>
+          <text value="Information kann nur erhoben werden, wenn ein Transportmittel des Gesundheitswesen eingesetzt wurde. Ansonsten nicht dokumentierbar."/>
+          <type value="display"/>
+        </item>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21732"/>
+      <text value="Wiedervorstellung"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21731"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-11"/>
+          <display value="Hat sich der Patient ungeplant zum gleichen Vorstellungsgrund (Leitsymptom) innerhalb von 28 Tagen wieder vorgestellt?"/>
+        </code>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="390906007"/>
+          <display value="Follow-up encounter (procedure)"/>
+        </code>
+        <text value="Ungeplante Vorstellung zum gleichen Vorstellungsgrund innerhalb von 28 Tagen"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21733"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-12"/>
+          <display value="Zeitabstand seit letzter Vorstellung zum gleichen Vorstellungsgrund (Leitsymptom) in Stunden oder Tagen"/>
+        </code>
+        <text value="Zeit seit letzter Vorstellung zum gleichen Vorstellungsgrund"/>
+        <type value="quantity"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21733-help"/>
+          <text value="Automatische Ableitung aus KIS/EDIS"/>
+          <type value="display"/>
+        </item>
+      </item>
+    </item>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.6.60.3.2.9.10029"/>
+    <code>
+      <system value="http://loinc.org"/>
+      <code value="11283-9"/>
+      <display value="Acuity assessment [Function] at First encounter"/>
+    </code>
+    <text value="Ersteinschätzung"/>
+    <type value="group"/>
+    <required value="false"/>
+    <repeats value="true"/>
+    <readOnly value="false"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+        <valueCodeableConcept>
+          <coding>
+            <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+            <code value="help"/>
+            <display value="Help-Button"/>
+          </coding>
+          <text value="Help-Button"/>
+        </valueCodeableConcept>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.10029-help"/>
+      <text value="Die Ersteinschätzung kann mehrfach durchgeführt werden."/>
+      <type value="display"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21559"/>
+      <code>
+        <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+        <code value="FLN-13"/>
+        <display value="Wurde keine Ersteinschätzung durchgeführt, da ein direkter Arztkontakt erfolgt ist?"/>
+      </code>
+      <code>
+        <system value="http://snomed.info/sct"/>
+        <code value="305660003"/>
+        <display value="Seen by physician (finding)"/>
+      </code>
+      <text value="Direkter Arztkontakt"/>
+      <type value="boolean"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29249"/>
+      <text value="Parameter der Ersteinschätzung"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+          <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21746"/>
+        <code>
+          <system value="http://loinc.org"/>
+          <code value="75616-3"/>
+          <display value="Generic five level triage system"/>
+        </code>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="273887006"/>
+          <display value="Triage index (assessment scale)"/>
+        </code>
+        <text value="Ergebnis der Ersteinschätzung"/>
+        <type value="choice"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-generic-5level-triage-system"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.770"/>
+        <text value="Zeitpunkt der Ersteinschätzung"/>
+        <type value="dateTime"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+          <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.804"/>
+        <text value="verwendetes Ersteinschätzungssystem"/>
+        <type value="choice"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-used-triage-system"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.804-help"/>
+          <text value="Automatische Befüllung aus EDIS, keine Benutzereingabe"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21560"/>
+        <text value="Version Ersteinschätzungssystem"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21560-help"/>
+          <text value="Kann in Konfiguration des EDIS festgelegt werden und muss nicht vom Anwender abgefragt werden. "/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21715"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="713009001"/>
+          <display value="Manchester Triage System (assessment scale)"/>
+        </code>
+        <text value="Manchester Triage System"/>
+        <type value="group"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+            <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+          </extension>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+            <valueBoolean value="false"/>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21074"/>
+          <code>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations"/>
+            <code value="SCTPOCC-1269489004"/>
+            <display value="MTS-Präsentationsdiagramm"/>
+          </code>
+          <text value="MTS-Präsentationsdiagramm"/>
+          <type value="choice"/>
+          <required value="false"/>
+          <repeats value="true"/>
+          <readOnly value="false"/>
+          <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-mts-presenting-diagram"/>
+        </item>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+            <valueBoolean value="false"/>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.22156"/>
+          <text value="MTS-Indikator"/>
+          <type value="group"/>
+          <required value="false"/>
+          <repeats value="false"/>
+          <readOnly value="false"/>
+          <item>
+            <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+              <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+              <valueBoolean value="false"/>
+            </extension>
+            <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21047"/>
+            <code>
+              <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations"/>
+              <code value="SCTPOCC-49499008"/>
+              <display value="MTS-Indikatoren ROT"/>
+            </code>
+            <text value="MTS-Indikatoren ROT"/>
+            <type value="open-choice"/>
+            <required value="false"/>
+            <repeats value="true"/>
+            <readOnly value="false"/>
+            <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-red"/>
+          </item>
+          <item>
+            <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+              <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+              <valueBoolean value="false"/>
+            </extension>
+            <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21048"/>
+            <code>
+              <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations"/>
+              <code value="SCTPOCC-25876001"/>
+              <display value="MTS-Indikatoren ORANGE"/>
+            </code>
+            <text value="MTS-Indikatoren ORANGE"/>
+            <type value="open-choice"/>
+            <required value="false"/>
+            <repeats value="true"/>
+            <readOnly value="false"/>
+            <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-orange"/>
+          </item>
+          <item>
+            <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+              <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+              <valueBoolean value="false"/>
+            </extension>
+            <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21049"/>
+            <code>
+              <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations"/>
+              <code value="SCTPOCC-103391001"/>
+              <display value="MTS-Indikatoren GELB"/>
+            </code>
+            <text value="MTS-Indikatoren GELB"/>
+            <type value="open-choice"/>
+            <required value="false"/>
+            <repeats value="true"/>
+            <readOnly value="false"/>
+            <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-yellow"/>
+          </item>
+          <item>
+            <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+              <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+              <valueBoolean value="false"/>
+            </extension>
+            <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21050"/>
+            <code>
+              <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations"/>
+              <code value="SCTPOCC-394848005"/>
+              <display value="MTS-Indikatoren GRÜN"/>
+            </code>
+            <text value="MTS-Indikatoren GRÜN"/>
+            <type value="open-choice"/>
+            <required value="false"/>
+            <repeats value="true"/>
+            <readOnly value="false"/>
+            <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-green"/>
+          </item>
+        </item>
+      </item>
+    </item>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.6.60.3.2.9.10030"/>
+    <text value="Notfallanamnese"/>
+    <type value="group"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.10034"/>
+      <text value="Beschwerden bei Vorstellung"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+          <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.805"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="33962009"/>
+          <display value="Chief complaint (finding)"/>
+        </code>
+        <text value="Beschwerden bei Vorstellung (CEDIS)"/>
+        <type value="choice"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="https://aktin.org/fhir/CodeSystem/aktin-cs-cedis30"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20101"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="298059007"/>
+          <display value="Date of onset (observable entity)"/>
+        </code>
+        <text value="Ereigniseintritt"/>
+        <type value="dateTime"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20101-help"/>
+          <text value="Es sind Eingabemöglichkeit anzubieten: entweder Datum/(Zeit) oder Symptomdauer. Entspricht Unfalldatum/-Zeit (141) des DGUV-Verfahren">
+            <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+              <valueMarkdown value="Es sind Eingabemöglichkeit anzubieten: entweder Datum/(Zeit) oder Symptomdauer.&#xA;Entspricht Unfalldatum/-Zeit (141) des DGUV-Verfahren"/>
+            </extension>
+          </text>
+          <type value="display"/>
+        </item>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.37"/>
+      <text value="Zeitpunkt erster Arztkontakt"/>
+      <type value="dateTime"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20154"/>
+      <text value="Unfall-Anamnese"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+          <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20156"/>
+        <code>
+          <system value="http://loinc.org"/>
+          <code value="69543-7"/>
+          <display value="Cause of injury NEMSIS"/>
+        </code>
+        <text value="Unfallursache"/>
+        <type value="choice"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-accident-reason-snomed"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+          <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20278"/>
+        <text value="Fahrzeug des Verunfallten"/>
+        <type value="choice"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-fahrzeug-des-verunfallten"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+          <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20280"/>
+        <code>
+          <system value="http://loinc.org"/>
+          <code value="67496-0"/>
+          <display value="Other injury risk factors NEMSIS"/>
+        </code>
+        <text value="Unfallkinetik"/>
+        <type value="choice"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-accident-type"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20280-help"/>
+          <text value="Mehrfachauswahl möglich Wenn Fahrzeug ... ausgewählt, dann muss Fahrzeug des Verunfallten mindestens auch ausgewählt sein">
+            <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+              <valueMarkdown value="Mehrfachauswahl möglich&#xA;Wenn Fahrzeug ... ausgewählt, dann muss Fahrzeug des Verunfallten mindestens auch ausgewählt sein"/>
+            </extension>
+          </text>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+          <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21748"/>
+        <text value="Unfallart TraumaRegister"/>
+        <type value="choice"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-unfallart-traumaregister"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21748-help"/>
+          <text value="Entweder automatische Ableitung aus Unfallkinetik und Fahrzeug des Verunfallten nach folgender Mapping-Tabelle oder alleinige Verwendung">
+            <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+              <valueMarkdown value="Entweder automatische Ableitung aus Unfallkinetik und Fahrzeug des Verunfallten nach folgender Mapping-Tabelle oder alleinige Verwendung"/>
+            </extension>
+          </text>
+          <type value="display"/>
+        </item>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+        <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20365"/>
+      <code>
+        <system value="http://loinc.org"/>
+        <code value="88068-2"/>
+        <display value="Cause of intoxication"/>
+      </code>
+      <code>
+        <system value="http://snomed.info/sct"/>
+        <code value="424461008"/>
+        <display value="Altered behavior due to substance use (finding)"/>
+      </code>
+      <text value="Verdacht auf Alkohol-, Drogen-, Medikamenteneinfluss?"/>
+      <type value="choice"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-substance-used"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+          <valueCodeableConcept>
+            <coding>
+              <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+              <code value="help"/>
+              <display value="Help-Button"/>
+            </coding>
+            <text value="Help-Button"/>
+          </valueCodeableConcept>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20365-help"/>
+        <text value="Mehrfachauswahl möglich. Beschreibung der Anzeichen im Freitext."/>
+        <type value="display"/>
+      </item>
+    </item>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.6.60.3.2.9.10011"/>
+    <text value="Diagnostik"/>
+    <type value="group"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21762"/>
+      <text value="Abgeleitete Informationen über Diagnostik zur Weitergabe"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21763"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="15220000"/>
+          <display value="Laboratory test (procedure)"/>
+        </code>
+        <text value="Laboruntersuchung angefordert"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21764"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="19851009"/>
+          <display value="Microbiology procedure (procedure)"/>
+        </code>
+        <text value="Mikrobiologie angefordert"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29264"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="278297009"/>
+          <display value="Blood gas analysis (procedure)"/>
+        </code>
+        <text value="BGA angefordert"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29264-help"/>
+          <text value="Wenn ein Datenelement von Blutgasanalyse ausgefüllt, dann JA"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29265"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="29303009"/>
+          <display value="Electrocardiographic procedure (procedure)"/>
+        </code>
+        <text value="EKG angefordert"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29265-help"/>
+          <text value="WENN Datenelement von 12-Kanal-EKG ausgefüllt DANN Ja"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29266"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="16310003"/>
+          <display value="Ultrasonography (procedure)"/>
+        </code>
+        <text value="Sonographie angefordert"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29266-help"/>
+          <text value="WENN ein Element von Notfallsonographie, DANN Ja"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29267"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="415232002"/>
+          <display value="Radiographic procedure of chest (procedure)"/>
+        </code>
+        <text value="Röntgenthorax angefordert"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29267-help"/>
+          <text value="Wenn Untersuchungsregion = 'Thorax' DANN JA"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21964"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="415232002"/>
+          <display value="Radiographic procedure of chest (procedure)"/>
+        </code>
+        <text value="Röntgen-Thorax durchgeführt"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21964-help"/>
+          <text value="Wenn einmal Untersuchungsregion = Thorax dann JA"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21966"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="268425006"/>
+          <display value="Pelvis X-ray (procedure)"/>
+        </code>
+        <text value="Röntgen-Becken durchgeführt"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21966-help"/>
+          <text value="Wenn einmal Untersuchungsregion = Becken dann JA"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21968"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="79760008"/>
+          <display value="Radiography of spine (procedure)"/>
+        </code>
+        <text value="Röntgen-Wirbelsäule durchgeführt"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21968-help"/>
+          <text value="JA, wenn Untersuchungsregion = Wirbelsäule "/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21970"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="169072007"/>
+          <display value="Computed tomography scan - whole body (procedure)"/>
+        </code>
+        <text value="Ganzkörper-CT durchgeführt"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21970-help"/>
+          <text value="JA wenn Untersuchungsregion = Ganzkörper"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21972"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="303653007"/>
+          <display value="Computed tomography of head (procedure)"/>
+        </code>
+        <text value="CT Kopf durchgeführt"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21972-help"/>
+          <text value="JA wenn CT-Untersuchungsregion = Kopf">
+            <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+              <valueMarkdown value="JA wenn CT-Untersuchungsregion = Kopf"/>
+            </extension>
+          </text>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21974"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="241578008"/>
+          <display value="Computed tomography of cervical spine (procedure)"/>
+        </code>
+        <text value="CT HWS durchgeführt"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21974-help"/>
+          <text value="JA wenn Untersuchungsregion = Halswirbelsäule"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21976"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="169069000"/>
+          <display value="Computed tomography of chest (procedure)"/>
+        </code>
+        <text value="CT Thorax durchgeführt"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21976-help"/>
+          <text value="JA wenn Untersuchungsregion = Thorax"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21978"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="169070004"/>
+          <display value="Computed tomography of abdomen (procedure)"/>
+        </code>
+        <text value="CT Abdomen durchgeführt"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21978-help"/>
+          <text value="JA wenn Untersuchungsregion = Abdomen"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21980"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="303681001"/>
+          <display value="Computed tomography of limb regions (procedure)"/>
+        </code>
+        <text value="CT Extremitäten durchgeführt"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21980-help"/>
+          <text value="JA wenn Untersuchungsregion = Obere Extremität ODER Untere Extremität"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21982"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="113091000"/>
+          <display value="Magnetic resonance imaging (procedure)"/>
+        </code>
+        <text value="MRT durchgeführt"/>
+        <type value="boolean"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21982-help"/>
+          <text value="JA wenn eine Untersuchungsregion angegeben"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.22056"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-122"/>
+          <display value="Wurde und wenn wann wurde ein CT-/MR-/DS-Angiographie im Vergleich zur nativen Bildgebung durchgeführt?"/>
+        </code>
+        <text value="CT- bzw. MR- bzw. DS-Angiographie"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerOption>
+          <valueString value="nein"/>
+        </answerOption>
+        <answerOption>
+          <valueString value="vor Aufnahme"/>
+        </answerOption>
+        <answerOption>
+          <valueString value="direkt im Anschluss an native Bildgebung"/>
+        </answerOption>
+        <answerOption>
+          <valueString value="nicht direkt im Anschluss an native Bildgebung aber ≤ 24 h"/>
+        </answerOption>
+        <answerOption>
+          <valueString value="nicht direkt im Anschluss an native Bildgebung aber &gt; 24 h"/>
+        </answerOption>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.22056-help"/>
+          <text value="Möglichst automatische Bewertung: nein WENN kein Angiographie dokumentiert vor Aufnahme WENN Untersuchungszeitpunkt Angiographie &lt; Aufnahmezeitpunkt direkt im Anschluss an native Bildgebung WENN Untersuchungszeitpunkt Angiographie &gt;= Aufnahmezeitpunkt UND Untersuchungszeitpunkt Kopf-CT = Untersuchungszeitpunkt Kontrastmittel nicht direkt im Anschluss an native Bildgebung aber ≤ 24 h WENN Untersuchungszeitpunkt Angiographie &gt;= Aufnahmezeitpunkt UND Angiographie-Aufnahmezeitpunkt &lt;= 24 h UND Untersuchungszeitpunkt Kopf-CT = Untersuchungszeitpunkt Kontrastmittel nicht direkt im Anschluss an native Bildgebung aber &gt; 24 h WENN Untersuchungszeitpunkt Angiographie &gt;= Aufnahmezeitpunkt UND Angiographie-Aufnahmezeitpunkt &gt; 24 h UND Untersuchungszeitpunkt Kopf-CT = Untersuchungszeitpunkt Kontrastmittel">
+            <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+              <valueMarkdown value="Möglichst automatische Bewertung: &#xA; nein WENN kein Angiographie dokumentiert &#xA; vor Aufnahme WENN Untersuchungszeitpunkt Angiographie &lt; Aufnahmezeitpunkt &#xA; direkt im Anschluss an native Bildgebung WENN Untersuchungszeitpunkt Angiographie &gt;=                             Aufnahmezeitpunkt UND Untersuchungszeitpunkt Kopf-CT = Untersuchungszeitpunkt Kontrastmittel &#xA; nicht direkt im Anschluss an native Bildgebung aber ≤ 24 h WENN Untersuchungszeitpunkt Angiographie &gt;= Aufnahmezeitpunkt UND Angiographie-Aufnahmezeitpunkt &lt;= 24 h UND Untersuchungszeitpunkt Kopf-CT = Untersuchungszeitpunkt Kontrastmittel &#xA; nicht direkt im Anschluss an native Bildgebung aber &gt; 24 h WENN Untersuchungszeitpunkt Angiographie &gt;= Aufnahmezeitpunkt UND Angiographie-Aufnahmezeitpunkt &gt; 24 h UND Untersuchungszeitpunkt Kopf-CT = Untersuchungszeitpunkt Kontrastmittel"/>
+            </extension>
+          </text>
+          <type value="display"/>
+        </item>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29601"/>
+      <text value="Wildcard: Diagnostik"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="true"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29608"/>
+        <text value="Klinisch relevante Zeitangaben"/>
+        <type value="group"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+            <valueBoolean value="false"/>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29603"/>
+          <text value="Zeitpunkt"/>
+          <type value="dateTime"/>
+          <required value="false"/>
+          <repeats value="false"/>
+          <readOnly value="false"/>
+        </item>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+            <valueBoolean value="false"/>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29609"/>
+          <text value="Zeitraum"/>
+          <type value="quantity"/>
+          <required value="false"/>
+          <repeats value="false"/>
+          <readOnly value="false"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29604"/>
+        <text value="Code"/>
+        <type value="string"/>
+        <required value="true"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29605"/>
+        <text value="Wert"/>
+        <type value="string"/>
+        <required value="true"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29606"/>
+        <text value="Definitorischer Link"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+    </item>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.6.60.3.2.9.22159"/>
+    <text value="Maßnahmen"/>
+    <type value="group"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20180"/>
+      <text value="Blutungskontrolle"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="true"/>
+      <readOnly value="false"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.10004"/>
+      <text value="Isolation"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.7"/>
+        <code>
+          <system value="http://snomed.info/sct"/>
+          <code value="40174006"/>
+          <display value="Isolation procedure (procedure)"/>
+        </code>
+        <text value="Isolation"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerOption>
+          <valueString value="Patient muss isoliert werden"/>
+        </answerOption>
+        <answerOption>
+          <valueString value="Patient muss nicht isoliert werden"/>
+        </answerOption>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29610"/>
+      <text value="Wildcard: Therapie"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="true"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29613"/>
+        <text value="Klinisch relevante Zeitangaben"/>
+        <type value="group"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+            <valueBoolean value="false"/>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29614"/>
+          <text value="Zeitpunkt"/>
+          <type value="dateTime"/>
+          <required value="false"/>
+          <repeats value="false"/>
+          <readOnly value="false"/>
+        </item>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+            <valueBoolean value="false"/>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29615"/>
+          <text value="Zeitraum"/>
+          <type value="quantity"/>
+          <required value="false"/>
+          <repeats value="false"/>
+          <readOnly value="false"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29612"/>
+        <text value="Code"/>
+        <type value="string"/>
+        <required value="true"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29611"/>
+        <text value="Definitorischer Link"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+    </item>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.6.60.3.2.9.10018"/>
+    <code>
+      <system value="http://snomed.info/sct"/>
+      <code value="89100005"/>
+      <display value="Final diagnosis (discharge) (contextual qualifier) (qualifier value)"/>
+    </code>
+    <text value="Abschlussdiagnosen"/>
+    <type value="group"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.10012"/>
+      <code>
+        <system value="http://loinc.org"/>
+        <code value="11300-1"/>
+        <display value="ED diagnosis"/>
+      </code>
+      <text value="Abschlussdiagnose"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="true"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.42"/>
+        <text value="Freitext Abschlussdiagnose"/>
+        <type value="text"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.44"/>
+        <text value="ICD-10"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29508"/>
+        <text value="ICD-10 Sekundärdiagnose"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="true"/>
+        <readOnly value="false"/>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20024"/>
+        <text value="Zusatzkennzeichen"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerOption>
+          <valueString value="Verdachtsdiagnose"/>
+        </answerOption>
+        <answerOption>
+          <valueString value="ausgeschlossene Diagnose "/>
+        </answerOption>
+        <answerOption>
+          <valueString value="Zustand nach der Diagnose"/>
+        </answerOption>
+        <answerOption>
+          <valueString value="gesicherte Diagnose"/>
+        </answerOption>
+      </item>
+    </item>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21607"/>
+    <text value="Administrative Verlegungs-/Entlassungsinformationen"/>
+    <type value="group"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <item>
+      <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+        <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20021"/>
+      <text value="Typ Verlegung"/>
+      <type value="open-choice"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <answerValueSet value="http://aktin.org/fhir/CodeSystem/aktin-vs-referral-actions"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+        <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20022"/>
+      <text value="Typ Entlassung"/>
+      <type value="choice"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-discharge-disposition"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20237"/>
+      <code>
+        <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+        <code value="FLN-124"/>
+        <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Der Zeitpunkt, zu dem die Entscheidung zur stationären Verlegung oder ambulanten Entlassung festgelegt wurden."/>
+      </code>
+      <text value="Zeitpunkt Entscheidung zur Verlegung / Entlassung"/>
+      <type value="dateTime"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.20814"/>
+      <code>
+        <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+        <code value="FLN-125"/>
+        <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt, zu dem die Behandlung in der Notaufnahme beendet ist und die Befundung/Therapie/deren Dokumentation abgeschlossen wurde."/>
+      </code>
+      <text value="Zeitpunkt Patient verlegungs- / entlassungsfähig"/>
+      <type value="dateTime"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.882"/>
+      <code>
+        <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+        <code value="FLN-126"/>
+        <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Wann wurde der Patient verlegt oder entlassen?"/>
+      </code>
+      <text value="Zeitpunkt Patient verlegt / entlassen nach"/>
+      <type value="dateTime"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+        <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29263"/>
+      <text value="Aufnehmende Fachabteilung § 301"/>
+      <type value="choice"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <answerValueSet value="http://fhir.de/ValueSet/dkgev/Fachabteilungsschluessel-erweitert"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+          <valueCodeableConcept>
+            <coding>
+              <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+              <code value="help"/>
+              <display value="Help-Button"/>
+            </coding>
+            <text value="Help-Button"/>
+          </valueCodeableConcept>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29263-help"/>
+        <text value="Providerentscheidung">
+          <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+            <valueMarkdown value="Providerentscheidung"/>
+          </extension>
+        </text>
+        <type value="display"/>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21892"/>
+      <text value="Abgeleitete Daten zur Weitergabe"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+          <valueUrl value="https://art-decor.org/fhir/4.0/public"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21760"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-123"/>
+          <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Kombination der Typ Verlegung und Typ Entlassung für NoKeda"/>
+        </code>
+        <text value="Kombination Typen Verlegung und Entlassung"/>
+        <type value="choice"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-referral-discharge"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21760-help"/>
+          <text value="Automatische Kombination von Typ Verlegung und Typ Entlassung"/>
+          <type value="display"/>
+        </item>
+      </item>
+    </item>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21743"/>
+    <text value="Dokumentationsinformationen"/>
+    <type value="group"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21752"/>
+      <text value="Beginn patientenbezogene Dokumentation"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/minValue">
+          <valueInteger value="0"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/maxValue">
+          <valueInteger value="23"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21753"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-127"/>
+          <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Volle Stunde, zu der die patientenbezogene Dokumentation begonnen wurde"/>
+        </code>
+        <text value="Stunde Beginn patientenbezogene Dokumentation"/>
+        <type value="integer"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21753-help"/>
+          <text value="Automatisch abgeleitet aus Zeitpunkt Beginn patientenbezogene Dokumentation"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21754"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-128"/>
+          <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Datum des Beginns der patientenbezogenen Dokumentation"/>
+        </code>
+        <text value="Datum Beginn patientenbezogene Dokumentation"/>
+        <type value="date"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21754-help"/>
+          <text value="Automatisch abgeleitet aus Zeitpunkt Beginn patientenbezogene Dokumentation"/>
+          <type value="display"/>
+        </item>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21755"/>
+      <text value="Berechnete Zeitintervalle"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces">
+          <valueInteger value="0"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29262"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-129"/>
+          <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Ankunft des Patienten in dem Notfallzentrum und administrativer Aufnahme"/>
+        </code>
+        <text value="Zeit zwischen Ankunft und Aufnahme"/>
+        <type value="quantity"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29262-help"/>
+          <text value="Automatische Ableitung aus Aufnahmezeitpunkt-Ankunft Krankenhaus"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces">
+          <valueInteger value="0"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21756"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-130"/>
+          <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und erster Ersteinschätzung"/>
+        </code>
+        <text value="Zeit zwischen Aufnahme und erster Ersteinschätzung"/>
+        <type value="quantity"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21756-help"/>
+          <text value="Zeit in Minuten berechnet durch Zeitpunkt der ersten Ersteinschätzung - Aufnahmezeit als ganze Zahl"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces">
+          <valueInteger value="0"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21757"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-131"/>
+          <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und erstem Arztkontakt"/>
+        </code>
+        <text value="Zeit zwischen Aufnahme und erstem Arztkontakt"/>
+        <type value="quantity"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21757-help"/>
+          <text value="Berechnete Zeit in Minuten durch Zeitpunkt erster Arztkontakt - Aufnahmezeitpunkt"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21758"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-132"/>
+          <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten"/>
+        </code>
+        <text value="Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten"/>
+        <type value="quantity"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21758-help"/>
+          <text value="Berechnung in Minuten durch Zeitpunkt Patient verlegungs-/entlassungsfähig - Aufnahmezeitpunkt"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21759"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-133"/>
+          <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und Verlassen des Patienten"/>
+        </code>
+        <text value="Zeit zwischen Aufnahme und Verlassen des Patienten"/>
+        <type value="quantity"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21759-help"/>
+          <text value="Berechnete Zeit in Minuten durch Zeitpunkt Patient verlegt/entlassen nach - Aufnahmezeitpunkt"/>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/minValue">
+          <valueInteger value="0"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/maxValue">
+          <valueInteger value="672"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21742"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-134"/>
+          <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit [in vollen Stunden] vom Beginn der Vorstellung bis zum Export-Zeitpunkt aus dem Primärsystem"/>
+        </code>
+        <text value="Zeit bis zum Export"/>
+        <type value="quantity"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21742-help"/>
+          <text value="has_multiple_instances = FALSE Kein Mapping aus Rohdaten; bei der Datenbereitstellung berechnetes Zeitintervall aus Exportzeitpunkt und nokeda_date/nokeda_hour. Automatische Berechnung aus Zeitpunkt Export aus EDIS - Aufnahmezeitpunkt ">
+            <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+              <valueMarkdown value="has_multiple_instances = FALSE&#xA;&#xA;&#xA;Kein Mapping aus Rohdaten; bei der Datenbereitstellung berechnetes Zeitintervall aus Exportzeitpunkt und nokeda_date/nokeda_hour.&#xA;&#xA;Automatische Berechnung aus Zeitpunkt Export aus EDIS - Aufnahmezeitpunkt "/>
+            </extension>
+          </text>
+          <type value="display"/>
+        </item>
+      </item>
+    </item>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+        <valueBoolean value="false"/>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21739"/>
+      <text value="Datenbereitstellung"/>
+      <type value="group"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/minLength">
+          <valueInteger value="0"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21738"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-135"/>
+          <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Name der lokal verwendeten Software zur primären Datenerfassung (EDIS, emergency department information system"/>
+        </code>
+        <text value="Name des EDIS"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <maxLength value="32"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21738-help"/>
+          <text value="has_multiple_instances = FALSE Kein Mapping aus Rohdaten; manuell beschrieben aus der Kenntnis der lokal verwendeten Software; Information zur Software und zum Hersteller bereitstellen, sollte der Hersteller unterschiedliche Produkte anbieten.">
+            <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+              <valueMarkdown value="has_multiple_instances = FALSE &#xA;                             &#xA;Kein Mapping aus Rohdaten; manuell beschrieben aus der Kenntnis der lokal verwendeten Software; Information zur Software und zum Hersteller bereitstellen, sollte der Hersteller unterschiedliche Produkte anbieten."/>
+            </extension>
+          </text>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/minLength">
+          <valueInteger value="0"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21740"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-136"/>
+          <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Versionsnummer und/oder Bezeichnung (nach Herstellerangaben) des EDIS (ggf. KIS)"/>
+        </code>
+        <text value="Version des EDIS"/>
+        <type value="string"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <maxLength value="32"/>
+        <item>
+          <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+            <valueCodeableConcept>
+              <coding>
+                <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+                <code value="help"/>
+                <display value="Help-Button"/>
+              </coding>
+              <text value="Help-Button"/>
+            </valueCodeableConcept>
+          </extension>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21740-help"/>
+          <text value="has_multiple_instances = FALSE Kein Mapping aus Rohdaten; manuell beschrieben aus der Kenntnis der lokal verwendeten Software-Version; alternativ dynamisches Auslesen falls lokal oder zentral verzeichnet.">
+            <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+              <valueMarkdown value="has_multiple_instances = FALSE                             &#xA;                             Kein Mapping aus Rohdaten; manuell beschrieben aus der Kenntnis der lokal verwendeten Software-Version; alternativ dynamisches Auslesen falls lokal oder zentral verzeichnet."/>
+            </extension>
+          </text>
+          <type value="display"/>
+        </item>
+      </item>
+      <item>
+        <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+          <valueBoolean value="false"/>
+        </extension>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21741"/>
+        <code>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"/>
+          <code value="FLN-137"/>
+          <display value="Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt wann Datensatz aus dem EDIS an einen weiteren Datennutzer exportiert wurde"/>
+        </code>
+        <text value="Zeitpunkt Export aus EDIS"/>
+        <type value="dateTime"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+    </item>
+  </item>
+</Questionnaire>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-prae-blutzucker-einheit"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-prae-blutzucker-einheit</b></p><a name="aktin-vs-prae-blutzucker-einheit"> </a><a name="hcaktin-vs-prae-blutzucker-einheit"> </a><ul><li>Include these codes as defined in <a href="http://unitsofmeasure.org"><code>http://unitsofmeasure.org</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td>mg/dL</td><td>mg/dL</td></tr><tr><td>mmol/L</td><td>mmol/L</td></tr></table></li></ul></div>
+  </text>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-prae-blutzucker-einheit"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_VS_prae_blutzucker_einheit"/>
+  <title value="Einheit Blutzucker (UCUM)"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="UCUM-Einheiten für den Blutzuckerwert: mg/dL und mmol/L"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <compose>
+    <include>
+      <system value="http://unitsofmeasure.org"/>
+      <concept>
+        <code value="mg/dL"/>
+        <display value="mg/dL"/>
+      </concept>
+      <concept>
+        <code value="mmol/L"/>
+        <display value="mmol/L"/>
+      </concept>
+    </include>
+  </compose>
+</ValueSet>

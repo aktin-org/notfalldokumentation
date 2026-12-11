@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-mts-indicators-green"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+  </meta>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-mts-indicators-green</b></p><a name="aktin-vs-mts-indicators-green"> </a><a name="hcaktin-vs-mts-indicators-green"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablevalueset.html">Shareable ValueSet</a></p></div><ul><li>Include codes from<a href="CodeSystem-aktin-cs-mts-indicators.html"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2.0.0</span> where concept  is-a <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-green">green</a></li></ul></div>
+  </text>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-green"/>
+  <identifier>
+    <use value="official"/>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:1.2.276.0.76.3.1.195.11.16"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_VS_mts_indicators_green"/>
+  <title value="MTS-Indikatoren GRÜN"/>
+  <status value="active"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="MTS-Indikatoren GRÜN"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <compose>
+    <include>
+      <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators"/>
+      <filter>
+        <property value="concept"/>
+        <op value="is-a"/>
+        <value value="green"/>
+      </filter>
+    </include>
+  </compose>
+</ValueSet>

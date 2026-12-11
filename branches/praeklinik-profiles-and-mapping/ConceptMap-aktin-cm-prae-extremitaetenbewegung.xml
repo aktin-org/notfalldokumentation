@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-prae-extremitaetenbewegung"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-prae-extremitaetenbewegung</b></p><a name="aktin-cm-prae-extremitaetenbewegung"> </a><a name="hcaktin-cm-prae-extremitaetenbewegung"> </a><p>Mapping from <a href="ValueSet-aktin-vs-extremitaetenbewegung.html">Extremitätenbewegung</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href="CodeSystem-aktin-cs-extremitaetenbewegung.html">Extremitätenbewegung</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>00 (keine Bewegung)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>249949001 (No active muscle contraction)</td><td>Der Zielcode bezeichnet die fehlende Muskelkontraktion, der Quellcode die fehlende Bewegung der Extremität.</td></tr><tr><td>01 (kein Anheben)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>26544005 (Muscle weakness)</td><td>SNOMED CT kennt keinen Code für das fehlende Anheben gegen die Schwerkraft.</td></tr><tr><td>02 (einseitiges Absinken)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>428334004 (Pronator drift)</td><td>Der Zielcode beschreibt das Absinken des Arms. Für das Bein ist kein eigener Code gefunden.</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="CodeSystem-aktin-cs-extremitaetenbewegung.html">Extremitätenbewegung</a> to<a href="http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-extremitaetenbewegung"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM_prae_extremitaetenbewegung"/>
+  <title value="ConceptMap Präklinik: Extremitätenbewegung (DIVI/MIND 7.1) nach SNOMED CT"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „Extremitätenbewegung“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <sourceUri value="http://aktin.org/fhir/ValueSet/aktin-vs-extremitaetenbewegung"/>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-extremitaetenbewegung"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="00"/>
+      <display value="keine Bewegung"/>
+      <target>
+        <code value="249949001"/>
+        <display value="No active muscle contraction"/>
+        <equivalence value="inexact"/>
+        <comment value="Der Zielcode bezeichnet die fehlende Muskelkontraktion, der Quellcode die fehlende Bewegung der Extremität."/>
+      </target>
+    </element>
+    <element>
+      <code value="01"/>
+      <display value="kein Anheben"/>
+      <target>
+        <code value="26544005"/>
+        <display value="Muscle weakness"/>
+        <equivalence value="wider"/>
+        <comment value="SNOMED CT kennt keinen Code für das fehlende Anheben gegen die Schwerkraft."/>
+      </target>
+    </element>
+    <element>
+      <code value="02"/>
+      <display value="einseitiges Absinken"/>
+      <target>
+        <code value="428334004"/>
+        <display value="Pronator drift"/>
+        <equivalence value="inexact"/>
+        <comment value="Der Zielcode beschreibt das Absinken des Arms. Für das Bein ist kein eigener Code gefunden."/>
+      </target>
+    </element>
+  </group>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-extremitaetenbewegung"/>
+    <target value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+    <element>
+      <code value="-1"/>
+      <display value="nicht untersucht"/>
+      <target>
+        <code value="not-performed"/>
+        <display value="Not Performed"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="99"/>
+      <display value="nicht beurteilbar"/>
+      <target>
+        <code value="unknown"/>
+        <display value="Unknown"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

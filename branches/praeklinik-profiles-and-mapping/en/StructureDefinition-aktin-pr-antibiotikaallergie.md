@@ -1,0 +1,131 @@
+# Antibiotikaallergie (AKTIN) - AKTIN Notfalldokumentation v2.0.0
+
+## Resource Profile: Antibiotikaallergie (AKTIN) 
+
+**Usages:**
+
+* Refer to this Profile: [Composition (Episodenzusammenfassung Notaufnahmeregister)](StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.md)
+
+You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/org.aktin.notfalldokumentation|current/StructureDefinition/StructureDefinition-aktin-pr-antibiotikaallergie.json)
+
+### Formal Views of Profile Content
+
+ [Description Differentials, Snapshots, and other representations](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
+
+ 
+
+Other representations of profile: [CSV](../StructureDefinition-aktin-pr-antibiotikaallergie.csv), [Excel](../StructureDefinition-aktin-pr-antibiotikaallergie.xlsx), [Schematron](../StructureDefinition-aktin-pr-antibiotikaallergie.sch) 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "StructureDefinition",
+  "id" : "aktin-pr-antibiotikaallergie",
+  "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-antibiotikaallergie",
+  "version" : "2.0.0",
+  "name" : "AKTIN_PR_antibiotikaallergie",
+  "title" : "Antibiotikaallergie (AKTIN)",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Abgeleitete Angabe, ob eine Allergie gegen Antibiotika besteht (Datenelement 21598)",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "purpose" : "Hinweise, bitte beachten\n\nDieses AKTIN-Profil zu 'AllergyIntolerance' ist direkt abgeleitet vom Profil des bekannten Bausteins 'ISiKAllergieUnvertraeglichkeit'.\nEs gibt die formalen Erfordernisse an, welche die AKTIN-spezifischen Eigenschaften\nzum existierendes Profil zusätzlich vorhanden sein müssen und welche Constraints gelten.\nDiese sind im 'Differential View' direkt ersichtlich.\n\nEs dient dem Aufzeigen der semantischen Annotationen des zugrundeliegenden Konzepts und optional der Bindung\nder Valusets an Antwort-Auswahllisten, kodierten Zusatzinformationen und Maßeinheiten.",
+  "fhirVersion" : "4.0.1",
+  "mapping" : [{
+    "identity" : "rim",
+    "uri" : "http://hl7.org/v3",
+    "name" : "RIM Mapping"
+  },
+  {
+    "identity" : "w5",
+    "uri" : "http://hl7.org/fhir/fivews",
+    "name" : "FiveWs Pattern Mapping"
+  },
+  {
+    "identity" : "v2",
+    "uri" : "http://hl7.org/v2",
+    "name" : "HL7 v2 Mapping"
+  }],
+  "kind" : "resource",
+  "abstract" : false,
+  "type" : "AllergyIntolerance",
+  "baseDefinition" : "https://gematik.de/fhir/isik/StructureDefinition/ISiKAllergieUnvertraeglichkeit",
+  "derivation" : "constraint",
+  "differential" : {
+    "element" : [{
+      "id" : "AllergyIntolerance",
+      "path" : "AllergyIntolerance",
+      "definition" : "Antibiotikaallergie: ja (verificationStatus = confirmed) oder nein (verificationStatus = refuted)",
+      "comment" : "Profil ist Übersicht über AKTIN-spezifische Gegebenheiten"
+    },
+    {
+      "id" : "AllergyIntolerance.verificationStatus",
+      "path" : "AllergyIntolerance.verificationStatus",
+      "min" : 1
+    },
+    {
+      "id" : "AllergyIntolerance.category",
+      "path" : "AllergyIntolerance.category",
+      "patternCode" : "medication"
+    },
+    {
+      "id" : "AllergyIntolerance.code.coding:snomed-ct",
+      "path" : "AllergyIntolerance.code.coding",
+      "sliceName" : "snomed-ct",
+      "patternCoding" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "419241000",
+        "display" : "Antibacterial (substance)"
+      }
+    },
+    {
+      "id" : "AllergyIntolerance.code.coding:atc",
+      "path" : "AllergyIntolerance.code.coding",
+      "sliceName" : "atc",
+      "patternCoding" : {
+        "system" : "http://fhir.de/CodeSystem/bfarm/atc",
+        "code" : "J01",
+        "display" : "Antibiotika zur systemischen Anwendung"
+      }
+    },
+    {
+      "id" : "AllergyIntolerance.code.text",
+      "path" : "AllergyIntolerance.code.text",
+      "patternString" : "Antibiotikaallergie"
+    },
+    {
+      "id" : "AllergyIntolerance.patient",
+      "path" : "AllergyIntolerance.patient",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-patient"]
+      }]
+    }]
+  }
+}
+
+```

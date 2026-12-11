@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-prae-ekg-befund-sct"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-prae-ekg-befund-sct</b></p><a name="aktin-vs-prae-ekg-befund-sct"> </a><a name="hcaktin-vs-prae-ekg-befund-sct"> </a><ul><li>Include these codes as defined in <a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href="http://snomed.info/id/64730000">64730000</a></td><td>Normal sinus rhythm</td></tr><tr><td><a href="http://snomed.info/id/49436004">49436004</a></td><td>Atrial fibrillation</td></tr><tr><td><a href="http://snomed.info/id/195042002">195042002</a></td><td>Second degree atrioventricular block</td></tr><tr><td><a href="http://snomed.info/id/27885002">27885002</a></td><td>Complete atrioventricular block</td></tr><tr><td><a href="http://snomed.info/id/6456007">6456007</a></td><td>Supraventricular tachycardia</td></tr><tr><td><a href="http://snomed.info/id/1220643007">1220643007</a></td><td>Regular wide QRS complex tachycardia</td></tr><tr><td><a href="http://snomed.info/id/71908006">71908006</a></td><td>Ventricular fibrillation</td></tr><tr><td><a href="http://snomed.info/id/234172002">234172002</a></td><td>Pulseless electrical activity</td></tr><tr><td><a href="http://snomed.info/id/397829000">397829000</a></td><td>Asystole</td></tr><tr><td><a href="http://snomed.info/id/10370003">10370003</a></td><td>Rhythm from artificial pacing</td></tr><tr><td><a href="http://snomed.info/id/76388001">76388001</a></td><td>ST segment elevation</td></tr><tr><td><a href="http://snomed.info/id/6374002">6374002</a></td><td>Bundle branch block</td></tr><tr><td><a href="http://snomed.info/id/74964007">74964007</a></td><td>Other</td></tr></table></li></ul></div>
+  </text>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-prae-ekg-befund-sct"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_VS_prae_ekg_befund_sct"/>
+  <title value="EKG-Befund (SNOMED CT)"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="SNOMED-CT-Codes für EKG-Befund in den Zielprofilen der Präklinik. Zielcodes der ConceptMap aktin-cm-prae-ekg-befund."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="This value set includes content from SNOMED CT, which is copyright © 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement."/>
+  <compose>
+    <include>
+      <system value="http://snomed.info/sct"/>
+      <concept>
+        <code value="64730000"/>
+        <display value="Normal sinus rhythm"/>
+      </concept>
+      <concept>
+        <code value="49436004"/>
+        <display value="Atrial fibrillation"/>
+      </concept>
+      <concept>
+        <code value="195042002"/>
+        <display value="Second degree atrioventricular block"/>
+      </concept>
+      <concept>
+        <code value="27885002"/>
+        <display value="Complete atrioventricular block"/>
+      </concept>
+      <concept>
+        <code value="6456007"/>
+        <display value="Supraventricular tachycardia"/>
+      </concept>
+      <concept>
+        <code value="1220643007"/>
+        <display value="Regular wide QRS complex tachycardia"/>
+      </concept>
+      <concept>
+        <code value="71908006"/>
+        <display value="Ventricular fibrillation"/>
+      </concept>
+      <concept>
+        <code value="234172002"/>
+        <display value="Pulseless electrical activity"/>
+      </concept>
+      <concept>
+        <code value="397829000"/>
+        <display value="Asystole"/>
+      </concept>
+      <concept>
+        <code value="10370003"/>
+        <display value="Rhythm from artificial pacing"/>
+      </concept>
+      <concept>
+        <code value="76388001"/>
+        <display value="ST segment elevation"/>
+      </concept>
+      <concept>
+        <code value="6374002"/>
+        <display value="Bundle branch block"/>
+      </concept>
+      <concept>
+        <code value="74964007"/>
+        <display value="Other"/>
+      </concept>
+    </include>
+  </compose>
+</ValueSet>

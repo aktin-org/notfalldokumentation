@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-untersuchungsregion"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-untersuchungsregion</b></p><a name="aktin-cs-untersuchungsregion"> </a><a name="hcaktin-cs-untersuchungsregion"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap">abdomen<a name="aktin-cs-untersuchungsregion-abdomen"> </a></td><td>Abdomen</td></tr><tr><td style="white-space:nowrap">knochen<a name="aktin-cs-untersuchungsregion-knochen"> </a></td><td>Knochen</td></tr><tr><td style="white-space:nowrap">brust<a name="aktin-cs-untersuchungsregion-brust"> </a></td><td>Brust</td></tr><tr><td style="white-space:nowrap">hws<a name="aktin-cs-untersuchungsregion-hws"> </a></td><td>Halswirbelsäule</td></tr><tr><td style="white-space:nowrap">thorax<a name="aktin-cs-untersuchungsregion-thorax"> </a></td><td>Thorax</td></tr><tr><td style="white-space:nowrap">gesicht<a name="aktin-cs-untersuchungsregion-gesicht"> </a></td><td>Gesicht</td></tr><tr><td style="white-space:nowrap">kopf<a name="aktin-cs-untersuchungsregion-kopf"> </a></td><td>Kopf</td></tr><tr><td style="white-space:nowrap">obere-extremitaet<a name="aktin-cs-untersuchungsregion-obere-extremitaet"> </a></td><td>Obere Extremität</td></tr><tr><td style="white-space:nowrap">untere-extremitaet<a name="aktin-cs-untersuchungsregion-untere-extremitaet"> </a></td><td>Untere Extremität</td></tr><tr><td style="white-space:nowrap">lws<a name="aktin-cs-untersuchungsregion-lws"> </a></td><td>Lumbale Wirbelsäule</td></tr><tr><td style="white-space:nowrap">hals<a name="aktin-cs-untersuchungsregion-hals"> </a></td><td>Hals</td></tr><tr><td style="white-space:nowrap">becken<a name="aktin-cs-untersuchungsregion-becken"> </a></td><td>Becken</td></tr><tr><td style="white-space:nowrap">wirbelsaeule<a name="aktin-cs-untersuchungsregion-wirbelsaeule"> </a></td><td>Wirbelsäule</td></tr><tr><td style="white-space:nowrap">bws<a name="aktin-cs-untersuchungsregion-bws"> </a></td><td>Thorakale Wirbelsäule</td></tr><tr><td style="white-space:nowrap">thorakolumbale-ws<a name="aktin-cs-untersuchungsregion-thorakolumbale-ws"> </a></td><td>Thorakolumbale Wirbelsäule</td></tr><tr><td style="white-space:nowrap">ganze-ws<a name="aktin-cs-untersuchungsregion-ganze-ws"> </a></td><td>Gesamte Wirbelsäule</td></tr><tr><td style="white-space:nowrap">ganzkoerper<a name="aktin-cs-untersuchungsregion-ganzkoerper"> </a></td><td>Ganzkörper</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CS_untersuchungsregion"/>
+  <title value="Untersuchungsregion Bildgebung (AKTIN, Entwurf)"/>
+  <status value="draft"/>
+  <experimental value="true"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Vorläufige Codes für die Untersuchungsregion der bildgebenden Diagnostik (Datenelemente 20726 und 20729). Die Konzeptlisten haben in ART-DECOR noch keine Codes."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="17"/>
+  <concept>
+    <code value="abdomen"/>
+    <display value="Abdomen"/>
+  </concept>
+  <concept>
+    <code value="knochen"/>
+    <display value="Knochen"/>
+  </concept>
+  <concept>
+    <code value="brust"/>
+    <display value="Brust"/>
+  </concept>
+  <concept>
+    <code value="hws"/>
+    <display value="Halswirbelsäule"/>
+  </concept>
+  <concept>
+    <code value="thorax"/>
+    <display value="Thorax"/>
+  </concept>
+  <concept>
+    <code value="gesicht"/>
+    <display value="Gesicht"/>
+  </concept>
+  <concept>
+    <code value="kopf"/>
+    <display value="Kopf"/>
+  </concept>
+  <concept>
+    <code value="obere-extremitaet"/>
+    <display value="Obere Extremität"/>
+  </concept>
+  <concept>
+    <code value="untere-extremitaet"/>
+    <display value="Untere Extremität"/>
+  </concept>
+  <concept>
+    <code value="lws"/>
+    <display value="Lumbale Wirbelsäule"/>
+  </concept>
+  <concept>
+    <code value="hals"/>
+    <display value="Hals"/>
+  </concept>
+  <concept>
+    <code value="becken"/>
+    <display value="Becken"/>
+  </concept>
+  <concept>
+    <code value="wirbelsaeule"/>
+    <display value="Wirbelsäule"/>
+  </concept>
+  <concept>
+    <code value="bws"/>
+    <display value="Thorakale Wirbelsäule"/>
+  </concept>
+  <concept>
+    <code value="thorakolumbale-ws"/>
+    <display value="Thorakolumbale Wirbelsäule"/>
+  </concept>
+  <concept>
+    <code value="ganze-ws"/>
+    <display value="Gesamte Wirbelsäule"/>
+  </concept>
+  <concept>
+    <code value="ganzkoerper"/>
+    <display value="Ganzkörper"/>
+  </concept>
+</CodeSystem>

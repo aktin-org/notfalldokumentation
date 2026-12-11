@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Questionnaire xmlns="http://hl7.org/fhir">
+  <id value="aktin-qq-ersteinschatzung"/>
+  <meta>
+    <lastUpdated value="2024-07-26T14:26:10Z"/>
+    <source value="https://art-decor.org/fhir/4.0/aktin-"/>
+    <tag>
+      <system value="http://hl7.org/fhir/FHIR-version"/>
+      <code value="4.0.1"/>
+    </tag>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/>
+  </text>
+  <url value="http://aktin.org/fhir/Questionnaire/aktin-qq-ersteinschatzung"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.3.26.1"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="Beispiel_Registermeldung_Ersteinschatzung"/>
+  <title value="AKTIN Registermeldung als Questionnaire: Ersteinschätzung"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2024-07-26T14:06:55Z"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="AKTIN Registermeldung als Questionnaire: Ersteinschätzung, Beispiel nicht zur Implementierung.&#xA;&#xA;Szenario mit Datenelementen aus dem Datensatz Notfalldokumentation (2025) als kleine Beispiel-Registermeldung.&#xA;&#xA;Entwickelt durch die Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung&#xA;für Intensiv- und Notfallmedizin e.V. (DIVI), das Aktionsbündnis für Informations- und&#xA;Kommunikationstechnologie in Intensiv- und Notfallmedizin (AKTIN), die Universität Magdeburg&#xA;und dem RWTH Aachen, dem Robert-Koch-Institut (RKI) und HL7 Deutschland."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <effectivePeriod>
+    <start value="2024-07-26T14:06:55Z"/>
+  </effectivePeriod>
+  <item>
+    <linkId value="2.16.840.1.113883.2.6.60.3.2.9.10029"/>
+    <text value="Ersteinschätzung"/>
+    <type value="group"/>
+    <required value="true"/>
+    <repeats value="true"/>
+    <readOnly value="false"/>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21559"/>
+      <text value="Direkter Arztkontakt"/>
+      <type value="boolean"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+    </item>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.29249"/>
+      <text value="Parameter der Ersteinschätzung"/>
+      <type value="group"/>
+      <required value="true"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21746"/>
+        <text value="Ergebnis der Ersteinschätzung"/>
+        <type value="choice"/>
+        <required value="true"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-generic-5level-triage-system"/>
+      </item>
+      <item>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.770"/>
+        <text value="Zeitpunkt der Ersteinschätzung"/>
+        <type value="dateTime"/>
+        <required value="true"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+      <item>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.804"/>
+        <text value="Verwendetes Ersteinschätzungssystem"/>
+        <type value="choice"/>
+        <enableBehavior value="all"/>
+        <required value="true"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-used-triage-system"/>
+      </item>
+      <item>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21560"/>
+        <text value="Version Ersteinschätzungssystem"/>
+        <type value="string"/>
+        <enableBehavior value="all"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+      </item>
+    </item>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21715"/>
+      <text value="Manchester Triage System"/>
+      <type value="group"/>
+      <enableWhen>
+        <question value="2.16.840.1.113883.2.6.60.3.2.9.804"/>
+        <operator value="="/>
+        <answerCoding>
+          <system value="http://snomed.info/sct"/>
+          <code value="713009001"/>
+          <display value="Manchester Triage System (assessment scale)"/>
+        </answerCoding>
+      </enableWhen>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <item>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21074"/>
+        <text value="MTS-Präsentationsdiagramm"/>
+        <type value="choice"/>
+        <enableBehavior value="all"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-mts-presenting-diagram"/>
+      </item>
+      <item>
+        <linkId value="2.16.840.1.113883.2.6.60.3.2.9.22156"/>
+        <text value="MTS-Indikator"/>
+        <type value="group"/>
+        <required value="false"/>
+        <repeats value="false"/>
+        <readOnly value="false"/>
+        <item>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21047"/>
+          <text value="MTS-Indikatoren ROT"/>
+          <type value="choice"/>
+          <enableBehavior value="all"/>
+          <required value="false"/>
+          <repeats value="false"/>
+          <readOnly value="false"/>
+          <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-red"/>
+        </item>
+        <item>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21048"/>
+          <text value="MTS-Indikatoren ORANGE"/>
+          <type value="choice"/>
+          <required value="false"/>
+          <repeats value="false"/>
+          <readOnly value="false"/>
+          <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-orange"/>
+        </item>
+        <item>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21049"/>
+          <text value="MTS-Indikatoren GELB"/>
+          <type value="choice"/>
+          <required value="false"/>
+          <repeats value="false"/>
+          <readOnly value="false"/>
+          <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-yellow"/>
+        </item>
+        <item>
+          <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21050"/>
+          <text value="MTS-Indikatoren GRÜN"/>
+          <type value="choice"/>
+          <required value="false"/>
+          <repeats value="false"/>
+          <readOnly value="false"/>
+          <answerValueSet value="http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-green"/>
+        </item>
+      </item>
+    </item>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.3.2.9.21073"/>
+      <text value="ESI-Triage"/>
+      <type value="choice"/>
+      <enableWhen>
+        <question value="2.16.840.1.113883.2.6.60.3.2.9.804"/>
+        <operator value="="/>
+        <answerCoding>
+          <system value="http://snomed.info/sct"/>
+          <code value="713010006"/>
+          <display value="Emergency Severity Index (assessment scale)"/>
+        </answerCoding>
+      </enableWhen>
+      <enableBehavior value="all"/>
+      <required value="false"/>
+      <repeats value="false"/>
+      <readOnly value="false"/>
+      <answerValueSet value="http://aktin.org/fhir/CodeSystem/aktin-vs-esi-triage-factors"/>
+    </item>
+  </item>
+</Questionnaire>

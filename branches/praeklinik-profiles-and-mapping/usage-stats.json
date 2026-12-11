@@ -1,0 +1,339 @@
+{
+  "package": "org.aktin.notfalldokumentation",
+  "version": "2.0.0",
+  "fhirVersion": "4.0.1",
+  "jurisdiction": "DEU",
+  "extensions": [
+    {
+      "url": "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit",
+      "title": "Symptombeginn gesichert oder geschätzt",
+      "types": [
+        "Coding"
+      ]
+    },
+    {
+      "url": "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h",
+      "title": "Symptombeginn länger als 24 Stunden",
+      "types": [
+        "Coding"
+      ]
+    }
+  ],
+  "profiles": {
+    "Coverage": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-kostentrager",
+        "title": "Kostenträger (AKTIN)"
+      }
+    ],
+    "Condition": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-verdachtsdiagnose",
+        "title": "Verdachtsdiagnose (Präklinik)"
+      }
+    ],
+    "AllergyIntolerance": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-kontrastmittelallergie",
+        "title": "Kontrastmittelallergie (AKTIN)"
+      }
+    ],
+    "Encounter": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-einsatz",
+        "title": "Notfalleinsatz (Präklinik)"
+      }
+    ],
+    "ServiceRequest": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-sonographie-angefordert",
+        "title": "Sonographie angefordert (AKTIN)"
+      }
+    ],
+    "Bundle": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-bundle-episodenzusammenfassung-notaufnahmeregister",
+        "title": "Bundle (Episodenzusammenfassung Notaufnahmeregister)"
+      }
+    ],
+    "Procedure": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-rontgenthorax-durchgefuhrt",
+        "title": "Röntgen-Thorax durchgeführt (AKTIN)"
+      },
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-rontgenwirbelsaule-durchgefuhrt",
+        "title": "Röntgen-Wirbelsäule durchgeführt (AKTIN)"
+      }
+    ],
+    "Device": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-edis",
+        "title": "EDIS (AKTIN)"
+      }
+    ],
+    "Composition": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-episodenzusammenfassung-notaufnahmeregister",
+        "title": "Composition (Episodenzusammenfassung Notaufnahmeregister)"
+      }
+    ],
+    "Observation": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-zeit-bis-zum-export",
+        "title": "Zeit bis zum Export (AKTIN)"
+      },
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-zeitpunkt-entscheidung-zur-verlegung-entlassung",
+        "title": "Zeitpunkt Entscheidung zur Verlegung / Entlassung (AKTIN)"
+      },
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-zeitpunkt-erster-arztkontakt",
+        "title": "Zeitpunkt erster Arztkontakt (AKTIN)"
+      },
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-zeitpunkt-patient-verlegt-entlassen-nach",
+        "title": "Zeitpunkt Patient verlegt / entlassen nach (AKTIN)"
+      },
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-zeitpunkt-patient-verlegungs-entlassungsfahig",
+        "title": "Zeitpunkt Patient verlegungs- / entlassungsfähig (AKTIN)"
+      },
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-zuweisung",
+        "title": "Zuweisung (AKTIN)"
+      }
+    ],
+    "MedicationAdministration": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitamin-k-antagonists",
+        "title": "Vitamin K Antagonisten (AKTIN)"
+      }
+    ],
+    "Patient": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-patient",
+        "title": "Patient (AKTIN)"
+      }
+    ],
+    "PractitionerRole": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-practitioner-role-physician",
+        "title": "Rolle (nur Arzt)"
+      }
+    ],
+    "MedicationStatement": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-vorbehandlung",
+        "title": "Vorbehandlung mit Medikament oder Infusion (Präklinik)"
+      }
+    ]
+  },
+  "usage": {
+    "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit": [
+      "Condition"
+    ],
+    "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h": [
+      "Condition"
+    ],
+    "http://fhir.de/StructureDefinition/Aufnahmegrund": [
+      "Encounter"
+    ],
+    "http://fhir.de/StructureDefinition/Entlassungsgrund": [
+      "Encounter.hospitalization.dischargeDisposition"
+    ],
+    "http://fhir.de/StructureDefinition/ProzedurDokumentationsdatum": [
+      "Procedure"
+    ],
+    "http://fhir.de/StructureDefinition/Wahlleistung": [
+      "Encounter.hospitalization"
+    ],
+    "http://fhir.de/StructureDefinition/icd-10-gm-diagnosesicherheit": [
+      "Condition.code.coding"
+    ],
+    "http://fhir.de/StructureDefinition/icd-10-gm-mehrfachcodierungs-kennzeichen": [
+      "Condition.code.coding"
+    ],
+    "http://fhir.de/StructureDefinition/lebensphase": [
+      "AllergyIntolerance.extension.value[x]",
+      "Condition.abatement[x]",
+      "Condition.onset[x]"
+    ],
+    "http://fhir.de/StructureDefinition/seitenlokalisation": [
+      "Condition.code.coding",
+      "Procedure.code.coding"
+    ],
+    "http://hl7.org/fhir/5.0/StructureDefinition/extension-Dosage.asNeededFor": [
+      "MedicationStatement.dosage"
+    ],
+    "http://hl7.org/fhir/5.0/StructureDefinition/extension-Encounter.plannedEndDate": [
+      "Encounter"
+    ],
+    "http://hl7.org/fhir/5.0/StructureDefinition/extension-Encounter.plannedStartDate": [
+      "Encounter"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/allergyintolerance-abatement": [
+      "AllergyIntolerance"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/bodySite": [
+      "Condition.bodySite",
+      "Procedure.bodySite"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/condition-related": [
+      "Condition"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/data-absent-reason": [
+      "Bundle.entry.resource.performedDateTime",
+      "Procedure.performedDateTime"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice": [
+      "StructureDefinition.snapshot.element.constraint"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice-explanation": [
+      "StructureDefinition.snapshot.element.constraint"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName": [
+      "StructureDefinition.snapshot.element.binding"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet": [
+      "StructureDefinition.snapshot.element.binding"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-translatable": [
+      "StructureDefinition.snapshot.element"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-additionalLocator": [
+      "Patient.address.line"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber": [
+      "Patient.address.line",
+      "StructureDefinition.snapshot.element.example.valueString"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-postBox": [
+      "Patient.address.line"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-precinct": [
+      "Patient.address"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-streetName": [
+      "Patient.address.line",
+      "StructureDefinition.snapshot.element.example.valueString"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/iso21090-codedString": [
+      "Patient.address.country"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces": [
+      "Questionnaire.item.item",
+      "Questionnaire.item.item.item"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/maxValue": [
+      "Questionnaire.item.item",
+      "Questionnaire.item.item.item"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/minLength": [
+      "Questionnaire.item.item.item"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/minValue": [
+      "Questionnaire.item.item",
+      "Questionnaire.item.item.item"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden": [
+      "Questionnaire.item",
+      "Questionnaire.item.item",
+      "Questionnaire.item.item.item",
+      "Questionnaire.item.item.item.item",
+      "Questionnaire.item.item.item.item.item"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl": [
+      "Questionnaire.item.item",
+      "Questionnaire.item.item.item",
+      "Questionnaire.item.item.item.item"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/questionnaire-unitOption": [
+      "Questionnaire.item.item"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/regex": [
+      "StructureDefinition.snapshot.element.type"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/rendering-markdown": [
+      "Questionnaire.item.item.item.item.text",
+      "Questionnaire.item.item.item.text"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod": [
+      "CodeSystem",
+      "ValueSet"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/structuredefinition-display-hint": [
+      "StructureDefinition.snapshot.element"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type": [
+      "StructureDefinition.snapshot.element.type"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm": [
+      "StructureDefinition"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/structuredefinition-hierarchy": [
+      "StructureDefinition.snapshot.element.type"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status": [
+      "StructureDefinition"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/translation": [
+      "Questionnaire.item.item.item.text"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/valueset-concept-comments": [
+      "ValueSet.compose.include.concept"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/binding-definition": [
+      "StructureDefinition.snapshot.element.binding"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency": [
+      "ImplementationGuide.definition"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter": [
+      "ImplementationGuide.definition"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment": [
+      "ImplementationGuide.dependsOn"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/implied-type-slice": [
+      "StructureDefinition.snapshot.element"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/resource-information": [
+      "ImplementationGuide.definition.resource"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/snapshot-base-version": [
+      "StructureDefinition.snapshot"
+    ],
+    "http://hl7.org/fhir/tools/StructureDefinition/type-profile-constraints": [
+      "StructureDefinition.snapshot.element.type.profile"
+    ],
+    "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-maxQuantity": [
+      "Questionnaire.item.item"
+    ],
+    "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-minQuantity": [
+      "Questionnaire.item.item"
+    ],
+    "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer": [
+      "Questionnaire",
+      "Questionnaire.item.item",
+      "Questionnaire.item.item.item",
+      "Questionnaire.item.item.item.item",
+      "Questionnaire.item.item.item.item.item"
+    ],
+    "https://gematik.de/fhir/isik/StructureDefinition/ExtensionISiKAcceptedRisk": [
+      "MedicationStatement"
+    ],
+    "https://gematik.de/fhir/isik/StructureDefinition/ExtensionISiKBehandlungsziel": [
+      "MedicationStatement"
+    ],
+    "https://gematik.de/fhir/isik/StructureDefinition/ExtensionISiKMedikationsart": [
+      "MedicationStatement"
+    ],
+    "https://gematik.de/fhir/isik/StructureDefinition/ExtensionISiKRehaEntlassung": [
+      "Encounter.hospitalization.dischargeDisposition"
+    ],
+    "https://gematik.de/fhir/isik/StructureDefinition/ExtensionISiKSelbstmedikation": [
+      "MedicationStatement"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-infusionen"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-infusionen</b></p><a name="aktin-cs-infusionen"> </a><a name="hcaktin-cs-infusionen"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap">3001iv<a name="aktin-cs-infusionen-3001iv"> </a></td><td>Isotone Kochsalzlösung i.v.</td></tr><tr><td style="white-space:nowrap">3001io<a name="aktin-cs-infusionen-3001io"> </a></td><td>Isotone Kochsalzlösung i.o.</td></tr><tr><td style="white-space:nowrap">3001sc<a name="aktin-cs-infusionen-3001sc"> </a></td><td>Isotone Kochsalzlösung s.c.</td></tr><tr><td style="white-space:nowrap">3002iv<a name="aktin-cs-infusionen-3002iv"> </a></td><td>Vollelektrolytlösung i.v.</td></tr><tr><td style="white-space:nowrap">3002io<a name="aktin-cs-infusionen-3002io"> </a></td><td>Vollelektrolytlösung i.o.</td></tr><tr><td style="white-space:nowrap">3002sc<a name="aktin-cs-infusionen-3002sc"> </a></td><td>Vollelektrolytlösung s.c.</td></tr><tr><td style="white-space:nowrap">3097xx<a name="aktin-cs-infusionen-3097xx"> </a></td><td>vorbehandelt mit Kristalloid (sämtliche Applikationsformen)</td></tr><tr><td style="white-space:nowrap">3098iv<a name="aktin-cs-infusionen-3098iv"> </a></td><td>sonstiges Kristalloid i.v.</td></tr><tr><td style="white-space:nowrap">3098io<a name="aktin-cs-infusionen-3098io"> </a></td><td>sonstiges Kristalloid i.o.</td></tr><tr><td style="white-space:nowrap">3098sc<a name="aktin-cs-infusionen-3098sc"> </a></td><td>sonstiges Kristalloid s.c.</td></tr><tr><td style="white-space:nowrap">3101iv<a name="aktin-cs-infusionen-3101iv"> </a></td><td>HÄS i.v.</td></tr><tr><td style="white-space:nowrap">3101io<a name="aktin-cs-infusionen-3101io"> </a></td><td>HÄS i.o.</td></tr><tr><td style="white-space:nowrap">3102iv<a name="aktin-cs-infusionen-3102iv"> </a></td><td>SVR/Hyperosmol. NaCl i.v.</td></tr><tr><td style="white-space:nowrap">3102io<a name="aktin-cs-infusionen-3102io"> </a></td><td>SVR/Hyperosmol. NaCl i.o.</td></tr><tr><td style="white-space:nowrap">3103iv<a name="aktin-cs-infusionen-3103iv"> </a></td><td>Gelatine i.v.</td></tr><tr><td style="white-space:nowrap">3103io<a name="aktin-cs-infusionen-3103io"> </a></td><td>Gelatine i.o.</td></tr><tr><td style="white-space:nowrap">3197xx<a name="aktin-cs-infusionen-3197xx"> </a></td><td>vorbehandelt mit Kolloid (sämtliche Applikationsformen)</td></tr><tr><td style="white-space:nowrap">3198iv<a name="aktin-cs-infusionen-3198iv"> </a></td><td>sonstige i.v.</td></tr><tr><td style="white-space:nowrap">3198io<a name="aktin-cs-infusionen-3198io"> </a></td><td>sonstige i.o.</td></tr><tr><td style="white-space:nowrap">3198sc<a name="aktin-cs-infusionen-3198sc"> </a></td><td>sonstige s.c.</td></tr><tr><td style="white-space:nowrap">999999<a name="aktin-cs-infusionen-999999"> </a></td><td>keine Infusion</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.9.5.84"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CS_infusionen"/>
+  <title value="Infusionen"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Kodesystem mit den gültigen Kodes der Werteliste „Infusionen“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Infusionsgabe."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI)."/>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="21"/>
+  <concept>
+    <code value="3001iv"/>
+    <display value="Isotone Kochsalzlösung i.v."/>
+  </concept>
+  <concept>
+    <code value="3001io"/>
+    <display value="Isotone Kochsalzlösung i.o."/>
+  </concept>
+  <concept>
+    <code value="3001sc"/>
+    <display value="Isotone Kochsalzlösung s.c."/>
+  </concept>
+  <concept>
+    <code value="3002iv"/>
+    <display value="Vollelektrolytlösung i.v."/>
+  </concept>
+  <concept>
+    <code value="3002io"/>
+    <display value="Vollelektrolytlösung i.o."/>
+  </concept>
+  <concept>
+    <code value="3002sc"/>
+    <display value="Vollelektrolytlösung s.c."/>
+  </concept>
+  <concept>
+    <code value="3097xx"/>
+    <display value="vorbehandelt mit Kristalloid (sämtliche Applikationsformen)"/>
+  </concept>
+  <concept>
+    <code value="3098iv"/>
+    <display value="sonstiges Kristalloid i.v."/>
+  </concept>
+  <concept>
+    <code value="3098io"/>
+    <display value="sonstiges Kristalloid i.o."/>
+  </concept>
+  <concept>
+    <code value="3098sc"/>
+    <display value="sonstiges Kristalloid s.c."/>
+  </concept>
+  <concept>
+    <code value="3101iv"/>
+    <display value="HÄS i.v."/>
+  </concept>
+  <concept>
+    <code value="3101io"/>
+    <display value="HÄS i.o."/>
+  </concept>
+  <concept>
+    <code value="3102iv"/>
+    <display value="SVR/Hyperosmol. NaCl i.v."/>
+  </concept>
+  <concept>
+    <code value="3102io"/>
+    <display value="SVR/Hyperosmol. NaCl i.o."/>
+  </concept>
+  <concept>
+    <code value="3103iv"/>
+    <display value="Gelatine i.v."/>
+  </concept>
+  <concept>
+    <code value="3103io"/>
+    <display value="Gelatine i.o."/>
+  </concept>
+  <concept>
+    <code value="3197xx"/>
+    <display value="vorbehandelt mit Kolloid (sämtliche Applikationsformen)"/>
+  </concept>
+  <concept>
+    <code value="3198iv"/>
+    <display value="sonstige i.v."/>
+  </concept>
+  <concept>
+    <code value="3198io"/>
+    <display value="sonstige i.o."/>
+  </concept>
+  <concept>
+    <code value="3198sc"/>
+    <display value="sonstige s.c."/>
+  </concept>
+  <concept>
+    <code value="999999"/>
+    <display value="keine Infusion"/>
+  </concept>
+</CodeSystem>

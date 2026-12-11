@@ -1,0 +1,137 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-unfallhergang",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-unfallhergang</b></p><a name=\"aktin-cs-unfallhergang\"> </a><a name=\"hcaktin-cs-unfallhergang\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-unfallhergang</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">01<a name=\"aktin-cs-unfallhergang-01\"> </a></td><td>PKW-Insasse</td></tr><tr><td style=\"white-space:nowrap\">02<a name=\"aktin-cs-unfallhergang-02\"> </a></td><td>LKW-Insasse</td></tr><tr><td style=\"white-space:nowrap\">03<a name=\"aktin-cs-unfallhergang-03\"> </a></td><td>Bus-Insasse</td></tr><tr><td style=\"white-space:nowrap\">04<a name=\"aktin-cs-unfallhergang-04\"> </a></td><td>Motorradfahrer/-sozius</td></tr><tr><td style=\"white-space:nowrap\">05<a name=\"aktin-cs-unfallhergang-05\"> </a></td><td>Fahrrad</td></tr><tr><td style=\"white-space:nowrap\">06<a name=\"aktin-cs-unfallhergang-06\"> </a></td><td>unterstütztes Fahrrad (E-Bike/Pedelec)</td></tr><tr><td style=\"white-space:nowrap\">07<a name=\"aktin-cs-unfallhergang-07\"> </a></td><td>E-Scooter</td></tr><tr><td style=\"white-space:nowrap\">08<a name=\"aktin-cs-unfallhergang-08\"> </a></td><td>Fußgänger angefahren</td></tr><tr><td style=\"white-space:nowrap\">09<a name=\"aktin-cs-unfallhergang-09\"> </a></td><td>sonstiger Verkehrsunfall</td></tr><tr><td style=\"white-space:nowrap\">10<a name=\"aktin-cs-unfallhergang-10\"> </a></td><td>(Ab)Sturz mit Fallhöhe mehr als 3m (Kinder jünger als 2 Jahre: Fallhöhe mehr als 90cm, Kinder 2-14 Jahre: Fallhöhe mehr als 1,5m)</td></tr><tr><td style=\"white-space:nowrap\">11<a name=\"aktin-cs-unfallhergang-11\"> </a></td><td>(Ab)Sturz mit Fallhöhe maximal 3m (Kinder jünger als 2 Jahre: Fallhöhe maximal 90cm, Kinder 2-14 Jahre: Fallhöhe maximal 1,5m)</td></tr><tr><td style=\"white-space:nowrap\">12<a name=\"aktin-cs-unfallhergang-12\"> </a></td><td>ebenerdiger Sturz</td></tr><tr><td style=\"white-space:nowrap\">13<a name=\"aktin-cs-unfallhergang-13\"> </a></td><td>Schlagverletzung (Gegenstand, Ast,…)</td></tr><tr><td style=\"white-space:nowrap\">14<a name=\"aktin-cs-unfallhergang-14\"> </a></td><td>Schussverletzung</td></tr><tr><td style=\"white-space:nowrap\">15<a name=\"aktin-cs-unfallhergang-15\"> </a></td><td>Stichverletzung</td></tr><tr><td style=\"white-space:nowrap\">16<a name=\"aktin-cs-unfallhergang-16\"> </a></td><td>Gewaltverbrechen</td></tr><tr><td style=\"white-space:nowrap\">17<a name=\"aktin-cs-unfallhergang-17\"> </a></td><td>Explosion/Verpuffung (thermomech. Kombiverletzung)</td></tr><tr><td style=\"white-space:nowrap\">18<a name=\"aktin-cs-unfallhergang-18\"> </a></td><td>Verschüttung</td></tr><tr><td style=\"white-space:nowrap\">19<a name=\"aktin-cs-unfallhergang-19\"> </a></td><td>Arbeitsunfall</td></tr><tr><td style=\"white-space:nowrap\">20<a name=\"aktin-cs-unfallhergang-20\"> </a></td><td>Sportunfall</td></tr><tr><td style=\"white-space:nowrap\">98<a name=\"aktin-cs-unfallhergang-98\"> </a></td><td>andere Unfallarten</td></tr><tr><td style=\"white-space:nowrap\">99<a name=\"aktin-cs-unfallhergang-99\"> </a></td><td>nicht bekannt</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-unfallhergang",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.9.5.57"
+  }],
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_unfallhergang",
+  "title" : "Unfallhergang",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Kodesystem mit den gültigen Kodes der Werteliste „Unfallhergang“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Unfallhergang.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI).",
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 22,
+  "concept" : [{
+    "code" : "01",
+    "display" : "PKW-Insasse"
+  },
+  {
+    "code" : "02",
+    "display" : "LKW-Insasse"
+  },
+  {
+    "code" : "03",
+    "display" : "Bus-Insasse"
+  },
+  {
+    "code" : "04",
+    "display" : "Motorradfahrer/-sozius"
+  },
+  {
+    "code" : "05",
+    "display" : "Fahrrad"
+  },
+  {
+    "code" : "06",
+    "display" : "unterstütztes Fahrrad (E-Bike/Pedelec)"
+  },
+  {
+    "code" : "07",
+    "display" : "E-Scooter"
+  },
+  {
+    "code" : "08",
+    "display" : "Fußgänger angefahren"
+  },
+  {
+    "code" : "09",
+    "display" : "sonstiger Verkehrsunfall"
+  },
+  {
+    "code" : "10",
+    "display" : "(Ab)Sturz mit Fallhöhe mehr als 3m (Kinder jünger als 2 Jahre: Fallhöhe mehr als 90cm, Kinder 2-14 Jahre: Fallhöhe mehr als 1,5m)"
+  },
+  {
+    "code" : "11",
+    "display" : "(Ab)Sturz mit Fallhöhe maximal 3m (Kinder jünger als 2 Jahre: Fallhöhe maximal 90cm, Kinder 2-14 Jahre: Fallhöhe maximal 1,5m)"
+  },
+  {
+    "code" : "12",
+    "display" : "ebenerdiger Sturz"
+  },
+  {
+    "code" : "13",
+    "display" : "Schlagverletzung (Gegenstand, Ast,…)"
+  },
+  {
+    "code" : "14",
+    "display" : "Schussverletzung"
+  },
+  {
+    "code" : "15",
+    "display" : "Stichverletzung"
+  },
+  {
+    "code" : "16",
+    "display" : "Gewaltverbrechen"
+  },
+  {
+    "code" : "17",
+    "display" : "Explosion/Verpuffung (thermomech. Kombiverletzung)"
+  },
+  {
+    "code" : "18",
+    "display" : "Verschüttung"
+  },
+  {
+    "code" : "19",
+    "display" : "Arbeitsunfall"
+  },
+  {
+    "code" : "20",
+    "display" : "Sportunfall"
+  },
+  {
+    "code" : "98",
+    "display" : "andere Unfallarten"
+  },
+  {
+    "code" : "99",
+    "display" : "nicht bekannt"
+  }]
+}

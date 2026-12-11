@@ -1,0 +1,50 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-prae-befundzeitpunkt",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-prae-befundzeitpunkt</b></p><a name=\"aktin-cs-prae-befundzeitpunkt\"> </a><a name=\"hcaktin-cs-prae-befundzeitpunkt\"> </a><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style=\"white-space:nowrap\">erstbefund<a name=\"aktin-cs-prae-befundzeitpunkt-erstbefund\"> </a></td><td>Erstbefund</td><td>Erste Messwerte und Befunde beim Eintreffen (Gruppe „Erste Messwerte und Befunde“ des DIVI-Notfalleinsatzprotokolls)</td></tr><tr><td style=\"white-space:nowrap\">abschlussbefund<a name=\"aktin-cs-prae-befundzeitpunkt-abschlussbefund\"> </a></td><td>Abschlussbefund bei Übergabe</td><td>Abschließende Messwerte und Befunde bei Transport und Übergabe (Gruppe „Abschlussbefunde bei Transport“)</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_prae_befundzeitpunkt",
+  "title" : "Befundzeitpunkt Präklinik",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Kennzeichnet, ob ein Befund des Notfalleinsatzes zum Erstbefund oder zum Abschlussbefund bei Übergabe gehört. Die Kennzeichnung steht als zusätzliche Kategorie in Observation.category.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 2,
+  "concept" : [{
+    "code" : "erstbefund",
+    "display" : "Erstbefund",
+    "definition" : "Erste Messwerte und Befunde beim Eintreffen (Gruppe „Erste Messwerte und Befunde“ des DIVI-Notfalleinsatzprotokolls)"
+  },
+  {
+    "code" : "abschlussbefund",
+    "display" : "Abschlussbefund bei Übergabe",
+    "definition" : "Abschließende Messwerte und Befunde bei Transport und Übergabe (Gruppe „Abschlussbefunde bei Transport“)"
+  }]
+}

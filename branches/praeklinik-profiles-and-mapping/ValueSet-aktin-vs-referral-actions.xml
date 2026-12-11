@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="aktin-vs-referral-actions"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+  </meta>
+  <text>
+    <status value="extensions"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-referral-actions</b></p><a name="aktin-vs-referral-actions"> </a><a name="hcaktin-vs-referral-actions"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablevalueset.html">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p><ul><li>Include these codes as defined in <a href="CodeSystem-aktin-cs-referral-actions.html"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2.0.0</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Comments</b></td></tr><tr><td><a href="CodeSystem-aktin-cs-referral-actions.html#aktin-cs-referral-actions-1">1</a></td><td>intern - OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)</td><td/></tr><tr><td><a href="CodeSystem-aktin-cs-referral-actions.html#aktin-cs-referral-actions-3">3</a></td><td>intern - Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)</td><td/></tr><tr><td><a href="CodeSystem-aktin-cs-referral-actions.html#aktin-cs-referral-actions-7">7</a></td><td>intern - Beobachtungsstation der Notaufnahme/INZ</td><td>Note: Verlegung auf Beobachtungsstation des Integrierten Notfallzentrums bzw. der Notaufnahme Element wird auf TraumaRegister-Überwachung gemappt. </td></tr><tr><td><a href="CodeSystem-aktin-cs-referral-actions.html#aktin-cs-referral-actions-5">5</a></td><td>intern - Normalstation</td><td/></tr></table></li><li>Include these codes as defined in <a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href="http://snomed.info/id/37729005">37729005</a></td><td>Patient transfer, in-hospital (procedure)</td></tr><tr><td><a href="http://snomed.info/id/429202003">429202003</a></td><td>Transfer of care to hospital (procedure)</td></tr></table></li></ul></div>
+  </text>
+  <extension url="http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod">
+    <valuePeriod>
+      <start value="2024-02-19T13:08:53+02:00"/>
+    </valuePeriod>
+  </extension>
+  <url value="http://aktin.org/fhir/ValueSet/aktin-vs-referral-actions"/>
+  <identifier>
+    <use value="official"/>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:1.2.276.0.76.3.1.195.11.26"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="Referral_actions"/>
+  <title value="Typ Verlegung"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-11T21:05:12+00:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Typ Verlegung"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <immutable value="false"/>
+  <copyright value="This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org."/>
+  <compose>
+    <include>
+      <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions"/>
+      <concept>
+        <code value="1"/>
+        <display value="intern - OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)"/>
+      </concept>
+      <concept>
+        <code value="3"/>
+        <display value="intern - Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)"/>
+      </concept>
+      <concept>
+        <extension url="http://hl7.org/fhir/StructureDefinition/valueset-concept-comments">
+          <valueString value="Verlegung auf Beobachtungsstation des Integrierten Notfallzentrums bzw. der Notaufnahme Element wird auf TraumaRegister-Überwachung gemappt."/>
+        </extension>
+        <code value="7"/>
+        <display value="intern - Beobachtungsstation der Notaufnahme/INZ"/>
+      </concept>
+      <concept>
+        <code value="5"/>
+        <display value="intern - Normalstation"/>
+      </concept>
+    </include>
+    <include>
+      <system value="http://snomed.info/sct"/>
+      <concept>
+        <code value="37729005"/>
+        <display value="Patient transfer, in-hospital (procedure)"/>
+      </concept>
+      <concept>
+        <code value="429202003"/>
+        <display value="Transfer of care to hospital (procedure)"/>
+      </concept>
+    </include>
+  </compose>
+</ValueSet>

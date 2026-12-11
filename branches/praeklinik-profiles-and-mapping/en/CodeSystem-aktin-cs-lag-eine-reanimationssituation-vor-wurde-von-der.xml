@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der</b></p><a name="aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der"> </a><a name="hcaktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap">00<a name="aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der-00"> </a></td><td>keine Reanimationssituation (kein Tod/kein Kreislaufstillstand)</td></tr><tr><td style="white-space:nowrap">01<a name="aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der-01"> </a></td><td>Reanimation durchgeführt durch dokumentierendes Rettungsmittel</td></tr><tr><td style="white-space:nowrap">02<a name="aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der-02"> </a></td><td>Reanimation durchgeführt und aufgrund nachträglicher Erkenntnis über fehlendes Therapieziel eingestellt</td></tr><tr><td style="white-space:nowrap">03<a name="aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der-03"> </a></td><td>Reanimation durchgeführt und aufgrund nachträglicher Erkenntnis über mutmaßlichen Patientenwillen eingestellt</td></tr><tr><td style="white-space:nowrap">04<a name="aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der-04"> </a></td><td>Reanimation durch Andere durchgeführt mit fortbestehendem ROSC bei eigenem Eintreffen</td></tr><tr><td style="white-space:nowrap">05<a name="aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der-05"> </a></td><td>Reanimation nicht durchgeführt, weil sichere Todeszeichen</td></tr><tr><td style="white-space:nowrap">06<a name="aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der-06"> </a></td><td>Reanimation nicht durchgeführt, aufgrund mutmaßlichen Patientenwillens (z.B. DNR-Order)</td></tr><tr><td style="white-space:nowrap">07<a name="aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der-07"> </a></td><td>Reanimation nicht durchgeführt, weil aussichtslose Grunderkrankung bekannt</td></tr><tr><td style="white-space:nowrap">08<a name="aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der-08"> </a></td><td>Reanimation nicht durchgeführt, wegen aussichtsloser sonstiger Faktoren (z.B. Zeit überschritten)</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.9.5.93"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CS_lag_eine_reanimationssituation_vor_wurde_von_der"/>
+  <title value="Lag eine Reanimationssituation vor / wurde von der Rettungsmittelbesatzung eine Reanimation begonnen?"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Kodesystem mit den gültigen Kodes der Werteliste „Lag eine Reanimationssituation vor / wurde von der Rettungsmittelbesatzung eine Reanimation begonnen?“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Reanimationssituation."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI)."/>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="9"/>
+  <concept>
+    <code value="00"/>
+    <display value="keine Reanimationssituation (kein Tod/kein Kreislaufstillstand)"/>
+  </concept>
+  <concept>
+    <code value="01"/>
+    <display value="Reanimation durchgeführt durch dokumentierendes Rettungsmittel"/>
+  </concept>
+  <concept>
+    <code value="02"/>
+    <display value="Reanimation durchgeführt und aufgrund nachträglicher Erkenntnis über fehlendes Therapieziel eingestellt"/>
+  </concept>
+  <concept>
+    <code value="03"/>
+    <display value="Reanimation durchgeführt und aufgrund nachträglicher Erkenntnis über mutmaßlichen Patientenwillen eingestellt"/>
+  </concept>
+  <concept>
+    <code value="04"/>
+    <display value="Reanimation durch Andere durchgeführt mit fortbestehendem ROSC bei eigenem Eintreffen"/>
+  </concept>
+  <concept>
+    <code value="05"/>
+    <display value="Reanimation nicht durchgeführt, weil sichere Todeszeichen"/>
+  </concept>
+  <concept>
+    <code value="06"/>
+    <display value="Reanimation nicht durchgeführt, aufgrund mutmaßlichen Patientenwillens (z.B. DNR-Order)"/>
+  </concept>
+  <concept>
+    <code value="07"/>
+    <display value="Reanimation nicht durchgeführt, weil aussichtslose Grunderkrankung bekannt"/>
+  </concept>
+  <concept>
+    <code value="08"/>
+    <display value="Reanimation nicht durchgeführt, wegen aussichtsloser sonstiger Faktoren (z.B. Zeit überschritten)"/>
+  </concept>
+</CodeSystem>

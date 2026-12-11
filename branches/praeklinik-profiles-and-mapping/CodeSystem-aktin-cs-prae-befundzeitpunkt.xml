@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-prae-befundzeitpunkt"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-prae-befundzeitpunkt</b></p><a name="aktin-cs-prae-befundzeitpunkt"> </a><a name="hcaktin-cs-prae-befundzeitpunkt"> </a><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style="white-space:nowrap">erstbefund<a name="aktin-cs-prae-befundzeitpunkt-erstbefund"> </a></td><td>Erstbefund</td><td>Erste Messwerte und Befunde beim Eintreffen (Gruppe „Erste Messwerte und Befunde“ des DIVI-Notfalleinsatzprotokolls)</td></tr><tr><td style="white-space:nowrap">abschlussbefund<a name="aktin-cs-prae-befundzeitpunkt-abschlussbefund"> </a></td><td>Abschlussbefund bei Übergabe</td><td>Abschließende Messwerte und Befunde bei Transport und Übergabe (Gruppe „Abschlussbefunde bei Transport“)</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CS_prae_befundzeitpunkt"/>
+  <title value="Befundzeitpunkt Präklinik"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Kennzeichnet, ob ein Befund des Notfalleinsatzes zum Erstbefund oder zum Abschlussbefund bei Übergabe gehört. Die Kennzeichnung steht als zusätzliche Kategorie in Observation.category."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="2"/>
+  <concept>
+    <code value="erstbefund"/>
+    <display value="Erstbefund"/>
+    <definition value="Erste Messwerte und Befunde beim Eintreffen (Gruppe „Erste Messwerte und Befunde“ des DIVI-Notfalleinsatzprotokolls)"/>
+  </concept>
+  <concept>
+    <code value="abschlussbefund"/>
+    <display value="Abschlussbefund bei Übergabe"/>
+    <definition value="Abschließende Messwerte und Befunde bei Transport und Übergabe (Gruppe „Abschlussbefunde bei Transport“)"/>
+  </concept>
+</CodeSystem>

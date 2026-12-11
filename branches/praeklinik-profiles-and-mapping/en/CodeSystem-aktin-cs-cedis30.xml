@@ -1,0 +1,791 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="aktin-cs-cedis30"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem"/>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-cedis30</b></p><a name="aktin-cs-cedis30"> </a><a name="hcaktin-cs-cedis30"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This  code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-cedis30</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap">CV<a name="aktin-cs-cedis30-CV"> </a></td><td>Kardiovaskulär</td></tr><tr><td style="white-space:nowrap">001<a name="aktin-cs-cedis30-001"> </a></td><td>Herzstillstand (nicht traumatisch)</td></tr><tr><td style="white-space:nowrap">002<a name="aktin-cs-cedis30-002"> </a></td><td>Herzstillstand (traumatisch)</td></tr><tr><td style="white-space:nowrap">003<a name="aktin-cs-cedis30-003"> </a></td><td>Brustschmerz (kardial)</td></tr><tr><td style="white-space:nowrap">004<a name="aktin-cs-cedis30-004"> </a></td><td>Brustschmerz (nicht kardial)</td></tr><tr><td style="white-space:nowrap">005<a name="aktin-cs-cedis30-005"> </a></td><td>Palpitationen/unregelmäßiger Herzschlag</td></tr><tr><td style="white-space:nowrap">006<a name="aktin-cs-cedis30-006"> </a></td><td>Hypertonie</td></tr><tr><td style="white-space:nowrap">007<a name="aktin-cs-cedis30-007"> </a></td><td>Allgemeine Schwäche</td></tr><tr><td style="white-space:nowrap">008<a name="aktin-cs-cedis30-008"> </a></td><td>Synkope/Präsynkope</td></tr><tr><td style="white-space:nowrap">009<a name="aktin-cs-cedis30-009"> </a></td><td>Ödem, generalisiert</td></tr><tr><td style="white-space:nowrap">010<a name="aktin-cs-cedis30-010"> </a></td><td>Beinschwellung/Ödem</td></tr><tr><td style="white-space:nowrap">011<a name="aktin-cs-cedis30-011"> </a></td><td>Kühle, pulslose Extremität</td></tr><tr><td style="white-space:nowrap">012<a name="aktin-cs-cedis30-012"> </a></td><td>Eine Extremität gerötet, überwärmt</td></tr><tr><td style="white-space:nowrap">HNE<a name="aktin-cs-cedis30-HNE"> </a></td><td>HNO (Ohren)</td></tr><tr><td style="white-space:nowrap">051<a name="aktin-cs-cedis30-051"> </a></td><td>Ohrenschmerzen</td></tr><tr><td style="white-space:nowrap">052<a name="aktin-cs-cedis30-052"> </a></td><td>Fremdkörper im Ohr</td></tr><tr><td style="white-space:nowrap">053<a name="aktin-cs-cedis30-053"> </a></td><td>Hörverlust</td></tr><tr><td style="white-space:nowrap">054<a name="aktin-cs-cedis30-054"> </a></td><td>Tinnitus</td></tr><tr><td style="white-space:nowrap">055<a name="aktin-cs-cedis30-055"> </a></td><td>Ausfluss aus dem Ohr</td></tr><tr><td style="white-space:nowrap">056<a name="aktin-cs-cedis30-056"> </a></td><td>Ohrverletzung</td></tr><tr><td style="white-space:nowrap">HNM<a name="aktin-cs-cedis30-HNM"> </a></td><td>HNO (Mund, Rachen, Hals)</td></tr><tr><td style="white-space:nowrap">101<a name="aktin-cs-cedis30-101"> </a></td><td>Zahn-/Zahnfleischprobleme</td></tr><tr><td style="white-space:nowrap">102<a name="aktin-cs-cedis30-102"> </a></td><td>Trauma Gesicht</td></tr><tr><td style="white-space:nowrap">103<a name="aktin-cs-cedis30-103"> </a></td><td>Halsschmerzen (wunder Rachen)</td></tr><tr><td style="white-space:nowrap">104<a name="aktin-cs-cedis30-104"> </a></td><td>Halsschwellung/-schmerzen</td></tr><tr><td style="white-space:nowrap">105<a name="aktin-cs-cedis30-105"> </a></td><td>Trauma Hals</td></tr><tr><td style="white-space:nowrap">106<a name="aktin-cs-cedis30-106"> </a></td><td>Schluckbeschwerden/Dysphagie</td></tr><tr><td style="white-space:nowrap">107<a name="aktin-cs-cedis30-107"> </a></td><td>Schmerzen im Gesicht (nicht traumatisch, nicht dental)</td></tr><tr><td style="white-space:nowrap">HNN<a name="aktin-cs-cedis30-HNN"> </a></td><td>HNO (Nase)</td></tr><tr><td style="white-space:nowrap">151<a name="aktin-cs-cedis30-151"> </a></td><td>Nasenbluten</td></tr><tr><td style="white-space:nowrap">152<a name="aktin-cs-cedis30-152"> </a></td><td>Verstopfte Nase/Heuschnupfen</td></tr><tr><td style="white-space:nowrap">153<a name="aktin-cs-cedis30-153"> </a></td><td>Fremdkörper in der Nase</td></tr><tr><td style="white-space:nowrap">154<a name="aktin-cs-cedis30-154"> </a></td><td>Beschwerden eines Infektes der oberen Luftwege</td></tr><tr><td style="white-space:nowrap">155<a name="aktin-cs-cedis30-155"> </a></td><td>Trauma Nase</td></tr><tr><td style="white-space:nowrap">EV<a name="aktin-cs-cedis30-EV"> </a></td><td>Umweltbedingt</td></tr><tr><td style="white-space:nowrap">201<a name="aktin-cs-cedis30-201"> </a></td><td>Erfrierung/Kälteverletzung</td></tr><tr><td style="white-space:nowrap">202<a name="aktin-cs-cedis30-202"> </a></td><td>Schädliche Inhalation</td></tr><tr><td style="white-space:nowrap">203<a name="aktin-cs-cedis30-203"> </a></td><td>Stromunfall</td></tr><tr><td style="white-space:nowrap">204<a name="aktin-cs-cedis30-204"> </a></td><td>Exposition gegenüber Chemikalien</td></tr><tr><td style="white-space:nowrap">205<a name="aktin-cs-cedis30-205"> </a></td><td>Unterkühlung</td></tr><tr><td style="white-space:nowrap">206<a name="aktin-cs-cedis30-206"> </a></td><td>Beinahe-Ertrinken</td></tr><tr><td style="white-space:nowrap">GI<a name="aktin-cs-cedis30-GI"> </a></td><td>Gastrointestinal</td></tr><tr><td style="white-space:nowrap">251<a name="aktin-cs-cedis30-251"> </a></td><td>Bauchschmerzen</td></tr><tr><td style="white-space:nowrap">252<a name="aktin-cs-cedis30-252"> </a></td><td>Appetitlosigkeit</td></tr><tr><td style="white-space:nowrap">253<a name="aktin-cs-cedis30-253"> </a></td><td>Verstopfung</td></tr><tr><td style="white-space:nowrap">254<a name="aktin-cs-cedis30-254"> </a></td><td>Durchfall</td></tr><tr><td style="white-space:nowrap">255<a name="aktin-cs-cedis30-255"> </a></td><td>Fremdkörper im Rektum</td></tr><tr><td style="white-space:nowrap">256<a name="aktin-cs-cedis30-256"> </a></td><td>Leistenschmerzen/-schwellung</td></tr><tr><td style="white-space:nowrap">257<a name="aktin-cs-cedis30-257"> </a></td><td>Übelkeit und/oder Erbrechen</td></tr><tr><td style="white-space:nowrap">258<a name="aktin-cs-cedis30-258"> </a></td><td>Rektale/perineale Schmerzen</td></tr><tr><td style="white-space:nowrap">259<a name="aktin-cs-cedis30-259"> </a></td><td>Bluterbrechen</td></tr><tr><td style="white-space:nowrap">260<a name="aktin-cs-cedis30-260"> </a></td><td>Peranaler Blutabgang/Teerstuhl</td></tr><tr><td style="white-space:nowrap">261<a name="aktin-cs-cedis30-261"> </a></td><td>Ikterus</td></tr><tr><td style="white-space:nowrap">262<a name="aktin-cs-cedis30-262"> </a></td><td>Schluckauf</td></tr><tr><td style="white-space:nowrap">263<a name="aktin-cs-cedis30-263"> </a></td><td>Abdominelle Raumforderung/gespanntes Abdomen</td></tr><tr><td style="white-space:nowrap">264<a name="aktin-cs-cedis30-264"> </a></td><td>Trauma anal/rektal</td></tr><tr><td style="white-space:nowrap">265<a name="aktin-cs-cedis30-265"> </a></td><td>Fremdkörper oral/ösophageal</td></tr><tr><td style="white-space:nowrap">266<a name="aktin-cs-cedis30-266"> </a></td><td>Trinkstörung des Neugeborenen</td></tr><tr><td style="white-space:nowrap">267<a name="aktin-cs-cedis30-267"> </a></td><td>Neugeborenenikterus</td></tr><tr><td style="white-space:nowrap">GU<a name="aktin-cs-cedis30-GU"> </a></td><td>Urogenital</td></tr><tr><td style="white-space:nowrap">301<a name="aktin-cs-cedis30-301"> </a></td><td>Flankenschmerz</td></tr><tr><td style="white-space:nowrap">302<a name="aktin-cs-cedis30-302"> </a></td><td>Hämaturie</td></tr><tr><td style="white-space:nowrap">303<a name="aktin-cs-cedis30-303"> </a></td><td>Genitaler Ausfluss/Läsion</td></tr><tr><td style="white-space:nowrap">304<a name="aktin-cs-cedis30-304"> </a></td><td>Penisschwellung</td></tr><tr><td style="white-space:nowrap">305<a name="aktin-cs-cedis30-305"> </a></td><td>Skrotale Schmerzen und/oder Schwellung</td></tr><tr><td style="white-space:nowrap">306<a name="aktin-cs-cedis30-306"> </a></td><td>Harnverhalt</td></tr><tr><td style="white-space:nowrap">307<a name="aktin-cs-cedis30-307"> </a></td><td>Beschwerden eines Harnwegsinfektes</td></tr><tr><td style="white-space:nowrap">308<a name="aktin-cs-cedis30-308"> </a></td><td>Oligurie</td></tr><tr><td style="white-space:nowrap">309<a name="aktin-cs-cedis30-309"> </a></td><td>Polyurie</td></tr><tr><td style="white-space:nowrap">310<a name="aktin-cs-cedis30-310"> </a></td><td>Trauma genital</td></tr><tr><td style="white-space:nowrap">MH<a name="aktin-cs-cedis30-MH"> </a></td><td>Psychische Verfassung</td></tr><tr><td style="white-space:nowrap">351<a name="aktin-cs-cedis30-351"> </a></td><td>Depression/Suizidalität/absichtliche Selbstschädigung</td></tr><tr><td style="white-space:nowrap">352<a name="aktin-cs-cedis30-352"> </a></td><td>Angst/situationsbezogene Krise</td></tr><tr><td style="white-space:nowrap">353<a name="aktin-cs-cedis30-353"> </a></td><td>Halluzinationen/Wahnvorstellungen</td></tr><tr><td style="white-space:nowrap">354<a name="aktin-cs-cedis30-354"> </a></td><td>Schlafstörung</td></tr><tr><td style="white-space:nowrap">355<a name="aktin-cs-cedis30-355"> </a></td><td>Gewalttätiges Verhalten/Fremdgefährdung</td></tr><tr><td style="white-space:nowrap">356<a name="aktin-cs-cedis30-356"> </a></td><td>Soziales Problem</td></tr><tr><td style="white-space:nowrap">358<a name="aktin-cs-cedis30-358"> </a></td><td>Sonderbares Verhalten</td></tr><tr><td style="white-space:nowrap">359<a name="aktin-cs-cedis30-359"> </a></td><td>Sorge um das Wohlergehen des Patienten</td></tr><tr><td style="white-space:nowrap">360<a name="aktin-cs-cedis30-360"> </a></td><td>Kindliche Verhaltensauffälligkeit</td></tr><tr><td style="white-space:nowrap">NC<a name="aktin-cs-cedis30-NC"> </a></td><td>Neurologisch</td></tr><tr><td style="white-space:nowrap">401<a name="aktin-cs-cedis30-401"> </a></td><td>Veränderter Bewußtseinszustand</td></tr><tr><td style="white-space:nowrap">402<a name="aktin-cs-cedis30-402"> </a></td><td>Verwirrtheit</td></tr><tr><td style="white-space:nowrap">403<a name="aktin-cs-cedis30-403"> </a></td><td>Schwindel</td></tr><tr><td style="white-space:nowrap">404<a name="aktin-cs-cedis30-404"> </a></td><td>Kopfschmerz</td></tr><tr><td style="white-space:nowrap">405<a name="aktin-cs-cedis30-405"> </a></td><td>Krampfanfall</td></tr><tr><td style="white-space:nowrap">406<a name="aktin-cs-cedis30-406"> </a></td><td>Gangstörung/Ataxie</td></tr><tr><td style="white-space:nowrap">407<a name="aktin-cs-cedis30-407"> </a></td><td>Kopfverletzung</td></tr><tr><td style="white-space:nowrap">408<a name="aktin-cs-cedis30-408"> </a></td><td>Zittern</td></tr><tr><td style="white-space:nowrap">409<a name="aktin-cs-cedis30-409"> </a></td><td>Schwäche in den Extremitäten/Symptome eines Schlaganfalls oder TIA</td></tr><tr><td style="white-space:nowrap">410<a name="aktin-cs-cedis30-410"> </a></td><td>Sensibilitätsstörung/Parästhesie</td></tr><tr><td style="white-space:nowrap">411<a name="aktin-cs-cedis30-411"> </a></td><td>Schlaffes Kind</td></tr><tr><td style="white-space:nowrap">OGY<a name="aktin-cs-cedis30-OGY"> </a></td><td>Geburtshilfe/Gynäkologie</td></tr><tr><td style="white-space:nowrap">451<a name="aktin-cs-cedis30-451"> </a></td><td>Menstruationsbeschwerden</td></tr><tr><td style="white-space:nowrap">452<a name="aktin-cs-cedis30-452"> </a></td><td>Fremdkörper in der Vagina</td></tr><tr><td style="white-space:nowrap">453<a name="aktin-cs-cedis30-453"> </a></td><td>Vaginaler Ausfluss</td></tr><tr><td style="white-space:nowrap">454<a name="aktin-cs-cedis30-454"> </a></td><td>Sexueller Übergriff</td></tr><tr><td style="white-space:nowrap">455<a name="aktin-cs-cedis30-455"> </a></td><td>Vaginale Blutung</td></tr><tr><td style="white-space:nowrap">456<a name="aktin-cs-cedis30-456"> </a></td><td>Schamlippenschwellung</td></tr><tr><td style="white-space:nowrap">457<a name="aktin-cs-cedis30-457"> </a></td><td>Schwangerschaftsprobleme ≤ 20. SSW</td></tr><tr><td style="white-space:nowrap">458<a name="aktin-cs-cedis30-458"> </a></td><td>Schwangerschaftsprobleme &gt; 20. SSW</td></tr><tr><td style="white-space:nowrap">460<a name="aktin-cs-cedis30-460"> </a></td><td>Vaginale Schmerzen/Schmerzen beim Geschlechtsverkehr</td></tr><tr><td style="white-space:nowrap">EC<a name="aktin-cs-cedis30-EC"> </a></td><td>Augenheilkunde</td></tr><tr><td style="white-space:nowrap">502<a name="aktin-cs-cedis30-502"> </a></td><td>Exposition des Auges gegenüber Chemikalien</td></tr><tr><td style="white-space:nowrap">503<a name="aktin-cs-cedis30-503"> </a></td><td>Fremdkörper im Auge</td></tr><tr><td style="white-space:nowrap">504<a name="aktin-cs-cedis30-504"> </a></td><td>Sehstörung</td></tr><tr><td style="white-space:nowrap">505<a name="aktin-cs-cedis30-505"> </a></td><td>Augenschmerzen</td></tr><tr><td style="white-space:nowrap">506<a name="aktin-cs-cedis30-506"> </a></td><td>Rote Augen, Ausfluss aus dem Auge</td></tr><tr><td style="white-space:nowrap">507<a name="aktin-cs-cedis30-507"> </a></td><td>Lichtscheu</td></tr><tr><td style="white-space:nowrap">508<a name="aktin-cs-cedis30-508"> </a></td><td>Doppelbilder</td></tr><tr><td style="white-space:nowrap">509<a name="aktin-cs-cedis30-509"> </a></td><td>Periorbitale Schwellung</td></tr><tr><td style="white-space:nowrap">510<a name="aktin-cs-cedis30-510"> </a></td><td>Trauma Auge</td></tr><tr><td style="white-space:nowrap">511<a name="aktin-cs-cedis30-511"> </a></td><td>Kontrolluntersuchung der Augen</td></tr><tr><td style="white-space:nowrap">OC<a name="aktin-cs-cedis30-OC"> </a></td><td>Orthopädisch/Unfall-chirurgisch</td></tr><tr><td style="white-space:nowrap">551<a name="aktin-cs-cedis30-551"> </a></td><td>Rückenschmerzen</td></tr><tr><td style="white-space:nowrap">552<a name="aktin-cs-cedis30-552"> </a></td><td>Traumatische Rücken-/Wirbelsäulenverletzung</td></tr><tr><td style="white-space:nowrap">553<a name="aktin-cs-cedis30-553"> </a></td><td>Amputation</td></tr><tr><td style="white-space:nowrap">554<a name="aktin-cs-cedis30-554"> </a></td><td>Schmerzen obere Extremität</td></tr><tr><td style="white-space:nowrap">555<a name="aktin-cs-cedis30-555"> </a></td><td>Schmerzen untere Extremität</td></tr><tr><td style="white-space:nowrap">556<a name="aktin-cs-cedis30-556"> </a></td><td>Verletzung obere Extremität</td></tr><tr><td style="white-space:nowrap">557<a name="aktin-cs-cedis30-557"> </a></td><td>Verletzung untere Extremität</td></tr><tr><td style="white-space:nowrap">558<a name="aktin-cs-cedis30-558"> </a></td><td>Gelenkschwellung</td></tr><tr><td style="white-space:nowrap">559<a name="aktin-cs-cedis30-559"> </a></td><td>Kindliche Gangstörung/Schmerzen beim Gehen</td></tr><tr><td style="white-space:nowrap">RC<a name="aktin-cs-cedis30-RC"> </a></td><td>Respiratorisch</td></tr><tr><td style="white-space:nowrap">651<a name="aktin-cs-cedis30-651"> </a></td><td>Luftnot</td></tr><tr><td style="white-space:nowrap">652<a name="aktin-cs-cedis30-652"> </a></td><td>Atemstillstand</td></tr><tr><td style="white-space:nowrap">653<a name="aktin-cs-cedis30-653"> </a></td><td>Husten/Verschleimung</td></tr><tr><td style="white-space:nowrap">654<a name="aktin-cs-cedis30-654"> </a></td><td>Hyperventilation</td></tr><tr><td style="white-space:nowrap">655<a name="aktin-cs-cedis30-655"> </a></td><td>Bluthusten</td></tr><tr><td style="white-space:nowrap">656<a name="aktin-cs-cedis30-656"> </a></td><td>Fremdkörper in den Atemwegen</td></tr><tr><td style="white-space:nowrap">657<a name="aktin-cs-cedis30-657"> </a></td><td>Allergische Reaktion</td></tr><tr><td style="white-space:nowrap">658<a name="aktin-cs-cedis30-658"> </a></td><td>Stridor</td></tr><tr><td style="white-space:nowrap">659<a name="aktin-cs-cedis30-659"> </a></td><td>Giemen ohne weitere Beschwerden</td></tr><tr><td style="white-space:nowrap">660<a name="aktin-cs-cedis30-660"> </a></td><td>Apnoeanfälle bei Säuglingen</td></tr><tr><td style="white-space:nowrap">661<a name="aktin-cs-cedis30-661"> </a></td><td>Grippeähnliche Erkrankung</td></tr><tr><td style="white-space:nowrap">SK<a name="aktin-cs-cedis30-SK"> </a></td><td>Haut</td></tr><tr><td style="white-space:nowrap">701<a name="aktin-cs-cedis30-701"> </a></td><td>Biss</td></tr><tr><td style="white-space:nowrap">702<a name="aktin-cs-cedis30-702"> </a></td><td>Insektenstich</td></tr><tr><td style="white-space:nowrap">703<a name="aktin-cs-cedis30-703"> </a></td><td>Abschürfung</td></tr><tr><td style="white-space:nowrap">704<a name="aktin-cs-cedis30-704"> </a></td><td>Riss-/Quetsch-/Schnitt-/Stichwunde</td></tr><tr><td style="white-space:nowrap">705<a name="aktin-cs-cedis30-705"> </a></td><td>Verbrennung</td></tr><tr><td style="white-space:nowrap">706<a name="aktin-cs-cedis30-706"> </a></td><td>Kontakt mit Blut oder Körperflüssigkeiten</td></tr><tr><td style="white-space:nowrap">707<a name="aktin-cs-cedis30-707"> </a></td><td>Juckreiz</td></tr><tr><td style="white-space:nowrap">708<a name="aktin-cs-cedis30-708"> </a></td><td>Hautausschlag</td></tr><tr><td style="white-space:nowrap">709<a name="aktin-cs-cedis30-709"> </a></td><td>Lokalisierte Schwellung/Rötung</td></tr><tr><td style="white-space:nowrap">710<a name="aktin-cs-cedis30-710"> </a></td><td>Wundkontrolle</td></tr><tr><td style="white-space:nowrap">711<a name="aktin-cs-cedis30-711"> </a></td><td>Sonstige Hautprobleme</td></tr><tr><td style="white-space:nowrap">712<a name="aktin-cs-cedis30-712"> </a></td><td>Schwellung/Beule/Schwiele</td></tr><tr><td style="white-space:nowrap">713<a name="aktin-cs-cedis30-713"> </a></td><td>Rötung/Spannungsgefühl in der Brust</td></tr><tr><td style="white-space:nowrap">714<a name="aktin-cs-cedis30-714"> </a></td><td>Ausschluß eines Parasitenbefalls</td></tr><tr><td style="white-space:nowrap">715<a name="aktin-cs-cedis30-715"> </a></td><td>Zyanose</td></tr><tr><td style="white-space:nowrap">716<a name="aktin-cs-cedis30-716"> </a></td><td>Spontane Hauteinblutungen</td></tr><tr><td style="white-space:nowrap">717<a name="aktin-cs-cedis30-717"> </a></td><td>Fremdkörper in der Haut</td></tr><tr><td style="white-space:nowrap">718<a name="aktin-cs-cedis30-718"> </a></td><td>Nagelprobleme</td></tr><tr><td style="white-space:nowrap">SA<a name="aktin-cs-cedis30-SA"> </a></td><td>Substanzmissbrauch</td></tr><tr><td style="white-space:nowrap">751<a name="aktin-cs-cedis30-751"> </a></td><td>Substanzmissbrauch/Intoxikation</td></tr><tr><td style="white-space:nowrap">752<a name="aktin-cs-cedis30-752"> </a></td><td>Einnahme einer Überdosierung</td></tr><tr><td style="white-space:nowrap">753<a name="aktin-cs-cedis30-753"> </a></td><td>Substanzentzug</td></tr><tr><td style="white-space:nowrap">TR<a name="aktin-cs-cedis30-TR"> </a></td><td>Trauma</td></tr><tr><td style="white-space:nowrap">801<a name="aktin-cs-cedis30-801"> </a></td><td>Schweres Trauma - penetrierend</td></tr><tr><td style="white-space:nowrap">802<a name="aktin-cs-cedis30-802"> </a></td><td>Schweres Trauma - stumpf</td></tr><tr><td style="white-space:nowrap">803<a name="aktin-cs-cedis30-803"> </a></td><td>Isoliertes Thoraxtrauma - penetrierend</td></tr><tr><td style="white-space:nowrap">804<a name="aktin-cs-cedis30-804"> </a></td><td>Isoliertes Thoraxtrauma - stumpf</td></tr><tr><td style="white-space:nowrap">805<a name="aktin-cs-cedis30-805"> </a></td><td>Isoliertes Abdominaltrauma - penetrierend</td></tr><tr><td style="white-space:nowrap">806<a name="aktin-cs-cedis30-806"> </a></td><td>Isoliertes Abdominaltrauma - stumpf</td></tr><tr><td style="white-space:nowrap">MC<a name="aktin-cs-cedis30-MC"> </a></td><td>Allgemeine und sonstige Beschwerden</td></tr><tr><td style="white-space:nowrap">851<a name="aktin-cs-cedis30-851"> </a></td><td>Exposition gegenüber einer übertragbaren Krankheit</td></tr><tr><td style="white-space:nowrap">852<a name="aktin-cs-cedis30-852"> </a></td><td>Fieber</td></tr><tr><td style="white-space:nowrap">853<a name="aktin-cs-cedis30-853"> </a></td><td>Hyperglykämie</td></tr><tr><td style="white-space:nowrap">854<a name="aktin-cs-cedis30-854"> </a></td><td>Hypoglykämie</td></tr><tr><td style="white-space:nowrap">855<a name="aktin-cs-cedis30-855"> </a></td><td>Direkte Überweisung/Weiterleitung</td></tr><tr><td style="white-space:nowrap">856<a name="aktin-cs-cedis30-856"> </a></td><td>Verbandswechsel</td></tr><tr><td style="white-space:nowrap">857<a name="aktin-cs-cedis30-857"> </a></td><td>Entfernung von Klammern/Nähten</td></tr><tr><td style="white-space:nowrap">858<a name="aktin-cs-cedis30-858"> </a></td><td>Gipskontrolle</td></tr><tr><td style="white-space:nowrap">859<a name="aktin-cs-cedis30-859"> </a></td><td>Bildgebung/Blutuntersuchung</td></tr><tr><td style="white-space:nowrap">860<a name="aktin-cs-cedis30-860"> </a></td><td>Problem mit Medizinprodukt</td></tr><tr><td style="white-space:nowrap">861<a name="aktin-cs-cedis30-861"> </a></td><td>Verschreibung/Bedarf an Medikamenten</td></tr><tr><td style="white-space:nowrap">862<a name="aktin-cs-cedis30-862"> </a></td><td>Entfernung Ring</td></tr><tr><td style="white-space:nowrap">863<a name="aktin-cs-cedis30-863"> </a></td><td>Auffällige Ergebnisse Labor/Bildgebung</td></tr><tr><td style="white-space:nowrap">864<a name="aktin-cs-cedis30-864"> </a></td><td>Blässe/Anämie</td></tr><tr><td style="white-space:nowrap">865<a name="aktin-cs-cedis30-865"> </a></td><td>Postoperative Komplikationen</td></tr><tr><td style="white-space:nowrap">866<a name="aktin-cs-cedis30-866"> </a></td><td>Geringfügige unspezifische Beschwerden</td></tr><tr><td style="white-space:nowrap">867<a name="aktin-cs-cedis30-867"> </a></td><td>Unstillbares Schreien</td></tr><tr><td style="white-space:nowrap">868<a name="aktin-cs-cedis30-868"> </a></td><td>Angeborene Probleme bei Kindern</td></tr><tr><td style="white-space:nowrap">869<a name="aktin-cs-cedis30-869"> </a></td><td>Neugeborenes</td></tr><tr><td style="white-space:nowrap">870<a name="aktin-cs-cedis30-870"> </a></td><td>Intravenöse Therapie</td></tr><tr><td style="white-space:nowrap">998<a name="aktin-cs-cedis30-998"> </a></td><td>Patient aufgenommen und vor Ersteinschätzung wieder gegangen</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-cedis30"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CS_cedis30"/>
+  <title value="CEDIS Presenting Complaint List 3.0"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-11T21:05:12+00:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="CEDIS Presenting Complaint List 3.0 (URI 1.2.276.0.76.11.61--20160221000000)&#xA;Legenda&#xA;* CEDIS = Canadian Emergency Department Information System;&#xA;* ICD-10 = International Classification of Diseases and Related Health Problems, 10th revision;&#xA;* ENT = ear, nose and throat;&#xA;* URTI = upper respiratory tract infection;&#xA;* NOS = not otherwise specified;&#xA;* UTI = urinary tract infection;&#xA;* CVA = congenital ventricular aneurysm."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <content value="complete"/>
+  <count value="187"/>
+  <concept>
+    <code value="CV"/>
+    <display value="Kardiovaskulär"/>
+  </concept>
+  <concept>
+    <code value="001"/>
+    <display value="Herzstillstand (nicht traumatisch)"/>
+  </concept>
+  <concept>
+    <code value="002"/>
+    <display value="Herzstillstand (traumatisch)"/>
+  </concept>
+  <concept>
+    <code value="003"/>
+    <display value="Brustschmerz (kardial)"/>
+  </concept>
+  <concept>
+    <code value="004"/>
+    <display value="Brustschmerz (nicht kardial)"/>
+  </concept>
+  <concept>
+    <code value="005"/>
+    <display value="Palpitationen/unregelmäßiger Herzschlag"/>
+  </concept>
+  <concept>
+    <code value="006"/>
+    <display value="Hypertonie"/>
+  </concept>
+  <concept>
+    <code value="007"/>
+    <display value="Allgemeine Schwäche"/>
+  </concept>
+  <concept>
+    <code value="008"/>
+    <display value="Synkope/Präsynkope"/>
+  </concept>
+  <concept>
+    <code value="009"/>
+    <display value="Ödem, generalisiert"/>
+  </concept>
+  <concept>
+    <code value="010"/>
+    <display value="Beinschwellung/Ödem"/>
+  </concept>
+  <concept>
+    <code value="011"/>
+    <display value="Kühle, pulslose Extremität"/>
+  </concept>
+  <concept>
+    <code value="012"/>
+    <display value="Eine Extremität gerötet, überwärmt"/>
+  </concept>
+  <concept>
+    <code value="HNE"/>
+    <display value="HNO (Ohren)"/>
+  </concept>
+  <concept>
+    <code value="051"/>
+    <display value="Ohrenschmerzen"/>
+  </concept>
+  <concept>
+    <code value="052"/>
+    <display value="Fremdkörper im Ohr"/>
+  </concept>
+  <concept>
+    <code value="053"/>
+    <display value="Hörverlust"/>
+  </concept>
+  <concept>
+    <code value="054"/>
+    <display value="Tinnitus"/>
+  </concept>
+  <concept>
+    <code value="055"/>
+    <display value="Ausfluss aus dem Ohr"/>
+  </concept>
+  <concept>
+    <code value="056"/>
+    <display value="Ohrverletzung"/>
+  </concept>
+  <concept>
+    <code value="HNM"/>
+    <display value="HNO (Mund, Rachen, Hals)"/>
+  </concept>
+  <concept>
+    <code value="101"/>
+    <display value="Zahn-/Zahnfleischprobleme"/>
+  </concept>
+  <concept>
+    <code value="102"/>
+    <display value="Trauma Gesicht"/>
+  </concept>
+  <concept>
+    <code value="103"/>
+    <display value="Halsschmerzen (wunder Rachen)"/>
+  </concept>
+  <concept>
+    <code value="104"/>
+    <display value="Halsschwellung/-schmerzen"/>
+  </concept>
+  <concept>
+    <code value="105"/>
+    <display value="Trauma Hals"/>
+  </concept>
+  <concept>
+    <code value="106"/>
+    <display value="Schluckbeschwerden/Dysphagie"/>
+  </concept>
+  <concept>
+    <code value="107"/>
+    <display value="Schmerzen im Gesicht (nicht traumatisch, nicht dental)"/>
+  </concept>
+  <concept>
+    <code value="HNN"/>
+    <display value="HNO (Nase)"/>
+  </concept>
+  <concept>
+    <code value="151"/>
+    <display value="Nasenbluten"/>
+  </concept>
+  <concept>
+    <code value="152"/>
+    <display value="Verstopfte Nase/Heuschnupfen"/>
+  </concept>
+  <concept>
+    <code value="153"/>
+    <display value="Fremdkörper in der Nase"/>
+  </concept>
+  <concept>
+    <code value="154"/>
+    <display value="Beschwerden eines Infektes der oberen Luftwege"/>
+  </concept>
+  <concept>
+    <code value="155"/>
+    <display value="Trauma Nase"/>
+  </concept>
+  <concept>
+    <code value="EV"/>
+    <display value="Umweltbedingt"/>
+  </concept>
+  <concept>
+    <code value="201"/>
+    <display value="Erfrierung/Kälteverletzung"/>
+  </concept>
+  <concept>
+    <code value="202"/>
+    <display value="Schädliche Inhalation"/>
+  </concept>
+  <concept>
+    <code value="203"/>
+    <display value="Stromunfall"/>
+  </concept>
+  <concept>
+    <code value="204"/>
+    <display value="Exposition gegenüber Chemikalien"/>
+  </concept>
+  <concept>
+    <code value="205"/>
+    <display value="Unterkühlung"/>
+  </concept>
+  <concept>
+    <code value="206"/>
+    <display value="Beinahe-Ertrinken"/>
+  </concept>
+  <concept>
+    <code value="GI"/>
+    <display value="Gastrointestinal"/>
+  </concept>
+  <concept>
+    <code value="251"/>
+    <display value="Bauchschmerzen"/>
+  </concept>
+  <concept>
+    <code value="252"/>
+    <display value="Appetitlosigkeit"/>
+  </concept>
+  <concept>
+    <code value="253"/>
+    <display value="Verstopfung"/>
+  </concept>
+  <concept>
+    <code value="254"/>
+    <display value="Durchfall"/>
+  </concept>
+  <concept>
+    <code value="255"/>
+    <display value="Fremdkörper im Rektum"/>
+  </concept>
+  <concept>
+    <code value="256"/>
+    <display value="Leistenschmerzen/-schwellung"/>
+  </concept>
+  <concept>
+    <code value="257"/>
+    <display value="Übelkeit und/oder Erbrechen"/>
+  </concept>
+  <concept>
+    <code value="258"/>
+    <display value="Rektale/perineale Schmerzen"/>
+  </concept>
+  <concept>
+    <code value="259"/>
+    <display value="Bluterbrechen"/>
+  </concept>
+  <concept>
+    <code value="260"/>
+    <display value="Peranaler Blutabgang/Teerstuhl"/>
+  </concept>
+  <concept>
+    <code value="261"/>
+    <display value="Ikterus"/>
+  </concept>
+  <concept>
+    <code value="262"/>
+    <display value="Schluckauf"/>
+  </concept>
+  <concept>
+    <code value="263"/>
+    <display value="Abdominelle Raumforderung/gespanntes Abdomen"/>
+  </concept>
+  <concept>
+    <code value="264"/>
+    <display value="Trauma anal/rektal"/>
+  </concept>
+  <concept>
+    <code value="265"/>
+    <display value="Fremdkörper oral/ösophageal"/>
+  </concept>
+  <concept>
+    <code value="266"/>
+    <display value="Trinkstörung des Neugeborenen"/>
+  </concept>
+  <concept>
+    <code value="267"/>
+    <display value="Neugeborenenikterus"/>
+  </concept>
+  <concept>
+    <code value="GU"/>
+    <display value="Urogenital"/>
+  </concept>
+  <concept>
+    <code value="301"/>
+    <display value="Flankenschmerz"/>
+  </concept>
+  <concept>
+    <code value="302"/>
+    <display value="Hämaturie"/>
+  </concept>
+  <concept>
+    <code value="303"/>
+    <display value="Genitaler Ausfluss/Läsion"/>
+  </concept>
+  <concept>
+    <code value="304"/>
+    <display value="Penisschwellung"/>
+  </concept>
+  <concept>
+    <code value="305"/>
+    <display value="Skrotale Schmerzen und/oder Schwellung"/>
+  </concept>
+  <concept>
+    <code value="306"/>
+    <display value="Harnverhalt"/>
+  </concept>
+  <concept>
+    <code value="307"/>
+    <display value="Beschwerden eines Harnwegsinfektes"/>
+  </concept>
+  <concept>
+    <code value="308"/>
+    <display value="Oligurie"/>
+  </concept>
+  <concept>
+    <code value="309"/>
+    <display value="Polyurie"/>
+  </concept>
+  <concept>
+    <code value="310"/>
+    <display value="Trauma genital"/>
+  </concept>
+  <concept>
+    <code value="MH"/>
+    <display value="Psychische Verfassung"/>
+  </concept>
+  <concept>
+    <code value="351"/>
+    <display value="Depression/Suizidalität/absichtliche Selbstschädigung"/>
+  </concept>
+  <concept>
+    <code value="352"/>
+    <display value="Angst/situationsbezogene Krise"/>
+  </concept>
+  <concept>
+    <code value="353"/>
+    <display value="Halluzinationen/Wahnvorstellungen"/>
+  </concept>
+  <concept>
+    <code value="354"/>
+    <display value="Schlafstörung"/>
+  </concept>
+  <concept>
+    <code value="355"/>
+    <display value="Gewalttätiges Verhalten/Fremdgefährdung"/>
+  </concept>
+  <concept>
+    <code value="356"/>
+    <display value="Soziales Problem"/>
+  </concept>
+  <concept>
+    <code value="358"/>
+    <display value="Sonderbares Verhalten"/>
+  </concept>
+  <concept>
+    <code value="359"/>
+    <display value="Sorge um das Wohlergehen des Patienten"/>
+  </concept>
+  <concept>
+    <code value="360"/>
+    <display value="Kindliche Verhaltensauffälligkeit"/>
+  </concept>
+  <concept>
+    <code value="NC"/>
+    <display value="Neurologisch"/>
+  </concept>
+  <concept>
+    <code value="401"/>
+    <display value="Veränderter Bewußtseinszustand"/>
+  </concept>
+  <concept>
+    <code value="402"/>
+    <display value="Verwirrtheit"/>
+  </concept>
+  <concept>
+    <code value="403"/>
+    <display value="Schwindel"/>
+  </concept>
+  <concept>
+    <code value="404"/>
+    <display value="Kopfschmerz"/>
+  </concept>
+  <concept>
+    <code value="405"/>
+    <display value="Krampfanfall"/>
+  </concept>
+  <concept>
+    <code value="406"/>
+    <display value="Gangstörung/Ataxie"/>
+  </concept>
+  <concept>
+    <code value="407"/>
+    <display value="Kopfverletzung"/>
+  </concept>
+  <concept>
+    <code value="408"/>
+    <display value="Zittern"/>
+  </concept>
+  <concept>
+    <code value="409"/>
+    <display value="Schwäche in den Extremitäten/Symptome eines Schlaganfalls oder TIA"/>
+  </concept>
+  <concept>
+    <code value="410"/>
+    <display value="Sensibilitätsstörung/Parästhesie"/>
+  </concept>
+  <concept>
+    <code value="411"/>
+    <display value="Schlaffes Kind"/>
+  </concept>
+  <concept>
+    <code value="OGY"/>
+    <display value="Geburtshilfe/Gynäkologie"/>
+  </concept>
+  <concept>
+    <code value="451"/>
+    <display value="Menstruationsbeschwerden"/>
+  </concept>
+  <concept>
+    <code value="452"/>
+    <display value="Fremdkörper in der Vagina"/>
+  </concept>
+  <concept>
+    <code value="453"/>
+    <display value="Vaginaler Ausfluss"/>
+  </concept>
+  <concept>
+    <code value="454"/>
+    <display value="Sexueller Übergriff"/>
+  </concept>
+  <concept>
+    <code value="455"/>
+    <display value="Vaginale Blutung"/>
+  </concept>
+  <concept>
+    <code value="456"/>
+    <display value="Schamlippenschwellung"/>
+  </concept>
+  <concept>
+    <code value="457"/>
+    <display value="Schwangerschaftsprobleme ≤ 20. SSW"/>
+  </concept>
+  <concept>
+    <code value="458"/>
+    <display value="Schwangerschaftsprobleme &gt; 20. SSW"/>
+  </concept>
+  <concept>
+    <code value="460"/>
+    <display value="Vaginale Schmerzen/Schmerzen beim Geschlechtsverkehr"/>
+  </concept>
+  <concept>
+    <code value="EC"/>
+    <display value="Augenheilkunde"/>
+  </concept>
+  <concept>
+    <code value="502"/>
+    <display value="Exposition des Auges gegenüber Chemikalien"/>
+  </concept>
+  <concept>
+    <code value="503"/>
+    <display value="Fremdkörper im Auge"/>
+  </concept>
+  <concept>
+    <code value="504"/>
+    <display value="Sehstörung"/>
+  </concept>
+  <concept>
+    <code value="505"/>
+    <display value="Augenschmerzen"/>
+  </concept>
+  <concept>
+    <code value="506"/>
+    <display value="Rote Augen, Ausfluss aus dem Auge"/>
+  </concept>
+  <concept>
+    <code value="507"/>
+    <display value="Lichtscheu"/>
+  </concept>
+  <concept>
+    <code value="508"/>
+    <display value="Doppelbilder"/>
+  </concept>
+  <concept>
+    <code value="509"/>
+    <display value="Periorbitale Schwellung"/>
+  </concept>
+  <concept>
+    <code value="510"/>
+    <display value="Trauma Auge"/>
+  </concept>
+  <concept>
+    <code value="511"/>
+    <display value="Kontrolluntersuchung der Augen"/>
+  </concept>
+  <concept>
+    <code value="OC"/>
+    <display value="Orthopädisch/Unfall-chirurgisch"/>
+  </concept>
+  <concept>
+    <code value="551"/>
+    <display value="Rückenschmerzen"/>
+  </concept>
+  <concept>
+    <code value="552"/>
+    <display value="Traumatische Rücken-/Wirbelsäulenverletzung"/>
+  </concept>
+  <concept>
+    <code value="553"/>
+    <display value="Amputation"/>
+  </concept>
+  <concept>
+    <code value="554"/>
+    <display value="Schmerzen obere Extremität"/>
+  </concept>
+  <concept>
+    <code value="555"/>
+    <display value="Schmerzen untere Extremität"/>
+  </concept>
+  <concept>
+    <code value="556"/>
+    <display value="Verletzung obere Extremität"/>
+  </concept>
+  <concept>
+    <code value="557"/>
+    <display value="Verletzung untere Extremität"/>
+  </concept>
+  <concept>
+    <code value="558"/>
+    <display value="Gelenkschwellung"/>
+  </concept>
+  <concept>
+    <code value="559"/>
+    <display value="Kindliche Gangstörung/Schmerzen beim Gehen"/>
+  </concept>
+  <concept>
+    <code value="RC"/>
+    <display value="Respiratorisch"/>
+  </concept>
+  <concept>
+    <code value="651"/>
+    <display value="Luftnot"/>
+  </concept>
+  <concept>
+    <code value="652"/>
+    <display value="Atemstillstand"/>
+  </concept>
+  <concept>
+    <code value="653"/>
+    <display value="Husten/Verschleimung"/>
+  </concept>
+  <concept>
+    <code value="654"/>
+    <display value="Hyperventilation"/>
+  </concept>
+  <concept>
+    <code value="655"/>
+    <display value="Bluthusten"/>
+  </concept>
+  <concept>
+    <code value="656"/>
+    <display value="Fremdkörper in den Atemwegen"/>
+  </concept>
+  <concept>
+    <code value="657"/>
+    <display value="Allergische Reaktion"/>
+  </concept>
+  <concept>
+    <code value="658"/>
+    <display value="Stridor"/>
+  </concept>
+  <concept>
+    <code value="659"/>
+    <display value="Giemen ohne weitere Beschwerden"/>
+  </concept>
+  <concept>
+    <code value="660"/>
+    <display value="Apnoeanfälle bei Säuglingen"/>
+  </concept>
+  <concept>
+    <code value="661"/>
+    <display value="Grippeähnliche Erkrankung"/>
+  </concept>
+  <concept>
+    <code value="SK"/>
+    <display value="Haut"/>
+  </concept>
+  <concept>
+    <code value="701"/>
+    <display value="Biss"/>
+  </concept>
+  <concept>
+    <code value="702"/>
+    <display value="Insektenstich"/>
+  </concept>
+  <concept>
+    <code value="703"/>
+    <display value="Abschürfung"/>
+  </concept>
+  <concept>
+    <code value="704"/>
+    <display value="Riss-/Quetsch-/Schnitt-/Stichwunde"/>
+  </concept>
+  <concept>
+    <code value="705"/>
+    <display value="Verbrennung"/>
+  </concept>
+  <concept>
+    <code value="706"/>
+    <display value="Kontakt mit Blut oder Körperflüssigkeiten"/>
+  </concept>
+  <concept>
+    <code value="707"/>
+    <display value="Juckreiz"/>
+  </concept>
+  <concept>
+    <code value="708"/>
+    <display value="Hautausschlag"/>
+  </concept>
+  <concept>
+    <code value="709"/>
+    <display value="Lokalisierte Schwellung/Rötung"/>
+  </concept>
+  <concept>
+    <code value="710"/>
+    <display value="Wundkontrolle"/>
+  </concept>
+  <concept>
+    <code value="711"/>
+    <display value="Sonstige Hautprobleme"/>
+  </concept>
+  <concept>
+    <code value="712"/>
+    <display value="Schwellung/Beule/Schwiele"/>
+  </concept>
+  <concept>
+    <code value="713"/>
+    <display value="Rötung/Spannungsgefühl in der Brust"/>
+  </concept>
+  <concept>
+    <code value="714"/>
+    <display value="Ausschluß eines Parasitenbefalls"/>
+  </concept>
+  <concept>
+    <code value="715"/>
+    <display value="Zyanose"/>
+  </concept>
+  <concept>
+    <code value="716"/>
+    <display value="Spontane Hauteinblutungen"/>
+  </concept>
+  <concept>
+    <code value="717"/>
+    <display value="Fremdkörper in der Haut"/>
+  </concept>
+  <concept>
+    <code value="718"/>
+    <display value="Nagelprobleme"/>
+  </concept>
+  <concept>
+    <code value="SA"/>
+    <display value="Substanzmissbrauch"/>
+  </concept>
+  <concept>
+    <code value="751"/>
+    <display value="Substanzmissbrauch/Intoxikation"/>
+  </concept>
+  <concept>
+    <code value="752"/>
+    <display value="Einnahme einer Überdosierung"/>
+  </concept>
+  <concept>
+    <code value="753"/>
+    <display value="Substanzentzug"/>
+  </concept>
+  <concept>
+    <code value="TR"/>
+    <display value="Trauma"/>
+  </concept>
+  <concept>
+    <code value="801"/>
+    <display value="Schweres Trauma - penetrierend"/>
+  </concept>
+  <concept>
+    <code value="802"/>
+    <display value="Schweres Trauma - stumpf"/>
+  </concept>
+  <concept>
+    <code value="803"/>
+    <display value="Isoliertes Thoraxtrauma - penetrierend"/>
+  </concept>
+  <concept>
+    <code value="804"/>
+    <display value="Isoliertes Thoraxtrauma - stumpf"/>
+  </concept>
+  <concept>
+    <code value="805"/>
+    <display value="Isoliertes Abdominaltrauma - penetrierend"/>
+  </concept>
+  <concept>
+    <code value="806"/>
+    <display value="Isoliertes Abdominaltrauma - stumpf"/>
+  </concept>
+  <concept>
+    <code value="MC"/>
+    <display value="Allgemeine und sonstige Beschwerden"/>
+  </concept>
+  <concept>
+    <code value="851"/>
+    <display value="Exposition gegenüber einer übertragbaren Krankheit"/>
+  </concept>
+  <concept>
+    <code value="852"/>
+    <display value="Fieber"/>
+  </concept>
+  <concept>
+    <code value="853"/>
+    <display value="Hyperglykämie"/>
+  </concept>
+  <concept>
+    <code value="854"/>
+    <display value="Hypoglykämie"/>
+  </concept>
+  <concept>
+    <code value="855"/>
+    <display value="Direkte Überweisung/Weiterleitung"/>
+  </concept>
+  <concept>
+    <code value="856"/>
+    <display value="Verbandswechsel"/>
+  </concept>
+  <concept>
+    <code value="857"/>
+    <display value="Entfernung von Klammern/Nähten"/>
+  </concept>
+  <concept>
+    <code value="858"/>
+    <display value="Gipskontrolle"/>
+  </concept>
+  <concept>
+    <code value="859"/>
+    <display value="Bildgebung/Blutuntersuchung"/>
+  </concept>
+  <concept>
+    <code value="860"/>
+    <display value="Problem mit Medizinprodukt"/>
+  </concept>
+  <concept>
+    <code value="861"/>
+    <display value="Verschreibung/Bedarf an Medikamenten"/>
+  </concept>
+  <concept>
+    <code value="862"/>
+    <display value="Entfernung Ring"/>
+  </concept>
+  <concept>
+    <code value="863"/>
+    <display value="Auffällige Ergebnisse Labor/Bildgebung"/>
+  </concept>
+  <concept>
+    <code value="864"/>
+    <display value="Blässe/Anämie"/>
+  </concept>
+  <concept>
+    <code value="865"/>
+    <display value="Postoperative Komplikationen"/>
+  </concept>
+  <concept>
+    <code value="866"/>
+    <display value="Geringfügige unspezifische Beschwerden"/>
+  </concept>
+  <concept>
+    <code value="867"/>
+    <display value="Unstillbares Schreien"/>
+  </concept>
+  <concept>
+    <code value="868"/>
+    <display value="Angeborene Probleme bei Kindern"/>
+  </concept>
+  <concept>
+    <code value="869"/>
+    <display value="Neugeborenes"/>
+  </concept>
+  <concept>
+    <code value="870"/>
+    <display value="Intravenöse Therapie"/>
+  </concept>
+  <concept>
+    <code value="998"/>
+    <display value="Patient aufgenommen und vor Ersteinschätzung wieder gegangen"/>
+  </concept>
+</CodeSystem>

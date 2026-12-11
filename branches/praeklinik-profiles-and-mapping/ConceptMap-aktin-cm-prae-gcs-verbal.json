@@ -1,0 +1,109 @@
+{
+  "resourceType" : "ConceptMap",
+  "id" : "aktin-cm-prae-gcs-verbal",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap aktin-cm-prae-gcs-verbal</b></p><a name=\"aktin-cm-prae-gcs-verbal\"> </a><a name=\"hcaktin-cm-prae-gcs-verbal\"> </a><p>Mapping from <a href=\"ValueSet-aktin-vs-beste-verbale-reaktion.html\">Beste verbale Reaktion</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href=\"CodeSystem-aktin-cs-beste-verbale-reaktion.html\">Beste verbale Reaktion</a> to<a href=\"http://terminology.hl7.org/6.5.0/CodeSystem-v3-loinc.html\">Logical Observation Identifiers, Names and Codes (LOINC)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>00 (keine)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>LA6557-8 (No verbal response (&gt;2 yrs); no vocal response (&lt;=2 yrs))</td></tr><tr><td>01 (Laute)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>LA6558-6 (Incomprehensible sounds)</td></tr><tr><td>02 (Wörter)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>LA6559-4 (Inappropriate words)</td></tr><tr><td>03 (Koversationsfähig verwirrt)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>LA6560-2 (Confused)</td></tr><tr><td>04 (Koversationsfähig orientiert)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>LA6561-0 (Oriented)</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href=\"CodeSystem-aktin-cs-beste-verbale-reaktion.html\">Beste verbale Reaktion</a> to<a href=\"http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html\">DataAbsentReason</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>unknown</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-verbal",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM_prae_gcs_verbal",
+  "title" : "ConceptMap Präklinik: GCS beste verbale Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Ordnet die Codes der Werteliste „GCS beste verbale Reaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "sourceUri" : "http://aktin.org/fhir/ValueSet/aktin-vs-beste-verbale-reaktion",
+  "group" : [{
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beste-verbale-reaktion",
+    "target" : "http://loinc.org",
+    "element" : [{
+      "code" : "00",
+      "display" : "keine",
+      "target" : [{
+        "code" : "LA6557-8",
+        "display" : "No verbal response (>2 yrs); no vocal response (<=2 yrs)",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "01",
+      "display" : "Laute",
+      "target" : [{
+        "code" : "LA6558-6",
+        "display" : "Incomprehensible sounds",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "02",
+      "display" : "Wörter",
+      "target" : [{
+        "code" : "LA6559-4",
+        "display" : "Inappropriate words",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "03",
+      "display" : "Koversationsfähig verwirrt",
+      "target" : [{
+        "code" : "LA6560-2",
+        "display" : "Confused",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "04",
+      "display" : "Koversationsfähig orientiert",
+      "target" : [{
+        "code" : "LA6561-0",
+        "display" : "Oriented",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beste-verbale-reaktion",
+    "target" : "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+    "element" : [{
+      "code" : "-1",
+      "display" : "nicht untersucht",
+      "target" : [{
+        "code" : "not-performed",
+        "display" : "Not Performed",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "99",
+      "display" : "nicht beurteilbar",
+      "target" : [{
+        "code" : "unknown",
+        "display" : "Unknown",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  }]
+}

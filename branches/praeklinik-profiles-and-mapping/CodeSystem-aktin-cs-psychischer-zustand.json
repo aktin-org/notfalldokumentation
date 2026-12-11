@@ -1,0 +1,104 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-psychischer-zustand",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-psychischer-zustand</b></p><a name=\"aktin-cs-psychischer-zustand\"> </a><a name=\"hcaktin-cs-psychischer-zustand\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-psychischer-zustand</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">-1<a name=\"aktin-cs-psychischer-zustand--1\"> </a></td><td>nicht untersucht</td></tr><tr><td style=\"white-space:nowrap\">00<a name=\"aktin-cs-psychischer-zustand-00\"> </a></td><td>unauffällig</td></tr><tr><td style=\"white-space:nowrap\">01<a name=\"aktin-cs-psychischer-zustand-01\"> </a></td><td>aggressiv</td></tr><tr><td style=\"white-space:nowrap\">02<a name=\"aktin-cs-psychischer-zustand-02\"> </a></td><td>depressiv</td></tr><tr><td style=\"white-space:nowrap\">03<a name=\"aktin-cs-psychischer-zustand-03\"> </a></td><td>wahnhaft</td></tr><tr><td style=\"white-space:nowrap\">04<a name=\"aktin-cs-psychischer-zustand-04\"> </a></td><td>verwirrt</td></tr><tr><td style=\"white-space:nowrap\">05<a name=\"aktin-cs-psychischer-zustand-05\"> </a></td><td>verlangsamt</td></tr><tr><td style=\"white-space:nowrap\">06<a name=\"aktin-cs-psychischer-zustand-06\"> </a></td><td>manisch</td></tr><tr><td style=\"white-space:nowrap\">07<a name=\"aktin-cs-psychischer-zustand-07\"> </a></td><td>erregt</td></tr><tr><td style=\"white-space:nowrap\">08<a name=\"aktin-cs-psychischer-zustand-08\"> </a></td><td>ängstlich</td></tr><tr><td style=\"white-space:nowrap\">09<a name=\"aktin-cs-psychischer-zustand-09\"> </a></td><td>suizidal</td></tr><tr><td style=\"white-space:nowrap\">10<a name=\"aktin-cs-psychischer-zustand-10\"> </a></td><td>motorisch unruhig</td></tr><tr><td style=\"white-space:nowrap\">98<a name=\"aktin-cs-psychischer-zustand-98\"> </a></td><td>Sonstige</td></tr><tr><td style=\"white-space:nowrap\">99<a name=\"aktin-cs-psychischer-zustand-99\"> </a></td><td>nicht beurteilbar</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-psychischer-zustand",
+  "identifier" : [{
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.9.5.40"
+  }],
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_psychischer_zustand",
+  "title" : "Psychischer Zustand",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Kodesystem mit den gültigen Kodes der Werteliste „Psychischer Zustand“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Psyche1, Psyche2.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "Inhalte aus der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI).",
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 14,
+  "concept" : [{
+    "code" : "-1",
+    "display" : "nicht untersucht"
+  },
+  {
+    "code" : "00",
+    "display" : "unauffällig"
+  },
+  {
+    "code" : "01",
+    "display" : "aggressiv"
+  },
+  {
+    "code" : "02",
+    "display" : "depressiv"
+  },
+  {
+    "code" : "03",
+    "display" : "wahnhaft"
+  },
+  {
+    "code" : "04",
+    "display" : "verwirrt"
+  },
+  {
+    "code" : "05",
+    "display" : "verlangsamt"
+  },
+  {
+    "code" : "06",
+    "display" : "manisch"
+  },
+  {
+    "code" : "07",
+    "display" : "erregt"
+  },
+  {
+    "code" : "08",
+    "display" : "ängstlich"
+  },
+  {
+    "code" : "09",
+    "display" : "suizidal"
+  },
+  {
+    "code" : "10",
+    "display" : "motorisch unruhig"
+  },
+  {
+    "code" : "98",
+    "display" : "Sonstige"
+  },
+  {
+    "code" : "99",
+    "display" : "nicht beurteilbar"
+  }]
+}

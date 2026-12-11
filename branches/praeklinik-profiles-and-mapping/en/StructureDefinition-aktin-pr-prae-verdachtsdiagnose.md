@@ -1,0 +1,192 @@
+# Verdachtsdiagnose (Präklinik) - AKTIN Notfalldokumentation v2.0.0
+
+## Resource Profile: Verdachtsdiagnose (Präklinik) 
+
+**Usages:**
+
+* This Profile is not used by any profiles in this Specification
+
+You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/org.aktin.notfalldokumentation|current/StructureDefinition/StructureDefinition-aktin-pr-prae-verdachtsdiagnose.json)
+
+### Formal Views of Profile Content
+
+ [Description Differentials, Snapshots, and other representations](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
+
+ 
+
+Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-verdachtsdiagnose.csv), [Excel](../StructureDefinition-aktin-pr-prae-verdachtsdiagnose.xlsx), [Schematron](../StructureDefinition-aktin-pr-prae-verdachtsdiagnose.sch) 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "StructureDefinition",
+  "id" : "aktin-pr-prae-verdachtsdiagnose",
+  "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-verdachtsdiagnose",
+  "version" : "2.0.0",
+  "name" : "AKTIN_PR_prae_verdachtsdiagnose",
+  "title" : "Verdachtsdiagnose (Präklinik)",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Einsatzrelevante Verdachtsdiagnose des Notfalleinsatzes auf Basis von ISiKDiagnose (ISiK 6.0.0)",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "purpose" : "Hinweise, bitte beachten\n\nDieses AKTIN-Profil zu 'Condition' ist direkt abgeleitet vom Profil des bekannten Bausteins 'ISiKDiagnose'.\nEs gibt die formalen Erfordernisse an, welche die AKTIN-spezifischen Eigenschaften\nzum existierendes Profil zusätzlich vorhanden sein müssen und welche Constraints gelten.\nDiese sind im 'Differential View' direkt ersichtlich.\n\nEs dient dem Aufzeigen der semantischen Annotationen des zugrundeliegenden Konzepts und optional der Bindung\nder Valusets an Antwort-Auswahllisten, kodierten Zusatzinformationen und Maßeinheiten.",
+  "fhirVersion" : "4.0.1",
+  "mapping" : [{
+    "identity" : "workflow",
+    "uri" : "http://hl7.org/fhir/workflow",
+    "name" : "Workflow Pattern"
+  },
+  {
+    "identity" : "sct-concept",
+    "uri" : "http://snomed.info/conceptdomain",
+    "name" : "SNOMED CT Concept Domain Binding"
+  },
+  {
+    "identity" : "v2",
+    "uri" : "http://hl7.org/v2",
+    "name" : "HL7 v2 Mapping"
+  },
+  {
+    "identity" : "rim",
+    "uri" : "http://hl7.org/v3",
+    "name" : "RIM Mapping"
+  },
+  {
+    "identity" : "w5",
+    "uri" : "http://hl7.org/fhir/fivews",
+    "name" : "FiveWs Pattern Mapping"
+  },
+  {
+    "identity" : "sct-attr",
+    "uri" : "http://snomed.org/attributebinding",
+    "name" : "SNOMED CT Attribute Binding"
+  }],
+  "kind" : "resource",
+  "abstract" : false,
+  "type" : "Condition",
+  "baseDefinition" : "https://gematik.de/fhir/isik/StructureDefinition/ISiKDiagnose",
+  "derivation" : "constraint",
+  "differential" : {
+    "element" : [{
+      "id" : "Condition",
+      "path" : "Condition",
+      "comment" : "Profil ist Übersicht über AKTIN-spezifische Gegebenheiten"
+    },
+    {
+      "id" : "Condition.extension:symptombeginnSicherheit",
+      "path" : "Condition.extension",
+      "sliceName" : "symptombeginnSicherheit",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Extension",
+        "profile" : ["http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit"]
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Condition.extension:symptombeginnVor24h",
+      "path" : "Condition.extension",
+      "sliceName" : "symptombeginnVor24h",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Extension",
+        "profile" : ["http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h"]
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Condition.verificationStatus",
+      "path" : "Condition.verificationStatus",
+      "min" : 1,
+      "patternCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code" : "provisional"
+        }]
+      }
+    },
+    {
+      "id" : "Condition.code.coding",
+      "path" : "Condition.code.coding",
+      "min" : 1
+    },
+    {
+      "id" : "Condition.code.coding:MIND",
+      "path" : "Condition.code.coding",
+      "sliceName" : "MIND",
+      "short" : "Verdachtsdiagnose nach der Werteliste der Spezifikation (5131)",
+      "min" : 1,
+      "max" : "1",
+      "patternCoding" : {
+        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen"
+      },
+      "mustSupport" : true,
+      "binding" : {
+        "strength" : "required",
+        "valueSet" : "http://aktin.org/fhir/ValueSet/aktin-vs-verdachtsdiagnosen"
+      }
+    },
+    {
+      "id" : "Condition.code.coding:MIND.system",
+      "path" : "Condition.code.coding.system",
+      "min" : 1,
+      "mustSupport" : true
+    },
+    {
+      "id" : "Condition.code.coding:MIND.code",
+      "path" : "Condition.code.coding.code",
+      "min" : 1,
+      "mustSupport" : true
+    },
+    {
+      "id" : "Condition.subject",
+      "path" : "Condition.subject",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-patient"]
+      }]
+    },
+    {
+      "id" : "Condition.encounter",
+      "path" : "Condition.encounter",
+      "min" : 1,
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-einsatz"]
+      }]
+    },
+    {
+      "id" : "Condition.onset[x]",
+      "path" : "Condition.onset[x]",
+      "short" : "Zeitpunkt Symptombeginn (5040)"
+    }]
+  }
+}
+
+```

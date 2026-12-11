@@ -1,0 +1,2323 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+    <title>Präklinische Notfalldokumentation - AKTIN Notfalldokumentation v2.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link rel="stylesheet" href="fhir.css"/>
+
+    <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap-fhir.css"/>
+
+    <!-- Project extras -->
+    <link rel="stylesheet" href="assets/css/pygments-manni.css"/>
+    <link rel="stylesheet" href="assets/css/jquery-ui.css"/>
+  	<link rel="stylesheet" href="assets/css/prism.css"/>
+    <link rel="stylesheet" href="assets/css/liquid.css"/>
+    <link rel="stylesheet" href="assets/css/project.css"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link rel="stylesheet" href="assets/css/artdecor.css"/>
+<link rel="stylesheet" href="assets/css/decor.css"/>
+
+    <script src="fhir-table-scripts.js" type="text/javascript"> </script>
+    <script src="fhir-publisher-scripts.js" type="text/javascript"> </script>
+    <script src="assets/js/direction-management.js" type="text/javascript"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- [if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif] -->
+
+    <!-- Favicons -->
+    <link sizes="144x144" rel="fhir-logo" href="assets/ico/icon-fhir-144.png"/>
+    <link sizes="114x114" rel="fhir-logo" href="assets/ico/icon-fhir-114.png"/>
+    <link sizes="72x72" rel="fhir-logo" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script src="assets/js/prism.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-fhirpath.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-cql.js" type="text/javascript"></script>
+    <script src="assets/js/mermaid-init.js" type="text/javascript"></script>
+    <style type="text/css">h2{--heading-prefix:"6"}
+    h3,h4,h5,h6{--heading-prefix:"6"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <a no-external="true" id="project-logo" href="http://aktin.org"><img src="assets/images/aktin-hl7-artdecor-logo.png" alt="AKTIN.org" height="60"/> </a>
+        </div>
+
+        <div id="family-nav">
+          <a no-external="true" id="family-logo" href="http://hl7.org/fhir"><img src="assets/images/fhir-logo-www.png" alt="AKTIN.org" height="60"/> </a>
+        </div>
+        <!-- <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div> -->      
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">AKTIN Notfalldokumentation</span>
+            <br/>
+            <span style="display:inline-block;">2.0.0 - ballot
+
+
+
+  <img src="../assets/images/deu.svg" alt="Germany flag" title="Germany" height="16"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!-- status-bar -->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" data-toggle="collapse" type="button" class="navbar-toggle">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a href="http://hl7.org/fhir/R4/index.html" class="navbar-brand hidden">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml -->
+
+<ul class="nav navbar-nav">
+  <li>
+    <a href="index.html">Startseite</a>
+  </li>
+  <li>
+    <a href="introduction.html">Einführung</a>
+  </li>
+  <li>
+    <a href="technicalbackground.html">Technischer Hintergrund</a>
+  </li>
+  <li>
+    <a href="scenarios.html">Datenmodelle / Szenarien</a>
+  </li>
+  <li>
+    <a href="emergencydepartment.html">Notaufnahme</a>
+  </li>
+  <li>
+    <a href="prehospital.html">Präklinik</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Technische Artefakte
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profile / Beispiele</a>
+      </li>
+      <li>
+        <a href="fmlmodules.html">FHIR Mapping Language Module</a>
+      </li>
+      <li>
+        <a href="registrymessages.html">Registermeldungen</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminologien</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!-- status-bar -->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href="toc.html"><b>Table of Contents</b></a></li><li><b>Präklinische Notfalldokumentation</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!-- ReleaseHeader --><p id="publish-box">AKTIN Notfalldokumentation - Local Development build (v2.0.0) built by the FHIR (HL7&reg; FHIR&reg; Standard) Build Tools. See the <a href="http://aktin.org/fhir/history.html">Directory of published versions</a></p><!-- EndReleaseHeader -->
+  <h2>Präklinische Notfalldokumentation</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown. -->
+</div>
+<h3 id="präklinische-notfalldokumentation-hintergrund-und-umsetzung">Präklinische Notfalldokumentation: Hintergrund und Umsetzung</h3>
+
+<p>Diese Seite beschreibt, woher das DIVI-Notfalleinsatzprotokoll und der Minimale Notfalldatensatz (MIND) kommen, wie beide bisher übertragen werden und wie ihre Inhalte schrittweise in die AKTIN Akte „Notfalldokumentation“ überführt werden. Die Transaktionen und ihre Datenelemente stehen auf der Seite <a href="scenarios.html#praeklinik">Datenmodelle und Szenarien</a>.</p>
+
+<p>Grundlage ist die Spezifikation MIND 7.1 und DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Ergänzend stützt sich die Seite auf die Publikation von Reng und Mitautoren, die die Harmonisierung zur Version 7.0 beschreibt.</p>
+
+<div style="clear:both;"></div>
+<p><img src="Praeklinik-Rettungskette.png" alt="Zielbild: Die Einsatzdaten fließen strukturiert durch die Rettungskette und versorgen zugleich Qualitätssicherung und Register" style="width:80%" class="figure-img img-responsive img-rounded center-block"/></p>
+<p><i><strong>Abbildung: </strong>Zielbild: Die Einsatzdaten fließen strukturiert durch die Rettungskette und versorgen zugleich Qualitätssicherung und Register</i></p>
+<div style="clear:both;"></div>
+
+<h4 id="zwei-sichten-mit-unterschiedlicher-zielsetzung">Zwei Sichten mit unterschiedlicher Zielsetzung</h4>
+
+<p>Das DIVI-Notfalleinsatzprotokoll ist ein Formular für die patientenbezogene Primärdokumentation, der MIND eine Datensatzdefinition für die pseudonymisierte, vergleichende Auswertung. Die Spezifikation formuliert diesen Unterschied im Vorwort: Beim MIND steht der standortübergreifende Datenvergleich durch einen einheitlichen, pseudonymisierten Export im Vordergrund, beim DIVI-Notfalleinsatzprotokoll eine vollständige, patientenbezogene, rechtssichere Dokumentation.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Merkmal</th>
+      <th>DIVI-Notfalleinsatzprotokoll</th>
+      <th>MIND</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Art</td>
+      <td>Formular mit hinterlegtem Datensatz, auf Papier, elektronisch oder hybrid</td>
+      <td>Datensatzdefinition ohne eigenes Formular</td>
+    </tr>
+    <tr>
+      <td>Personenbezug</td>
+      <td>Personenbezogen: Name, Geburtsdatum, Wohnadresse, Versicherung</td>
+      <td>Pseudonymisiert, personenidentifizierende Felder im Export ausgeschlossen</td>
+    </tr>
+    <tr>
+      <td>Umfang</td>
+      <td>Vollständige Einsatzdokumentation</td>
+      <td>Minimaldatensatz, seit MIND3 modular aus Basismodul und Zusatzmodulen</td>
+    </tr>
+    <tr>
+      <td>Primärer Zweck</td>
+      <td>Arbeitsdokument, Übergabe, forensische Absicherung</td>
+      <td>Externe Qualitätssicherung, Kennzahlen, Register</td>
+    </tr>
+    <tr>
+      <td>Herausgeber</td>
+      <td>DIVI, heute über die Sektion Notfalldokumentation</td>
+      <td>DIVI, heute über die Sektion Notfalldokumentation. In Baden-Württemberg von der SQR-BW als Exportspezifikation verbindlich gemacht</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Aus dieser Aufgabenteilung folgen die abweichenden Felder. Personalien und Freitexte gibt es nur im DIVI-Notfalleinsatzprotokoll. Leitstellenzeiten, Projekt-ID, Softwarekennung und die Module für arztbegleitete Verlegungen in Baden-Württemberg gibt es nur im MIND.</p>
+
+<h4 id="entwicklungsgeschichte">Entwicklungsgeschichte</h4>
+
+<p>Das DIVI-Notarzteinsatzprotokoll wurde 1991 als bundeseinheitliches Protokoll eingeführt, 1994 folgte das DIVI-Rettungsdienstprotokoll. Der MIND entstand 1996 als „Minimaler Notarztdatensatz“ für die einheitliche Auswertung dieser Dokumentation. Seitdem wurden beide Linien mehrfach aufeinander abgestimmt, aber getrennt versioniert.</p>
+
+<p>Zwischen 2003 und 2013 folgten die Versionen beider Linien kurz aufeinander: MIND2 (2003) und DIVI 4.2 (2004), MIND3 (2011) und DIVI 5.0 (2013). Mit MIND3 wurde der Datensatz in „Minimaler Notfalldatensatz“ umbenannt, weil er seitdem auch Einsätze ohne Notärztin oder Notarzt sowie Interhospitaltransporte abdeckt. Danach entwickelte die SQR-BW den MIND in Baden-Württemberg als Exportspezifikation weiter, während die DIVI 2021 die Version 6.0 als Notfalleinsatzprotokoll für Notarzt und Rettungsdienst herausgab. Die Harmonisierung beider Linien zur Version 7.0 ging von der Version 6.1 des Protokolls und MIND 4.0 aus. Die Version 7.0 entstand 2025/2026. Der Sprung auf die Versionsnummer 7 ist bewusst gewählt: Er soll nach außen sichtbar machen, dass mit dieser Version der harmonisierte Datensatz entstanden ist. Zwischenversionen gibt es nicht, weder ein DIVI-Protokoll oberhalb von 6.1 noch einen MIND 5 oder 6. Maßgeblich ist heute die Version 7.1.2 (7.1 R2) vom 21.09.2026.</p>
+
+<h4 id="der-harmonisierte-datensatz">Der harmonisierte Datensatz</h4>
+
+<p>Seit der Version 7.0 führen beide Datensätze eine gemeinsame Versionsnummer und einen Gesamtdatensatz mit 262 Feldern. Laut Vorwort der Spezifikation existiert kein eigenständiger Datensatz nur für das DIVI-Notfalleinsatzprotokoll mehr.</p>
+
+<p><strong>Die Harmonisierung erarbeitete eine nationale Expertengruppe.</strong> Unter Leitung der DIVI-Sektion Notfalldokumentation haben Vertreterinnen und Vertreter von Universitätsklinika, universitären Instituten und der SQR-BW seit März 2024 den Kerndatensatz „Präklinische Notfalldokumentation“ konsentiert. Urheber des Datensatzes sind die Autorinnen und Autoren, die Rechte liegen bei der DIVI-Sektion Notfalldokumentation.</p>
+
+<p><strong>Die Spezifikation kennzeichnet jedes Feld nach seiner Zugehörigkeit.</strong> Von den 262 Feldern gehören 96 zu beiden Sichten (DM), 139 nur zum DIVI-Notfalleinsatzprotokoll (D) und 27 nur zum MIND (M). Das DIVI-Notfalleinsatzprotokoll umfasst damit 235 Felder, der MIND 123. Keine der beiden Sichten enthält die andere.</p>
+
+<p><strong>Die Harmonisierung hat widersprüchliche Codes aufgelöst.</strong> Reng und Mitautoren nennen als Beispiel das Geschlecht: Der MIND kodierte 00 bis 03, das DIVI-Protokoll 1 und 2 ohne „divers“. Abgeglichen wurde der Datensatz mit dem Deutschen Reanimationsregister, dem Standardbogen des TraumaRegister DGU und dem Notfallregister Bayern.</p>
+
+<h4 id="bisherige-übertragung-und-ihre-grenzen">Bisherige Übertragung und ihre Grenzen</h4>
+
+<p>Beide Datensätze werden bisher als XML übertragen. Das DIVI-Protokoll 6.0 nutzt ein generisches Metamodell, der MIND eine flache XSD mit sprechenden Feldnamen für den Export in eine Auswertung. Für die Version 7.0 beschreiben Reng und Mitautoren eine einheitliche XSD für den Kerndatensatz.</p>
+
+<p><strong>Der Export arbeitet mit Sonderwerten im Wertebereich.</strong> Jedes MIND-Feld ist im Export befüllt. Leere optionale Felder erhalten einen technischen Default, etwa <code class="language-plaintext highlighter-rouge">-2</code>, <code class="language-plaintext highlighter-rouge">222:00</code> oder <code class="language-plaintext highlighter-rouge">1902-02-02T22:00:00.000+01:00</code>. Fachliche Sonderwerte stehen im selben Feld wie die Messwerte, zum Beispiel <code class="language-plaintext highlighter-rouge">-1</code> für „nicht gemessen“ oder <code class="language-plaintext highlighter-rouge">99</code> für „nicht beurteilbar“. Ein Feld für den systolischen Blutdruck trägt damit entweder einen Messwert oder einen Kode, den jedes empfangende System gesondert auswerten muss. Dieses Verfahren stammt aus der statistischen Datenverarbeitung und ist dort bis heute verbreitet.</p>
+
+<p><strong>Kombinierte Codes verbinden mehrere Aussagen.</strong> In der Werteliste der Medikamente steht <code class="language-plaintext highlighter-rouge">1001iv</code> für die Gabe von Fentanyl auf intravenösem Weg. Wirkstoff und Applikationsweg lassen sich erst nach einer Zerlegung des Codes getrennt auswerten.</p>
+
+<div style="clear:both;"></div>
+<p><img src="Praeklinik-Sonderwerte.png" alt="Sonderwerte und kombinierte Codes: Die Bedeutung steckt in der Zahl" style="width:80%" class="figure-img img-responsive img-rounded center-block"/></p>
+<p><i><strong>Abbildung: </strong>Sonderwerte und kombinierte Codes: Die Bedeutung steckt in der Zahl</i></p>
+<div style="clear:both;"></div>
+
+<p>Für die Qualitätssicherung und für Register ist diese Form eingeführt, und der MIND-Export bleibt zunächst erhalten. Für die Weitergabe an die weiterbehandelnde Einrichtung ist sie nicht geeignet, weil dort klinische Systeme die Angaben ohne Kenntnis der Sonderregeln verarbeiten müssen.</p>
+
+<p><a name="korrektur"></a></p>
+<h4 id="korrektur-der-modellierung-im-originalen-divimind-datensatz">Korrektur der Modellierung im originalen DIVI/MIND-Datensatz</h4>
+
+<p class="alert alert-danger">Dieser Leitfaden übernimmt den Datensatz der Spezifikation an drei Stellen nicht unverändert. Dort ist die Modellierung der Spezifikation fachlich falsch, und der Fehler betrifft die Patientensicherheit.</p>
+
+<p><strong>Der Fehler: parallele Listen ohne Zusammenhang.</strong> Die Spezifikation führt zusammengehörige Angaben als getrennte, mehrfach belegbare Felder. Für die Medikation gibt es das Mehrfachfeld „Medikamente“ und daneben das Mehrfachfeld „Dosis“. Welche Dosis zu welchem Medikament gehört, steht nirgends. Der Zusammenhang ergibt sich allein aus der Reihenfolge, in der die Werte in beiden Listen stehen.</p>
+
+<p>Ein Beispiel: Im Einsatz werden Fentanyl, Midazolam und Adrenalin gegeben, dokumentiert sind die Dosen 0,1 mg und 5 mg.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Feld „Medikamente“</th>
+      <th>Feld „Dosis“</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Fentanyl i.v.</td>
+      <td>0,1 mg</td>
+    </tr>
+    <tr>
+      <td>Midazolam i.v.</td>
+      <td>5 mg</td>
+    </tr>
+    <tr>
+      <td>Adrenalin i.v.</td>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Aus den Daten selbst ist nicht zu erkennen, zu welchem der drei Medikamente die beiden Dosen gehören. Fehlt eine Dosis, rücken die folgenden auf. Sortiert ein System eine der beiden Listen, filtert es Einträge oder überträgt es die Felder getrennt, dann steht eine Dosis beim falschen Medikament, ohne dass ein Empfänger das bemerken kann. Die weiterbehandelnde Einrichtung kann so eine falsche Dosis für ein Medikament übernehmen. Das ist ein Medikationsfehler, der in der Datenstruktur angelegt ist. Für eine Auswertung im Register mag diese Form genügen. Für die Übergabe an die weiterbehandelnde Einrichtung ist sie ungeeignet.</p>
+
+<p><strong>Betroffene Stellen.</strong> Dasselbe Muster findet sich an drei Stellen des Datensatzes.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Stelle</th>
+      <th>Felder der Spezifikation</th>
+      <th>Folge</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Medikamente</td>
+      <td>Medikamente (5200), Dosis (5202)</td>
+      <td>Dosis ist keinem Medikament zugeordnet</td>
+    </tr>
+    <tr>
+      <td>Infusionen</td>
+      <td>Infusionen (5201), Infusionsmenge (5203)</td>
+      <td>Menge ist keiner Infusion zugeordnet</td>
+    </tr>
+    <tr>
+      <td>Gefäßzugang</td>
+      <td>Art (5175), Ort (5177), Seite (5179), Größe (5180), Anzahl (5182) und drei Freitextfelder (5176, 5178, 5181)</td>
+      <td>Bei mehreren Zugängen ist nicht erkennbar, welche Größe an welchem Ort und auf welcher Seite liegt</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Der Grundsatz dahinter.</strong> Zusammengehörige Angaben bilden eine Gruppe, und die Wiederholung gehört an die Gruppe, nicht an das einzelne Feld. Gruppierung und Kardinalität zählen zu den sechs Grundkonzepten der klinischen Informationsmodellierung, die Scott und Heitmann als Schwellenkonzepte beschreiben: Datendefinitionen, Beispiele und Belege, Gruppierung, Datentypen, Wertelisten und Kardinalität. Wer an einem Datensatz mitarbeitet, muss diese Konzepte verstanden haben, damit ein Modell entsteht, das einen sicheren und verlässlichen Informationsaustausch trägt. Ein flaches Formular mit nebeneinanderstehenden Mehrfachfeldern erfüllt das nicht.</p>
+
+<p><strong>Die Korrektur.</strong> Im ART-DECOR-Datensatz sind drei wiederholbare Gruppen ergänzt. Sie fassen die Felder zusammen, die zusammengehören. Die Wiederholung liegt an der Gruppe, die Felder darin kommen je Gruppe höchstens einmal vor.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Neue Gruppe</th>
+      <th>Nummer</th>
+      <th>Kardinalität</th>
+      <th>Enthält</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Einzelne Medikamentengabe</td>
+      <td>5281</td>
+      <td>1..*</td>
+      <td>Medikamente (5200) 1..1, Dosis (5202) 0..1</td>
+    </tr>
+    <tr>
+      <td>Einzelne Infusionsgabe</td>
+      <td>5282</td>
+      <td>1..*</td>
+      <td>Infusionen (5201) 1..1, Infusionsmenge (5203) 0..1</td>
+    </tr>
+    <tr>
+      <td>Einzelner Gefäßzugang</td>
+      <td>5283</td>
+      <td>0..*</td>
+      <td>Art, Ort, Seite, Größe, Anzahl und die drei Freitextfelder (5175 bis 5182), je 0..1</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Die Felder selbst bleiben unverändert: Nummern, Feldnamen, Wertelisten und Beschreibungen entsprechen der Spezifikation. Geändert ist allein die Struktur. Die Gruppen stehen in den Transaktionen <a href="scenarios.html#notfalleinsatz">Erfassung Notfalleinsatzprotokoll</a> und <a href="scenarios.html#mind-export">MIND-Export</a>, im Questionnaire und in den logischen Modellen. Der MIND-Export als XML kann die flachen Felder weiter liefern, indem er die Gruppen in ihrer Reihenfolge auflöst. Der umgekehrte Weg ist nicht verlässlich möglich.</p>
+
+<p>Erst mit dieser Korrektur lässt sich eine Medikamentengabe als eigene Ressource mit Wirkstoff, Applikationsweg und Dosis in die AKTIN Akte überführen, wie es der Abschnitt <a href="technicalbackground.html#fml">Transformation mit der FHIR Mapping Language</a> zeigt.</p>
+
+<p><strong>Weitere Kandidaten.</strong> Zwei mildere Formen desselben Musters sind noch nicht korrigiert. Freitextfelder wie „Sonstige Diagnose“ oder „Sonstige neurologische Auffälligkeiten“ hängen an einem Code „Sonstige“ in einem anderen Mehrfachfeld. Bei den beteiligten Rettungsmitteln und den Funkrufnamen der Fahrzeuge ist der Zusammenhang zu prüfen. Die Korrekturen sind als Vorschlag für die nächste Fassung der Spezifikation gedacht.</p>
+
+<h4 id="vorhaben-von-der-erfassung-in-die-aktin-akte">Vorhaben: von der Erfassung in die AKTIN Akte</h4>
+
+<p>Die klinisch relevanten Angaben des Notfalleinsatzprotokolls werden schrittweise in FHIR-Ressourcen der AKTIN Akte „Notfalldokumentation“ überführt. Damit stehen sie der Notaufnahme in derselben Form zur Verfügung wie die dort erhobenen Daten.</p>
+
+<div style="clear:both;"></div>
+<p><img src="Praeklinik-Erfassung-drei-Empfaenger.png" alt="Eine Erfassung beliefert drei Empfänger: externe Qualitätssicherung, Krankenhaus und AKTIN-Register" style="width:80%" class="figure-img img-responsive img-rounded center-block"/></p>
+<p><i><strong>Abbildung: </strong>Eine Erfassung beliefert drei Empfänger: externe Qualitätssicherung, Krankenhaus und AKTIN-Register</i></p>
+<div style="clear:both;"></div>
+
+<p>Der Weg hat vier Schritte:</p>
+
+<ol>
+  <li><strong>Erfassung.</strong> Das Primärsystem des Einsatzteams erfasst die Daten nach dem <a href="Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html">Questionnaire Erfassung Notfalleinsatzprotokoll</a>. Die Antworten liegen als QuestionnaireResponse vor und tragen die Codes und Sonderwerte der Spezifikation unverändert. Felder mit Sonderwerten nehmen wie bisher Zahlen beziehungsweise Zeichenketten auf: Im Feld Herzfrequenz sind 67 Schläge pro Minute ebenso zulässig wie der Sonderwert -1. Das Questionnaire führt die Sonderwerte eines Feldes in einem Hilfetext auf.</li>
+  <li><strong>Transformation.</strong> Skripte in der FHIR Mapping Language (FML) überführen die Antworten in FHIR-Ressourcen. Die Zielprofile bilden eine Synthese aus ISiK und den Anforderungen der Notfalldokumentation und werden mit dem Szenario Notaufnahme gemeinsam genutzt.</li>
+  <li><strong>Übersetzung.</strong> ConceptMaps übersetzen die Codes der Spezifikation in Standardterminologien wie SNOMED CT.</li>
+  <li><strong>Auflösung der Sonderwerte.</strong> Das FML-Mapping fängt die Sonderwerte auf und ersetzt sie durch die dafür vorgesehenen Elemente. Aus „nicht gemessen“ wird eine Observation ohne Wert mit <code class="language-plaintext highlighter-rouge">dataAbsentReason</code>, aus einem Grenzwert wie „größer 10 Sekunden“ ein Wert mit Komparator.</li>
+</ol>
+
+<p>Am Beispiel der Medikation: Die Antwort <code class="language-plaintext highlighter-rouge">1001iv</code> im Feld Medikamente wird zu einer MedicationAdministration. Die ConceptMap <a href="ConceptMap-aktin-cm-medikamente-wirkstoff.html">Wirkstoff</a> liefert für <code class="language-plaintext highlighter-rouge">medicationCodeableConcept</code> den SNOMED-CT-Begriff 373492002 Fentanyl, die ConceptMap <a href="ConceptMap-aktin-cm-medikamente-atc.html">ATC</a> den ATC-Code N02AB03. Die ConceptMap <a href="ConceptMap-aktin-cm-medikamente-applikationsweg.html">Applikationsweg</a> liefert für <code class="language-plaintext highlighter-rouge">dosage.route</code> den SNOMED-CT-Begriff 47625008 Intravenous route. Die Dosis aus dem Freitextfeld geht nach <code class="language-plaintext highlighter-rouge">dosage.text</code>.</p>
+
+<div style="clear:both;"></div>
+<p><img src="Praeklinik-ConceptMap-Medikation.png" alt="Aus einem Code der Spezifikation werden über ConceptMaps Wirkstoff und Applikationsweg einer MedicationAdministration" style="width:80%" class="figure-img img-responsive img-rounded center-block"/></p>
+<p><i><strong>Abbildung: </strong>Aus einem Code der Spezifikation werden über ConceptMaps Wirkstoff und Applikationsweg einer MedicationAdministration</i></p>
+<div style="clear:both;"></div>
+
+<p>Das zugehörige FML-Skript und das Verfahren beschreibt der Abschnitt <a href="technicalbackground.html#fml">Transformation mit der FHIR Mapping Language</a>.</p>
+
+<p>Die Codes mit der Endung <code class="language-plaintext highlighter-rouge">xx</code> („vorbehandelt mit …, sämtliche Applikationsformen“) bezeichnen eine Vorbehandlung und keine Gabe im Einsatz. Sie haben keinen Applikationsweg und sind eher als MedicationStatement abzubilden.</p>
+
+<h4 id="klinisch-relevante-elemente-und-prioritäten">Klinisch relevante Elemente und Prioritäten</h4>
+
+<p>Von den 262 Elementen der Transaktion <a href="scenarios.html#notfalleinsatz">Erfassung Notfalleinsatzprotokoll</a> sind 200 als klinisch relevant gekennzeichnet. Sie tragen Angaben, die für die weitere Behandlung von Bedeutung sind und in die Akte gehören. Dazu zählen auch die Angaben zur Person und zum Kostenträger sowie die Zeitpunkte der Reanimation. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs.</p>
+
+<p>Die Umsetzung erfolgt in fünf Stufen. In ART-DECOR führt jedes klinisch relevante Element die Eigenschaft <code class="language-plaintext highlighter-rouge">clinical</code> mit der Stufe als Wert, zum Beispiel <code class="language-plaintext highlighter-rouge">priority-1</code>.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Priorität</th>
+      <th>Kriterium</th>
+      <th>Elemente</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Kern der Übergabe: Person, Symptombeginn, erste Messwerte und Befunde, Vitalparameter bei Übergabe, Verdachtsdiagnose, Medikation</td>
+      <td>63</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Weitere kodierte Kernangaben, für die ein Zielprofil neu entsteht: Anamnese, Verletzungsmuster, Kernmaßnahmen, Abschlussbefunde, Eckdaten der Reanimation, Adresse und Kostenträger</td>
+      <td>42</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Detailangaben zu den Stufen 1 und 2: Details zu Gefäßzugang, Beatmung und Defibrillation, Seitenbefunde bei Übergabe</td>
+      <td>57</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Freitext-Ergänzungen („sonstige“) und Kontextangaben</td>
+      <td>26</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Angaben nur der MIND-Sicht (Erstbefunde Verlegung) und Todesfeststellung</td>
+      <td>12</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressource, das Zielprofil in der AKTIN Akte, die Priorität und Bemerkungen zur Umsetzung. „neu“ bedeutet, dass ein Zielprofil noch zu erstellen ist. Die Zuordnung ist ein Planungsstand und wird mit der Umsetzung fortgeschrieben.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Nr.</th>
+      <th>Element/Feldname (Code)</th>
+      <th>FHIR-Ressource (Plan)</th>
+      <th>Zielprofil AKTIN Akte</th>
+      <th>Priorität</th>
+      <th>Bemerkungen</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Rettungstechnische Daten</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5029</td>
+      <td>Kollaps beobachtet<br/><code class="language-plaintext highlighter-rouge">KollapsBeobachtet</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Zeiten Einsatzablauf</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5039</td>
+      <td>Symptombeginn länger als 24 h<br/><code class="language-plaintext highlighter-rouge">SymptombeginnVor24h</code></td>
+      <td>Condition.onset[x] (Zusatzangabe)</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html">aktin-pr-prae-verdachtsdiagnose</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.</td>
+    </tr>
+    <tr>
+      <td>5040</td>
+      <td>Zeitpunkt Symptombeginn<br/><code class="language-plaintext highlighter-rouge">Symptombeginn</code></td>
+      <td>Condition.onset[x]</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html">aktin-pr-prae-verdachtsdiagnose</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.</td>
+    </tr>
+    <tr>
+      <td>5041</td>
+      <td>Symptombeginn gesichert oder geschätzt<br/><code class="language-plaintext highlighter-rouge">SymptombeginnGesichert</code></td>
+      <td>Condition.onset[x] (Zusatzangabe)</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html">aktin-pr-prae-verdachtsdiagnose</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Patientendaten</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5052</td>
+      <td>Alter<br/><code class="language-plaintext highlighter-rouge">Alter</code></td>
+      <td>Patient.birthDate oder Observation (Alter)</td>
+      <td>aktin-pr-patient, <a href="StructureDefinition-aktin-pr-prae-alter.html">aktin-pr-prae-alter</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">424144002</code> Current chronological age</td>
+    </tr>
+    <tr>
+      <td>5053</td>
+      <td>Alter gesichert oder geschätzt<br/><code class="language-plaintext highlighter-rouge">ValiditaetAlter</code></td>
+      <td>Patient.birthDate (Zusatzangabe)</td>
+      <td>aktin-pr-patient</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5054</td>
+      <td>Geschlecht<br/><code class="language-plaintext highlighter-rouge">Geschlecht</code></td>
+      <td>Patient.gender</td>
+      <td>aktin-pr-patient</td>
+      <td>1</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5055</td>
+      <td>Nachname<br/><code class="language-plaintext highlighter-rouge">PatName</code></td>
+      <td>Patient.name</td>
+      <td>aktin-pr-patient</td>
+      <td>1</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5056</td>
+      <td>Pseudonym verwendet<br/><code class="language-plaintext highlighter-rouge">PatPseudonym</code></td>
+      <td>Patient.name (Zusatzangabe)</td>
+      <td>aktin-pr-patient</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5057</td>
+      <td>Vorname<br/><code class="language-plaintext highlighter-rouge">PatVorname</code></td>
+      <td>Patient.name</td>
+      <td>aktin-pr-patient</td>
+      <td>1</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5058</td>
+      <td>Geburtsdatum<br/><code class="language-plaintext highlighter-rouge">PatGebDat</code></td>
+      <td>Patient.birthDate</td>
+      <td>aktin-pr-patient</td>
+      <td>1</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5059</td>
+      <td>Geburtsdatum geschätzt<br/><code class="language-plaintext highlighter-rouge">GebDatGeschaetzt</code></td>
+      <td>Patient.birthDate (Zusatzangabe)</td>
+      <td>aktin-pr-patient</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5060</td>
+      <td>Wohnadresse Straße<br/><code class="language-plaintext highlighter-rouge">Strasse</code></td>
+      <td>Patient.address</td>
+      <td>aktin-pr-patient</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5061</td>
+      <td>Wohnadresse Postleitzahl<br/><code class="language-plaintext highlighter-rouge">Plz</code></td>
+      <td>Patient.address</td>
+      <td>aktin-pr-patient</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5062</td>
+      <td>Wohnadresse Ort<br/><code class="language-plaintext highlighter-rouge">Ort</code></td>
+      <td>Patient.address</td>
+      <td>aktin-pr-patient</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5063</td>
+      <td>Krankenkasse<br/><code class="language-plaintext highlighter-rouge">Kasse</code></td>
+      <td>Coverage</td>
+      <td>aktin-pr-kostentrager</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5064</td>
+      <td>Kassennummer<br/><code class="language-plaintext highlighter-rouge">KasseNr</code></td>
+      <td>Coverage</td>
+      <td>aktin-pr-kostentrager</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5065</td>
+      <td>Versichertennummer<br/><code class="language-plaintext highlighter-rouge">VersNr</code></td>
+      <td>Coverage</td>
+      <td>aktin-pr-kostentrager</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5066</td>
+      <td>Notfallgeschehen und Anamnese<br/><code class="language-plaintext highlighter-rouge">Notfallgeschehen</code></td>
+      <td>Composition.section (Narrativ)</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5067</td>
+      <td>BMI unter 40<br/><code class="language-plaintext highlighter-rouge">BMIunter40</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5068</td>
+      <td>Versorgungssituation vor dem Notfall<br/><code class="language-plaintext highlighter-rouge">Versorgungssituation</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5069</td>
+      <td>Antikoagulation vor dem Notfall<br/><code class="language-plaintext highlighter-rouge">AntikoagulanzienVorEreignis</code></td>
+      <td>MedicationStatement oder Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5070</td>
+      <td>Ersthelfermaßnahmen<br/><code class="language-plaintext highlighter-rouge">Ersthelfermassnahmen</code></td>
+      <td>Procedure</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5071</td>
+      <td>Dialysepflicht<br/><code class="language-plaintext highlighter-rouge">Dialysepflichtigkeit</code></td>
+      <td>Condition oder Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5072</td>
+      <td>Bekannte Infektiosität<br/><code class="language-plaintext highlighter-rouge">Infektiositaet</code></td>
+      <td>Flag oder Condition</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5073</td>
+      <td>Vitale Probleme (cABCDE)<br/><code class="language-plaintext highlighter-rouge">VitalProblem</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Erste Messwerte und Befunde</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5075</td>
+      <td>Bewusstseinslage<br/><code class="language-plaintext highlighter-rouge">Bewusstsein1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-bewusstseinslage.html">aktin-pr-prae-bewusstseinslage</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">6942003</code> Level of consciousness</td>
+    </tr>
+    <tr>
+      <td>5076</td>
+      <td>GCS<br/><code class="language-plaintext highlighter-rouge">GlasgowComaScale1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-glasgow-coma-scale</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">248241002</code> Glasgow coma score<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5077</td>
+      <td>Neurologische Auffälligkeiten<br/><code class="language-plaintext highlighter-rouge">NeurologischeAuffaelligkeiten1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.html">aktin-pr-prae-neurologische-auffaelligkeit</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">102957003</code> Neurological finding</td>
+    </tr>
+    <tr>
+      <td>5078</td>
+      <td>Blutdruck systolisch<br/><code class="language-plaintext highlighter-rouge">SystolischerBlutdruck1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-blutdruck</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271649006</code> Systolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5079</td>
+      <td>EKG-Befund<br/><code class="language-plaintext highlighter-rouge">EKGBefund1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-ekg-befund.html">aktin-pr-prae-ekg-befund</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">271921002</code> Electrocardiogram finding</td>
+    </tr>
+    <tr>
+      <td>5080</td>
+      <td>Herzfrequenz<br/><code class="language-plaintext highlighter-rouge">Herzfrequenz1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-herzfrequenz</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">364075005</code> Heart rate<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5081</td>
+      <td>Atemfrequenz<br/><code class="language-plaintext highlighter-rouge">Atemfrequenz1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-atemfrequenz</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">86290005</code> Respiratory rate<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5082</td>
+      <td>Sauerstoffsättigung (SpO₂)<br/><code class="language-plaintext highlighter-rouge">Sauerstoffsaettigung1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">442476006</code> Arterial oxygen saturation<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5083</td>
+      <td>Rekapillarisierungszeit<br/><code class="language-plaintext highlighter-rouge">Rekapillarisierungszeit</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-rekapillarisierungszeit.html">aktin-pr-prae-rekapillarisierungszeit</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">15527001</code> Capillary filling<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5084</td>
+      <td>Schmerz (NRS)<br/><code class="language-plaintext highlighter-rouge">Schmerzempfinden1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-schmerz</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">225908003</code> Pain score<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5085</td>
+      <td>Schmerz tolerabel<br/><code class="language-plaintext highlighter-rouge">Schmerzerleben</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-schmerz-tolerabel.html">aktin-pr-prae-schmerz-tolerabel</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>Kein SNOMED-CT-Code festgelegt, vorläufiger Code aus aktin-cs-prae-beobachtung.</td>
+    </tr>
+    <tr>
+      <td>5086</td>
+      <td>Blutzucker<br/><code class="language-plaintext highlighter-rouge">Blutzuckerwert1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-blutzucker.html">aktin-pr-prae-blutzucker</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">434912009</code> Blood glucose concentration<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5087</td>
+      <td>Einheit Blutzucker<br/><code class="language-plaintext highlighter-rouge">BlutzuckerEinheit</code></td>
+      <td>Observation.valueQuantity (Einheit)</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-blutzucker.html">aktin-pr-prae-blutzucker</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">434912009</code> Blood glucose concentration</td>
+    </tr>
+    <tr>
+      <td>5088</td>
+      <td>Körpertemperatur<br/><code class="language-plaintext highlighter-rouge">Temperatur</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-korperkerntemperatur</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">276885007</code> Core body temperature<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5089</td>
+      <td>Atmung (klinisch)<br/><code class="language-plaintext highlighter-rouge">Atmung1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-atmung.html">aktin-pr-prae-atmung</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">106048009</code> Respiratory finding</td>
+    </tr>
+    <tr>
+      <td>5090</td>
+      <td>Hautbefund<br/><code class="language-plaintext highlighter-rouge">Hautbefunde</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-hautbefund.html">aktin-pr-prae-hautbefund</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">106076001</code> Skin finding</td>
+    </tr>
+    <tr>
+      <td>5091</td>
+      <td>Psychischer Zustand<br/><code class="language-plaintext highlighter-rouge">Psyche1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-psychischer-zustand.html">aktin-pr-prae-psychischer-zustand</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">363870007</code> Mental state, behavior / psychosocial function observable</td>
+    </tr>
+    <tr>
+      <td>5092</td>
+      <td>Pupillenweite<br/><code class="language-plaintext highlighter-rouge">Pupillenweite1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-pupillenweite</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">363953003</code> Size of pupil</td>
+    </tr>
+    <tr>
+      <td>5093</td>
+      <td>Lichtreaktion<br/><code class="language-plaintext highlighter-rouge">Lichtreaktion1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-pupillenreaktion</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271733001</code> Pupil reaction</td>
+    </tr>
+    <tr>
+      <td>5094</td>
+      <td>etCO₂ unter Beatmung<br/><code class="language-plaintext highlighter-rouge">EtCO2Wert1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-etco2.html">aktin-pr-prae-etco2</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">250790007</code> End tidal carbon dioxide partial pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5095</td>
+      <td>Zeitpunkt Erstbefund<br/><code class="language-plaintext highlighter-rouge">ZeitErsteWerte</code></td>
+      <td>Observation.effective[x]</td>
+      <td>alle Befundprofile</td>
+      <td>1</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5096</td>
+      <td>GCS Augenöffnen<br/><code class="language-plaintext highlighter-rouge">GCSAugenOeffnen1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-glasgow-coma-scale</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">248241002</code> Glasgow coma score</td>
+    </tr>
+    <tr>
+      <td>5097</td>
+      <td>GCS verbale Reaktion<br/><code class="language-plaintext highlighter-rouge">GCSVerbaleReaktion1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-glasgow-coma-scale</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">248241002</code> Glasgow coma score</td>
+    </tr>
+    <tr>
+      <td>5098</td>
+      <td>GCS Motorik Arm rechts<br/><code class="language-plaintext highlighter-rouge">GCSMotorischArmRechts1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-glasgow-coma-scale</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">248241002</code> Glasgow coma score</td>
+    </tr>
+    <tr>
+      <td>5099</td>
+      <td>GCS Motorik Arm links<br/><code class="language-plaintext highlighter-rouge">GCSMotorischArmLinks1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-glasgow-coma-scale</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">248241002</code> Glasgow coma score</td>
+    </tr>
+    <tr>
+      <td>5100</td>
+      <td>GCS Motorik Bein rechts<br/><code class="language-plaintext highlighter-rouge">GCSMotorischBeinRechts1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-glasgow-coma-scale</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">248241002</code> Glasgow coma score</td>
+    </tr>
+    <tr>
+      <td>5101</td>
+      <td>GCS Motorik Bein links<br/><code class="language-plaintext highlighter-rouge">GCSMotorischBeinLinks1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-glasgow-coma-scale</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">248241002</code> Glasgow coma score</td>
+    </tr>
+    <tr>
+      <td>5102</td>
+      <td>Sonstige neurologische Auffälligkeiten<br/><code class="language-plaintext highlighter-rouge">NeurologischeAuffaelligkeitenSonstige1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.html">aktin-pr-prae-neurologische-auffaelligkeit</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">102957003</code> Neurological finding</td>
+    </tr>
+    <tr>
+      <td>5103</td>
+      <td>Kraft Arm rechts<br/><code class="language-plaintext highlighter-rouge">ExtremitaetenbewegungArmRechts1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html">aktin-pr-prae-extremitaetenbewegung</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">271708004</code> Finding of power of skeletal muscle</td>
+    </tr>
+    <tr>
+      <td>5104</td>
+      <td>Kraft Arm links<br/><code class="language-plaintext highlighter-rouge">ExtremitaetenbewegungArmLinks1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html">aktin-pr-prae-extremitaetenbewegung</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">271708004</code> Finding of power of skeletal muscle</td>
+    </tr>
+    <tr>
+      <td>5105</td>
+      <td>Kraft Bein rechts<br/><code class="language-plaintext highlighter-rouge">ExtremitaetenbewegungBeinRechts1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html">aktin-pr-prae-extremitaetenbewegung</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">271708004</code> Finding of power of skeletal muscle</td>
+    </tr>
+    <tr>
+      <td>5106</td>
+      <td>Kraft Bein links<br/><code class="language-plaintext highlighter-rouge">ExtremitaetenbewegungBeinLinks1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html">aktin-pr-prae-extremitaetenbewegung</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">271708004</code> Finding of power of skeletal muscle</td>
+    </tr>
+    <tr>
+      <td>5107</td>
+      <td>Pupillenweite rechts<br/><code class="language-plaintext highlighter-rouge">PupillenweiteRechts1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-pupillenweite</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">363953003</code> Size of pupil</td>
+    </tr>
+    <tr>
+      <td>5108</td>
+      <td>Pupillenweite links<br/><code class="language-plaintext highlighter-rouge">PupillenweiteLinks1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-pupillenweite</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">363953003</code> Size of pupil</td>
+    </tr>
+    <tr>
+      <td>5109</td>
+      <td>Lichtreaktion rechts<br/><code class="language-plaintext highlighter-rouge">LichtreaktionRechts1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-pupillenreaktion</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271733001</code> Pupil reaction</td>
+    </tr>
+    <tr>
+      <td>5110</td>
+      <td>Lichtreaktion links<br/><code class="language-plaintext highlighter-rouge">LichtreaktionLinks1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-pupillenreaktion</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271733001</code> Pupil reaction</td>
+    </tr>
+    <tr>
+      <td>5111</td>
+      <td>Blutdruck diastolisch<br/><code class="language-plaintext highlighter-rouge">DiastolischerBlutdruck1</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-blutdruck</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271650006</code> Diastolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5112</td>
+      <td>SpO₂ bei Raumluft gemessen<br/><code class="language-plaintext highlighter-rouge">SauerstoffsaettigungRaumluft1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-spo2-raumluft.html">aktin-pr-prae-spo2-raumluft</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">722742002</code> Breathing room air</td>
+    </tr>
+    <tr>
+      <td>5113</td>
+      <td>Herzaktion rhythmisch<br/><code class="language-plaintext highlighter-rouge">HerzfrequenzRhythmisch1</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-herzrhythmus.html">aktin-pr-prae-herzrhythmus</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>SNOMED CT: <code class="language-plaintext highlighter-rouge">364074009</code> Regularity of heart rhythm</td>
+    </tr>
+    <tr>
+      <td>5114</td>
+      <td>qSOFA-Score<br/><code class="language-plaintext highlighter-rouge">qSOFA</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-qsofa.html">aktin-pr-prae-qsofa</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>Kein SNOMED-CT-Code festgelegt, vorläufiger Code aus aktin-cs-prae-beobachtung.<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5115</td>
+      <td>NEWS2-Score<br/><code class="language-plaintext highlighter-rouge">NEWS2Score</code></td>
+      <td>Observation</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-news2.html">aktin-pr-prae-news2</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>Kein SNOMED-CT-Code festgelegt, vorläufiger Code aus aktin-cs-prae-beobachtung.<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Erstbefunde Verlegung</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5117</td>
+      <td>Beatmung bei Verlegung<br/><code class="language-plaintext highlighter-rouge">VBeatmung</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>5</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5118</td>
+      <td>Differenzierte Beatmung (FiO₂ &gt; 0,4)<br/><code class="language-plaintext highlighter-rouge">VBeatmungDetail</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>5</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5119</td>
+      <td>Katecholaminpflichtig<br/><code class="language-plaintext highlighter-rouge">KatecholaminPflicht</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>5</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5120</td>
+      <td>Mehr als ein Katecholamin<br/><code class="language-plaintext highlighter-rouge">KatecholaminTherapie</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>5</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5121</td>
+      <td>Laufende Sedierung oder Narkose<br/><code class="language-plaintext highlighter-rouge">FortlaufendSedierung</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>5</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5122</td>
+      <td>Vigilanzminderung (GCS &lt; 9)<br/><code class="language-plaintext highlighter-rouge">VigilanzMinderung</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>5</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5123</td>
+      <td>Invasive Blutdruckmessung<br/><code class="language-plaintext highlighter-rouge">InvasivBlutdruck</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>5</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5124</td>
+      <td>Spezielle Devices<br/><code class="language-plaintext highlighter-rouge">SpezDevices</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>5</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5125</td>
+      <td>Anzahl Perfusoren<br/><code class="language-plaintext highlighter-rouge">AnzahlPerfusor</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>5</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Diagnosen</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5131</td>
+      <td>Verdachtsdiagnosen<br/><code class="language-plaintext highlighter-rouge">Diagnose</code></td>
+      <td>Condition</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html">aktin-pr-prae-verdachtsdiagnose</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.</td>
+    </tr>
+    <tr>
+      <td>5132</td>
+      <td>Sonstige Diagnose ZNS<br/><code class="language-plaintext highlighter-rouge">DiagnoseSonstige_ZNS</code></td>
+      <td>Condition</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5133</td>
+      <td>Sonstige Diagnose Herz-Kreislauf<br/><code class="language-plaintext highlighter-rouge">DiagnoseSonstige_HerzKreislauf</code></td>
+      <td>Condition</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5134</td>
+      <td>Sonstige Diagnose Atmung<br/><code class="language-plaintext highlighter-rouge">DiagnoseSonstige_Atmung</code></td>
+      <td>Condition</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5135</td>
+      <td>Sonstige Diagnose Abdomen<br/><code class="language-plaintext highlighter-rouge">DiagnoseSonstige_Abdomen</code></td>
+      <td>Condition</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5136</td>
+      <td>Sonstige Diagnose Psychiatrie<br/><code class="language-plaintext highlighter-rouge">DiagnoseSonstige_Psychiatrie</code></td>
+      <td>Condition</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5137</td>
+      <td>Sonstige Diagnose Stoffwechsel<br/><code class="language-plaintext highlighter-rouge">DiagnoseSonstige_Stoffwechsel</code></td>
+      <td>Condition</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5138</td>
+      <td>Sonstige Diagnose Pädiatrie<br/><code class="language-plaintext highlighter-rouge">DiagnoseSonstige_Paediatrie</code></td>
+      <td>Condition</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5139</td>
+      <td>Sonstige Diagnose Gynäkologie<br/><code class="language-plaintext highlighter-rouge">DiagnoseSonstige_Gynaekologie</code></td>
+      <td>Condition</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5140</td>
+      <td>Sonstige Diagnose, übrige<br/><code class="language-plaintext highlighter-rouge">DiagnoseSonstige_Sonstige</code></td>
+      <td>Condition</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5141</td>
+      <td>Heimbeatmung<br/><code class="language-plaintext highlighter-rouge">Heimbeatmung</code></td>
+      <td>DeviceUseStatement oder Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5142</td>
+      <td>Heimsauerstoff<br/><code class="language-plaintext highlighter-rouge">Heimsauerstoff</code></td>
+      <td>DeviceUseStatement oder Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5143</td>
+      <td>Erstdiagnosen (Freitext)<br/><code class="language-plaintext highlighter-rouge">Erstdiagnosen</code></td>
+      <td>Condition</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Verletzungen im Detail</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5145</td>
+      <td>Verletzungsmuster<br/><code class="language-plaintext highlighter-rouge">Verletzungsmuster</code></td>
+      <td>Condition</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5146</td>
+      <td>Unfallursache<br/><code class="language-plaintext highlighter-rouge">Unfallursache</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-unfallursache</td>
+      <td>2</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">213769004</code> Causes of injury and poisoning</td>
+    </tr>
+    <tr>
+      <td>5147</td>
+      <td>Unfallmechanismus<br/><code class="language-plaintext highlighter-rouge">Unfallmechanismus</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5148</td>
+      <td>Unfallhergang<br/><code class="language-plaintext highlighter-rouge">Unfallhergang</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5149</td>
+      <td>Helm getragen<br/><code class="language-plaintext highlighter-rouge">HelmPat</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5150</td>
+      <td>Penetrierende Verletzung<br/><code class="language-plaintext highlighter-rouge">Penetrierend</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5151</td>
+      <td>Instabile Verletzung<br/><code class="language-plaintext highlighter-rouge">Instabil</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5152</td>
+      <td>Sensomotorisches Defizit<br/><code class="language-plaintext highlighter-rouge">SensomotorDefizit</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5153</td>
+      <td>Amputation<br/><code class="language-plaintext highlighter-rouge">Amputation</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5154</td>
+      <td>Unfallart (Zusatz)<br/><code class="language-plaintext highlighter-rouge">Unfallhergang2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5155</td>
+      <td>Sonstige Verletzung<br/><code class="language-plaintext highlighter-rouge">VerletzungenSonstige</code></td>
+      <td>Condition</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5156</td>
+      <td>Sonstige Gewalteinwirkung<br/><code class="language-plaintext highlighter-rouge">GewaltSonstige</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Scores</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5158</td>
+      <td>NACA-Score<br/><code class="language-plaintext highlighter-rouge">NACAScore</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Rettungsdienstliche Maßnahmen</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5161</td>
+      <td>Atemwegsmaßnahmen<br/><code class="language-plaintext highlighter-rouge">Airway</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5162</td>
+      <td>Atemunterstützung und Beatmung<br/><code class="language-plaintext highlighter-rouge">Atemunterst</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5163</td>
+      <td>Gefäßzugang<br/><code class="language-plaintext highlighter-rouge">CirculationZugang</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5164</td>
+      <td>Spezielle Maßnahmen<br/><code class="language-plaintext highlighter-rouge">SpezMassn</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5165</td>
+      <td>12-Kanal-EKG<br/><code class="language-plaintext highlighter-rouge">EKG12Kanal</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5166</td>
+      <td>Medizintechnik<br/><code class="language-plaintext highlighter-rouge">Medizintechnik</code></td>
+      <td>DeviceUseStatement oder Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5167</td>
+      <td>Lagerung und Rettungstechnik<br/><code class="language-plaintext highlighter-rouge">LagTrans</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5168</td>
+      <td>Eigenverantwortliche heilkundliche Maßnahmen<br/><code class="language-plaintext highlighter-rouge">DurchfHeilkundlMassn</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5170</td>
+      <td>Atemwegsmaßnahmen (Detail)<br/><code class="language-plaintext highlighter-rouge">Airway2</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5171</td>
+      <td>Tubusgröße<br/><code class="language-plaintext highlighter-rouge">EndotrachealGroesse</code></td>
+      <td>Procedure (Device)</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5172</td>
+      <td>Sauerstoff (l/min)<br/><code class="language-plaintext highlighter-rouge">SauerstoffgabeLiterMin</code></td>
+      <td>MedicationAdministration oder Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5173</td>
+      <td>Anzahl Intubationsversuche<br/><code class="language-plaintext highlighter-rouge">IntubationVersuchAnzahl</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5174</td>
+      <td>Vorhandene Zugänge<br/><code class="language-plaintext highlighter-rouge">CirculationZugang2</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5175</td>
+      <td>Art Gefäßzugang<br/><code class="language-plaintext highlighter-rouge">ZugangArt</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5176</td>
+      <td>Art Gefäßzugang, sonstige<br/><code class="language-plaintext highlighter-rouge">ZugangArtSonstige</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5177</td>
+      <td>Ort Gefäßzugang<br/><code class="language-plaintext highlighter-rouge">ZugangOrt</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5178</td>
+      <td>Ort Gefäßzugang, sonstiger<br/><code class="language-plaintext highlighter-rouge">ZugangOrtSonstige</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5179</td>
+      <td>Seite Gefäßzugang<br/><code class="language-plaintext highlighter-rouge">ZugangSeite</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5180</td>
+      <td>Größe Gefäßzugang<br/><code class="language-plaintext highlighter-rouge">ZugangGroesse</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5181</td>
+      <td>Größe Gefäßzugang, sonstige<br/><code class="language-plaintext highlighter-rouge">ZugangGroesseSonstige</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5182</td>
+      <td>Anzahl Gefäßzugänge<br/><code class="language-plaintext highlighter-rouge">ZugangAnzahl</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5183</td>
+      <td>Zugang erschwert<br/><code class="language-plaintext highlighter-rouge">ZugangErschwert</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5184</td>
+      <td>Beatmungsform<br/><code class="language-plaintext highlighter-rouge">Beatmung</code></td>
+      <td>Observation</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5185</td>
+      <td>FiO₂ maximal<br/><code class="language-plaintext highlighter-rouge">BeatmungFiO2</code></td>
+      <td>Observation</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5186</td>
+      <td>Beatmungsfrequenz maximal<br/><code class="language-plaintext highlighter-rouge">BeatmungAF</code></td>
+      <td>Observation</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5187</td>
+      <td>Atemminutenvolumen maximal<br/><code class="language-plaintext highlighter-rouge">BeatmungAMV</code></td>
+      <td>Observation</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5188</td>
+      <td>PEEP maximal<br/><code class="language-plaintext highlighter-rouge">BeatmungPEEP</code></td>
+      <td>Observation</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5189</td>
+      <td>Spitzendruck maximal<br/><code class="language-plaintext highlighter-rouge">BeatmungPmax</code></td>
+      <td>Observation</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5190</td>
+      <td>Art des Defibrillators<br/><code class="language-plaintext highlighter-rouge">DefiArtGeraet</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5191</td>
+      <td>Zeitpunkt erster Schock<br/><code class="language-plaintext highlighter-rouge">DefiSchockZ1</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5192</td>
+      <td>Anzahl Schocks<br/><code class="language-plaintext highlighter-rouge">DefiSchockAnzahl</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5193</td>
+      <td>Energie maximal<br/><code class="language-plaintext highlighter-rouge">DefiSchockEnergie</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5194</td>
+      <td>Weitere Maßnahmen<br/><code class="language-plaintext highlighter-rouge">MassnahmenWeitere</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5195</td>
+      <td>Lagerung, sonstige<br/><code class="language-plaintext highlighter-rouge">MassnahmenLagerungSonstige</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5196</td>
+      <td>Anzahl Spritzenpumpen<br/><code class="language-plaintext highlighter-rouge">MassnahmenSpritzenpumpenAnzahl</code></td>
+      <td>Observation</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5197</td>
+      <td>Sonstige Maßnahmen<br/><code class="language-plaintext highlighter-rouge">MassnahmenSonstige</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5198</td>
+      <td>Heilkundliche Maßnahmen (Freitext)<br/><code class="language-plaintext highlighter-rouge">DurchfHeilkundlMassnText</code></td>
+      <td>Procedure</td>
+      <td>neu, auf Basis ISiKProzedur</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Medikamentöse Therapie</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5200</td>
+      <td>Medikamente<br/><code class="language-plaintext highlighter-rouge">Medikamentengabe</code></td>
+      <td>MedicationAdministration</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-medikationsgabe.html">aktin-pr-prae-medikationsgabe</a>, <a href="StructureDefinition-aktin-pr-prae-vorbehandlung.html">aktin-pr-prae-vorbehandlung</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>Codes mit der Endung xx („vorbehandelt mit …“) bezeichnen eine Vorbehandlung und keine Gabe im Einsatz: MedicationStatement statt MedicationAdministration, ohne Applikationsweg.</td>
+    </tr>
+    <tr>
+      <td>5201</td>
+      <td>Infusionen<br/><code class="language-plaintext highlighter-rouge">Infusionsgabe</code></td>
+      <td>MedicationAdministration</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-medikationsgabe.html">aktin-pr-prae-medikationsgabe</a>, <a href="StructureDefinition-aktin-pr-prae-vorbehandlung.html">aktin-pr-prae-vorbehandlung</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>Die Codes 3097xx und 3197xx („vorbehandelt mit …“) bezeichnen eine Vorbehandlung: MedicationStatement, ohne Applikationsweg. „Sonstige Infusion“ (3198) ist in der ConceptMap einer Darreichungsform zugeordnet und keinem Wirkstoff, die Zuordnung ist zu prüfen.</td>
+    </tr>
+    <tr>
+      <td>5202</td>
+      <td>Dosis<br/><code class="language-plaintext highlighter-rouge">MedikamentengabeDosis</code></td>
+      <td>MedicationAdministration</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-medikationsgabe.html">aktin-pr-prae-medikationsgabe</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.</td>
+    </tr>
+    <tr>
+      <td>5203</td>
+      <td>Infusionsmenge<br/><code class="language-plaintext highlighter-rouge">InfusionsgabeMenge</code></td>
+      <td>MedicationAdministration</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-medikationsgabe.html">aktin-pr-prae-medikationsgabe</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.</td>
+    </tr>
+    <tr>
+      <td>5204</td>
+      <td>Lysetherapie<br/><code class="language-plaintext highlighter-rouge">Lysetherapie</code></td>
+      <td>MedicationAdministration oder Procedure</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5205</td>
+      <td>Beginn Lysetherapie<br/><code class="language-plaintext highlighter-rouge">LysetherapieBeginn</code></td>
+      <td>MedicationAdministration oder Procedure</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Abschlussbefunde bei Transport</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5207</td>
+      <td>Bewusstseinslage<br/><code class="language-plaintext highlighter-rouge">Bewusstsein2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5208</td>
+      <td>GCS<br/><code class="language-plaintext highlighter-rouge">GlasgowComaScale2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-glasgow-coma-scale</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">248241002</code> Glasgow coma score<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5209</td>
+      <td>Neurologische Auffälligkeiten<br/><code class="language-plaintext highlighter-rouge">NeurologischeAuffaelligkeiten2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5210</td>
+      <td>Blutdruck systolisch<br/><code class="language-plaintext highlighter-rouge">SystolischerBlutdruck2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-blutdruck</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271649006</code> Systolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5211</td>
+      <td>EKG-Befund<br/><code class="language-plaintext highlighter-rouge">EKGBefund2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5212</td>
+      <td>Herzfrequenz<br/><code class="language-plaintext highlighter-rouge">Herzfrequenz2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-herzfrequenz</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">364075005</code> Heart rate<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5213</td>
+      <td>Atemfrequenz<br/><code class="language-plaintext highlighter-rouge">Atemfrequenz2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-atemfrequenz</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">86290005</code> Respiratory rate<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5214</td>
+      <td>Sauerstoffsättigung (SpO₂)<br/><code class="language-plaintext highlighter-rouge">Sauerstoffsaettigung2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">442476006</code> Arterial oxygen saturation<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5215</td>
+      <td>Schmerz (NRS)<br/><code class="language-plaintext highlighter-rouge">Schmerzempfinden2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-schmerz</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">225908003</code> Pain score<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5216</td>
+      <td>Atmung (klinisch)<br/><code class="language-plaintext highlighter-rouge">Atmung2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5217</td>
+      <td>Psychischer Zustand<br/><code class="language-plaintext highlighter-rouge">Psyche2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5218</td>
+      <td>Pupillenweite<br/><code class="language-plaintext highlighter-rouge">Pupillenweite2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-pupillenweite</td>
+      <td>2</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">363953003</code> Size of pupil</td>
+    </tr>
+    <tr>
+      <td>5219</td>
+      <td>Lichtreaktion<br/><code class="language-plaintext highlighter-rouge">Lichtreaktion2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-pupillenreaktion</td>
+      <td>2</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271733001</code> Pupil reaction</td>
+    </tr>
+    <tr>
+      <td>5222</td>
+      <td>Zeitpunkt Abschlussbefund<br/><code class="language-plaintext highlighter-rouge">ZeitWerte2</code></td>
+      <td>Observation.effective[x]</td>
+      <td>alle Befundprofile</td>
+      <td>1</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5223</td>
+      <td>Neurologischer Verlauf<br/><code class="language-plaintext highlighter-rouge">NeurologieVerlauf</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5224</td>
+      <td>GCS-Summe<br/><code class="language-plaintext highlighter-rouge">GCSWert2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-glasgow-coma-scale</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">248241002</code> Glasgow coma score</td>
+    </tr>
+    <tr>
+      <td>5225</td>
+      <td>Sonstige neurologische Auffälligkeiten<br/><code class="language-plaintext highlighter-rouge">NeurologischeAuffaelligkeitenSonstige2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5226</td>
+      <td>Kraft Arm rechts<br/><code class="language-plaintext highlighter-rouge">ExtremitaetenbewegungArmRechts2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5227</td>
+      <td>Kraft Arm links<br/><code class="language-plaintext highlighter-rouge">ExtremitaetenbewegungArmLinks2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5228</td>
+      <td>Kraft Bein rechts<br/><code class="language-plaintext highlighter-rouge">ExtremitaetenbewegungBeinRechts2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5229</td>
+      <td>Kraft Bein links<br/><code class="language-plaintext highlighter-rouge">ExtremitaetenbewegungBeinLinks2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5230</td>
+      <td>Pupillenweite rechts<br/><code class="language-plaintext highlighter-rouge">PupillenweiteRechts2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-pupillenweite</td>
+      <td>3</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">363953003</code> Size of pupil</td>
+    </tr>
+    <tr>
+      <td>5231</td>
+      <td>Pupillenweite links<br/><code class="language-plaintext highlighter-rouge">PupillenweiteLinks2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-pupillenweite</td>
+      <td>3</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">363953003</code> Size of pupil</td>
+    </tr>
+    <tr>
+      <td>5232</td>
+      <td>Lichtreaktion rechts<br/><code class="language-plaintext highlighter-rouge">LichtreaktionRechts2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-pupillenreaktion</td>
+      <td>3</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271733001</code> Pupil reaction</td>
+    </tr>
+    <tr>
+      <td>5233</td>
+      <td>Lichtreaktion links<br/><code class="language-plaintext highlighter-rouge">LichtreaktionLinks2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-pupillenreaktion</td>
+      <td>3</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271733001</code> Pupil reaction</td>
+    </tr>
+    <tr>
+      <td>5234</td>
+      <td>Blutdruck diastolisch<br/><code class="language-plaintext highlighter-rouge">DiastolischerBlutdruck2</code></td>
+      <td>Observation</td>
+      <td>aktin-pr-vitalsigns-blutdruck</td>
+      <td>1</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271650006</code> Diastolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5235</td>
+      <td>SpO₂ bei Raumluft gemessen<br/><code class="language-plaintext highlighter-rouge">SauerstoffsaettigungRaumluft2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5236</td>
+      <td>Herzaktion rhythmisch<br/><code class="language-plaintext highlighter-rouge">HerzfrequenzRhythmisch2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5240</td>
+      <td>Bemerkungen<br/><code class="language-plaintext highlighter-rouge">Bemerkungen</code></td>
+      <td>Composition.section (Narrativ)</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Abschlussbefunde bei Transport und ambulanter Versorgung</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5242</td>
+      <td>Blutzucker (letzter Wert)<br/><code class="language-plaintext highlighter-rouge">Blutzuckerwert2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>5243</td>
+      <td>etCO₂ (letzter Wert)<br/><code class="language-plaintext highlighter-rouge">EtCO2Wert2</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Einsatzbesonderheiten</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5252</td>
+      <td>Zustand vor dem Notfall<br/><code class="language-plaintext highlighter-rouge">PreEmergencyStatus</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Reanimation</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5254</td>
+      <td>Reanimationssituation<br/><code class="language-plaintext highlighter-rouge">Reanimationssituation</code></td>
+      <td>Procedure</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Reanimation im Detail</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5256</td>
+      <td>Reanimationstechnik<br/><code class="language-plaintext highlighter-rouge">Reanimationstechnik</code></td>
+      <td>Procedure</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5257</td>
+      <td>Vermutete Ursache Kreislaufstillstand<br/><code class="language-plaintext highlighter-rouge">URKRSTST</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5258</td>
+      <td>Zusammenhang mit Sport<br/><code class="language-plaintext highlighter-rouge">SPORT</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5260</td>
+      <td>Kollaps beobachtet durch<br/><code class="language-plaintext highlighter-rouge">ZCKB</code></td>
+      <td>Procedure.performer oder Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5261</td>
+      <td>Herzdruckmassage begonnen durch<br/><code class="language-plaintext highlighter-rouge">ZCHDM</code></td>
+      <td>Procedure.performer oder Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5262</td>
+      <td>Erste Defibrillation durch<br/><code class="language-plaintext highlighter-rouge">ZCDEFI</code></td>
+      <td>Procedure.performer oder Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5263</td>
+      <td>Beginn Herzdruckmassage<br/><code class="language-plaintext highlighter-rouge">ZHDM</code></td>
+      <td>Procedure.performed[x]</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5264</td>
+      <td>Zeitpunkt erste Defibrillation<br/><code class="language-plaintext highlighter-rouge">ZDEFI1</code></td>
+      <td>Procedure.performed[x]</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5265</td>
+      <td>Zeitpunkt erster ROSC<br/><code class="language-plaintext highlighter-rouge">ZROSC1</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5266</td>
+      <td>ROSC erreicht<br/><code class="language-plaintext highlighter-rouge">ROSC</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5267</td>
+      <td>Zustand bei Klinikaufnahme<br/><code class="language-plaintext highlighter-rouge">KHAUF</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5268</td>
+      <td>Ende der Reanimationsmaßnahmen<br/><code class="language-plaintext highlighter-rouge">ZTOD</code></td>
+      <td>Procedure.performed[x]</td>
+      <td>neu</td>
+      <td>2</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5269</td>
+      <td>Reanimationsverlauf<br/><code class="language-plaintext highlighter-rouge">ReanimationJa</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5272</td>
+      <td>Grund keine Reanimation<br/><code class="language-plaintext highlighter-rouge">ReanimationNein</code></td>
+      <td>Procedure (status not-done, statusReason)</td>
+      <td>neu</td>
+      <td>3</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5273</td>
+      <td>Grund keine Reanimation, sonstiger<br/><code class="language-plaintext highlighter-rouge">ReanimationNeinSonstige</code></td>
+      <td>Procedure (status not-done, statusReason)</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5274</td>
+      <td>Ursache, sonstige<br/><code class="language-plaintext highlighter-rouge">UrsacheSonstige</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5275</td>
+      <td>Kollaps beobachtet durch, sonstige<br/><code class="language-plaintext highlighter-rouge">KollapsBeobachtetSonstige</code></td>
+      <td>Procedure.performer oder Observation</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5276</td>
+      <td>Herzdruckmassage begonnen durch, sonstige<br/><code class="language-plaintext highlighter-rouge">BeginnHDMSonstige</code></td>
+      <td>Procedure.performer oder Observation</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5277</td>
+      <td>Erste Defibrillation durch, sonstige<br/><code class="language-plaintext highlighter-rouge">ErsteDefiSonstige</code></td>
+      <td>Procedure.performer oder Observation</td>
+      <td>neu</td>
+      <td>4</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5278</td>
+      <td>Todesumstände<br/><code class="language-plaintext highlighter-rouge">TodInfo</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>5</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5279</td>
+      <td>Todesart<br/><code class="language-plaintext highlighter-rouge">TodArt</code></td>
+      <td>Observation</td>
+      <td>neu</td>
+      <td>5</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5280</td>
+      <td>Todeszeitpunkt<br/><code class="language-plaintext highlighter-rouge">TodZeit</code></td>
+      <td>Patient.deceasedDateTime</td>
+      <td>neu</td>
+      <td>5</td>
+      <td>&nbsp;</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="profile-der-priorität-1">Profile der Priorität 1</h4>
+
+<p>Für die 63 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.</p>
+
+<ul>
+  <li><strong>Wiederverwendete Profile.</strong> Blutdruck, Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Schmerzstärke, Glasgow Coma Scale, Pupillenweite, Pupillenreaktion und die Angaben zur Person verwenden unverändert die Profile des Szenarios Notaufnahme.</li>
+  <li><strong>Neue Profile.</strong> Für Inhalte, die es im Szenario Notaufnahme nicht gibt, kommen 20 Profile mit dem Namensbestandteil <code class="language-plaintext highlighter-rouge">prae</code> hinzu: Befunde wie <a href="StructureDefinition-aktin-pr-prae-bewusstseinslage.html">Bewusstseinslage</a>, <a href="StructureDefinition-aktin-pr-prae-ekg-befund.html">EKG-Befund</a> und <a href="StructureDefinition-aktin-pr-prae-blutzucker.html">Blutzucker</a>, die <a href="StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html">Verdachtsdiagnose</a> auf Basis von ISiKDiagnose, die <a href="StructureDefinition-aktin-pr-prae-medikationsgabe.html">Medikamenten- und Infusionsgabe</a> auf Basis von ISiKMedikationsVerabreichung und die <a href="StructureDefinition-aktin-pr-prae-vorbehandlung.html">Vorbehandlung</a> auf Basis von ISiKMedikationsInformation. Der <a href="StructureDefinition-aktin-pr-prae-einsatz.html">Notfalleinsatz</a> ist als knappes Encounter-Profil der gemeinsame Bezugspunkt.</li>
+  <li><strong>Erstbefund und Abschlussbefund.</strong> Dieselben Profile kommen im Einsatz zweimal vor: beim Erstbefund und beim Abschlussbefund bei Übergabe. Jede Observation trägt deshalb neben ihrer fachlichen Kategorie eine zweite Kategorie aus dem Code System <a href="CodeSystem-aktin-cs-prae-befundzeitpunkt.html">Befundzeitpunkt</a> mit dem Wert <code class="language-plaintext highlighter-rouge">erstbefund</code> oder <code class="language-plaintext highlighter-rouge">abschlussbefund</code>. Das gilt auch für die wiederverwendeten Profile. Die Unterscheidung hängt damit nicht an der Zeitangabe.</li>
+  <li><strong>Kodierte Befunde.</strong> Die neuen Befundprofile tragen als Wert SNOMED-CT-Codes. Je Werteliste der Spezifikation übersetzt eine ConceptMap die Codes, zum Beispiel <a href="ConceptMap-aktin-cm-prae-bewusstseinslage.html">Bewusstseinslage</a> oder <a href="ConceptMap-aktin-cm-prae-ekg-befund.html">EKG-Befund</a>. Für die Glasgow Coma Scale führen drei ConceptMaps auf die LOINC-Antwortcodes der deutschen Basisprofile.</li>
+  <li><strong>Sonderwerte.</strong> Dieselben ConceptMaps bilden die Sonderwerte ab: „nicht untersucht“ und „nicht gemessen“ auf <code class="language-plaintext highlighter-rouge">dataAbsentReason</code> mit dem Wert <code class="language-plaintext highlighter-rouge">not-performed</code>, „nicht beurteilbar“ und „nicht messbar“ auf <code class="language-plaintext highlighter-rouge">unknown</code>.</li>
+  <li><strong>Mehrfachangaben.</strong> Felder mit mehreren Ausprägungen, zum Beispiel EKG-Befund oder Hautbefund, ergeben je Ausprägung eine eigene Observation.</li>
+</ul>
+
+<p>Die Zuordnungen nach SNOMED CT sind ein Entwurf. Die Codes sind gegen die internationale Ausgabe von SNOMED CT geprüft, die fachliche Prüfung der Zuordnungen steht aus. Wo kein passender Code gefunden wurde, ist das in der ConceptMap als <code class="language-plaintext highlighter-rouge">unmatched</code> ausgewiesen.</p>
+
+<h4 id="conceptmaps-zur-medikation">ConceptMaps zur Medikation</h4>
+
+<p>Für die Medikation enthält der Leitfaden zwei ConceptMaps. Beide gehen von den Wertelisten „Medikamente“ und „Infusionen“ der Spezifikation aus.</p>
+
+<ul>
+  <li><a href="ConceptMap-aktin-cm-medikamente-wirkstoff.html">Medikamente und Infusionen nach Wirkstoff</a>: 466 Codes nach SNOMED CT. Ziel ist <code class="language-plaintext highlighter-rouge">Medication.code</code> beziehungsweise <code class="language-plaintext highlighter-rouge">medicationCodeableConcept</code>.</li>
+  <li><a href="ConceptMap-aktin-cm-medikamente-atc.html">Medikamente und Infusionen nach ATC</a>: dieselben Codes nach der ATC-Klassifikation, mit demselben Ziel. Die Trennung von der ConceptMap Wirkstoff ist nötig, weil die Funktion <code class="language-plaintext highlighter-rouge">translate()</code> im FML-Skript je ConceptMap ein Ziel liefert.</li>
+  <li><a href="ConceptMap-aktin-cm-medikamente-applikationsweg.html">Medikamente und Infusionen nach Applikationsweg</a>: 466 Codes nach SNOMED CT. Ziel ist <code class="language-plaintext highlighter-rouge">dosage.route</code>.</li>
+</ul>
+
+<p>Da jeder Code der Spezifikation Wirkstoff und Applikationsweg verbindet, ist der Wirkstoff als Ziel weiter gefasst als die Quelle. Die Zuordnungen sind entsprechend gekennzeichnet. Sammelcodes wie „sonstige Analgetika“ sind einer Stoffklasse zugeordnet.</p>
+
+<h4 id="dank-und-vorarbeiten">Dank und Vorarbeiten</h4>
+
+<p>Till Koch hat in seiner Masterarbeit an der Technischen Hochschule Mittelhessen den Datensatz MIND 7.1 in FHIR-Profile, Terminologien und ConceptMaps überführt und den Stand für jedes der 262 Datenfelder dokumentiert (<a href="https://till-ko.github.io/de-ems/en/artifacts.html">Leitfaden</a>, <a href="https://github.com/till-ko/de-ems/tree/develop">Repository</a>). Diese Arbeit war für die Planung auf dieser Seite eine wichtige Quelle und Anregung, dafür danken wir ihm. Die Profile dieses Leitfadens entstehen eigenständig auf der Grundlage von ISiK und der bestehenden AKTIN-Profile. Die beiden ConceptMaps zur Medikation gehen auf seine ConceptMap zurück und wurden aufgeteilt, an die Codes der Version 7.1.2 angepasst und geprüft.</p>
+
+<h4 id="offene-punkte">Offene Punkte</h4>
+
+<ol>
+  <li><strong>Zielprofile.</strong> Für die Mehrzahl der Elemente ab Priorität 2 sind die Zielprofile neu zu erstellen.</li>
+  <li><strong>Zusammenführung der Datensätze.</strong> Der Datensatz Notfalldokumentation deckt bisher die Notaufnahme ab. Die Notfalldokumentation 2025 enthält den präklinischen Bereich noch nicht. Die Zusammenführung mit dem präklinischen Datensatz ist für die Fortschreibung zur Notfalldokumentation 2030 vorgesehen. Dieser Leitfaden behandelt beide Bereiche schon jetzt so, als stammten sie aus einem einzigen Datensatz. Bis 2030 sind weitere fachinhaltliche Konsolidierungen geplant.</li>
+</ol>
+
+<h4 id="quellen">Quellen</h4>
+
+<ul>
+  <li>Spezifikation MIND 7.1 und DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026</li>
+  <li>Scott PJ, Heitmann KU: Team Competencies and Educational Threshold Concepts for Clinical Information Modelling. In: Decision Support Systems and Education. Stud Health Technol Inform 2018:252-256. <a href="https://doi.org/10.3233/978-1-61499-921-8-252">doi:10.3233/978-1-61499-921-8-252</a>, <a href="https://pure.port.ac.uk/ws/portalfiles/portal/11936801/Team_competencies_and_educational_threshold_concepts.pdf">Volltext</a></li>
+  <li><a href="https://doi.org/10.1007/s10049-026-01792-9">Reng M, Koster J, Schunk D, Fabrizio M, Bonigut M, Dittmar MS, Prückner S, Bax SN, Walcher F, Blaschke S: Einheitliche Präklinische Notfalldokumentation in Deutschland und Herstellung der Interoperabilität zum Datensatz Notaufnahme. DIVI Notfalleinsatzprotokoll und MIND Version 7.0. Notfall + Rettungsmedizin 2026, Open Access unter CC BY 4.0</a><sup id="fnref:r5"><a role="doc-noteref" rel="footnote" href="#fn:r5" class="footnote">1</a></sup></li>
+  <li><a href="https://www.ai-online.info/images/ai-ausgabe/2011/11-2011/supplement-11-2011/2011_11_S738-S743_Supplement%20Nr.%2011%20-%202011%20-%20%20Der%20Minimale%20Notfalldatensatz%20MIND3.pdf">Messelken, Schlechtriemen et al.: Der Minimale Notfalldatensatz MIND3. Anästh Intensivmed 2011</a></li>
+  <li><a href="https://link.springer.com/article/10.1007/s10049-004-0661-y">Moecke et al.: DIVI-Notarzteinsatzprotokoll Version 4.2. Notfall + Rettungsmedizin 2004</a></li>
+  <li><a href="https://www.sqrbw.de/datenaustausch/datenerhebung-und-dokumentation">SQR-BW: Datenerhebung und Dokumentation</a></li>
+  <li><a href="https://till-ko.github.io/de-ems/en/artifacts.html">Koch T: DE EMS (R4), Implementation Guide for the DIVI Emergency Medical Service Report</a></li>
+</ul>
+
+<div role="doc-endnotes" class="footnotes">
+  <ol>
+    <li id="fn:r5">
+      <p>Reng und Mitautoren nennen als Zielformat HL7 FHIR Release 5. In Deutschland kommt R5 für diese Zwecke nicht zum Einsatz. Der FHIR-R5-Roundtable des Interop Council, an dem unter anderem mio42, HL7 Deutschland, gematik, die Medizininformatik-Initiative, das RKI und der GKV-Spitzenverband teilnahmen, hielt am 13.10.2023 als Konsens fest, dass niemand eine Migration plant und bis auf Weiteres die Version 4.0.1 gilt. Das Technische Komitee FHIR von HL7 Deutschland empfiehlt entsprechend, R5 zu lesen, aber R4 zu nutzen (<a href="https://hl7.de/wp-content/uploads/heckmann_r5_migration.pdf">Heckmann, Jahrestagung HL7 Deutschland, 19.10.2023</a>). Inzwischen gilt R6 als Kandidat für spätere Migrationen und für das heutige Vorauslernen, R5 wird übersprungen. ISiK und dieser Leitfaden bauen auf R4 auf, und darauf bezieht sich auch die hier beschriebene Überführung.&nbsp;<a role="doc-backlink" href="#fnref:r5" class="reversefootnote">↩</a></p>
+    </li>
+  </ol>
+</div>
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script src="assets/js/jquery.js" type="text/javascript"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script src="assets/js/jquery-ui.min.js" type="text/javascript"> </script>
+  <script src="assets/js/flags.js" type="text/javascript"> </script>
+
+  <script src="assets/js/window-hash.js" type="text/javascript"> </script>
+  <script src="assets/js/togglechanges.js" type="text/javascript"> </script>
+  <script src="assets/js/requirements-table.js" type="text/javascript"> </script>
+  <a name="bottom"> </a>
+  <div igtool="footer" id="segment-footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
+          Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-11 21:05:00 +0000">
+    2026-12-11
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333"><a name="l6673">​</a>
+
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="qa.html">QA Report</a>
+  <!-- <a style="color: #81BEF7" target="_blank" href="http://aktin.org/fhir/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> | -->
+  <a rel="license" style="color: #81BEF7" href="http://hl7.org/fhir/R4/license.html"><img src="cc0.png" alt="CC0" style="border-style: none;"/></a>
+  <!-- <a style="color: #81BEF7" href="todo.html">Search</a> | -->
+  <a style="color: #81BEF7" href="https://github.com/aktin-org/notfalldokumentation" target="_blank">Propose a change<img src="external.png" alt="external" style="vertical-align: baseline"/></a>
+  <div>
+  </div>
+
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script src="assets/js/bootstrap.min.js" type="text/javascript"> </script>
+  <script src="assets/js/respond.min.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard-btn.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor-hover.js" type="text/javascript"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>

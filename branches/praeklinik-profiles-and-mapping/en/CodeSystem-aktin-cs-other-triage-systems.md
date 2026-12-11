@@ -1,0 +1,94 @@
+# Andere Triagesysteme - AKTIN Notfalldokumentation v2.0.0
+
+## CodeSystem: Andere Triagesysteme 
+
+This Code system is referenced in the definition of the following value sets:
+
+* [Used Triage System](ValueSet-aktin-vs-used-triage-system.md)
+
+-------
+
+ [Description of the above table(s)](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#terminology). 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "CodeSystem",
+  "id" : "aktin-cs-other-triage-systems",
+  "meta" : {
+    "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
+  },
+  "language" : "de-DE",
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod",
+    "valuePeriod" : {
+      "start" : "2019-08-15T00:00:00+02:00"
+    }
+  }],
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-other-triage-systems",
+  "identifier" : [{
+    "use" : "official",
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:1.2.276.0.76.3.1.195.5.60"
+  }],
+  "version" : "2.0.0",
+  "name" : "Other_triage_systems",
+  "title" : "Andere Triagesysteme",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-11T21:05:12+00:00",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Liste und Codes nicht internationaler Triagesysteme",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "caseSensitive" : false,
+  "content" : "complete",
+  "count" : 1,
+  "property" : [{
+    "code" : "status",
+    "uri" : "http://hl7.org/fhir/concept-properties",
+    "description" : "A code that indicates the status of the concept. Values found in this version of the code system are: active",
+    "type" : "code"
+  },
+  {
+    "code" : "effectiveDate",
+    "uri" : "http://hl7.org/fhir/concept-properties",
+    "description" : "The date at which the concept was status was last changed. This is calculated based on the highest of 'creation date', 'expiration date', and 'official release date'",
+    "type" : "dateTime"
+  }],
+  "concept" : [{
+    "code" : "smed",
+    "display" : "SmED",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "active"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2019-08-15"
+    }]
+  }]
+}
+
+```
