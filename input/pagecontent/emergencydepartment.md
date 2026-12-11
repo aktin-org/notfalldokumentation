@@ -16,7 +16,7 @@ Seinerzeit wurden schließlich **Leitfäden auf der Basis der HL7 Clinical Docum
 
 #### Heutige Implementierungen und Infrastrukturen
 
-Die Spezifikationen sind mittlerweile in etwa 60 universitären und nicht-universitären Notaufnahmen im gesamten Bundesgebiet implementiert. Im Rahmen des Netzwerk Universitätsmedizin (NUM) AKTIN2.0 Vorhabens sind weitere Anbindungen von Notaufnahmen ab 2025 geplant, mit der die Zahl auf über 70-90 angebundene Notaufnahmen ansteigen soll.
+Die Spezifikationen sind mittlerweile in 102 universitären und nicht-universitären Notaufnahmen implementiert, die an die AKTIN-Infrastruktur angeschlossen sind. 75 von ihnen stellen Daten für Forschungszwecke zur Verfügung. Mit Ausnahme von Brandenburg, Hamburg und Bremen sind Kliniken aus allen Bundesländern im AKTIN-Notaufnahmeregister vertreten. Der Anschluss weiterer Kliniken ist geplant ([Netzwerk Universitätsmedizin: Wer ist schon dabei?](https://www.netzwerk-universitaetsmedizin.de/forschung/aktin/notaufnahmen/wer-ist-schon-dabei), abgerufen am 11.12.2026).
 
 {% include img.html img="Aktinkarte.png" caption="Übersicht über die an AKTIN angeschlossenen universitären und nicht-universitären Notaufnahmen im gesamten Bundesgebiet" width="50%" %}
 
@@ -58,6 +58,10 @@ Seit August 2024 liegt nun die **technische Umsetzung mit Datenformaten und Term
 - die zugehörigen Updates zu den zu verwendeten **Terminologien** (Value Sets, Code Systeme) zum Einsatz für Implementierungen des Notaufnahmeregisters 2025.
 
 Mit dem hier vorgelegten **FHIR-Implementierungsleitfaden** wird eine Sammlung der Fast Healthcare Interoperability Resources **FHIR-Profile** für das Notaufnahmeregister zur Kommentierung bereitgestellt. Diese Profile sind nun in eine erste umfassende Version des FHIR Implementierungsleitfaden eingebunden, können für neue Implementierungen genutzt werden und stellen die Migration in die FHIR-Welt dar.
+
+{% include img.html img="CDA-Dokument-Aufbau.png" caption="Aufbau des CDA-Dokuments und Sektionen der Transitionsversion" width="80%" %}
+
+{% include img.html img="Transitionsversion-CDA-Generationen.png" caption="Die Transitionsversion verbindet Sektionen aus CDA Basis 2017 mit Ergänzungen aus der Episodenzusammenfassung" width="80%" %}
 
 #### Episodenzusammenfassung statt Registermeldung
 
@@ -147,6 +151,7 @@ Aus den Daten der Notaufnahme werden Registermeldungen als Questionnaires abgele
 * Blasini R, Majeed RW, Beck J, Michel-Backofen A: Design and Implementation of a FHIR-Based Data Infrastructure from Hospital Information Systems to the German Emergency Department Data Admission Registry AKTIN. Stud Health Technol Inform 2025;327:693-697. [doi:10.3233/SHTI250437](https://doi.org/10.3233/SHTI250437)
 * Kombeiz A, Bienzeisler J, Ehrentreich S, Röhrig R, Majeed RW: Local Approval Processes in a Federated and Distributed Research Infrastructure – Lessons Learned from the AKTIN-Project. Stud Health Technol Inform 2023;302:362-363. [doi:10.3233/SHTI230141](https://doi.org/10.3233/SHTI230141)
 * [AKTIN@NUM: Betrieb einer AKTIN-Infrastruktur und des Notaufnahmeregisters](https://www.netzwerk-universitaetsmedizin.de/projekte/aktinnum), Netzwerk Universitätsmedizin
+* [AKTIN im Netzwerk Universitätsmedizin: Wer ist schon dabei?](https://www.netzwerk-universitaetsmedizin.de/forschung/aktin/notaufnahmen/wer-ist-schon-dabei), Stand der angeschlossenen Notaufnahmen, abgerufen am 11.12.2026
 
 **Nutzung der Registerdaten, Beispiele**
 

@@ -11,5 +11,5 @@ Description: "CEDIS Presenting Complaint List 3.0"
 * ^experimental = false
 
 * include codes from system http://aktin.org/fhir/CodeSystem/aktin-cs-cedis30
-* $data-absent-reason#OTH "Sonstiges"
-* $data-absent-reason#UNK "Unbekannt"
+* http://terminology.hl7.org/CodeSystem/v3-NullFlavor#OTH "Sonstiges"
+* http://terminology.hl7.org/CodeSystem/v3-NullFlavor#UNK "Unbekannt"

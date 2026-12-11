@@ -22,7 +22,11 @@ Description: "Pupillenweite rechts oder links (Datenelemente 18 und 20018)"
 * insert Publisher
 * status MS
 * category MS
-* category = http://terminology.hl7.org/CodeSystem/observation-category#exam "Exam"
+* category ^slicing.discriminator.type = #value
+* category ^slicing.discriminator.path = "coding.system"
+* category ^slicing.rules = #open
+* category contains art 0..1 MS
+* category[art] = http://terminology.hl7.org/CodeSystem/observation-category#exam "Exam"
 * code MS
 * code.coding MS
 * code.coding ^slicing.discriminator.type = #pattern
@@ -56,7 +60,11 @@ Description: "Pupillenreaktion rechts oder links (Datenelemente 19 und 20019)"
 * insert Publisher
 * status MS
 * category MS
-* category = http://terminology.hl7.org/CodeSystem/observation-category#exam "Exam"
+* category ^slicing.discriminator.type = #value
+* category ^slicing.discriminator.path = "coding.system"
+* category ^slicing.rules = #open
+* category contains art 0..1 MS
+* category[art] = http://terminology.hl7.org/CodeSystem/observation-category#exam "Exam"
 * code MS
 * code.coding MS
 * code.coding ^slicing.discriminator.type = #pattern

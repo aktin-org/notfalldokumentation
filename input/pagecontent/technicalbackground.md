@@ -40,7 +40,7 @@ Wie erwähnt markiert der Übergang zu FHIR auch die Einführung des Konzepts de
 
 Zur Realisierung der AKTIN Akte „Notfalldokumentation“ werden **bekannte Bausteine**, die derzeit in weiter in Zukunft in den Systemen etabliert werden (z. B. Module zur Datenübermittlung nach § 373 Sozialgesetzbuch V –Informationssysteme im Krankenhaus) ergänzt um die **AKTIN-spezifischen Bausteine** der Notfall- und Intensivmedizin wie Ersteinschätzung, Notfallanamnese etc. Zudem findet sich eine Sammlung weiterer FHIR Artefakte, die in diesem Leitfaden noch nicht eingebunden sind, aber für spätere Erweiterungen eingesetzt werden.
 
-{% include img.html img="Aktinakte.png" caption="Übersicht über die AKTIN Akte „Notfalldokumentation“" width="70%" %}
+{% include img.html img="Aktinakte-Bausteine.png" caption="Übersicht über die AKTIN Akte „Notfalldokumentation“: Sie verbindet bekannte Bausteine aus ISiK mit AKTIN-spezifischen Ergänzungen für Notaufnahme und Präklinik. Registermeldungen sind Auszüge aus der Akte" width="80%" %}
 
 #### FHIR-Profilierungen für die AKTIN Akte „Notfalldokumentation“
 
@@ -75,11 +75,70 @@ Es kann erwartet werden, dass der Aufwand für die Implementierung der Akte höh
 
 Als Beispiele für Pre-Population aus der AKTIN Akte für die summarischen, spezifischen und agile klassischen Registermeldungs-Konzepte sei hier die Anforderung Bildgebung (ServiceRequest) und die Medikation (MedicationAdministration) genannt.
 
-{% include img.html img="AkteServiceRequestQQ.png" caption="Pre-Population für zwei Register mit unterschiedlichen Fragen, regelhaft gespeist aus der AKTIN Akte für einen ServiceRequest, Kodierung hier in SNOMED-CT" width="70%" %}
+{% include img.html img="Aktinakte-Vorbefuellung-ServiceRequest.png" caption="Vorbefüllung (Pre-Population) für zwei Register mit unterschiedlichen Fragen, regelhaft gespeist aus der AKTIN Akte für einen ServiceRequest, Kodierung hier in SNOMED CT" width="80%" %}
 
-{% include img.html img="AkteMedicationQQ.png" caption="Pre-Population für zwei Register mit unterschiedlichen Fragen, regelhaft gespeist aus der AKTIN Akte für eine MedicationAdministration, Kodierung hier in ATC" width="70%" %}
+{% include img.html img="Aktinakte-Vorbefuellung-Medikation.png" caption="Vorbefüllung (Pre-Population) für zwei Register mit unterschiedlichen Fragen, regelhaft gespeist aus der AKTIN Akte für eine MedicationAdministration, Kodierung hier in ATC" width="80%" %}
 
 <p> </p>
+
+<a name="fml"></a>
+#### Transformation mit der FHIR Mapping Language
+
+Die Vorbefüllung von Fragebögen liest Daten aus der Akte. Für die präklinische Notfalldokumentation ist die Gegenrichtung nötig: Die Antworten eines erfassten Fragebogens werden in Ressourcen der AKTIN Akte „Notfalldokumentation“ überführt. Dieses Verfahren heißt Extraktion. Dieser Leitfaden beschreibt die Extraktion mit der FHIR Mapping Language (FML).
+
+{% include img.html img="Praeklinik-Erfassung-drei-Empfaenger.png" caption="Aus dem Datensatz in ART-DECOR entstehen Questionnaire, Terminologien und Mappings. Die StructureMap überführt die QuestionnaireResponse in ein Bundle mit FHIR-Ressourcen" width="80%" %}
+
+**Die Bausteine.** Am Verfahren sind vier Artefakte beteiligt.
+
+* Das **Questionnaire** legt Abschnitte, Felder, Wertebereiche und Regeln der Erfassung fest. Die **QuestionnaireResponse** enthält die Antworten aus dem Primärsystem.
+* Die **StructureMap** enthält die Regeln der Transformation. Sie wird als FML-Skript geschrieben und legt fest, aus welcher Antwort welches Element welcher Ressource entsteht.
+* **ConceptMaps** übersetzen die Codes der Spezifikation in Standardterminologien. Die StructureMap ruft sie mit der Funktion `translate()` auf.
+* Die **Zielprofile** beschreiben, wie die entstehenden Ressourcen aussehen müssen. Gegen sie wird das Ergebnis validiert.
+
+Eine Mapping-Engine führt die StructureMap aus, zum Beispiel über die Operation `$transform`. Das Ergebnis ist ein Bundle mit den Ressourcen.
+
+**Das Beispiel Medikation.** Das Notfalleinsatzprotokoll dokumentiert ein Medikament mit einem Code, der Wirkstoff und Applikationsweg verbindet. `1001iv` steht für Fentanyl auf intravenösem Weg. Die Transformation trennt beide Aussagen.
+
+{% include img.html img="Praeklinik-ConceptMap-Medikation.png" caption="Aus einem Code der Spezifikation werden über ConceptMaps Wirkstoff und Applikationsweg einer MedicationAdministration" width="80%" %}
+
+Die StructureMap [Medikation aus dem Notfalleinsatzprotokoll](StructureMap-aktin-sm-prae-medikation.html) setzt das um. Der folgende Auszug zeigt den Kern: Je Antwort entsteht eine MedicationAdministration. Der Code der Spezifikation bleibt als Coding erhalten, die ConceptMaps [Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.html) und [ATC](ConceptMap-aktin-cm-medikamente-atc.html) ergänzen den Wirkstoff in SNOMED CT und den ATC-Code, und die ConceptMap [Applikationsweg](ConceptMap-aktin-cm-medikamente-applikationsweg.html) liefert `dosage.route`.
+
+```
+antwort.value : Coding as code -> gabe.medication = create('CodeableConcept') as medikament then {
+  code -> medikament.coding = code "codeDerSpezifikation";
+  code -> medikament.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff', 'Coding') "wirkstoff";
+  code -> medikament.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-atc', 'Coding') "atc";
+} "medikament";
+
+antwort -> gabe.dosage as dosierung then {
+  antwort.value : Coding as code -> dosierung.route = create('CodeableConcept') as weg then {
+    code -> weg.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-applikationsweg', 'Coding') "applikationsweg";
+  } "weg";
+  eintrag.item as angabe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5202' or linkId = '2.16.840.1.113883.2.6.60.9.2.5203') then {
+    angabe.answer as wert then {
+      wert.value as text -> dosierung.text = text "dosisText";
+    } "dosisAntwort";
+  } "dosisOderMenge";
+} "dosierung";
+```
+
+**Dosis und Menge.** Die Spezifikation führt Medikamente und Dosis als getrennte Mehrfachfelder. Dieser Leitfaden fasst sie je Gabe in einer wiederholbaren Gruppe zusammen, siehe [Korrektur der Modellierung](prehospital.html#korrektur). Die StructureMap liest Dosis oder Infusionsmenge deshalb aus derselben Gruppe wie das Medikament und schreibt sie nach `dosage.text`.
+
+**Gabe im Einsatz oder Vorbehandlung.** Codes mit der Endung `xx` („vorbehandelt mit …“) bezeichnen keine Gabe im Einsatz, sondern eine Vorbehandlung, zum Beispiel eine Dauermedikation. Die StructureMap unterscheidet beide Fälle an der Endung des Codes.
+
+| Antwort | Ressource | Profil |
+|---|---|---|
+| Code ohne die Endung `xx`, zum Beispiel `1001iv` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html) |
+| Code mit der Endung `xx`, zum Beispiel `1097xx` | MedicationStatement | [aktin-pr-prae-vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) |
+{:.grid}
+
+Bei der Vorbehandlung gibt es keinen Applikationsweg und keinen dokumentierten Zeitpunkt. Die StructureMap setzt deshalb `effective[x]` mit der Extension data-absent-reason.
+
+**Sonderwerte.** Dasselbe Verfahren löst die Sonderwerte der Spezifikation auf. Aus einer Herzfrequenz mit dem Wert `-1` wird eine Observation ohne Wert mit `dataAbsentReason`. Die ConceptMaps der Präklinik führen die Sonderwerte kodierter Felder dafür in einer eigenen Gruppe.
+
+**Stand.** Die StructureMap zur Medikation ist ein Entwurf und das erste Skript dieser Art in diesem Leitfaden. Sie ist noch nicht mit einer Mapping-Engine ausgeführt. Ein Punkt ist offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.
+
+Die weiteren Elemente der Priorität 1 folgen demselben Muster. Alle Module stehen auf der Seite [FHIR Mapping Language Module](fmlmodules.html). Die Übersicht der Elemente, Zielprofile und Prioritäten steht auf der Seite [Präklinische Notfalldokumentation](prehospital.html).
 
 #### Terminologie-Auswahl
 

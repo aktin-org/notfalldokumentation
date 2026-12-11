@@ -1,0 +1,110 @@
+map "http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation" = "aktin-sm-prae-medikation"
+
+// Medikation aus dem Notfalleinsatzprotokoll: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement
+
+uses "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse" alias QuestionnaireResponse as source
+uses "http://hl7.org/fhir/StructureDefinition/Bundle" alias Bundle as target
+uses "http://hl7.org/fhir/StructureDefinition/MedicationAdministration" alias MedicationAdministration as target
+uses "http://hl7.org/fhir/StructureDefinition/MedicationStatement" alias MedicationStatement as target
+
+// Entwurf, noch nicht mit einer Mapping-Engine ausgeführt.
+//
+// Quelle: QuestionnaireResponse zum Questionnaire
+//         http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll
+//         Gruppe "Medikamentöse Therapie" (5199) mit den wiederholbaren Untergruppen
+//         - "Einzelne Medikamentengabe" (5281): Medikamente (5200), Dosis (5202)
+//         - "Einzelne Infusionsgabe" (5282):    Infusionen (5201), Infusionsmenge (5203)
+// Ziel:   Bundle mit je einer Ressource pro Untergruppe:
+//         - MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,
+//           zum Beispiel 1001iv = Fentanyl i.v.
+//         - MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx
+//           ("vorbehandelt mit ..."), zum Beispiel 1097xx.
+// Übersetzung der Codes:
+//         - Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)
+//         - ATC:              ConceptMap aktin-cm-medikamente-atc
+//         - Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg
+//
+// Dosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum
+// Medikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.
+
+group Medikation(source qr : QuestionnaireResponse, target bundle : Bundle) {
+  qr -> bundle.type = 'collection' "bundleTyp";
+
+  // Gruppe Medikamentöse Therapie (5199)
+  qr.item as kapitel where (linkId = '2.16.840.1.113883.2.6.60.9.2.5199') then {
+
+    // Einzelne Medikamentengabe (5281) und Einzelne Infusionsgabe (5282), je Gabe eine Untergruppe
+    kapitel.item as eintrag where (linkId = '2.16.840.1.113883.2.6.60.9.2.5281' or linkId = '2.16.840.1.113883.2.6.60.9.2.5282') then {
+
+      // Medikamente (5200) beziehungsweise Infusionen (5201)
+      eintrag.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5200' or linkId = '2.16.840.1.113883.2.6.60.9.2.5201') then {
+
+        // Gabe im Einsatz: Code endet nicht auf xx
+        feld.answer as antwort where (value.code.endsWith('xx').not()) -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('MedicationAdministration') as gabe then {
+          antwort then Medikationsgabe(qr, eintrag, antwort, gabe) "gabeFuellen";
+        } "gabe";
+
+        // Vorbehandlung: Code endet auf xx
+        feld.answer as antwort where (value.code.endsWith('xx')) -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('MedicationStatement') as vorbehandlung then {
+          antwort then Vorbehandlung(qr, eintrag, antwort, vorbehandlung) "vorbehandlungFuellen";
+        } "vorbehandlung";
+      } "medikamentOderInfusion";
+    } "einzelneGabe";
+  } "medikamentoeseTherapie";
+}
+
+group Medikationsgabe(source qr : QuestionnaireResponse, source eintrag, source antwort, target gabe : MedicationAdministration) {
+  antwort -> gabe.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe' "profil";
+  antwort -> gabe.status = 'completed' "status";
+  qr.subject as patient -> gabe.subject = patient "patient";
+  qr.encounter as einsatz -> gabe.context = einsatz "einsatz";
+
+  // Das Protokoll kennt keinen Zeitpunkt je Gabe. Vorläufig gilt der Zeitpunkt der Dokumentation.
+  qr.authored as zeit -> gabe.effective = zeit "zeitpunkt";
+
+  // Medikament: ursprünglicher Code der Spezifikation plus Wirkstoff (SNOMED CT) und ATC-Code aus den ConceptMaps
+  antwort.value : Coding as code -> gabe.medication = create('CodeableConcept') as medikament then {
+    code -> medikament.coding = code "codeDerSpezifikation";
+    code -> medikament.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff', 'Coding') "wirkstoff";
+    code -> medikament.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-atc', 'Coding') "atc";
+    code.display as anzeige -> medikament.text = anzeige "text";
+  } "medikament";
+
+  // Dosierung: Applikationsweg aus demselben Code, Dosis (5202) oder Infusionsmenge (5203) aus derselben Untergruppe
+  antwort -> gabe.dosage as dosierung then {
+    antwort.value : Coding as code -> dosierung.route = create('CodeableConcept') as weg then {
+      code -> weg.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-applikationsweg', 'Coding') "applikationsweg";
+    } "weg";
+    eintrag.item as angabe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5202' or linkId = '2.16.840.1.113883.2.6.60.9.2.5203') then {
+      angabe.answer as wert then {
+        wert.value as text -> dosierung.text = text "dosisText";
+      } "dosisAntwort";
+    } "dosisOderMenge";
+  } "dosierung";
+}
+
+group Vorbehandlung(source qr : QuestionnaireResponse, source eintrag, source antwort, target vorbehandlung : MedicationStatement) {
+  antwort -> vorbehandlung.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-vorbehandlung' "profil";
+  antwort -> vorbehandlung.status = 'unknown' "status";
+  qr.subject as patient -> vorbehandlung.subject = patient "patient";
+  qr.encounter as einsatz -> vorbehandlung.context = einsatz "einsatz";
+  qr.authored as zeit -> vorbehandlung.dateAsserted = zeit "dokumentiertAm";
+
+  // Ein Zeitpunkt der Vorbehandlung ist nicht dokumentiert: effective[x] mit data-absent-reason
+  antwort -> vorbehandlung.effective = create('dateTime') as zeitpunkt, zeitpunkt.extension as grund, grund.url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason', grund.value = cast('unknown', 'code') "zeitpunktUnbekannt";
+
+  // Medikament: ursprünglicher Code der Spezifikation plus Wirkstoffgruppe (SNOMED CT) und ATC-Code aus den ConceptMaps, kein Applikationsweg
+  antwort.value : Coding as code -> vorbehandlung.medication = create('CodeableConcept') as medikament then {
+    code -> medikament.coding = code "codeDerSpezifikation";
+    code -> medikament.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff', 'Coding') "wirkstoff";
+    code -> medikament.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-atc', 'Coding') "atc";
+    code.display as anzeige -> medikament.text = anzeige "text";
+  } "medikament";
+
+  // Dosis oder Menge aus derselben Untergruppe, falls dokumentiert
+  eintrag.item as angabe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5202' or linkId = '2.16.840.1.113883.2.6.60.9.2.5203') then {
+    angabe.answer as wert -> vorbehandlung.dosage as dosierung then {
+      wert.value as text -> dosierung.text = text "dosisText";
+    } "dosisAntwort";
+  } "dosisOderMenge";
+}

@@ -4,7 +4,7 @@ Logical: AKTIN_LM_MIND_Export
 Parent:  Element
 Id:      aktin-lm-mind-export
 Title:       "MIND-Export 7.1"
-Description: """Szenario Präklinische Notfalldokumentation (ART-DECOR-Szenario DIVI-Notfalleinsatzprotokoll und MIND, Transaktionsgruppe 2.16.840.1.113883.2.6.60.9.4.12) mit der Transaktion **MIND-Export** (2.16.840.1.113883.2.6.60.9.4.14) und den 123 Datenelementen der MIND-Sicht aus dem Datensatz **DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1** (2.16.840.1.113883.2.6.60.9.1.3), Version 7.1.2 (7.1 R2). Die Elementnamen sind die Feldnamen der Spezifikation. Im Export ist jedes Feld befüllt, deshalb haben alle Elemente die Mindestkardinalität 1."""
+Description: """Szenario Präklinische Notfalldokumentation (ART-DECOR-Szenario DIVI-Notfalleinsatzprotokoll und MIND, Transaktionsgruppe 2.16.840.1.113883.2.6.60.9.4.12) mit der Transaktion **MIND-Export** (2.16.840.1.113883.2.6.60.9.4.14) und den 123 Datenelementen der MIND-Sicht aus dem Datensatz **DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1** (2.16.840.1.113883.2.6.60.9.1.3), Version 7.1.2 (7.1 R2). Die Elementnamen sind die Feldnamen der Spezifikation. Im Export ist jedes Feld befüllt, deshalb haben alle Elemente die Mindestkardinalität 1. Medikamente und Infusionen stehen in den Untergruppen Einzelne Medikamentengabe und Einzelne Infusionsgabe."""
 * insert Meta
 * insert Version
 * insert Publisher
@@ -410,13 +410,21 @@ ID: 2.16.840.1.113883.2.6.60.9.2.5169--20260921000000"""
 Pflicht für RD Protokolle, wenn ein Patientenkontakt stattgefunden hat - außer wenn es sich um einen Krankentransport, eine primäre Todesfeststellung (ohne CPR), eine Hilfeleistung oder eine Unterstützung eines anderen Rettungsmittels handelt oder ein physisch anwesender NA primär mitalarmiert oder nachgefordert wurde.
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5199--20260921000000"""
-* MedikamentoeseTherapie.Medikamentengabe 1..* CodeableConcept "Medikamente (5200)" """Medikamentencodes für Art des Medikaments und Applikationsweg
+* MedikamentoeseTherapie.MedikamentengabeEintrag 1..* BackboneElement "Einzelne Medikamentengabe (5281)" """Eine einzelne Medikamentengabe: das Medikament mit Applikationsweg und die zugehörige Dosis. Die Gruppe wird je Medikament wiederholt.
+Die Gruppe ist eine Ergänzung der Modellierung. Die Spezifikation führt Medikamente und Dosis als getrennte Mehrfachfelder, deren Zuordnung sich nur aus der Reihenfolge der Angaben ergibt. Im MIND-Export bleiben die Felder flach.
+
+ID: 2.16.840.1.113883.2.6.60.9.2.5281--20260921000000"""
+* MedikamentoeseTherapie.MedikamentengabeEintrag.Medikamentengabe 1..1 CodeableConcept "Medikamente (5200)" """Medikamentencodes für Art des Medikaments und Applikationsweg
 Nur einsatzrelevante Medikamente dokumentieren.
 Auch eine Vorbehandlung durch Andere soll dokumentiert werden, da diese für verschiedene Indikatoren relevant sein kann (für jede Medikamenten-Gruppe separat dokumentierbar).
 Dauermedikation und Verabreichung durch Andere (Hausarzt, andere Rettungsmittel etc.): nn97xx
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5200--20260921000000"""
-* MedikamentoeseTherapie.Infusionsgabe 1..* CodeableConcept "Infusionen (5201)" """Medikamentencodes für Art der Infusion und Applikationsweg
+* MedikamentoeseTherapie.InfusionsgabeEintrag 1..* BackboneElement "Einzelne Infusionsgabe (5282)" """Eine einzelne Infusionsgabe: die Infusion mit Applikationsweg und die zugehörige Menge. Die Gruppe wird je Infusion wiederholt.
+Die Gruppe ist eine Ergänzung der Modellierung. Die Spezifikation führt Infusionen und Infusionsmenge als getrennte Mehrfachfelder, deren Zuordnung sich nur aus der Reihenfolge der Angaben ergibt. Im MIND-Export bleiben die Felder flach.
+
+ID: 2.16.840.1.113883.2.6.60.9.2.5282--20260921000000"""
+* MedikamentoeseTherapie.InfusionsgabeEintrag.Infusionsgabe 1..1 CodeableConcept "Infusionen (5201)" """Medikamentencodes für Art der Infusion und Applikationsweg
 Nur einsatzrelevante Medikamente dokumentieren Dauermedikation und Verabreichung durch Andere (Hausarzt, andere Rettungsmittel etc.): nn97xx
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5201--20260921000000"""

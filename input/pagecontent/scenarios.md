@@ -2,6 +2,8 @@
 
 Die Datenelemente dieses Leitfadens sind in ART-DECOR als Datensätze und Szenarien modelliert. Ein Szenario legt fest, welche Elemente eines Datensatzes in einer bestimmten Transaktion verwendet werden, mit welcher Kardinalität und Konformanz.
 
+{% include img.html img="Datensaetze-Szenarien-Akte.png" caption="Datensätze, Szenarien und Spezifikationen der AKTIN Akte „Notfalldokumentation“: historische Bausteine, Gegenstand dieses Releases und Perspektive" width="90%" %}
+
 Der Leitfaden umfasst zwei Szenarien entlang der Rettungskette:
 
 * **[Notaufnahme](#notaufnahme)** mit der Transaktion Notaufnahmeregister Transitionsversion 2026 auf Grundlage des Datensatzes Notfalldokumentation.
@@ -40,7 +42,7 @@ Beide sind Sichten auf denselben Gesamtdatensatz:
 * Das **DIVI-Notfalleinsatzprotokoll** dient der vollständigen, patientenbezogenen Dokumentation eines Einsatzes durch Notärztinnen und Notärzte und das Rettungsfachpersonal.
 * Der **MIND** beschreibt den pseudonymisierten Export für die externe Qualitätssicherung, für Kennzahlen und für Register.
 
-Der Gesamtdatensatz umfasst 262 Datenelemente in 18 Gruppen. Davon gehören 96 Elemente zu beiden Sichten, 139 nur zum DIVI-Notfalleinsatzprotokoll und 27 nur zum MIND. Der Datensatz ist ein Expertenkonsens der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI). Die Mitglieder der Expertengruppe sind die Urheber, die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der DIVI.
+Der Gesamtdatensatz umfasst 262 Datenelemente in 18 Gruppen. Drei Untergruppen fassen zusammengehörige Mehrfachangaben zusammen: Einzelne Medikamentengabe, Einzelne Infusionsgabe und Einzelner Gefäßzugang. Sie sind eine [Korrektur der Modellierung](prehospital.html#korrektur) gegenüber der Spezifikation. Davon gehören 96 Elemente zu beiden Sichten, 139 nur zum DIVI-Notfalleinsatzprotokoll und 27 nur zum MIND. Der Datensatz ist ein Expertenkonsens der Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung für Intensiv- und Notfallmedizin e.V. (DIVI). Die Mitglieder der Expertengruppe sind die Urheber, die Rechte am Datensatz liegen bei der Sektion Notfalldokumentation der DIVI.
 
 In ART-DECOR ist der Datensatz im Projekt **DIVI-Notfalleinsatzprotokoll und MIND** (Präfix notap-) als **DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1** (2.16.840.1.113883.2.6.60.9.1.3) modelliert. Jedes Datenelement führt den Feldnamen aus der Spezifikation und die Zugehörigkeit zu den beiden Sichten: DM für beide, D nur für das DIVI-Notfalleinsatzprotokoll, M nur für den MIND. Weitere Angaben der Spezifikation halten fest, ob ein Feld Pflichtfeld ist, ob es einfach oder mehrfach vorkommt und welchen technischen Default der MIND-Export vorsieht. Die Lesesichten zeigen diese Angaben in der Karte jedes Elements.
 
@@ -62,7 +64,7 @@ Das ART-DECOR-Szenario **DIVI-Notfalleinsatzprotokoll und MIND** (2.16.840.1.113
 Die Transaktion **Erfassung Notfalleinsatzprotokoll** (2.16.840.1.113883.2.6.60.9.4.13) beschreibt die Erfassung aller 262 Datenelemente im Primärsystem des Einsatzteams. Sie ist die Grundlage für das Notfalleinsatzprotokoll und für die Übergabe an die weiterbehandelnde Einrichtung.
 
 * Akteure: Notärztin oder Notarzt, Rettungsfachpersonal
-* Kardinalitäten: Pflichtfelder laut Spezifikation haben die Mindestkardinalität 1, Mehrfachfelder die Höchstkardinalität *. Daraus ergeben sich 77 erforderliche und 185 optionale Elemente, 63 Elemente sind wiederholbar.
+* Kardinalitäten: Pflichtfelder laut Spezifikation haben die Mindestkardinalität 1, Mehrfachfelder die Höchstkardinalität *. Daraus ergeben sich 77 erforderliche und 185 optionale Elemente, 51 Elemente sind wiederholbar. Zwölf Mehrfachfelder der Spezifikation stehen in den drei wiederholbaren Untergruppen und kommen dort je Gruppe höchstens einmal vor.
 * Bedingte Pflichtfelder: Bei 28 Elementen hängt die Pflicht laut Spezifikation von anderen Angaben ab, zum Beispiel vom Protokolltyp oder von der Einsatzart. Diese Elemente sind in der Transaktion optional, die Bedingung steht im Kommentar des Elements.
 * Klinisch relevante Elemente: 200 der 262 Elemente sind in der Lesesicht als „klinisch“ markiert und tragen eine Priorität von 1 bis 5. Sie enthalten Angaben, die für die weitere Behandlung relevant sind, zum Beispiel Befunde, Diagnosen, Maßnahmen und Medikation. Diese Elemente werden schrittweise aus der QuestionnaireResponse in FHIR-Ressourcen der AKTIN Akte „Notfalldokumentation“ überführt. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs. In ART-DECOR führen die markierten Elemente die Eigenschaft `clinical` mit der Priorität als Wert, zum Beispiel `priority-1`. Kriterien, Zielressourcen und Planung stehen auf der Seite [Präklinische Notfalldokumentation](prehospital.html).
 * Logisches Modell: [Erfassung Notfalleinsatzprotokoll 7.1](StructureDefinition-aktin-lm-erfassung-notfalleinsatzprotokoll.html)
@@ -76,7 +78,7 @@ Die Transaktion **Erfassung Notfalleinsatzprotokoll** (2.16.840.1.113883.2.6.60.
 Die Transaktion **MIND-Export** (2.16.840.1.113883.2.6.60.9.4.14) beschreibt den pseudonymisierten Export an ein MIND-Register für die externe Qualitätssicherung, für Kennzahlen und für Register. Sie umfasst die 123 Datenelemente mit der Zugehörigkeit DM oder M.
 
 * Akteure: Notärztin oder Notarzt und Rettungsfachpersonal (Sender), MIND-Register (Empfänger)
-* Kardinalitäten: Im Export ist jedes Feld befüllt, leere optionale Felder mit dem technischen Default der Spezifikation. Deshalb haben alle 123 Elemente die Mindestkardinalität 1. 30 Elemente sind wiederholbar.
+* Kardinalitäten: Im Export ist jedes Feld befüllt, leere optionale Felder mit dem technischen Default der Spezifikation. Deshalb haben alle 123 Elemente die Mindestkardinalität 1. 28 Elemente sind wiederholbar. Medikamente und Infusionen stehen in den wiederholbaren Untergruppen Einzelne Medikamentengabe und Einzelne Infusionsgabe.
 * Logisches Modell: [MIND-Export 7.1](StructureDefinition-aktin-lm-mind-export.html)
 
 {% include aktin-prae-mindexport-tree.include.html %}

@@ -2259,103 +2259,114 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5175"
-    * code = $aktin-cs-feldnamen#ZugangArt "Art Gefäßzugang"
-    * text = "Art Gefäßzugang"
-    * type = #choice
+    * linkId = "2.16.840.1.113883.2.6.60.9.2.5283"
+    * code = $aktin-cs-feldnamen#GefaesszugangEintrag "Einzelner Gefäßzugang"
+    * text = "Einzelner Gefäßzugang"
+    * type = #group
     * required = false
     * repeats = true
     * readOnly = false
-    * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-zugang-art"
-  * item[+]
-    * extension[0]
-      * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
-      * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5176"
-    * code = $aktin-cs-feldnamen#ZugangArtSonstige "Art Gefäßzugang, sonstige"
-    * text = "Art Gefäßzugang, sonstige"
-    * type = #string
-    * required = false
-    * repeats = true
-    * readOnly = false
-    * maxLength = 50
-  * item[+]
-    * extension[0]
-      * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
-      * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5177"
-    * code = $aktin-cs-feldnamen#ZugangOrt "Ort Gefäßzugang"
-    * text = "Ort Gefäßzugang"
-    * type = #choice
-    * required = false
-    * repeats = true
-    * readOnly = false
-    * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-zugang-ort"
-  * item[+]
-    * extension[0]
-      * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
-      * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5178"
-    * code = $aktin-cs-feldnamen#ZugangOrtSonstige "Ort Gefäßzugang, sonstiger"
-    * text = "Ort Gefäßzugang, sonstiger"
-    * type = #string
-    * required = false
-    * repeats = true
-    * readOnly = false
-    * maxLength = 50
-  * item[+]
-    * extension[0]
-      * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
-      * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5179"
-    * code = $aktin-cs-feldnamen#ZugangSeite "Seite Gefäßzugang"
-    * text = "Seite Gefäßzugang"
-    * type = #choice
-    * required = false
-    * repeats = true
-    * readOnly = false
-    * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-zugang-seite"
-  * item[+]
-    * extension[0]
-      * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
-      * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5180"
-    * code = $aktin-cs-feldnamen#ZugangGroesse "Größe Gefäßzugang"
-    * text = "Größe Gefäßzugang"
-    * type = #choice
-    * required = false
-    * repeats = true
-    * readOnly = false
-    * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-zugang-groesse"
-  * item[+]
-    * extension[0]
-      * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
-      * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5181"
-    * code = $aktin-cs-feldnamen#ZugangGroesseSonstige "Größe Gefäßzugang, sonstige"
-    * text = "Größe Gefäßzugang, sonstige"
-    * type = #string
-    * required = false
-    * repeats = true
-    * readOnly = false
-    * maxLength = 50
-  * item[+]
-    * extension[0]
-      * url = "http://hl7.org/fhir/StructureDefinition/minValue"
-      * valueInteger = 0
-    * extension[+]
-      * url = "http://hl7.org/fhir/StructureDefinition/maxValue"
-      * valueInteger = 99
-    * extension[+]
-      * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
-      * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5182"
-    * code = $aktin-cs-feldnamen#ZugangAnzahl "Anzahl Gefäßzugänge"
-    * text = "Anzahl Gefäßzugänge"
-    * type = #integer
-    * required = false
-    * repeats = true
-    * readOnly = false
+    * item[0]
+      * extension[0]
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.9.2.5175"
+      * code = $aktin-cs-feldnamen#ZugangArt "Art Gefäßzugang"
+      * text = "Art Gefäßzugang"
+      * type = #choice
+      * required = false
+      * repeats = false
+      * readOnly = false
+      * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-zugang-art"
+    * item[+]
+      * extension[0]
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.9.2.5176"
+      * code = $aktin-cs-feldnamen#ZugangArtSonstige "Art Gefäßzugang, sonstige"
+      * text = "Art Gefäßzugang, sonstige"
+      * type = #string
+      * required = false
+      * repeats = false
+      * readOnly = false
+      * maxLength = 50
+    * item[+]
+      * extension[0]
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.9.2.5177"
+      * code = $aktin-cs-feldnamen#ZugangOrt "Ort Gefäßzugang"
+      * text = "Ort Gefäßzugang"
+      * type = #choice
+      * required = false
+      * repeats = false
+      * readOnly = false
+      * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-zugang-ort"
+    * item[+]
+      * extension[0]
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.9.2.5178"
+      * code = $aktin-cs-feldnamen#ZugangOrtSonstige "Ort Gefäßzugang, sonstiger"
+      * text = "Ort Gefäßzugang, sonstiger"
+      * type = #string
+      * required = false
+      * repeats = false
+      * readOnly = false
+      * maxLength = 50
+    * item[+]
+      * extension[0]
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.9.2.5179"
+      * code = $aktin-cs-feldnamen#ZugangSeite "Seite Gefäßzugang"
+      * text = "Seite Gefäßzugang"
+      * type = #choice
+      * required = false
+      * repeats = false
+      * readOnly = false
+      * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-zugang-seite"
+    * item[+]
+      * extension[0]
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.9.2.5180"
+      * code = $aktin-cs-feldnamen#ZugangGroesse "Größe Gefäßzugang"
+      * text = "Größe Gefäßzugang"
+      * type = #choice
+      * required = false
+      * repeats = false
+      * readOnly = false
+      * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-zugang-groesse"
+    * item[+]
+      * extension[0]
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.9.2.5181"
+      * code = $aktin-cs-feldnamen#ZugangGroesseSonstige "Größe Gefäßzugang, sonstige"
+      * text = "Größe Gefäßzugang, sonstige"
+      * type = #string
+      * required = false
+      * repeats = false
+      * readOnly = false
+      * maxLength = 50
+    * item[+]
+      * extension[0]
+        * url = "http://hl7.org/fhir/StructureDefinition/minValue"
+        * valueInteger = 0
+      * extension[+]
+        * url = "http://hl7.org/fhir/StructureDefinition/maxValue"
+        * valueInteger = 99
+      * extension[+]
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.9.2.5182"
+      * code = $aktin-cs-feldnamen#ZugangAnzahl "Anzahl Gefäßzugänge"
+      * text = "Anzahl Gefäßzugänge"
+      * type = #integer
+      * required = false
+      * repeats = false
+      * readOnly = false
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
@@ -2587,50 +2598,72 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5200"
-    * code = $aktin-cs-feldnamen#Medikamentengabe "Medikamente"
-    * text = "Medikamente"
-    * type = #choice
+    * linkId = "2.16.840.1.113883.2.6.60.9.2.5281"
+    * code = $aktin-cs-feldnamen#MedikamentengabeEintrag "Einzelne Medikamentengabe"
+    * text = "Einzelne Medikamentengabe"
+    * type = #group
     * required = true
     * repeats = true
     * readOnly = false
-    * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-medikamente"
+    * item[0]
+      * extension[0]
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.9.2.5200"
+      * code = $aktin-cs-feldnamen#Medikamentengabe "Medikamente"
+      * text = "Medikamente"
+      * type = #choice
+      * required = true
+      * repeats = false
+      * readOnly = false
+      * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-medikamente"
+    * item[+]
+      * extension[0]
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.9.2.5202"
+      * code = $aktin-cs-feldnamen#MedikamentengabeDosis "Dosis"
+      * text = "Dosis"
+      * type = #string
+      * required = false
+      * repeats = false
+      * readOnly = false
+      * maxLength = 20
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5201"
-    * code = $aktin-cs-feldnamen#Infusionsgabe "Infusionen"
-    * text = "Infusionen"
-    * type = #choice
+    * linkId = "2.16.840.1.113883.2.6.60.9.2.5282"
+    * code = $aktin-cs-feldnamen#InfusionsgabeEintrag "Einzelne Infusionsgabe"
+    * text = "Einzelne Infusionsgabe"
+    * type = #group
     * required = true
     * repeats = true
     * readOnly = false
-    * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-infusionen"
-  * item[+]
-    * extension[0]
-      * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
-      * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5202"
-    * code = $aktin-cs-feldnamen#MedikamentengabeDosis "Dosis"
-    * text = "Dosis"
-    * type = #string
-    * required = false
-    * repeats = true
-    * readOnly = false
-    * maxLength = 20
-  * item[+]
-    * extension[0]
-      * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
-      * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5203"
-    * code = $aktin-cs-feldnamen#InfusionsgabeMenge "Infusionsmenge"
-    * text = "Infusionsmenge"
-    * type = #string
-    * required = false
-    * repeats = true
-    * readOnly = false
-    * maxLength = 20
+    * item[0]
+      * extension[0]
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.9.2.5201"
+      * code = $aktin-cs-feldnamen#Infusionsgabe "Infusionen"
+      * text = "Infusionen"
+      * type = #choice
+      * required = true
+      * repeats = false
+      * readOnly = false
+      * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-infusionen"
+    * item[+]
+      * extension[0]
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.9.2.5203"
+      * code = $aktin-cs-feldnamen#InfusionsgabeMenge "Infusionsmenge"
+      * text = "Infusionsmenge"
+      * type = #string
+      * required = false
+      * repeats = false
+      * readOnly = false
+      * maxLength = 20
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"

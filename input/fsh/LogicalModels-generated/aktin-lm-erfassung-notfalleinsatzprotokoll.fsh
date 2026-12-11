@@ -4,7 +4,7 @@ Logical: AKTIN_LM_Erfassung_Notfalleinsatzprotokoll
 Parent:  Element
 Id:      aktin-lm-erfassung-notfalleinsatzprotokoll
 Title:       "Erfassung Notfalleinsatzprotokoll 7.1"
-Description: """Szenario Präklinische Notfalldokumentation (ART-DECOR-Szenario DIVI-Notfalleinsatzprotokoll und MIND, Transaktionsgruppe 2.16.840.1.113883.2.6.60.9.4.12) mit der Transaktion **Erfassung Notfalleinsatzprotokoll** (2.16.840.1.113883.2.6.60.9.4.13) und allen 262 Datenelementen aus dem Datensatz **DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1** (2.16.840.1.113883.2.6.60.9.1.3), Version 7.1.2 (7.1 R2). Die Elementnamen sind die Feldnamen der Spezifikation. Felder mit Sonderwerten im Wertebereich behalten den Datentyp des Messwerts."""
+Description: """Szenario Präklinische Notfalldokumentation (ART-DECOR-Szenario DIVI-Notfalleinsatzprotokoll und MIND, Transaktionsgruppe 2.16.840.1.113883.2.6.60.9.4.12) mit der Transaktion **Erfassung Notfalleinsatzprotokoll** (2.16.840.1.113883.2.6.60.9.4.13) und allen 262 Datenelementen in 18 Gruppen und 3 Untergruppen aus dem Datensatz **DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1** (2.16.840.1.113883.2.6.60.9.1.3), Version 7.1.2 (7.1 R2). Die Elementnamen sind die Feldnamen der Spezifikation. Felder mit Sonderwerten im Wertebereich behalten den Datentyp des Messwerts. Die Untergruppen Einzelne Medikamentengabe, Einzelne Infusionsgabe und Einzelner Gefäßzugang sind eine Ergänzung der Modellierung: Sie halten zusammengehörige Angaben zusammen, die in der Spezifikation getrennte Mehrfachfelder sind."""
 * insert Meta
 * insert Version
 * insert Publisher
@@ -676,31 +676,35 @@ ID: 2.16.840.1.113883.2.6.60.9.2.5173--20260921000000"""
 * RDMassnahmen.CirculationZugang2 0..* CodeableConcept "Vorhandene Zugänge (5174)" """Werteliste der bereits liegenden Zugänge
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5174--20260921000000"""
-* RDMassnahmen.ZugangArt 0..* CodeableConcept "Art Gefäßzugang (5175)" """Werteliste der vom Dokumentierenden bzw. in seiner Verantwortung gelegten Gefäß-Zugänge
+* RDMassnahmen.GefaesszugangEintrag 0..* BackboneElement "Einzelner Gefäßzugang (5283)" """Ein einzelner Gefäßzugang mit Art, Ort, Seite, Größe und Anzahl. Die Gruppe wird je Zugang wiederholt.
+Die Gruppe ist eine Ergänzung der Modellierung. Die Spezifikation führt die Angaben zum Gefäßzugang als getrennte Mehrfachfelder, deren Zuordnung sich nur aus der Reihenfolge der Angaben ergibt.
+
+ID: 2.16.840.1.113883.2.6.60.9.2.5283--20260921000000"""
+* RDMassnahmen.GefaesszugangEintrag.ZugangArt 0..1 CodeableConcept "Art Gefäßzugang (5175)" """Werteliste der vom Dokumentierenden bzw. in seiner Verantwortung gelegten Gefäß-Zugänge
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5175--20260921000000"""
-* RDMassnahmen.ZugangArtSonstige 0..* string "Art Gefäßzugang, sonstige (5176)" """Text, Zeichenlimit 50
+* RDMassnahmen.GefaesszugangEintrag.ZugangArtSonstige 0..1 string "Art Gefäßzugang, sonstige (5176)" """Text, Zeichenlimit 50
 Name eines in der Werteliste nicht aufgeführten, vom Dokumentierenden bzw. in seiner Verantwortung gelegten Gefäß- Zuganges
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5176--20260921000000"""
-* RDMassnahmen.ZugangOrt 0..* CodeableConcept "Ort Gefäßzugang (5177)" """Werteliste der Orte, an denen die vom Dokumentierenden bzw. in seiner Verantwortung gelegten Gefäß-Zugänge in den Patienten eingebracht wurden
+* RDMassnahmen.GefaesszugangEintrag.ZugangOrt 0..1 CodeableConcept "Ort Gefäßzugang (5177)" """Werteliste der Orte, an denen die vom Dokumentierenden bzw. in seiner Verantwortung gelegten Gefäß-Zugänge in den Patienten eingebracht wurden
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5177--20260921000000"""
-* RDMassnahmen.ZugangOrtSonstige 0..* string "Ort Gefäßzugang, sonstiger (5178)" """Text, Zeichenlimit 50
+* RDMassnahmen.GefaesszugangEintrag.ZugangOrtSonstige 0..1 string "Ort Gefäßzugang, sonstiger (5178)" """Text, Zeichenlimit 50
 Name eines Ortes, der in der Liste der Gefäß-Zugangs-Lokalisation nicht aufgeführt wird, an dem vom Dokumentierenden bzw. in seiner Verantwortung ein Gefäß-Zugänge gelegt wurde
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5178--20260921000000"""
-* RDMassnahmen.ZugangSeite 0..* CodeableConcept "Seite Gefäßzugang (5179)" """Körperseite an der der Zugang eingebracht wurde bei unpaariger Zugangsoption (z.B. Kopf) wird 03 gewählt
+* RDMassnahmen.GefaesszugangEintrag.ZugangSeite 0..1 CodeableConcept "Seite Gefäßzugang (5179)" """Körperseite an der der Zugang eingebracht wurde bei unpaariger Zugangsoption (z.B. Kopf) wird 03 gewählt
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5179--20260921000000"""
-* RDMassnahmen.ZugangGroesse 0..* CodeableConcept "Größe Gefäßzugang (5180)" """Größe des dokumentierten Zuganges
+* RDMassnahmen.GefaesszugangEintrag.ZugangGroesse 0..1 CodeableConcept "Größe Gefäßzugang (5180)" """Größe des dokumentierten Zuganges
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5180--20260921000000"""
-* RDMassnahmen.ZugangGroesseSonstige 0..* string "Größe Gefäßzugang, sonstige (5181)" """Text, Zeichenlimit: 50, Einheit: G (Durchmesser)
+* RDMassnahmen.GefaesszugangEintrag.ZugangGroesseSonstige 0..1 string "Größe Gefäßzugang, sonstige (5181)" """Text, Zeichenlimit: 50, Einheit: G (Durchmesser)
 Größe des dokumentierten Zuganges falls in der Liste ZugangGröße nicht aufgeführt
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5181--20260921000000"""
-* RDMassnahmen.ZugangAnzahl 0..* Count "Anzahl Gefäßzugänge (5182)" """Zahl, Format nn
+* RDMassnahmen.GefaesszugangEintrag.ZugangAnzahl 0..1 Count "Anzahl Gefäßzugänge (5182)" """Zahl, Format nn
 Anzahl vom Dokumentierenden gelegte Zugänge insgesamt
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5182--20260921000000"""
@@ -768,21 +772,29 @@ ID: 2.16.840.1.113883.2.6.60.9.2.5198--20260921000000"""
 Pflicht für RD Protokolle, wenn ein Patientenkontakt stattgefunden hat - außer wenn es sich um einen Krankentransport, eine primäre Todesfeststellung (ohne CPR), eine Hilfeleistung oder eine Unterstützung eines anderen Rettungsmittels handelt oder ein physisch anwesender NA primär mitalarmiert oder nachgefordert wurde.
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5199--20260921000000"""
-* MedikamentoeseTherapie.Medikamentengabe 1..* CodeableConcept "Medikamente (5200)" """Medikamentencodes für Art des Medikaments und Applikationsweg
+* MedikamentoeseTherapie.MedikamentengabeEintrag 1..* BackboneElement "Einzelne Medikamentengabe (5281)" """Eine einzelne Medikamentengabe: das Medikament mit Applikationsweg und die zugehörige Dosis. Die Gruppe wird je Medikament wiederholt.
+Die Gruppe ist eine Ergänzung der Modellierung. Die Spezifikation führt Medikamente und Dosis als getrennte Mehrfachfelder, deren Zuordnung sich nur aus der Reihenfolge der Angaben ergibt. Im MIND-Export bleiben die Felder flach.
+
+ID: 2.16.840.1.113883.2.6.60.9.2.5281--20260921000000"""
+* MedikamentoeseTherapie.MedikamentengabeEintrag.Medikamentengabe 1..1 CodeableConcept "Medikamente (5200)" """Medikamentencodes für Art des Medikaments und Applikationsweg
 Nur einsatzrelevante Medikamente dokumentieren.
 Auch eine Vorbehandlung durch Andere soll dokumentiert werden, da diese für verschiedene Indikatoren relevant sein kann (für jede Medikamenten-Gruppe separat dokumentierbar).
 Dauermedikation und Verabreichung durch Andere (Hausarzt, andere Rettungsmittel etc.): nn97xx
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5200--20260921000000"""
-* MedikamentoeseTherapie.Infusionsgabe 1..* CodeableConcept "Infusionen (5201)" """Medikamentencodes für Art der Infusion und Applikationsweg
-Nur einsatzrelevante Medikamente dokumentieren Dauermedikation und Verabreichung durch Andere (Hausarzt, andere Rettungsmittel etc.): nn97xx
-
-ID: 2.16.840.1.113883.2.6.60.9.2.5201--20260921000000"""
-* MedikamentoeseTherapie.MedikamentengabeDosis 0..* string "Dosis (5202)" """Text, Zeichenlimit 20
+* MedikamentoeseTherapie.MedikamentengabeEintrag.MedikamentengabeDosis 0..1 string "Dosis (5202)" """Text, Zeichenlimit 20
 Dosis der Medikamentengabe inklusive Einheit
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5202--20260921000000"""
-* MedikamentoeseTherapie.InfusionsgabeMenge 0..* string "Infusionsmenge (5203)" """Text, Zeichenlimit 20
+* MedikamentoeseTherapie.InfusionsgabeEintrag 1..* BackboneElement "Einzelne Infusionsgabe (5282)" """Eine einzelne Infusionsgabe: die Infusion mit Applikationsweg und die zugehörige Menge. Die Gruppe wird je Infusion wiederholt.
+Die Gruppe ist eine Ergänzung der Modellierung. Die Spezifikation führt Infusionen und Infusionsmenge als getrennte Mehrfachfelder, deren Zuordnung sich nur aus der Reihenfolge der Angaben ergibt. Im MIND-Export bleiben die Felder flach.
+
+ID: 2.16.840.1.113883.2.6.60.9.2.5282--20260921000000"""
+* MedikamentoeseTherapie.InfusionsgabeEintrag.Infusionsgabe 1..1 CodeableConcept "Infusionen (5201)" """Medikamentencodes für Art der Infusion und Applikationsweg
+Nur einsatzrelevante Medikamente dokumentieren Dauermedikation und Verabreichung durch Andere (Hausarzt, andere Rettungsmittel etc.): nn97xx
+
+ID: 2.16.840.1.113883.2.6.60.9.2.5201--20260921000000"""
+* MedikamentoeseTherapie.InfusionsgabeEintrag.InfusionsgabeMenge 0..1 string "Infusionsmenge (5203)" """Text, Zeichenlimit 20
 Menge der Infusionsgabe in ml
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5203--20260921000000"""

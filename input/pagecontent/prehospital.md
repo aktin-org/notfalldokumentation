@@ -4,6 +4,8 @@ Diese Seite beschreibt, woher das DIVI-Notfalleinsatzprotokoll und der Minimale 
 
 Grundlage ist die Spezifikation MIND 7.1 und DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Ergänzend stützt sich die Seite auf die Publikation von Reng und Mitautoren, die die Harmonisierung zur Version 7.0 beschreibt.
 
+{% include img.html img="Praeklinik-Rettungskette.png" caption="Zielbild: Die Einsatzdaten fließen strukturiert durch die Rettungskette und versorgen zugleich Qualitätssicherung und Register" width="80%" %}
+
 #### Zwei Sichten mit unterschiedlicher Zielsetzung
 
 Das DIVI-Notfalleinsatzprotokoll ist ein Formular für die patientenbezogene Primärdokumentation, der MIND eine Datensatzdefinition für die pseudonymisierte, vergleichende Auswertung. Die Spezifikation formuliert diesen Unterschied im Vorwort: Beim MIND steht der standortübergreifende Datenvergleich durch einen einheitlichen, pseudonymisierten Export im Vordergrund, beim DIVI-Notfalleinsatzprotokoll eine vollständige, patientenbezogene, rechtssichere Dokumentation.
@@ -43,11 +45,60 @@ Beide Datensätze werden bisher als XML übertragen. Das DIVI-Protokoll 6.0 nutz
 
 **Kombinierte Codes verbinden mehrere Aussagen.** In der Werteliste der Medikamente steht `1001iv` für die Gabe von Fentanyl auf intravenösem Weg. Wirkstoff und Applikationsweg lassen sich erst nach einer Zerlegung des Codes getrennt auswerten.
 
+{% include img.html img="Praeklinik-Sonderwerte.png" caption="Sonderwerte und kombinierte Codes: Die Bedeutung steckt in der Zahl" width="80%" %}
+
 Für die Qualitätssicherung und für Register ist diese Form eingeführt, und der MIND-Export bleibt zunächst erhalten. Für die Weitergabe an die weiterbehandelnde Einrichtung ist sie nicht geeignet, weil dort klinische Systeme die Angaben ohne Kenntnis der Sonderregeln verarbeiten müssen.
+
+<a name="korrektur"></a>
+#### Korrektur der Modellierung im originalen DIVI/MIND-Datensatz
+
+Dieser Leitfaden übernimmt den Datensatz der Spezifikation an drei Stellen nicht unverändert. Dort ist die Modellierung der Spezifikation fachlich falsch, und der Fehler betrifft die Patientensicherheit.
+{:.alert .alert-danger}
+
+**Der Fehler: parallele Listen ohne Zusammenhang.** Die Spezifikation führt zusammengehörige Angaben als getrennte, mehrfach belegbare Felder. Für die Medikation gibt es das Mehrfachfeld „Medikamente“ und daneben das Mehrfachfeld „Dosis“. Welche Dosis zu welchem Medikament gehört, steht nirgends. Der Zusammenhang ergibt sich allein aus der Reihenfolge, in der die Werte in beiden Listen stehen.
+
+Ein Beispiel: Im Einsatz werden Fentanyl, Midazolam und Adrenalin gegeben, dokumentiert sind die Dosen 0,1 mg und 5 mg.
+
+| Feld „Medikamente“ | Feld „Dosis“ |
+|---|---|
+| Fentanyl i.v. | 0,1 mg |
+| Midazolam i.v. | 5 mg |
+| Adrenalin i.v. | |
+{:.grid}
+
+Aus den Daten selbst ist nicht zu erkennen, zu welchem der drei Medikamente die beiden Dosen gehören. Fehlt eine Dosis, rücken die folgenden auf. Sortiert ein System eine der beiden Listen, filtert es Einträge oder überträgt es die Felder getrennt, dann steht eine Dosis beim falschen Medikament, ohne dass ein Empfänger das bemerken kann. Die weiterbehandelnde Einrichtung kann so eine falsche Dosis für ein Medikament übernehmen. Das ist ein Medikationsfehler, der in der Datenstruktur angelegt ist. Für eine Auswertung im Register mag diese Form genügen. Für die Übergabe an die weiterbehandelnde Einrichtung ist sie ungeeignet.
+
+**Betroffene Stellen.** Dasselbe Muster findet sich an drei Stellen des Datensatzes.
+
+| Stelle | Felder der Spezifikation | Folge |
+|---|---|---|
+| Medikamente | Medikamente (5200), Dosis (5202) | Dosis ist keinem Medikament zugeordnet |
+| Infusionen | Infusionen (5201), Infusionsmenge (5203) | Menge ist keiner Infusion zugeordnet |
+| Gefäßzugang | Art (5175), Ort (5177), Seite (5179), Größe (5180), Anzahl (5182) und drei Freitextfelder (5176, 5178, 5181) | Bei mehreren Zugängen ist nicht erkennbar, welche Größe an welchem Ort und auf welcher Seite liegt |
+{:.grid}
+
+**Der Grundsatz dahinter.** Zusammengehörige Angaben bilden eine Gruppe, und die Wiederholung gehört an die Gruppe, nicht an das einzelne Feld. Gruppierung und Kardinalität zählen zu den sechs Grundkonzepten der klinischen Informationsmodellierung, die Scott und Heitmann als Schwellenkonzepte beschreiben: Datendefinitionen, Beispiele und Belege, Gruppierung, Datentypen, Wertelisten und Kardinalität. Wer an einem Datensatz mitarbeitet, muss diese Konzepte verstanden haben, damit ein Modell entsteht, das einen sicheren und verlässlichen Informationsaustausch trägt. Ein flaches Formular mit nebeneinanderstehenden Mehrfachfeldern erfüllt das nicht.
+
+**Die Korrektur.** Im ART-DECOR-Datensatz sind drei wiederholbare Gruppen ergänzt. Sie fassen die Felder zusammen, die zusammengehören. Die Wiederholung liegt an der Gruppe, die Felder darin kommen je Gruppe höchstens einmal vor.
+
+| Neue Gruppe | Nummer | Kardinalität | Enthält |
+|---|---|---|---|
+| Einzelne Medikamentengabe | 5281 | 1..* | Medikamente (5200) 1..1, Dosis (5202) 0..1 |
+| Einzelne Infusionsgabe | 5282 | 1..* | Infusionen (5201) 1..1, Infusionsmenge (5203) 0..1 |
+| Einzelner Gefäßzugang | 5283 | 0..* | Art, Ort, Seite, Größe, Anzahl und die drei Freitextfelder (5175 bis 5182), je 0..1 |
+{:.grid}
+
+Die Felder selbst bleiben unverändert: Nummern, Feldnamen, Wertelisten und Beschreibungen entsprechen der Spezifikation. Geändert ist allein die Struktur. Die Gruppen stehen in den Transaktionen [Erfassung Notfalleinsatzprotokoll](scenarios.html#notfalleinsatz) und [MIND-Export](scenarios.html#mind-export), im Questionnaire und in den logischen Modellen. Der MIND-Export als XML kann die flachen Felder weiter liefern, indem er die Gruppen in ihrer Reihenfolge auflöst. Der umgekehrte Weg ist nicht verlässlich möglich.
+
+Erst mit dieser Korrektur lässt sich eine Medikamentengabe als eigene Ressource mit Wirkstoff, Applikationsweg und Dosis in die AKTIN Akte überführen, wie es der Abschnitt [Transformation mit der FHIR Mapping Language](technicalbackground.html#fml) zeigt.
+
+**Weitere Kandidaten.** Zwei mildere Formen desselben Musters sind noch nicht korrigiert. Freitextfelder wie „Sonstige Diagnose“ oder „Sonstige neurologische Auffälligkeiten“ hängen an einem Code „Sonstige“ in einem anderen Mehrfachfeld. Bei den beteiligten Rettungsmitteln und den Funkrufnamen der Fahrzeuge ist der Zusammenhang zu prüfen. Die Korrekturen sind als Vorschlag für die nächste Fassung der Spezifikation gedacht.
 
 #### Vorhaben: von der Erfassung in die AKTIN Akte
 
 Die klinisch relevanten Angaben des Notfalleinsatzprotokolls werden schrittweise in FHIR-Ressourcen der AKTIN Akte „Notfalldokumentation“ überführt. Damit stehen sie der Notaufnahme in derselben Form zur Verfügung wie die dort erhobenen Daten.
+
+{% include img.html img="Praeklinik-Erfassung-drei-Empfaenger.png" caption="Eine Erfassung beliefert drei Empfänger: externe Qualitätssicherung, Krankenhaus und AKTIN-Register" width="80%" %}
 
 Der Weg hat vier Schritte:
 
@@ -56,7 +107,11 @@ Der Weg hat vier Schritte:
 3. **Übersetzung.** ConceptMaps übersetzen die Codes der Spezifikation in Standardterminologien wie SNOMED CT.
 4. **Auflösung der Sonderwerte.** Das FML-Mapping fängt die Sonderwerte auf und ersetzt sie durch die dafür vorgesehenen Elemente. Aus „nicht gemessen“ wird eine Observation ohne Wert mit `dataAbsentReason`, aus einem Grenzwert wie „größer 10 Sekunden“ ein Wert mit Komparator.
 
-Am Beispiel der Medikation: Die Antwort `1001iv` im Feld Medikamente wird zu einer MedicationAdministration. Die ConceptMap [Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.html) liefert für `medicationCodeableConcept` den SNOMED-CT-Begriff 373492002 Fentanyl und den ATC-Code N02AB03. Die ConceptMap [Applikationsweg](ConceptMap-aktin-cm-medikamente-applikationsweg.html) liefert für `dosage.route` den SNOMED-CT-Begriff 47625008 Intravenous route. Die Dosis aus dem Freitextfeld geht nach `dosage.text`.
+Am Beispiel der Medikation: Die Antwort `1001iv` im Feld Medikamente wird zu einer MedicationAdministration. Die ConceptMap [Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.html) liefert für `medicationCodeableConcept` den SNOMED-CT-Begriff 373492002 Fentanyl, die ConceptMap [ATC](ConceptMap-aktin-cm-medikamente-atc.html) den ATC-Code N02AB03. Die ConceptMap [Applikationsweg](ConceptMap-aktin-cm-medikamente-applikationsweg.html) liefert für `dosage.route` den SNOMED-CT-Begriff 47625008 Intravenous route. Die Dosis aus dem Freitextfeld geht nach `dosage.text`.
+
+{% include img.html img="Praeklinik-ConceptMap-Medikation.png" caption="Aus einem Code der Spezifikation werden über ConceptMaps Wirkstoff und Applikationsweg einer MedicationAdministration" width="80%" %}
+
+Das zugehörige FML-Skript und das Verfahren beschreibt der Abschnitt [Transformation mit der FHIR Mapping Language](technicalbackground.html#fml).
 
 Die Codes mit der Endung `xx` („vorbehandelt mit …, sämtliche Applikationsformen“) bezeichnen eine Vorbehandlung und keine Gabe im Einsatz. Sie haben keinen Applikationsweg und sind eher als MedicationStatement abzubilden.
 
@@ -77,215 +132,244 @@ Die Umsetzung erfolgt in fünf Stufen. In ART-DECOR führt jedes klinisch releva
 
 Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressource, das Zielprofil in der AKTIN Akte, die Priorität und Bemerkungen zur Umsetzung. „neu“ bedeutet, dass ein Zielprofil noch zu erstellen ist. Die Zuordnung ist ein Planungsstand und wird mit der Umsetzung fortgeschrieben.
 
-| Nr. | Element/Feldname (Code) | Gruppe | FHIR-Ressource (Plan) | Zielprofil AKTIN Akte | Priorität | Bemerkungen |
-|---|---|---|---|---|---|---|
-| 5029 | Kollaps beobachtet<br/>`KollapsBeobachtet` | Rettungstechnische Daten | Observation | neu | 2 |  |
-| 5039 | Symptombeginn länger als 24 h<br/>`SymptombeginnVor24h` | Zeiten Einsatzablauf | Condition.onset[x] (Zusatzangabe) | neu | 1 |  |
-| 5040 | Zeitpunkt Symptombeginn<br/>`Symptombeginn` | Zeiten Einsatzablauf | Condition.onset[x] | neu | 1 |  |
-| 5041 | Symptombeginn gesichert oder geschätzt<br/>`SymptombeginnGesichert` | Zeiten Einsatzablauf | Condition.onset[x] (Zusatzangabe) | neu | 1 |  |
-| 5052 | Alter<br/>`Alter` | Patientendaten | Patient.birthDate oder Observation (Alter) | aktin-pr-patient | 1 |  |
-| 5053 | Alter gesichert oder geschätzt<br/>`ValiditaetAlter` | Patientendaten | Patient.birthDate (Zusatzangabe) | aktin-pr-patient | 3 |  |
-| 5054 | Geschlecht<br/>`Geschlecht` | Patientendaten | Patient.gender | aktin-pr-patient | 1 |  |
-| 5055 | Nachname<br/>`PatName` | Patientendaten | Patient.name | aktin-pr-patient | 1 |  |
-| 5056 | Pseudonym verwendet<br/>`PatPseudonym` | Patientendaten | Patient.name (Zusatzangabe) | aktin-pr-patient | 3 |  |
-| 5057 | Vorname<br/>`PatVorname` | Patientendaten | Patient.name | aktin-pr-patient | 1 |  |
-| 5058 | Geburtsdatum<br/>`PatGebDat` | Patientendaten | Patient.birthDate | aktin-pr-patient | 1 |  |
-| 5059 | Geburtsdatum geschätzt<br/>`GebDatGeschaetzt` | Patientendaten | Patient.birthDate (Zusatzangabe) | aktin-pr-patient | 3 |  |
-| 5060 | Wohnadresse Straße<br/>`Strasse` | Patientendaten | Patient.address | aktin-pr-patient | 2 |  |
-| 5061 | Wohnadresse Postleitzahl<br/>`Plz` | Patientendaten | Patient.address | aktin-pr-patient | 2 |  |
-| 5062 | Wohnadresse Ort<br/>`Ort` | Patientendaten | Patient.address | aktin-pr-patient | 2 |  |
-| 5063 | Krankenkasse<br/>`Kasse` | Patientendaten | Coverage | aktin-pr-kostentrager | 2 |  |
-| 5064 | Kassennummer<br/>`KasseNr` | Patientendaten | Coverage | aktin-pr-kostentrager | 2 |  |
-| 5065 | Versichertennummer<br/>`VersNr` | Patientendaten | Coverage | aktin-pr-kostentrager | 2 |  |
-| 5066 | Notfallgeschehen und Anamnese<br/>`Notfallgeschehen` | Patientendaten | Composition.section (Narrativ) | neu | 2 |  |
-| 5067 | BMI unter 40<br/>`BMIunter40` | Patientendaten | Observation | neu | 4 |  |
-| 5068 | Versorgungssituation vor dem Notfall<br/>`Versorgungssituation` | Patientendaten | Observation | neu | 3 |  |
-| 5069 | Antikoagulation vor dem Notfall<br/>`AntikoagulanzienVorEreignis` | Patientendaten | MedicationStatement oder Observation | neu | 2 |  |
-| 5070 | Ersthelfermaßnahmen<br/>`Ersthelfermassnahmen` | Patientendaten | Procedure | neu | 3 |  |
-| 5071 | Dialysepflicht<br/>`Dialysepflichtigkeit` | Patientendaten | Condition oder Observation | neu | 3 |  |
-| 5072 | Bekannte Infektiosität<br/>`Infektiositaet` | Patientendaten | Flag oder Condition | neu | 2 |  |
-| 5073 | Vitale Probleme (cABCDE)<br/>`VitalProblem` | Patientendaten | Observation | neu | 2 |  |
-| 5075 | Bewusstseinslage<br/>`Bewusstsein1` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5076 | GCS<br/>`GlasgowComaScale1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5077 | Neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeiten1` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5078 | Blutdruck systolisch<br/>`SystolischerBlutdruck1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-blutdruck | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5079 | EKG-Befund<br/>`EKGBefund1` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5080 | Herzfrequenz<br/>`Herzfrequenz1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-herzfrequenz | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5081 | Atemfrequenz<br/>`Atemfrequenz1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-atemfrequenz | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5082 | Sauerstoffsättigung (SpO₂)<br/>`Sauerstoffsaettigung1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5083 | Rekapillarisierungszeit<br/>`Rekapillarisierungszeit` | Erste Messwerte und Befunde | Observation | neu | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5084 | Schmerz (NRS)<br/>`Schmerzempfinden1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-schmerz | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5085 | Schmerz tolerabel<br/>`Schmerzerleben` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5086 | Blutzucker<br/>`Blutzuckerwert1` | Erste Messwerte und Befunde | Observation | neu | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5087 | Einheit Blutzucker<br/>`BlutzuckerEinheit` | Erste Messwerte und Befunde | Observation.valueQuantity (Einheit) | neu | 1 |  |
-| 5088 | Körpertemperatur<br/>`Temperatur` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-korperkerntemperatur | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5089 | Atmung (klinisch)<br/>`Atmung1` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5090 | Hautbefund<br/>`Hautbefunde` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5091 | Psychischer Zustand<br/>`Psyche1` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5092 | Pupillenweite<br/>`Pupillenweite1` | Erste Messwerte und Befunde | Observation | aktin-pr-pupillenweite | 1 |  |
-| 5093 | Lichtreaktion<br/>`Lichtreaktion1` | Erste Messwerte und Befunde | Observation | aktin-pr-pupillenreaktion | 1 |  |
-| 5094 | etCO₂ unter Beatmung<br/>`EtCO2Wert1` | Erste Messwerte und Befunde | Observation | neu | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5095 | Zeitpunkt Erstbefund<br/>`ZeitErsteWerte` | Erste Messwerte und Befunde | Observation.effective[x] | neu | 1 |  |
-| 5096 | GCS Augenöffnen<br/>`GCSAugenOeffnen1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 |  |
-| 5097 | GCS verbale Reaktion<br/>`GCSVerbaleReaktion1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 |  |
-| 5098 | GCS Motorik Arm rechts<br/>`GCSMotorischArmRechts1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 |  |
-| 5099 | GCS Motorik Arm links<br/>`GCSMotorischArmLinks1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 |  |
-| 5100 | GCS Motorik Bein rechts<br/>`GCSMotorischBeinRechts1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 |  |
-| 5101 | GCS Motorik Bein links<br/>`GCSMotorischBeinLinks1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 |  |
-| 5102 | Sonstige neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeitenSonstige1` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5103 | Kraft Arm rechts<br/>`ExtremitaetenbewegungArmRechts1` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5104 | Kraft Arm links<br/>`ExtremitaetenbewegungArmLinks1` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5105 | Kraft Bein rechts<br/>`ExtremitaetenbewegungBeinRechts1` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5106 | Kraft Bein links<br/>`ExtremitaetenbewegungBeinLinks1` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5107 | Pupillenweite rechts<br/>`PupillenweiteRechts1` | Erste Messwerte und Befunde | Observation | aktin-pr-pupillenweite | 1 |  |
-| 5108 | Pupillenweite links<br/>`PupillenweiteLinks1` | Erste Messwerte und Befunde | Observation | aktin-pr-pupillenweite | 1 |  |
-| 5109 | Lichtreaktion rechts<br/>`LichtreaktionRechts1` | Erste Messwerte und Befunde | Observation | aktin-pr-pupillenreaktion | 1 |  |
-| 5110 | Lichtreaktion links<br/>`LichtreaktionLinks1` | Erste Messwerte und Befunde | Observation | aktin-pr-pupillenreaktion | 1 |  |
-| 5111 | Blutdruck diastolisch<br/>`DiastolischerBlutdruck1` | Erste Messwerte und Befunde | Observation | aktin-pr-vitalsigns-blutdruck | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5112 | SpO₂ bei Raumluft gemessen<br/>`SauerstoffsaettigungRaumluft1` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5113 | Herzaktion rhythmisch<br/>`HerzfrequenzRhythmisch1` | Erste Messwerte und Befunde | Observation | neu | 1 |  |
-| 5114 | qSOFA-Score<br/>`qSOFA` | Erste Messwerte und Befunde | Observation | neu | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5115 | NEWS2-Score<br/>`NEWS2Score` | Erste Messwerte und Befunde | Observation | neu | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5117 | Beatmung bei Verlegung<br/>`VBeatmung` | Erstbefunde Verlegung | Observation | neu | 5 |  |
-| 5118 | Differenzierte Beatmung (FiO₂ > 0,4)<br/>`VBeatmungDetail` | Erstbefunde Verlegung | Observation | neu | 5 |  |
-| 5119 | Katecholaminpflichtig<br/>`KatecholaminPflicht` | Erstbefunde Verlegung | Observation | neu | 5 |  |
-| 5120 | Mehr als ein Katecholamin<br/>`KatecholaminTherapie` | Erstbefunde Verlegung | Observation | neu | 5 |  |
-| 5121 | Laufende Sedierung oder Narkose<br/>`FortlaufendSedierung` | Erstbefunde Verlegung | Observation | neu | 5 |  |
-| 5122 | Vigilanzminderung (GCS < 9)<br/>`VigilanzMinderung` | Erstbefunde Verlegung | Observation | neu | 5 |  |
-| 5123 | Invasive Blutdruckmessung<br/>`InvasivBlutdruck` | Erstbefunde Verlegung | Observation | neu | 5 |  |
-| 5124 | Spezielle Devices<br/>`SpezDevices` | Erstbefunde Verlegung | Observation | neu | 5 |  |
-| 5125 | Anzahl Perfusoren<br/>`AnzahlPerfusor` | Erstbefunde Verlegung | Observation | neu | 5 |  |
-| 5131 | Verdachtsdiagnosen<br/>`Diagnose` | Diagnosen | Condition | neu, auf Basis ISiKDiagnose (vgl. aktin-pr-abschlussdiagnose) | 1 |  |
-| 5132 | Sonstige Diagnose ZNS<br/>`DiagnoseSonstige_ZNS` | Diagnosen | Condition | neu | 4 |  |
-| 5133 | Sonstige Diagnose Herz-Kreislauf<br/>`DiagnoseSonstige_HerzKreislauf` | Diagnosen | Condition | neu | 4 |  |
-| 5134 | Sonstige Diagnose Atmung<br/>`DiagnoseSonstige_Atmung` | Diagnosen | Condition | neu | 4 |  |
-| 5135 | Sonstige Diagnose Abdomen<br/>`DiagnoseSonstige_Abdomen` | Diagnosen | Condition | neu | 4 |  |
-| 5136 | Sonstige Diagnose Psychiatrie<br/>`DiagnoseSonstige_Psychiatrie` | Diagnosen | Condition | neu | 4 |  |
-| 5137 | Sonstige Diagnose Stoffwechsel<br/>`DiagnoseSonstige_Stoffwechsel` | Diagnosen | Condition | neu | 4 |  |
-| 5138 | Sonstige Diagnose Pädiatrie<br/>`DiagnoseSonstige_Paediatrie` | Diagnosen | Condition | neu | 4 |  |
-| 5139 | Sonstige Diagnose Gynäkologie<br/>`DiagnoseSonstige_Gynaekologie` | Diagnosen | Condition | neu | 4 |  |
-| 5140 | Sonstige Diagnose, übrige<br/>`DiagnoseSonstige_Sonstige` | Diagnosen | Condition | neu | 4 |  |
-| 5141 | Heimbeatmung<br/>`Heimbeatmung` | Diagnosen | DeviceUseStatement oder Observation | neu | 3 |  |
-| 5142 | Heimsauerstoff<br/>`Heimsauerstoff` | Diagnosen | DeviceUseStatement oder Observation | neu | 3 |  |
-| 5143 | Erstdiagnosen (Freitext)<br/>`Erstdiagnosen` | Diagnosen | Condition | neu | 2 |  |
-| 5145 | Verletzungsmuster<br/>`Verletzungsmuster` | Verletzungen im Detail | Condition | neu | 2 |  |
-| 5146 | Unfallursache<br/>`Unfallursache` | Verletzungen im Detail | Observation | aktin-pr-unfallursache | 2 |  |
-| 5147 | Unfallmechanismus<br/>`Unfallmechanismus` | Verletzungen im Detail | Observation | neu | 2 |  |
-| 5148 | Unfallhergang<br/>`Unfallhergang` | Verletzungen im Detail | Observation | neu | 2 |  |
-| 5149 | Helm getragen<br/>`HelmPat` | Verletzungen im Detail | Observation | neu | 3 |  |
-| 5150 | Penetrierende Verletzung<br/>`Penetrierend` | Verletzungen im Detail | Observation | neu | 3 |  |
-| 5151 | Instabile Verletzung<br/>`Instabil` | Verletzungen im Detail | Observation | neu | 3 |  |
-| 5152 | Sensomotorisches Defizit<br/>`SensomotorDefizit` | Verletzungen im Detail | Observation | neu | 3 |  |
-| 5153 | Amputation<br/>`Amputation` | Verletzungen im Detail | Observation | neu | 3 |  |
-| 5154 | Unfallart (Zusatz)<br/>`Unfallhergang2` | Verletzungen im Detail | Observation | neu | 3 |  |
-| 5155 | Sonstige Verletzung<br/>`VerletzungenSonstige` | Verletzungen im Detail | Condition | neu | 4 |  |
-| 5156 | Sonstige Gewalteinwirkung<br/>`GewaltSonstige` | Verletzungen im Detail | Observation | neu | 4 |  |
-| 5158 | NACA-Score<br/>`NACAScore` | Scores | Observation | neu | 2 |  |
-| 5161 | Atemwegsmaßnahmen<br/>`Airway` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
-| 5162 | Atemunterstützung und Beatmung<br/>`Atemunterst` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
-| 5163 | Gefäßzugang<br/>`CirculationZugang` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
-| 5164 | Spezielle Maßnahmen<br/>`SpezMassn` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
-| 5165 | 12-Kanal-EKG<br/>`EKG12Kanal` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
-| 5166 | Medizintechnik<br/>`Medizintechnik` | Rettungsdienstliche Maßnahmen | DeviceUseStatement oder Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5167 | Lagerung und Rettungstechnik<br/>`LagTrans` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
-| 5168 | Eigenverantwortliche heilkundliche Maßnahmen<br/>`DurchfHeilkundlMassn` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5170 | Atemwegsmaßnahmen (Detail)<br/>`Airway2` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5171 | Tubusgröße<br/>`EndotrachealGroesse` | Rettungsdienstliche Maßnahmen | Procedure (Device) | neu, auf Basis ISiKProzedur | 3 |  |
-| 5172 | Sauerstoff (l/min)<br/>`SauerstoffgabeLiterMin` | Rettungsdienstliche Maßnahmen | MedicationAdministration oder Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5173 | Anzahl Intubationsversuche<br/>`IntubationVersuchAnzahl` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5174 | Vorhandene Zugänge<br/>`CirculationZugang2` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5175 | Art Gefäßzugang<br/>`ZugangArt` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5176 | Art Gefäßzugang, sonstige<br/>`ZugangArtSonstige` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
-| 5177 | Ort Gefäßzugang<br/>`ZugangOrt` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5178 | Ort Gefäßzugang, sonstiger<br/>`ZugangOrtSonstige` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
-| 5179 | Seite Gefäßzugang<br/>`ZugangSeite` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5180 | Größe Gefäßzugang<br/>`ZugangGroesse` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5181 | Größe Gefäßzugang, sonstige<br/>`ZugangGroesseSonstige` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
-| 5182 | Anzahl Gefäßzugänge<br/>`ZugangAnzahl` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5183 | Zugang erschwert<br/>`ZugangErschwert` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5184 | Beatmungsform<br/>`Beatmung` | Rettungsdienstliche Maßnahmen | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5185 | FiO₂ maximal<br/>`BeatmungFiO2` | Rettungsdienstliche Maßnahmen | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5186 | Beatmungsfrequenz maximal<br/>`BeatmungAF` | Rettungsdienstliche Maßnahmen | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5187 | Atemminutenvolumen maximal<br/>`BeatmungAMV` | Rettungsdienstliche Maßnahmen | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5188 | PEEP maximal<br/>`BeatmungPEEP` | Rettungsdienstliche Maßnahmen | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5189 | Spitzendruck maximal<br/>`BeatmungPmax` | Rettungsdienstliche Maßnahmen | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5190 | Art des Defibrillators<br/>`DefiArtGeraet` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5191 | Zeitpunkt erster Schock<br/>`DefiSchockZ1` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5192 | Anzahl Schocks<br/>`DefiSchockAnzahl` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5193 | Energie maximal<br/>`DefiSchockEnergie` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5194 | Weitere Maßnahmen<br/>`MassnahmenWeitere` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5195 | Lagerung, sonstige<br/>`MassnahmenLagerungSonstige` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
-| 5196 | Anzahl Spritzenpumpen<br/>`MassnahmenSpritzenpumpenAnzahl` | Rettungsdienstliche Maßnahmen | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5197 | Sonstige Maßnahmen<br/>`MassnahmenSonstige` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
-| 5198 | Heilkundliche Maßnahmen (Freitext)<br/>`DurchfHeilkundlMassnText` | Rettungsdienstliche Maßnahmen | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
-| 5200 | Medikamente<br/>`Medikamentengabe` | Medikamentöse Therapie | MedicationAdministration | neu, auf Basis ISiKMedikationsVerabreichung | 1 | Codes mit der Endung xx („vorbehandelt mit …“) bezeichnen eine Vorbehandlung und keine Gabe im Einsatz: MedicationStatement statt MedicationAdministration, ohne Applikationsweg. |
-| 5201 | Infusionen<br/>`Infusionsgabe` | Medikamentöse Therapie | MedicationAdministration | neu, auf Basis ISiKMedikationsVerabreichung | 1 | Die Codes 3097xx und 3197xx („vorbehandelt mit …“) bezeichnen eine Vorbehandlung: MedicationStatement, ohne Applikationsweg. „Sonstige Infusion“ (3198) ist in der ConceptMap einer Darreichungsform zugeordnet und keinem Wirkstoff, die Zuordnung ist zu prüfen. |
-| 5202 | Dosis<br/>`MedikamentengabeDosis` | Medikamentöse Therapie | MedicationAdministration | neu, auf Basis ISiKMedikationsVerabreichung | 1 |  |
-| 5203 | Infusionsmenge<br/>`InfusionsgabeMenge` | Medikamentöse Therapie | MedicationAdministration | neu, auf Basis ISiKMedikationsVerabreichung | 1 |  |
-| 5204 | Lysetherapie<br/>`Lysetherapie` | Medikamentöse Therapie | MedicationAdministration oder Procedure | neu | 2 |  |
-| 5205 | Beginn Lysetherapie<br/>`LysetherapieBeginn` | Medikamentöse Therapie | MedicationAdministration oder Procedure | neu | 2 |  |
-| 5207 | Bewusstseinslage<br/>`Bewusstsein2` | Abschlussbefunde bei Transport | Observation | neu | 2 |  |
-| 5208 | GCS<br/>`GlasgowComaScale2` | Abschlussbefunde bei Transport | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5209 | Neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeiten2` | Abschlussbefunde bei Transport | Observation | neu | 2 |  |
-| 5210 | Blutdruck systolisch<br/>`SystolischerBlutdruck2` | Abschlussbefunde bei Transport | Observation | aktin-pr-vitalsigns-blutdruck | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5211 | EKG-Befund<br/>`EKGBefund2` | Abschlussbefunde bei Transport | Observation | neu | 2 |  |
-| 5212 | Herzfrequenz<br/>`Herzfrequenz2` | Abschlussbefunde bei Transport | Observation | aktin-pr-vitalsigns-herzfrequenz | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5213 | Atemfrequenz<br/>`Atemfrequenz2` | Abschlussbefunde bei Transport | Observation | aktin-pr-vitalsigns-atemfrequenz | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5214 | Sauerstoffsättigung (SpO₂)<br/>`Sauerstoffsaettigung2` | Abschlussbefunde bei Transport | Observation | aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5215 | Schmerz (NRS)<br/>`Schmerzempfinden2` | Abschlussbefunde bei Transport | Observation | aktin-pr-vitalsigns-schmerz | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5216 | Atmung (klinisch)<br/>`Atmung2` | Abschlussbefunde bei Transport | Observation | neu | 2 |  |
-| 5217 | Psychischer Zustand<br/>`Psyche2` | Abschlussbefunde bei Transport | Observation | neu | 2 |  |
-| 5218 | Pupillenweite<br/>`Pupillenweite2` | Abschlussbefunde bei Transport | Observation | aktin-pr-pupillenweite | 2 |  |
-| 5219 | Lichtreaktion<br/>`Lichtreaktion2` | Abschlussbefunde bei Transport | Observation | aktin-pr-pupillenreaktion | 2 |  |
-| 5222 | Zeitpunkt Abschlussbefund<br/>`ZeitWerte2` | Abschlussbefunde bei Transport | Observation.effective[x] | neu | 1 |  |
-| 5223 | Neurologischer Verlauf<br/>`NeurologieVerlauf` | Abschlussbefunde bei Transport | Observation | neu | 3 |  |
-| 5224 | GCS-Summe<br/>`GCSWert2` | Abschlussbefunde bei Transport | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 |  |
-| 5225 | Sonstige neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeitenSonstige2` | Abschlussbefunde bei Transport | Observation | neu | 4 |  |
-| 5226 | Kraft Arm rechts<br/>`ExtremitaetenbewegungArmRechts2` | Abschlussbefunde bei Transport | Observation | neu | 3 |  |
-| 5227 | Kraft Arm links<br/>`ExtremitaetenbewegungArmLinks2` | Abschlussbefunde bei Transport | Observation | neu | 3 |  |
-| 5228 | Kraft Bein rechts<br/>`ExtremitaetenbewegungBeinRechts2` | Abschlussbefunde bei Transport | Observation | neu | 3 |  |
-| 5229 | Kraft Bein links<br/>`ExtremitaetenbewegungBeinLinks2` | Abschlussbefunde bei Transport | Observation | neu | 3 |  |
-| 5230 | Pupillenweite rechts<br/>`PupillenweiteRechts2` | Abschlussbefunde bei Transport | Observation | aktin-pr-pupillenweite | 3 |  |
-| 5231 | Pupillenweite links<br/>`PupillenweiteLinks2` | Abschlussbefunde bei Transport | Observation | aktin-pr-pupillenweite | 3 |  |
-| 5232 | Lichtreaktion rechts<br/>`LichtreaktionRechts2` | Abschlussbefunde bei Transport | Observation | aktin-pr-pupillenreaktion | 3 |  |
-| 5233 | Lichtreaktion links<br/>`LichtreaktionLinks2` | Abschlussbefunde bei Transport | Observation | aktin-pr-pupillenreaktion | 3 |  |
-| 5234 | Blutdruck diastolisch<br/>`DiastolischerBlutdruck2` | Abschlussbefunde bei Transport | Observation | aktin-pr-vitalsigns-blutdruck | 1 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5235 | SpO₂ bei Raumluft gemessen<br/>`SauerstoffsaettigungRaumluft2` | Abschlussbefunde bei Transport | Observation | neu | 3 |  |
-| 5236 | Herzaktion rhythmisch<br/>`HerzfrequenzRhythmisch2` | Abschlussbefunde bei Transport | Observation | neu | 3 |  |
-| 5240 | Bemerkungen<br/>`Bemerkungen` | Abschlussbefunde bei Transport | Composition.section (Narrativ) | neu | 4 |  |
-| 5242 | Blutzucker (letzter Wert)<br/>`Blutzuckerwert2` | Abschlussbefunde bei Transport und ambulanter Versorgung | Observation | neu | 2 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5243 | etCO₂ (letzter Wert)<br/>`EtCO2Wert2` | Abschlussbefunde bei Transport und ambulanter Versorgung | Observation | neu | 2 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5252 | Zustand vor dem Notfall<br/>`PreEmergencyStatus` | Einsatzbesonderheiten | Observation | neu | 3 |  |
-| 5254 | Reanimationssituation<br/>`Reanimationssituation` | Reanimation | Procedure | neu | 2 |  |
-| 5256 | Reanimationstechnik<br/>`Reanimationstechnik` | Reanimation im Detail | Procedure | neu | 3 |  |
-| 5257 | Vermutete Ursache Kreislaufstillstand<br/>`URKRSTST` | Reanimation im Detail | Observation | neu | 2 |  |
-| 5258 | Zusammenhang mit Sport<br/>`SPORT` | Reanimation im Detail | Observation | neu | 4 |  |
-| 5260 | Kollaps beobachtet durch<br/>`ZCKB` | Reanimation im Detail | Procedure.performer oder Observation | neu | 3 |  |
-| 5261 | Herzdruckmassage begonnen durch<br/>`ZCHDM` | Reanimation im Detail | Procedure.performer oder Observation | neu | 3 |  |
-| 5262 | Erste Defibrillation durch<br/>`ZCDEFI` | Reanimation im Detail | Procedure.performer oder Observation | neu | 3 |  |
-| 5263 | Beginn Herzdruckmassage<br/>`ZHDM` | Reanimation im Detail | Procedure.performed[x] | neu | 2 |  |
-| 5264 | Zeitpunkt erste Defibrillation<br/>`ZDEFI1` | Reanimation im Detail | Procedure.performed[x] | neu | 2 |  |
-| 5265 | Zeitpunkt erster ROSC<br/>`ZROSC1` | Reanimation im Detail | Observation | neu | 2 |  |
-| 5266 | ROSC erreicht<br/>`ROSC` | Reanimation im Detail | Observation | neu | 2 |  |
-| 5267 | Zustand bei Klinikaufnahme<br/>`KHAUF` | Reanimation im Detail | Observation | neu | 2 |  |
-| 5268 | Ende der Reanimationsmaßnahmen<br/>`ZTOD` | Reanimation im Detail | Procedure.performed[x] | neu | 2 |  |
-| 5269 | Reanimationsverlauf<br/>`ReanimationJa` | Reanimation im Detail | Observation | neu | 3 |  |
-| 5272 | Grund keine Reanimation<br/>`ReanimationNein` | Reanimation im Detail | Procedure (status not-done, statusReason) | neu | 3 |  |
-| 5273 | Grund keine Reanimation, sonstiger<br/>`ReanimationNeinSonstige` | Reanimation im Detail | Procedure (status not-done, statusReason) | neu | 4 |  |
-| 5274 | Ursache, sonstige<br/>`UrsacheSonstige` | Reanimation im Detail | Observation | neu | 4 |  |
-| 5275 | Kollaps beobachtet durch, sonstige<br/>`KollapsBeobachtetSonstige` | Reanimation im Detail | Procedure.performer oder Observation | neu | 4 |  |
-| 5276 | Herzdruckmassage begonnen durch, sonstige<br/>`BeginnHDMSonstige` | Reanimation im Detail | Procedure.performer oder Observation | neu | 4 |  |
-| 5277 | Erste Defibrillation durch, sonstige<br/>`ErsteDefiSonstige` | Reanimation im Detail | Procedure.performer oder Observation | neu | 4 |  |
-| 5278 | Todesumstände<br/>`TodInfo` | Reanimation im Detail | Observation | neu | 5 |  |
-| 5279 | Todesart<br/>`TodArt` | Reanimation im Detail | Observation | neu | 5 |  |
-| 5280 | Todeszeitpunkt<br/>`TodZeit` | Reanimation im Detail | Patient.deceasedDateTime | neu | 5 |  |
+| Nr. | Element/Feldname (Code) | FHIR-Ressource (Plan) | Zielprofil AKTIN Akte | Priorität | Bemerkungen |
+|---|---|---|---|---|---|
+|  | **Rettungstechnische Daten** |  |  |  |  |
+| 5029 | Kollaps beobachtet<br/>`KollapsBeobachtet` | Observation | neu | 2 |  |
+|  | **Zeiten Einsatzablauf** |  |  |  |  |
+| 5039 | Symptombeginn länger als 24 h<br/>`SymptombeginnVor24h` | Condition.onset[x] (Zusatzangabe) | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 | FHIR-Profil neu erstellt. |
+| 5040 | Zeitpunkt Symptombeginn<br/>`Symptombeginn` | Condition.onset[x] | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 | FHIR-Profil neu erstellt. |
+| 5041 | Symptombeginn gesichert oder geschätzt<br/>`SymptombeginnGesichert` | Condition.onset[x] (Zusatzangabe) | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 | FHIR-Profil neu erstellt. |
+|  | **Patientendaten** |  |  |  |  |
+| 5052 | Alter<br/>`Alter` | Patient.birthDate oder Observation (Alter) | aktin-pr-patient, [aktin-pr-prae-alter](StructureDefinition-aktin-pr-prae-alter.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `424144002` Current chronological age |
+| 5053 | Alter gesichert oder geschätzt<br/>`ValiditaetAlter` | Patient.birthDate (Zusatzangabe) | aktin-pr-patient | 3 |  |
+| 5054 | Geschlecht<br/>`Geschlecht` | Patient.gender | aktin-pr-patient | 1 |  |
+| 5055 | Nachname<br/>`PatName` | Patient.name | aktin-pr-patient | 1 |  |
+| 5056 | Pseudonym verwendet<br/>`PatPseudonym` | Patient.name (Zusatzangabe) | aktin-pr-patient | 3 |  |
+| 5057 | Vorname<br/>`PatVorname` | Patient.name | aktin-pr-patient | 1 |  |
+| 5058 | Geburtsdatum<br/>`PatGebDat` | Patient.birthDate | aktin-pr-patient | 1 |  |
+| 5059 | Geburtsdatum geschätzt<br/>`GebDatGeschaetzt` | Patient.birthDate (Zusatzangabe) | aktin-pr-patient | 3 |  |
+| 5060 | Wohnadresse Straße<br/>`Strasse` | Patient.address | aktin-pr-patient | 2 |  |
+| 5061 | Wohnadresse Postleitzahl<br/>`Plz` | Patient.address | aktin-pr-patient | 2 |  |
+| 5062 | Wohnadresse Ort<br/>`Ort` | Patient.address | aktin-pr-patient | 2 |  |
+| 5063 | Krankenkasse<br/>`Kasse` | Coverage | aktin-pr-kostentrager | 2 |  |
+| 5064 | Kassennummer<br/>`KasseNr` | Coverage | aktin-pr-kostentrager | 2 |  |
+| 5065 | Versichertennummer<br/>`VersNr` | Coverage | aktin-pr-kostentrager | 2 |  |
+| 5066 | Notfallgeschehen und Anamnese<br/>`Notfallgeschehen` | Composition.section (Narrativ) | neu | 2 |  |
+| 5067 | BMI unter 40<br/>`BMIunter40` | Observation | neu | 4 |  |
+| 5068 | Versorgungssituation vor dem Notfall<br/>`Versorgungssituation` | Observation | neu | 3 |  |
+| 5069 | Antikoagulation vor dem Notfall<br/>`AntikoagulanzienVorEreignis` | MedicationStatement oder Observation | neu | 2 |  |
+| 5070 | Ersthelfermaßnahmen<br/>`Ersthelfermassnahmen` | Procedure | neu | 3 |  |
+| 5071 | Dialysepflicht<br/>`Dialysepflichtigkeit` | Condition oder Observation | neu | 3 |  |
+| 5072 | Bekannte Infektiosität<br/>`Infektiositaet` | Flag oder Condition | neu | 2 |  |
+| 5073 | Vitale Probleme (cABCDE)<br/>`VitalProblem` | Observation | neu | 2 |  |
+|  | **Erste Messwerte und Befunde** |  |  |  |  |
+| 5075 | Bewusstseinslage<br/>`Bewusstsein1` | Observation | [aktin-pr-prae-bewusstseinslage](StructureDefinition-aktin-pr-prae-bewusstseinslage.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `6942003` Level of consciousness |
+| 5076 | GCS<br/>`GlasgowComaScale1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5077 | Neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeiten1` | Observation | [aktin-pr-prae-neurologische-auffaelligkeit](StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `102957003` Neurological finding |
+| 5078 | Blutdruck systolisch<br/>`SystolischerBlutdruck1` | Observation | aktin-pr-vitalsigns-blutdruck | 1 | SNOMED CT: `271649006` Systolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5079 | EKG-Befund<br/>`EKGBefund1` | Observation | [aktin-pr-prae-ekg-befund](StructureDefinition-aktin-pr-prae-ekg-befund.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271921002` Electrocardiogram finding |
+| 5080 | Herzfrequenz<br/>`Herzfrequenz1` | Observation | aktin-pr-vitalsigns-herzfrequenz | 1 | SNOMED CT: `364075005` Heart rate<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5081 | Atemfrequenz<br/>`Atemfrequenz1` | Observation | aktin-pr-vitalsigns-atemfrequenz | 1 | SNOMED CT: `86290005` Respiratory rate<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5082 | Sauerstoffsättigung (SpO₂)<br/>`Sauerstoffsaettigung1` | Observation | aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung | 1 | SNOMED CT: `442476006` Arterial oxygen saturation<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5083 | Rekapillarisierungszeit<br/>`Rekapillarisierungszeit` | Observation | [aktin-pr-prae-rekapillarisierungszeit](StructureDefinition-aktin-pr-prae-rekapillarisierungszeit.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `15527001` Capillary filling<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5084 | Schmerz (NRS)<br/>`Schmerzempfinden1` | Observation | aktin-pr-vitalsigns-schmerz | 1 | SNOMED CT: `225908003` Pain score<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5085 | Schmerz tolerabel<br/>`Schmerzerleben` | Observation | [aktin-pr-prae-schmerz-tolerabel](StructureDefinition-aktin-pr-prae-schmerz-tolerabel.html) | 1 | FHIR-Profil neu erstellt.<br/>Kein SNOMED-CT-Code festgelegt, vorläufiger Code aus aktin-cs-prae-beobachtung. |
+| 5086 | Blutzucker<br/>`Blutzuckerwert1` | Observation | [aktin-pr-prae-blutzucker](StructureDefinition-aktin-pr-prae-blutzucker.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `434912009` Blood glucose concentration<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5087 | Einheit Blutzucker<br/>`BlutzuckerEinheit` | Observation.valueQuantity (Einheit) | [aktin-pr-prae-blutzucker](StructureDefinition-aktin-pr-prae-blutzucker.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `434912009` Blood glucose concentration |
+| 5088 | Körpertemperatur<br/>`Temperatur` | Observation | aktin-pr-vitalsigns-korperkerntemperatur | 1 | SNOMED CT: `276885007` Core body temperature<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5089 | Atmung (klinisch)<br/>`Atmung1` | Observation | [aktin-pr-prae-atmung](StructureDefinition-aktin-pr-prae-atmung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `106048009` Respiratory finding |
+| 5090 | Hautbefund<br/>`Hautbefunde` | Observation | [aktin-pr-prae-hautbefund](StructureDefinition-aktin-pr-prae-hautbefund.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `106076001` Skin finding |
+| 5091 | Psychischer Zustand<br/>`Psyche1` | Observation | [aktin-pr-prae-psychischer-zustand](StructureDefinition-aktin-pr-prae-psychischer-zustand.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `363870007` Mental state, behavior / psychosocial function observable |
+| 5092 | Pupillenweite<br/>`Pupillenweite1` | Observation | aktin-pr-pupillenweite | 1 | SNOMED CT: `363953003` Size of pupil |
+| 5093 | Lichtreaktion<br/>`Lichtreaktion1` | Observation | aktin-pr-pupillenreaktion | 1 | SNOMED CT: `271733001` Pupil reaction |
+| 5094 | etCO₂ unter Beatmung<br/>`EtCO2Wert1` | Observation | [aktin-pr-prae-etco2](StructureDefinition-aktin-pr-prae-etco2.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `250790007` End tidal carbon dioxide partial pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5095 | Zeitpunkt Erstbefund<br/>`ZeitErsteWerte` | Observation.effective[x] | alle Befundprofile | 1 |  |
+| 5096 | GCS Augenöffnen<br/>`GCSAugenOeffnen1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
+| 5097 | GCS verbale Reaktion<br/>`GCSVerbaleReaktion1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
+| 5098 | GCS Motorik Arm rechts<br/>`GCSMotorischArmRechts1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
+| 5099 | GCS Motorik Arm links<br/>`GCSMotorischArmLinks1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
+| 5100 | GCS Motorik Bein rechts<br/>`GCSMotorischBeinRechts1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
+| 5101 | GCS Motorik Bein links<br/>`GCSMotorischBeinLinks1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
+| 5102 | Sonstige neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeitenSonstige1` | Observation | [aktin-pr-prae-neurologische-auffaelligkeit](StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `102957003` Neurological finding |
+| 5103 | Kraft Arm rechts<br/>`ExtremitaetenbewegungArmRechts1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271708004` Finding of power of skeletal muscle |
+| 5104 | Kraft Arm links<br/>`ExtremitaetenbewegungArmLinks1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271708004` Finding of power of skeletal muscle |
+| 5105 | Kraft Bein rechts<br/>`ExtremitaetenbewegungBeinRechts1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271708004` Finding of power of skeletal muscle |
+| 5106 | Kraft Bein links<br/>`ExtremitaetenbewegungBeinLinks1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271708004` Finding of power of skeletal muscle |
+| 5107 | Pupillenweite rechts<br/>`PupillenweiteRechts1` | Observation | aktin-pr-pupillenweite | 1 | SNOMED CT: `363953003` Size of pupil |
+| 5108 | Pupillenweite links<br/>`PupillenweiteLinks1` | Observation | aktin-pr-pupillenweite | 1 | SNOMED CT: `363953003` Size of pupil |
+| 5109 | Lichtreaktion rechts<br/>`LichtreaktionRechts1` | Observation | aktin-pr-pupillenreaktion | 1 | SNOMED CT: `271733001` Pupil reaction |
+| 5110 | Lichtreaktion links<br/>`LichtreaktionLinks1` | Observation | aktin-pr-pupillenreaktion | 1 | SNOMED CT: `271733001` Pupil reaction |
+| 5111 | Blutdruck diastolisch<br/>`DiastolischerBlutdruck1` | Observation | aktin-pr-vitalsigns-blutdruck | 1 | SNOMED CT: `271650006` Diastolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5112 | SpO₂ bei Raumluft gemessen<br/>`SauerstoffsaettigungRaumluft1` | Observation | [aktin-pr-prae-spo2-raumluft](StructureDefinition-aktin-pr-prae-spo2-raumluft.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `722742002` Breathing room air |
+| 5113 | Herzaktion rhythmisch<br/>`HerzfrequenzRhythmisch1` | Observation | [aktin-pr-prae-herzrhythmus](StructureDefinition-aktin-pr-prae-herzrhythmus.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `364074009` Regularity of heart rhythm |
+| 5114 | qSOFA-Score<br/>`qSOFA` | Observation | [aktin-pr-prae-qsofa](StructureDefinition-aktin-pr-prae-qsofa.html) | 1 | FHIR-Profil neu erstellt.<br/>Kein SNOMED-CT-Code festgelegt, vorläufiger Code aus aktin-cs-prae-beobachtung.<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5115 | NEWS2-Score<br/>`NEWS2Score` | Observation | [aktin-pr-prae-news2](StructureDefinition-aktin-pr-prae-news2.html) | 1 | FHIR-Profil neu erstellt.<br/>Kein SNOMED-CT-Code festgelegt, vorläufiger Code aus aktin-cs-prae-beobachtung.<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+|  | **Erstbefunde Verlegung** |  |  |  |  |
+| 5117 | Beatmung bei Verlegung<br/>`VBeatmung` | Observation | neu | 5 |  |
+| 5118 | Differenzierte Beatmung (FiO₂ > 0,4)<br/>`VBeatmungDetail` | Observation | neu | 5 |  |
+| 5119 | Katecholaminpflichtig<br/>`KatecholaminPflicht` | Observation | neu | 5 |  |
+| 5120 | Mehr als ein Katecholamin<br/>`KatecholaminTherapie` | Observation | neu | 5 |  |
+| 5121 | Laufende Sedierung oder Narkose<br/>`FortlaufendSedierung` | Observation | neu | 5 |  |
+| 5122 | Vigilanzminderung (GCS < 9)<br/>`VigilanzMinderung` | Observation | neu | 5 |  |
+| 5123 | Invasive Blutdruckmessung<br/>`InvasivBlutdruck` | Observation | neu | 5 |  |
+| 5124 | Spezielle Devices<br/>`SpezDevices` | Observation | neu | 5 |  |
+| 5125 | Anzahl Perfusoren<br/>`AnzahlPerfusor` | Observation | neu | 5 |  |
+|  | **Diagnosen** |  |  |  |  |
+| 5131 | Verdachtsdiagnosen<br/>`Diagnose` | Condition | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 | FHIR-Profil neu erstellt. |
+| 5132 | Sonstige Diagnose ZNS<br/>`DiagnoseSonstige_ZNS` | Condition | neu | 4 |  |
+| 5133 | Sonstige Diagnose Herz-Kreislauf<br/>`DiagnoseSonstige_HerzKreislauf` | Condition | neu | 4 |  |
+| 5134 | Sonstige Diagnose Atmung<br/>`DiagnoseSonstige_Atmung` | Condition | neu | 4 |  |
+| 5135 | Sonstige Diagnose Abdomen<br/>`DiagnoseSonstige_Abdomen` | Condition | neu | 4 |  |
+| 5136 | Sonstige Diagnose Psychiatrie<br/>`DiagnoseSonstige_Psychiatrie` | Condition | neu | 4 |  |
+| 5137 | Sonstige Diagnose Stoffwechsel<br/>`DiagnoseSonstige_Stoffwechsel` | Condition | neu | 4 |  |
+| 5138 | Sonstige Diagnose Pädiatrie<br/>`DiagnoseSonstige_Paediatrie` | Condition | neu | 4 |  |
+| 5139 | Sonstige Diagnose Gynäkologie<br/>`DiagnoseSonstige_Gynaekologie` | Condition | neu | 4 |  |
+| 5140 | Sonstige Diagnose, übrige<br/>`DiagnoseSonstige_Sonstige` | Condition | neu | 4 |  |
+| 5141 | Heimbeatmung<br/>`Heimbeatmung` | DeviceUseStatement oder Observation | neu | 3 |  |
+| 5142 | Heimsauerstoff<br/>`Heimsauerstoff` | DeviceUseStatement oder Observation | neu | 3 |  |
+| 5143 | Erstdiagnosen (Freitext)<br/>`Erstdiagnosen` | Condition | neu | 2 |  |
+|  | **Verletzungen im Detail** |  |  |  |  |
+| 5145 | Verletzungsmuster<br/>`Verletzungsmuster` | Condition | neu | 2 |  |
+| 5146 | Unfallursache<br/>`Unfallursache` | Observation | aktin-pr-unfallursache | 2 | SNOMED CT: `213769004` Causes of injury and poisoning |
+| 5147 | Unfallmechanismus<br/>`Unfallmechanismus` | Observation | neu | 2 |  |
+| 5148 | Unfallhergang<br/>`Unfallhergang` | Observation | neu | 2 |  |
+| 5149 | Helm getragen<br/>`HelmPat` | Observation | neu | 3 |  |
+| 5150 | Penetrierende Verletzung<br/>`Penetrierend` | Observation | neu | 3 |  |
+| 5151 | Instabile Verletzung<br/>`Instabil` | Observation | neu | 3 |  |
+| 5152 | Sensomotorisches Defizit<br/>`SensomotorDefizit` | Observation | neu | 3 |  |
+| 5153 | Amputation<br/>`Amputation` | Observation | neu | 3 |  |
+| 5154 | Unfallart (Zusatz)<br/>`Unfallhergang2` | Observation | neu | 3 |  |
+| 5155 | Sonstige Verletzung<br/>`VerletzungenSonstige` | Condition | neu | 4 |  |
+| 5156 | Sonstige Gewalteinwirkung<br/>`GewaltSonstige` | Observation | neu | 4 |  |
+|  | **Scores** |  |  |  |  |
+| 5158 | NACA-Score<br/>`NACAScore` | Observation | neu | 2 |  |
+|  | **Rettungsdienstliche Maßnahmen** |  |  |  |  |
+| 5161 | Atemwegsmaßnahmen<br/>`Airway` | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
+| 5162 | Atemunterstützung und Beatmung<br/>`Atemunterst` | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
+| 5163 | Gefäßzugang<br/>`CirculationZugang` | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
+| 5164 | Spezielle Maßnahmen<br/>`SpezMassn` | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
+| 5165 | 12-Kanal-EKG<br/>`EKG12Kanal` | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
+| 5166 | Medizintechnik<br/>`Medizintechnik` | DeviceUseStatement oder Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5167 | Lagerung und Rettungstechnik<br/>`LagTrans` | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
+| 5168 | Eigenverantwortliche heilkundliche Maßnahmen<br/>`DurchfHeilkundlMassn` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5170 | Atemwegsmaßnahmen (Detail)<br/>`Airway2` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5171 | Tubusgröße<br/>`EndotrachealGroesse` | Procedure (Device) | neu, auf Basis ISiKProzedur | 3 |  |
+| 5172 | Sauerstoff (l/min)<br/>`SauerstoffgabeLiterMin` | MedicationAdministration oder Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5173 | Anzahl Intubationsversuche<br/>`IntubationVersuchAnzahl` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5174 | Vorhandene Zugänge<br/>`CirculationZugang2` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5175 | Art Gefäßzugang<br/>`ZugangArt` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5176 | Art Gefäßzugang, sonstige<br/>`ZugangArtSonstige` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
+| 5177 | Ort Gefäßzugang<br/>`ZugangOrt` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5178 | Ort Gefäßzugang, sonstiger<br/>`ZugangOrtSonstige` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
+| 5179 | Seite Gefäßzugang<br/>`ZugangSeite` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5180 | Größe Gefäßzugang<br/>`ZugangGroesse` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5181 | Größe Gefäßzugang, sonstige<br/>`ZugangGroesseSonstige` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
+| 5182 | Anzahl Gefäßzugänge<br/>`ZugangAnzahl` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5183 | Zugang erschwert<br/>`ZugangErschwert` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5184 | Beatmungsform<br/>`Beatmung` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
+| 5185 | FiO₂ maximal<br/>`BeatmungFiO2` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
+| 5186 | Beatmungsfrequenz maximal<br/>`BeatmungAF` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
+| 5187 | Atemminutenvolumen maximal<br/>`BeatmungAMV` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
+| 5188 | PEEP maximal<br/>`BeatmungPEEP` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
+| 5189 | Spitzendruck maximal<br/>`BeatmungPmax` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
+| 5190 | Art des Defibrillators<br/>`DefiArtGeraet` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5191 | Zeitpunkt erster Schock<br/>`DefiSchockZ1` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5192 | Anzahl Schocks<br/>`DefiSchockAnzahl` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5193 | Energie maximal<br/>`DefiSchockEnergie` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5194 | Weitere Maßnahmen<br/>`MassnahmenWeitere` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
+| 5195 | Lagerung, sonstige<br/>`MassnahmenLagerungSonstige` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
+| 5196 | Anzahl Spritzenpumpen<br/>`MassnahmenSpritzenpumpenAnzahl` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
+| 5197 | Sonstige Maßnahmen<br/>`MassnahmenSonstige` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
+| 5198 | Heilkundliche Maßnahmen (Freitext)<br/>`DurchfHeilkundlMassnText` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
+|  | **Medikamentöse Therapie** |  |  |  |  |
+| 5200 | Medikamente<br/>`Medikamentengabe` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html), [aktin-pr-prae-vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) | 1 | FHIR-Profil neu erstellt.<br/>Codes mit der Endung xx („vorbehandelt mit …“) bezeichnen eine Vorbehandlung und keine Gabe im Einsatz: MedicationStatement statt MedicationAdministration, ohne Applikationsweg. |
+| 5201 | Infusionen<br/>`Infusionsgabe` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html), [aktin-pr-prae-vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) | 1 | FHIR-Profil neu erstellt.<br/>Die Codes 3097xx und 3197xx („vorbehandelt mit …“) bezeichnen eine Vorbehandlung: MedicationStatement, ohne Applikationsweg. „Sonstige Infusion“ (3198) ist in der ConceptMap einer Darreichungsform zugeordnet und keinem Wirkstoff, die Zuordnung ist zu prüfen. |
+| 5202 | Dosis<br/>`MedikamentengabeDosis` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html) | 1 | FHIR-Profil neu erstellt. |
+| 5203 | Infusionsmenge<br/>`InfusionsgabeMenge` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html) | 1 | FHIR-Profil neu erstellt. |
+| 5204 | Lysetherapie<br/>`Lysetherapie` | MedicationAdministration oder Procedure | neu | 2 |  |
+| 5205 | Beginn Lysetherapie<br/>`LysetherapieBeginn` | MedicationAdministration oder Procedure | neu | 2 |  |
+|  | **Abschlussbefunde bei Transport** |  |  |  |  |
+| 5207 | Bewusstseinslage<br/>`Bewusstsein2` | Observation | neu | 2 |  |
+| 5208 | GCS<br/>`GlasgowComaScale2` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5209 | Neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeiten2` | Observation | neu | 2 |  |
+| 5210 | Blutdruck systolisch<br/>`SystolischerBlutdruck2` | Observation | aktin-pr-vitalsigns-blutdruck | 1 | SNOMED CT: `271649006` Systolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5211 | EKG-Befund<br/>`EKGBefund2` | Observation | neu | 2 |  |
+| 5212 | Herzfrequenz<br/>`Herzfrequenz2` | Observation | aktin-pr-vitalsigns-herzfrequenz | 1 | SNOMED CT: `364075005` Heart rate<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5213 | Atemfrequenz<br/>`Atemfrequenz2` | Observation | aktin-pr-vitalsigns-atemfrequenz | 1 | SNOMED CT: `86290005` Respiratory rate<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5214 | Sauerstoffsättigung (SpO₂)<br/>`Sauerstoffsaettigung2` | Observation | aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung | 1 | SNOMED CT: `442476006` Arterial oxygen saturation<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5215 | Schmerz (NRS)<br/>`Schmerzempfinden2` | Observation | aktin-pr-vitalsigns-schmerz | 1 | SNOMED CT: `225908003` Pain score<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5216 | Atmung (klinisch)<br/>`Atmung2` | Observation | neu | 2 |  |
+| 5217 | Psychischer Zustand<br/>`Psyche2` | Observation | neu | 2 |  |
+| 5218 | Pupillenweite<br/>`Pupillenweite2` | Observation | aktin-pr-pupillenweite | 2 | SNOMED CT: `363953003` Size of pupil |
+| 5219 | Lichtreaktion<br/>`Lichtreaktion2` | Observation | aktin-pr-pupillenreaktion | 2 | SNOMED CT: `271733001` Pupil reaction |
+| 5222 | Zeitpunkt Abschlussbefund<br/>`ZeitWerte2` | Observation.effective[x] | alle Befundprofile | 1 |  |
+| 5223 | Neurologischer Verlauf<br/>`NeurologieVerlauf` | Observation | neu | 3 |  |
+| 5224 | GCS-Summe<br/>`GCSWert2` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
+| 5225 | Sonstige neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeitenSonstige2` | Observation | neu | 4 |  |
+| 5226 | Kraft Arm rechts<br/>`ExtremitaetenbewegungArmRechts2` | Observation | neu | 3 |  |
+| 5227 | Kraft Arm links<br/>`ExtremitaetenbewegungArmLinks2` | Observation | neu | 3 |  |
+| 5228 | Kraft Bein rechts<br/>`ExtremitaetenbewegungBeinRechts2` | Observation | neu | 3 |  |
+| 5229 | Kraft Bein links<br/>`ExtremitaetenbewegungBeinLinks2` | Observation | neu | 3 |  |
+| 5230 | Pupillenweite rechts<br/>`PupillenweiteRechts2` | Observation | aktin-pr-pupillenweite | 3 | SNOMED CT: `363953003` Size of pupil |
+| 5231 | Pupillenweite links<br/>`PupillenweiteLinks2` | Observation | aktin-pr-pupillenweite | 3 | SNOMED CT: `363953003` Size of pupil |
+| 5232 | Lichtreaktion rechts<br/>`LichtreaktionRechts2` | Observation | aktin-pr-pupillenreaktion | 3 | SNOMED CT: `271733001` Pupil reaction |
+| 5233 | Lichtreaktion links<br/>`LichtreaktionLinks2` | Observation | aktin-pr-pupillenreaktion | 3 | SNOMED CT: `271733001` Pupil reaction |
+| 5234 | Blutdruck diastolisch<br/>`DiastolischerBlutdruck2` | Observation | aktin-pr-vitalsigns-blutdruck | 1 | SNOMED CT: `271650006` Diastolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5235 | SpO₂ bei Raumluft gemessen<br/>`SauerstoffsaettigungRaumluft2` | Observation | neu | 3 |  |
+| 5236 | Herzaktion rhythmisch<br/>`HerzfrequenzRhythmisch2` | Observation | neu | 3 |  |
+| 5240 | Bemerkungen<br/>`Bemerkungen` | Composition.section (Narrativ) | neu | 4 |  |
+|  | **Abschlussbefunde bei Transport und ambulanter Versorgung** |  |  |  |  |
+| 5242 | Blutzucker (letzter Wert)<br/>`Blutzuckerwert2` | Observation | neu | 2 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5243 | etCO₂ (letzter Wert)<br/>`EtCO2Wert2` | Observation | neu | 2 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+|  | **Einsatzbesonderheiten** |  |  |  |  |
+| 5252 | Zustand vor dem Notfall<br/>`PreEmergencyStatus` | Observation | neu | 3 |  |
+|  | **Reanimation** |  |  |  |  |
+| 5254 | Reanimationssituation<br/>`Reanimationssituation` | Procedure | neu | 2 |  |
+|  | **Reanimation im Detail** |  |  |  |  |
+| 5256 | Reanimationstechnik<br/>`Reanimationstechnik` | Procedure | neu | 3 |  |
+| 5257 | Vermutete Ursache Kreislaufstillstand<br/>`URKRSTST` | Observation | neu | 2 |  |
+| 5258 | Zusammenhang mit Sport<br/>`SPORT` | Observation | neu | 4 |  |
+| 5260 | Kollaps beobachtet durch<br/>`ZCKB` | Procedure.performer oder Observation | neu | 3 |  |
+| 5261 | Herzdruckmassage begonnen durch<br/>`ZCHDM` | Procedure.performer oder Observation | neu | 3 |  |
+| 5262 | Erste Defibrillation durch<br/>`ZCDEFI` | Procedure.performer oder Observation | neu | 3 |  |
+| 5263 | Beginn Herzdruckmassage<br/>`ZHDM` | Procedure.performed[x] | neu | 2 |  |
+| 5264 | Zeitpunkt erste Defibrillation<br/>`ZDEFI1` | Procedure.performed[x] | neu | 2 |  |
+| 5265 | Zeitpunkt erster ROSC<br/>`ZROSC1` | Observation | neu | 2 |  |
+| 5266 | ROSC erreicht<br/>`ROSC` | Observation | neu | 2 |  |
+| 5267 | Zustand bei Klinikaufnahme<br/>`KHAUF` | Observation | neu | 2 |  |
+| 5268 | Ende der Reanimationsmaßnahmen<br/>`ZTOD` | Procedure.performed[x] | neu | 2 |  |
+| 5269 | Reanimationsverlauf<br/>`ReanimationJa` | Observation | neu | 3 |  |
+| 5272 | Grund keine Reanimation<br/>`ReanimationNein` | Procedure (status not-done, statusReason) | neu | 3 |  |
+| 5273 | Grund keine Reanimation, sonstiger<br/>`ReanimationNeinSonstige` | Procedure (status not-done, statusReason) | neu | 4 |  |
+| 5274 | Ursache, sonstige<br/>`UrsacheSonstige` | Observation | neu | 4 |  |
+| 5275 | Kollaps beobachtet durch, sonstige<br/>`KollapsBeobachtetSonstige` | Procedure.performer oder Observation | neu | 4 |  |
+| 5276 | Herzdruckmassage begonnen durch, sonstige<br/>`BeginnHDMSonstige` | Procedure.performer oder Observation | neu | 4 |  |
+| 5277 | Erste Defibrillation durch, sonstige<br/>`ErsteDefiSonstige` | Procedure.performer oder Observation | neu | 4 |  |
+| 5278 | Todesumstände<br/>`TodInfo` | Observation | neu | 5 |  |
+| 5279 | Todesart<br/>`TodArt` | Observation | neu | 5 |  |
+| 5280 | Todeszeitpunkt<br/>`TodZeit` | Patient.deceasedDateTime | neu | 5 |  |
 {:.grid}
+
+#### Profile der Priorität 1
+
+Für die 63 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.
+
+* **Wiederverwendete Profile.** Blutdruck, Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Schmerzstärke, Glasgow Coma Scale, Pupillenweite, Pupillenreaktion und die Angaben zur Person verwenden unverändert die Profile des Szenarios Notaufnahme.
+* **Neue Profile.** Für Inhalte, die es im Szenario Notaufnahme nicht gibt, kommen 20 Profile mit dem Namensbestandteil `prae` hinzu: Befunde wie [Bewusstseinslage](StructureDefinition-aktin-pr-prae-bewusstseinslage.html), [EKG-Befund](StructureDefinition-aktin-pr-prae-ekg-befund.html) und [Blutzucker](StructureDefinition-aktin-pr-prae-blutzucker.html), die [Verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) auf Basis von ISiKDiagnose, die [Medikamenten- und Infusionsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html) auf Basis von ISiKMedikationsVerabreichung und die [Vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) auf Basis von ISiKMedikationsInformation. Der [Notfalleinsatz](StructureDefinition-aktin-pr-prae-einsatz.html) ist als knappes Encounter-Profil der gemeinsame Bezugspunkt.
+* **Erstbefund und Abschlussbefund.** Dieselben Profile kommen im Einsatz zweimal vor: beim Erstbefund und beim Abschlussbefund bei Übergabe. Jede Observation trägt deshalb neben ihrer fachlichen Kategorie eine zweite Kategorie aus dem Code System [Befundzeitpunkt](CodeSystem-aktin-cs-prae-befundzeitpunkt.html) mit dem Wert `erstbefund` oder `abschlussbefund`. Das gilt auch für die wiederverwendeten Profile. Die Unterscheidung hängt damit nicht an der Zeitangabe.
+* **Kodierte Befunde.** Die neuen Befundprofile tragen als Wert SNOMED-CT-Codes. Je Werteliste der Spezifikation übersetzt eine ConceptMap die Codes, zum Beispiel [Bewusstseinslage](ConceptMap-aktin-cm-prae-bewusstseinslage.html) oder [EKG-Befund](ConceptMap-aktin-cm-prae-ekg-befund.html). Für die Glasgow Coma Scale führen drei ConceptMaps auf die LOINC-Antwortcodes der deutschen Basisprofile.
+* **Sonderwerte.** Dieselben ConceptMaps bilden die Sonderwerte ab: „nicht untersucht“ und „nicht gemessen“ auf `dataAbsentReason` mit dem Wert `not-performed`, „nicht beurteilbar“ und „nicht messbar“ auf `unknown`.
+* **Mehrfachangaben.** Felder mit mehreren Ausprägungen, zum Beispiel EKG-Befund oder Hautbefund, ergeben je Ausprägung eine eigene Observation.
+
+Die Zuordnungen nach SNOMED CT sind ein Entwurf. Die Codes sind gegen die internationale Ausgabe von SNOMED CT geprüft, die fachliche Prüfung der Zuordnungen steht aus. Wo kein passender Code gefunden wurde, ist das in der ConceptMap als `unmatched` ausgewiesen.
 
 #### ConceptMaps zur Medikation
 
 Für die Medikation enthält der Leitfaden zwei ConceptMaps. Beide gehen von den Wertelisten „Medikamente“ und „Infusionen“ der Spezifikation aus.
 
-* [Medikamente und Infusionen nach Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.html): 466 Codes nach SNOMED CT und ATC. Ziel ist `Medication.code` beziehungsweise `medicationCodeableConcept`.
+* [Medikamente und Infusionen nach Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.html): 466 Codes nach SNOMED CT. Ziel ist `Medication.code` beziehungsweise `medicationCodeableConcept`.
+* [Medikamente und Infusionen nach ATC](ConceptMap-aktin-cm-medikamente-atc.html): dieselben Codes nach der ATC-Klassifikation, mit demselben Ziel. Die Trennung von der ConceptMap Wirkstoff ist nötig, weil die Funktion `translate()` im FML-Skript je ConceptMap ein Ziel liefert.
 * [Medikamente und Infusionen nach Applikationsweg](ConceptMap-aktin-cm-medikamente-applikationsweg.html): 466 Codes nach SNOMED CT. Ziel ist `dosage.route`.
 
 Da jeder Code der Spezifikation Wirkstoff und Applikationsweg verbindet, ist der Wirkstoff als Ziel weiter gefasst als die Quelle. Die Zuordnungen sind entsprechend gekennzeichnet. Sammelcodes wie „sonstige Analgetika“ sind einer Stoffklasse zugeordnet.
@@ -302,6 +386,7 @@ Till Koch hat in seiner Masterarbeit an der Technischen Hochschule Mittelhessen 
 #### Quellen
 
 * Spezifikation MIND 7.1 und DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026
+* Scott PJ, Heitmann KU: Team Competencies and Educational Threshold Concepts for Clinical Information Modelling. In: Decision Support Systems and Education. Stud Health Technol Inform 2018:252-256. [doi:10.3233/978-1-61499-921-8-252](https://doi.org/10.3233/978-1-61499-921-8-252), [Volltext](https://pure.port.ac.uk/ws/portalfiles/portal/11936801/Team_competencies_and_educational_threshold_concepts.pdf)
 * [Reng M, Koster J, Schunk D, Fabrizio M, Bonigut M, Dittmar MS, Prückner S, Bax SN, Walcher F, Blaschke S: Einheitliche Präklinische Notfalldokumentation in Deutschland und Herstellung der Interoperabilität zum Datensatz Notaufnahme. DIVI Notfalleinsatzprotokoll und MIND Version 7.0. Notfall + Rettungsmedizin 2026, Open Access unter CC BY 4.0](https://doi.org/10.1007/s10049-026-01792-9)[^r5]
 * [Messelken, Schlechtriemen et al.: Der Minimale Notfalldatensatz MIND3. Anästh Intensivmed 2011](https://www.ai-online.info/images/ai-ausgabe/2011/11-2011/supplement-11-2011/2011_11_S738-S743_Supplement%20Nr.%2011%20-%202011%20-%20%20Der%20Minimale%20Notfalldatensatz%20MIND3.pdf)
 * [Moecke et al.: DIVI-Notarzteinsatzprotokoll Version 4.2. Notfall + Rettungsmedizin 2004](https://link.springer.com/article/10.1007/s10049-004-0661-y)
