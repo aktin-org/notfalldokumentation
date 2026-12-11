@@ -99,6 +99,17 @@ Die Vorbefüllung von Fragebögen liest Daten aus der Akte. Für die präklinisc
 
 Eine Mapping-Engine führt die StructureMap aus, zum Beispiel über die Operation `$transform`. Das Ergebnis ist ein Bundle mit den Ressourcen.
 
+**Warum FML.** Der Leitfaden Structured Data Capture (SDC) kennt drei Verfahren, aus einer QuestionnaireResponse Ressourcen zu gewinnen. Sie werden über die Operation `$extract` aufgerufen.
+
+| Verfahren nach SDC | Funktionsweise | Eignung für das Notfalleinsatzprotokoll |
+|---|---|---|
+| Observation-basiert | Der Code eines Items erzeugt je Antwort eine Observation. | Ausreichend für einfache Messwerte, nicht für Person, Medikation oder Maßnahmen |
+| Definition-basiert | Das Item verweist auf ein Element eines Profils, ein Kontext legt die Ressource fest. | Geeignet für Angaben zur Person und zur Versicherung, ohne Zugriff auf ConceptMaps |
+| StructureMap-basiert | Das Questionnaire verweist auf eine StructureMap, die die gesamte Antwort transformiert. | Nötig für die Zerlegung kombinierter Codes, für Sonderwerte und für Ressourcen, die aus mehreren Antworten entstehen |
+{:.grid}
+
+Dieser Leitfaden wählt das Verfahren mit StructureMaps, weil die Transformation Terminologie braucht. Ein Medikamentencode wie `1001iv` wird über ConceptMaps in Wirkstoff und Applikationsweg zerlegt, und Sonderwerte wie `-1` werden zu `dataAbsentReason`. Diese Schritte lassen sich in FML mit `translate()` und eigenen Gruppen ausdrücken, in den beiden anderen Verfahren nicht.
+
 **Das Beispiel Medikation.** Das Notfalleinsatzprotokoll dokumentiert ein Medikament mit einem Code, der Wirkstoff und Applikationsweg verbindet. `1001iv` steht für Fentanyl auf intravenösem Weg. Die Transformation trennt beide Aussagen.
 
 {% include img.html img="Praeklinik-ConceptMap-Medikation.png" caption="Aus einem Code der Spezifikation werden über ConceptMaps Wirkstoff und Applikationsweg einer MedicationAdministration" width="80%" %}

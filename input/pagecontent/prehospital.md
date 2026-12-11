@@ -45,6 +45,23 @@ Beide Datensätze werden bisher als XML übertragen. Das DIVI-Protokoll 6.0 nutz
 
 **Kombinierte Codes verbinden mehrere Aussagen.** In der Werteliste der Medikamente steht `1001iv` für die Gabe von Fentanyl auf intravenösem Weg. Wirkstoff und Applikationsweg lassen sich erst nach einer Zerlegung des Codes getrennt auswerten.
 
+**Konventionen der Spezifikation und ihre Wiedergabe in FHIR.** Die Spezifikation trägt Konventionen aus der Zeit fester Formularfelder und flacher Exportdateien weiter: Bedeutungen liegen in Zahlenwerten, mehrere Merkmale stecken in einem Code, und leere Felder sind mit Platzhaltern gefüllt. FHIR hat für jeden dieser Fälle ein eigenes Ausdrucksmittel. Die Tabelle nennt die Konventionen, die Wiedergabe in den Ressourcen der AKTIN Akte und den Stand in diesem Release.
+
+| Konvention der Spezifikation | Beispiel | Wiedergabe in FHIR | Stand |
+|---|---|---|---|
+| Sonderwert im Zahlenfeld | Herzfrequenz `-1` = nicht gemessen, `999` = nicht messbar | Observation ohne Wert mit `dataAbsentReason`. Im Questionnaire bleibt der Sonderwert im Feld und steht im Hilfetext. | ConceptMaps und Profile der Priorität 1 im Entwurf |
+| Wert außerhalb des Messbereichs | Blutzucker `997` = low, `998` = high | Observation ohne Wert mit `interpretation` unterhalb beziehungsweise oberhalb des Messbereichs | Profil im Entwurf |
+| Technischer Default für leere Felder | `-2`, `222:00`, `1902-02-02T22:00:00.000+01:00` | Das Element fehlt. Der Default entsteht erst beim MIND-Export. | Grundsatz, gilt für alle Profile |
+| Kombinierter Code | `1001iv` = Fentanyl intravenös | Wirkstoff und Applikationsweg getrennt kodiert, über ConceptMaps | ConceptMaps, Profil und FML-Modul im Entwurf |
+| „Keine“ als Code in einer Liste | Medikamente `999999` = kein Medikament, Einsatzbesonderheiten `00` = keine | Ausdrückliche Negativaussage oder keine Ressource. Im Questionnaire eine Antwort, die sich mit anderen ausschließt. | geplant |
+| Vorbehandlung als Code | `1097xx` = vorbehandelt mit Analgetika | Eigene Aussage über eine Gabe vor dem Einsatz als MedicationStatement | Profil und FML-Modul im Entwurf |
+| Sammelcode mit Bereichsangabe | Zielklinik `770000000` bis `779999999` = Standortnummer | Identifier mit eigenem Namensraum statt Code | geplant |
+| Kodiertes Alter | `045:03`, `999:00` = Neugeboren | Geburtsdatum an der Person. Alter als Quantity, wo kein Geburtsdatum vorliegt. | Profil im Entwurf |
+| Ja und Nein als `01` und `02` | Sauerstoffsättigung bei Raumluft gemessen | Wahrheitswert oder eine Aussage, die vorhanden ist oder fehlt | für einzelne Elemente im Entwurf |
+{:.grid}
+
+Die Spezifikation bleibt für den MIND-Export maßgeblich. Die Wiedergabe in FHIR ersetzt die Codes der Spezifikation nicht, sie ist eine zweite Darstellung desselben Inhalts. Die Rückrechnung in den MIND-Export ist nicht in jedem Fall ohne Verlust möglich und in diesem Release noch nicht beschrieben. Ein Beispiel ist der Blutzucker: `997` und `998` tragen keine Messgrenze.
+
 {% include img.html img="Praeklinik-Sonderwerte.png" caption="Sonderwerte und kombinierte Codes: Die Bedeutung steckt in der Zahl" width="80%" %}
 
 Für die Qualitätssicherung und für Register ist diese Form eingeführt, und der MIND-Export bleibt zunächst erhalten. Für die Weitergabe an die weiterbehandelnde Einrichtung ist sie nicht geeignet, weil dort klinische Systeme die Angaben ohne Kenntnis der Sonderregeln verarbeiten müssen.
@@ -114,6 +131,20 @@ Am Beispiel der Medikation: Die Antwort `1001iv` im Feld Medikamente wird zu ein
 Das zugehörige FML-Skript und das Verfahren beschreibt der Abschnitt [Transformation mit der FHIR Mapping Language](technicalbackground.html#fml).
 
 Die Codes mit der Endung `xx` („vorbehandelt mit …, sämtliche Applikationsformen“) bezeichnen eine Vorbehandlung und keine Gabe im Einsatz. Sie haben keinen Applikationsweg und sind eher als MedicationStatement abzubilden.
+
+#### Nutzen für Hersteller und Empfänger
+
+Hersteller setzen ein Questionnaire um statt eines Ressourcenmodells, und Empfänger erhalten Daten in den Profilen, die sie ohnehin unterstützen.
+
+| Beteiligte | Was sie umsetzen | Was sie erhalten oder liefern |
+|---|---|---|
+| Hersteller präklinischer Dokumentationssysteme | Questionnaire anzeigen oder als Vorlage für die eigene Oberfläche nutzen, QuestionnaireResponse speichern | Wertebereiche und Regeln mit dem Questionnaire geliefert, MIND-Export aus der QuestionnaireResponse ableitbar |
+| Krankenhäuser und Notaufnahmen | ISiK, das ohnehin verpflichtend ist | QuestionnaireResponse für die vollständige Ansicht des Protokolls und extrahierte Ressourcen zur Übernahme in das Krankenhausinformationssystem |
+| AKTIN-Notaufnahmeregister | AKTIN Notfalldokumentation | Präklinische Ressourcen für die Episodenzusammenfassung, ohne erneute Erfassung |
+| Externe Qualitätssicherung | MIND-XSD wie bisher | Unveränderter MIND-Export |
+{:.grid}
+
+Die Extraktion kann beim Hersteller oder beim Empfänger laufen. Die [FML-Module](fmlmodules.html) werden mit dem Leitfaden veröffentlicht und lassen sich auf einer FHIR-Engine ausführen, die StructureMaps unterstützt. Hersteller, die nur QuestionnaireResponses liefern, müssen die Abbildung auf Ressourcen nicht selbst umsetzen. Ob Hersteller nur QuestionnaireResponses oder auch die extrahierten Ressourcen liefern, ist noch festzulegen.
 
 #### Klinisch relevante Elemente und Prioritäten
 
