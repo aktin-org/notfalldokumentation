@@ -40,11 +40,9 @@ Wie erwähnt markiert der Übergang zu FHIR auch die Einführung des Konzepts de
 
 Zur Realisierung der AKTIN Akte „Notfalldokumentation“ werden **bekannte Bausteine**, die derzeit in weiter in Zukunft in den Systemen etabliert werden (z. B. Module zur Datenübermittlung nach § 373 Sozialgesetzbuch V –Informationssysteme im Krankenhaus) ergänzt um die **AKTIN-spezifischen Bausteine** der Notfall- und Intensivmedizin wie Ersteinschätzung, Notfallanamnese etc. Zudem findet sich eine Sammlung weiterer FHIR Artefakte, die in diesem Leitfaden noch nicht eingebunden sind, aber für spätere Erweiterungen eingesetzt werden.
 
-{% include img.html img="Aktinakte.png" caption="Übersicht über die AKTIN Akte „Notfalldokumentation“" width="70%" %}
+{% include img.html img="Aktinakte-Bausteine.png" caption="Übersicht über die AKTIN Akte „Notfalldokumentation“: Sie verbindet bekannte Bausteine aus ISiK mit AKTIN-spezifischen Ergänzungen für Notaufnahme und Präklinik. Registermeldungen sind Auszüge aus der Akte" width="80%" %}
 
 #### FHIR-Profilierungen für die AKTIN Akte „Notfalldokumentation“
-
-{% include img.html img="Aktinakte-Bausteine.png" caption="Die AKTIN Akte verbindet bekannte Bausteine aus ISiK mit AKTIN-spezifischen Ergänzungen. Registermeldungen sind Auszüge aus der Akte" width="80%" %}
 
 Die Hersteller von Informationssystemen im Gesundheitswesen beklagen einstweilen, dass jede Organisation, Projekt oder Behörde die Informationsbausteine wie z. B. "Patient" stets wieder auf ein Neues profilieren, was zu einer nicht immer gerechtfertigten Variabilität und erhöhtem Implementierungsaufwand führt. Tatsächlich sind einige dieser "Spezialprofile" außerordentlich diskutabel. 
 
@@ -77,9 +75,9 @@ Es kann erwartet werden, dass der Aufwand für die Implementierung der Akte höh
 
 Als Beispiele für Pre-Population aus der AKTIN Akte für die summarischen, spezifischen und agile klassischen Registermeldungs-Konzepte sei hier die Anforderung Bildgebung (ServiceRequest) und die Medikation (MedicationAdministration) genannt.
 
-{% include img.html img="AkteServiceRequestQQ.png" caption="Pre-Population für zwei Register mit unterschiedlichen Fragen, regelhaft gespeist aus der AKTIN Akte für einen ServiceRequest, Kodierung hier in SNOMED-CT" width="70%" %}
+{% include img.html img="Aktinakte-Vorbefuellung-ServiceRequest.png" caption="Vorbefüllung (Pre-Population) für zwei Register mit unterschiedlichen Fragen, regelhaft gespeist aus der AKTIN Akte für einen ServiceRequest, Kodierung hier in SNOMED CT" width="80%" %}
 
-{% include img.html img="AkteMedicationQQ.png" caption="Pre-Population für zwei Register mit unterschiedlichen Fragen, regelhaft gespeist aus der AKTIN Akte für eine MedicationAdministration, Kodierung hier in ATC" width="70%" %}
+{% include img.html img="Aktinakte-Vorbefuellung-Medikation.png" caption="Vorbefüllung (Pre-Population) für zwei Register mit unterschiedlichen Fragen, regelhaft gespeist aus der AKTIN Akte für eine MedicationAdministration, Kodierung hier in ATC" width="80%" %}
 
 <p> </p>
 
