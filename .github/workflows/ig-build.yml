@@ -1,0 +1,112 @@
+# Baut den Leitfaden bei jedem Push und legt das Ergebnis auf GitHub Pages ab.
+#
+#   main            -> https://aktin-org.github.io/notfalldokumentation/
+#   anderer Branch  -> https://aktin-org.github.io/notfalldokumentation/branches/<branch>/
+#
+# Warum ein eigener Build statt build.fhir.org:
+# - Das Paket de.gematik.isik#6.0.0 liegt in der Registry ohne Snapshots. SUSHI bricht dann ab
+#   ("... is missing a snapshot"). Der Schritt "Abhängigkeiten mit Snapshots" erzeugt sie vorher.
+# - Das eigene Template aktinartdecorfhirtemplate enthält Skripte. Der Publisher baut damit nur,
+#   wenn dem Template ausdrücklich vertraut wird.
+#
+# Einmalig einzurichten: Settings > Pages > Source "Deploy from a branch", Branch gh-pages.
+#
+# Entwurf, noch nicht ausgeführt.
+
+name: Leitfaden bauen
+
+on:
+  push:
+    branches:
+      - "**"
+      - "!gh-pages"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # schreibt das Ergebnis in den Branch gh-pages
+
+concurrency:
+  group: gh-pages-${{ github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  PUBLISHER_VERSION: "3.0.11"
+  SUSHI_VERSION: "3.21.1"
+  JEKYLL_VERSION: "4.4.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Node.js für SUSHI
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Java für den IG Publisher
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Ruby für Jekyll
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Jekyll installieren
+        run: gem install jekyll -v "${JEKYLL_VERSION}"
+
+      # Installiert die Abhängigkeiten aus sushi-config.yaml in den FHIR-Paket-Cache
+      # und erzeugt dabei die Snapshots. Muss vor SUSHI laufen.
+      - name: Abhängigkeiten mit Snapshots
+        uses: Gefyra/fhir-pkg-tool@7673ac0d19369660af993cd324d840b312708ffc # v0.5.0
+        with:
+          sushi-deps-file: sushi-config.yaml
+
+      - name: SUSHI installieren und ausführen
+        run: |
+          set -euo pipefail
+          npm install --global "fsh-sushi@${SUSHI_VERSION}"
+          sushi .
+
+      - name: IG Publisher laden
+        run: |
+          set -euo pipefail
+          mkdir -p input-cache
+          curl --fail --location --silent --show-error \
+            "https://github.com/HL7/fhir-ig-publisher/releases/download/${PUBLISHER_VERSION}/publisher.jar" \
+            --output input-cache/publisher.jar
+
+      # -trust-template: das eigene Template enthält Skripte.
+      # -allow-committed-scripts: entfällt, sobald die _gen*- und _update*-Skripte aus dem Repository genommen sind.
+      - name: Leitfaden bauen
+        run: |
+          set -euo pipefail
+          java -Xmx6g -Dfile.encoding=UTF-8 -jar input-cache/publisher.jar -ig . \
+            -trust-template "${GITHUB_WORKSPACE}/aktinartdecorfhirtemplate" \
+            -allow-committed-scripts
+
+      - name: QA-Bericht als Artefakt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-${{ github.ref_name }}
+          path: |
+            output/qa.html
+            output/qa.txt
+            output/qa.json
+          if-no-files-found: ignore
+
+      - name: Auf GitHub Pages ablegen
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./output
+          destination_dir: ${{ github.ref_name == 'main' && '.' || format('branches/{0}', github.ref_name) }}
+          keep_files: true
+          commit_message: "Leitfaden ${{ github.ref_name }}"
