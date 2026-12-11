@@ -3,6 +3,14 @@
 #   main            -> https://aktin-org.github.io/notfalldokumentation/
 #   anderer Branch  -> https://aktin-org.github.io/notfalldokumentation/branches/<branch>/
 #
+# Veröffentlichung über einen Git-Tag:
+#   Im Repository steht in sushi-config.yaml immer "releaseLabel: ci-build".
+#   Ein Tag der Form <version>-<etikett>, zum Beispiel 2.0.0-ballot, baut denselben Stand
+#   mit diesem Etikett. Das Etikett wird nur für diesen Lauf gesetzt und nicht eingecheckt.
+#   Das Ergebnis (full-ig.zip, package.tgz) hängt an einem GitHub-Release mit dem Namen des Tags
+#   und wird von dort auf aktin.art-decor.pub übertragen. GitHub Pages bleibt dabei unberührt.
+#   Zulässige Etiketten: ballot, trial-use, release, update, draft, qa-preview.
+#
 # Warum ein eigener Build statt build.fhir.org:
 # - Das Paket de.gematik.isik#6.0.0 liegt in der Registry ohne Snapshots. SUSHI bricht dann ab
 #   ("... is missing a snapshot"). Der Schritt "Abhängigkeiten mit Snapshots" erzeugt sie vorher.
@@ -20,10 +28,12 @@ on:
     branches:
       - "**"
       - "!gh-pages"
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+-*"
   workflow_dispatch:
 
 permissions:
-  contents: write   # schreibt das Ergebnis in den Branch gh-pages
+  contents: write   # schreibt in den Branch gh-pages und legt bei einem Tag das Release an
 
 concurrency:
   group: gh-pages-${{ github.ref_name }}
@@ -41,6 +51,25 @@ jobs:
     steps:
       - name: Repository auschecken
         uses: actions/checkout@v4
+
+      # Nur bei einem Tag: Etikett aus dem Tag in sushi-config.yaml eintragen (nur im Arbeitsverzeichnis des Laufs).
+      - name: Etikett für die Veröffentlichung setzen
+        if: github.ref_type == 'tag'
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG%%-*}"
+          LABEL="${TAG#*-}"
+          case "${LABEL}" in
+            ballot|trial-use|release|update|draft|qa-preview) ;;
+            *) echo "::error::Unbekanntes Etikett '${LABEL}' im Tag '${TAG}'"; exit 1 ;;
+          esac
+          if ! grep -Eq "^version:[[:space:]]*${VERSION}([[:space:]]|\$)" sushi-config.yaml; then
+            echo "::error::Version im Tag (${VERSION}) stimmt nicht mit sushi-config.yaml überein"; exit 1
+          fi
+          sed -i -E "s/^releaseLabel:[[:space:]]*[^[:space:]#]+/releaseLabel: ${LABEL}/" sushi-config.yaml
+          grep -q "^releaseLabel: ${LABEL}" sushi-config.yaml
+          grep -n "^version:\|^releaseLabel:" sushi-config.yaml
 
       - name: Node.js für SUSHI
         uses: actions/setup-node@v4
@@ -103,6 +132,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Auf GitHub Pages ablegen
+        if: github.ref_type == 'branch'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -110,3 +140,20 @@ jobs:
           destination_dir: ${{ github.ref_name == 'main' && '.' || format('branches/{0}', github.ref_name) }}
           keep_files: true
           commit_message: "Leitfaden ${{ github.ref_name }}"
+
+      # Nur bei einem Tag: Paket und Gesamtarchiv an ein GitHub-Release hängen.
+      - name: Release anlegen
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" output/full-ig.zip output/package.tgz --clobber
+          else
+            gh release create "${TAG}" output/full-ig.zip output/package.tgz \
+              --verify-tag \
+              --title "AKTIN Notfalldokumentation ${TAG}" \
+              --notes "Gebaut aus dem Tag ${TAG}. Die Dateien sind für die Veröffentlichung auf aktin.art-decor.pub bestimmt."
+          fi
