@@ -39,7 +39,7 @@ This Code system is referenced in the definition of the following value sets:
   "title" : "Zukünftige LOINC Terme",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-11T21:51:27+00:00",
+  "date" : "2026-12-12T06:44:02+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
