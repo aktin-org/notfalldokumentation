@@ -4,7 +4,7 @@
 
 // CodeSystems
 Alias: $SCTPOOC = http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations
-Alias: $FUTLN   = http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs
+Alias: $AKTINBEOB = http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen
 Alias: $CEDIS30 = http://aktin.org/fhir/CodeSystem/aktin-cs-cedis30
 
 Alias: $aktin-vs-age-in-categories            = http://aktin.org/fhir/ValueSet/aktin-vs-age-in-categories

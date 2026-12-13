@@ -1,17 +1,17 @@
-// Aus input/resources/aktin-cs-future-loincs.json nach FSH übertragen
-CodeSystem: Future_loincs
-Id: aktin-cs-future-loincs
-Title: "Zukünftige LOINC Terme"
-Description: "Dieses Codessystem umfasst zukünftige LOINC Terme zur Nutzung in der Notfalldokumentation.\n\n**Hintergrund**\n\nIn der Notfalldokumentation werden gerade bei Registermeldungen Terme verwendet, die noch nicht in LOINC (oder anderswo) verfügbar sind. Allerdings sind die meisten dieser Begriffe Kandidaten,                     um in LOINC als neue Codes aufgenommen zu werden. Um eine sofortige Nutzung von annotierten Termen zu gewährleisten und sie dennoch zu einem späteren Zeitpunkt nach der Einführung der offiziellen LOINC Codes übergangsmäßig zugleich zu verwenden und eine eindeutige Zuordnung zu allen Zeiten zu erlauben, werden die meisten zukünftige LOINC Terme zur Nutzung in der                     Notfalldokumentation hier mit einem \"Notfall\"-Code versehen.\n\nDie Ersatz-Terme sind zusammengesetzt aus \"FLN\" für \"Future LOINC\", einem Bindestrich und einem Code als Differenzierungskonzept."
+// Bis Version 1.0.0: aktin-cs-future-loincs („Zukünftige LOINC Terme“). Mit 2.0.0 umbenannt, um die Codes der Präklinik ergänzt.
+CodeSystem: AKTIN_CS_beobachtungen
+Id: aktin-cs-beobachtungen
+Title: "AKTIN-Codes für Beobachtungen ohne Standardcode"
+Description: "AKTIN-Codes für Beobachtungen, für die es keinen passenden Code in LOINC oder SNOMED CT gibt.\n\n**Regel**\n\nStandardcodes haben Vorrang. Ein Code steht nur in diesem Code System, solange für die Beobachtung kein Standardcode bestimmt ist. Wird später ein Standardcode bestimmt, tritt er im Profil als weiteres Coding neben den AKTIN-Code. Der AKTIN-Code bleibt für eine Übergangszeit gültig, damit die Zuordnung jederzeit eindeutig ist.\n\n**Herkunft**\n\nDas Code System hieß bis zur Version 1.0.0 des Leitfadens „Zukünftige LOINC Terme“ (aktin-cs-future-loincs) und in ART-DECOR zuletzt „Kandidaten LOINC Terme“ (aktin-cs-candidate-loincs). Die OID und alle bisherigen Codes sind unverändert. Anträge bei LOINC sind bisher nicht gestellt. Das Präfix FLN der älteren Codes stammt aus dieser Zeit und hat keine eigene Bedeutung mehr. Das Code System gilt für die Szenarien Notaufnahme und Präklinische Notfalldokumentation."
 * ^meta.profile[0] = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
 * ^language = #de-DE
 * ^extension[0].url = "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod"
 * ^extension[0].valuePeriod.start = "2023-12-28T00:00:00+02:00"
-* ^url = "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs"
+* ^url = "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen"
 * ^identifier[0].use = #official
 * ^identifier[0].system = "urn:ietf:rfc:3986"
 * ^identifier[0].value = "urn:oid:1.2.276.0.76.3.1.195.5.98"
-* ^version = "2023-12-28T00:00:00"
+* ^version = "2.0.0"
 * ^status = #draft
 * ^experimental = false
 * ^publisher = "AKTIN e. V."
@@ -24,7 +24,7 @@ Description: "Dieses Codessystem umfasst zukünftige LOINC Terme zur Nutzung in 
 * ^content = #complete
 * ^property[0].code = #status
 * ^property[0].uri = "http://hl7.org/fhir/concept-properties"
-* ^property[0].description = "A code that indicates the status of the concept. Values found in this version of the code system are: draft"
+* ^property[0].description = "A code that indicates the status of the concept. Values found in this version of the code system are: draft, deprecated"
 * ^property[0].type = #code
 * ^property[1].code = #effectiveDate
 * ^property[1].uri = "http://hl7.org/fhir/concept-properties"
@@ -51,7 +51,7 @@ Description: "Dieses Codessystem umfasst zukünftige LOINC Terme zur Nutzung in 
 * #FLN-14 ^property[0].valueCode = #draft
 * #FLN-14 ^property[1].code = #effectiveDate
 * #FLN-14 ^property[1].valueDateTime = "2024-04-30"
-* #FLN-15 "Erste Schmerzmessung" "Die niedrigste GCS-Summe während der Dokumentation"
+* #FLN-15 "Erste Schmerzmessung" "Das Ergebnis der ersten Schmerzmessung während der Dokumentation"
 * #FLN-15 ^property[0].code = #status
 * #FLN-15 ^property[0].valueCode = #draft
 * #FLN-15 ^property[1].code = #effectiveDate
@@ -141,8 +141,19 @@ Description: "Dieses Codessystem umfasst zukünftige LOINC Terme zur Nutzung in 
 * #FLN-138 ^property[0].valueCode = #draft
 * #FLN-138 ^property[1].code = #effectiveDate
 * #FLN-138 ^property[1].valueDateTime = "2024-04-30"
+// FLN-139 ist abgelöst: im ART-DECOR-Projekt nicht mehr geführt, in keinem Profil verwendet.
 * #FLN-139 "Besuchte Länder" "Besuchte Länder in den letzten 12 Monaten"
 * #FLN-139 ^property[0].code = #status
-* #FLN-139 ^property[0].valueCode = #draft
+* #FLN-139 ^property[0].valueCode = #deprecated
 * #FLN-139 ^property[1].code = #effectiveDate
 * #FLN-139 ^property[1].valueDateTime = "2024-04-30"
+* #schmerz-tolerabel "Schmerz tolerabel" "Subjektiver Bedarf nach einer Schmerztherapie: Schmerz tolerabel oder nicht tolerabel"
+* #schmerz-tolerabel ^property[0].code = #status
+* #schmerz-tolerabel ^property[0].valueCode = #draft
+* #schmerz-tolerabel ^property[1].code = #effectiveDate
+* #schmerz-tolerabel ^property[1].valueDateTime = "2026-12-14"
+* #news2 "NEWS2-Score" "National Early Warning Score 2, Wertebereich 0 bis 20"
+* #news2 ^property[0].code = #status
+* #news2 ^property[0].valueCode = #draft
+* #news2 ^property[1].code = #effectiveDate
+* #news2 ^property[1].valueDateTime = "2026-12-14"
