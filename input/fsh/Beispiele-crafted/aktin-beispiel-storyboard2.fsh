@@ -33,6 +33,8 @@ Usage: #inline
 * period.end = "2024-01-16T21:04:00+01:00"
 * hospitalization.admitSource = http://fhir.de/CodeSystem/dgkev/Aufnahmeanlass#N "Notfall"
 * hospitalization.dischargeDisposition = http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#3 "intern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)"
+* hospitalization.dischargeDisposition.text = "Verlegung auf die Intensivstation"
+* episodeOfCare.reference = "urn:uuid:bc19b99f-f5ec-4a83-907f-3f2cbc80877f"
 
 Instance: SB2Kostentraeger
 InstanceOf: AKTIN_PR_kostentrager
@@ -292,6 +294,46 @@ Usage: #inline
 * encounter.reference = "urn:uuid:9dfb916b-3569-4064-baeb-21f071ab69fa"
 * recordedDate = "2024-01-16T21:04:00+01:00"
 
+// Bezug zur Präklinik. Einsatznummer, Zeiten und Adressen sind für das Beispiel angenommen, das Storyboard nennt sie nicht.
+Instance: SB2Notfallepisode
+InstanceOf: AKTIN_PR_notfallepisode
+Usage: #inline
+* identifier[Einsatznummer].type = $aktin-cs-identifier-type#EINSATZ "Einsatznummer"
+* identifier[Einsatznummer].system = "https://leitstelle.example/sid/einsatznummer"
+* identifier[Einsatznummer].value = "2024-0116-R-0457"
+* status = #finished
+* patient.reference = "urn:uuid:6fd08c8f-731f-4354-815a-63692d0faf11"
+* period.start = "2024-01-16T18:38:00+01:00"
+* period.end = "2024-01-16T21:04:00+01:00"
+
+Instance: SB2Einsatzprotokoll
+InstanceOf: AKTIN_PR_dokumentverweis_praeklinik
+Usage: #inline
+* masterIdentifier.system = "urn:ietf:rfc:3986"
+* masterIdentifier.value = "urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407"
+* status = #current
+* type = $LOINC#67796-3
+* subject.reference = "urn:uuid:6fd08c8f-731f-4354-815a-63692d0faf11"
+* date = "2024-01-16T19:18:00+01:00"
+* description = "Präklinische Episodenzusammenfassung des Rettungsdienstes zum Einsatz 2024-0116-R-0457"
+* content.attachment.contentType = #application/fhir+json
+* content.attachment.url = "https://rettungsdienst.example/fhir/Bundle/2c620f72-5611-4bb8-8e7b-de7124c98407"
+* context.encounter.identifier.system = "https://leitstelle.example/sid/einsatznummer"
+* context.encounter.identifier.value = "2024-0116-R-0457"
+* context.encounter.display = "Einsatz des Rettungsdienstes"
+* context.period.start = "2024-01-16T18:38:00+01:00"
+* context.period.end = "2024-01-16T19:16:00+01:00"
+
+Instance: SB2Herkunft
+InstanceOf: AKTIN_PR_herkunft_praeklinik
+Usage: #inline
+* target[0].reference = "urn:uuid:cbbe07a0-58db-49ad-8df3-67418ac476f4"
+* target[1].reference = "urn:uuid:db50dabf-260f-4a70-9709-bfbe5681e16a"
+* recorded = "2024-01-16T19:20:00+01:00"
+* agent.who.display = "Notaufnahme Beispielklinikum"
+* entity.role = #source
+* entity.what.reference = "urn:uuid:83daafe0-4692-4091-85fa-a88001fe2897"
+
 Instance: SB2Composition
 InstanceOf: AKTIN_PR_episodenzusammenfassung_notaufnahmeregister
 Usage: #inline
@@ -308,13 +350,18 @@ Usage: #inline
 * section[sectionTransportmittel].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Rettungswagen mit medizinischer Begleitung, Ankunft 19:16 Uhr</div>"
 * section[sectionTransportmittel].entry[Transportmethode].reference = "urn:uuid:cbbe07a0-58db-49ad-8df3-67418ac476f4"
 * section[sectionTransportmittel].entry[MedizinischeBegleitung].reference = "urn:uuid:db50dabf-260f-4a70-9709-bfbe5681e16a"
+* section[sectionZusatzmodule].text.status = #generated
+* section[sectionZusatzmodule].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Präklinische Episodenzusammenfassung des Rettungsdienstes zum Einsatz 2024-0116-R-0457</div>"
+* section[sectionZusatzmodule].entry[PraeklinischesProtokoll].reference = "urn:uuid:83daafe0-4692-4091-85fa-a88001fe2897"
 * section[sectionErsteinschatzung].text.status = #generated
 * section[sectionErsteinschatzung].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Manchester Triage System um 19:21 Uhr: orange. Präsentationsdiagramm: Generelle Indikatoren</div>"
 * section[sectionErsteinschatzung].entry[Ersteinschatzung].reference = "urn:uuid:17d80c2c-cb8d-460e-8e20-1d9265348a3f"
 * section[sectionErsteinschatzung].entry[Manchester].reference = "urn:uuid:a6fe30df-2cd7-42e5-b3c4-85e66558a3bd"
 * section[sectionNotfallanamnese].text.status = #generated
 * section[sectionNotfallanamnese].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Verschlechterung des Allgemeinzustands seit etwa zwei Tagen (CEDIS 007). Vorstellung beim Internisten um 19:30 Uhr. Bewohnerin eines Pflegeheims nach schwerem Schlaganfall. Vorerkrankungen: Diabetes mellitus Typ 2, arterieller Hypertonus, chronische Niereninsuffizienz Stadium 2. Vormedikation: Beloc zok mite, Ramipril, Furosemid, ASS, Metformin. Blasendauerkatheter bei Harninkontinenz, Katheterurin trübe, dunkel und flockig. Patientin somnolent, reagiert verzögert, zielgerichtete Kommunikation nicht möglich.</div>"
-* section[sectionNotfallanamnese].entry[Cedis].reference = "urn:uuid:9ffa6671-86fc-4eeb-baf4-55546deb4d2e"
+* section[sectionBeschwerden].text.status = #generated
+* section[sectionBeschwerden].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Verschlechterung des Allgemeinzustands seit etwa zwei Tagen. Leitsymptom: Allgemeine Schwäche (CEDIS 007)</div>"
+* section[sectionBeschwerden].entry[Cedis].reference = "urn:uuid:9ffa6671-86fc-4eeb-baf4-55546deb4d2e"
 * section[sectionAllergien].text.status = #generated
 * section[sectionAllergien].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Keine Allergien bekannt</div>"
 * section[sectionVitalparameter].text.status = #generated
@@ -412,3 +459,9 @@ Description: "Dokument-Bundle zu Storyboard 2: Einweisung durch den KV-Notdienst
 * entry[26].resource = SB2DiagnoseSepsis
 * entry[27].fullUrl = "urn:uuid:943731f2-1b6b-442b-acae-7e6a93995fb1"
 * entry[27].resource = SB2DiagnoseSchock
+* entry[28].fullUrl = "urn:uuid:bc19b99f-f5ec-4a83-907f-3f2cbc80877f"
+* entry[28].resource = SB2Notfallepisode
+* entry[29].fullUrl = "urn:uuid:83daafe0-4692-4091-85fa-a88001fe2897"
+* entry[29].resource = SB2Einsatzprotokoll
+* entry[30].fullUrl = "urn:uuid:a8f30aef-e744-4470-bcb3-1602d75c65ab"
+* entry[30].resource = SB2Herkunft

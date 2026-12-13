@@ -123,22 +123,24 @@ Usage: #inline
 * component[SystolicBP].valueQuantity = 130 'mm[Hg]' "mmHg"
 * component[DiastolicBP].valueQuantity = 89 'mm[Hg]' "mmHg"
 
+// CT und Orthese haben kein eigenes Profil. Beide nutzen die Wildcard „Maßnahme / Prozedur (SNOMED)“ aus dem Verzeichnis der Wildcards.
 Instance: SB1CTSprunggelenk
-InstanceOf: ISiKProzedur
+InstanceOf: AKTIN_PR_wildcard_therapie
 Usage: #inline
+* instantiatesUri = "https://art-decor.org/ad/#/aktin-/datasets/dataset/2.16.840.1.113883.2.6.60.3.1.11/2023-12-28T22:06:39/concept/2.16.840.1.113883.2.6.60.3.2.9.30092/2025-12-22T21:41:18"
 * status = #completed
-* category.coding[SNOMED-CT] = $SCT#363679005 "Imaging (procedure)"
-* code.coding[SNOMED-CT] = $SCT#426817008 "Computed tomography of left ankle (procedure)"
+* code = $SCT#426817008 "Computed tomography of left ankle (procedure)"
 * code.text = "CT Sprunggelenk links"
 * subject.reference = "urn:uuid:28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2"
 * encounter.reference = "urn:uuid:5ea648a0-ffec-40c2-9a4d-4b3fef4035c6"
 * performedDateTime = "2024-01-17T16:50:00+01:00"
 
 Instance: SB1Orthese
-InstanceOf: ISiKProzedur
+InstanceOf: AKTIN_PR_wildcard_therapie
 Usage: #inline
+* instantiatesUri = "https://art-decor.org/ad/#/aktin-/datasets/dataset/2.16.840.1.113883.2.6.60.3.1.11/2023-12-28T22:06:39/concept/2.16.840.1.113883.2.6.60.3.2.9.30092/2025-12-22T21:41:18"
 * status = #completed
-* category.coding[SNOMED-CT] = $SCT#277132007 "Therapeutic procedure (procedure)"
+* code = $SCT#228595003 "Provision of orthosis (procedure)"
 * code.text = "Anlage einer Sprunggelenkorthese"
 * subject.reference = "urn:uuid:28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2"
 * encounter.reference = "urn:uuid:5ea648a0-ffec-40c2-9a4d-4b3fef4035c6"
@@ -197,7 +199,9 @@ Usage: #inline
 * section[sectionErsteinschatzung].entry[Manchester].reference = "urn:uuid:f4123637-cf28-4c0f-9ad8-3557d06f420a"
 * section[sectionNotfallanamnese].text.status = #generated
 * section[sectionNotfallanamnese].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Distorsionstrauma des linken Fußes beim Fußballtraining. Leitsymptom: Verletzung untere Extremität (CEDIS 557). Anamnese durch den Unfallchirurgen um 16:32 Uhr: keine Vorerkrankungen, keine regelmäßigen Medikamente.</div>"
-* section[sectionNotfallanamnese].entry[Cedis].reference = "urn:uuid:6fbeb385-df95-4c59-b653-a7c10da0f6b5"
+* section[sectionBeschwerden].text.status = #generated
+* section[sectionBeschwerden].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Verletzung des linken Fußes beim Fußballtraining. Leitsymptom: Verletzung untere Extremität (CEDIS 557)</div>"
+* section[sectionBeschwerden].entry[Cedis].reference = "urn:uuid:6fbeb385-df95-4c59-b653-a7c10da0f6b5"
 * section[sectionVitalparameter].text.status = #generated
 * section[sectionVitalparameter].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Atemfrequenz 12/min, Herzfrequenz 80/min, Blutdruck 130/89 mmHg</div>"
 * section[sectionVitalparameter].entry[Atemfrequenz].reference = "urn:uuid:9c10c63b-4952-4944-b23b-91d4b1f858fa"
@@ -205,10 +209,10 @@ Usage: #inline
 * section[sectionVitalparameter].entry[Blutdruck].reference = "urn:uuid:2029edb9-c71f-49ff-a195-e0d9096af687"
 * section[sectionDiagnostik].text.status = #generated
 * section[sectionDiagnostik].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">CT Sprunggelenk links um 16:50 Uhr: Ausschluss einer Fraktur</div>"
-* section[sectionDiagnostik].entry[+].reference = "urn:uuid:23d2270a-591c-4bca-a66a-562b117555f9"
+* section[sectionDiagnostik].entry[WildcardProzedur].reference = "urn:uuid:23d2270a-591c-4bca-a66a-562b117555f9"
 * section[sectionMassnahmen].text.status = #generated
 * section[sectionMassnahmen].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Anlage einer Sprunggelenkorthese um 17:14 Uhr</div>"
-* section[sectionMassnahmen].entry[+].reference = "urn:uuid:1bca7dde-6574-4c4e-af44-b13ee8cdb265"
+* section[sectionMassnahmen].entry[WildcardTherapie].reference = "urn:uuid:1bca7dde-6574-4c4e-af44-b13ee8cdb265"
 * section[sectionPharmakotherapie].text.status = #generated
 * section[sectionPharmakotherapie].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Diclofenac, Ibuprofen</div>"
 * section[sectionPharmakotherapie].entry[+].reference = "urn:uuid:cf855a7b-ab4c-4a10-b436-dd14c2dac8e5"
