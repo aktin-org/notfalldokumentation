@@ -14,3 +14,4 @@ Description: "Identifier-Typen der AKTIN Notfalldokumentation, die nicht in v2-0
 * ^content = #complete
 
 * #EPI "Episodennummer" "Kennzeichen einer Behandlungsepisode in der Notaufnahme (Datenelement 20093)"
+* #EINSATZ "Einsatznummer" "Einsatznummer des Rettungsdienstes, unter der die Leitstelle oder der Rettungsdienst einen Einsatz führt (Notfalleinsatzprotokoll, Datenelement 5007)"
