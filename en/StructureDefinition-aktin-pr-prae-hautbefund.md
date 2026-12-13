@@ -191,6 +191,19 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-hau
       "mustSupport" : true
     },
     {
+      "id" : "Observation.code.coding:LOINC",
+      "path" : "Observation.code.coding",
+      "sliceName" : "LOINC",
+      "short" : "LOINC-Code aus dem MIND-Panel 88677-0, zusätzlich zum SNOMED-CT-Code",
+      "min" : 0,
+      "max" : "1",
+      "patternCoding" : {
+        "system" : "http://loinc.org",
+        "code" : "8709-8",
+        "display" : "Physical findings of Skin"
+      }
+    },
+    {
       "id" : "Observation.code.text",
       "path" : "Observation.code.text",
       "patternString" : "Hautbefund"

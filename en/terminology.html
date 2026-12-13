@@ -699,6 +699,16 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
 <tr>
   <td><a href="ValueSet-aktin-vs-12-kanal-ekg.html">AKTIN_VS_12_kanal_ekg</a></td>
   <td><strong>12-Kanal-EKG</strong><p></p>Value Set für die Werteliste „12-Kanal-EKG“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)).</td>
@@ -1912,6 +1922,21 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
  
 
 <tr>
+  <td><a href="CodeSystem-aktin-cs-beobachtungen.html">AKTIN_CS_beobachtungen</a></td>
+  <td><strong>AKTIN-Codes für Beobachtungen ohne Standardcode</strong><p></p>AKTIN-Codes für Beobachtungen, für die es keinen passenden Code in LOINC oder SNOMED CT gibt.
+
+**Regel**
+
+Standardcodes haben Vorrang. Ein Code steht nur in diesem Code System, solange für die Beobachtung kein Standardcode bestimmt ist. Wird später ein Standardcode bestimmt, tritt er im Profil als weiteres Coding neben den AKTIN-Code. Der AKTIN-Code bleibt für eine Übergangszeit gültig, damit die Zuordnung jederzeit eindeutig ist.
+
+**Herkunft**
+
+Das Code System hieß bis zur Version 1.0.0 des Leitfadens „Zukünftige LOINC Terme“ (aktin-cs-future-loincs) und in ART-DECOR zuletzt „Kandidaten LOINC Terme“ (aktin-cs-candidate-loincs). Die OID und alle bisherigen Codes sind unverändert. Anträge bei LOINC sind bisher nicht gestellt. Das Präfix FLN der älteren Codes stammt aus dieser Zeit und hat keine eigene Bedeutung mehr. Das Code System gilt für die Szenarien Notaufnahme und Präklinische Notfalldokumentation.</td>
+</tr>
+
+ 
+
+<tr>
   <td><a href="CodeSystem-aktin-cs-beschreibung-des-einsatzortes.html">AKTIN_CS_beschreibung_des_einsatzortes</a></td>
   <td><strong>Beschreibung des Einsatzortes</strong><p></p>Kodesystem mit den gültigen Kodes der Werteliste „Beschreibung des Einsatzortes“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: EinsatzortTyp.</td>
 </tr>
@@ -2055,19 +2080,6 @@ Legenda
 <tr>
   <td><a href="CodeSystem-aktin-cs-feldnamen.html">AKTIN_CS_feldnamen</a></td>
   <td><strong>Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1</strong><p></p>Kodesystem mit den Kapitel- und Feldnamen (Spalte „Kapitel-/Feldname“) des Datensatzes DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 als Kodes.</td>
-</tr>
-
- 
-
-<tr>
-  <td><a href="CodeSystem-aktin-cs-future-loincs.html">Future_loincs</a></td>
-  <td><strong>Zukünftige LOINC Terme</strong><p></p>Dieses Codessystem umfasst zukünftige LOINC Terme zur Nutzung in der Notfalldokumentation.
-
-**Hintergrund**
-
-In der Notfalldokumentation werden gerade bei Registermeldungen Terme verwendet, die noch nicht in LOINC (oder anderswo) verfügbar sind. Allerdings sind die meisten dieser Begriffe Kandidaten,                     um in LOINC als neue Codes aufgenommen zu werden. Um eine sofortige Nutzung von annotierten Termen zu gewährleisten und sie dennoch zu einem späteren Zeitpunkt nach der Einführung der offiziellen LOINC Codes übergangsmäßig zugleich zu verwenden und eine eindeutige Zuordnung zu allen Zeiten zu erlauben, werden die meisten zukünftige LOINC Terme zur Nutzung in der                     Notfalldokumentation hier mit einem "Notfall"-Code versehen.
-
-Die Ersatz-Terme sind zusammengesetzt aus "FLN" für "Future LOINC", einem Bindestrich und einem Code als Differenzierungskonzept.</td>
 </tr>
 
  
@@ -2390,13 +2402,6 @@ Die Ersatz-Terme sind zusammengesetzt aus "FLN" für "Future LOINC", einem Binde
 <tr>
   <td><a href="CodeSystem-aktin-cs-prae-befundzeitpunkt.html">AKTIN_CS_prae_befundzeitpunkt</a></td>
   <td><strong>Befundzeitpunkt Präklinik</strong><p></p>Kennzeichnet, ob ein Befund des Notfalleinsatzes zum Erstbefund oder zum Abschlussbefund bei Übergabe gehört. Die Kennzeichnung steht als zusätzliche Kategorie in Observation.category.</td>
-</tr>
-
- 
-
-<tr>
-  <td><a href="CodeSystem-aktin-cs-prae-beobachtung.html">AKTIN_CS_prae_beobachtung</a></td>
-  <td><strong>Beobachtungen Präklinik ohne Standardcode</strong><p></p>Vorläufige Codes für Beobachtungen der Präklinik, für die noch kein geprüfter SNOMED-CT- oder LOINC-Code festgelegt ist. Die Codes werden ersetzt, sobald ein Standardcode bestimmt ist.</td>
 </tr>
 
  
@@ -3231,6 +3236,18 @@ Die Ersatz-Terme sind zusammengesetzt aus "SCT-POCC" für SNOMED-CT Postkoordini
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
 
 </tbody>
 </table>
@@ -3245,8 +3262,6 @@ Die Ersatz-Terme sind zusammengesetzt aus "SCT-POCC" für SNOMED-CT Postkoordini
 </tr>
 </thead>
 <tbody>
- 
-
  
 
  
@@ -3530,7 +3545,7 @@ Die Ersatz-Terme sind zusammengesetzt aus "SCT-POCC" für SNOMED-CT Postkoordini
   <td><a href="ConceptMap-aktin-cm-notaufnahmeregister-transitionsversion.html">AktinConceptMapNotaufnahmeregisterTransitionsversion</a></td>
   <td><strong>AKTIN Mapping Notaufnahmeregister Transitionsversion</strong><p></p>Mapping der Elemente des logischen Modells Notaufnahmeregister Transitionsversion (ART-DECOR-Transaktion 2.16.840.1.113883.2.6.60.3.4.60) auf die Profile und Elemente der Episodenzusammenfassung Notaufnahmeregister.
 
-Noch ohne Zielprofil und deshalb hier nicht aufgeführt: Direkter Arztkontakt (21559); Wildcard: Diagnostik (29601); Klinisch relevante Zeitangaben (29608); Zeitpunkt (29603); Zeitraum (29609); Code (29604); Wert (29605); Definitorischer Link (29606); Wildcard: Therapie (29610); Klinisch relevante Zeitangaben (29613); Zeitpunkt (29614); Zeitraum (29615); Code (29612); Definitorischer Link (29611).</td>
+Alle Elemente der Transaktion haben ein Zielprofil.</td>
 </tr>
 
  
@@ -4122,6 +4137,18 @@ Noch ohne Zielprofil und deshalb hier nicht aufgeführt: Direkter Arztkontakt (2
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
 
 </tbody>
 </table>
@@ -4158,13 +4185,13 @@ Noch ohne Zielprofil und deshalb hier nicht aufgeführt: Direkter Arztkontakt (2
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-13 17:11:00 +0000">
+  <span title="2026-12-13 19:19:00 +0000">
     2026-12-13
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l4374">​</a>
+            <div style="color: #333333"><a name="l4361">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>

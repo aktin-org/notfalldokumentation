@@ -5,7 +5,7 @@
 **Usages:**
 
 * Use this Profile: [Bundle (Episodenzusammenfassung Notaufnahmeregister)](StructureDefinition-aktin-pr-bundle-episodenzusammenfassung-notaufnahmeregister.md)
-* Refer to this Profile: [Abschlussdiagnose (AKTIN)](StructureDefinition-aktin-pr-abschlussdiagnose.md), [Allergie (AKTIN)](StructureDefinition-aktin-pr-allergie.md), [Beschwerden bei Vorstellung CEDIS (AKTIN)](StructureDefinition-aktin-pr-beschwerden-bei-vorstellung-cedis.md), [Composition (Episodenzusammenfassung Notaufnahmeregister)](StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.md)... Show 2 more, [Ergebnis der Ersteinschätzung (AKTIN)](StructureDefinition-aktin-pr-ergebnis-der-ersteinschatzung.md) and [Tetanusschutz (AKTIN)](StructureDefinition-aktin-pr-tetanusschutz.md)
+* Refer to this Profile: [Abschlussdiagnose (AKTIN)](StructureDefinition-aktin-pr-abschlussdiagnose.md), [Allergie (AKTIN)](StructureDefinition-aktin-pr-allergie.md), [Beschwerden bei Vorstellung CEDIS (AKTIN)](StructureDefinition-aktin-pr-beschwerden-bei-vorstellung-cedis.md), [Direkter Arztkontakt (AKTIN)](StructureDefinition-aktin-pr-direkter-arztkontakt.md)... Show 5 more, [Composition (Episodenzusammenfassung Notaufnahmeregister)](StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.md), [Ergebnis der Ersteinschätzung (AKTIN)](StructureDefinition-aktin-pr-ergebnis-der-ersteinschatzung.md), [Tetanusschutz (AKTIN)](StructureDefinition-aktin-pr-tetanusschutz.md), [Wildcard: Diagnostik (AKTIN)](StructureDefinition-aktin-pr-wildcard-diagnostik.md) and [Wildcard: Therapie (AKTIN)](StructureDefinition-aktin-pr-wildcard-therapie.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/org.aktin.notfalldokumentation|current/StructureDefinition/StructureDefinition-aktin-pr-aufenthalt.json)
 
@@ -167,6 +167,16 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-aufentha
       }]
     },
     {
+      "id" : "Encounter.episodeOfCare",
+      "path" : "Encounter.episodeOfCare",
+      "short" : "Notfallepisode, die den Aufenthalt mit dem Einsatz des Rettungsdienstes verbindet. Trägt die Einsatznummer.",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-notfallepisode"]
+      }],
+      "mustSupport" : true
+    },
+    {
       "id" : "Encounter.participant",
       "path" : "Encounter.participant",
       "mustSupport" : true
@@ -230,10 +240,17 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-aufentha
       "id" : "Encounter.hospitalization.dischargeDisposition",
       "path" : "Encounter.hospitalization.dischargeDisposition",
       "short" : "Typ Verlegung (Datenelement 20021) oder Typ Entlassung (Datenelement 20022)",
+      "comment" : "Die Episodenzusammenfassung hat für Verlegung und Entlassung keinen eigenen Abschnitt. Die Angabe steht nur hier, kodiert in coding und als Text in text.",
       "binding" : {
         "strength" : "required",
         "valueSet" : "http://aktin.org/fhir/ValueSet/aktin-vs-referral-discharge"
       }
+    },
+    {
+      "id" : "Encounter.hospitalization.dischargeDisposition.text",
+      "path" : "Encounter.hospitalization.dischargeDisposition.text",
+      "short" : "Verlegung oder Entlassung als Text",
+      "mustSupport" : true
     },
     {
       "id" : "Encounter.location",

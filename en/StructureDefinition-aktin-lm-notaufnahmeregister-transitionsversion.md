@@ -306,7 +306,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-lm-notaufna
       "path" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.ParameterDerErsteinschatzung",
       "short" : "Parameter der Ersteinschätzung (29249)",
       "definition" : "ID: 2.16.840.1.113883.2.6.60.3.2.9.29249--20231120000000",
-      "min" : 1,
+      "min" : 0,
       "max" : "1",
       "type" : [{
         "code" : "BackboneElement"

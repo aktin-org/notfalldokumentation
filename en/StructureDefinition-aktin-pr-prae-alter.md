@@ -93,7 +93,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-alt
     "element" : [{
       "id" : "Observation",
       "path" : "Observation",
-      "comment" : "Abbildung: Alter (5052). Das Alter ist im Notfalleinsatzprotokoll verpflichtend, das Geburtsdatum nicht. Ist das Geburtsdatum bekannt, steht es zusätzlich in Patient.birthDate (aktin-pr-patient). Bezugspunkt des Alters ist die Eintreffzeit."
+      "comment" : "Abbildung: Alter (5052). Das Alter ist im Notfalleinsatzprotokoll verpflichtend, das Geburtsdatum nicht. Ist das Geburtsdatum bekannt, steht es zusätzlich in Patient.birthDate (aktin-pr-patient). Bezugspunkt des Alters ist die Eintreffzeit. Das Alter ist bewusst eine Observation und keine Extension an Patient: Es ist im Einsatz oft geschätzt, es gilt nur zu einem Zeitpunkt, und für die Beobachtung gibt es Standardcodes."
     },
     {
       "id" : "Observation.status",
@@ -129,6 +129,19 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-alt
         "display" : "Current chronological age"
       },
       "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code.coding:LOINC",
+      "path" : "Observation.code.coding",
+      "sliceName" : "LOINC",
+      "short" : "LOINC-Code aus dem MIND-Panel 88677-0, zusätzlich zum SNOMED-CT-Code",
+      "min" : 0,
+      "max" : "1",
+      "patternCoding" : {
+        "system" : "http://loinc.org",
+        "code" : "30525-0",
+        "display" : "Age"
+      }
     },
     {
       "id" : "Observation.code.text",

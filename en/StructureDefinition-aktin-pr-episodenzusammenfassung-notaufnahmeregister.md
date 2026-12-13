@@ -37,7 +37,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
   "name" : "AKTIN_PR_episodenzusammenfassung_notaufnahmeregister",
   "title" : "Composition (Episodenzusammenfassung Notaufnahmeregister)",
   "status" : "draft",
-  "date" : "2026-12-13T17:11:06+00:00",
+  "date" : "2026-12-13T19:19:48+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -402,8 +402,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
         "rules" : "open"
       },
       "short" : "Ersteinschatzung",
-      "definition" : "Ersteinschatzung",
-      "min" : 1
+      "definition" : "Ersteinschatzung"
     },
     {
       "id" : "Composition.section:sectionErsteinschatzung.entry:Ersteinschatzung",
@@ -411,7 +410,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
       "sliceName" : "Ersteinschatzung",
       "short" : "Ersteinschätzung",
       "definition" : "Ersteinschätzung",
-      "min" : 1,
+      "min" : 0,
       "max" : "1",
       "type" : [{
         "code" : "Reference",
@@ -442,6 +441,19 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-esitriage"]
+      }]
+    },
+    {
+      "id" : "Composition.section:sectionErsteinschatzung.entry:DirekterArztkontakt",
+      "path" : "Composition.section.entry",
+      "sliceName" : "DirekterArztkontakt",
+      "short" : "Direkter Arztkontakt",
+      "definition" : "Direkter Arztkontakt",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-direkter-arztkontakt"]
       }]
     },
     {
@@ -490,7 +502,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
     {
       "id" : "Composition.section:sectionNotfallanamnese.text",
       "path" : "Composition.section.text",
-      "short" : "Notfallanamnese des Patienten (Datenelement 40) und Beschwerden bei Vorstellung als Freitext (Datenelement 36)",
+      "short" : "Notfallanamnese des Patienten (Datenelement 40)",
       "min" : 1
     },
     {
@@ -506,19 +518,6 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
       },
       "short" : "Notfallanamnese",
       "definition" : "Notfallanamnese"
-    },
-    {
-      "id" : "Composition.section:sectionNotfallanamnese.entry:Cedis",
-      "path" : "Composition.section.entry",
-      "sliceName" : "Cedis",
-      "short" : "Cedis",
-      "definition" : "Cedis",
-      "min" : 0,
-      "max" : "1",
-      "type" : [{
-        "code" : "Reference",
-        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-beschwerden-bei-vorstellung-cedis"]
-      }]
     },
     {
       "id" : "Composition.section:sectionNotfallanamnese.entry:Unfallursache",
@@ -574,6 +573,82 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
     },
     {
       "id" : "Composition.section:sectionNotfallanamnese.emptyReason",
+      "path" : "Composition.section.emptyReason",
+      "max" : "0",
+      "mustSupport" : false
+    },
+    {
+      "id" : "Composition.section:sectionBeschwerden",
+      "path" : "Composition.section",
+      "sliceName" : "sectionBeschwerden",
+      "short" : "Beschwerden bei Vorstellung Section",
+      "definition" : "Beschwerden bei Vorstellung",
+      "min" : 0,
+      "max" : "1"
+    },
+    {
+      "id" : "Composition.section:sectionBeschwerden.title",
+      "path" : "Composition.section.title",
+      "min" : 1,
+      "patternString" : "Beschwerden bei Vorstellung"
+    },
+    {
+      "id" : "Composition.section:sectionBeschwerden.code",
+      "path" : "Composition.section.code",
+      "min" : 1,
+      "patternCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://loinc.org",
+          "code" : "46239-0",
+          "display" : "Chief complaint+Reason for visit Narrative"
+        }]
+      }
+    },
+    {
+      "id" : "Composition.section:sectionBeschwerden.code.coding",
+      "path" : "Composition.section.code.coding",
+      "min" : 1
+    },
+    {
+      "id" : "Composition.section:sectionBeschwerden.code.text",
+      "path" : "Composition.section.code.text",
+      "patternString" : "Beschwerden bei Vorstellung"
+    },
+    {
+      "id" : "Composition.section:sectionBeschwerden.text",
+      "path" : "Composition.section.text",
+      "short" : "Beschwerden bei Vorstellung als Freitext (Datenelement 36)",
+      "min" : 1
+    },
+    {
+      "id" : "Composition.section:sectionBeschwerden.entry",
+      "path" : "Composition.section.entry",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "profile",
+          "path" : "resolve()"
+        }],
+        "ordered" : false,
+        "rules" : "open"
+      },
+      "short" : "Beschwerden",
+      "definition" : "Beschwerden"
+    },
+    {
+      "id" : "Composition.section:sectionBeschwerden.entry:Cedis",
+      "path" : "Composition.section.entry",
+      "sliceName" : "Cedis",
+      "short" : "Cedis",
+      "definition" : "Cedis",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-beschwerden-bei-vorstellung-cedis"]
+      }]
+    },
+    {
+      "id" : "Composition.section:sectionBeschwerden.emptyReason",
       "path" : "Composition.section.emptyReason",
       "max" : "0",
       "mustSupport" : false
@@ -680,50 +755,68 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
       "mustSupport" : false
     },
     {
-      "id" : "Composition.section:sectionSchwangerschaft",
+      "id" : "Composition.section:sectionKlinischeBasisinformationen",
       "path" : "Composition.section",
-      "sliceName" : "sectionSchwangerschaft",
-      "short" : "Schwangerschaft Section",
-      "definition" : "Schwangerschaftsstatus",
+      "sliceName" : "sectionKlinischeBasisinformationen",
+      "short" : "Klinische Basisinformationen Section",
+      "definition" : "Klinische Basisinformationen",
       "min" : 0,
       "max" : "1"
     },
     {
-      "id" : "Composition.section:sectionSchwangerschaft.title",
+      "id" : "Composition.section:sectionKlinischeBasisinformationen.title",
       "path" : "Composition.section.title",
       "min" : 1,
-      "patternString" : "Schwangerschaft"
+      "patternString" : "Klinische Basisinformationen"
     },
     {
-      "id" : "Composition.section:sectionSchwangerschaft.code",
+      "id" : "Composition.section:sectionKlinischeBasisinformationen.code",
       "path" : "Composition.section.code",
       "min" : 1,
       "patternCodeableConcept" : {
         "coding" : [{
           "system" : "http://loinc.org",
-          "code" : "10162-6",
-          "display" : "History of pregnancies Narrative"
+          "code" : "55752-0",
+          "display" : "Clinical information"
         }]
       }
     },
     {
-      "id" : "Composition.section:sectionSchwangerschaft.code.coding",
+      "id" : "Composition.section:sectionKlinischeBasisinformationen.code.coding",
       "path" : "Composition.section.code.coding",
       "min" : 1
     },
     {
-      "id" : "Composition.section:sectionSchwangerschaft.code.text",
+      "id" : "Composition.section:sectionKlinischeBasisinformationen.code.text",
       "path" : "Composition.section.code.text",
-      "patternString" : "Schwangerschaft"
+      "patternString" : "Klinische Basisinformationen"
     },
     {
-      "id" : "Composition.section:sectionSchwangerschaft.text",
+      "id" : "Composition.section:sectionKlinischeBasisinformationen.text",
       "path" : "Composition.section.text",
       "min" : 1
     },
     {
-      "id" : "Composition.section:sectionSchwangerschaft.entry",
+      "id" : "Composition.section:sectionKlinischeBasisinformationen.entry",
       "path" : "Composition.section.entry",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "profile",
+          "path" : "resolve()"
+        }],
+        "ordered" : false,
+        "rules" : "open"
+      },
+      "short" : "Klinische Basisinformationen",
+      "definition" : "Klinische Basisinformationen"
+    },
+    {
+      "id" : "Composition.section:sectionKlinischeBasisinformationen.entry:Schwangerschaft",
+      "path" : "Composition.section.entry",
+      "sliceName" : "Schwangerschaft",
+      "short" : "Schwangerschaftsstatus",
+      "definition" : "Schwangerschaftsstatus",
+      "min" : 0,
       "max" : "1",
       "type" : [{
         "code" : "Reference",
@@ -731,56 +824,12 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
       }]
     },
     {
-      "id" : "Composition.section:sectionSchwangerschaft.emptyReason",
-      "path" : "Composition.section.emptyReason",
-      "max" : "0",
-      "mustSupport" : false
-    },
-    {
-      "id" : "Composition.section:sectionTetanusschutz",
-      "path" : "Composition.section",
-      "sliceName" : "sectionTetanusschutz",
-      "short" : "Tetanusschutz Section",
+      "id" : "Composition.section:sectionKlinischeBasisinformationen.entry:Tetanusschutz",
+      "path" : "Composition.section.entry",
+      "sliceName" : "Tetanusschutz",
+      "short" : "Tetanusschutz",
       "definition" : "Tetanusschutz",
       "min" : 0,
-      "max" : "1"
-    },
-    {
-      "id" : "Composition.section:sectionTetanusschutz.title",
-      "path" : "Composition.section.title",
-      "min" : 1,
-      "patternString" : "Tetanusschutz"
-    },
-    {
-      "id" : "Composition.section:sectionTetanusschutz.code",
-      "path" : "Composition.section.code",
-      "min" : 1,
-      "patternCodeableConcept" : {
-        "coding" : [{
-          "system" : "http://loinc.org",
-          "code" : "11369-6",
-          "display" : "History of Immunization Narrative"
-        }]
-      }
-    },
-    {
-      "id" : "Composition.section:sectionTetanusschutz.code.coding",
-      "path" : "Composition.section.code.coding",
-      "min" : 1
-    },
-    {
-      "id" : "Composition.section:sectionTetanusschutz.code.text",
-      "path" : "Composition.section.code.text",
-      "patternString" : "Tetanusschutz"
-    },
-    {
-      "id" : "Composition.section:sectionTetanusschutz.text",
-      "path" : "Composition.section.text",
-      "min" : 1
-    },
-    {
-      "id" : "Composition.section:sectionTetanusschutz.entry",
-      "path" : "Composition.section.entry",
       "max" : "1",
       "type" : [{
         "code" : "Reference",
@@ -788,7 +837,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
       }]
     },
     {
-      "id" : "Composition.section:sectionTetanusschutz.emptyReason",
+      "id" : "Composition.section:sectionKlinischeBasisinformationen.emptyReason",
       "path" : "Composition.section.emptyReason",
       "max" : "0",
       "mustSupport" : false
@@ -1250,6 +1299,32 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
       }]
     },
     {
+      "id" : "Composition.section:sectionDiagnostik.entry:WildcardDiagnostik",
+      "path" : "Composition.section.entry",
+      "sliceName" : "WildcardDiagnostik",
+      "short" : "Wildcard Diagnostik",
+      "definition" : "Wildcard Diagnostik",
+      "min" : 0,
+      "max" : "*",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-wildcard-diagnostik"]
+      }]
+    },
+    {
+      "id" : "Composition.section:sectionDiagnostik.entry:WildcardProzedur",
+      "path" : "Composition.section.entry",
+      "sliceName" : "WildcardProzedur",
+      "short" : "Wildcard für durchgeführte diagnostische Prozeduren",
+      "definition" : "Wildcard für durchgeführte diagnostische Prozeduren ohne eigenes Profil",
+      "min" : 0,
+      "max" : "*",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-wildcard-therapie"]
+      }]
+    },
+    {
       "id" : "Composition.section:sectionDiagnostik.emptyReason",
       "path" : "Composition.section.emptyReason",
       "max" : "0",
@@ -1322,6 +1397,19 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-isolation"]
+      }]
+    },
+    {
+      "id" : "Composition.section:sectionMassnahmen.entry:WildcardTherapie",
+      "path" : "Composition.section.entry",
+      "sliceName" : "WildcardTherapie",
+      "short" : "Wildcard Therapie",
+      "definition" : "Wildcard Therapie",
+      "min" : 0,
+      "max" : "*",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-wildcard-therapie"]
       }]
     },
     {
@@ -1499,50 +1587,76 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-episoden
       "mustSupport" : false
     },
     {
-      "id" : "Composition.section:sectionVerlegungEntlassung",
+      "id" : "Composition.section:sectionZusatzmodule",
       "path" : "Composition.section",
-      "sliceName" : "sectionVerlegungEntlassung",
-      "short" : "Verlegungs-/Entlassungsinformationen Section",
-      "definition" : "Verlegungs-/Entlassungsinformationen",
+      "sliceName" : "sectionZusatzmodule",
+      "short" : "Zusatzmodule Section",
+      "definition" : "Verweise auf weitere Dokumentation zur Episode",
       "min" : 0,
       "max" : "1"
     },
     {
-      "id" : "Composition.section:sectionVerlegungEntlassung.title",
+      "id" : "Composition.section:sectionZusatzmodule.title",
       "path" : "Composition.section.title",
       "min" : 1,
-      "patternString" : "Verlegungs-/Entlassungsinformationen"
+      "patternString" : "Zusatzmodule"
     },
     {
-      "id" : "Composition.section:sectionVerlegungEntlassung.code",
+      "id" : "Composition.section:sectionZusatzmodule.code",
       "path" : "Composition.section.code",
       "min" : 1,
       "patternCodeableConcept" : {
         "coding" : [{
           "system" : "http://loinc.org",
-          "code" : "67661-9",
-          "display" : "EMS disposition Narrative NEMSIS"
+          "code" : "11516-2",
+          "display" : "Physician Episode of care medical records"
         }]
       }
     },
     {
-      "id" : "Composition.section:sectionVerlegungEntlassung.code.coding",
+      "id" : "Composition.section:sectionZusatzmodule.code.coding",
       "path" : "Composition.section.code.coding",
       "min" : 1
     },
     {
-      "id" : "Composition.section:sectionVerlegungEntlassung.code.text",
+      "id" : "Composition.section:sectionZusatzmodule.code.text",
       "path" : "Composition.section.code.text",
-      "patternString" : "Verlegungs-/Entlassungsinformationen"
+      "patternString" : "Zusatzmodule"
     },
     {
-      "id" : "Composition.section:sectionVerlegungEntlassung.text",
+      "id" : "Composition.section:sectionZusatzmodule.text",
       "path" : "Composition.section.text",
-      "short" : "Typ Verlegung und Typ Entlassung stehen strukturiert in Encounter.hospitalization.dischargeDisposition des Aufenthalts",
       "min" : 1
     },
     {
-      "id" : "Composition.section:sectionVerlegungEntlassung.emptyReason",
+      "id" : "Composition.section:sectionZusatzmodule.entry",
+      "path" : "Composition.section.entry",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "profile",
+          "path" : "resolve()"
+        }],
+        "ordered" : false,
+        "rules" : "open"
+      },
+      "short" : "Weitere Dokumentation",
+      "definition" : "Weitere Dokumentation"
+    },
+    {
+      "id" : "Composition.section:sectionZusatzmodule.entry:PraeklinischesProtokoll",
+      "path" : "Composition.section.entry",
+      "sliceName" : "PraeklinischesProtokoll",
+      "short" : "Notfalleinsatzprotokoll des Rettungsdienstes",
+      "definition" : "Verweis auf das Notfalleinsatzprotokoll des Rettungsdienstes",
+      "min" : 0,
+      "max" : "*",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-dokumentverweis-praeklinik"]
+      }]
+    },
+    {
+      "id" : "Composition.section:sectionZusatzmodule.emptyReason",
       "path" : "Composition.section.emptyReason",
       "max" : "0",
       "mustSupport" : false

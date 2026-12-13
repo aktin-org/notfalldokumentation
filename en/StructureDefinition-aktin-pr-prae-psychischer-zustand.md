@@ -191,6 +191,19 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-psy
       "mustSupport" : true
     },
     {
+      "id" : "Observation.code.coding:LOINC",
+      "path" : "Observation.code.coding",
+      "sliceName" : "LOINC",
+      "short" : "LOINC-Code aus dem MIND-Panel 88677-0, zusätzlich zum SNOMED-CT-Code",
+      "min" : 0,
+      "max" : "1",
+      "patternCoding" : {
+        "system" : "http://loinc.org",
+        "code" : "8693-4",
+        "display" : "Mental status"
+      }
+    },
+    {
       "id" : "Observation.code.text",
       "path" : "Observation.code.text",
       "patternString" : "Psychischer Zustand"

@@ -516,6 +516,8 @@ antwort -&gt; gabe.dosage as dosierung then {
 
 <p>Bei vielen Beobachtungen sind LOINC-Codes vorgesehen, vor allem in den bekannten Bausteinen. So wird Atemfrequenz mit LOINC 9279-1 "Respiratory rate" annotiert. Im Zuge der Förderung der Nutzung von SNOMED-CT wird in den AKTIN-Profilen vielerorts ebenfalls fixe SNOMED-CT Codes zur Annotation genutzt, die sich regelhaft auch in den fachinhaltlichen ART-DECOR Definitionen als Terminologie-Assoziationen wiederfinden.</p>
 
+<p><strong>SNOMED CT als Referenzterminologie.</strong> SNOMED CT ist die Referenzterminologie der AKTIN Akte „Notfalldokumentation“. Neue Profile legen den Code einer Beobachtung und ihre kodierten Werte in SNOMED CT fest. Eine Ausnahme gilt für abgeleitete Profile: Gibt das Profil, von dem abgeleitet wird, LOINC als primären Code vor und sieht es SNOMED CT als weiteren Code vor oder lässt es ihn zu, dann bleibt LOINC der primäre Code. Das gilt zum Beispiel für die Vitalparameter nach ISiK, bei denen LOINC der Pflichtcode ist. In den neuen Profilen der Präklinik steht ein LOINC-Code als zusätzliches, optionales Coding neben dem SNOMED-CT-Code, wo ein passender Code vorliegt. Die Codes stammen aus dem LOINC-Panel 88677-0, das die DIVI für das MIND-Protokoll eingerichtet hat. Gibt es weder in SNOMED CT noch in LOINC einen passenden Code, führt das Code System <a href="CodeSystem-aktin-cs-beobachtungen.html">AKTIN-Codes für Beobachtungen ohne Standardcode</a> einen eigenen Code.</p>
+
 <div style="clear:both;"></div>
 <p><img src="TermAssocBeispiel.png" alt="Mehrere Terminologie-Assoziationen am Beispiel der Atemfrequenz" style="width:70%" class="figure-img img-responsive img-rounded center-block"/></p>
 <p><i><strong>Abbildung: </strong>Mehrere Terminologie-Assoziationen am Beispiel der Atemfrequenz</i></p>
@@ -549,13 +551,13 @@ antwort -&gt; gabe.dosage as dosierung then {
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-13 17:11:00 +0000">
+  <span title="2026-12-13 19:19:00 +0000">
     2026-12-13
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l1272">​</a>
+            <div style="color: #333333"><a name="l1280">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>

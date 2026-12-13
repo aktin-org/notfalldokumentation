@@ -44,7 +44,7 @@
   "title" : "Emergency Severity Index",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-13T17:11:06+00:00",
+  "date" : "2026-12-13T19:19:48+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

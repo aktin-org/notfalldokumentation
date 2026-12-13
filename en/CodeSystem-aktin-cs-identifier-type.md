@@ -52,11 +52,16 @@ This Code system is referenced in the definition of the following value sets:
   }],
   "caseSensitive" : true,
   "content" : "complete",
-  "count" : 1,
+  "count" : 2,
   "concept" : [{
     "code" : "EPI",
     "display" : "Episodennummer",
     "definition" : "Kennzeichen einer Behandlungsepisode in der Notaufnahme (Datenelement 20093)"
+  },
+  {
+    "code" : "EINSATZ",
+    "display" : "Einsatznummer",
+    "definition" : "Einsatznummer des Rettungsdienstes, unter der die Leitstelle oder der Rettungsdienst einen Einsatz führt (Notfalleinsatzprotokoll, Datenelement 5007)"
   }]
 }
 

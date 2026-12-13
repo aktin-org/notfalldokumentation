@@ -428,7 +428,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21731",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-11",
           "display" : "Hat sich der Patient ungeplant zum gleichen Vorstellungsgrund (Leitsymptom) innerhalb von 28 Tagen wieder vorgestellt?"
         },
@@ -450,7 +450,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21733",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-12",
           "display" : "Zeitabstand seit letzter Vorstellung zum gleichen Vorstellungsgrund (Leitsymptom) in Stunden oder Tagen"
         }],
@@ -517,7 +517,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
       }],
       "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21559",
       "code" : [{
-        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
         "code" : "FLN-13",
         "display" : "Wurde keine Ersteinschätzung durchgeführt, da ein direkter Arztkontakt erfolgt ist?"
       },
@@ -1589,7 +1589,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.22056",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-122",
           "display" : "Wurde und wenn wann wurde ein CT-/MR-/DS-Angiographie im Vergleich zur nativen Bildgebung durchgeführt?"
         }],
@@ -1999,7 +1999,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
       }],
       "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.20237",
       "code" : [{
-        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
         "code" : "FLN-124",
         "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Der Zeitpunkt, zu dem die Entscheidung zur stationären Verlegung oder ambulanten Entlassung festgelegt wurden."
       }],
@@ -2016,7 +2016,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
       }],
       "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.20814",
       "code" : [{
-        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
         "code" : "FLN-125",
         "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt, zu dem die Behandlung in der Notaufnahme beendet ist und die Befundung/Therapie/deren Dokumentation abgeschlossen wurde."
       }],
@@ -2033,7 +2033,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
       }],
       "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.882",
       "code" : [{
-        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
         "code" : "FLN-126",
         "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Wann wurde der Patient verlegt oder entlassen?"
       }],
@@ -2104,7 +2104,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21760",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-123",
           "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Kombination der Typ Verlegung und Typ Entlassung für NoKeda"
         }],
@@ -2170,7 +2170,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21753",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-127",
           "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Volle Stunde, zu der die patientenbezogene Dokumentation begonnen wurde"
         }],
@@ -2203,7 +2203,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21754",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-128",
           "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Datum des Beginns der patientenbezogenen Dokumentation"
         }],
@@ -2252,7 +2252,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.29262",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-129",
           "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Ankunft des Patienten in dem Notfallzentrum und administrativer Aufnahme"
         }],
@@ -2289,7 +2289,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21756",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-130",
           "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und erster Ersteinschätzung"
         }],
@@ -2326,7 +2326,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21757",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-131",
           "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und erstem Arztkontakt"
         }],
@@ -2359,7 +2359,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21758",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-132",
           "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten"
         }],
@@ -2392,7 +2392,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21759",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-133",
           "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und Verlassen des Patienten"
         }],
@@ -2433,7 +2433,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21742",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-134",
           "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit [in vollen Stunden] vom Beginn der Vorstellung bis zum Export-Zeitpunkt aus dem Primärsystem"
         }],
@@ -2501,7 +2501,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21738",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-135",
           "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Name der lokal verwendeten Software zur primären Datenerfassung (EDIS, emergency department information system"
         }],
@@ -2558,7 +2558,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21740",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-136",
           "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Versionsnummer und/oder Bezeichnung (nach Herstellerangaben) des EDIS (ggf. KIS)"
         }],
@@ -2611,7 +2611,7 @@ There are currently no QuestionnaireResponse instances for this Questionnaire de
         }],
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21741",
         "code" : [{
-          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
           "code" : "FLN-137",
           "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt wann Datensatz aus dem EDIS an einen weiteren Datennutzer exportiert wurde"
         }],

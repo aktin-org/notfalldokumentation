@@ -129,7 +129,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-zeitpunk
       "min" : 1,
       "max" : "1",
       "patternCoding" : {
-        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
         "code" : "FLN-124",
         "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Der Zeitpunkt, zu dem die Entscheidung zur stationären Verlegung oder ambulanten Entlassung festgelegt wurden. "
       },

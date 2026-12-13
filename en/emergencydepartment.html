@@ -284,12 +284,85 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>Tatsächlich kommt im Fall des hier fokussierten Szenarios "Notaufnahmeregister" wegen des bereits erwähnten Konzepts, dass die Informationen so wie in der Versorgung entstanden in einem lokalen Data Warehouse (DWH) abgespeichert und zu gegebener Zeit lokal ausgewertet werden, eher einer <strong>Zusammenfassung einer Versorgungsepisode</strong> gleich, wie beispielsweise eine <em>Arztbrief</em> oder ein <em>Entlassbrief</em>. Daher zielen die Leitfäden für das Notaufnahmeregister auf eine <strong>Episodenzusammenfassung</strong> für das Notaufnahmeregister ab.</p>
 
-<p><a name="hdr"></a></p>
+<p><a name="hdr"></a>
+<a name="cda-abgleich"></a></p>
+<h4 id="abgleich-mit-dem-cda-leitfaden-der-transitionsversion">Abgleich mit dem CDA-Leitfaden der Transitionsversion</h4>
+
+<p>Der CDA-Leitfaden der Transitionsversion und dieser Leitfaden gehen von derselben Transaktion mit 142 Datenelementen aus. Die Abschnitte beider Dokumente sollen sich entsprechen. Mit der Version 2.0.0 ist die Episodenzusammenfassung an sechs Stellen an den CDA-Leitfaden angeglichen.</p>
+
+<ul>
+  <li><strong>Beschwerden bei Vorstellung</strong> sind ein eigener Abschnitt mit dem Code LOINC 46239-0. Bisher standen sie in der Notfallanamnese.</li>
+  <li><strong>Direkter Arztkontakt</strong> hat das Profil <a href="StructureDefinition-aktin-pr-direkter-arztkontakt.html">aktin-pr-direkter-arztkontakt</a> und steht im Abschnitt Ersteinschätzung. Wie im CDA-Leitfaden ist es eine Observation mit dem festen Wert SNOMED CT 305660003.</li>
+  <li><strong>Wildcards</strong> für Diagnostik und Therapie haben die Profile <a href="StructureDefinition-aktin-pr-wildcard-diagnostik.html">aktin-pr-wildcard-diagnostik</a> und <a href="StructureDefinition-aktin-pr-wildcard-therapie.html">aktin-pr-wildcard-therapie</a>.</li>
+  <li><strong>Klinische Basisinformationen</strong> ist ein Abschnitt mit dem Code LOINC 55752-0 für Schwangerschaftsstatus und Tetanusschutz. Bisher waren es zwei Abschnitte.</li>
+  <li><strong>Verlegung und Entlassung</strong> haben keinen eigenen Abschnitt mehr. Typ Verlegung und Typ Entlassung stehen am Aufenthalt, kodiert und als Text.</li>
+  <li><strong>Zusatzmodule</strong> ist ein neuer Abschnitt mit dem Code LOINC 11516-2, wie im CDA-Leitfaden. Er nimmt Verweise auf weitere Dokumentation auf, siehe <a href="#praeklinik-verweis">Präklinische Daten in der Episodenzusammenfassung</a>.</li>
+</ul>
+
+<p>Elf Abschnitte tragen in beiden Leitfäden denselben Code: Transportmittel, Zuweisung, Ersteinschätzung, Notfallanamnese, Beschwerden bei Vorstellung, Klinische Basisinformationen, Vitalparameter, Diagnostik, Allergien, Zusatzmodule und Addendum. Die folgenden Unterschiede bestehen weiter.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Inhalt</th>
+      <th>CDA-Leitfaden</th>
+      <th>Dieser Leitfaden</th>
+      <th>Stand</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Dokumenttyp</td>
+      <td>LOINC 68552-9</td>
+      <td>LOINC 97663-9</td>
+      <td>offen</td>
+    </tr>
+    <tr>
+      <td>Prozeduren und Maßnahmen</td>
+      <td>67781-5</td>
+      <td>29554-3</td>
+      <td>Der Code des CDA-Leitfadens stammt aus einem Abschnitt für Befunde und Verlauf. Eine Angleichung des CDA-Leitfadens ist vorgeschlagen.</td>
+    </tr>
+    <tr>
+      <td>Abschlussdiagnosen</td>
+      <td>11301-9</td>
+      <td>11300-1</td>
+      <td>Eine Angleichung des CDA-Leitfadens ist vorgeschlagen.</td>
+    </tr>
+    <tr>
+      <td>Medikamentöse Therapie</td>
+      <td>29549-3</td>
+      <td>87232-5</td>
+      <td>Dieser Leitfaden folgt seit der Version 2.0.0 dem Hospital Discharge Report.</td>
+    </tr>
+    <tr>
+      <td>Weiteres Procedere</td>
+      <td>ein Abschnitt (67661-9), enthält auch Verlegung und Entlassung</td>
+      <td>ein Abschnitt (18776-5). Verlegung und Entlassung stehen nur am Aufenthalt, kodiert und als Text.</td>
+      <td>Die Struktur ist angeglichen. Für den Code ist eine Angleichung des CDA-Leitfadens vorgeschlagen.</td>
+    </tr>
+    <tr>
+      <td>Modified Rankin Scale, multiresistente Erreger</td>
+      <td>im Abschnitt „Klinische Basisinformationen“</td>
+      <td>Rankin-Skala bei den Vitalparametern und Scores, Erreger als Grund der Isolation</td>
+      <td>Dieser Leitfaden folgt der Gliederung des Datensatzes.</td>
+    </tr>
+    <tr>
+      <td>Pflichtabschnitte</td>
+      <td>Notfallanamnese und Vitalparameter</td>
+      <td>keiner</td>
+      <td>offen</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Die Abschnitte des CDA-Leitfadens mit abweichendem Code stammen zum Teil aus der CDA-Spezifikation von 2015 und sind in den angeschlossenen Notaufnahmen im Einsatz. Eine Änderung dieser Codes betrifft deshalb bestehende Implementierungen.</p>
+
 <h4 id="verhältnis-zum-hospital-discharge-report-von-hl7-europe">Verhältnis zum Hospital Discharge Report von HL7 Europe</h4>
 
 <p>Die Episodenzusammenfassung kommt einem Entlassbrief gleich. HL7 Europe erarbeitet mit dem <a href="https://build.fhir.org/ig/hl7-eu/hdr/">Hospital Discharge Report (HDR)</a> einen Leitfaden für Entlassberichte im europäischen Rahmen. Er beruht auf den logischen Modellen von Xt-EHR und soll eine Grundlage des European EHR Exchange Format für Entlassberichte nach der EHDS-Verordnung bilden. Der HDR liegt als Version 1.0.0 mit dem Status „trial-use“ vor und wird weiter fortgeschrieben. Die folgende Einordnung bezieht sich auf den Stand vom Oktober 2026.</p>
 
-<p><strong>Gemeinsamkeiten.</strong> Beide Spezifikationen beschreiben ein FHIR-Dokument auf der Grundlage von FHIR R4: ein Bundle, dessen erste Ressource eine Composition ist. Beide verlangen genau eine Patientin oder einen Patienten und genau einen Aufenthalt, und beide gliedern den Inhalt in Abschnitte mit LOINC-Codes. Sechs Abschnitte tragen in beiden Spezifikationen denselben Code.</p>
+<p><strong>Gemeinsamkeiten.</strong> Beide Spezifikationen beschreiben ein FHIR-Dokument auf der Grundlage von FHIR R4: ein Bundle, dessen erste Ressource eine Composition ist. Beide verlangen genau eine Patientin oder einen Patienten und genau einen Aufenthalt, und beide gliedern den Inhalt in Abschnitte mit LOINC-Codes. Fünf Abschnitte tragen in beiden Spezifikationen denselben Code.</p>
 
 <p><strong>Unterschiede.</strong> Die Episodenzusammenfassung ist kein abgeleitetes Profil des HDR, sondern ein spezieller Entlassbrief für die Notaufnahme.</p>
 
@@ -326,11 +399,11 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>gleicher Code</td>
     </tr>
     <tr>
-      <td>Tetanusschutz</td>
+      <td>Klinische Basisinformationen (Schwangerschaft, Tetanusschutz)</td>
+      <td>55752-0</td>
+      <td>Immunizations für den Tetanusschutz</td>
       <td>11369-6</td>
-      <td>Immunizations</td>
-      <td>11369-6</td>
-      <td>gleicher Code, enger gefasst</td>
+      <td>teilweise entsprechend, anderer Code. Seit Version 2.0.0 ein Abschnitt wie im CDA-Leitfaden.</td>
     </tr>
     <tr>
       <td>Diagnostik</td>
@@ -376,17 +449,10 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     </tr>
     <tr>
       <td>Verlegung und Entlassung</td>
-      <td>67661-9</td>
+      <td>kein Abschnitt, steht am Aufenthalt</td>
       <td>Discharge details</td>
       <td>8650-4</td>
-      <td>teilweise entsprechend</td>
-    </tr>
-    <tr>
-      <td>Schwangerschaft</td>
-      <td>10162-6</td>
-      <td>keine eigene Entsprechung</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
+      <td>nur im HDR ein Abschnitt</td>
     </tr>
     <tr>
       <td>Zuweisung</td>
@@ -415,6 +481,20 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>keine</td>
       <td>&nbsp;</td>
       <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>Beschwerden bei Vorstellung</td>
+      <td>46239-0</td>
+      <td>nicht verglichen</td>
+      <td>&nbsp;</td>
+      <td>neu in Version 2.0.0</td>
+    </tr>
+    <tr>
+      <td>Zusatzmodule</td>
+      <td>11516-2</td>
+      <td>nicht verglichen</td>
+      <td>&nbsp;</td>
+      <td>neu in Version 2.0.0</td>
     </tr>
   </tbody>
 </table>
@@ -454,6 +534,61 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p><strong>Folgerung.</strong> Eine Episodenzusammenfassung lässt sich in einen HDR überführen, ist aber nicht ohne Weiteres konform dazu. Für eine formale Konformität sind zwei Schritte nötig: ein Abschnitt zum Verlauf, den der HDR verlangt, und die Vereinbarkeit der Eintragsprofile mit den europäischen Basisprofilen, die mit der Angleichung von ISiK zu erwarten ist. Dazu kommt der Dokumenttyp, der als Kennzeichen des speziellen Entlassbriefs bewusst abweicht. Diese Schritte sind sinnvoll, sobald der HDR abgeschlossen ist und feststeht, wie Deutschland ihn umsetzt.</p>
 
+<p><a name="praeklinik-verweis"></a></p>
+<h4 id="präklinische-daten-in-der-episodenzusammenfassung">Präklinische Daten in der Episodenzusammenfassung</h4>
+
+<p>Übermittelt der Rettungsdienst seine klinisch relevanten Angaben als <a href="prehospital.html">präklinische Episodenzusammenfassung</a>, dann stellt sich die Frage, wie die Episodenzusammenfassung der Notaufnahme damit umgeht. Dieser Leitfaden legt dafür einen Grundsatz fest: Die Notaufnahme verweist auf die präklinische Dokumentation und wiederholt sie nicht.</p>
+
+<p>Dafür gibt es drei Gründe. Erstens bleibt die Verantwortung klar: Was der Rettungsdienst beobachtet und getan hat, steht in seinem Dokument und unter seiner Autorschaft. Zweitens entstehen keine Kopien, die vom Original abweichen können. Drittens bleibt die Episodenzusammenfassung der Notaufnahme eine Zusammenfassung dessen, was in der Notaufnahme geschehen ist.</p>
+
+<p>Eine Ausnahme gilt für Angaben, die sich die Notaufnahme zu eigen macht, zum Beispiel eine Vormedikation oder eine Allergie, die sie in ihre eigene Dokumentation übernimmt. Dann entsteht eine eigene Ressource der Notaufnahme, und eine Herkunftsangabe nennt die Quelle.</p>
+
+<p>Vier Bausteine setzen das um.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Baustein</th>
+      <th>Profil</th>
+      <th>Aufgabe</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Schlüssel</td>
+      <td><a href="StructureDefinition-aktin-pr-notfallepisode.html">aktin-pr-notfallepisode</a> (EpisodeOfCare)</td>
+      <td>Trägt die Einsatznummer des Rettungsdienstes. Ohne sie lässt sich das Notfalleinsatzprotokoll einem Aufenthalt nicht sicher zuordnen.</td>
+    </tr>
+    <tr>
+      <td>Verbindung der Kontakte</td>
+      <td><code class="language-plaintext highlighter-rouge">Encounter.episodeOfCare</code> in <a href="StructureDefinition-aktin-pr-aufenthalt.html">aktin-pr-aufenthalt</a> und <a href="StructureDefinition-aktin-pr-prae-einsatz.html">aktin-pr-prae-einsatz</a></td>
+      <td>Der Einsatz des Rettungsdienstes und der Aufenthalt in der Notaufnahme verweisen auf dieselbe Notfallepisode.</td>
+    </tr>
+    <tr>
+      <td>Platz im Dokument</td>
+      <td>Abschnitt „Zusatzmodule“ (LOINC 11516-2) mit <a href="StructureDefinition-aktin-pr-dokumentverweis-praeklinik.html">aktin-pr-dokumentverweis-praeklinik</a> (DocumentReference)</td>
+      <td>Verweist auf die präklinische Episodenzusammenfassung oder das Notfalleinsatzprotokoll.</td>
+    </tr>
+    <tr>
+      <td>Herkunft übernommener Angaben</td>
+      <td><a href="StructureDefinition-aktin-pr-herkunft-praeklinik.html">aktin-pr-herkunft-praeklinik</a> (Provenance)</td>
+      <td>Nennt für eine übernommene Angabe die präklinische Quelle.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Die Einsatznummer.</strong> Die Transaktion Notaufnahmeregister Transitionsversion kennt unter „Transport“ nur das Transportmittel und die medizinische Begleitung. Eine Einsatznummer enthält sie nicht. Die Einsatznummer ist deshalb eine Ergänzung dieses Leitfadens und kein Datenelement der Transaktion. Im Notfalleinsatzprotokoll ist sie das Datenelement 5007. Sie steht als Identifier an der Notfallepisode und am Einsatz.</p>
+
+<p><strong>Der Abschnitt „Zusatzmodule“.</strong> Der CDA-Leitfaden hat diesen Abschnitt bereits, mit einem Eintrag für externe Dokumente. In diesem Leitfaden fehlte er bisher. Er ist mit demselben Code ergänzt. Im CDA-Leitfaden bleibt er unverändert.</p>
+
+<p><strong>Die Notfallepisode.</strong> Der Einsatz und der Aufenthalt in der Notaufnahme sind zwei Kontakte mit eigener Verantwortung. Die Notfallepisode fasst sie zusammen, ohne einen der beiden dem anderen unterzuordnen. Ein empfangendes System findet über die Episode alle Kontakte eines Notfalls.</p>
+
+<p><strong>Die Herkunftsangabe.</strong> In einem FHIR-Dokument dürfen Provenance-Ressourcen neben den Ressourcen stehen, auf die sie sich beziehen. Die Herkunftsangabe verweist mit <code class="language-plaintext highlighter-rouge">target</code> auf die übernommene Ressource der Notaufnahme und mit <code class="language-plaintext highlighter-rouge">entity</code> auf die präklinische Quelle.</p>
+
+<p><strong>Verwendung für das Register.</strong> Die Episodenzusammenfassung ist auch Grundlage von Registermeldungen. Einsatznummer und Verweis machen einen Fall mit dem Rettungsdienst verknüpfbar. Ob sie in einer Registermeldung übermittelt werden, ist gesondert festzulegen.</p>
+
+<p><strong>Stand.</strong> Die vier Profile sind ein Entwurf. Das <a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html">Beispiel zum Storyboard 2</a> zeigt sie mit angenommenen Werten.</p>
+
 <h4 id="transaktion-notaufnahmeregister-transitionsversion">Transaktion Notaufnahmeregister Transitionsversion</h4>
 
 <p>Das Szenario Notaufnahme enthält in diesem Leitfaden die Transaktion <strong>Notaufnahmeregister Transitionsversion</strong> (2026) auf Grundlage des Datensatzes Notfalldokumentation. Sie löst die frühere Transaktion Notaufnahmeregister der Gruppe Registermeldungen ab.</p>
@@ -464,6 +599,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li>Die <a href="ConceptMap-aktin-cm-notaufnahmeregister-transitionsversion.html">ConceptMap</a> ordnet jedes Element den Profilen zu.</li>
   <li>Das Dokument selbst beschreiben die <a href="profiles.html#bundle--und-composition-profile">Bundle- und Composition-Profile</a>.</li>
 </ul>
+
+<p><strong>Korrektur am Datensatz.</strong> In der Transaktion waren die „Parameter der Ersteinschätzung“ innerhalb der Gruppe „Ersteinschätzung“ verpflichtend (1..1). Die Angabe „Direkter Arztkontakt“ in derselben Gruppe besagt aber, dass keine Ersteinschätzung durchgeführt wurde. Beides zugleich lässt sich nicht erfüllen. Die Parameter der Ersteinschätzung sind deshalb auf 0..1 korrigiert, in der Transaktion in ART-DECOR und in diesem Leitfaden. Bei direktem Arztkontakt entfällt der Eintrag „Ergebnis der Ersteinschätzung“.</p>
 
 <h4 id="profile-modellierungsentscheidungen-und-beispiele">Profile, Modellierungsentscheidungen und Beispiele</h4>
 
@@ -534,13 +671,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-13 17:11:00 +0000">
+  <span title="2026-12-13 19:19:00 +0000">
     2026-12-13
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l1212">​</a>
+            <div style="color: #333333"><a name="l1566">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>

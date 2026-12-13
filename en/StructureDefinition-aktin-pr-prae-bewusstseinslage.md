@@ -191,6 +191,19 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-bew
       "mustSupport" : true
     },
     {
+      "id" : "Observation.code.coding:LOINC",
+      "path" : "Observation.code.coding",
+      "sliceName" : "LOINC",
+      "short" : "LOINC-Code aus dem MIND-Panel 88677-0, zusätzlich zum SNOMED-CT-Code",
+      "min" : 0,
+      "max" : "1",
+      "patternCoding" : {
+        "system" : "http://loinc.org",
+        "code" : "67775-7",
+        "display" : "Level of responsiveness"
+      }
+    },
+    {
       "id" : "Observation.code.text",
       "path" : "Observation.code.text",
       "patternString" : "Bewusstseinslage"

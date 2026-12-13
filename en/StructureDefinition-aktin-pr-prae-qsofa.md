@@ -93,7 +93,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-qso
     "element" : [{
       "id" : "Observation",
       "path" : "Observation",
-      "comment" : "Abbildung: qSOFA (5114), Wertebereich 0 bis 3. Für den Score ist noch kein geprüfter SNOMED-CT- oder LOINC-Code festgelegt, deshalb ein vorläufiger Code aus aktin-cs-prae-beobachtung. Sonderwerte löst das FML-Mapping in dataAbsentReason auf."
+      "comment" : "Abbildung: qSOFA (5114), Wertebereich 0 bis 3. Code der Beobachtung ist LOINC 96791-9. Sonderwerte löst das FML-Mapping in dataAbsentReason auf."
     },
     {
       "id" : "Observation.status",
@@ -178,17 +178,22 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-qso
       "mustSupport" : true
     },
     {
-      "id" : "Observation.code.coding:AKTIN",
+      "id" : "Observation.code.coding:LOINC",
       "path" : "Observation.code.coding",
-      "sliceName" : "AKTIN",
+      "sliceName" : "LOINC",
       "min" : 1,
       "max" : "1",
       "patternCoding" : {
-        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-beobachtung",
-        "code" : "qsofa",
-        "display" : "qSOFA-Score"
+        "system" : "http://loinc.org",
+        "code" : "96791-9",
+        "display" : "Quick SOFA score"
       },
       "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code.text",
+      "path" : "Observation.code.text",
+      "patternString" : "qSOFA-Score"
     },
     {
       "id" : "Observation.subject",

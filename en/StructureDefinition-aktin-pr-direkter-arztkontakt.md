@@ -1,0 +1,185 @@
+# Direkter Arztkontakt (AKTIN) - AKTIN Notfalldokumentation v2.0.0
+
+## Resource Profile: Direkter Arztkontakt (AKTIN) 
+
+**Usages:**
+
+* Refer to this Profile: [Composition (Episodenzusammenfassung Notaufnahmeregister)](StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.md)
+
+You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/org.aktin.notfalldokumentation|current/StructureDefinition/StructureDefinition-aktin-pr-direkter-arztkontakt.json)
+
+### Formal Views of Profile Content
+
+ [Description Differentials, Snapshots, and other representations](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
+
+ 
+
+Other representations of profile: [CSV](../StructureDefinition-aktin-pr-direkter-arztkontakt.csv), [Excel](../StructureDefinition-aktin-pr-direkter-arztkontakt.xlsx), [Schematron](../StructureDefinition-aktin-pr-direkter-arztkontakt.sch) 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "StructureDefinition",
+  "id" : "aktin-pr-direkter-arztkontakt",
+  "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-direkter-arztkontakt",
+  "version" : "2.0.0",
+  "name" : "AKTIN_PR_direkter_arztkontakt",
+  "title" : "Direkter Arztkontakt (AKTIN)",
+  "status" : "active",
+  "date" : "2026-12-14",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Wurde keine Ersteinschätzung durchgeführt, da ein direkter Arztkontakt erfolgt ist?",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "fhirVersion" : "4.0.1",
+  "mapping" : [{
+    "identity" : "workflow",
+    "uri" : "http://hl7.org/fhir/workflow",
+    "name" : "Workflow Pattern"
+  },
+  {
+    "identity" : "sct-concept",
+    "uri" : "http://snomed.info/conceptdomain",
+    "name" : "SNOMED CT Concept Domain Binding"
+  },
+  {
+    "identity" : "v2",
+    "uri" : "http://hl7.org/v2",
+    "name" : "HL7 v2 Mapping"
+  },
+  {
+    "identity" : "rim",
+    "uri" : "http://hl7.org/v3",
+    "name" : "RIM Mapping"
+  },
+  {
+    "identity" : "w5",
+    "uri" : "http://hl7.org/fhir/fivews",
+    "name" : "FiveWs Pattern Mapping"
+  },
+  {
+    "identity" : "sct-attr",
+    "uri" : "http://snomed.org/attributebinding",
+    "name" : "SNOMED CT Attribute Binding"
+  }],
+  "kind" : "resource",
+  "abstract" : false,
+  "type" : "Observation",
+  "baseDefinition" : "http://hl7.org/fhir/StructureDefinition/Observation",
+  "derivation" : "constraint",
+  "differential" : {
+    "element" : [{
+      "id" : "Observation",
+      "path" : "Observation",
+      "definition" : "Wurde keine Ersteinschätzung durchgeführt, da ein direkter Arztkontakt erfolgt ist?",
+      "comment" : "Wie im CDA-Leitfaden: Observation mit dem Code FLN-13 und dem festen Wert SNOMED CT 305660003 (Seen by physician). Die Observation ist vorhanden, wenn ein direkter Arztkontakt erfolgt ist. Fehlt sie, gab es keinen direkten Arztkontakt oder er ist nicht dokumentiert. Der Datensatz führt die Angabe als Wahrheitswert (Datenelement 21559), der Wert „ja“ entspricht der vorhandenen Observation. Bei direktem Arztkontakt entfällt der Eintrag „Ergebnis der Ersteinschätzung“. Die Parameter der Ersteinschätzung sind dafür im Datensatz von 1..1 auf 0..1 korrigiert."
+    },
+    {
+      "id" : "Observation.status",
+      "path" : "Observation.status",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code",
+      "path" : "Observation.code",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code.coding",
+      "path" : "Observation.code.coding",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "pattern",
+          "path" : "$this"
+        }],
+        "rules" : "open"
+      },
+      "min" : 1,
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code.coding:AKTIN",
+      "path" : "Observation.code.coding",
+      "sliceName" : "AKTIN",
+      "min" : 1,
+      "max" : "1",
+      "patternCoding" : {
+        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
+        "code" : "FLN-13",
+        "display" : "Direkter Arztkontakt"
+      },
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code.text",
+      "path" : "Observation.code.text",
+      "patternString" : "Direkter Arztkontakt"
+    },
+    {
+      "id" : "Observation.subject",
+      "path" : "Observation.subject",
+      "min" : 1,
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-patient"]
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.encounter",
+      "path" : "Observation.encounter",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-aufenthalt"]
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.effective[x]",
+      "path" : "Observation.effective[x]",
+      "type" : [{
+        "code" : "dateTime"
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.value[x]",
+      "path" : "Observation.value[x]",
+      "min" : 1,
+      "type" : [{
+        "code" : "CodeableConcept"
+      }],
+      "patternCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://snomed.info/sct",
+          "code" : "305660003",
+          "display" : "Seen by physician"
+        }]
+      },
+      "mustSupport" : true
+    }]
+  }
+}
+
+```

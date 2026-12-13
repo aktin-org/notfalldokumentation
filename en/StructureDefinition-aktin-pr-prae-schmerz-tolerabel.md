@@ -93,7 +93,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-sch
     "element" : [{
       "id" : "Observation",
       "path" : "Observation",
-      "comment" : "Abbildung: Schmerzerleben (5085): 00 tolerabel = true, 01 nicht tolerabel = false. Für die Beobachtung ist noch kein SNOMED-CT- oder LOINC-Code festgelegt, deshalb ein vorläufiger Code aus aktin-cs-prae-beobachtung. Die Schmerzstärke selbst folgt dem Profil aktin-pr-vitalsigns-schmerz."
+      "comment" : "Abbildung: Schmerzerleben (5085): 00 tolerabel = true, 01 nicht tolerabel = false. Für die Beobachtung ist noch kein SNOMED-CT- oder LOINC-Code festgelegt, deshalb ein AKTIN-Code aus aktin-cs-beobachtungen. Die Schmerzstärke selbst folgt dem Profil aktin-pr-vitalsigns-schmerz."
     },
     {
       "id" : "Observation.status",
@@ -184,7 +184,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-sch
       "min" : 1,
       "max" : "1",
       "patternCoding" : {
-        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-beobachtung",
+        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
         "code" : "schmerz-tolerabel",
         "display" : "Schmerz tolerabel"
       },

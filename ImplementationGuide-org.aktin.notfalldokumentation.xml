@@ -467,7 +467,7 @@
         <reference value="ConceptMap/aktin-cm-notaufnahmeregister-transitionsversion"/>
       </reference>
       <name value="AKTIN Mapping Notaufnahmeregister Transitionsversion"/>
-      <description value="Mapping der Elemente des logischen Modells Notaufnahmeregister Transitionsversion (ART-DECOR-Transaktion 2.16.840.1.113883.2.6.60.3.4.60) auf die Profile und Elemente der Episodenzusammenfassung Notaufnahmeregister.&#xA;&#xA;Noch ohne Zielprofil und deshalb hier nicht aufgeführt: Direkter Arztkontakt (21559); Wildcard: Diagnostik (29601); Klinisch relevante Zeitangaben (29608); Zeitpunkt (29603); Zeitraum (29609); Code (29604); Wert (29605); Definitorischer Link (29606); Wildcard: Therapie (29610); Klinisch relevante Zeitangaben (29613); Zeitpunkt (29614); Zeitraum (29615); Code (29612); Definitorischer Link (29611)."/>
+      <description value="Mapping der Elemente des logischen Modells Notaufnahmeregister Transitionsversion (ART-DECOR-Transaktion 2.16.840.1.113883.2.6.60.3.4.60) auf die Profile und Elemente der Episodenzusammenfassung Notaufnahmeregister.&#xA;&#xA;Alle Elemente der Transaktion haben ein Zielprofil."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -491,6 +491,17 @@
       <name value="AKTIN Registermeldung als Questionnaire: NoKeda"/>
       <description value="AKTIN Registermeldung als Questionnaire: NoKeda.&#xA;&#xA;Szenario mit Datenelementen&#xA;aus dem Datensatz Notfalldokumentation (2025) zur Übermittlung der Daten für NoKeda.&#xA;&#xA;&#xA;Entwickelt durch die Sektion Notfalldokumentation der Deutschen Interdisziplinären&#xA;Vereinigung&#xA;für Intensiv- und Notfallmedizin e.V. (DIVI), das Aktionsbündnis für&#xA;Informations- und&#xA;Kommunikationstechnologie in Intensiv- und Notfallmedizin (AKTIN),&#xA;die Universität Magdeburg&#xA;und dem RWTH Aachen, dem Robert-Koch-Institut (RKI) und HL7 Deutschland."/>
       <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/aktin-cs-beobachtungen"/>
+      </reference>
+      <name value="AKTIN-Codes für Beobachtungen ohne Standardcode"/>
+      <description value="AKTIN-Codes für Beobachtungen, für die es keinen passenden Code in LOINC oder SNOMED CT gibt.&#xA;&#xA;**Regel**&#xA;&#xA;Standardcodes haben Vorrang. Ein Code steht nur in diesem Code System, solange für die Beobachtung kein Standardcode bestimmt ist. Wird später ein Standardcode bestimmt, tritt er im Profil als weiteres Coding neben den AKTIN-Code. Der AKTIN-Code bleibt für eine Übergangszeit gültig, damit die Zuordnung jederzeit eindeutig ist.&#xA;&#xA;**Herkunft**&#xA;&#xA;Das Code System hieß bis zur Version 1.0.0 des Leitfadens „Zukünftige LOINC Terme“ (aktin-cs-future-loincs) und in ART-DECOR zuletzt „Kandidaten LOINC Terme“ (aktin-cs-candidate-loincs). Die OID und alle bisherigen Codes sind unverändert. Anträge bei LOINC sind bisher nicht gestellt. Das Präfix FLN der älteren Codes stammt aus dieser Zeit und hat keine eigene Bedeutung mehr. Das Code System gilt für die Szenarien Notaufnahme und Präklinische Notfalldokumentation."/>
+      <exampleBoolean value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -876,17 +887,6 @@
       <name value="Beispiel: Kopf-CT nicht durchgeführt"/>
       <description value="Antwort „Nein“ auf „Wurde ein selektives Kopf-CT durchgeführt?“"/>
       <exampleCanonical value="http://aktin.org/fhir/StructureDefinition/aktin-pr-ct-kopf-durchgefuhrt"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="CodeSystem"/>
-      </extension>
-      <reference>
-        <reference value="CodeSystem/aktin-cs-prae-beobachtung"/>
-      </reference>
-      <name value="Beobachtungen Präklinik ohne Standardcode"/>
-      <description value="Vorläufige Codes für Beobachtungen der Präklinik, für die noch kein geprüfter SNOMED-CT- oder LOINC-Code festgelegt ist. Die Codes werden ersetzt, sobald ein Standardcode bestimmt ist."/>
-      <exampleBoolean value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1359,6 +1359,17 @@
       </reference>
       <name value="Defi Geräteart"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Defi Geräteart“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: DefiArtGeraet."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/aktin-pr-direkter-arztkontakt"/>
+      </reference>
+      <name value="Direkter Arztkontakt (AKTIN)"/>
+      <description value="Wurde keine Ersteinschätzung durchgeführt, da ein direkter Arztkontakt erfolgt ist?"/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1920,6 +1931,17 @@
       </reference>
       <name value="Hautbefunde (SNOMED CT)"/>
       <description value="SNOMED-CT-Codes für Hautbefunde in den Zielprofilen der Präklinik. Zielcodes der ConceptMap aktin-cm-prae-hautbefund."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/aktin-pr-herkunft-praeklinik"/>
+      </reference>
+      <name value="Herkunft aus der Präklinik (AKTIN)"/>
+      <description value="Herkunftsangabe für Ressourcen der Notaufnahme, die aus der präklinischen Dokumentation übernommen wurden. Übernimmt die Notaufnahme eine präklinische Angabe in ihre eigene Dokumentation, zum Beispiel eine Vormedikation, dann entsteht eine eigene Ressource. Die Provenance nennt deren Quelle."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -3075,6 +3097,17 @@
       </reference>
       <name value="Notfalleinsatz (Präklinik)"/>
       <description value="Notfalleinsatz des Rettungsdienstes als Bezugspunkt der präklinischen Befunde, Diagnosen und Medikationsgaben"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/aktin-pr-notfallepisode"/>
+      </reference>
+      <name value="Notfallepisode (AKTIN)"/>
+      <description value="Notfallepisode von der präklinischen Versorgung bis zur Notaufnahme. Der Einsatz des Rettungsdienstes und der Aufenthalt in der Notaufnahme verweisen auf dieselbe Episode. Gemeinsamer Schlüssel ist die Einsatznummer."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -4355,6 +4388,17 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/aktin-pr-dokumentverweis-praeklinik"/>
+      </reference>
+      <name value="Verweis auf das Notfalleinsatzprotokoll (AKTIN)"/>
+      <description value="Verweis der Episodenzusammenfassung der Notaufnahme auf die präklinische Episodenzusammenfassung oder das Notfalleinsatzprotokoll des Rettungsdienstes. Die Notaufnahme wiederholt die präklinischen Angaben nicht, sie verweist auf das Dokument."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="ValueSet"/>
       </extension>
       <reference>
@@ -4417,6 +4461,28 @@
       </reference>
       <name value="weitere Massnahmen"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „weitere Massnahmen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: MassnahmenWeitere."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/aktin-pr-wildcard-diagnostik"/>
+      </reference>
+      <name value="Wildcard: Diagnostik (AKTIN)"/>
+      <description value="Wildcard für diagnostische Befunde und Beobachtungen, für die es kein eigenes Profil gibt. Code, Wert und Definition folgen dem Verzeichnis der Wildcard-Diagnostik."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/aktin-pr-wildcard-therapie"/>
+      </reference>
+      <name value="Wildcard: Therapie (AKTIN)"/>
+      <description value="Wildcard für Therapien und Prozeduren, für die es kein eigenes Profil gibt. Code und Definition folgen dem Verzeichnis der Wildcard-Therapie im ART-DECOR-Datensatz „Wildcard Elemente“. Die Wildcard „Maßnahme / Prozedur (SNOMED)“ nimmt durchgeführte Maßnahmen und Prozeduren mit einem SNOMED-CT-Code auf, auch diagnostische wie ein CT."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -4615,17 +4681,6 @@
       </reference>
       <name value="Zugang Seite"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Zugang Seite“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZugangSeite."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="CodeSystem"/>
-      </extension>
-      <reference>
-        <reference value="CodeSystem/aktin-cs-future-loincs"/>
-      </reference>
-      <name value="Zukünftige LOINC Terme"/>
-      <description value="Dieses Codessystem umfasst zukünftige LOINC Terme zur Nutzung in der Notfalldokumentation.&#xA;&#xA;**Hintergrund**&#xA;&#xA;In der Notfalldokumentation werden gerade bei Registermeldungen Terme verwendet, die noch nicht in LOINC (oder anderswo) verfügbar sind. Allerdings sind die meisten dieser Begriffe Kandidaten,                     um in LOINC als neue Codes aufgenommen zu werden. Um eine sofortige Nutzung von annotierten Termen zu gewährleisten und sie dennoch zu einem späteren Zeitpunkt nach der Einführung der offiziellen LOINC Codes übergangsmäßig zugleich zu verwenden und eine eindeutige Zuordnung zu allen Zeiten zu erlauben, werden die meisten zukünftige LOINC Terme zur Nutzung in der                     Notfalldokumentation hier mit einem &quot;Notfall&quot;-Code versehen.&#xA;&#xA;Die Ersatz-Terme sind zusammengesetzt aus &quot;FLN&quot; für &quot;Future LOINC&quot;, einem Bindestrich und einem Code als Differenzierungskonzept."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>

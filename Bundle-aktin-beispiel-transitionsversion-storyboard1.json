@@ -107,6 +107,20 @@
         "text" : {
           "status" : "generated",
           "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\">Distorsionstrauma des linken Fußes beim Fußballtraining. Leitsymptom: Verletzung untere Extremität (CEDIS 557). Anamnese durch den Unfallchirurgen um 16:32 Uhr: keine Vorerkrankungen, keine regelmäßigen Medikamente.</div>"
+        }
+      },
+      {
+        "title" : "Beschwerden bei Vorstellung",
+        "code" : {
+          "coding" : [{
+            "system" : "http://loinc.org",
+            "code" : "46239-0",
+            "display" : "Chief complaint+Reason for visit Narrative"
+          }]
+        },
+        "text" : {
+          "status" : "generated",
+          "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\">Verletzung des linken Fußes beim Fußballtraining. Leitsymptom: Verletzung untere Extremität (CEDIS 557)</div>"
         },
         "entry" : [{
           "reference" : "urn:uuid:6fbeb385-df95-4c59-b653-a7c10da0f6b5"
@@ -762,20 +776,14 @@
       "resourceType" : "Procedure",
       "id" : "SB1CTSprunggelenk",
       "meta" : {
-        "profile" : ["https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur"]
+        "profile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-wildcard-therapie"]
       },
       "text" : {
         "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Procedure_SB1CTSprunggelenk\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Procedure SB1CTSprunggelenk</b></p><a name=\"SB1CTSprunggelenk\"> </a><a name=\"hcSB1CTSprunggelenk\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&amp;canonical=https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur\">ISiKProzedur</a></p></div><p><b>status</b>: Completed</p><p><b>category</b>: <span title=\"Codes:{http://snomed.info/sct 363679005}\">Imaging (procedure)</span></p><p><b>code</b>: <span title=\"Codes:{http://snomed.info/sct 426817008}\">CT Sprunggelenk links</span></p><p><b>subject</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2\">Anonymous Patient Male, DoB: 1996-05-31 ( Medical record number: 4711)</a></p><p><b>encounter</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-5ea648a0-ffec-40c2-9a4d-4b3fef4035c6\">Encounter: identifier = Episodennummer: E-2024-0117-01,Visit number: F-2024-0117; status = finished; class = ambulatory (ActCode#AMB); type = Abteilungskontakt; serviceType = Emergency department patient visit (procedure); period = 2024-01-17 16:03:00+0100 --&gt; 2024-01-17 17:35:00+0100</a></p><p><b>performed</b>: 2024-01-17 16:50:00+0100</p></div>"
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Procedure_SB1CTSprunggelenk\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Procedure SB1CTSprunggelenk</b></p><a name=\"SB1CTSprunggelenk\"> </a><a name=\"hcSB1CTSprunggelenk\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-aktin-pr-wildcard-therapie.html\">Wildcard: Therapie (AKTIN)</a></p></div><p><b>instantiatesUri</b>: <a href=\"https://simplifier.net/resolve?scope=de.ihe-d.terminology@3.0.1&amp;canonical=https://art-decor.org/ad/#/aktin-/datasets/dataset/2.16.840.1.113883.2.6.60.3.1.11/2023-12-28T22:06:39/concept/2.16.840.1.113883.2.6.60.3.2.9.30092/2025-12-22T21:41:18\">https://art-decor.org/ad/#/aktin-/datasets/dataset/2.16.840.1.113883.2.6.60.3.1.11/2023-12-28T22:06:39/concept/2.16.840.1.113883.2.6.60.3.2.9.30092/2025-12-22T21:41:18</a></p><p><b>status</b>: Completed</p><p><b>code</b>: <span title=\"Codes:{http://snomed.info/sct 426817008}\">CT Sprunggelenk links</span></p><p><b>subject</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2\">Anonymous Patient Male, DoB: 1996-05-31 ( Medical record number: 4711)</a></p><p><b>encounter</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-5ea648a0-ffec-40c2-9a4d-4b3fef4035c6\">Encounter: identifier = Episodennummer: E-2024-0117-01,Visit number: F-2024-0117; status = finished; class = ambulatory (ActCode#AMB); type = Abteilungskontakt; serviceType = Emergency department patient visit (procedure); period = 2024-01-17 16:03:00+0100 --&gt; 2024-01-17 17:35:00+0100</a></p><p><b>performed</b>: 2024-01-17 16:50:00+0100</p></div>"
       },
+      "instantiatesUri" : ["https://art-decor.org/ad/#/aktin-/datasets/dataset/2.16.840.1.113883.2.6.60.3.1.11/2023-12-28T22:06:39/concept/2.16.840.1.113883.2.6.60.3.2.9.30092/2025-12-22T21:41:18"],
       "status" : "completed",
-      "category" : {
-        "coding" : [{
-          "system" : "http://snomed.info/sct",
-          "code" : "363679005",
-          "display" : "Imaging (procedure)"
-        }]
-      },
       "code" : {
         "coding" : [{
           "system" : "http://snomed.info/sct",
@@ -799,21 +807,20 @@
       "resourceType" : "Procedure",
       "id" : "SB1Orthese",
       "meta" : {
-        "profile" : ["https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur"]
+        "profile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-wildcard-therapie"]
       },
       "text" : {
         "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Procedure_SB1Orthese\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Procedure SB1Orthese</b></p><a name=\"SB1Orthese\"> </a><a name=\"hcSB1Orthese\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&amp;canonical=https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur\">ISiKProzedur</a></p></div><p><b>status</b>: Completed</p><p><b>category</b>: <span title=\"Codes:{http://snomed.info/sct 277132007}\">Therapeutic procedure (procedure)</span></p><p><b>code</b>: <span title=\"Codes:\">Anlage einer Sprunggelenkorthese</span></p><p><b>subject</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2\">Anonymous Patient Male, DoB: 1996-05-31 ( Medical record number: 4711)</a></p><p><b>encounter</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-5ea648a0-ffec-40c2-9a4d-4b3fef4035c6\">Encounter: identifier = Episodennummer: E-2024-0117-01,Visit number: F-2024-0117; status = finished; class = ambulatory (ActCode#AMB); type = Abteilungskontakt; serviceType = Emergency department patient visit (procedure); period = 2024-01-17 16:03:00+0100 --&gt; 2024-01-17 17:35:00+0100</a></p><p><b>performed</b>: 2024-01-17 17:14:00+0100</p></div>"
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Procedure_SB1Orthese\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Procedure SB1Orthese</b></p><a name=\"SB1Orthese\"> </a><a name=\"hcSB1Orthese\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profile: <a href=\"StructureDefinition-aktin-pr-wildcard-therapie.html\">Wildcard: Therapie (AKTIN)</a></p></div><p><b>instantiatesUri</b>: <a href=\"https://simplifier.net/resolve?scope=de.ihe-d.terminology@3.0.1&amp;canonical=https://art-decor.org/ad/#/aktin-/datasets/dataset/2.16.840.1.113883.2.6.60.3.1.11/2023-12-28T22:06:39/concept/2.16.840.1.113883.2.6.60.3.2.9.30092/2025-12-22T21:41:18\">https://art-decor.org/ad/#/aktin-/datasets/dataset/2.16.840.1.113883.2.6.60.3.1.11/2023-12-28T22:06:39/concept/2.16.840.1.113883.2.6.60.3.2.9.30092/2025-12-22T21:41:18</a></p><p><b>status</b>: Completed</p><p><b>code</b>: <span title=\"Codes:{http://snomed.info/sct 228595003}\">Anlage einer Sprunggelenkorthese</span></p><p><b>subject</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2\">Anonymous Patient Male, DoB: 1996-05-31 ( Medical record number: 4711)</a></p><p><b>encounter</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-5ea648a0-ffec-40c2-9a4d-4b3fef4035c6\">Encounter: identifier = Episodennummer: E-2024-0117-01,Visit number: F-2024-0117; status = finished; class = ambulatory (ActCode#AMB); type = Abteilungskontakt; serviceType = Emergency department patient visit (procedure); period = 2024-01-17 16:03:00+0100 --&gt; 2024-01-17 17:35:00+0100</a></p><p><b>performed</b>: 2024-01-17 17:14:00+0100</p></div>"
       },
+      "instantiatesUri" : ["https://art-decor.org/ad/#/aktin-/datasets/dataset/2.16.840.1.113883.2.6.60.3.1.11/2023-12-28T22:06:39/concept/2.16.840.1.113883.2.6.60.3.2.9.30092/2025-12-22T21:41:18"],
       "status" : "completed",
-      "category" : {
+      "code" : {
         "coding" : [{
           "system" : "http://snomed.info/sct",
-          "code" : "277132007",
-          "display" : "Therapeutic procedure (procedure)"
-        }]
-      },
-      "code" : {
+          "code" : "228595003",
+          "display" : "Provision of orthosis (procedure)"
+        }],
         "text" : "Anlage einer Sprunggelenkorthese"
       },
       "subject" : {

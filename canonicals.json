@@ -126,6 +126,14 @@
   "oids" : ["2.16.840.1.113883.2.6.60.9.5.97"]
 },
 {
+  "id" : "aktin-cs-beobachtungen",
+  "type" : "CodeSystem",
+  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CS_beobachtungen",
+  "oids" : ["1.2.276.0.76.3.1.195.5.98"]
+},
+{
   "id" : "aktin-cs-beschreibung-des-einsatzortes",
   "type" : "CodeSystem",
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beschreibung-des-einsatzortes",
@@ -283,14 +291,6 @@
   "version" : "2.0.0",
   "name" : "AKTIN_CS_feldnamen",
   "oids" : ["2.16.840.1.113883.2.6.60.9.5.1"]
-},
-{
-  "id" : "aktin-cs-future-loincs",
-  "type" : "CodeSystem",
-  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
-  "version" : "2.0.0",
-  "name" : "Future_loincs",
-  "oids" : ["1.2.276.0.76.3.1.195.5.98"]
 },
 {
   "id" : "aktin-cs-geschlecht-des-patienten",
@@ -656,13 +656,6 @@
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
   "version" : "2.0.0",
   "name" : "AKTIN_CS_prae_befundzeitpunkt"
-},
-{
-  "id" : "aktin-cs-prae-beobachtung",
-  "type" : "CodeSystem",
-  "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-beobachtung",
-  "version" : "2.0.0",
-  "name" : "AKTIN_CS_prae_beobachtung"
 },
 {
   "id" : "aktin-cs-prae-pupillenweite",
@@ -1264,6 +1257,20 @@
   "name" : "AKTIN_PR_ct_thorax_durchgefuhrt"
 },
 {
+  "id" : "aktin-pr-direkter-arztkontakt",
+  "type" : "StructureDefinition",
+  "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-direkter-arztkontakt",
+  "version" : "2.0.0",
+  "name" : "AKTIN_PR_direkter_arztkontakt"
+},
+{
+  "id" : "aktin-pr-dokumentverweis-praeklinik",
+  "type" : "StructureDefinition",
+  "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-dokumentverweis-praeklinik",
+  "version" : "2.0.0",
+  "name" : "AKTIN_PR_dokumentverweis_praeklinik"
+},
+{
   "id" : "aktin-pr-edis",
   "type" : "StructureDefinition",
   "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-edis",
@@ -1318,6 +1325,13 @@
   "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-faktor-xiii",
   "version" : "2.0.0",
   "name" : "AKTIN_PR_faktor_xiii"
+},
+{
+  "id" : "aktin-pr-herkunft-praeklinik",
+  "type" : "StructureDefinition",
+  "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-herkunft-praeklinik",
+  "version" : "2.0.0",
+  "name" : "AKTIN_PR_herkunft_praeklinik"
 },
 {
   "id" : "aktin-pr-isolation",
@@ -1388,6 +1402,13 @@
   "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-mrt",
   "version" : "2.0.0",
   "name" : "AKTIN_PR_mrt"
+},
+{
+  "id" : "aktin-pr-notfallepisode",
+  "type" : "StructureDefinition",
+  "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-notfallepisode",
+  "version" : "2.0.0",
+  "name" : "AKTIN_PR_notfallepisode"
 },
 {
   "id" : "aktin-pr-patient",
@@ -1724,6 +1745,20 @@
   "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitamin-k-antagonists",
   "version" : "2.0.0",
   "name" : "AKTIN_PR_vitamin_k_antagonists"
+},
+{
+  "id" : "aktin-pr-wildcard-diagnostik",
+  "type" : "StructureDefinition",
+  "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-wildcard-diagnostik",
+  "version" : "2.0.0",
+  "name" : "AKTIN_PR_wildcard_diagnostik"
+},
+{
+  "id" : "aktin-pr-wildcard-therapie",
+  "type" : "StructureDefinition",
+  "url" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-wildcard-therapie",
+  "version" : "2.0.0",
+  "name" : "AKTIN_PR_wildcard_therapie"
 },
 {
   "id" : "aktin-pr-zeit-bis-zum-export",

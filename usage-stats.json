@@ -58,24 +58,8 @@
     ],
     "Procedure": [
       {
-        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-rontgenthorax-durchgefuhrt",
-        "title": "Röntgen-Thorax durchgeführt (AKTIN)"
-      },
-      {
-        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-rontgenwirbelsaule-durchgefuhrt",
-        "title": "Röntgen-Wirbelsäule durchgeführt (AKTIN)"
-      }
-    ],
-    "Device": [
-      {
-        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-edis",
-        "title": "EDIS (AKTIN)"
-      }
-    ],
-    "Composition": [
-      {
-        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-episodenzusammenfassung-notaufnahmeregister",
-        "title": "Composition (Episodenzusammenfassung Notaufnahmeregister)"
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-wildcard-therapie",
+        "title": "Wildcard: Therapie (AKTIN)"
       }
     ],
     "Observation": [
@@ -104,10 +88,40 @@
         "title": "Zuweisung (AKTIN)"
       }
     ],
+    "DocumentReference": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-dokumentverweis-praeklinik",
+        "title": "Verweis auf das Notfalleinsatzprotokoll (AKTIN)"
+      }
+    ],
+    "Device": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-edis",
+        "title": "EDIS (AKTIN)"
+      }
+    ],
+    "Composition": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-episodenzusammenfassung-notaufnahmeregister",
+        "title": "Composition (Episodenzusammenfassung Notaufnahmeregister)"
+      }
+    ],
     "MedicationAdministration": [
       {
         "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitamin-k-antagonists",
         "title": "Vitamin K Antagonisten (AKTIN)"
+      }
+    ],
+    "Provenance": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-herkunft-praeklinik",
+        "title": "Herkunft aus der Präklinik (AKTIN)"
+      }
+    ],
+    "EpisodeOfCare": [
+      {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-pr-notfallepisode",
+        "title": "Notfallepisode (AKTIN)"
       }
     ],
     "Patient": [
@@ -282,6 +296,9 @@
     ],
     "http://hl7.org/fhir/StructureDefinition/valueset-concept-comments": [
       "ValueSet.compose.include.concept"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/workflow-instantiatesUri": [
+      "Observation"
     ],
     "http://hl7.org/fhir/tools/StructureDefinition/binding-definition": [
       "StructureDefinition.snapshot.element.binding"

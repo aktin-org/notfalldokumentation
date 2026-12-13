@@ -16,7 +16,7 @@
   "title" : "AKTIN Mapping Notaufnahmeregister Transitionsversion",
   "status" : "draft",
   "experimental" : true,
-  "date" : "2026-12-13T17:11:06+00:00",
+  "date" : "2026-12-13T19:19:48+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -32,7 +32,7 @@
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Mapping der Elemente des logischen Modells Notaufnahmeregister Transitionsversion (ART-DECOR-Transaktion 2.16.840.1.113883.2.6.60.3.4.60) auf die Profile und Elemente der Episodenzusammenfassung Notaufnahmeregister.\n\nNoch ohne Zielprofil und deshalb hier nicht aufgeführt: Direkter Arztkontakt (21559); Wildcard: Diagnostik (29601); Klinisch relevante Zeitangaben (29608); Zeitpunkt (29603); Zeitraum (29609); Code (29604); Wert (29605); Definitorischer Link (29606); Wildcard: Therapie (29610); Klinisch relevante Zeitangaben (29613); Zeitpunkt (29614); Zeitraum (29615); Code (29612); Definitorischer Link (29611).",
+  "description" : "Mapping der Elemente des logischen Modells Notaufnahmeregister Transitionsversion (ART-DECOR-Transaktion 2.16.840.1.113883.2.6.60.3.4.60) auf die Profile und Elemente der Episodenzusammenfassung Notaufnahmeregister.\n\nAlle Elemente der Transaktion haben ein Zielprofil.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -290,7 +290,7 @@
       "target" : [{
         "code" : "Composition.section:sectionAllergien",
         "equivalence" : "relatedto",
-        "comment" : "mit sectionSchwangerschaft und sectionTetanusschutz"
+        "comment" : "mit sectionKlinischeBasisinformationen"
       }]
     },
     {
@@ -1309,6 +1309,135 @@
       "display" : "Version des EDIS (21740)",
       "target" : [{
         "code" : "Device.version.value",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-direkter-arztkontakt",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.DirekterArztkontakt",
+      "display" : "Direkter Arztkontakt (21559)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-wildcard-diagnostik",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik",
+      "display" : "Wildcard: Diagnostik (29601)",
+      "target" : [{
+        "code" : "Observation",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik.KlinischRelevanteZeitangaben",
+      "display" : "Klinisch relevante Zeitangaben (29608)",
+      "target" : [{
+        "code" : "Observation.effective[x]",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik.KlinischRelevanteZeitangaben.Zeitpunkt",
+      "display" : "Zeitpunkt (29603)",
+      "target" : [{
+        "code" : "Observation.effective[x]",
+        "equivalence" : "equivalent",
+        "comment" : "effectiveDateTime"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik.KlinischRelevanteZeitangaben.Zeitraum",
+      "display" : "Zeitraum (29609)",
+      "target" : [{
+        "code" : "Observation.effective[x]",
+        "equivalence" : "equivalent",
+        "comment" : "effectivePeriod"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik.Code",
+      "display" : "Code (29604)",
+      "target" : [{
+        "code" : "Observation.code",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik.Wert",
+      "display" : "Wert (29605)",
+      "target" : [{
+        "code" : "Observation.value[x]",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik.DefinitorischerLink",
+      "display" : "Definitorischer Link (29606)",
+      "target" : [{
+        "code" : "Observation.extension",
+        "equivalence" : "equivalent",
+        "comment" : "Extension workflow-instantiatesUri"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
+    "target" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-wildcard-therapie",
+    "element" : [{
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.WildcardTherapie",
+      "display" : "Wildcard: Therapie (29610)",
+      "target" : [{
+        "code" : "Procedure",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.WildcardTherapie.KlinischRelevanteZeitangaben",
+      "display" : "Klinisch relevante Zeitangaben (29613)",
+      "target" : [{
+        "code" : "Procedure.performed[x]",
+        "equivalence" : "relatedto"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.WildcardTherapie.KlinischRelevanteZeitangaben.Zeitpunkt",
+      "display" : "Zeitpunkt (29614)",
+      "target" : [{
+        "code" : "Procedure.performed[x]",
+        "equivalence" : "equivalent",
+        "comment" : "performedDateTime"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.WildcardTherapie.KlinischRelevanteZeitangaben.Zeitraum",
+      "display" : "Zeitraum (29615)",
+      "target" : [{
+        "code" : "Procedure.performed[x]",
+        "equivalence" : "equivalent",
+        "comment" : "performedPeriod"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.WildcardTherapie.Code",
+      "display" : "Code (29612)",
+      "target" : [{
+        "code" : "Procedure.code",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.WildcardTherapie.DefinitorischerLink",
+      "display" : "Definitorischer Link (29611)",
+      "target" : [{
+        "code" : "Procedure.instantiatesUri",
         "equivalence" : "equivalent"
       }]
     }]

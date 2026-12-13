@@ -4,7 +4,7 @@
 
 **Usages:**
 
-* Refer to this Profile: [Alter (Präklinik)](StructureDefinition-aktin-pr-prae-alter.md), [Atmung (klinisch) (Präklinik)](StructureDefinition-aktin-pr-prae-atmung.md), [Bewusstseinslage (Präklinik)](StructureDefinition-aktin-pr-prae-bewusstseinslage.md), [Blutzucker (Präklinik)](StructureDefinition-aktin-pr-prae-blutzucker.md)... Show 15 more, [EKG-Befund (Präklinik)](StructureDefinition-aktin-pr-prae-ekg-befund.md), [etCO₂ unter Beatmung (Präklinik)](StructureDefinition-aktin-pr-prae-etco2.md), [Kraft der Extremität (Präklinik)](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.md), [Hautbefund (Präklinik)](StructureDefinition-aktin-pr-prae-hautbefund.md), [Herzaktion rhythmisch (Präklinik)](StructureDefinition-aktin-pr-prae-herzrhythmus.md), [Medikamenten- und Infusionsgabe (Präklinik)](StructureDefinition-aktin-pr-prae-medikationsgabe.md), [Neurologische Auffälligkeit (Präklinik)](StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.md), [NEWS2-Score (Präklinik)](StructureDefinition-aktin-pr-prae-news2.md), [Psychischer Zustand (Präklinik)](StructureDefinition-aktin-pr-prae-psychischer-zustand.md), [qSOFA-Score (Präklinik)](StructureDefinition-aktin-pr-prae-qsofa.md), [Rekapillarisierungszeit (Präklinik)](StructureDefinition-aktin-pr-prae-rekapillarisierungszeit.md), [Schmerz tolerabel (Präklinik)](StructureDefinition-aktin-pr-prae-schmerz-tolerabel.md), [SpO₂ bei Raumluft gemessen (Präklinik)](StructureDefinition-aktin-pr-prae-spo2-raumluft.md), [Verdachtsdiagnose (Präklinik)](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.md) and [Vorbehandlung mit Medikament oder Infusion (Präklinik)](StructureDefinition-aktin-pr-prae-vorbehandlung.md)
+* Refer to this Profile: [Verweis auf das Notfalleinsatzprotokoll (AKTIN)](StructureDefinition-aktin-pr-dokumentverweis-praeklinik.md), [Alter (Präklinik)](StructureDefinition-aktin-pr-prae-alter.md), [Atmung (klinisch) (Präklinik)](StructureDefinition-aktin-pr-prae-atmung.md), [Bewusstseinslage (Präklinik)](StructureDefinition-aktin-pr-prae-bewusstseinslage.md)... Show 16 more, [Blutzucker (Präklinik)](StructureDefinition-aktin-pr-prae-blutzucker.md), [EKG-Befund (Präklinik)](StructureDefinition-aktin-pr-prae-ekg-befund.md), [etCO₂ unter Beatmung (Präklinik)](StructureDefinition-aktin-pr-prae-etco2.md), [Kraft der Extremität (Präklinik)](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.md), [Hautbefund (Präklinik)](StructureDefinition-aktin-pr-prae-hautbefund.md), [Herzaktion rhythmisch (Präklinik)](StructureDefinition-aktin-pr-prae-herzrhythmus.md), [Medikamenten- und Infusionsgabe (Präklinik)](StructureDefinition-aktin-pr-prae-medikationsgabe.md), [Neurologische Auffälligkeit (Präklinik)](StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.md), [NEWS2-Score (Präklinik)](StructureDefinition-aktin-pr-prae-news2.md), [Psychischer Zustand (Präklinik)](StructureDefinition-aktin-pr-prae-psychischer-zustand.md), [qSOFA-Score (Präklinik)](StructureDefinition-aktin-pr-prae-qsofa.md), [Rekapillarisierungszeit (Präklinik)](StructureDefinition-aktin-pr-prae-rekapillarisierungszeit.md), [Schmerz tolerabel (Präklinik)](StructureDefinition-aktin-pr-prae-schmerz-tolerabel.md), [SpO₂ bei Raumluft gemessen (Präklinik)](StructureDefinition-aktin-pr-prae-spo2-raumluft.md), [Verdachtsdiagnose (Präklinik)](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.md) and [Vorbehandlung mit Medikament oder Infusion (Präklinik)](StructureDefinition-aktin-pr-prae-vorbehandlung.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/org.aktin.notfalldokumentation|current/StructureDefinition/StructureDefinition-aktin-pr-prae-einsatz.json)
 
@@ -114,6 +114,16 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-ein
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-patient"]
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.episodeOfCare",
+      "path" : "Encounter.episodeOfCare",
+      "short" : "Notfallepisode, die den Einsatz mit dem Aufenthalt in der Notaufnahme verbindet",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-notfallepisode"]
       }],
       "mustSupport" : true
     },

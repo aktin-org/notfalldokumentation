@@ -77,6 +77,22 @@
           </entry>
         </section>
         <section>
+          <title value="Zusatzmodule"/>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="11516-2"/>
+              <display value="Physician Episode of care medical records"/>
+            </coding>
+          </code>
+          <text>
+            <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml">Präklinische Episodenzusammenfassung des Rettungsdienstes zum Einsatz 2024-0116-R-0457</div>
+          </text>
+          <entry>
+            <reference value="urn:uuid:83daafe0-4692-4091-85fa-a88001fe2897"/>
+          </entry>
+        </section>
+        <section>
           <title value="Ersteinschätzung"/>
           <code>
             <coding>
@@ -106,6 +122,19 @@
           </code>
           <text>
             <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml">Verschlechterung des Allgemeinzustands seit etwa zwei Tagen (CEDIS 007). Vorstellung beim Internisten um 19:30 Uhr. Bewohnerin eines Pflegeheims nach schwerem Schlaganfall. Vorerkrankungen: Diabetes mellitus Typ 2, arterieller Hypertonus, chronische Niereninsuffizienz Stadium 2. Vormedikation: Beloc zok mite, Ramipril, Furosemid, ASS, Metformin. Blasendauerkatheter bei Harninkontinenz, Katheterurin trübe, dunkel und flockig. Patientin somnolent, reagiert verzögert, zielgerichtete Kommunikation nicht möglich.</div>
+          </text>
+        </section>
+        <section>
+          <title value="Beschwerden bei Vorstellung"/>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="46239-0"/>
+              <display value="Chief complaint+Reason for visit Narrative"/>
+            </coding>
+          </code>
+          <text>
+            <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml">Verschlechterung des Allgemeinzustands seit etwa zwei Tagen. Leitsymptom: Allgemeine Schwäche (CEDIS 007)</div>
           </text>
           <entry>
             <reference value="urn:uuid:9ffa6671-86fc-4eeb-baf4-55546deb4d2e"/>
@@ -307,7 +336,7 @@
           <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-aufenthalt"/>
         </meta>
         <text>
-          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Encounter_SB2Aufenthalt"> </a><p class="res-header-id"><b>Generated Narrative: Encounter SB2Aufenthalt</b></p><a name="SB2Aufenthalt"> </a><a name="hcSB2Aufenthalt"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-aufenthalt.html">Aufenthalt (AKTIN)</a></p></div><p><b>identifier</b>: Episodennummer/E-2024-0116-07, Visit number/F-2024-0116</p><p><b>status</b>: Finished</p><p><b>class</b>: <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-IMP">ActCode: IMP</a> (inpatient encounter)</p><p><b>type</b>: <span title="Codes:{http://fhir.de/CodeSystem/Kontaktebene abteilungskontakt}">Abteilungskontakt</span></p><p><b>serviceType</b>: <span title="Codes:{http://snomed.info/sct 4525004}">Emergency department patient visit (procedure)</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html#urn-uuid-6fd08c8f-731f-4354-815a-63692d0faf11">Anonymous Patient Female, DoB: 1943-09-12 ( Medical record number: 4712)</a></p><p><b>period</b>: 2024-01-16 19:16:00+0100 --&gt; 2024-01-16 21:04:00+0100</p><h3>Hospitalizations</h3><table class="grid"><tr><td style="display: none">-</td><td><b>AdmitSource</b></td><td><b>DischargeDisposition</b></td></tr><tr><td style="display: none">*</td><td><span title="Codes:{http://fhir.de/CodeSystem/dgkev/Aufnahmeanlass N}">Notfall</span></td><td><span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions 3}">intern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)</span></td></tr></table></div>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Encounter_SB2Aufenthalt"> </a><p class="res-header-id"><b>Generated Narrative: Encounter SB2Aufenthalt</b></p><a name="SB2Aufenthalt"> </a><a name="hcSB2Aufenthalt"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-aufenthalt.html">Aufenthalt (AKTIN)</a></p></div><p><b>identifier</b>: Episodennummer/E-2024-0116-07, Visit number/F-2024-0116</p><p><b>status</b>: Finished</p><p><b>class</b>: <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-IMP">ActCode: IMP</a> (inpatient encounter)</p><p><b>type</b>: <span title="Codes:{http://fhir.de/CodeSystem/Kontaktebene abteilungskontakt}">Abteilungskontakt</span></p><p><b>serviceType</b>: <span title="Codes:{http://snomed.info/sct 4525004}">Emergency department patient visit (procedure)</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html#urn-uuid-6fd08c8f-731f-4354-815a-63692d0faf11">Anonymous Patient Female, DoB: 1943-09-12 ( Medical record number: 4712)</a></p><p><b>episodeOfCare</b>: <a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html#urn-uuid-bc19b99f-f5ec-4a83-907f-3f2cbc80877f">EpisodeOfCare: identifier = Einsatznummer: 2024-0116-R-0457; status = finished; period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 21:04:00+0100</a></p><p><b>period</b>: 2024-01-16 19:16:00+0100 --&gt; 2024-01-16 21:04:00+0100</p><h3>Hospitalizations</h3><table class="grid"><tr><td style="display: none">-</td><td><b>AdmitSource</b></td><td><b>DischargeDisposition</b></td></tr><tr><td style="display: none">*</td><td><span title="Codes:{http://fhir.de/CodeSystem/dgkev/Aufnahmeanlass N}">Notfall</span></td><td><span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions 3}">Verlegung auf die Intensivstation</span></td></tr></table></div>
         </text>
         <identifier>
           <type>
@@ -352,6 +381,9 @@
         <subject>
           <reference value="urn:uuid:6fd08c8f-731f-4354-815a-63692d0faf11"/>
         </subject>
+        <episodeOfCare>
+          <reference value="urn:uuid:bc19b99f-f5ec-4a83-907f-3f2cbc80877f"/>
+        </episodeOfCare>
         <period>
           <start value="2024-01-16T19:16:00+01:00"/>
           <end value="2024-01-16T21:04:00+01:00"/>
@@ -370,6 +402,7 @@
               <code value="3"/>
               <display value="intern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)"/>
             </coding>
+            <text value="Verlegung auf die Intensivstation"/>
           </dischargeDisposition>
         </hospitalization>
       </Encounter>
@@ -1480,6 +1513,126 @@
         </encounter>
         <recordedDate value="2024-01-16T21:04:00+01:00"/>
       </Condition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:bc19b99f-f5ec-4a83-907f-3f2cbc80877f"/>
+    <resource>
+      <EpisodeOfCare>
+        <id value="SB2Notfallepisode"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-notfallepisode"/>
+        </meta>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="EpisodeOfCare_SB2Notfallepisode"> </a><p class="res-header-id"><b>Generated Narrative: EpisodeOfCare SB2Notfallepisode</b></p><a name="SB2Notfallepisode"> </a><a name="hcSB2Notfallepisode"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-notfallepisode.html">Notfallepisode (AKTIN)</a></p></div><p><b>identifier</b>: Einsatznummer/2024-0116-R-0457</p><p><b>status</b>: Finished</p><p><b>patient</b>: <a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html#urn-uuid-6fd08c8f-731f-4354-815a-63692d0faf11">Anonymous Patient Female, DoB: 1943-09-12 ( Medical record number: 4712)</a></p><p><b>period</b>: 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 21:04:00+0100</p></div>
+        </text>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type"/>
+              <code value="EINSATZ"/>
+              <display value="Einsatznummer"/>
+            </coding>
+          </type>
+          <system value="https://leitstelle.example/sid/einsatznummer"/>
+          <value value="2024-0116-R-0457"/>
+        </identifier>
+        <status value="finished"/>
+        <patient>
+          <reference value="urn:uuid:6fd08c8f-731f-4354-815a-63692d0faf11"/>
+        </patient>
+        <period>
+          <start value="2024-01-16T18:38:00+01:00"/>
+          <end value="2024-01-16T21:04:00+01:00"/>
+        </period>
+      </EpisodeOfCare>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:83daafe0-4692-4091-85fa-a88001fe2897"/>
+    <resource>
+      <DocumentReference>
+        <id value="SB2Einsatzprotokoll"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-dokumentverweis-praeklinik"/>
+        </meta>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="DocumentReference_SB2Einsatzprotokoll"> </a><p class="res-header-id"><b>Generated Narrative: DocumentReference SB2Einsatzprotokoll</b></p><a name="SB2Einsatzprotokoll"> </a><a name="hcSB2Einsatzprotokoll"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-dokumentverweis-praeklinik.html">Verweis auf das Notfalleinsatzprotokoll (AKTIN)</a></p></div><p><b>masterIdentifier</b>: <a href="http://terminology.hl7.org/5.0.0/NamingSystem-uri.html" title="As defined by RFC 3986 (http://www.ietf.org/rfc/rfc3986.txt)(with many schemes defined in many RFCs). For OIDs and UUIDs, use the URN form (urn:oid:(note: lowercase) and urn:uuid:). See http://www.ietf.org/rfc/rfc3001.txt and http://www.ietf.org/rfc/rfc4122.txt 
+
+This oid is used as an identifier II.root to indicate the the extension is an absolute URI (technically, an IRI). Typically, this is used for OIDs and GUIDs. Note that when this OID is used with OIDs and GUIDs, the II.extension should start with urn:oid or urn:uuid: 
+
+Note that this OID is created to aid with interconversion between CDA and FHIR - FHIR uses urn:ietf:rfc:3986 as equivalent to this OID. URIs as identifiers appear more commonly in FHIR.
+
+This OID may also be used in CD.codeSystem.">URI</a>/urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407</p><p><b>status</b>: Current</p><p><b>type</b>: <span title="Codes:{http://loinc.org 67796-3}">EMS patient care report - version 3 Document NEMSIS</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html#urn-uuid-6fd08c8f-731f-4354-815a-63692d0faf11">Anonymous Patient Female, DoB: 1943-09-12 ( Medical record number: 4712)</a></p><p><b>date</b>: 2024-01-16 19:18:00+0100</p><p><b>description</b>: Präklinische Episodenzusammenfassung des Rettungsdienstes zum Einsatz 2024-0116-R-0457</p><blockquote><p><b>content</b></p><h3>Attachments</h3><table class="grid"><tr><td style="display: none">-</td><td><b>ContentType</b></td><td><b>Url</b></td></tr><tr><td style="display: none">*</td><td>FHIR JSON</td><td><a href="https://simplifier.net/resolve?scope=de.ihe-d.terminology@3.0.1&amp;canonical=https://rettungsdienst.example/fhir/Bundle/2c620f72-5611-4bb8-8e7b-de7124c98407">https://rettungsdienst.example/fhir/Bundle/2c620f72-5611-4bb8-8e7b-de7124c98407</a></td></tr></table></blockquote><h3>Contexts</h3><table class="grid"><tr><td style="display: none">-</td><td><b>Encounter</b></td><td><b>Period</b></td></tr><tr><td style="display: none">*</td><td>Einsatz des Rettungsdienstes (Identifier: <code>https://leitstelle.example/sid/einsatznummer</code>/2024-0116-R-0457)</td><td>2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</td></tr></table></div>
+        </text>
+        <masterIdentifier>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407"/>
+        </masterIdentifier>
+        <status value="current"/>
+        <type>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="67796-3"/>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:6fd08c8f-731f-4354-815a-63692d0faf11"/>
+        </subject>
+        <date value="2024-01-16T19:18:00+01:00"/>
+        <description value="Präklinische Episodenzusammenfassung des Rettungsdienstes zum Einsatz 2024-0116-R-0457"/>
+        <content>
+          <attachment>
+            <contentType value="application/fhir+json"/>
+            <url value="https://rettungsdienst.example/fhir/Bundle/2c620f72-5611-4bb8-8e7b-de7124c98407"/>
+          </attachment>
+        </content>
+        <context>
+          <encounter>
+            <identifier>
+              <system value="https://leitstelle.example/sid/einsatznummer"/>
+              <value value="2024-0116-R-0457"/>
+            </identifier>
+            <display value="Einsatz des Rettungsdienstes"/>
+          </encounter>
+          <period>
+            <start value="2024-01-16T18:38:00+01:00"/>
+            <end value="2024-01-16T19:16:00+01:00"/>
+          </period>
+        </context>
+      </DocumentReference>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:a8f30aef-e744-4470-bcb3-1602d75c65ab"/>
+    <resource>
+      <Provenance>
+        <id value="SB2Herkunft"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-herkunft-praeklinik"/>
+        </meta>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Provenance_SB2Herkunft"> </a><p class="res-header-id"><b>Generated Narrative: Provenance SB2Herkunft</b></p><a name="SB2Herkunft"> </a><a name="hcSB2Herkunft"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-herkunft-praeklinik.html">Herkunft aus der Präklinik (AKTIN)</a></p></div><p>Provenance for: </p><ul><li><a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html#urn-uuid-cbbe07a0-58db-49ad-8df3-67418ac476f4">Observation Transportation details (observable entity)</a></li><li><a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html#urn-uuid-db50dabf-260f-4a70-9709-bfbe5681e16a">Observation Transportation details (observable entity)</a></li></ul><p>Summary</p><table class="grid"><tr><td>Recorded</td><td>2024-01-16 19:20:00+0100</td></tr></table><p><b>Agents</b></p><table class="grid"><tr><td><b>who</b></td></tr><tr><td>Notaufnahme Beispielklinikum</td></tr></table><p><b>Entities</b></p><table class="grid"><tr><td><b>Role</b></td><td><b>What</b></td></tr><tr><td>Source</td><td><a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html#urn-uuid-83daafe0-4692-4091-85fa-a88001fe2897">DocumentReference: masterIdentifier = UUID:2c620f72-5611-4bb8-8e7b-de7124c98407; status = current; type = EMS patient care report - version 3 Document NEMSIS; date = 2024-01-16 19:18:00+0100; description = Präklinische Episodenzusammenfassung des Rettungsdienstes zum Einsatz 2024-0116-R-0457</a></td></tr></table></div>
+        </text>
+        <target>
+          <reference value="urn:uuid:cbbe07a0-58db-49ad-8df3-67418ac476f4"/>
+        </target>
+        <target>
+          <reference value="urn:uuid:db50dabf-260f-4a70-9709-bfbe5681e16a"/>
+        </target>
+        <recorded value="2024-01-16T19:20:00+01:00"/>
+        <agent>
+          <who>
+            <display value="Notaufnahme Beispielklinikum"/>
+          </who>
+        </agent>
+        <entity>
+          <role value="source"/>
+          <what>
+            <reference value="urn:uuid:83daafe0-4692-4091-85fa-a88001fe2897"/>
+          </what>
+        </entity>
+      </Provenance>
     </resource>
   </entry>
 </Bundle>

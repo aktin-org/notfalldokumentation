@@ -442,7 +442,7 @@ Terminologie-Assoziationen
 * 
 
 Parameter der Ersteinschätzung
-1..1 Rerforderlicheinmal5 Elemente29249
+0..1 Roptionaleinmal5 Elemente29249
 
 Beziehung:
 SpezialisierungParameter der Ersteinschätzung | Datenelement nap-dataelement2020(1)-29249 | 2020-11-09

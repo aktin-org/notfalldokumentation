@@ -143,6 +143,15 @@
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.97"]
   },
   {
+    "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
+    "version" : "2.0.0",
+    "status" : "draft",
+    "name" : "AKTIN_CS_beobachtungen",
+    "title" : "AKTIN-Codes für Beobachtungen ohne Standardcode",
+    "description" : "AKTIN-Codes für Beobachtungen, für die es keinen passenden Code in LOINC oder SNOMED CT gibt.\n\n**Regel**\n\nStandardcodes haben Vorrang. Ein Code steht nur in diesem Code System, solange für die Beobachtung kein Standardcode bestimmt ist. Wird später ein Standardcode bestimmt, tritt er im Profil als weiteres Coding neben den AKTIN-Code. Der AKTIN-Code bleibt für eine Übergangszeit gültig, damit die Zuordnung jederzeit eindeutig ist.\n\n**Herkunft**\n\nDas Code System hieß bis zur Version 1.0.0 des Leitfadens „Zukünftige LOINC Terme“ (aktin-cs-future-loincs) und in ART-DECOR zuletzt „Kandidaten LOINC Terme“ (aktin-cs-candidate-loincs). Die OID und alle bisherigen Codes sind unverändert. Anträge bei LOINC sind bisher nicht gestellt. Das Präfix FLN der älteren Codes stammt aus dieser Zeit und hat keine eigene Bedeutung mehr. Das Code System gilt für die Szenarien Notaufnahme und Präklinische Notfalldokumentation.",
+    "oids" : ["1.2.276.0.76.3.1.195.5.98"]
+  },
+  {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beschreibung-des-einsatzortes",
     "version" : "2.0.0",
     "status" : "draft",
@@ -320,15 +329,6 @@
     "title" : "Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1",
     "description" : "Kodesystem mit den Kapitel- und Feldnamen (Spalte „Kapitel-/Feldname“) des Datensatzes DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 als Kodes.",
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.1"]
-  },
-  {
-    "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
-    "version" : "2.0.0",
-    "status" : "draft",
-    "name" : "Future_loincs",
-    "title" : "Zukünftige LOINC Terme",
-    "description" : "Dieses Codessystem umfasst zukünftige LOINC Terme zur Nutzung in der Notfalldokumentation.\n\n**Hintergrund**\n\nIn der Notfalldokumentation werden gerade bei Registermeldungen Terme verwendet, die noch nicht in LOINC (oder anderswo) verfügbar sind. Allerdings sind die meisten dieser Begriffe Kandidaten,                     um in LOINC als neue Codes aufgenommen zu werden. Um eine sofortige Nutzung von annotierten Termen zu gewährleisten und sie dennoch zu einem späteren Zeitpunkt nach der Einführung der offiziellen LOINC Codes übergangsmäßig zugleich zu verwenden und eine eindeutige Zuordnung zu allen Zeiten zu erlauben, werden die meisten zukünftige LOINC Terme zur Nutzung in der                     Notfalldokumentation hier mit einem \"Notfall\"-Code versehen.\n\nDie Ersatz-Terme sind zusammengesetzt aus \"FLN\" für \"Future LOINC\", einem Bindestrich und einem Code als Differenzierungskonzept.",
-    "oids" : ["1.2.276.0.76.3.1.195.5.98"]
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-geschlecht-des-patienten",
@@ -740,14 +740,6 @@
     "name" : "AKTIN_CS_prae_befundzeitpunkt",
     "title" : "Befundzeitpunkt Präklinik",
     "description" : "Kennzeichnet, ob ein Befund des Notfalleinsatzes zum Erstbefund oder zum Abschlussbefund bei Übergabe gehört. Die Kennzeichnung steht als zusätzliche Kategorie in Observation.category."
-  },
-  {
-    "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-beobachtung",
-    "version" : "2.0.0",
-    "status" : "draft",
-    "name" : "AKTIN_CS_prae_beobachtung",
-    "title" : "Beobachtungen Präklinik ohne Standardcode",
-    "description" : "Vorläufige Codes für Beobachtungen der Präklinik, für die noch kein geprüfter SNOMED-CT- oder LOINC-Code festgelegt ist. Die Codes werden ersetzt, sobald ein Standardcode bestimmt ist."
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite",

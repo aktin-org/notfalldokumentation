@@ -129,7 +129,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-zeitpunk
       "min" : 1,
       "max" : "1",
       "patternCoding" : {
-        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs",
+        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
         "code" : "FLN-125",
         "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt, zu dem die Behandlung in der Notaufnahme beendet ist und die Befundung/Therapie/deren Dokumentation abgeschlossen wurde."
       },

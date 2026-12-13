@@ -93,7 +93,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-new
     "element" : [{
       "id" : "Observation",
       "path" : "Observation",
-      "comment" : "Abbildung: NEWS2Score (5115), Wertebereich 0 bis 20. Für den Score ist noch kein geprüfter Code für die Beobachtung festgelegt (SNOMED CT kennt 1287358002 National Early Warning Score nur als Skala), deshalb ein vorläufiger Code aus aktin-cs-prae-beobachtung. Sonderwerte löst das FML-Mapping in dataAbsentReason auf."
+      "comment" : "Abbildung: NEWS2Score (5115), Wertebereich 0 bis 20. Für den Score ist noch kein geprüfter Code für die Beobachtung festgelegt (SNOMED CT kennt 1287358002 National Early Warning Score nur als Skala), deshalb ein AKTIN-Code aus aktin-cs-beobachtungen. Sonderwerte löst das FML-Mapping in dataAbsentReason auf."
     },
     {
       "id" : "Observation.status",
@@ -184,7 +184,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-new
       "min" : 1,
       "max" : "1",
       "patternCoding" : {
-        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-beobachtung",
+        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
         "code" : "news2",
         "display" : "NEWS2-Score"
       },
