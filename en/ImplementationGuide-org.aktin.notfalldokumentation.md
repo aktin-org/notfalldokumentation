@@ -1191,6 +1191,38 @@
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "QuestionnaireResponse"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html"
+      }],
+      "reference" : {
+        "reference" : "QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr"
+      },
+      "name" : "Beispiel Präklinik zum Storyboard 2: QuestionnaireResponse (Auszug)",
+      "description" : "Auszug einer QuestionnaireResponse zum Questionnaire Erfassung Notfalleinsatzprotokoll mit den Angaben, aus denen die präklinische Episodenzusammenfassung aktin-beispiel-prae-storyboard2 entsteht. Der Auszug enthält nicht alle Pflichtfelder des Questionnaire und trägt deshalb den Status in-progress.",
+      "exampleBoolean" : true
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Bundle"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Bundle-aktin-beispiel-prae-storyboard2.html"
+      }],
+      "reference" : {
+        "reference" : "Bundle/aktin-beispiel-prae-storyboard2"
+      },
+      "name" : "Beispiel Präklinik zum Storyboard 2: Urosepsis (Präklinische Episodenzusammenfassung)",
+      "description" : "Dokument-Bundle des Rettungsdienstes zum Storyboard 2 mit angenommenen Werten: Einsatz mit Einsatznummer, Notfallepisode, Erstbefund und Abschlussbefund mit Vitalwerten, Bewusstseinslage, GCS, Blutzucker und qSOFA, Verdachtsdiagnose Sepsis, Vollelektrolytlösung 500 ml. Erwartetes Ergebnis der Transformation der QuestionnaireResponse aktin-beispiel-prae-storyboard2-qr.",
+      "exampleCanonical" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "Bundle"
       },
       {
@@ -1527,6 +1559,22 @@
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:resource"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-aktin-pr-prae-bundle-episodenzusammenfassung.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung"
+      },
+      "name" : "Bundle (Präklinische Episodenzusammenfassung)",
+      "description" : "Dokument-Bundle der präklinischen Episodenzusammenfassung. Erste Ressource ist die Composition.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "ValueSet"
       },
       {
@@ -1602,6 +1650,22 @@
       },
       "name" : "Composition (Episodenzusammenfassung Notaufnahmeregister)",
       "description" : "Informationen zu einer Behandlungsepisode in der Notaufnahme. Zusammenfassung im Rahmen des Notaufnahmeregisters von AKTIN als FHIR Dokument.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:resource"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/aktin-pr-prae-episodenzusammenfassung"
+      },
+      "name" : "Composition (Präklinische Episodenzusammenfassung)",
+      "description" : "Klinisch relevante Angaben aus einem Notfalleinsatz des Rettungsdienstes als FHIR-Dokument. Die präklinische Episodenzusammenfassung ist das Ergebnis der Transformation einer QuestionnaireResponse zum Questionnaire Erfassung Notfalleinsatzprotokoll. Sie umfasst vorerst die Elemente der Priorität 1.",
       "exampleBoolean" : false
     },
     {
@@ -6867,6 +6931,21 @@
       "name" : "Ärztliche Transportbegleitung",
       "description" : "Kodesystem mit den gültigen Kodes der Werteliste „Ärztliche Transportbegleitung“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: AerztlBegleit.",
       "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureMap-aktin-sm-prae-bewusstseinslage.html"
+      }],
+      "reference" : {
+        "reference" : "StructureMap/aktin-sm-prae-bewusstseinslage"
+      },
+      "name" : "aktin-sm-prae-bewusstseinslage",
+      "description" : "Bewusstseinslage aus dem Notfalleinsatzprotokoll: Erstbefund und Abschlussbefund als Observation"
     },
     {
       "extension" : [{

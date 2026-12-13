@@ -292,7 +292,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <ul>
   <li><strong>Beschwerden bei Vorstellung</strong> sind ein eigener Abschnitt mit dem Code LOINC 46239-0. Bisher standen sie in der Notfallanamnese.</li>
-  <li><strong>Direkter Arztkontakt</strong> hat das Profil <a href="StructureDefinition-aktin-pr-direkter-arztkontakt.html">aktin-pr-direkter-arztkontakt</a> und steht im Abschnitt Ersteinschätzung. Wie im CDA-Leitfaden ist es eine Observation mit dem festen Wert SNOMED CT 305660003.</li>
+  <li><strong>Direkter Arztkontakt</strong> hat das Profil <a href="StructureDefinition-aktin-pr-direkter-arztkontakt.html">aktin-pr-direkter-arztkontakt</a> und steht im Abschnitt Ersteinschätzung.</li>
   <li><strong>Wildcards</strong> für Diagnostik und Therapie haben die Profile <a href="StructureDefinition-aktin-pr-wildcard-diagnostik.html">aktin-pr-wildcard-diagnostik</a> und <a href="StructureDefinition-aktin-pr-wildcard-therapie.html">aktin-pr-wildcard-therapie</a>.</li>
   <li><strong>Klinische Basisinformationen</strong> ist ein Abschnitt mit dem Code LOINC 55752-0 für Schwangerschaftsstatus und Tetanusschutz. Bisher waren es zwei Abschnitte.</li>
   <li><strong>Verlegung und Entlassung</strong> haben keinen eigenen Abschnitt mehr. Typ Verlegung und Typ Entlassung stehen am Aufenthalt, kodiert und als Text.</li>
@@ -346,6 +346,18 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>im Abschnitt „Klinische Basisinformationen“</td>
       <td>Rankin-Skala bei den Vitalparametern und Scores, Erreger als Grund der Isolation</td>
       <td>Dieser Leitfaden folgt der Gliederung des Datensatzes.</td>
+    </tr>
+    <tr>
+      <td>Direkter Arztkontakt</td>
+      <td>Observation mit dem festen Wert SNOMED CT 305660003</td>
+      <td>Observation mit Wahrheitswert</td>
+      <td>Dieser Leitfaden folgt dem Datensatz, damit auch „nein“ ausdrückbar ist. Eine Angleichung des CDA-Leitfadens ist vorgeschlagen.</td>
+    </tr>
+    <tr>
+      <td>Parameter der Ersteinschätzung</td>
+      <td>verpflichtend</td>
+      <td>optional</td>
+      <td>Der Datensatz ist korrigiert. Eine Angleichung des CDA-Leitfadens ist vorgeschlagen.</td>
     </tr>
     <tr>
       <td>Pflichtabschnitte</td>
@@ -587,7 +599,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p><strong>Verwendung für das Register.</strong> Die Episodenzusammenfassung ist auch Grundlage von Registermeldungen. Einsatznummer und Verweis machen einen Fall mit dem Rettungsdienst verknüpfbar. Ob sie in einer Registermeldung übermittelt werden, ist gesondert festzulegen.</p>
 
-<p><strong>Stand.</strong> Die vier Profile sind ein Entwurf. Das <a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html">Beispiel zum Storyboard 2</a> zeigt sie mit angenommenen Werten.</p>
+<p><strong>Stand.</strong> Die vier Profile sind ein Entwurf. Das <a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html">Beispiel zum Storyboard 2</a> zeigt sie mit angenommenen Werten. Sein Dokumentverweis zeigt auf das <a href="Bundle-aktin-beispiel-prae-storyboard2.html">Beispiel der präklinischen Episodenzusammenfassung</a> zum selben Fall, beide tragen dieselbe Einsatznummer.</p>
 
 <h4 id="transaktion-notaufnahmeregister-transitionsversion">Transaktion Notaufnahmeregister Transitionsversion</h4>
 
@@ -671,13 +683,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-13 19:19:00 +0000">
+  <span title="2026-12-13 19:54:00 +0000">
     2026-12-13
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l1566">​</a>
+            <div style="color: #333333"><a name="l1599">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>

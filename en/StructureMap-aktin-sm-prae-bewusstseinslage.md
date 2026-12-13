@@ -1,0 +1,611 @@
+# aktin-sm-prae-bewusstseinslage - AKTIN Notfalldokumentation v2.0.0
+
+## StructureMap: aktin-sm-prae-bewusstseinslage 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "StructureMap",
+  "id" : "aktin-sm-prae-bewusstseinslage",
+  "url" : "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bewusstseinslage",
+  "version" : "2.0.0",
+  "name" : "aktin-sm-prae-bewusstseinslage",
+  "status" : "draft",
+  "date" : "2026-12-13T19:54:35+00:00",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Bewusstseinslage aus dem Notfalleinsatzprotokoll: Erstbefund und Abschlussbefund als Observation",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "structure" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse",
+    "mode" : "source",
+    "alias" : "QuestionnaireResponse"
+  },
+  {
+    "url" : "http://hl7.org/fhir/StructureDefinition/Bundle",
+    "mode" : "target",
+    "alias" : "Bundle"
+  },
+  {
+    "url" : "http://hl7.org/fhir/StructureDefinition/Observation",
+    "mode" : "target",
+    "alias" : "Observation"
+  }],
+  "group" : [{
+    "name" : "Bewusstseinslage",
+    "typeMode" : "none",
+    "documentation" : "Entwurf, noch nicht mit einer Mapping-Engine ausgeführt.\r\nQuelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage\r\nWoher kommt was:\r\nWO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Feld 5075 (Bewusstsein1), Zeitpunkt 5095\r\nAbschlussbefund: Gruppe 5206, Feld 5207 (Bewusstsein2), Zeitpunkt 5222\r\nObservation.code            Konstante des Moduls: SNOMED CT 6942003 Level of consciousness\r\nObservation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe\r\nObservation.value[x]        Antwort, übersetzt mit ConceptMap aktin-cm-prae-bewusstseinslage (SNOMED CT).\r\nDer Code der Spezifikation bleibt als weiteres Coding erhalten.\r\nObservation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,\r\nüber die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].\r\nObservation.effective[x]    Antwort auf das Zeitpunktfeld derselben Gruppe, falls vorhanden\r\nsubject, encounter          vorläufig aus der QuestionnaireResponse. Mit dem Hauptskript kommen sie\r\naus den im selben Lauf erzeugten Ressourcen.",
+    "input" : [{
+      "name" : "qr",
+      "type" : "QuestionnaireResponse",
+      "mode" : "source"
+    },
+    {
+      "name" : "bundle",
+      "type" : "Bundle",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "bundleTyp",
+      "source" : [{
+        "context" : "qr"
+      }],
+      "target" : [{
+        "context" : "bundle",
+        "contextType" : "variable",
+        "element" : "type",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "collection"
+        }]
+      }]
+    },
+    {
+      "name" : "erstbefund",
+      "source" : [{
+        "context" : "qr",
+        "element" : "item",
+        "variable" : "befunde",
+        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5074'"
+      }],
+      "rule" : [{
+        "name" : "feld",
+        "source" : [{
+          "context" : "befunde",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5075'"
+        }],
+        "rule" : [{
+          "name" : "observation",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort"
+          }],
+          "target" : [{
+            "context" : "bundle",
+            "contextType" : "variable",
+            "element" : "entry",
+            "variable" : "eintragImBundle"
+          },
+          {
+            "context" : "eintragImBundle",
+            "contextType" : "variable",
+            "element" : "resource",
+            "variable" : "obs",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "Observation"
+            }]
+          }],
+          "rule" : [{
+            "name" : "befundzeitpunkt",
+            "source" : [{
+              "context" : "antwort"
+            }],
+            "target" : [{
+              "context" : "obs",
+              "contextType" : "variable",
+              "element" : "category",
+              "variable" : "kategorie"
+            },
+            {
+              "context" : "kategorie",
+              "contextType" : "variable",
+              "element" : "coding",
+              "variable" : "c"
+            },
+            {
+              "context" : "c",
+              "contextType" : "variable",
+              "element" : "system",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+              }]
+            },
+            {
+              "context" : "c",
+              "contextType" : "variable",
+              "element" : "code",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "erstbefund"
+              }]
+            }]
+          },
+          {
+            "name" : "zeitFeld",
+            "source" : [{
+              "context" : "befunde",
+              "element" : "item",
+              "variable" : "zeitFeld",
+              "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5095'"
+            }],
+            "rule" : [{
+              "name" : "zeitAntwort",
+              "source" : [{
+                "context" : "zeitFeld",
+                "element" : "answer",
+                "variable" : "zeitAntwort"
+              }],
+              "rule" : [{
+                "name" : "zeitpunkt",
+                "source" : [{
+                  "context" : "zeitAntwort",
+                  "element" : "value",
+                  "variable" : "zeit"
+                }],
+                "target" : [{
+                  "context" : "obs",
+                  "contextType" : "variable",
+                  "element" : "effective",
+                  "transform" : "copy",
+                  "parameter" : [{
+                    "valueId" : "zeit"
+                  }]
+                }]
+              }]
+            }]
+          },
+          {
+            "name" : "befundFuellen",
+            "source" : [{
+              "context" : "antwort"
+            }],
+            "dependent" : [{
+              "name" : "Befund",
+              "variable" : ["qr", "antwort", "obs"]
+            }]
+          }]
+        }]
+      }],
+      "documentation" : "Erstbefund: Gruppe 5074, Feld 5075, Zeitpunkt 5095"
+    },
+    {
+      "name" : "abschlussbefund",
+      "source" : [{
+        "context" : "qr",
+        "element" : "item",
+        "variable" : "befunde",
+        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5206'"
+      }],
+      "rule" : [{
+        "name" : "feld",
+        "source" : [{
+          "context" : "befunde",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5207'"
+        }],
+        "rule" : [{
+          "name" : "observation",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort"
+          }],
+          "target" : [{
+            "context" : "bundle",
+            "contextType" : "variable",
+            "element" : "entry",
+            "variable" : "eintragImBundle"
+          },
+          {
+            "context" : "eintragImBundle",
+            "contextType" : "variable",
+            "element" : "resource",
+            "variable" : "obs",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "Observation"
+            }]
+          }],
+          "rule" : [{
+            "name" : "befundzeitpunkt",
+            "source" : [{
+              "context" : "antwort"
+            }],
+            "target" : [{
+              "context" : "obs",
+              "contextType" : "variable",
+              "element" : "category",
+              "variable" : "kategorie"
+            },
+            {
+              "context" : "kategorie",
+              "contextType" : "variable",
+              "element" : "coding",
+              "variable" : "c"
+            },
+            {
+              "context" : "c",
+              "contextType" : "variable",
+              "element" : "system",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+              }]
+            },
+            {
+              "context" : "c",
+              "contextType" : "variable",
+              "element" : "code",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "abschlussbefund"
+              }]
+            }]
+          },
+          {
+            "name" : "zeitFeld",
+            "source" : [{
+              "context" : "befunde",
+              "element" : "item",
+              "variable" : "zeitFeld",
+              "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5222'"
+            }],
+            "rule" : [{
+              "name" : "zeitAntwort",
+              "source" : [{
+                "context" : "zeitFeld",
+                "element" : "answer",
+                "variable" : "zeitAntwort"
+              }],
+              "rule" : [{
+                "name" : "zeitpunkt",
+                "source" : [{
+                  "context" : "zeitAntwort",
+                  "element" : "value",
+                  "variable" : "zeit"
+                }],
+                "target" : [{
+                  "context" : "obs",
+                  "contextType" : "variable",
+                  "element" : "effective",
+                  "transform" : "copy",
+                  "parameter" : [{
+                    "valueId" : "zeit"
+                  }]
+                }]
+              }]
+            }]
+          },
+          {
+            "name" : "befundFuellen",
+            "source" : [{
+              "context" : "antwort"
+            }],
+            "dependent" : [{
+              "name" : "Befund",
+              "variable" : ["qr", "antwort", "obs"]
+            }]
+          }]
+        }]
+      }],
+      "documentation" : "Abschlussbefund bei Übergabe: Gruppe 5206, Feld 5207, Zeitpunkt 5222"
+    }]
+  },
+  {
+    "name" : "Befund",
+    "typeMode" : "none",
+    "input" : [{
+      "name" : "qr",
+      "type" : "QuestionnaireResponse",
+      "mode" : "source"
+    },
+    {
+      "name" : "antwort",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "profil",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "meta",
+        "variable" : "meta"
+      },
+      {
+        "context" : "meta",
+        "contextType" : "variable",
+        "element" : "profile",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage"
+        }]
+      }]
+    },
+    {
+      "name" : "status",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "status",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "final"
+        }]
+      }]
+    },
+    {
+      "name" : "art",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "category",
+        "variable" : "kategorie"
+      },
+      {
+        "context" : "kategorie",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/observation-category"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "exam"
+        }]
+      }]
+    },
+    {
+      "name" : "code",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "code",
+        "variable" : "code"
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://snomed.info/sct"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "6942003"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "Level of consciousness"
+        }]
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "text",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "Bewusstseinslage"
+        }]
+      }],
+      "documentation" : "Der Code der Beobachtung ist eine Konstante des Moduls. Das Profil legt denselben Code fest."
+    },
+    {
+      "name" : "patient",
+      "source" : [{
+        "context" : "qr",
+        "element" : "subject",
+        "variable" : "patient"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "subject",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "patient"
+        }]
+      }]
+    },
+    {
+      "name" : "einsatz",
+      "source" : [{
+        "context" : "qr",
+        "element" : "encounter",
+        "variable" : "einsatz"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "encounter",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "einsatz"
+        }]
+      }]
+    },
+    {
+      "name" : "wert",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Coding",
+        "element" : "value",
+        "variable" : "wertcode",
+        "condition" : "(code != '-1') and (code != '99')"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "value",
+        "variable" : "wert",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "CodeableConcept"
+        }]
+      }],
+      "rule" : [{
+        "name" : "snomed",
+        "source" : [{
+          "context" : "wertcode"
+        }],
+        "target" : [{
+          "context" : "wert",
+          "contextType" : "variable",
+          "element" : "coding",
+          "transform" : "translate",
+          "parameter" : [{
+            "valueId" : "wertcode"
+          },
+          {
+            "valueString" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage"
+          },
+          {
+            "valueString" : "Coding"
+          }]
+        }]
+      },
+      {
+        "name" : "codeDerSpezifikation",
+        "source" : [{
+          "context" : "wertcode"
+        }],
+        "target" : [{
+          "context" : "wert",
+          "contextType" : "variable",
+          "element" : "coding",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueId" : "wertcode"
+          }]
+        }]
+      }],
+      "documentation" : "Regulärer Wert: SNOMED CT aus der ConceptMap, der Code der Spezifikation bleibt daneben stehen"
+    },
+    {
+      "name" : "sonderwert",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Coding",
+        "element" : "value",
+        "variable" : "wertcode",
+        "condition" : "(code = '-1') or (code = '99')"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "dataAbsentReason",
+        "variable" : "grund",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "CodeableConcept"
+        }]
+      }],
+      "rule" : [{
+        "name" : "grund",
+        "source" : [{
+          "context" : "wertcode"
+        }],
+        "target" : [{
+          "context" : "grund",
+          "contextType" : "variable",
+          "element" : "coding",
+          "transform" : "translate",
+          "parameter" : [{
+            "valueId" : "wertcode"
+          },
+          {
+            "valueString" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage"
+          },
+          {
+            "valueString" : "Coding"
+          }]
+        }]
+      }],
+      "documentation" : "Sonderwert: kein Wert, stattdessen dataAbsentReason aus der zweiten Gruppe der ConceptMap"
+    }]
+  }]
+}
+
+```

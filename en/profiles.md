@@ -41,7 +41,9 @@ Hier finden sich die Dokument-Spezifikationen für die AKTIN-Akte Notfalldokumen
 | :--- | :--- | :--- |
 | Typ | **Name** | **Beschreibung** |
 | Bundle | [AKTIN_PR_bundle_episodenzusammenfassung_notaufnahmeregister](StructureDefinition-aktin-pr-bundle-episodenzusammenfassung-notaufnahmeregister.md) | **Bundle (Episodenzusammenfassung Notaufnahmeregister)**Bundle für Informationen zu einer Behandlungsepisode in der Notaufnahme. |
+| Bundle | [AKTIN_PR_prae_bundle_episodenzusammenfassung](StructureDefinition-aktin-pr-prae-bundle-episodenzusammenfassung.md) | **Bundle (Präklinische Episodenzusammenfassung)**Dokument-Bundle der präklinischen Episodenzusammenfassung. Erste Ressource ist die Composition. |
 | Composition | [AKTIN_PR_episodenzusammenfassung_notaufnahmeregister](StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.md) | **Composition (Episodenzusammenfassung Notaufnahmeregister)**Informationen zu einer Behandlungsepisode in der Notaufnahme. Zusammenfassung im Rahmen des Notaufnahmeregisters von AKTIN als FHIR Dokument. |
+| Composition | [AKTIN_PR_prae_episodenzusammenfassung](StructureDefinition-aktin-pr-prae-episodenzusammenfassung.md) | **Composition (Präklinische Episodenzusammenfassung)**Klinisch relevante Angaben aus einem Notfalleinsatz des Rettungsdienstes als FHIR-Dokument. Die präklinische Episodenzusammenfassung ist das Ergebnis der Transformation einer QuestionnaireResponse zum Questionnaire Erfassung Notfalleinsatzprotokoll. Sie umfasst vorerst die Elemente der Priorität 1. |
 
 ### Questionnaire-Profile
 
@@ -97,8 +99,10 @@ Diese ist die Liste der AKTIN-spezifischen FHIR-Profile, die nicht oder nicht vo
 | [AKTIN_PR_prae_atmung](StructureDefinition-aktin-pr-prae-atmung.md) | **Atmung (klinisch) (Präklinik)**Klinischer Befund der Atmung im Erstbefund oder Abschlussbefund |
 | [AKTIN_PR_prae_bewusstseinslage](StructureDefinition-aktin-pr-prae-bewusstseinslage.md) | **Bewusstseinslage (Präklinik)**Bewusstseinslage im Erstbefund oder Abschlussbefund des Notfalleinsatzes |
 | [AKTIN_PR_prae_blutzucker](StructureDefinition-aktin-pr-prae-blutzucker.md) | **Blutzucker (Präklinik)**Blutzuckermessung im Erstbefund oder Abschlussbefund |
+| [AKTIN_PR_prae_bundle_episodenzusammenfassung](StructureDefinition-aktin-pr-prae-bundle-episodenzusammenfassung.md) | **Bundle (Präklinische Episodenzusammenfassung)**Dokument-Bundle der präklinischen Episodenzusammenfassung. Erste Ressource ist die Composition. |
 | [AKTIN_PR_prae_einsatz](StructureDefinition-aktin-pr-prae-einsatz.md) | **Notfalleinsatz (Präklinik)**Notfalleinsatz des Rettungsdienstes als Bezugspunkt der präklinischen Befunde, Diagnosen und Medikationsgaben |
 | [AKTIN_PR_prae_ekg_befund](StructureDefinition-aktin-pr-prae-ekg-befund.md) | **EKG-Befund (Präklinik)**EKG-Befund im Erstbefund oder Abschlussbefund |
+| [AKTIN_PR_prae_episodenzusammenfassung](StructureDefinition-aktin-pr-prae-episodenzusammenfassung.md) | **Composition (Präklinische Episodenzusammenfassung)**Klinisch relevante Angaben aus einem Notfalleinsatz des Rettungsdienstes als FHIR-Dokument. Die präklinische Episodenzusammenfassung ist das Ergebnis der Transformation einer QuestionnaireResponse zum Questionnaire Erfassung Notfalleinsatzprotokoll. Sie umfasst vorerst die Elemente der Priorität 1. |
 | [AKTIN_PR_prae_etco2](StructureDefinition-aktin-pr-prae-etco2.md) | **etCO₂ unter Beatmung (Präklinik)**Endtidaler CO₂-Partialdruck unter Beatmung im Erstbefund oder Abschlussbefund |
 | [AKTIN_PR_prae_extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.md) | **Kraft der Extremität (Präklinik)**Kraft der Extremitätenbewegung je Extremität im Erstbefund oder Abschlussbefund |
 | [AKTIN_PR_prae_hautbefund](StructureDefinition-aktin-pr-prae-hautbefund.md) | **Hautbefund (Präklinik)**Hautbefund im Erstbefund |
@@ -269,6 +273,8 @@ Zu jedem der beiden Storyboards gibt es ein vollständiges Dokument-Bundle nach 
 
 * [Beispiel Storyboard 1: Distorsion Sprunggelenk](Bundle-aktin-beispiel-transitionsversion-storyboard1.md): Selbstvorstellung, Ersteinschätzung nach MTS (grün), Leitsymptom nach CEDIS, Atemfrequenz, Herzfrequenz und Blutdruck, CT des Sprunggelenks und Orthese als Wildcard „Maßnahme / Prozedur (SNOMED)“, Diclofenac und Ibuprofen, Entlassung in die hausärztliche Versorgung, Abschlussdiagnose nach ICD-10-GM.
 * [Beispiel Storyboard 2: Urosepsis](Bundle-aktin-beispiel-transitionsversion-storyboard2.md): Einweisung durch den KV-Notdienst, Rettungswagen mit medizinischer Begleitung, Ersteinschätzung nach MTS (orange), Vitalparameter mit GCS, Pupillenweite und Pupillenreaktion, Anforderung von BGA, EKG und Mikrobiologie, nicht durchgeführte Isolation mit `status = not-done`, Imipenem und Vollelektrolytlösung, Verlegung auf die Intensivstation, zwei Abschlussdiagnosen, dazu Notfallepisode mit Einsatznummer, Verweis auf das Notfalleinsatzprotokoll und Herkunftsangabe.
+* [Beispiel Präklinik zum Storyboard 2](Bundle-aktin-beispiel-prae-storyboard2.md): die präklinische Episodenzusammenfassung des Rettungsdienstes zum selben Fall, mit Einsatz, Notfallepisode, Erstbefund und Abschlussbefund, Verdachtsdiagnose und Infusion. Das Storyboard beschreibt die Notaufnahme, die präklinischen Angaben sind angenommen.
+* [QuestionnaireResponse zum Beispiel Präklinik](QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.md): Auszug der Erfassung, aus der das Dokument entstehen soll.
 
 Die Transitionsversion enthält nicht für jede Angabe der Storyboards ein Datenelement. Solche Angaben stehen im Text der Abschnitte, zum Beispiel Vorerkrankungen und Vormedikation. Diagnostik und Maßnahmen ohne eigenes Profil, im Storyboard 1 das CT des Sprunggelenks und die Orthese, sind mit dem Profil [Wildcard: Therapie](StructureDefinition-aktin-pr-wildcard-therapie.md) abgebildet. Beide nutzen die Wildcard „Maßnahme / Prozedur (SNOMED)“ aus dem Verzeichnis der Wildcards im ART-DECOR-Datensatz „Wildcard Elemente“ und tragen einen SNOMED-CT-Code der durchgeführten Prozedur. Im Storyboard 2 sind die Einsatznummer, der Verweis auf das Notfalleinsatzprotokoll und die Herkunftsangabe angenommen, siehe [Präklinische Daten in der Episodenzusammenfassung](emergencydepartment.md#praeklinik-verweis). Angaben, die die Storyboards nicht nennen, etwa einzelne Messwerte und Zeitpunkte, sind in den Beispielen angenommen.
 
@@ -278,6 +284,8 @@ Die separate Instanz [Kopf-CT nicht durchgeführt](Procedure-BeispielCTKopfNicht
 | :--- | :--- | :--- |
 | **Beispiel-Instanz (Ressourcentyp-Name)** | **Beschreibung** | **Instanz von** |
 | [Questionnaire-aktin-qq-nokeda.html](Questionnaire-aktin-qq-nokeda.md) | **** |  |
+| [QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html](QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.md) | **** |  |
+| [Bundle-aktin-beispiel-prae-storyboard2.html](Bundle-aktin-beispiel-prae-storyboard2.md) | **** | Bundle (Präklinische Episodenzusammenfassung) |
 | [Bundle-aktin-beispiel-transitionsversion-storyboard1.html](Bundle-aktin-beispiel-transitionsversion-storyboard1.md) | **** | Bundle (Episodenzusammenfassung Notaufnahmeregister) |
 | [Bundle-aktin-beispiel-transitionsversion-storyboard2.html](Bundle-aktin-beispiel-transitionsversion-storyboard2.md) | **** | Bundle (Episodenzusammenfassung Notaufnahmeregister) |
 | [Procedure-BeispielCTKopfNichtDurchgefuehrt.html](Procedure-BeispielCTKopfNichtDurchgefuehrt.md) | **** | CT Kopf durchgeführt (AKTIN) |

@@ -1,0 +1,1344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="aktin-beispiel-prae-storyboard2"/>
+  <meta>
+    <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung"/>
+  </meta>
+  <language value="en"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407"/>
+  </identifier>
+  <type value="document"/>
+  <timestamp value="2024-01-16T19:18:00+01:00"/>
+  <entry>
+    <fullUrl value="urn:uuid:5b616c52-1a73-5a39-b36c-bc0d95fc6d21"/>
+    <resource>
+      <Composition>
+        <id value="PSB2Composition"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-episodenzusammenfassung"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Composition_PSB2Composition"> </a><p class="res-header-id"><b>Generated Narrative: Composition PSB2Composition</b></p><a name="PSB2Composition"> </a><a name="hcPSB2Composition"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">Composition (Präklinische Episodenzusammenfassung)</a></p></div><p><b>identifier</b>: <a href="http://terminology.hl7.org/7.5.0/NamingSystem-uri.html" title="As defined by RFC 3986 (http://www.ietf.org/rfc/rfc3986.txt)(with many schemes defined in many RFCs). For OIDs and UUIDs, use the URN form (urn:oid:(note: lowercase) and urn:uuid:). See http://www.ietf.org/rfc/rfc3001.txt and http://www.ietf.org/rfc/rfc4122.txt 
+
+This oid is used as an identifier II.root to indicate the the extension is an absolute URI (technically, an IRI). Typically, this is used for OIDs and GUIDs. Note that when this OID is used with OIDs and GUIDs, the II.extension should start with urn:oid or urn:uuid: 
+
+Note that this OID is created to aid with interconversion between CDA and FHIR - FHIR uses urn:ietf:rfc:3986 as equivalent to this OID. URIs as identifiers appear more commonly in FHIR.
+
+This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</a>/urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407</p><p><b>status</b>: Final</p><p><b>type</b>: <span title="Codes:{http://loinc.org 67796-3}">EMS patient care report - version 3 Document NEMSIS</span></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>date</b>: 2024-01-16 19:18:00+0100</p><p><b>author</b>: Rettungsdienst Beispielstadt</p><p><b>title</b>: Präklinische Episodenzusammenfassung</p></div>
+        </text>
+        <identifier>
+          <system value="urn:ietf:rfc:3986"/>
+          <value value="urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407"/>
+        </identifier>
+        <status value="final"/>
+        <type>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="67796-3"/>
+          </coding>
+        </type>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <date value="2024-01-16T19:18:00+01:00"/>
+        <author>
+          <display value="Rettungsdienst Beispielstadt"/>
+        </author>
+        <title value="Präklinische Episodenzusammenfassung"/>
+        <section>
+          <title value="Vitalparameter und Scores"/>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="8716-3"/>
+              <display value="Vital signs"/>
+            </coding>
+          </code>
+          <text>
+            <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml">Erstbefund 18:49 Uhr: Atemfrequenz 24/min, SpO2 89 % bei Raumluft, Blutdruck 90/55 mmHg, Herzfrequenz 112/min, Temperatur 38,9 °C, Blutzucker 148 mg/dl, GCS 13, qSOFA 3. Abschlussbefund 19:16 Uhr: Atemfrequenz 22/min, SpO2 93 % unter Sauerstoff, Blutdruck 95/58 mmHg, Herzfrequenz 106/min, GCS 13. Alter 80 Jahre.</div>
+          </text>
+          <entry>
+            <reference value="urn:uuid:d7439293-a0fc-588b-baac-86d9c2c884c9"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:30ab8cdf-c784-5ac8-bf20-182912fba46e"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:1304ed3b-bd82-581f-b4f3-c3b518613cd6"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:77a704b0-14f0-5511-a277-604483797899"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:bc0730e3-6055-5234-9c2d-25cdcef71bf3"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:70bd54ed-4d19-54c8-86a8-ba41e4a2d5ed"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:1fcf33cd-006c-5105-aefc-035097f99335"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:20fc06f9-c7a5-5f02-ba0b-36ed5767c762"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:56b0a05a-9fa8-5b51-898b-1487d63d091b"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:c5a86538-bcd7-57e6-b956-6759f35d3bef"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:25ca8616-8dcd-523a-a2a7-95fe45691323"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:b30fdae7-7534-5ae9-9383-4c7f649d26d8"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:6a158417-8b87-5f84-9f03-8aaaf74d8bfa"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:b5f87a96-3c29-5413-ac68-c3889b7dda02"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:79c8137f-51f6-5efc-ba1a-ad8d7537037e"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:16661405-8969-5d5b-a3f9-be13e9d34776"/>
+          </entry>
+        </section>
+        <section>
+          <title value="Befunde"/>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="29545-1"/>
+            </coding>
+          </code>
+          <text>
+            <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml">Bewusstseinslage im Erstbefund und im Abschlussbefund: reagiert auf Ansprache</div>
+          </text>
+          <entry>
+            <reference value="urn:uuid:cbd5a4d2-af69-5f5b-b5d6-de96c711e957"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:7a6b213e-b1f6-5fb8-9f92-ef0302e18cb9"/>
+          </entry>
+        </section>
+        <section>
+          <title value="Verdachtsdiagnosen"/>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="67666-8"/>
+              <display value="EMS situation Narrative NEMSIS"/>
+            </coding>
+          </code>
+          <text>
+            <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml">Verdachtsdiagnose: Sepsis / septischer Schock</div>
+          </text>
+          <entry>
+            <reference value="urn:uuid:6b33c15e-0d8b-563c-bb71-00866d14e081"/>
+          </entry>
+        </section>
+        <section>
+          <title value="Medikation"/>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="87232-5"/>
+              <display value="Medication administration.brief"/>
+            </coding>
+          </code>
+          <text>
+            <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml">Vollelektrolytlösung 500 ml intravenös</div>
+          </text>
+          <entry>
+            <reference value="urn:uuid:b7213706-7401-5096-b7ce-2d536b53820b"/>
+          </entry>
+        </section>
+      </Composition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+    <resource>
+      <Patient>
+        <id value="PSB2Patient"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-patient"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Patient_PSB2Patient"> </a><p class="res-header-id"><b>Generated Narrative: Patient PSB2Patient</b></p><a name="PSB2Patient"> </a><a name="hcPSB2Patient"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-patient.html">Patient (AKTIN)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</p><hr/><table class="grid"><tr><td style="background-color: #f3f5da" title="Ways to contact the Patient">Contact Detail</td><td colspan="3">01999 </td></tr></table></div>
+        </text>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              <code value="KVZ10"/>
+            </coding>
+          </type>
+          <system value="http://fhir.de/sid/gkv/kvid-10"/>
+          <value value="E123456789"/>
+        </identifier>
+        <gender value="female"/>
+        <birthDate value="1943-09-12"/>
+        <address>
+          <postalCode value="01999"/>
+        </address>
+      </Patient>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+    <resource>
+      <Encounter>
+        <id value="PSB2Einsatz"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-einsatz"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Encounter_PSB2Einsatz"> </a><p class="res-header-id"><b>Generated Narrative: Encounter PSB2Einsatz</b></p><a name="PSB2Einsatz"> </a><a name="hcPSB2Einsatz"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-einsatz.html">Notfalleinsatz (Präklinik)</a></p></div><p><b>identifier</b>: <code>https://leitstelle.example/sid/einsatznummer</code>/2024-0116-R-0457</p><p><b>status</b>: Finished</p><p><b>class</b>: <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-FLD">ActCode: FLD</a> (field)</p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>episodeOfCare</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-30450cb7-e40b-5cb4-bfa0-64bccd0fa7b5">EpisodeOfCare: identifier = Einsatznummer: 2024-0116-R-0457; status = active; period = 2024-01-16 18:38:00+0100 --&gt; (ongoing)</a></p><p><b>period</b>: 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</p></div>
+        </text>
+        <identifier>
+          <system value="https://leitstelle.example/sid/einsatznummer"/>
+          <value value="2024-0116-R-0457"/>
+        </identifier>
+        <status value="finished"/>
+        <class>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+          <code value="FLD"/>
+          <display value="field"/>
+        </class>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <episodeOfCare>
+          <reference value="urn:uuid:30450cb7-e40b-5cb4-bfa0-64bccd0fa7b5"/>
+        </episodeOfCare>
+        <period>
+          <start value="2024-01-16T18:38:00+01:00"/>
+          <end value="2024-01-16T19:16:00+01:00"/>
+        </period>
+      </Encounter>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:30450cb7-e40b-5cb4-bfa0-64bccd0fa7b5"/>
+    <resource>
+      <EpisodeOfCare>
+        <id value="PSB2Notfallepisode"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-notfallepisode"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="EpisodeOfCare_PSB2Notfallepisode"> </a><p class="res-header-id"><b>Generated Narrative: EpisodeOfCare PSB2Notfallepisode</b></p><a name="PSB2Notfallepisode"> </a><a name="hcPSB2Notfallepisode"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-notfallepisode.html">Notfallepisode (AKTIN)</a></p></div><p><b>identifier</b>: Einsatznummer/2024-0116-R-0457</p><p><b>status</b>: Active</p><p><b>patient</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>period</b>: 2024-01-16 18:38:00+0100 --&gt; (ongoing)</p></div>
+        </text>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type"/>
+              <code value="EINSATZ"/>
+              <display value="Einsatznummer"/>
+            </coding>
+          </type>
+          <system value="https://leitstelle.example/sid/einsatznummer"/>
+          <value value="2024-0116-R-0457"/>
+        </identifier>
+        <status value="active"/>
+        <patient>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </patient>
+        <period>
+          <start value="2024-01-16T18:38:00+01:00"/>
+        </period>
+      </EpisodeOfCare>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:cbd5a4d2-af69-5f5b-b5d6-de96c711e957"/>
+    <resource>
+      <Observation>
+        <id value="PSB2BewusstseinErst"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2BewusstseinErst"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2BewusstseinErst</b></p><a name="PSB2BewusstseinErst"> </a><a name="hcPSB2BewusstseinErst"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-bewusstseinslage.html">Bewusstseinslage (Präklinik)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category exam}">Exam</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 6942003}">Level of consciousness</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: <span title="Codes:{http://snomed.info/sct 300202002}, {http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage 03}">Responds to voice</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="exam"/>
+            <display value="Exam"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="6942003"/>
+            <display value="Level of consciousness"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueCodeableConcept>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="300202002"/>
+            <display value="Responds to voice"/>
+          </coding>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage"/>
+            <code value="03"/>
+            <display value="reagiert auf Ansprache"/>
+          </coding>
+        </valueCodeableConcept>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:d7439293-a0fc-588b-baac-86d9c2c884c9"/>
+    <resource>
+      <Observation>
+        <id value="PSB2GCSErst"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-glasgow-coma-scale"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2GCSErst"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2GCSErst</b></p><a name="PSB2GCSErst"> </a><a name="hcPSB2GCSErst"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html">Glasgow Coma Scale (GCS)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}">Survey</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9269-2}">Glasgow coma score total</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: 13 Punkte<span style="background: LightGoldenRodYellow"> (Details: UCUM  code1 = '1')</span></p><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9267-6}">Glasgow coma score eye opening</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6555-2}">Eye opening to verbal command</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9270-0}">Glasgow coma score verbal</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6560-2}">Confused</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9268-4}">Glasgow coma score motor</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6567-7}">Obeys commands</span></p></blockquote></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="survey"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="9269-2"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueQuantity>
+          <value value="13"/>
+          <unit value="Punkte"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="1"/>
+        </valueQuantity>
+        <component>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="9267-6"/>
+            </coding>
+          </code>
+          <valueCodeableConcept>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="LA6555-2"/>
+              <display value="Eye opening to verbal command"/>
+            </coding>
+          </valueCodeableConcept>
+        </component>
+        <component>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="9270-0"/>
+            </coding>
+          </code>
+          <valueCodeableConcept>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="LA6560-2"/>
+              <display value="Confused"/>
+            </coding>
+          </valueCodeableConcept>
+        </component>
+        <component>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="9268-4"/>
+            </coding>
+          </code>
+          <valueCodeableConcept>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="LA6567-7"/>
+              <display value="Obeys commands"/>
+            </coding>
+          </valueCodeableConcept>
+        </component>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:30ab8cdf-c784-5ac8-bf20-182912fba46e"/>
+    <resource>
+      <Observation>
+        <id value="PSB2AtemfrequenzErst"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-atemfrequenz"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2AtemfrequenzErst"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2AtemfrequenzErst</b></p><a name="PSB2AtemfrequenzErst"> </a><a name="hcPSB2AtemfrequenzErst"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-atemfrequenz.html">Atemfrequenz</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category vital-signs}">Vital Signs</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9279-1}">Respiratory rate</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: 24 /min<span style="background: LightGoldenRodYellow"> (Details: UCUM  code/min = '/min')</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="vital-signs"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="9279-1"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueQuantity>
+          <value value="24"/>
+          <unit value="/min"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="/min"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:1304ed3b-bd82-581f-b4f3-c3b518613cd6"/>
+    <resource>
+      <Observation>
+        <id value="PSB2SpO2Erst"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2SpO2Erst"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2SpO2Erst</b></p><a name="PSB2SpO2Erst"> </a><a name="hcPSB2SpO2Erst"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung.html">Pulsoximetrische Sauerstoffsättigung</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category vital-signs}">Vital Signs</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 2708-6}">Oxygen saturation in Arterial blood</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: 89 %<span style="background: LightGoldenRodYellow"> (Details: UCUM  code% = '%')</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="vital-signs"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="2708-6"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueQuantity>
+          <value value="89"/>
+          <unit value="%"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="%"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:77a704b0-14f0-5511-a277-604483797899"/>
+    <resource>
+      <Observation>
+        <id value="PSB2SpO2RaumluftErst"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-spo2-raumluft"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2SpO2RaumluftErst"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2SpO2RaumluftErst</b></p><a name="PSB2SpO2RaumluftErst"> </a><a name="hcPSB2SpO2RaumluftErst"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-spo2-raumluft.html">SpO₂ bei Raumluft gemessen (Präklinik)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category exam}">Exam</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 722742002}">Breathing room air</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: true</p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="exam"/>
+            <display value="Exam"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="722742002"/>
+            <display value="Breathing room air"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueBoolean value="true"/>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:bc0730e3-6055-5234-9c2d-25cdcef71bf3"/>
+    <resource>
+      <Observation>
+        <id value="PSB2BlutdruckErst"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-blutdruck"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2BlutdruckErst"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2BlutdruckErst</b></p><a name="PSB2BlutdruckErst"> </a><a name="hcPSB2BlutdruckErst"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-blutdruck.html">Blutdruck</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category vital-signs}">Vital Signs</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 85354-9}">Blood pressure panel with all children optional</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 8480-6}">Systolic blood pressure</span></p><p><b>value</b>: 90 mmHg<span style="background: LightGoldenRodYellow"> (Details: UCUM  codemm[Hg] = 'mm[Hg]')</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 8462-4}">Diastolic blood pressure</span></p><p><b>value</b>: 55 mmHg<span style="background: LightGoldenRodYellow"> (Details: UCUM  codemm[Hg] = 'mm[Hg]')</span></p></blockquote></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="vital-signs"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="85354-9"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <component>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="8480-6"/>
+            </coding>
+          </code>
+          <valueQuantity>
+            <value value="90"/>
+            <unit value="mmHg"/>
+            <system value="http://unitsofmeasure.org"/>
+            <code value="mm[Hg]"/>
+          </valueQuantity>
+        </component>
+        <component>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="8462-4"/>
+            </coding>
+          </code>
+          <valueQuantity>
+            <value value="55"/>
+            <unit value="mmHg"/>
+            <system value="http://unitsofmeasure.org"/>
+            <code value="mm[Hg]"/>
+          </valueQuantity>
+        </component>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:70bd54ed-4d19-54c8-86a8-ba41e4a2d5ed"/>
+    <resource>
+      <Observation>
+        <id value="PSB2HerzfrequenzErst"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-herzfrequenz"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2HerzfrequenzErst"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2HerzfrequenzErst</b></p><a name="PSB2HerzfrequenzErst"> </a><a name="hcPSB2HerzfrequenzErst"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-herzfrequenz.html">Herzfrequenz</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category vital-signs}">Vital Signs</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 8867-4}">Heart rate</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: 112 /min<span style="background: LightGoldenRodYellow"> (Details: UCUM  code/min = '/min')</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="vital-signs"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="8867-4"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueQuantity>
+          <value value="112"/>
+          <unit value="/min"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="/min"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:1fcf33cd-006c-5105-aefc-035097f99335"/>
+    <resource>
+      <Observation>
+        <id value="PSB2Temperatur"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-korperkerntemperatur"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2Temperatur"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2Temperatur</b></p><a name="PSB2Temperatur"> </a><a name="hcPSB2Temperatur"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-korperkerntemperatur.html">Körperkerntemperatur</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category vital-signs}">Vital Signs</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 8310-5}, {http://loinc.org 8329-5}">Body temperature</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: 38.9 °C<span style="background: LightGoldenRodYellow"> (Details: UCUM  codeCel = 'Cel')</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="vital-signs"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="8310-5"/>
+          </coding>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="8329-5"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueQuantity>
+          <value value="38.9"/>
+          <unit value="°C"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="Cel"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:20fc06f9-c7a5-5f02-ba0b-36ed5767c762"/>
+    <resource>
+      <Observation>
+        <id value="PSB2Blutzucker"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-blutzucker"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2Blutzucker"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2Blutzucker</b></p><a name="PSB2Blutzucker"> </a><a name="hcPSB2Blutzucker"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-blutzucker.html">Blutzucker (Präklinik)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category laboratory}">Laboratory</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 434912009}">Blood glucose concentration</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: 148 mg/dl<span style="background: LightGoldenRodYellow"> (Details: UCUM  codemg/dL = 'mg/dL')</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="laboratory"/>
+            <display value="Laboratory"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="434912009"/>
+            <display value="Blood glucose concentration"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueQuantity>
+          <value value="148"/>
+          <unit value="mg/dl"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="mg/dL"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:56b0a05a-9fa8-5b51-898b-1487d63d091b"/>
+    <resource>
+      <Observation>
+        <id value="PSB2qSOFA"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-qsofa"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2qSOFA"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2qSOFA</b></p><a name="PSB2qSOFA"> </a><a name="hcPSB2qSOFA"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-qsofa.html">qSOFA-Score (Präklinik)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}">Survey</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 96791-9}">Quick SOFA score</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: 3</p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="survey"/>
+            <display value="Survey"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="96791-9"/>
+            <display value="Quick SOFA score"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueInteger value="3"/>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:c5a86538-bcd7-57e6-b956-6759f35d3bef"/>
+    <resource>
+      <Observation>
+        <id value="PSB2Alter"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-alter"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2Alter"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2Alter</b></p><a name="PSB2Alter"> </a><a name="hcPSB2Alter"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-alter.html">Alter (Präklinik)</a></p></div><p><b>status</b>: Final</p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 424144002}">Current chronological age</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: 80 Jahre<span style="background: LightGoldenRodYellow"> (Details: UCUM  codea = 'a')</span></p></div>
+        </text>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="424144002"/>
+            <display value="Current chronological age"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueQuantity>
+          <value value="80"/>
+          <unit value="Jahre"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="a"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:7a6b213e-b1f6-5fb8-9f92-ef0302e18cb9"/>
+    <resource>
+      <Observation>
+        <id value="PSB2BewusstseinAbschluss"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2BewusstseinAbschluss"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2BewusstseinAbschluss</b></p><a name="PSB2BewusstseinAbschluss"> </a><a name="hcPSB2BewusstseinAbschluss"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-bewusstseinslage.html">Bewusstseinslage (Präklinik)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category exam}">Exam</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt abschlussbefund}">Abschlussbefund bei Übergabe</span></p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 6942003}">Level of consciousness</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 19:16:00+0100</p><p><b>value</b>: <span title="Codes:{http://snomed.info/sct 300202002}, {http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage 03}">Responds to voice</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="exam"/>
+            <display value="Exam"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="abschlussbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="6942003"/>
+            <display value="Level of consciousness"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T19:16:00+01:00"/>
+        <valueCodeableConcept>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="300202002"/>
+            <display value="Responds to voice"/>
+          </coding>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage"/>
+            <code value="03"/>
+            <display value="reagiert auf Ansprache"/>
+          </coding>
+        </valueCodeableConcept>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:25ca8616-8dcd-523a-a2a7-95fe45691323"/>
+    <resource>
+      <Observation>
+        <id value="PSB2GCSAbschluss"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-glasgow-coma-scale"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2GCSAbschluss"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2GCSAbschluss</b></p><a name="PSB2GCSAbschluss"> </a><a name="hcPSB2GCSAbschluss"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html">Glasgow Coma Scale (GCS)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}">Survey</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt abschlussbefund}">Abschlussbefund bei Übergabe</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9269-2}">Glasgow coma score total</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 19:16:00+0100</p><p><b>value</b>: 13 Punkte<span style="background: LightGoldenRodYellow"> (Details: UCUM  code1 = '1')</span></p><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9267-6}">Glasgow coma score eye opening</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6555-2}">Eye opening to verbal command</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9270-0}">Glasgow coma score verbal</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6560-2}">Confused</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9268-4}">Glasgow coma score motor</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6567-7}">Obeys commands</span></p></blockquote></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="survey"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="abschlussbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="9269-2"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T19:16:00+01:00"/>
+        <valueQuantity>
+          <value value="13"/>
+          <unit value="Punkte"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="1"/>
+        </valueQuantity>
+        <component>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="9267-6"/>
+            </coding>
+          </code>
+          <valueCodeableConcept>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="LA6555-2"/>
+              <display value="Eye opening to verbal command"/>
+            </coding>
+          </valueCodeableConcept>
+        </component>
+        <component>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="9270-0"/>
+            </coding>
+          </code>
+          <valueCodeableConcept>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="LA6560-2"/>
+              <display value="Confused"/>
+            </coding>
+          </valueCodeableConcept>
+        </component>
+        <component>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="9268-4"/>
+            </coding>
+          </code>
+          <valueCodeableConcept>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="LA6567-7"/>
+              <display value="Obeys commands"/>
+            </coding>
+          </valueCodeableConcept>
+        </component>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:b30fdae7-7534-5ae9-9383-4c7f649d26d8"/>
+    <resource>
+      <Observation>
+        <id value="PSB2AtemfrequenzAbschluss"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-atemfrequenz"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2AtemfrequenzAbschluss"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2AtemfrequenzAbschluss</b></p><a name="PSB2AtemfrequenzAbschluss"> </a><a name="hcPSB2AtemfrequenzAbschluss"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-atemfrequenz.html">Atemfrequenz</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category vital-signs}">Vital Signs</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt abschlussbefund}">Abschlussbefund bei Übergabe</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9279-1}">Respiratory rate</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 19:16:00+0100</p><p><b>value</b>: 22 /min<span style="background: LightGoldenRodYellow"> (Details: UCUM  code/min = '/min')</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="vital-signs"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="abschlussbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="9279-1"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T19:16:00+01:00"/>
+        <valueQuantity>
+          <value value="22"/>
+          <unit value="/min"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="/min"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:6a158417-8b87-5f84-9f03-8aaaf74d8bfa"/>
+    <resource>
+      <Observation>
+        <id value="PSB2SpO2Abschluss"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2SpO2Abschluss"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2SpO2Abschluss</b></p><a name="PSB2SpO2Abschluss"> </a><a name="hcPSB2SpO2Abschluss"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung.html">Pulsoximetrische Sauerstoffsättigung</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category vital-signs}">Vital Signs</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt abschlussbefund}">Abschlussbefund bei Übergabe</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 2708-6}">Oxygen saturation in Arterial blood</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 19:16:00+0100</p><p><b>value</b>: 93 %<span style="background: LightGoldenRodYellow"> (Details: UCUM  code% = '%')</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="vital-signs"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="abschlussbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="2708-6"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T19:16:00+01:00"/>
+        <valueQuantity>
+          <value value="93"/>
+          <unit value="%"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="%"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:b5f87a96-3c29-5413-ac68-c3889b7dda02"/>
+    <resource>
+      <Observation>
+        <id value="PSB2SpO2RaumluftAbschluss"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-spo2-raumluft"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2SpO2RaumluftAbschluss"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2SpO2RaumluftAbschluss</b></p><a name="PSB2SpO2RaumluftAbschluss"> </a><a name="hcPSB2SpO2RaumluftAbschluss"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-spo2-raumluft.html">SpO₂ bei Raumluft gemessen (Präklinik)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category exam}">Exam</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt abschlussbefund}">Abschlussbefund bei Übergabe</span></p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 722742002}">Breathing room air</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 19:16:00+0100</p><p><b>value</b>: false</p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="exam"/>
+            <display value="Exam"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="abschlussbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="722742002"/>
+            <display value="Breathing room air"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T19:16:00+01:00"/>
+        <valueBoolean value="false"/>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:79c8137f-51f6-5efc-ba1a-ad8d7537037e"/>
+    <resource>
+      <Observation>
+        <id value="PSB2BlutdruckAbschluss"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-blutdruck"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2BlutdruckAbschluss"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2BlutdruckAbschluss</b></p><a name="PSB2BlutdruckAbschluss"> </a><a name="hcPSB2BlutdruckAbschluss"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-blutdruck.html">Blutdruck</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category vital-signs}">Vital Signs</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt abschlussbefund}">Abschlussbefund bei Übergabe</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 85354-9}">Blood pressure panel with all children optional</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 19:16:00+0100</p><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 8480-6}">Systolic blood pressure</span></p><p><b>value</b>: 95 mmHg<span style="background: LightGoldenRodYellow"> (Details: UCUM  codemm[Hg] = 'mm[Hg]')</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 8462-4}">Diastolic blood pressure</span></p><p><b>value</b>: 58 mmHg<span style="background: LightGoldenRodYellow"> (Details: UCUM  codemm[Hg] = 'mm[Hg]')</span></p></blockquote></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="vital-signs"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="abschlussbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="85354-9"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T19:16:00+01:00"/>
+        <component>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="8480-6"/>
+            </coding>
+          </code>
+          <valueQuantity>
+            <value value="95"/>
+            <unit value="mmHg"/>
+            <system value="http://unitsofmeasure.org"/>
+            <code value="mm[Hg]"/>
+          </valueQuantity>
+        </component>
+        <component>
+          <code>
+            <coding>
+              <system value="http://loinc.org"/>
+              <code value="8462-4"/>
+            </coding>
+          </code>
+          <valueQuantity>
+            <value value="58"/>
+            <unit value="mmHg"/>
+            <system value="http://unitsofmeasure.org"/>
+            <code value="mm[Hg]"/>
+          </valueQuantity>
+        </component>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:16661405-8969-5d5b-a3f9-be13e9d34776"/>
+    <resource>
+      <Observation>
+        <id value="PSB2HerzfrequenzAbschluss"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-herzfrequenz"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2HerzfrequenzAbschluss"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2HerzfrequenzAbschluss</b></p><a name="PSB2HerzfrequenzAbschluss"> </a><a name="hcPSB2HerzfrequenzAbschluss"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-herzfrequenz.html">Herzfrequenz</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category vital-signs}">Vital Signs</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt abschlussbefund}">Abschlussbefund bei Übergabe</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 8867-4}">Heart rate</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 19:16:00+0100</p><p><b>value</b>: 106 /min<span style="background: LightGoldenRodYellow"> (Details: UCUM  code/min = '/min')</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="vital-signs"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="abschlussbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="8867-4"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T19:16:00+01:00"/>
+        <valueQuantity>
+          <value value="106"/>
+          <unit value="/min"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="/min"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:6b33c15e-0d8b-563c-bb71-00866d14e081"/>
+    <resource>
+      <Condition>
+        <id value="PSB2Verdachtsdiagnose"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-verdachtsdiagnose"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Condition_PSB2Verdachtsdiagnose"> </a><p class="res-header-id"><b>Generated Narrative: Condition PSB2Verdachtsdiagnose</b></p><a name="PSB2Verdachtsdiagnose"> </a><a name="hcPSB2Verdachtsdiagnose"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html">Verdachtsdiagnose (Präklinik)</a></p></div><p><b>verificationStatus</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/condition-ver-status provisional}">Provisional</span></p><p><b>code</b>: <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen 1808}">Sepsis/sept. Schock</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>recordedDate</b>: 2024-01-16 18:49:00+0100</p></div>
+        </text>
+        <verificationStatus>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/condition-ver-status"/>
+            <code value="provisional"/>
+          </coding>
+        </verificationStatus>
+        <code>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen"/>
+            <code value="1808"/>
+            <display value="Sepsis/sept. Schock"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <recordedDate value="2024-01-16T18:49:00+01:00"/>
+      </Condition>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:b7213706-7401-5096-b7ce-2d536b53820b"/>
+    <resource>
+      <MedicationAdministration>
+        <id value="PSB2Infusion"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="MedicationAdministration_PSB2Infusion"> </a><p class="res-header-id"><b>Generated Narrative: MedicationAdministration PSB2Infusion</b></p><a name="PSB2Infusion"> </a><a name="hcPSB2Infusion"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-medikationsgabe.html">Medikamenten- und Infusionsgabe (Präklinik)</a></p></div><p><b>status</b>: Completed</p><p><b>medication</b>: <span title="Codes:{http://fhir.de/CodeSystem/bfarm/atc B05BB01}, {http://snomed.info/sct 312061002}, {http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen 3002iv}">Vollelektrolytlösung i.v.</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>context</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100 --&gt; 2024-01-16 19:16:00+0100</p><h3>Dosages</h3><table class="grid"><tr><td style="display: none">-</td><td><b>Text</b></td><td><b>Route</b></td><td><b>Dose</b></td></tr><tr><td style="display: none">*</td><td>500 ml</td><td><span title="Codes:{http://snomed.info/sct 47625008}">Intravenous route</span></td><td>500 ml<span style="background: LightGoldenRodYellow"> (Details: UCUM  codemL = 'mL')</span></td></tr></table></div>
+        </text>
+        <status value="completed"/>
+        <medicationCodeableConcept>
+          <coding>
+            <system value="http://fhir.de/CodeSystem/bfarm/atc"/>
+            <code value="B05BB01"/>
+            <display value="Elektrolyte"/>
+          </coding>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="312061002"/>
+            <display value="Electrolyte-containing product"/>
+          </coding>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen"/>
+            <code value="3002iv"/>
+            <display value="Vollelektrolytlösung i.v."/>
+          </coding>
+          <text value="Vollelektrolytlösung i.v."/>
+        </medicationCodeableConcept>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <context>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </context>
+        <effectivePeriod>
+          <start value="2024-01-16T18:49:00+01:00"/>
+          <end value="2024-01-16T19:16:00+01:00"/>
+        </effectivePeriod>
+        <dosage>
+          <text value="500 ml"/>
+          <route>
+            <coding>
+              <system value="http://snomed.info/sct"/>
+              <code value="47625008"/>
+              <display value="Intravenous route"/>
+            </coding>
+          </route>
+          <dose>
+            <value value="500"/>
+            <unit value="ml"/>
+            <system value="http://unitsofmeasure.org"/>
+            <code value="mL"/>
+          </dose>
+        </dosage>
+      </MedicationAdministration>
+    </resource>
+  </entry>
+</Bundle>

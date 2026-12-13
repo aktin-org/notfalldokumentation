@@ -4,6 +4,7 @@
 
 **Usages:**
 
+* Use this Profile: [Bundle (Präklinische Episodenzusammenfassung)](StructureDefinition-aktin-pr-prae-bundle-episodenzusammenfassung.md)
 * Refer to this Profile: [Aufenthalt (AKTIN)](StructureDefinition-aktin-pr-aufenthalt.md) and [Notfalleinsatz (Präklinik)](StructureDefinition-aktin-pr-prae-einsatz.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/org.aktin.notfalldokumentation|current/StructureDefinition/StructureDefinition-aktin-pr-notfallepisode.json)

@@ -212,6 +212,11 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </thead>
 <tbody>
 <tr>
+  <td><a href="StructureMap-aktin-sm-prae-bewusstseinslage.html">aktin-sm-prae-bewusstseinslage</a></td>
+  <td>Bewusstseinslage aus dem Notfalleinsatzprotokoll: Erstbefund und Abschlussbefund als Observation</td>
+  <td><code>input/maps/aktin-sm-prae-bewusstseinslage.map</code></td>
+  <td>2.0.0</td>
+</tr><tr>
   <td><a href="StructureMap-aktin-sm-prae-medikation.html">aktin-sm-prae-medikation</a></td>
   <td>Medikation aus dem Notfalleinsatzprotokoll: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement</td>
   <td><code>input/maps/aktin-sm-prae-medikation.map</code></td>
@@ -228,14 +233,44 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <ul>
   <li>Der Name des Skripts, der Name der StructureMap und der letzte Teil ihrer Adresse sind gleich und beginnen mit <code class="language-plaintext highlighter-rouge">aktin-sm-</code>.</li>
   <li>Die erste Kommentarzeile nach der Kopfzeile ist die Beschreibung des Moduls. Sie erscheint in der Tabelle oben.</li>
-  <li>Ein Modul behandelt einen fachlichen Bereich, zum Beispiel die Medikation. Es erzeugt ein Bundle mit je einer Ressource pro dokumentierter Angabe.</li>
+  <li>Ein Modul behandelt einen fachlichen Bereich, zum Beispiel die Medikation. Es erzeugt je dokumentierter Angabe eine Ressource.</li>
+  <li>Der Kommentar vor der ersten Gruppe nennt in einer kleinen Tabelle, woher jedes Element der Zielressource stammt: die <code class="language-plaintext highlighter-rouge">linkId</code> der Quelle, die Konstanten des Moduls und die ConceptMaps.</li>
+  <li>Sonderwerte haben in jedem Modul eine eigene Regel, die <code class="language-plaintext highlighter-rouge">dataAbsentReason</code> füllt.</li>
   <li>Der Code der Spezifikation bleibt in der Ressource als Coding erhalten. ConceptMaps ergänzen die Codes der Standardterminologien.</li>
   <li>Die Zielprofile stehen in <code class="language-plaintext highlighter-rouge">meta.profile</code> der erzeugten Ressourcen. Gegen sie wird das Ergebnis validiert.</li>
 </ul>
 
-<h4 id="geplante-module">Geplante Module</h4>
+<h4 id="stand-und-geplante-module">Stand und geplante Module</h4>
 
-<p>Die weiteren Module folgen den <a href="prehospital.html">Prioritäten der klinisch relevanten Elemente</a>. Für die Priorität 1 sind neben der Medikation Module für die Erst- und Abschlussbefunde, die Vitalparameter, die Verdachtsdiagnosen und die Angaben zur Person vorgesehen. Die Zielprofile und die ConceptMaps dafür liegen als Entwurf vor.</p>
+<p>Zwei Module liegen als Entwurf vor: Medikation und Bewusstseinslage. Keines ist bisher mit einer Mapping-Engine ausgeführt. Die Module sind so veröffentlicht, wie sie sind, damit das Verfahren kommentiert werden kann.</p>
+
+<p>Die weiteren Module folgen den <a href="prehospital.html">Prioritäten der klinisch relevanten Elemente</a>. Für die Priorität 1 sind Module für die übrigen Erst- und Abschlussbefunde, die Vitalparameter, die Verdachtsdiagnosen, das Alter und die Angaben zur Person vorgesehen. Die Zielprofile und die ConceptMaps dafür liegen als Entwurf vor. Das Vorgehen beschreibt der Abschnitt <a href="technicalbackground.html#fml">Transformation mit der FHIR Mapping Language</a>.</p>
+
+<h4 id="das-hauptskript">Das Hauptskript</h4>
+
+<p>Heute erzeugt jedes Modul ein eigenes Bundle. Vorgesehen ist ein Hauptskript je Questionnaire, das die Module einbindet und ein einziges Dokument anlegt: die <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">präklinische Episodenzusammenfassung</a>. Die folgende Skizze zeigt den Aufbau. Sie ist kein Modul dieses Leitfadens und nicht ausgeführt.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>map "http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung" = "aktin-sm-prae-episodenzusammenfassung"
+
+imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bewusstseinslage"
+imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation"
+
+group Episode(source qr : QuestionnaireResponse, target bundle : Bundle) {
+  qr -&gt; bundle.type = 'document';
+  qr -&gt; bundle.entry as e, e.resource = create('Composition') as dokument then {
+    qr -&gt; bundle.entry as e, e.resource = create('Patient') as patient then Person(qr, patient);
+    qr -&gt; bundle.entry as e, e.resource = create('Encounter') as einsatz then Einsatz(qr, patient, einsatz);
+    qr then Bewusstseinslage(qr, patient, einsatz, bundle, dokument);
+    qr then Medikation(qr, patient, einsatz, bundle, dokument);
+  };
+}
+</code></pre></div></div>
+
+<p>Das Hauptskript legt die Composition, die Person und den Einsatz an. Jedes Modul bekommt diese Ressourcen übergeben, schreibt seine Ressourcen in dasselbe Bundle und trägt sie in seinen Abschnitt der Composition ein. Die Module verlieren damit ihr eigenes Bundle. Das Questionnaire verweist mit der Extension <code class="language-plaintext highlighter-rouge">sdc-questionnaire-targetStructureMap</code> auf das Hauptskript.</p>
+
+<h4 id="testfälle">Testfälle</h4>
+
+<p>Testfälle sind Paare aus einer QuestionnaireResponse und dem erwarteten Dokument. Sie liegen im Repository im Ordner <code class="language-plaintext highlighter-rouge">translationstests</code>. Das erste Paar gehört zum Storyboard 2: die <a href="QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html">QuestionnaireResponse</a> als Auszug der Erfassung und die <a href="Bundle-aktin-beispiel-prae-storyboard2.html">präklinische Episodenzusammenfassung</a> als erwartetes Dokument. Die Werte sind angenommen. Das Paar beschreibt das Ziel des Hauptskripts. Die beiden vorhandenen Module erzeugen daraus bisher nur ihren Teil als eigenes Bundle.</p>
 
 
 
@@ -265,13 +300,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-13 19:19:00 +0000">
+  <span title="2026-12-13 19:54:00 +0000">
     2026-12-13
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l493">​</a>
+            <div style="color: #333333"><a name="l563">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>

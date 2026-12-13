@@ -2347,6 +2347,51 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>Die Zuordnungen nach SNOMED CT sind ein Entwurf. Die Codes sind gegen die internationale Ausgabe von SNOMED CT geprüft, die fachliche Prüfung der Zuordnungen steht aus. Wo kein passender Code gefunden wurde, ist das in der ConceptMap als <code class="language-plaintext highlighter-rouge">unmatched</code> ausgewiesen.</p>
 
+<p><a name="episodenzusammenfassung"></a></p>
+<h4 id="präklinische-episodenzusammenfassung">Präklinische Episodenzusammenfassung</h4>
+
+<p>Die Ressourcen aus einem Notfalleinsatz bilden ein FHIR-Dokument, die <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">präklinische Episodenzusammenfassung</a> im <a href="StructureDefinition-aktin-pr-prae-bundle-episodenzusammenfassung.html">Dokument-Bundle</a>. Sie ist das Gegenstück zur Episodenzusammenfassung der Notaufnahme und umfasst vorerst die Profile der Priorität 1. Dokumenttyp ist LOINC 67796-3 (EMS patient care report).</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Abschnitt</th>
+      <th>LOINC</th>
+      <th>Inhalt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vitalparameter und Scores</td>
+      <td>8716-3</td>
+      <td>Messwerte, qSOFA, NEWS2, Schmerz und Alter</td>
+    </tr>
+    <tr>
+      <td>Befunde</td>
+      <td>29545-1</td>
+      <td>Bewusstseinslage, neurologische Auffälligkeiten, Pupillen, EKG, Atmung, Haut, psychischer Zustand</td>
+    </tr>
+    <tr>
+      <td>Verdachtsdiagnosen</td>
+      <td>67666-8</td>
+      <td>Verdachtsdiagnosen</td>
+    </tr>
+    <tr>
+      <td>Medikation</td>
+      <td>87232-5</td>
+      <td>Gaben im Einsatz und Vorbehandlung</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Für die Abschnittscodes gilt eine Regel: ein generischer LOINC-Code, wo der Inhalt auch in der Episodenzusammenfassung der Notaufnahme oder im Hospital Discharge Report vorkommt. Ein Code der NEMSIS-Familie in LOINC, wo der Inhalt nur im Rettungsdienst vorkommt. Erstbefund und Abschlussbefund stehen in denselben Abschnitten. Die Kategorie Befundzeitpunkt an der Observation unterscheidet sie.</p>
+
+<p>Die Notaufnahme verweist auf dieses Dokument, siehe <a href="emergencydepartment.html#praeklinik-verweis">Präklinische Daten in der Episodenzusammenfassung</a>. Der Einsatz und der Aufenthalt in der Notaufnahme verweisen auf dieselbe <a href="StructureDefinition-aktin-pr-notfallepisode.html">Notfallepisode</a>.</p>
+
+<p>Ein <a href="Bundle-aktin-beispiel-prae-storyboard2.html">Beispiel zum Storyboard 2</a> zeigt das Dokument mit angenommenen Werten, die zugehörige <a href="QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html">QuestionnaireResponse</a> die Erfassung, aus der es entstehen soll.</p>
+
+<p>Zwei Punkte sind offen. Der Datensatz nennt keine Organisation des Rettungsdienstes, deshalb fehlt ein Profil für den Autor des Dokuments. Ob die Vorbehandlung einen eigenen Abschnitt bekommt, hängt davon ab, was „vorbehandelt mit“ fachlich umfasst.</p>
+
 <h4 id="conceptmaps-zur-medikation">ConceptMaps zur Medikation</h4>
 
 <p>Für die Medikation enthält der Leitfaden zwei ConceptMaps. Beide gehen von den Wertelisten „Medikamente“ und „Infusionen“ der Spezifikation aus.</p>
@@ -2417,13 +2462,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-13 19:19:00 +0000">
+  <span title="2026-12-13 19:54:00 +0000">
     2026-12-13
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l7094">​</a>
+            <div style="color: #333333"><a name="l7202">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>

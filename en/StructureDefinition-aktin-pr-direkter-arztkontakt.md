@@ -93,7 +93,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-direkter
       "id" : "Observation",
       "path" : "Observation",
       "definition" : "Wurde keine Ersteinschätzung durchgeführt, da ein direkter Arztkontakt erfolgt ist?",
-      "comment" : "Wie im CDA-Leitfaden: Observation mit dem Code FLN-13 und dem festen Wert SNOMED CT 305660003 (Seen by physician). Die Observation ist vorhanden, wenn ein direkter Arztkontakt erfolgt ist. Fehlt sie, gab es keinen direkten Arztkontakt oder er ist nicht dokumentiert. Der Datensatz führt die Angabe als Wahrheitswert (Datenelement 21559), der Wert „ja“ entspricht der vorhandenen Observation. Bei direktem Arztkontakt entfällt der Eintrag „Ergebnis der Ersteinschätzung“. Die Parameter der Ersteinschätzung sind dafür im Datensatz von 1..1 auf 0..1 korrigiert."
+      "comment" : "Die Observation trägt einen Wahrheitswert, wie ihn der Datensatz vorsieht (Datenelement 21559): true = es wurde keine Ersteinschätzung durchgeführt, weil ein direkter Arztkontakt erfolgt ist. Der Code FLN-13 ist als Frage formuliert, die Antwort ist ja oder nein. SNOMED CT 305660003 (Seen by physician) ist im Datensatz die Bedeutung des Elements und steht deshalb als zweites Coding am Code. Abweichung vom CDA-Leitfaden: Dort trägt die Observation 305660003 als festen Wert und kann kein Nein ausdrücken. Bei direktem Arztkontakt entfällt der Eintrag „Ergebnis der Ersteinschätzung“. Die Parameter der Ersteinschätzung sind dafür im Datensatz von 1..1 auf 0..1 korrigiert."
     },
     {
       "id" : "Observation.status",
@@ -128,6 +128,19 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-direkter
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
         "code" : "FLN-13",
         "display" : "Direkter Arztkontakt"
+      },
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code.coding:SNOMED-CT",
+      "path" : "Observation.code.coding",
+      "sliceName" : "SNOMED-CT",
+      "min" : 0,
+      "max" : "1",
+      "patternCoding" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "305660003",
+        "display" : "Seen by physician"
       },
       "mustSupport" : true
     },
@@ -168,15 +181,8 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-direkter
       "path" : "Observation.value[x]",
       "min" : 1,
       "type" : [{
-        "code" : "CodeableConcept"
+        "code" : "boolean"
       }],
-      "patternCodeableConcept" : {
-        "coding" : [{
-          "system" : "http://snomed.info/sct",
-          "code" : "305660003",
-          "display" : "Seen by physician"
-        }]
-      },
       "mustSupport" : true
     }]
   }

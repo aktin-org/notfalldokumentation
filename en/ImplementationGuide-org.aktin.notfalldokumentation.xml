@@ -857,6 +857,28 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="QuestionnaireResponse"/>
+      </extension>
+      <reference>
+        <reference value="QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr"/>
+      </reference>
+      <name value="Beispiel Präklinik zum Storyboard 2: QuestionnaireResponse (Auszug)"/>
+      <description value="Auszug einer QuestionnaireResponse zum Questionnaire Erfassung Notfalleinsatzprotokoll mit den Angaben, aus denen die präklinische Episodenzusammenfassung aktin-beispiel-prae-storyboard2 entsteht. Der Auszug enthält nicht alle Pflichtfelder des Questionnaire und trägt deshalb den Status in-progress."/>
+      <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/aktin-beispiel-prae-storyboard2"/>
+      </reference>
+      <name value="Beispiel Präklinik zum Storyboard 2: Urosepsis (Präklinische Episodenzusammenfassung)"/>
+      <description value="Dokument-Bundle des Rettungsdienstes zum Storyboard 2 mit angenommenen Werten: Einsatz mit Einsatznummer, Notfallepisode, Erstbefund und Abschlussbefund mit Vitalwerten, Bewusstseinslage, GCS, Blutzucker und qSOFA, Verdachtsdiagnose Sepsis, Vollelektrolytlösung 500 ml. Erwartetes Ergebnis der Transformation der QuestionnaireResponse aktin-beispiel-prae-storyboard2-qr."/>
+      <exampleCanonical value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="Bundle"/>
       </extension>
       <reference>
@@ -1088,6 +1110,17 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung"/>
+      </reference>
+      <name value="Bundle (Präklinische Episodenzusammenfassung)"/>
+      <description value="Dokument-Bundle der präklinischen Episodenzusammenfassung. Erste Ressource ist die Composition."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="ValueSet"/>
       </extension>
       <reference>
@@ -1139,6 +1172,17 @@
       </reference>
       <name value="Composition (Episodenzusammenfassung Notaufnahmeregister)"/>
       <description value="Informationen zu einer Behandlungsepisode in der Notaufnahme. Zusammenfassung im Rahmen des Notaufnahmeregisters von AKTIN als FHIR Dokument."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/aktin-pr-prae-episodenzusammenfassung"/>
+      </reference>
+      <name value="Composition (Präklinische Episodenzusammenfassung)"/>
+      <description value="Klinisch relevante Angaben aus einem Notfalleinsatz des Rettungsdienstes als FHIR-Dokument. Die präklinische Episodenzusammenfassung ist das Ergebnis der Transformation einer QuestionnaireResponse zum Questionnaire Erfassung Notfalleinsatzprotokoll. Sie umfasst vorerst die Elemente der Priorität 1."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -4759,6 +4803,16 @@
       <name value="Ärztliche Transportbegleitung"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Ärztliche Transportbegleitung“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: AerztlBegleit."/>
       <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureMap"/>
+      </extension>
+      <reference>
+        <reference value="StructureMap/aktin-sm-prae-bewusstseinslage"/>
+      </reference>
+      <name value="aktin-sm-prae-bewusstseinslage"/>
+      <description value="Bewusstseinslage aus dem Notfalleinsatzprotokoll: Erstbefund und Abschlussbefund als Observation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
