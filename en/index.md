@@ -90,7 +90,7 @@ This is an R4 IG. None of the features it uses are changed in R4B, so it can be 
 
 [GitHub Repository](https://github.com/aktin-org/notfalldokumentation)
 
-**Download**: You can download this implementation guide in the [NPM package](https://confluence.hl7.org/display/FHIR/NPM+Package+Specification) format from [here](package.tgz). All files are listed on the [Downloads](downloads.md) page.
+**Download**: You can download this implementation guide in the [NPM package](https://confluence.hl7.org/display/FHIR/NPM+Package+Specification) format from [here](../package.tgz). All files are listed on the [Downloads](downloads.md) page.
 
 ### Intellectual Property Statements und Lizenzen
 

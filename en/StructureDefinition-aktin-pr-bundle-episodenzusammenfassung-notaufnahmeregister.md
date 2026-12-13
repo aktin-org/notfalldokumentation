@@ -29,7 +29,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-bundle-e
   "name" : "AKTIN_PR_bundle_episodenzusammenfassung_notaufnahmeregister",
   "title" : "Bundle (Episodenzusammenfassung Notaufnahmeregister)",
   "status" : "draft",
-  "date" : "2026-12-13T16:27:50+00:00",
+  "date" : "2026-12-13T17:11:06+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

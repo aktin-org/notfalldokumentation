@@ -327,6 +327,130 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>Eine Mapping-Engine führt die StructureMap aus, zum Beispiel über die Operation <code class="language-plaintext highlighter-rouge">$transform</code>. Das Ergebnis ist ein Bundle mit den Ressourcen.</p>
 
+<p><strong>Warum FML.</strong> Der Leitfaden Structured Data Capture (SDC) kennt drei Verfahren, aus einer QuestionnaireResponse Ressourcen zu gewinnen. Sie werden über die Operation <code class="language-plaintext highlighter-rouge">$extract</code> aufgerufen.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Verfahren nach SDC</th>
+      <th>Funktionsweise</th>
+      <th>Eignung für das Notfalleinsatzprotokoll</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Observation-basiert</td>
+      <td>Der Code eines Items erzeugt je Antwort eine Observation.</td>
+      <td>Ausreichend für einfache Messwerte, nicht für Person, Medikation oder Maßnahmen</td>
+    </tr>
+    <tr>
+      <td>Definition-basiert</td>
+      <td>Das Item verweist auf ein Element eines Profils, ein Kontext legt die Ressource fest.</td>
+      <td>Geeignet für Angaben zur Person und zur Versicherung, ohne Zugriff auf ConceptMaps</td>
+    </tr>
+    <tr>
+      <td>StructureMap-basiert</td>
+      <td>Das Questionnaire verweist auf eine StructureMap, die die gesamte Antwort transformiert.</td>
+      <td>Nötig für die Zerlegung kombinierter Codes, für Sonderwerte und für Ressourcen, die aus mehreren Antworten entstehen</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Dieser Leitfaden wählt das Verfahren mit StructureMaps, weil die Transformation Terminologie braucht. Ein Medikamentencode wie <code class="language-plaintext highlighter-rouge">1001iv</code> wird über ConceptMaps in Wirkstoff und Applikationsweg zerlegt, und Sonderwerte wie <code class="language-plaintext highlighter-rouge">-1</code> werden zu <code class="language-plaintext highlighter-rouge">dataAbsentReason</code>. Diese Schritte lassen sich in FML mit <code class="language-plaintext highlighter-rouge">translate()</code> und eigenen Gruppen ausdrücken, in den beiden anderen Verfahren nicht.</p>
+
+<p><strong>Wo die einfacheren Verfahren zu kurz greifen.</strong> SDC liefert den Rahmen, den dieser Leitfaden nutzt: die Operation <code class="language-plaintext highlighter-rouge">$extract</code> und die Extension <code class="language-plaintext highlighter-rouge">sdc-questionnaire-targetStructureMap</code>, mit der ein Questionnaire auf seine StructureMap verweist. Die Observation-basierte und die Definition-basierte Extraktion reichen für das Notfalleinsatzprotokoll an fünf Stellen nicht aus.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Anforderung</th>
+      <th>Beispiel</th>
+      <th>Warum eine StructureMap nötig ist</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Codes übersetzen</td>
+      <td>Bewusstseinslage <code class="language-plaintext highlighter-rouge">04</code> wird zu SNOMED CT 450847001</td>
+      <td>Beide Verfahren übernehmen den Code der Antwort. Eine Übersetzung über ConceptMaps sehen sie nicht vor.</td>
+    </tr>
+    <tr>
+      <td>Sonderwerte umlenken</td>
+      <td><code class="language-plaintext highlighter-rouge">99</code> = nicht beurteilbar</td>
+      <td>Die Antwort gehört dann nach <code class="language-plaintext highlighter-rouge">dataAbsentReason</code> und nicht nach <code class="language-plaintext highlighter-rouge">value</code>. Beide Verfahren schreiben jede Antwort eines Items an dieselbe Stelle.</td>
+    </tr>
+    <tr>
+      <td>Einen Code in mehrere Aussagen zerlegen</td>
+      <td><code class="language-plaintext highlighter-rouge">1001iv</code> = Fentanyl intravenös</td>
+      <td>Aus einer Antwort entstehen Wirkstoff und Applikationsweg.</td>
+    </tr>
+    <tr>
+      <td>Den Ressourcentyp aus der Antwort bestimmen</td>
+      <td><code class="language-plaintext highlighter-rouge">1097xx</code> = vorbehandelt mit Analgetika</td>
+      <td>Aus demselben Feld entsteht je nach Code eine MedicationAdministration oder ein MedicationStatement.</td>
+    </tr>
+    <tr>
+      <td>Kontext aus der Umgebung lesen</td>
+      <td>Bewusstseinslage im Erstbefund und im Abschlussbefund</td>
+      <td>Die Gruppe, in der die Frage steht, bestimmt die Kategorie. Der Zeitpunkt kommt aus einem anderen Feld derselben Gruppe.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Das Vorgehen.</strong> Die Transformation des Notfalleinsatzprotokolls folgt sechs Regeln. Sie sind als Entwurf zu lesen und werden mit den weiteren Modulen erprobt.</p>
+
+<ol>
+  <li><strong>Ein Hauptskript je Questionnaire.</strong> Das Questionnaire verweist mit <code class="language-plaintext highlighter-rouge">targetStructureMap</code> auf ein Hauptskript. Dieses legt das Ergebnis an: ein FHIR-Dokument mit Composition, die präklinische Episodenzusammenfassung. Es erzeugt außerdem die Person und den Einsatz aus den Angaben des Protokolls.</li>
+  <li><strong>Module als Bausteine.</strong> Je Themenblock gibt es ein Modul, zum Beispiel für die Medikation oder die Bewusstseinslage. Das Hauptskript bindet die Module ein. Jedes Modul schreibt seine Ressourcen in das gemeinsame Dokument und trägt sie in seinen Abschnitt der Composition ein.</li>
+  <li><strong>Die <code class="language-plaintext highlighter-rouge">linkId</code> ist der Anker.</strong> Wo eine Angabe in der QuestionnaireResponse steht, erkennt das Modul allein an der <code class="language-plaintext highlighter-rouge">linkId</code>. Sie ist die Kennung des Datenelements in ART-DECOR und ändert sich nicht. Der Feldname der Spezifikation steht nur im Questionnaire und nicht in der QuestionnaireResponse.</li>
+  <li><strong>Feste Angaben kommen aus dem Modul.</strong> Die QuestionnaireResponse liefert den Wert. Was die Ressource darüber hinaus braucht, setzt das Modul als Konstante: das Profil, den Status und den Code der Beobachtung. Das Zielprofil legt dieselben Angaben fest. Die Validierung des Ergebnisses gegen das Profil deckt eine Abweichung auf.</li>
+  <li><strong>Werte laufen über ConceptMaps.</strong> Das Modul übersetzt den Code der Spezifikation mit <code class="language-plaintext highlighter-rouge">translate()</code>. Der ursprüngliche Code bleibt als weiteres Coding erhalten. Für Sonderwerte hat jedes Modul eine eigene Regel, die <code class="language-plaintext highlighter-rouge">dataAbsentReason</code> füllt.</li>
+  <li><strong>Verweise entstehen im selben Lauf.</strong> <code class="language-plaintext highlighter-rouge">subject</code> und <code class="language-plaintext highlighter-rouge">encounter</code> zeigen auf die Person und den Einsatz, die das Hauptskript angelegt hat. Den Abgleich mit einer im Krankenhaus schon bekannten Person leistet das empfangende System.</li>
+</ol>
+
+<p>Die Module setzen eine Laufzeitumgebung voraus, der die StructureMaps und alle benötigten ConceptMaps vorliegen. Beides liefert das Paket dieses Leitfadens.</p>
+
+<p>Am Beispiel der Bewusstseinslage zeigt die folgende Tabelle, woher jedes Element der Observation nach dem Profil <a href="StructureDefinition-aktin-pr-prae-bewusstseinslage.html">aktin-pr-prae-bewusstseinslage</a> stammt.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Element der Observation</th>
+      <th>Herkunft</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">code</code></td>
+      <td>Konstante des Moduls: SNOMED CT 6942003, vom Profil festgelegt</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">value[x]</code></td>
+      <td>Antwort auf das Feld Bewusstseinslage, übersetzt über die ConceptMap <a href="ConceptMap-aktin-cm-prae-bewusstseinslage.html">aktin-cm-prae-bewusstseinslage</a></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">dataAbsentReason</code></td>
+      <td>Antwort <code class="language-plaintext highlighter-rouge">-1</code> oder <code class="language-plaintext highlighter-rouge">99</code>, über die zweite Gruppe derselben ConceptMap</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">category</code> (Befundzeitpunkt)</td>
+      <td>Gruppe, in der das Feld steht: „Erste Messwerte und Befunde“ oder „Abschlussbefunde bei Transport“</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">effective[x]</code></td>
+      <td>Antwort auf das Feld „Zeitpunkt Erstbefund“ beziehungsweise „Zeitpunkt Abschlussbefund“ derselben Gruppe</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">subject</code>, <code class="language-plaintext highlighter-rouge">encounter</code></td>
+      <td>Person und Einsatz aus dem Hauptskript</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">status</code>, <code class="language-plaintext highlighter-rouge">meta.profile</code>, <code class="language-plaintext highlighter-rouge">category</code> (Art)</td>
+      <td>Konstanten des Moduls</td>
+    </tr>
+  </tbody>
+</table>
+
 <p><strong>Das Beispiel Medikation.</strong> Das Notfalleinsatzprotokoll dokumentiert ein Medikament mit einem Code, der Wirkstoff und Applikationsweg verbindet. <code class="language-plaintext highlighter-rouge">1001iv</code> steht für Fentanyl auf intravenösem Weg. Die Transformation trennt beide Aussagen.</p>
 
 <div style="clear:both;"></div>
@@ -384,7 +508,7 @@ antwort -&gt; gabe.dosage as dosierung then {
 
 <p><strong>Sonderwerte.</strong> Dasselbe Verfahren löst die Sonderwerte der Spezifikation auf. Aus einer Herzfrequenz mit dem Wert <code class="language-plaintext highlighter-rouge">-1</code> wird eine Observation ohne Wert mit <code class="language-plaintext highlighter-rouge">dataAbsentReason</code>. Die ConceptMaps der Präklinik führen die Sonderwerte kodierter Felder dafür in einer eigenen Gruppe.</p>
 
-<p><strong>Stand.</strong> Die StructureMap zur Medikation ist ein Entwurf und das erste Skript dieser Art in diesem Leitfaden. Sie ist noch nicht mit einer Mapping-Engine ausgeführt. Ein Punkt ist offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.</p>
+<p><strong>Stand.</strong> Die StructureMap zur Medikation ist ein Entwurf und das erste Skript dieser Art in diesem Leitfaden. Sie erzeugt noch ein eigenes Bundle. Das Hauptskript, das Profil der Composition für die präklinische Episodenzusammenfassung und das Modul zur Bewusstseinslage liegen noch nicht vor. Sie ist noch nicht mit einer Mapping-Engine ausgeführt. Ein Punkt ist offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.</p>
 
 <p>Die weiteren Elemente der Priorität 1 folgen demselben Muster. Alle Module stehen auf der Seite <a href="fmlmodules.html">FHIR Mapping Language Module</a>. Die Übersicht der Elemente, Zielprofile und Prioritäten steht auf der Seite <a href="prehospital.html">Präklinische Notfalldokumentation</a>.</p>
 
@@ -425,13 +549,13 @@ antwort -&gt; gabe.dosage as dosierung then {
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-13 16:27:00 +0000">
+  <span title="2026-12-13 17:11:00 +0000">
     2026-12-13
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l910">​</a>
+            <div style="color: #333333"><a name="l1272">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>

@@ -273,6 +273,77 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p><strong>Kombinierte Codes verbinden mehrere Aussagen.</strong> In der Werteliste der Medikamente steht <code class="language-plaintext highlighter-rouge">1001iv</code> für die Gabe von Fentanyl auf intravenösem Weg. Wirkstoff und Applikationsweg lassen sich erst nach einer Zerlegung des Codes getrennt auswerten.</p>
 
+<p><strong>Konventionen der Spezifikation und ihre Wiedergabe in FHIR.</strong> Die Spezifikation trägt Konventionen aus der Zeit fester Formularfelder und flacher Exportdateien weiter: Bedeutungen liegen in Zahlenwerten, mehrere Merkmale stecken in einem Code, und leere Felder sind mit Platzhaltern gefüllt. FHIR hat für jeden dieser Fälle ein eigenes Ausdrucksmittel. Die Tabelle nennt die Konventionen, die Wiedergabe in den Ressourcen der AKTIN Akte und den Stand in diesem Release.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Konvention der Spezifikation</th>
+      <th>Beispiel</th>
+      <th>Wiedergabe in FHIR</th>
+      <th>Stand</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Sonderwert im Zahlenfeld</td>
+      <td>Herzfrequenz <code class="language-plaintext highlighter-rouge">-1</code> = nicht gemessen, <code class="language-plaintext highlighter-rouge">999</code> = nicht messbar</td>
+      <td>Observation ohne Wert mit <code class="language-plaintext highlighter-rouge">dataAbsentReason</code>. Im Questionnaire bleibt der Sonderwert im Feld und steht im Hilfetext.</td>
+      <td>ConceptMaps und Profile der Priorität 1 im Entwurf</td>
+    </tr>
+    <tr>
+      <td>Wert außerhalb des Messbereichs</td>
+      <td>Blutzucker <code class="language-plaintext highlighter-rouge">997</code> = low, <code class="language-plaintext highlighter-rouge">998</code> = high</td>
+      <td>Observation ohne Wert mit <code class="language-plaintext highlighter-rouge">interpretation</code> unterhalb beziehungsweise oberhalb des Messbereichs</td>
+      <td>Profil im Entwurf</td>
+    </tr>
+    <tr>
+      <td>Technischer Default für leere Felder</td>
+      <td><code class="language-plaintext highlighter-rouge">-2</code>, <code class="language-plaintext highlighter-rouge">222:00</code>, <code class="language-plaintext highlighter-rouge">1902-02-02T22:00:00.000+01:00</code></td>
+      <td>Das Element fehlt. Der Default entsteht erst beim MIND-Export.</td>
+      <td>Grundsatz, gilt für alle Profile</td>
+    </tr>
+    <tr>
+      <td>Kombinierter Code</td>
+      <td><code class="language-plaintext highlighter-rouge">1001iv</code> = Fentanyl intravenös</td>
+      <td>Wirkstoff und Applikationsweg getrennt kodiert, über ConceptMaps</td>
+      <td>ConceptMaps, Profil und FML-Modul im Entwurf</td>
+    </tr>
+    <tr>
+      <td>„Keine“ als Code in einer Liste</td>
+      <td>Medikamente <code class="language-plaintext highlighter-rouge">999999</code> = kein Medikament, Einsatzbesonderheiten <code class="language-plaintext highlighter-rouge">00</code> = keine</td>
+      <td>Ausdrückliche Negativaussage oder keine Ressource. Im Questionnaire eine Antwort, die sich mit anderen ausschließt.</td>
+      <td>geplant</td>
+    </tr>
+    <tr>
+      <td>Vorbehandlung als Code</td>
+      <td><code class="language-plaintext highlighter-rouge">1097xx</code> = vorbehandelt mit Analgetika</td>
+      <td>Eigene Aussage über eine Gabe vor dem Einsatz als MedicationStatement</td>
+      <td>Profil und FML-Modul im Entwurf</td>
+    </tr>
+    <tr>
+      <td>Sammelcode mit Bereichsangabe</td>
+      <td>Zielklinik <code class="language-plaintext highlighter-rouge">770000000</code> bis <code class="language-plaintext highlighter-rouge">779999999</code> = Standortnummer</td>
+      <td>Identifier mit eigenem Namensraum statt Code</td>
+      <td>geplant</td>
+    </tr>
+    <tr>
+      <td>Kodiertes Alter</td>
+      <td><code class="language-plaintext highlighter-rouge">045:03</code>, <code class="language-plaintext highlighter-rouge">999:00</code> = Neugeboren</td>
+      <td>Geburtsdatum an der Person. Alter als Quantity, wo kein Geburtsdatum vorliegt.</td>
+      <td>Profil im Entwurf</td>
+    </tr>
+    <tr>
+      <td>Ja und Nein als <code class="language-plaintext highlighter-rouge">01</code> und <code class="language-plaintext highlighter-rouge">02</code></td>
+      <td>Sauerstoffsättigung bei Raumluft gemessen</td>
+      <td>Wahrheitswert oder eine Aussage, die vorhanden ist oder fehlt</td>
+      <td>für einzelne Elemente im Entwurf</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Die Spezifikation bleibt für den MIND-Export maßgeblich. Die Wiedergabe in FHIR ersetzt die Codes der Spezifikation nicht, sie ist eine zweite Darstellung desselben Inhalts. Die Rückrechnung in den MIND-Export ist nicht in jedem Fall ohne Verlust möglich und in diesem Release noch nicht beschrieben. Ein Beispiel ist der Blutzucker: <code class="language-plaintext highlighter-rouge">997</code> und <code class="language-plaintext highlighter-rouge">998</code> tragen keine Messgrenze.</p>
+
 <div style="clear:both;"></div>
 <p><img src="Praeklinik-Sonderwerte.png" alt="Sonderwerte und kombinierte Codes: Die Bedeutung steckt in der Zahl" style="width:80%" class="figure-img img-responsive img-rounded center-block"/></p>
 <p><i><strong>Abbildung: </strong>Sonderwerte und kombinierte Codes: Die Bedeutung steckt in der Zahl</i></p>
@@ -441,6 +512,44 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <p>Das zugehörige FML-Skript und das Verfahren beschreibt der Abschnitt <a href="technicalbackground.html#fml">Transformation mit der FHIR Mapping Language</a>.</p>
 
 <p>Die Codes mit der Endung <code class="language-plaintext highlighter-rouge">xx</code> („vorbehandelt mit …, sämtliche Applikationsformen“) bezeichnen eine Vorbehandlung und keine Gabe im Einsatz. Sie haben keinen Applikationsweg und sind eher als MedicationStatement abzubilden.</p>
+
+<h4 id="nutzen-für-hersteller-und-empfänger">Nutzen für Hersteller und Empfänger</h4>
+
+<p>Hersteller setzen ein Questionnaire um statt eines Ressourcenmodells, und Empfänger erhalten Daten in den Profilen, die sie ohnehin unterstützen.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Beteiligte</th>
+      <th>Was sie umsetzen</th>
+      <th>Was sie erhalten oder liefern</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hersteller präklinischer Dokumentationssysteme</td>
+      <td>Questionnaire anzeigen oder als Vorlage für die eigene Oberfläche nutzen, QuestionnaireResponse speichern</td>
+      <td>Wertebereiche und Regeln mit dem Questionnaire geliefert, MIND-Export aus der QuestionnaireResponse ableitbar</td>
+    </tr>
+    <tr>
+      <td>Krankenhäuser und Notaufnahmen</td>
+      <td>ISiK, das ohnehin verpflichtend ist</td>
+      <td>QuestionnaireResponse für die vollständige Ansicht des Protokolls und extrahierte Ressourcen zur Übernahme in das Krankenhausinformationssystem</td>
+    </tr>
+    <tr>
+      <td>AKTIN-Notaufnahmeregister</td>
+      <td>AKTIN Notfalldokumentation</td>
+      <td>Präklinische Ressourcen für die Episodenzusammenfassung, ohne erneute Erfassung</td>
+    </tr>
+    <tr>
+      <td>Externe Qualitätssicherung</td>
+      <td>MIND-XSD wie bisher</td>
+      <td>Unveränderter MIND-Export</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Die Extraktion kann beim Hersteller oder beim Empfänger laufen. Die <a href="fmlmodules.html">FML-Module</a> werden mit dem Leitfaden veröffentlicht und lassen sich auf einer FHIR-Engine ausführen, die StructureMaps unterstützt. Hersteller, die nur QuestionnaireResponses liefern, müssen die Abbildung auf Ressourcen nicht selbst umsetzen. Ob Hersteller nur QuestionnaireResponses oder auch die extrahierten Ressourcen liefern, ist noch festzulegen.</p>
 
 <h4 id="klinisch-relevante-elemente-und-prioritäten">Klinisch relevante Elemente und Prioritäten</h4>
 
@@ -2307,13 +2416,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-13 16:27:00 +0000">
+  <span title="2026-12-13 17:11:00 +0000">
     2026-12-13
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l6732">​</a>
+            <div style="color: #333333"><a name="l7037">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>
