@@ -2,7 +2,7 @@
 
 Dieser Ordner nimmt die Testfälle für die Module der FHIR Mapping Language (FML) auf. Die Module selbst liegen in `input/maps/`, die ConceptMaps in `input/fsh/Mappings-crafted/` und `input/fsh/praeklinik-crafted/`.
 
-Stand: Es gibt noch keine Testfälle. Das Modul `aktin-sm-prae-medikation` ist ein Entwurf und wurde noch von keiner Mapping-Engine ausgeführt.
+Stand: Es gibt ein erstes Paar zum Storyboard 2, siehe unten. Die Module `aktin-sm-prae-medikation` und `aktin-sm-prae-bewusstseinslage` sind Entwürfe und wurden noch von keiner Mapping-Engine ausgeführt.
 
 ## Ablauf einer Transformation
 
@@ -61,3 +61,11 @@ Für das Modul zur Medikation bieten sich diese Fälle an:
 ## Ausführung
 
 Die Mapping-Engine ist noch nicht festgelegt. In Frage kommen der HL7 FHIR Validator mit der Option `-transform` und Matchbox. Beide brauchen das gebaute Paket des Leitfadens (`output/package.tgz`), weil es die StructureMaps und ConceptMaps enthält. Der genaue Aufruf wird hier ergänzt, sobald das erste Modul mit einer Engine gelaufen ist.
+
+## Vorhandene Testfälle
+
+| Ordner | Eingabe | Erwartet | Hinweis |
+|---|---|---|---|
+| `aktin-sm-prae-episodenzusammenfassung/` | `input/QuestionnaireResponse-storyboard2.json` | `expected/Bundle-storyboard2.json` | Rettungsdienst-Beispiel zum Storyboard 2 (Urosepsis) mit angenommenen Werten. Die QuestionnaireResponse ist ein Auszug mit dem Status `in-progress`. Das erwartete Bundle ist das vollständige Dokument und damit das Ziel des Hauptskripts, das noch aussteht. |
+
+Die beiden Dateien werden aus `input/fsh/Beispiele-crafted/aktin-beispiel-prae-storyboard2.fsh` erzeugt (SUSHI, Ordner `fsh-generated/resources`) und hierher kopiert. Maßgeblich ist die FSH-Datei.
