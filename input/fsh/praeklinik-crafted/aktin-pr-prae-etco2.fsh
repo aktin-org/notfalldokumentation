@@ -7,6 +7,7 @@ Description: "Endtidaler CO₂-Partialdruck unter Beatmung im Erstbefund oder Ab
 * . ^comment = "Abbildung: EtCO2Wert1 (5094), Messwert in mmHg. Sonderwert 999 (Kapnometrie durchgeführt, Wert nicht messbar) = dataAbsentReason unknown, fehlende Angabe = keine Observation."
 * insert PraeBefund ( vital-signs, [[Vital Signs]] )
 * insert PraeCodeSCT ( 250790007, [[End tidal carbon dioxide partial pressure]], [[etCO₂]] )
+* insert PraeCodeLOINCZusatz ( 19891-1, [[Carbon dioxide [Partial pressure] in Exhaled gas --at end expiration]] )
 * value[x] MS
 * value[x] only Quantity
 * valueQuantity = $UCUM#mm[Hg] "mmHg"

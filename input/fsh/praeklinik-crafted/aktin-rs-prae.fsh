@@ -36,12 +36,26 @@ RuleSet: PraeCodeSCT ( code, display, text )
 * code.coding[SNOMED-CT] = $SCT#{code} "{display}"
 * code.text = "{text}"
 
+RuleSet: PraeCodeLOINC ( code, display, text )
+* code.coding ^slicing.discriminator.type = #pattern
+* code.coding ^slicing.discriminator.path = "$this"
+* code.coding ^slicing.rules = #open
+* code.coding contains LOINC 1..1 MS
+* code.coding[LOINC] = $LOINC#{code} "{display}"
+* code.text = "{text}"
+
+// Zusätzlicher, optionaler LOINC-Code neben dem SNOMED-CT-Code. Setzt PraeCodeSCT voraus.
+RuleSet: PraeCodeLOINCZusatz ( code, display )
+* code.coding contains LOINC 0..1
+* code.coding[LOINC] = $LOINC#{code} "{display}"
+* code.coding[LOINC] ^short = "LOINC-Code aus dem MIND-Panel 88677-0, zusätzlich zum SNOMED-CT-Code"
+
 RuleSet: PraeCodeLokal ( code, display )
 * code.coding ^slicing.discriminator.type = #pattern
 * code.coding ^slicing.discriminator.path = "$this"
 * code.coding ^slicing.rules = #open
 * code.coding contains AKTIN 1..1 MS
-* code.coding[AKTIN] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-beobachtung#{code} "{display}"
+* code.coding[AKTIN] = http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen#{code} "{display}"
 
 RuleSet: PraeKodierterWert ( vs )
 * value[x] MS

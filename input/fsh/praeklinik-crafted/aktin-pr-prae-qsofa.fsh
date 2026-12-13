@@ -4,9 +4,9 @@ Parent: Observation
 Id: aktin-pr-prae-qsofa
 Title: "qSOFA-Score (Präklinik)"
 Description: "qSOFA-Score zu Beginn des Einsatzes"
-* . ^comment = "Abbildung: qSOFA (5114), Wertebereich 0 bis 3. Für den Score ist noch kein geprüfter SNOMED-CT- oder LOINC-Code festgelegt, deshalb ein vorläufiger Code aus aktin-cs-prae-beobachtung. Sonderwerte löst das FML-Mapping in dataAbsentReason auf."
+* . ^comment = "Abbildung: qSOFA (5114), Wertebereich 0 bis 3. Code der Beobachtung ist LOINC 96791-9. Sonderwerte löst das FML-Mapping in dataAbsentReason auf."
 * insert PraeBefund ( survey, Survey )
-* insert PraeCodeLokal ( qsofa, [[qSOFA-Score]] )
+* insert PraeCodeLOINC ( 96791-9, [[Quick SOFA score]], [[qSOFA-Score]] )
 * value[x] MS
 * value[x] only integer
 * valueInteger ^minValueInteger = 0
