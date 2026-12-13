@@ -25,7 +25,7 @@ Description: "Der Zeitpunkt, zu dem die Entscheidung zur stationären Verlegung 
 * code.coding ^slicing.rules = #open
 * code.coding contains
     CS-1 1..1 MS
-* code.coding[CS-1] = http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs#FLN-124 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Der Zeitpunkt, zu dem die Entscheidung zur stationären Verlegung oder ambulanten Entlassung festgelegt wurden. "
+* code.coding[CS-1] = http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen#FLN-124 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Der Zeitpunkt, zu dem die Entscheidung zur stationären Verlegung oder ambulanten Entlassung festgelegt wurden. "
 * code.text =  "Zeitpunkt Entscheidung zur Verlegung / Entlassung"
 
 * subject 1..1 MS

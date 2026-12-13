@@ -66,7 +66,7 @@ ID: 2.16.840.1.113883.2.6.60.3.2.9.20140--20231120000000"""
 * Ersteinschatzung.DirekterArztkontakt 0..1 boolean "Direkter Arztkontakt (21559)" """Wurde keine Ersteinschätzung durchgeführt, da ein direkter Arztkontakt erfolgt ist?
 
 ID: 2.16.840.1.113883.2.6.60.3.2.9.21559--20231120000000"""
-* Ersteinschatzung.ParameterDerErsteinschatzung 1..1 BackboneElement "Parameter der Ersteinschätzung (29249)" """ID: 2.16.840.1.113883.2.6.60.3.2.9.29249--20231120000000"""
+* Ersteinschatzung.ParameterDerErsteinschatzung 0..1 BackboneElement "Parameter der Ersteinschätzung (29249)" """ID: 2.16.840.1.113883.2.6.60.3.2.9.29249--20231120000000"""
 * Ersteinschatzung.ParameterDerErsteinschatzung.ErgebnisDerErsteinschatzung 1..1 CodeableConcept "Ergebnis der Ersteinschätzung (21746)" """Ergebnis der Ersteinschätzung in einem standardisierten 5-stufigen System
 
 ID: 2.16.840.1.113883.2.6.60.3.2.9.21746--20231120000000"""

@@ -25,7 +25,7 @@ Description: "Wann wurde der Patient verlegt oder entlassen?"
 * code.coding ^slicing.rules = #open
 * code.coding contains
     CS-1 1..1 MS
-* code.coding[CS-1] = http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs#FLN-126 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Wann wurde der Patient verlegt oder entlassen?"
+* code.coding[CS-1] = http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen#FLN-126 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Wann wurde der Patient verlegt oder entlassen?"
 * code.text =  "Zeitpunkt Patient verlegt / entlassen nach"
 
 * subject 1..1 MS

@@ -9,7 +9,7 @@ Usage: #definition
 * experimental = true
 * description = """Mapping der Elemente des logischen Modells Notaufnahmeregister Transitionsversion (ART-DECOR-Transaktion 2.16.840.1.113883.2.6.60.3.4.60) auf die Profile und Elemente der Episodenzusammenfassung Notaufnahmeregister.
 
-Noch ohne Zielprofil und deshalb hier nicht aufgeführt: Direkter Arztkontakt (21559); Wildcard: Diagnostik (29601); Klinisch relevante Zeitangaben (29608); Zeitpunkt (29603); Zeitraum (29609); Code (29604); Wert (29605); Definitorischer Link (29606); Wildcard: Therapie (29610); Klinisch relevante Zeitangaben (29613); Zeitpunkt (29614); Zeitraum (29615); Code (29612); Definitorischer Link (29611)."""
+Alle Elemente der Transaktion haben ein Zielprofil."""
 
 * group[+].source = "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion"
 * group[=].target = "http://aktin.org/fhir/StructureDefinition/aktin-pr-patient"
@@ -143,7 +143,7 @@ Noch ohne Zielprofil und deshalb hier nicht aufgeführt: Direkter Arztkontakt (2
 * group[=].element[=].display = "Klinische Basisdaten Patient (10016)"
 * group[=].element[=].target[+].code = #Composition.section:sectionAllergien
 * group[=].element[=].target[=].equivalence = #relatedto
-* group[=].element[=].target[=].comment = "mit sectionSchwangerschaft und sectionTetanusschutz"
+* group[=].element[=].target[=].comment = "mit sectionKlinischeBasisinformationen"
 * group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.KlinischeBasisdatenPatient.Allergien.AbgeleiteteInformationenZurWeitergabe
 * group[=].element[=].display = "Abgeleitete Informationen zur Weitergabe (29219)"
 * group[=].element[=].target[+].code = #Composition.section:sectionAllergien
@@ -717,4 +717,74 @@ Noch ohne Zielprofil und deshalb hier nicht aufgeführt: Direkter Arztkontakt (2
 * group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Dokumentationsinformationen.Datenbereitstellung.VersionDesEdis
 * group[=].element[=].display = "Version des EDIS (21740)"
 * group[=].element[=].target[+].code = #Device.version.value
+* group[=].element[=].target[=].equivalence = #equivalent
+
+* group[+].source = "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion"
+* group[=].target = "http://aktin.org/fhir/StructureDefinition/aktin-pr-direkter-arztkontakt"
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Ersteinschatzung.DirekterArztkontakt
+* group[=].element[=].display = "Direkter Arztkontakt (21559)"
+* group[=].element[=].target[+].code = #Observation.value[x]
+* group[=].element[=].target[=].equivalence = #equivalent
+
+* group[+].source = "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion"
+* group[=].target = "http://aktin.org/fhir/StructureDefinition/aktin-pr-wildcard-diagnostik"
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik
+* group[=].element[=].display = "Wildcard: Diagnostik (29601)"
+* group[=].element[=].target[+].code = #Observation
+* group[=].element[=].target[=].equivalence = #relatedto
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik.KlinischRelevanteZeitangaben
+* group[=].element[=].display = "Klinisch relevante Zeitangaben (29608)"
+* group[=].element[=].target[+].code = #Observation.effective[x]
+* group[=].element[=].target[=].equivalence = #relatedto
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik.KlinischRelevanteZeitangaben.Zeitpunkt
+* group[=].element[=].display = "Zeitpunkt (29603)"
+* group[=].element[=].target[+].code = #Observation.effective[x]
+* group[=].element[=].target[=].equivalence = #equivalent
+* group[=].element[=].target[=].comment = "effectiveDateTime"
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik.KlinischRelevanteZeitangaben.Zeitraum
+* group[=].element[=].display = "Zeitraum (29609)"
+* group[=].element[=].target[+].code = #Observation.effective[x]
+* group[=].element[=].target[=].equivalence = #equivalent
+* group[=].element[=].target[=].comment = "effectivePeriod"
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik.Code
+* group[=].element[=].display = "Code (29604)"
+* group[=].element[=].target[+].code = #Observation.code
+* group[=].element[=].target[=].equivalence = #equivalent
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik.Wert
+* group[=].element[=].display = "Wert (29605)"
+* group[=].element[=].target[+].code = #Observation.value[x]
+* group[=].element[=].target[=].equivalence = #equivalent
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Diagnostik.WildcardDiagnostik.DefinitorischerLink
+* group[=].element[=].display = "Definitorischer Link (29606)"
+* group[=].element[=].target[+].code = #Observation.extension
+* group[=].element[=].target[=].equivalence = #equivalent
+* group[=].element[=].target[=].comment = "Extension workflow-instantiatesUri"
+
+* group[+].source = "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion"
+* group[=].target = "http://aktin.org/fhir/StructureDefinition/aktin-pr-wildcard-therapie"
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.WildcardTherapie
+* group[=].element[=].display = "Wildcard: Therapie (29610)"
+* group[=].element[=].target[+].code = #Procedure
+* group[=].element[=].target[=].equivalence = #relatedto
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.WildcardTherapie.KlinischRelevanteZeitangaben
+* group[=].element[=].display = "Klinisch relevante Zeitangaben (29613)"
+* group[=].element[=].target[+].code = #Procedure.performed[x]
+* group[=].element[=].target[=].equivalence = #relatedto
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.WildcardTherapie.KlinischRelevanteZeitangaben.Zeitpunkt
+* group[=].element[=].display = "Zeitpunkt (29614)"
+* group[=].element[=].target[+].code = #Procedure.performed[x]
+* group[=].element[=].target[=].equivalence = #equivalent
+* group[=].element[=].target[=].comment = "performedDateTime"
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.WildcardTherapie.KlinischRelevanteZeitangaben.Zeitraum
+* group[=].element[=].display = "Zeitraum (29615)"
+* group[=].element[=].target[+].code = #Procedure.performed[x]
+* group[=].element[=].target[=].equivalence = #equivalent
+* group[=].element[=].target[=].comment = "performedPeriod"
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.WildcardTherapie.Code
+* group[=].element[=].display = "Code (29612)"
+* group[=].element[=].target[+].code = #Procedure.code
+* group[=].element[=].target[=].equivalence = #equivalent
+* group[=].element[+].code = #aktin-lm-notaufnahmeregister-transitionsversion.Masnahmen.WildcardTherapie.DefinitorischerLink
+* group[=].element[=].display = "Definitorischer Link (29611)"
+* group[=].element[=].target[+].code = #Procedure.instantiatesUri
 * group[=].element[=].target[=].equivalence = #equivalent

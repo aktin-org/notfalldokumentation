@@ -124,7 +124,7 @@ Ressource die Composition ist.
   * insert SectionEntrySliceCommonRules(Ersteinschatzung, Ersteinschatzung)
   * insert SectionEntrySliceDefRules (
       Ersteinschatzung,
-      1..1,
+      0..1,
       Ersteinschätzung,
       Ersteinschätzung,
       AKTIN_PR_ergebnis_der_ersteinschatzung)
@@ -140,6 +140,12 @@ Ressource die Composition ist.
       ESI Triage,
       ESI Triage,
       AKTIN_PR_esitriage)
+  * insert SectionEntrySliceDefRules (
+      DirekterArztkontakt,
+      0..1,
+      Direkter Arztkontakt,
+      Direkter Arztkontakt,
+      AKTIN_PR_direkter_arztkontakt)
 
 // Notfallanamnese (10030)
 * section contains sectionNotfallanamnese ..1
@@ -154,14 +160,8 @@ Ressource die Composition ist.
       "Notfallanamnese",
       http://loinc.org#10164-2 "History of Present illness Narrative"
     )
-  * text ^short = "Notfallanamnese des Patienten (Datenelement 40) und Beschwerden bei Vorstellung als Freitext (Datenelement 36)"
+  * text ^short = "Notfallanamnese des Patienten (Datenelement 40)"
   * insert SectionEntrySliceCommonRules(Notfallanamnese, Notfallanamnese)
-  * insert SectionEntrySliceDefRules (
-      Cedis,
-      0..1,
-      Cedis,
-      Cedis,
-      AKTIN_PR_beschwerden_bei_vorstellung_cedis)
   * insert SectionEntrySliceDefRules (
       Unfallursache,
       0..1,
@@ -186,6 +186,28 @@ Ressource die Composition ist.
       Substanzeinfluss,
       Substanzeinfluss,
       AKTIN_PR_verdacht_auf_alkohol_drogen_medikamenteneinfluss)
+
+// Beschwerden bei Vorstellung (10034), eigener Abschnitt wie im CDA-Leitfaden
+* section contains sectionBeschwerden ..1
+* section[sectionBeschwerden]
+  * ^short = "Beschwerden bei Vorstellung"
+  * ^definition = """
+    Beschwerden bei Vorstellung
+  """
+  * insert SectionCommonRules ( 
+      Beschwerden bei Vorstellung Section, 
+      Beschwerden bei Vorstellung,
+      "Beschwerden bei Vorstellung",
+      http://loinc.org#46239-0 "Chief complaint+Reason for visit Narrative"
+    )
+  * text ^short = "Beschwerden bei Vorstellung als Freitext (Datenelement 36)"
+  * insert SectionEntrySliceCommonRules(Beschwerden, Beschwerden)
+  * insert SectionEntrySliceDefRules (
+      Cedis,
+      0..1,
+      Cedis,
+      Cedis,
+      AKTIN_PR_beschwerden_bei_vorstellung_cedis)
 
 // Klinische Basisdaten Patient (10016): Allergien (10009)
 * section contains sectionAllergien ..1
@@ -220,37 +242,33 @@ Ressource die Composition ist.
       Kontrastmittelallergie,
       AKTIN_PR_kontrastmittelallergie)
 
-// Klinische Basisdaten Patient (10016): Schwangerschaft (5)
-* section contains sectionSchwangerschaft ..1
-* section[sectionSchwangerschaft]
-  * ^short = "Schwangerschaft"
+// Klinische Basisdaten Patient (10016): Schwangerschaft (5) und Tetanusschutz (6)
+// Ein Abschnitt wie im CDA-Leitfaden („Klinische Basisinformationen“, gleicher Code)
+* section contains sectionKlinischeBasisinformationen ..1
+* section[sectionKlinischeBasisinformationen]
+  * ^short = "Klinische Basisinformationen"
   * ^definition = """
-    Schwangerschaftsstatus
+    Klinische Basisinformationen: Schwangerschaftsstatus und Tetanusschutz
   """
   * insert SectionCommonRules ( 
-      Schwangerschaft Section, 
+      Klinische Basisinformationen Section, 
+      Klinische Basisinformationen,
+      "Klinische Basisinformationen",
+      http://loinc.org#55752-0 "Clinical information"
+    )
+  * insert SectionEntrySliceCommonRules(Klinische Basisinformationen, Klinische Basisinformationen)
+  * insert SectionEntrySliceDefRules (
+      Schwangerschaft,
+      0..1,
       Schwangerschaftsstatus,
-      "Schwangerschaft",
-      http://loinc.org#10162-6 "History of pregnancies Narrative"
-    )
-  * entry 0..1
-  * entry only Reference(AKTIN_PR_schwangerschaftsstatus)
-
-// Klinische Basisdaten Patient (10016): Tetanusschutz (6)
-* section contains sectionTetanusschutz ..1
-* section[sectionTetanusschutz]
-  * ^short = "Tetanusschutz"
-  * ^definition = """
-    Tetanusschutz
-  """
-  * insert SectionCommonRules ( 
-      Tetanusschutz Section, 
+      Schwangerschaftsstatus,
+      AKTIN_PR_schwangerschaftsstatus)
+  * insert SectionEntrySliceDefRules (
       Tetanusschutz,
-      "Tetanusschutz",
-      http://loinc.org#11369-6 "History of Immunization Narrative"
-    )
-  * entry 0..1
-  * entry only Reference(AKTIN_PR_tetanusschutz)
+      0..1,
+      Tetanusschutz,
+      Tetanusschutz,
+      AKTIN_PR_tetanusschutz)
 
 // Vitalparameter (10006, wiederholbar je Zeitpunkt) und Scores (20207)
 * section contains sectionVitalparameter ..1
@@ -438,6 +456,18 @@ Ressource die Composition ist.
       CT- bzw. MR- bzw. DS-Angiographie,
       CT- bzw. MR- bzw. DS-Angiographie,
       AKTIN_PR_ct_bzw_mr_bzw_dsangiographie)
+  * insert SectionEntrySliceDefRules (
+      WildcardDiagnostik,
+      0..*,
+      Wildcard Diagnostik,
+      Wildcard Diagnostik,
+      AKTIN_PR_wildcard_diagnostik)
+  * insert SectionEntrySliceDefRules (
+      WildcardProzedur,
+      0..*,
+      Wildcard für durchgeführte diagnostische Prozeduren,
+      Wildcard für durchgeführte diagnostische Prozeduren ohne eigenes Profil,
+      AKTIN_PR_wildcard_therapie)
 
 // Maßnahmen (22159)
 * section contains sectionMassnahmen ..1
@@ -459,6 +489,12 @@ Ressource die Composition ist.
       Isolation,
       Isolation,
       AKTIN_PR_isolation)
+  * insert SectionEntrySliceDefRules (
+      WildcardTherapie,
+      0..*,
+      Wildcard Therapie,
+      Wildcard Therapie,
+      AKTIN_PR_wildcard_therapie)
 
 // Medikamentöse Therapie (20668)
 * section contains sectionPharmakotherapie ..1
@@ -508,20 +544,29 @@ Ressource die Composition ist.
   * text ^short = "Procedere (Datenelement 46)"
   * entry 0..0
 
-// Administrative Verlegungs-/Entlassungsinformationen (21607)
-* section contains sectionVerlegungEntlassung ..1
-* section[sectionVerlegungEntlassung]
-  * ^short = "Verlegungs-/Entlassungsinformationen"
+// Administrative Verlegungs-/Entlassungsinformationen (21607): kein eigener Abschnitt.
+// Typ Verlegung und Typ Entlassung stehen kodiert und als Text in Encounter.hospitalization.dischargeDisposition des Aufenthalts.
+
+// Verweise auf weitere Dokumentation, im CDA-Leitfaden der Abschnitt „Zusatzmodule“ (gleicher Code)
+* section contains sectionZusatzmodule ..1
+* section[sectionZusatzmodule]
+  * ^short = "Zusatzmodule"
   * ^definition = """
-    Verlegungs-/Entlassungsinformationen
+    Verweise auf weitere Dokumentation zur Episode
   """
   * insert SectionCommonRules ( 
-      Verlegungs-/Entlassungsinformationen Section, 
-      Verlegungs-/Entlassungsinformationen,
-      "Verlegungs-/Entlassungsinformationen",
-      http://loinc.org#67661-9 "EMS disposition Narrative NEMSIS"
+      Zusatzmodule Section, 
+      Verweise auf weitere Dokumentation zur Episode,
+      "Zusatzmodule",
+      http://loinc.org#11516-2 "Physician Episode of care medical records"
     )
-  * text ^short = "Typ Verlegung und Typ Entlassung stehen strukturiert in Encounter.hospitalization.dischargeDisposition des Aufenthalts"
+  * insert SectionEntrySliceCommonRules(Weitere Dokumentation, Weitere Dokumentation)
+  * insert SectionEntrySliceDefRules (
+      PraeklinischesProtokoll,
+      0..*,
+      Notfalleinsatzprotokoll des Rettungsdienstes,
+      Verweis auf das Notfalleinsatzprotokoll des Rettungsdienstes,
+      AKTIN_PR_dokumentverweis_praeklinik)
 
 // Dokumentationsinformationen (21743)
 * section contains sectionAddendumDokument ..1
