@@ -68,9 +68,8 @@ Ein Beispiel: Im Einsatz werden Fentanyl, Midazolam und Adrenalin gegeben, dokum
 
 | | |
 | :--- | :--- |
-| Fentanyl i.v. | 0,1 mg |
-| Midazolam i.v. | 5 mg |
-| Adrenalin i.v. |   |
+| „Medikamente“ (5200), wiederholbar | 1. Fentanyl i.v. · 2. Midazolam i.v. · 3. Adrenalin i.v. |
+| „Dosis“ (5202), wiederholbar | 1. 0,1 mg · 2. 5 mg |
 
 Aus den Daten selbst ist nicht zu erkennen, zu welchem der drei Medikamente die beiden Dosen gehören. Fehlt eine Dosis, rücken die folgenden auf. Sortiert ein System eine der beiden Listen, filtert es Einträge oder überträgt es die Felder getrennt, dann steht eine Dosis beim falschen Medikament, ohne dass ein Empfänger das bemerken kann. Die weiterbehandelnde Einrichtung kann so eine falsche Dosis für ein Medikament übernehmen. Das ist ein Medikationsfehler, der in der Datenstruktur angelegt ist. Für eine Auswertung im Register mag diese Form genügen. Für die Übergabe an die weiterbehandelnde Einrichtung ist sie ungeeignet.
 
@@ -91,6 +90,16 @@ Aus den Daten selbst ist nicht zu erkennen, zu welchem der drei Medikamente die 
 | Einzelne Medikamentengabe | 5281 | 1..* | Medikamente (5200) 1..1, Dosis (5202) 0..1 |
 | Einzelne Infusionsgabe | 5282 | 1..* | Infusionen (5201) 1..1, Infusionsmenge (5203) 0..1 |
 | Einzelner Gefäßzugang | 5283 | 0..* | Art, Ort, Seite, Größe, Anzahl und die drei Freitextfelder (5175 bis 5182), je 0..1 |
+
+Das Beispiel von oben sieht mit Gruppen so aus, wenn die beiden Dosen zu Fentanyl und Midazolam gehören:
+
+| | | |
+| :--- | :--- | :--- |
+| 1 | Fentanyl i.v. | 0,1 mg |
+| 2 | Midazolam i.v. | 5 mg |
+| 3 | Adrenalin i.v. | nicht dokumentiert |
+
+Jede Zeile ist eine Gruppe. Die fehlende Dosis steht jetzt erkennbar bei Adrenalin, und jede Gruppe bleibt beim Sortieren oder Filtern als Ganzes erhalten.
 
 Die Felder selbst bleiben unverändert: Nummern, Feldnamen, Wertelisten und Beschreibungen entsprechen der Spezifikation. Geändert ist allein die Struktur. Die Korrektur stellt damit im Modell her, was fachlich gemeint ist. Die Gruppen stehen in den Transaktionen [Erfassung Notfalleinsatzprotokoll](scenarios.md#notfalleinsatz) und [MIND-Export](scenarios.md#mind-export), im Questionnaire und in den logischen Modellen. Der MIND-Export als XML kann die flachen Felder weiter liefern, indem er die Gruppen in ihrer Reihenfolge auflöst. Der umgekehrte Weg ist nicht verlässlich möglich.
 

@@ -294,22 +294,18 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <table class="grid">
   <thead>
     <tr>
-      <th>Feld „Medikamente“</th>
-      <th>Feld „Dosis“</th>
+      <th>Feld der Spezifikation</th>
+      <th>Werte in der dokumentierten Reihenfolge</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Fentanyl i.v.</td>
-      <td>0,1 mg</td>
+      <td>„Medikamente“ (5200), wiederholbar</td>
+      <td>1. Fentanyl i.v. · 2. Midazolam i.v. · 3. Adrenalin i.v.</td>
     </tr>
     <tr>
-      <td>Midazolam i.v.</td>
-      <td>5 mg</td>
-    </tr>
-    <tr>
-      <td>Adrenalin i.v.</td>
-      <td>&nbsp;</td>
+      <td>„Dosis“ (5202), wiederholbar</td>
+      <td>1. 0,1 mg · 2. 5 mg</td>
     </tr>
   </tbody>
 </table>
@@ -379,6 +375,37 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     </tr>
   </tbody>
 </table>
+
+<p>Das Beispiel von oben sieht mit Gruppen so aus, wenn die beiden Dosen zu Fentanyl und Midazolam gehören:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Gruppe „Einzelne Medikamentengabe“ (5281)</th>
+      <th>Medikamente (5200)</th>
+      <th>Dosis (5202)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Fentanyl i.v.</td>
+      <td>0,1 mg</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Midazolam i.v.</td>
+      <td>5 mg</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Adrenalin i.v.</td>
+      <td>nicht dokumentiert</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Jede Zeile ist eine Gruppe. Die fehlende Dosis steht jetzt erkennbar bei Adrenalin, und jede Gruppe bleibt beim Sortieren oder Filtern als Ganzes erhalten.</p>
 
 <p>Die Felder selbst bleiben unverändert: Nummern, Feldnamen, Wertelisten und Beschreibungen entsprechen der Spezifikation. Geändert ist allein die Struktur. Die Korrektur stellt damit im Modell her, was fachlich gemeint ist. Die Gruppen stehen in den Transaktionen <a href="scenarios.html#notfalleinsatz">Erfassung Notfalleinsatzprotokoll</a> und <a href="scenarios.html#mind-export">MIND-Export</a>, im Questionnaire und in den logischen Modellen. Der MIND-Export als XML kann die flachen Felder weiter liefern, indem er die Gruppen in ihrer Reihenfolge auflöst. Der umgekehrte Weg ist nicht verlässlich möglich.</p>
 
@@ -2280,13 +2307,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-13 13:50:00 +0000">
+  <span title="2026-12-13 16:27:00 +0000">
     2026-12-13
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l6678">​</a>
+            <div style="color: #333333"><a name="l6732">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>
