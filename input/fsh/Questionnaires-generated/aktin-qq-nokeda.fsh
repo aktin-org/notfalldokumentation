@@ -2,7 +2,7 @@ Alias: $FHIR-version = http://hl7.org/fhir/FHIR-version
 Alias: $loinc = http://loinc.org
 Alias: $sct = http://snomed.info/sct
 Alias: $questionnaire-item-control = http://hl7.org/fhir/questionnaire-item-control
-Alias: $aktin-cs-future-loincs = http://aktin.org/fhir/CodeSystem/aktin-cs-future-loincs
+Alias: $aktin-cs-beobachtungen = http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen
 Alias: $aktin-cs-snomed-postcoordinations = http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations
 
 Instance: aktin-qq-nokeda
@@ -299,7 +299,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21731"
-      * code[0] = $aktin-cs-future-loincs#FLN-11 "Hat sich der Patient ungeplant zum gleichen Vorstellungsgrund (Leitsymptom) innerhalb von 28 Tagen wieder vorgestellt?"
+      * code[0] = $aktin-cs-beobachtungen#FLN-11 "Hat sich der Patient ungeplant zum gleichen Vorstellungsgrund (Leitsymptom) innerhalb von 28 Tagen wieder vorgestellt?"
       * code[+] = $sct#390906007 "Follow-up encounter (procedure)"
       * text = "Ungeplante Vorstellung zum gleichen Vorstellungsgrund innerhalb von 28 Tagen"
       * type = #boolean
@@ -311,7 +311,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21733"
-      * code = $aktin-cs-future-loincs#FLN-12 "Zeitabstand seit letzter Vorstellung zum gleichen Vorstellungsgrund (Leitsymptom) in Stunden oder Tagen"
+      * code = $aktin-cs-beobachtungen#FLN-12 "Zeitabstand seit letzter Vorstellung zum gleichen Vorstellungsgrund (Leitsymptom) in Stunden oder Tagen"
       * text = "Zeit seit letzter Vorstellung zum gleichen Vorstellungsgrund"
       * type = #quantity
       * required = false
@@ -349,7 +349,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21559"
-    * code[0] = $aktin-cs-future-loincs#FLN-13 "Wurde keine Ersteinschätzung durchgeführt, da ein direkter Arztkontakt erfolgt ist?"
+    * code[0] = $aktin-cs-beobachtungen#FLN-13 "Wurde keine Ersteinschätzung durchgeführt, da ein direkter Arztkontakt erfolgt ist?"
     * code[+] = $sct#305660003 "Seen by physician (finding)"
     * text = "Direkter Arztkontakt"
     * type = #boolean
@@ -1025,7 +1025,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.22056"
-      * code = $aktin-cs-future-loincs#FLN-122 "Wurde und wenn wann wurde ein CT-/MR-/DS-Angiographie im Vergleich zur nativen Bildgebung durchgeführt?"
+      * code = $aktin-cs-beobachtungen#FLN-122 "Wurde und wenn wann wurde ein CT-/MR-/DS-Angiographie im Vergleich zur nativen Bildgebung durchgeführt?"
       * text = "CT- bzw. MR- bzw. DS-Angiographie"
       * type = #string
       * required = false
@@ -1329,7 +1329,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "2.16.840.1.113883.2.6.60.3.2.9.20237"
-    * code = $aktin-cs-future-loincs#FLN-124 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Der Zeitpunkt, zu dem die Entscheidung zur stationären Verlegung oder ambulanten Entlassung festgelegt wurden."
+    * code = $aktin-cs-beobachtungen#FLN-124 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Der Zeitpunkt, zu dem die Entscheidung zur stationären Verlegung oder ambulanten Entlassung festgelegt wurden."
     * text = "Zeitpunkt Entscheidung zur Verlegung / Entlassung"
     * type = #dateTime
     * required = false
@@ -1340,7 +1340,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "2.16.840.1.113883.2.6.60.3.2.9.20814"
-    * code = $aktin-cs-future-loincs#FLN-125 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt, zu dem die Behandlung in der Notaufnahme beendet ist und die Befundung/Therapie/deren Dokumentation abgeschlossen wurde."
+    * code = $aktin-cs-beobachtungen#FLN-125 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt, zu dem die Behandlung in der Notaufnahme beendet ist und die Befundung/Therapie/deren Dokumentation abgeschlossen wurde."
     * text = "Zeitpunkt Patient verlegungs- / entlassungsfähig"
     * type = #dateTime
     * required = false
@@ -1351,7 +1351,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "2.16.840.1.113883.2.6.60.3.2.9.882"
-    * code = $aktin-cs-future-loincs#FLN-126 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Wann wurde der Patient verlegt oder entlassen?"
+    * code = $aktin-cs-beobachtungen#FLN-126 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Wann wurde der Patient verlegt oder entlassen?"
     * text = "Zeitpunkt Patient verlegt / entlassen nach"
     * type = #dateTime
     * required = false
@@ -1400,7 +1400,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21760"
-      * code = $aktin-cs-future-loincs#FLN-123 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Kombination der Typ Verlegung und Typ Entlassung für NoKeda"
+      * code = $aktin-cs-beobachtungen#FLN-123 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Kombination der Typ Verlegung und Typ Entlassung für NoKeda"
       * text = "Kombination Typen Verlegung und Entlassung"
       * type = #choice
       * required = false
@@ -1446,7 +1446,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21753"
-      * code = $aktin-cs-future-loincs#FLN-127 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Volle Stunde, zu der die patientenbezogene Dokumentation begonnen wurde"
+      * code = $aktin-cs-beobachtungen#FLN-127 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Volle Stunde, zu der die patientenbezogene Dokumentation begonnen wurde"
       * text = "Stunde Beginn patientenbezogene Dokumentation"
       * type = #integer
       * required = false
@@ -1465,7 +1465,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21754"
-      * code = $aktin-cs-future-loincs#FLN-128 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Datum des Beginns der patientenbezogenen Dokumentation"
+      * code = $aktin-cs-beobachtungen#FLN-128 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Datum des Beginns der patientenbezogenen Dokumentation"
       * text = "Datum Beginn patientenbezogene Dokumentation"
       * type = #date
       * required = false
@@ -1497,7 +1497,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.29262"
-      * code = $aktin-cs-future-loincs#FLN-129 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Ankunft des Patienten in dem Notfallzentrum und administrativer Aufnahme"
+      * code = $aktin-cs-beobachtungen#FLN-129 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Ankunft des Patienten in dem Notfallzentrum und administrativer Aufnahme"
       * text = "Zeit zwischen Ankunft und Aufnahme"
       * type = #quantity
       * required = false
@@ -1519,7 +1519,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21756"
-      * code = $aktin-cs-future-loincs#FLN-130 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und erster Ersteinschätzung"
+      * code = $aktin-cs-beobachtungen#FLN-130 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und erster Ersteinschätzung"
       * text = "Zeit zwischen Aufnahme und erster Ersteinschätzung"
       * type = #quantity
       * required = false
@@ -1541,7 +1541,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21757"
-      * code = $aktin-cs-future-loincs#FLN-131 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und erstem Arztkontakt"
+      * code = $aktin-cs-beobachtungen#FLN-131 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und erstem Arztkontakt"
       * text = "Zeit zwischen Aufnahme und erstem Arztkontakt"
       * type = #quantity
       * required = false
@@ -1560,7 +1560,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21758"
-      * code = $aktin-cs-future-loincs#FLN-132 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten"
+      * code = $aktin-cs-beobachtungen#FLN-132 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten"
       * text = "Zeit zwischen Aufnahme und Verlegungs-/Entlassungsfähigkeit des Patienten"
       * type = #quantity
       * required = false
@@ -1579,7 +1579,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21759"
-      * code = $aktin-cs-future-loincs#FLN-133 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und Verlassen des Patienten"
+      * code = $aktin-cs-beobachtungen#FLN-133 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit zwischen Aufnahme und Verlassen des Patienten"
       * text = "Zeit zwischen Aufnahme und Verlassen des Patienten"
       * type = #quantity
       * required = false
@@ -1604,7 +1604,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21742"
-      * code = $aktin-cs-future-loincs#FLN-134 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit [in vollen Stunden] vom Beginn der Vorstellung bis zum Export-Zeitpunkt aus dem Primärsystem"
+      * code = $aktin-cs-beobachtungen#FLN-134 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit [in vollen Stunden] vom Beginn der Vorstellung bis zum Export-Zeitpunkt aus dem Primärsystem"
       * text = "Zeit bis zum Export"
         * extension
           * url = "http://hl7.org/fhir/StructureDefinition/translation"
@@ -1647,7 +1647,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21738"
-      * code = $aktin-cs-future-loincs#FLN-135 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Name der lokal verwendeten Software zur primären Datenerfassung (EDIS, emergency department information system"
+      * code = $aktin-cs-beobachtungen#FLN-135 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Name der lokal verwendeten Software zur primären Datenerfassung (EDIS, emergency department information system"
       * text = "Name des EDIS"
         * extension
           * url = "http://hl7.org/fhir/StructureDefinition/translation"
@@ -1681,7 +1681,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21740"
-      * code = $aktin-cs-future-loincs#FLN-136 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Versionsnummer und/oder Bezeichnung (nach Herstellerangaben) des EDIS (ggf. KIS)"
+      * code = $aktin-cs-beobachtungen#FLN-136 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Versionsnummer und/oder Bezeichnung (nach Herstellerangaben) des EDIS (ggf. KIS)"
       * text = "Version des EDIS"
         * extension
           * url = "http://hl7.org/fhir/StructureDefinition/translation"
@@ -1712,7 +1712,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21741"
-      * code = $aktin-cs-future-loincs#FLN-137 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt wann Datensatz aus dem EDIS an einen weiteren Datennutzer exportiert wurde"
+      * code = $aktin-cs-beobachtungen#FLN-137 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt wann Datensatz aus dem EDIS an einen weiteren Datennutzer exportiert wurde"
       * text = "Zeitpunkt Export aus EDIS"
       * type = #dateTime
       * required = false
