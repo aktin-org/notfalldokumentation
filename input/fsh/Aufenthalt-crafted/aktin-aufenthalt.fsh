@@ -41,6 +41,9 @@ Description: "Aufenthalt in der Notaufnahme."
 
 * subject only Reference(AKTIN_PR_patient)
 
+* episodeOfCare MS
+* episodeOfCare only Reference(AKTIN_PR_notfallepisode)
+* episodeOfCare ^short = "Notfallepisode, die den Aufenthalt mit dem Einsatz des Rettungsdienstes verbindet. Trägt die Einsatznummer."
 * serviceType 1.. MS
   * coding = $SCT#4525004 "Emergency department patient visit (procedure)"
 
@@ -67,6 +70,9 @@ Description: "Aufenthalt in der Notaufnahme."
   * admitSource = http://fhir.de/CodeSystem/dgkev/Aufnahmeanlass#N "Notfall"
   * dischargeDisposition from http://aktin.org/fhir/ValueSet/aktin-vs-referral-discharge
   * dischargeDisposition ^short = "Typ Verlegung (Datenelement 20021) oder Typ Entlassung (Datenelement 20022)"
+  * dischargeDisposition ^comment = "Die Episodenzusammenfassung hat für Verlegung und Entlassung keinen eigenen Abschnitt. Die Angabe steht nur hier, kodiert in coding und als Text in text."
+  * dischargeDisposition.text MS
+  * dischargeDisposition.text ^short = "Verlegung oder Entlassung als Text"
 
 * location MS
   * ^short = "Liste der Aufenthaltsorte, z. B. Schockraum (in der Transitionsversion nicht enthalten)"
