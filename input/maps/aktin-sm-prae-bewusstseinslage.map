@@ -1,0 +1,83 @@
+map "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bewusstseinslage" = "aktin-sm-prae-bewusstseinslage"
+
+// Bewusstseinslage aus dem Notfalleinsatzprotokoll: Erstbefund und Abschlussbefund als Observation
+
+uses "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse" alias QuestionnaireResponse as source
+uses "http://hl7.org/fhir/StructureDefinition/Bundle" alias Bundle as target
+uses "http://hl7.org/fhir/StructureDefinition/Observation" alias Observation as target
+
+// Entwurf, noch nicht mit einer Mapping-Engine ausgeführt.
+//
+// Quelle: QuestionnaireResponse zum Questionnaire
+//         http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll
+// Ziel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage
+//
+// Woher kommt was:
+//   WO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Feld 5075 (Bewusstsein1), Zeitpunkt 5095
+//                               Abschlussbefund: Gruppe 5206, Feld 5207 (Bewusstsein2), Zeitpunkt 5222
+//   Observation.code            Konstante des Moduls: SNOMED CT 6942003 Level of consciousness
+//   Observation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe
+//   Observation.value[x]        Antwort, übersetzt mit ConceptMap aktin-cm-prae-bewusstseinslage (SNOMED CT).
+//                               Der Code der Spezifikation bleibt als weiteres Coding erhalten.
+//   Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,
+//                               über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].
+//   Observation.effective[x]    Antwort auf das Zeitpunktfeld derselben Gruppe, falls vorhanden
+//   subject, encounter          vorläufig aus der QuestionnaireResponse. Mit dem Hauptskript kommen sie
+//                               aus den im selben Lauf erzeugten Ressourcen.
+
+group Bewusstseinslage(source qr : QuestionnaireResponse, target bundle : Bundle) {
+  qr -> bundle.type = 'collection' "bundleTyp";
+
+  // Erstbefund: Gruppe 5074, Feld 5075, Zeitpunkt 5095
+  qr.item as befunde where (linkId = '2.16.840.1.113883.2.6.60.9.2.5074') then {
+    befunde.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5075') then {
+      feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs then {
+        antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'erstbefund' "befundzeitpunkt";
+        befunde.item as zeitFeld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5095') then {
+          zeitFeld.answer as zeitAntwort then {
+            zeitAntwort.value as zeit -> obs.effective = zeit "zeitpunkt";
+          } "zeitAntwort";
+        } "zeitFeld";
+        antwort then Befund(qr, antwort, obs) "befundFuellen";
+      } "observation";
+    } "feld";
+  } "erstbefund";
+
+  // Abschlussbefund bei Übergabe: Gruppe 5206, Feld 5207, Zeitpunkt 5222
+  qr.item as befunde where (linkId = '2.16.840.1.113883.2.6.60.9.2.5206') then {
+    befunde.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5207') then {
+      feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs then {
+        antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'abschlussbefund' "befundzeitpunkt";
+        befunde.item as zeitFeld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5222') then {
+          zeitFeld.answer as zeitAntwort then {
+            zeitAntwort.value as zeit -> obs.effective = zeit "zeitpunkt";
+          } "zeitAntwort";
+        } "zeitFeld";
+        antwort then Befund(qr, antwort, obs) "befundFuellen";
+      } "observation";
+    } "feld";
+  } "abschlussbefund";
+}
+
+group Befund(source qr : QuestionnaireResponse, source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage' "profil";
+  antwort -> obs.status = 'final' "status";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'exam' "art";
+
+  // Der Code der Beobachtung ist eine Konstante des Moduls. Das Profil legt denselben Code fest.
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '6942003', c.display = 'Level of consciousness', code.text = 'Bewusstseinslage' "code";
+
+  qr.subject as patient -> obs.subject = patient "patient";
+  qr.encounter as einsatz -> obs.encounter = einsatz "einsatz";
+
+  // Regulärer Wert: SNOMED CT aus der ConceptMap, der Code der Spezifikation bleibt daneben stehen
+  antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
+    wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage', 'Coding') "snomed";
+    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+  } "wert";
+
+  // Sonderwert: kein Wert, stattdessen dataAbsentReason aus der zweiten Gruppe der ConceptMap
+  antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
+    wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage', 'Coding') "grund";
+  } "sonderwert";
+}
