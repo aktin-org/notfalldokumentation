@@ -553,7 +553,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="klinisch-relevante-elemente-und-prioritäten">Klinisch relevante Elemente und Prioritäten</h4>
 
-<p>Von den 262 Elementen der Transaktion <a href="scenarios.html#notfalleinsatz">Erfassung Notfalleinsatzprotokoll</a> sind 200 als klinisch relevant gekennzeichnet. Sie tragen Angaben, die für die weitere Behandlung von Bedeutung sind und in die Akte gehören. Dazu zählen auch die Angaben zur Person und zum Kostenträger sowie die Zeitpunkte der Reanimation. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs.</p>
+<p>Von den 262 Elementen der Transaktion <a href="scenarios.html#notfalleinsatz">Erfassung Notfalleinsatzprotokoll</a> sind 201 als klinisch relevant gekennzeichnet. Sie tragen Angaben, die für die weitere Behandlung von Bedeutung sind und in die Akte gehören. Dazu zählen auch die Angaben zur Person und zum Kostenträger sowie die Zeitpunkte der Reanimation. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs.</p>
 
 <p>Die Umsetzung erfolgt in fünf Stufen. In ART-DECOR führt jedes klinisch relevante Element die Eigenschaft <code class="language-plaintext highlighter-rouge">clinical</code> mit der Stufe als Wert, zum Beispiel <code class="language-plaintext highlighter-rouge">priority-1</code>.</p>
 
@@ -568,8 +568,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <tbody>
     <tr>
       <td>1</td>
-      <td>Kern der Übergabe: Person, Symptombeginn, erste Messwerte und Befunde, Vitalparameter bei Übergabe, Verdachtsdiagnose, Medikation</td>
-      <td>63</td>
+      <td>Kern der Übergabe: Person, Symptombeginn, erste Messwerte und Befunde, Vitalparameter bei Übergabe, Verdachtsdiagnose, Medikation, dazu der Standort des Rettungsmittels als Autor des Dokuments</td>
+      <td>64</td>
     </tr>
     <tr>
       <td>2</td>
@@ -594,7 +594,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </tbody>
 </table>
 
-<p>Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressource, das Zielprofil in der AKTIN Akte, die Priorität und Bemerkungen zur Umsetzung. „neu“ bedeutet, dass ein Zielprofil noch zu erstellen ist. Die Zuordnung ist ein Planungsstand und wird mit der Umsetzung fortgeschrieben.</p>
+<p>Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressource, das Zielprofil in der AKTIN Akte, die Priorität und Bemerkungen zur Umsetzung. „neu“ bedeutet, dass ein Zielprofil noch zu erstellen ist. Die Zuordnung ist ein Planungsstand und wird mit der Umsetzung fortgeschrieben.</p>
 
 <table class="grid">
   <thead>
@@ -608,6 +608,22 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>&nbsp;</td>
+      <td><strong>Strukturdaten</strong></td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>5004</td>
+      <td>Projekt-ID<br/><code class="language-plaintext highlighter-rouge">ProjektID</code></td>
+      <td>Organization</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-standort.html">aktin-pr-prae-standort</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br/>Standort des dokumentierenden Rettungsmittels, zum Beispiel die Rettungswache. Autor der präklinischen Episodenzusammenfassung. Kein klinischer Inhalt, in die Priorität 1 vorgezogen, weil ein FHIR-Dokument einen Autor verlangt.</td>
+    </tr>
     <tr>
       <td>&nbsp;</td>
       <td><strong>Rettungstechnische Daten</strong></td>
@@ -2333,7 +2349,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="profile-der-priorität-1">Profile der Priorität 1</h4>
 
-<p>Für die 63 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.</p>
+<p>Für die 64 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.</p>
 
 <ul>
   <li><strong>Wiederverwendete Profile.</strong> Blutdruck, Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Schmerzstärke, Glasgow Coma Scale, Pupillenweite, Pupillenreaktion und die Angaben zur Person verwenden unverändert die Profile des Szenarios Notaufnahme.</li>
@@ -2390,7 +2406,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>Ein <a href="Bundle-aktin-beispiel-prae-storyboard2.html">Beispiel zum Storyboard 2</a> zeigt das Dokument mit angenommenen Werten, die zugehörige <a href="QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html">QuestionnaireResponse</a> die Erfassung, aus der es entstehen soll.</p>
 
-<p>Zwei Punkte sind offen. Der Datensatz nennt keine Organisation des Rettungsdienstes, deshalb fehlt ein Profil für den Autor des Dokuments. Ob die Vorbehandlung einen eigenen Abschnitt bekommt, hängt davon ab, was „vorbehandelt mit“ fachlich umfasst.</p>
+<p>Autor des Dokuments ist die dokumentierende Person oder der <a href="StructureDefinition-aktin-pr-prae-standort.html">Standort des Rettungsmittels</a>. Den Standort bezeichnet die Projekt-ID, ein Pflichtfeld des Protokolls. Eine Organisation des Rettungsdienstes oder ihren Träger nennt der Datensatz nicht.</p>
+
+<p>Ein Punkt ist offen. Ob die Vorbehandlung einen eigenen Abschnitt bekommt, hängt davon ab, was „vorbehandelt mit“ fachlich umfasst.</p>
 
 <h4 id="conceptmaps-zur-medikation">ConceptMaps zur Medikation</h4>
 
@@ -2462,13 +2480,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-13 19:54:00 +0000">
+  <span title="2026-12-13 20:05:00 +0000">
     2026-12-13
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l7202">​</a>
+            <div style="color: #333333"><a name="l7257">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>

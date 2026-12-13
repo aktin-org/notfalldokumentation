@@ -5495,6 +5495,22 @@
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:resource"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-aktin-pr-prae-standort.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/aktin-pr-prae-standort"
+      },
+      "name" : "Standort des Rettungsmittels (Präklinik)",
+      "description" : "Standort, dem das dokumentierende Rettungsmittel zugeordnet ist, zum Beispiel eine Rettungswache oder ein Notarztstandort. Der Standort ist Autor der präklinischen Episodenzusammenfassung, wenn keine dokumentierende Person genannt ist.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "ValueSet"
       },
       {

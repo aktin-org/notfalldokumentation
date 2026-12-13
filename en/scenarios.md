@@ -3661,7 +3661,7 @@ Die Transaktion **Erfassung Notfalleinsatzprotokoll** (2.16.840.1.113883.2.6.60.
 * Akteure: Notärztin oder Notarzt, Rettungsfachpersonal
 * Kardinalitäten: Pflichtfelder laut Spezifikation haben die Mindestkardinalität 1, Mehrfachfelder die Höchstkardinalität *. Daraus ergeben sich 77 erforderliche und 185 optionale Elemente, 51 Elemente sind wiederholbar. Zwölf Mehrfachfelder der Spezifikation stehen in den drei wiederholbaren Untergruppen und kommen dort je Gruppe höchstens einmal vor.
 * Bedingte Pflichtfelder: Bei 28 Elementen hängt die Pflicht laut Spezifikation von anderen Angaben ab, zum Beispiel vom Protokolltyp oder von der Einsatzart. Diese Elemente sind in der Transaktion optional, die Bedingung steht im Kommentar des Elements.
-* Klinisch relevante Elemente: 200 der 262 Elemente sind in der Lesesicht als „klinisch“ markiert und tragen eine Priorität von 1 bis 5. Sie enthalten Angaben, die für die weitere Behandlung relevant sind, zum Beispiel Befunde, Diagnosen, Maßnahmen und Medikation. Diese Elemente werden schrittweise aus der QuestionnaireResponse in FHIR-Ressourcen der AKTIN Akte „Notfalldokumentation“ überführt. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs. In ART-DECOR führen die markierten Elemente die Eigenschaft `clinical` mit der Priorität als Wert, zum Beispiel `priority-1`. Kriterien, Zielressourcen und Planung stehen auf der Seite [Präklinische Notfalldokumentation](prehospital.md).
+* Klinisch relevante Elemente: 201 der 262 Elemente sind in der Lesesicht als „klinisch“ markiert und tragen eine Priorität von 1 bis 5. Sie enthalten Angaben, die für die weitere Behandlung relevant sind, zum Beispiel Befunde, Diagnosen, Maßnahmen und Medikation. Diese Elemente werden schrittweise aus der QuestionnaireResponse in FHIR-Ressourcen der AKTIN Akte „Notfalldokumentation“ überführt. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs. In ART-DECOR führen die markierten Elemente die Eigenschaft `clinical` mit der Priorität als Wert, zum Beispiel `priority-1`. Kriterien, Zielressourcen und Planung stehen auf der Seite [Präklinische Notfalldokumentation](prehospital.md).
 * Logisches Modell: [Erfassung Notfalleinsatzprotokoll 7.1](StructureDefinition-aktin-lm-erfassung-notfalleinsatzprotokoll.md)
 * Darstellung in FHIR: Questionnaire [Erfassung Notfalleinsatzprotokoll](Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.md), abgeleitet aus dieser Transaktion
 
@@ -3676,7 +3676,7 @@ Erfassung Notfalleinsatzprotokoll
 
 Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das Einsatzteam. Pflichtfelder laut Spezifikation haben die Mindestkardinalität 1, Mehrfachfelder die Höchstkardinalität *.
 
-Informative Lesesicht, erzeugt aus dem ART-DECOR-Projekt. Maßgeblich ist die Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Kardinalität und Konformanz gelten für diese Transaktion. 200 der 262 Elemente sind als klinisch markiert: Sie sind für die weitere Behandlung relevant und Kandidaten für die Extraktion in FHIR-Ressourcen der AKTIN Akte „Notfalldokumentation“. Die Priorität 1 bis 5 gibt die Reihenfolge der Umsetzung an.
+Informative Lesesicht, erzeugt aus dem ART-DECOR-Projekt. Maßgeblich ist die Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Kardinalität und Konformanz gelten für diese Transaktion. 201 der 262 Elemente sind als klinisch markiert: Sie sind für die weitere Behandlung relevant und Kandidaten für die Extraktion in FHIR-Ressourcen der AKTIN Akte „Notfalldokumentation“. Die Priorität 1 bis 5 gibt die Reihenfolge der Umsetzung an.
 
 Datenelemente
 
@@ -3826,7 +3826,7 @@ Terminologie-Assoziationen
 * 
 
 Projekt-ID
-1..1 RerforderlicheinmalIdentifikator5004
+1..1 Rerforderlicheinmalklinisch · Priorität 1Identifikator5004
 
 ProjektID
 

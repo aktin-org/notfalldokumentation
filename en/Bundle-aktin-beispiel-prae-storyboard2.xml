@@ -28,7 +28,7 @@ This oid is used as an identifier II.root to indicate the the extension is an ab
 
 Note that this OID is created to aid with interconversion between CDA and FHIR - FHIR uses urn:ietf:rfc:3986 as equivalent to this OID. URIs as identifiers appear more commonly in FHIR.
 
-This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</a>/urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407</p><p><b>status</b>: Final</p><p><b>type</b>: <span title="Codes:{http://loinc.org 67796-3}">EMS patient care report - version 3 Document NEMSIS</span></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>date</b>: 2024-01-16 19:18:00+0100</p><p><b>author</b>: Rettungsdienst Beispielstadt</p><p><b>title</b>: Präklinische Episodenzusammenfassung</p></div>
+This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</a>/urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407</p><p><b>status</b>: Final</p><p><b>type</b>: <span title="Codes:{http://loinc.org 67796-3}">EMS patient care report - version 3 Document NEMSIS</span></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>date</b>: 2024-01-16 19:18:00+0100</p><p><b>author</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-bec29895-8bed-57b9-af9a-cf0f839ac877">Rettungswache 3 Beispielstadt</a></p><p><b>title</b>: Präklinische Episodenzusammenfassung</p></div>
         </text>
         <identifier>
           <system value="urn:ietf:rfc:3986"/>
@@ -39,6 +39,7 @@ This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</
           <coding>
             <system value="http://loinc.org"/>
             <code value="67796-3"/>
+            <display value="EMS patient care report - version 3 Document NEMSIS"/>
           </coding>
         </type>
         <subject>
@@ -49,7 +50,8 @@ This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</
         </encounter>
         <date value="2024-01-16T19:18:00+01:00"/>
         <author>
-          <display value="Rettungsdienst Beispielstadt"/>
+          <reference value="urn:uuid:bec29895-8bed-57b9-af9a-cf0f839ac877"/>
+          <display value="Rettungswache 3 Beispielstadt"/>
         </author>
         <title value="Präklinische Episodenzusammenfassung"/>
         <section>
@@ -62,7 +64,7 @@ This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</
             </coding>
           </code>
           <text>
-            <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml">Erstbefund 18:49 Uhr: Atemfrequenz 24/min, SpO2 89 % bei Raumluft, Blutdruck 90/55 mmHg, Herzfrequenz 112/min, Temperatur 38,9 °C, Blutzucker 148 mg/dl, GCS 13, qSOFA 3. Abschlussbefund 19:16 Uhr: Atemfrequenz 22/min, SpO2 93 % unter Sauerstoff, Blutdruck 95/58 mmHg, Herzfrequenz 106/min, GCS 13. Alter 80 Jahre.</div>
+            <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml">Erstbefund 18:49 Uhr: Atemfrequenz 24/min, SpO2 89 % bei Raumluft, Blutdruck 90/55 mmHg, Herzfrequenz 112/min, Temperatur 38,9 °C, Blutzucker 148 mg/dl, GCS 12, qSOFA 3. Abschlussbefund 19:16 Uhr: Atemfrequenz 22/min, SpO2 93 % unter Sauerstoff, Blutdruck 95/58 mmHg, Herzfrequenz 106/min, GCS 12. Alter 80 Jahre.</div>
           </text>
           <entry>
             <reference value="urn:uuid:d7439293-a0fc-588b-baac-86d9c2c884c9"/>
@@ -119,6 +121,7 @@ This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</
             <coding>
               <system value="http://loinc.org"/>
               <code value="29545-1"/>
+              <display value="Physical findings note"/>
             </coding>
           </code>
           <text>
@@ -206,7 +209,7 @@ This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</
         </meta>
         <language value="en"/>
         <text>
-          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Encounter_PSB2Einsatz"> </a><p class="res-header-id"><b>Generated Narrative: Encounter PSB2Einsatz</b></p><a name="PSB2Einsatz"> </a><a name="hcPSB2Einsatz"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-einsatz.html">Notfalleinsatz (Präklinik)</a></p></div><p><b>identifier</b>: <code>https://leitstelle.example/sid/einsatznummer</code>/2024-0116-R-0457</p><p><b>status</b>: Finished</p><p><b>class</b>: <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-FLD">ActCode: FLD</a> (field)</p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>episodeOfCare</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-30450cb7-e40b-5cb4-bfa0-64bccd0fa7b5">EpisodeOfCare: identifier = Einsatznummer: 2024-0116-R-0457; status = active; period = 2024-01-16 18:38:00+0100 --&gt; (ongoing)</a></p><p><b>period</b>: 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</p></div>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Encounter_PSB2Einsatz"> </a><p class="res-header-id"><b>Generated Narrative: Encounter PSB2Einsatz</b></p><a name="PSB2Einsatz"> </a><a name="hcPSB2Einsatz"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-einsatz.html">Notfalleinsatz (Präklinik)</a></p></div><p><b>identifier</b>: <code>https://leitstelle.example/sid/einsatznummer</code>/2024-0116-R-0457</p><p><b>status</b>: Finished</p><p><b>class</b>: <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-FLD">ActCode: FLD</a> (field)</p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>episodeOfCare</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-30450cb7-e40b-5cb4-bfa0-64bccd0fa7b5">EpisodeOfCare: identifier = Einsatznummer: 2024-0116-R-0457; status = active; period = 2024-01-16 18:38:00+0100 --&gt; (ongoing)</a></p><p><b>period</b>: 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</p><p><b>serviceProvider</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-bec29895-8bed-57b9-af9a-cf0f839ac877">Rettungswache 3 Beispielstadt (Projekt-ID: RW-0815-03)</a></p></div>
         </text>
         <identifier>
           <system value="https://leitstelle.example/sid/einsatznummer"/>
@@ -228,7 +231,37 @@ This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</
           <start value="2024-01-16T18:38:00+01:00"/>
           <end value="2024-01-16T19:16:00+01:00"/>
         </period>
+        <serviceProvider>
+          <reference value="urn:uuid:bec29895-8bed-57b9-af9a-cf0f839ac877"/>
+        </serviceProvider>
       </Encounter>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:bec29895-8bed-57b9-af9a-cf0f839ac877"/>
+    <resource>
+      <Organization>
+        <id value="PSB2Standort"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-standort"/>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Organization_PSB2Standort"> </a><p class="res-header-id"><b>Generated Narrative: Organization PSB2Standort</b></p><a name="PSB2Standort"> </a><a name="hcPSB2Standort"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-prae-standort.html">Standort des Rettungsmittels (Präklinik)</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Rettungswache 3 Beispielstadt (Projekt-ID: RW-0815-03)</p><hr/></div>
+        </text>
+        <identifier>
+          <type>
+            <coding>
+              <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type"/>
+              <code value="PROJEKT"/>
+              <display value="Projekt-ID"/>
+            </coding>
+          </type>
+          <system value="https://rettungsdienst.example/sid/projekt-id"/>
+          <value value="RW-0815-03"/>
+        </identifier>
+        <name value="Rettungswache 3 Beispielstadt"/>
+      </Organization>
     </resource>
   </entry>
   <entry>
@@ -329,7 +362,7 @@ This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</
         </meta>
         <language value="en"/>
         <text>
-          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2GCSErst"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2GCSErst</b></p><a name="PSB2GCSErst"> </a><a name="hcPSB2GCSErst"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html">Glasgow Coma Scale (GCS)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}">Survey</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9269-2}">Glasgow coma score total</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: 13 Punkte<span style="background: LightGoldenRodYellow"> (Details: UCUM  code1 = '1')</span></p><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9267-6}">Glasgow coma score eye opening</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6555-2}">Eye opening to verbal command</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9270-0}">Glasgow coma score verbal</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6560-2}">Confused</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9268-4}">Glasgow coma score motor</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6567-7}">Obeys commands</span></p></blockquote></div>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2GCSErst"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2GCSErst</b></p><a name="PSB2GCSErst"> </a><a name="hcPSB2GCSErst"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html">Glasgow Coma Scale (GCS)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}">Survey</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9269-2}">Glasgow coma score total</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: 12 Punkte<span style="background: LightGoldenRodYellow"> (Details: UCUM  code1 = '1')</span></p><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9267-6}">Glasgow coma score eye opening</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6555-2}">Eye opening to verbal command</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9270-0}">Glasgow coma score verbal</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6560-2}">Confused</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9268-4}">Glasgow coma score motor</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6566-9}">Localizing pain</span></p></blockquote></div>
         </text>
         <status value="final"/>
         <category>
@@ -358,7 +391,7 @@ This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</
         </encounter>
         <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
         <valueQuantity>
-          <value value="13"/>
+          <value value="12"/>
           <unit value="Punkte"/>
           <system value="http://unitsofmeasure.org"/>
           <code value="1"/>
@@ -403,8 +436,8 @@ This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</
           <valueCodeableConcept>
             <coding>
               <system value="http://loinc.org"/>
-              <code value="LA6567-7"/>
-              <display value="Obeys commands"/>
+              <code value="LA6566-9"/>
+              <display value="Localizing pain"/>
             </coding>
           </valueCodeableConcept>
         </component>
@@ -910,7 +943,7 @@ This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</
         </meta>
         <language value="en"/>
         <text>
-          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2GCSAbschluss"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2GCSAbschluss</b></p><a name="PSB2GCSAbschluss"> </a><a name="hcPSB2GCSAbschluss"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html">Glasgow Coma Scale (GCS)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}">Survey</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt abschlussbefund}">Abschlussbefund bei Übergabe</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9269-2}">Glasgow coma score total</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 19:16:00+0100</p><p><b>value</b>: 13 Punkte<span style="background: LightGoldenRodYellow"> (Details: UCUM  code1 = '1')</span></p><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9267-6}">Glasgow coma score eye opening</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6555-2}">Eye opening to verbal command</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9270-0}">Glasgow coma score verbal</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6560-2}">Confused</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9268-4}">Glasgow coma score motor</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6567-7}">Obeys commands</span></p></blockquote></div>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2GCSAbschluss"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2GCSAbschluss</b></p><a name="PSB2GCSAbschluss"> </a><a name="hcPSB2GCSAbschluss"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html">Glasgow Coma Scale (GCS)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}">Survey</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt abschlussbefund}">Abschlussbefund bei Übergabe</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9269-2}">Glasgow coma score total</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Anonymous Patient Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = https://leitstelle.example/sid/einsatznummer#2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 19:16:00+0100</p><p><b>value</b>: 12 Punkte<span style="background: LightGoldenRodYellow"> (Details: UCUM  code1 = '1')</span></p><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9267-6}">Glasgow coma score eye opening</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6555-2}">Eye opening to verbal command</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9270-0}">Glasgow coma score verbal</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6560-2}">Confused</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9268-4}">Glasgow coma score motor</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6566-9}">Localizing pain</span></p></blockquote></div>
         </text>
         <status value="final"/>
         <category>
@@ -939,7 +972,7 @@ This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</
         </encounter>
         <effectiveDateTime value="2024-01-16T19:16:00+01:00"/>
         <valueQuantity>
-          <value value="13"/>
+          <value value="12"/>
           <unit value="Punkte"/>
           <system value="http://unitsofmeasure.org"/>
           <code value="1"/>
@@ -984,8 +1017,8 @@ This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</
           <valueCodeableConcept>
             <coding>
               <system value="http://loinc.org"/>
-              <code value="LA6567-7"/>
-              <display value="Obeys commands"/>
+              <code value="LA6566-9"/>
+              <display value="Localizing pain"/>
             </coding>
           </valueCodeableConcept>
         </component>

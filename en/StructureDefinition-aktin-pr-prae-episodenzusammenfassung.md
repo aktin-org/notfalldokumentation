@@ -108,7 +108,8 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-epi
       "patternCodeableConcept" : {
         "coding" : [{
           "system" : "http://loinc.org",
-          "code" : "67796-3"
+          "code" : "67796-3",
+          "display" : "EMS patient care report - version 3 Document NEMSIS"
         }]
       }
     },
@@ -141,13 +142,13 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-epi
     {
       "id" : "Composition.author",
       "path" : "Composition.author",
-      "short" : "Dokumentierende Person (Datenelement 5036) oder Organisation des Rettungsdienstes",
-      "comment" : "Der Datensatz nennt keine Organisation des Rettungsdienstes. Vorgesehen ist eine Organization aus Projekt-ID (5004) und Heimatleitstelle (5005). Das Profil dafür steht aus.",
+      "short" : "Dokumentierende Person (Datenelement 5036) oder Standort des dokumentierenden Rettungsmittels (Projekt-ID, Datenelement 5004)",
+      "comment" : "Die Projekt-ID ist ein Pflichtfeld des Protokolls. Der Standort lässt sich deshalb immer als Autor angeben. Die dokumentierende Person ist optional.",
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://hl7.org/fhir/StructureDefinition/Practitioner",
         "http://hl7.org/fhir/StructureDefinition/PractitionerRole",
-        "http://hl7.org/fhir/StructureDefinition/Organization"]
+        "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-standort"]
       }],
       "mustSupport" : true
     },
@@ -278,7 +279,8 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-epi
       "patternCodeableConcept" : {
         "coding" : [{
           "system" : "http://loinc.org",
-          "code" : "29545-1"
+          "code" : "29545-1",
+          "display" : "Physical findings note"
         }]
       }
     },

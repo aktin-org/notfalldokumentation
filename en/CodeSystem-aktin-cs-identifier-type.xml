@@ -7,7 +7,7 @@
   </meta>
   <language value="en"/>
   <text>
-    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-identifier-type</b></p><a name="aktin-cs-identifier-type"> </a><a name="hcaktin-cs-identifier-type"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style="white-space:nowrap">EPI<a name="aktin-cs-identifier-type-EPI"> </a></td><td>Episodennummer</td><td>Kennzeichen einer Behandlungsepisode in der Notaufnahme (Datenelement 20093)</td></tr><tr><td style="white-space:nowrap">EINSATZ<a name="aktin-cs-identifier-type-EINSATZ"> </a></td><td>Einsatznummer</td><td>Einsatznummer des Rettungsdienstes, unter der die Leitstelle oder der Rettungsdienst einen Einsatz führt (Notfalleinsatzprotokoll, Datenelement 5007)</td></tr></table></div>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-identifier-type</b></p><a name="aktin-cs-identifier-type"> </a><a name="hcaktin-cs-identifier-type"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profile: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-sensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style="white-space:nowrap">EPI<a name="aktin-cs-identifier-type-EPI"> </a></td><td>Episodennummer</td><td>Kennzeichen einer Behandlungsepisode in der Notaufnahme (Datenelement 20093)</td></tr><tr><td style="white-space:nowrap">EINSATZ<a name="aktin-cs-identifier-type-EINSATZ"> </a></td><td>Einsatznummer</td><td>Einsatznummer des Rettungsdienstes, unter der die Leitstelle oder der Rettungsdienst einen Einsatz führt (Notfalleinsatzprotokoll, Datenelement 5007)</td></tr><tr><td style="white-space:nowrap">PROJEKT<a name="aktin-cs-identifier-type-PROJEKT"> </a></td><td>Projekt-ID</td><td>Kennung des Standorts, dem das dokumentierende Rettungsmittel zugeordnet ist, zum Beispiel einer Rettungswache (Notfalleinsatzprotokoll, Datenelement 5004)</td></tr></table></div>
   </text>
   <url value="http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type"/>
   <version value="2.0.0"/>
@@ -40,7 +40,7 @@
   </jurisdiction>
   <caseSensitive value="true"/>
   <content value="complete"/>
-  <count value="2"/>
+  <count value="3"/>
   <concept>
     <code value="EPI"/>
     <display value="Episodennummer"/>
@@ -50,5 +50,10 @@
     <code value="EINSATZ"/>
     <display value="Einsatznummer"/>
     <definition value="Einsatznummer des Rettungsdienstes, unter der die Leitstelle oder der Rettungsdienst einen Einsatz führt (Notfalleinsatzprotokoll, Datenelement 5007)"/>
+  </concept>
+  <concept>
+    <code value="PROJEKT"/>
+    <display value="Projekt-ID"/>
+    <definition value="Kennung des Standorts, dem das dokumentierende Rettungsmittel zugeordnet ist, zum Beispiel einer Rettungswache (Notfalleinsatzprotokoll, Datenelement 5004)"/>
   </concept>
 </CodeSystem>

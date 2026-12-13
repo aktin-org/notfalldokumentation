@@ -216,6 +216,23 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-bun
         "code" : "EpisodeOfCare",
         "profile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-notfallepisode"]
       }]
+    },
+    {
+      "id" : "Bundle.entry:standort",
+      "path" : "Bundle.entry",
+      "sliceName" : "standort",
+      "short" : "Standort des dokumentierenden Rettungsmittels",
+      "min" : 0,
+      "max" : "1",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Bundle.entry:standort.resource",
+      "path" : "Bundle.entry.resource",
+      "type" : [{
+        "code" : "Organization",
+        "profile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-standort"]
+      }]
     }]
   }
 }

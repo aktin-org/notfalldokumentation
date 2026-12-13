@@ -133,6 +133,16 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-ein
       "path" : "Encounter.period",
       "short" : "Einsatzzeitraum",
       "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.serviceProvider",
+      "path" : "Encounter.serviceProvider",
+      "short" : "Standort des dokumentierenden Rettungsmittels (Projekt-ID, Datenelement 5004)",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-standort"]
+      }],
+      "mustSupport" : true
     }]
   }
 }

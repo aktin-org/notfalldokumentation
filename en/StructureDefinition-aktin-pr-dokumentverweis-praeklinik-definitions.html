@@ -46,8 +46,8 @@
 	  <script src="assets/js/prism-fhirpath.js" type="text/javascript"></script>
 	  <script src="assets/js/prism-cql.js" type="text/javascript"></script>
     <script src="assets/js/mermaid-init.js" type="text/javascript"></script>
-    <style type="text/css">h2{--heading-prefix:"13.89"}
-    h3,h4,h5,h6{--heading-prefix:"13.89"}</style>
+    <style type="text/css">h2{--heading-prefix:"13.90"}
+    h3,h4,h5,h6{--heading-prefix:"13.90"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -312,13 +312,15 @@
   "coding" : [
     {
       "system" : "http://loinc.org",
-      "code" : <span title="EMS patient care report - version 3 Document NEMSIS">"67796-3"</span>
+      "code" : "67796-3",
+      "display" : "EMS patient care report - version 3 Document NEMSIS"
     }
   ]
 }</code></pre><pre class="xml"><code>&lt;type&gt;
   &lt;coding&gt;
     &lt;system value="http://loinc.org"/&gt;
     &lt;code value="67796-3"/&gt;
+    &lt;display value="EMS patient care report - version 3 Document NEMSIS"/&gt;
   &lt;/coding&gt;
 &lt;/type&gt;</code></pre></div></td></tr><tr><td style="white-space: nowrap">Invariants</td><td><span class="unchangedStyle"><b title="Formal Invariant Identifier">ele-1</b>: All FHIR elements must have a @value or children (hasValue() or (children().count() &gt; id.count()))</span></td></tr><tr><td style="white-space: nowrap">Mappings</td><td><table class="grid"><tr><td><a href="http://hl7.org/fhir/workflow-module.html">Workflow Pattern</a> (workflow)</td><td>Event.code</td></tr><tr><td><a href="http://hl7.org/fhir/fivews.html">FiveWs Pattern Mapping</a> (w5)</td><td>FiveWs.class</td></tr><tr><td><a href="http://hl7.org/fhir/composition.html">FHIR Composition</a> (fhircomposition)</td><td>Composition.type</td></tr><tr><td><a href="http://www.hl7.org/implement/standards/product_brief.cfm?product_id=185">HL7 v2 Mapping</a> (v2)</td><td>TXA-2</td></tr><tr><td><a href="http://www.hl7.org/implement/standards/product_brief.cfm?product_id=186">RIM Mapping</a> (rim)</td><td>./code</td></tr><tr><td><a href="http://wiki.ihe.net/index.php/Category:DocShare">XDS metadata equivalent</a> (xds)</td><td>DocumentEntry.type</td></tr><tr><td><a href="http://www.hl7.org/implement/standards/product_brief.cfm?product_id=7">CDA (R2)</a> (cda)</td><td>ClinicalDocument/code/@code <br/><br/>The typeCode should be mapped from the ClinicalDocument/code element to a set of document type codes configured in the affinity domain. One suggested coding system to use for typeCode is LOINC, in which case the mapping step can be omitted.</td></tr></table></td></tr>
 
@@ -388,13 +390,15 @@
   "coding" : [
     {
       "system" : "http://loinc.org",
-      "code" : <span title="EMS patient care report - version 3 Document NEMSIS">"67796-3"</span>
+      "code" : "67796-3",
+      "display" : "EMS patient care report - version 3 Document NEMSIS"
     }
   ]
 }</code></pre><pre class="xml"><code>&lt;type&gt;
   &lt;coding&gt;
     &lt;system value="http://loinc.org"/&gt;
     &lt;code value="67796-3"/&gt;
+    &lt;display value="EMS patient care report - version 3 Document NEMSIS"/&gt;
   &lt;/coding&gt;
 &lt;/type&gt;</code></pre></div></td></tr>
 
@@ -487,13 +491,15 @@
   "coding" : [
     {
       "system" : "http://loinc.org",
-      "code" : <span title="EMS patient care report - version 3 Document NEMSIS">"67796-3"</span>
+      "code" : "67796-3",
+      "display" : "EMS patient care report - version 3 Document NEMSIS"
     }
   ]
 }</code></pre><pre class="xml"><code>&lt;type&gt;
   &lt;coding&gt;
     &lt;system value="http://loinc.org"/&gt;
     &lt;code value="67796-3"/&gt;
+    &lt;display value="EMS patient care report - version 3 Document NEMSIS"/&gt;
   &lt;/coding&gt;
 &lt;/type&gt;</code></pre></div></td></tr><tr><td style="white-space: nowrap">Invariants</td><td><b title="Formal Invariant Identifier">ele-1</b>: All FHIR elements must have a @value or children (<code>hasValue() or (children().count() &gt; id.count())</code>)</td></tr><tr><td style="white-space: nowrap">Mappings</td><td><table class="grid"><tr><td><a href="http://hl7.org/fhir/workflow-module.html">Workflow Pattern</a> (workflow)</td><td>Event.code</td></tr><tr><td><a href="http://hl7.org/fhir/fivews.html">FiveWs Pattern Mapping</a> (w5)</td><td>FiveWs.class</td></tr><tr><td><a href="http://hl7.org/fhir/composition.html">FHIR Composition</a> (fhircomposition)</td><td>Composition.type</td></tr><tr><td><a href="http://www.hl7.org/implement/standards/product_brief.cfm?product_id=185">HL7 v2 Mapping</a> (v2)</td><td>TXA-2</td></tr><tr><td><a href="http://www.hl7.org/implement/standards/product_brief.cfm?product_id=186">RIM Mapping</a> (rim)</td><td>./code</td></tr><tr><td><a href="http://wiki.ihe.net/index.php/Category:DocShare">XDS metadata equivalent</a> (xds)</td><td>DocumentEntry.type</td></tr><tr><td><a href="http://www.hl7.org/implement/standards/product_brief.cfm?product_id=7">CDA (R2)</a> (cda)</td><td>ClinicalDocument/code/@code <br/><br/>The typeCode should be mapped from the ClinicalDocument/code element to a set of document type codes configured in the affinity domain. One suggested coding system to use for typeCode is LOINC, in which case the mapping step can be omitted.</td></tr></table></td></tr>
 
@@ -710,13 +716,13 @@
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-13 19:54:00 +0000">
+  <span title="2026-12-13 20:05:00 +0000">
     2026-12-13
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l8924">​</a>
+            <div style="color: #333333"><a name="l8915">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>

@@ -118,7 +118,8 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-dokument
       "patternCodeableConcept" : {
         "coding" : [{
           "system" : "http://loinc.org",
-          "code" : "67796-3"
+          "code" : "67796-3",
+          "display" : "EMS patient care report - version 3 Document NEMSIS"
         }]
       },
       "mustSupport" : true
