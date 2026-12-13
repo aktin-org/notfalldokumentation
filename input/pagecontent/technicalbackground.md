@@ -97,6 +97,52 @@ Die Vorbefüllung von Fragebögen liest Daten aus der Akte. Für die präklinisc
 
 Eine Mapping-Engine führt die StructureMap aus, zum Beispiel über die Operation `$transform`. Das Ergebnis ist ein Bundle mit den Ressourcen.
 
+**Warum FML.** Der Leitfaden Structured Data Capture (SDC) kennt drei Verfahren, aus einer QuestionnaireResponse Ressourcen zu gewinnen. Sie werden über die Operation `$extract` aufgerufen.
+
+| Verfahren nach SDC | Funktionsweise | Eignung für das Notfalleinsatzprotokoll |
+|---|---|---|
+| Observation-basiert | Der Code eines Items erzeugt je Antwort eine Observation. | Ausreichend für einfache Messwerte, nicht für Person, Medikation oder Maßnahmen |
+| Definition-basiert | Das Item verweist auf ein Element eines Profils, ein Kontext legt die Ressource fest. | Geeignet für Angaben zur Person und zur Versicherung, ohne Zugriff auf ConceptMaps |
+| StructureMap-basiert | Das Questionnaire verweist auf eine StructureMap, die die gesamte Antwort transformiert. | Nötig für die Zerlegung kombinierter Codes, für Sonderwerte und für Ressourcen, die aus mehreren Antworten entstehen |
+{:.grid}
+
+Dieser Leitfaden wählt das Verfahren mit StructureMaps, weil die Transformation Terminologie braucht. Ein Medikamentencode wie `1001iv` wird über ConceptMaps in Wirkstoff und Applikationsweg zerlegt, und Sonderwerte wie `-1` werden zu `dataAbsentReason`. Diese Schritte lassen sich in FML mit `translate()` und eigenen Gruppen ausdrücken, in den beiden anderen Verfahren nicht.
+
+**Wo die einfacheren Verfahren zu kurz greifen.** SDC liefert den Rahmen, den dieser Leitfaden nutzt: die Operation `$extract` und die Extension `sdc-questionnaire-targetStructureMap`, mit der ein Questionnaire auf seine StructureMap verweist. Die Observation-basierte und die Definition-basierte Extraktion reichen für das Notfalleinsatzprotokoll an fünf Stellen nicht aus.
+
+| Anforderung | Beispiel | Warum eine StructureMap nötig ist |
+|---|---|---|
+| Codes übersetzen | Bewusstseinslage `04` wird zu SNOMED CT 450847001 | Beide Verfahren übernehmen den Code der Antwort. Eine Übersetzung über ConceptMaps sehen sie nicht vor. |
+| Sonderwerte umlenken | `99` = nicht beurteilbar | Die Antwort gehört dann nach `dataAbsentReason` und nicht nach `value`. Beide Verfahren schreiben jede Antwort eines Items an dieselbe Stelle. |
+| Einen Code in mehrere Aussagen zerlegen | `1001iv` = Fentanyl intravenös | Aus einer Antwort entstehen Wirkstoff und Applikationsweg. |
+| Den Ressourcentyp aus der Antwort bestimmen | `1097xx` = vorbehandelt mit Analgetika | Aus demselben Feld entsteht je nach Code eine MedicationAdministration oder ein MedicationStatement. |
+| Kontext aus der Umgebung lesen | Bewusstseinslage im Erstbefund und im Abschlussbefund | Die Gruppe, in der die Frage steht, bestimmt die Kategorie. Der Zeitpunkt kommt aus einem anderen Feld derselben Gruppe. |
+{:.grid}
+
+**Das Vorgehen.** Die Transformation des Notfalleinsatzprotokolls folgt sechs Regeln. Sie sind als Entwurf zu lesen und werden mit den weiteren Modulen erprobt.
+
+1. **Ein Hauptskript je Questionnaire.** Das Questionnaire verweist mit `targetStructureMap` auf ein Hauptskript. Dieses legt das Ergebnis an: ein FHIR-Dokument mit Composition, die präklinische Episodenzusammenfassung. Es erzeugt außerdem die Person und den Einsatz aus den Angaben des Protokolls.
+2. **Module als Bausteine.** Je Themenblock gibt es ein Modul, zum Beispiel für die Medikation oder die Bewusstseinslage. Das Hauptskript bindet die Module ein. Jedes Modul schreibt seine Ressourcen in das gemeinsame Dokument und trägt sie in seinen Abschnitt der Composition ein.
+3. **Die `linkId` ist der Anker.** Wo eine Angabe in der QuestionnaireResponse steht, erkennt das Modul allein an der `linkId`. Sie ist die Kennung des Datenelements in ART-DECOR und ändert sich nicht. Der Feldname der Spezifikation steht nur im Questionnaire und nicht in der QuestionnaireResponse.
+4. **Feste Angaben kommen aus dem Modul.** Die QuestionnaireResponse liefert den Wert. Was die Ressource darüber hinaus braucht, setzt das Modul als Konstante: das Profil, den Status und den Code der Beobachtung. Das Zielprofil legt dieselben Angaben fest. Die Validierung des Ergebnisses gegen das Profil deckt eine Abweichung auf.
+5. **Werte laufen über ConceptMaps.** Das Modul übersetzt den Code der Spezifikation mit `translate()`. Der ursprüngliche Code bleibt als weiteres Coding erhalten. Für Sonderwerte hat jedes Modul eine eigene Regel, die `dataAbsentReason` füllt.
+6. **Verweise entstehen im selben Lauf.** `subject` und `encounter` zeigen auf die Person und den Einsatz, die das Hauptskript angelegt hat. Den Abgleich mit einer im Krankenhaus schon bekannten Person leistet das empfangende System.
+
+Die Module setzen eine Laufzeitumgebung voraus, der die StructureMaps und alle benötigten ConceptMaps vorliegen. Beides liefert das Paket dieses Leitfadens.
+
+Am Beispiel der Bewusstseinslage zeigt die folgende Tabelle, woher jedes Element der Observation nach dem Profil [aktin-pr-prae-bewusstseinslage](StructureDefinition-aktin-pr-prae-bewusstseinslage.html) stammt.
+
+| Element der Observation | Herkunft |
+|---|---|
+| `code` | Konstante des Moduls: SNOMED CT 6942003, vom Profil festgelegt |
+| `value[x]` | Antwort auf das Feld Bewusstseinslage, übersetzt über die ConceptMap [aktin-cm-prae-bewusstseinslage](ConceptMap-aktin-cm-prae-bewusstseinslage.html) |
+| `dataAbsentReason` | Antwort `-1` oder `99`, über die zweite Gruppe derselben ConceptMap |
+| `category` (Befundzeitpunkt) | Gruppe, in der das Feld steht: „Erste Messwerte und Befunde“ oder „Abschlussbefunde bei Transport“ |
+| `effective[x]` | Antwort auf das Feld „Zeitpunkt Erstbefund“ beziehungsweise „Zeitpunkt Abschlussbefund“ derselben Gruppe |
+| `subject`, `encounter` | Person und Einsatz aus dem Hauptskript |
+| `status`, `meta.profile`, `category` (Art) | Konstanten des Moduls |
+{:.grid}
+
 **Das Beispiel Medikation.** Das Notfalleinsatzprotokoll dokumentiert ein Medikament mit einem Code, der Wirkstoff und Applikationsweg verbindet. `1001iv` steht für Fentanyl auf intravenösem Weg. Die Transformation trennt beide Aussagen.
 
 {% include img.html img="Praeklinik-ConceptMap-Medikation.png" caption="Aus einem Code der Spezifikation werden über ConceptMaps Wirkstoff und Applikationsweg einer MedicationAdministration" width="80%" %}
@@ -136,7 +182,7 @@ Bei der Vorbehandlung gibt es keinen Applikationsweg und keinen dokumentierten Z
 
 **Sonderwerte.** Dasselbe Verfahren löst die Sonderwerte der Spezifikation auf. Aus einer Herzfrequenz mit dem Wert `-1` wird eine Observation ohne Wert mit `dataAbsentReason`. Die ConceptMaps der Präklinik führen die Sonderwerte kodierter Felder dafür in einer eigenen Gruppe.
 
-**Stand.** Die StructureMap zur Medikation ist ein Entwurf und das erste Skript dieser Art in diesem Leitfaden. Sie ist noch nicht mit einer Mapping-Engine ausgeführt. Ein Punkt ist offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.
+**Stand.** Die StructureMap zur Medikation ist ein Entwurf und das erste Skript dieser Art in diesem Leitfaden. Sie erzeugt noch ein eigenes Bundle. Das Hauptskript, das Profil der Composition für die präklinische Episodenzusammenfassung und das Modul zur Bewusstseinslage liegen noch nicht vor. Sie ist noch nicht mit einer Mapping-Engine ausgeführt. Ein Punkt ist offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.
 
 Die weiteren Elemente der Priorität 1 folgen demselben Muster. Alle Module stehen auf der Seite [FHIR Mapping Language Module](fmlmodules.html). Die Übersicht der Elemente, Zielprofile und Prioritäten steht auf der Seite [Präklinische Notfalldokumentation](prehospital.html).
 

@@ -64,7 +64,7 @@ Dr. Kai Heitmann, Heitman Consulting and Services, Beelitz
 
 [GitHub Repository](https://github.com/aktin-org/notfalldokumentation)
 
-**Download**: You can download this implementation guide in the [NPM package](https://confluence.hl7.org/display/FHIR/NPM+Package+Specification) format from [here](package.tgz). All files are listed on the [Downloads](downloads.html) page.
+**Download**: You can download this implementation guide in the [NPM package](https://confluence.hl7.org/display/FHIR/NPM+Package+Specification) format from [here](../package.tgz). All files are listed on the [Downloads](downloads.html) page.
 
 ### Intellectual Property Statements und Lizenzen
 
