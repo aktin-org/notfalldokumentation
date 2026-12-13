@@ -27,7 +27,8 @@
           "coding": [
             {
               "code": "67796-3",
-              "system": "http://loinc.org"
+              "system": "http://loinc.org",
+              "display": "EMS patient care report - version 3 Document NEMSIS"
             }
           ]
         },
@@ -45,7 +46,7 @@
             },
             "text": {
               "status": "generated",
-              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Erstbefund 18:49 Uhr: Atemfrequenz 24/min, SpO2 89 % bei Raumluft, Blutdruck 90/55 mmHg, Herzfrequenz 112/min, Temperatur 38,9 °C, Blutzucker 148 mg/dl, GCS 13, qSOFA 3. Abschlussbefund 19:16 Uhr: Atemfrequenz 22/min, SpO2 93 % unter Sauerstoff, Blutdruck 95/58 mmHg, Herzfrequenz 106/min, GCS 13. Alter 80 Jahre.</div>"
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Erstbefund 18:49 Uhr: Atemfrequenz 24/min, SpO2 89 % bei Raumluft, Blutdruck 90/55 mmHg, Herzfrequenz 112/min, Temperatur 38,9 °C, Blutzucker 148 mg/dl, GCS 12, qSOFA 3. Abschlussbefund 19:16 Uhr: Atemfrequenz 22/min, SpO2 93 % unter Sauerstoff, Blutdruck 95/58 mmHg, Herzfrequenz 106/min, GCS 12. Alter 80 Jahre.</div>"
             },
             "entry": [
               {
@@ -104,7 +105,8 @@
               "coding": [
                 {
                   "code": "29545-1",
-                  "system": "http://loinc.org"
+                  "system": "http://loinc.org",
+                  "display": "Physical findings note"
                 }
               ]
             },
@@ -178,7 +180,8 @@
         "date": "2024-01-16T19:18:00+01:00",
         "author": [
           {
-            "display": "Rettungsdienst Beispielstadt"
+            "reference": "urn:uuid:bec29895-8bed-57b9-af9a-cf0f839ac877",
+            "display": "Rettungswache 3 Beispielstadt"
           }
         ],
         "title": "Präklinische Episodenzusammenfassung"
@@ -247,10 +250,41 @@
             "reference": "urn:uuid:30450cb7-e40b-5cb4-bfa0-64bccd0fa7b5"
           }
         ],
+        "serviceProvider": {
+          "reference": "urn:uuid:bec29895-8bed-57b9-af9a-cf0f839ac877"
+        },
         "period": {
           "start": "2024-01-16T18:38:00+01:00",
           "end": "2024-01-16T19:16:00+01:00"
         }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bec29895-8bed-57b9-af9a-cf0f839ac877",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "PSB2Standort",
+        "meta": {
+          "profile": [
+            "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-standort"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "PROJEKT",
+                  "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type",
+                  "display": "Projekt-ID"
+                }
+              ]
+            },
+            "system": "https://rettungsdienst.example/sid/projekt-id",
+            "value": "RW-0815-03"
+          }
+        ],
+        "name": "Rettungswache 3 Beispielstadt"
       }
     },
     {
@@ -380,7 +414,7 @@
         "valueQuantity": {
           "system": "http://unitsofmeasure.org",
           "code": "1",
-          "value": 13,
+          "value": 12,
           "unit": "Punkte"
         },
         "code": {
@@ -442,9 +476,9 @@
             "valueCodeableConcept": {
               "coding": [
                 {
-                  "code": "LA6567-7",
+                  "code": "LA6566-9",
                   "system": "http://loinc.org",
-                  "display": "Obeys commands"
+                  "display": "Localizing pain"
                 }
               ]
             }
@@ -1032,7 +1066,7 @@
         "valueQuantity": {
           "system": "http://unitsofmeasure.org",
           "code": "1",
-          "value": 13,
+          "value": 12,
           "unit": "Punkte"
         },
         "code": {
@@ -1094,9 +1128,9 @@
             "valueCodeableConcept": {
               "coding": [
                 {
-                  "code": "LA6567-7",
+                  "code": "LA6566-9",
                   "system": "http://loinc.org",
-                  "display": "Obeys commands"
+                  "display": "Localizing pain"
                 }
               ]
             }
