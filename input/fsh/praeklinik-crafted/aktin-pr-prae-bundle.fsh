@@ -29,10 +29,13 @@ Description: "Dokument-Bundle der präklinischen Episodenzusammenfassung. Erste 
     composition 1..1 MS and
     patient 1..1 MS and
     einsatz 1..1 MS and
-    notfallepisode 0..1 MS
+    notfallepisode 0..1 MS and
+    standort 0..1 MS
 * entry[composition].resource only AKTIN_PR_prae_episodenzusammenfassung
 * entry[patient].resource only AKTIN_PR_patient
 * entry[einsatz].resource only AKTIN_PR_prae_einsatz
 * entry[einsatz] ^short = "Notfalleinsatz mit der Einsatznummer"
 * entry[notfallepisode].resource only AKTIN_PR_notfallepisode
 * entry[notfallepisode] ^short = "Notfallepisode, die den Einsatz mit dem Aufenthalt in der Notaufnahme verbindet"
+* entry[standort].resource only AKTIN_PR_prae_standort
+* entry[standort] ^short = "Standort des dokumentierenden Rettungsmittels"

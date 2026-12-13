@@ -312,7 +312,7 @@ Usage: #inline
 * masterIdentifier.system = "urn:ietf:rfc:3986"
 * masterIdentifier.value = "urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407"
 * status = #current
-* type = $LOINC#67796-3
+* type = $LOINC#67796-3 "EMS patient care report - version 3 Document NEMSIS"
 * subject.reference = "urn:uuid:6fd08c8f-731f-4354-815a-63692d0faf11"
 * date = "2024-01-16T19:18:00+01:00"
 * description = "Präklinische Episodenzusammenfassung des Rettungsdienstes zum Einsatz 2024-0116-R-0457"

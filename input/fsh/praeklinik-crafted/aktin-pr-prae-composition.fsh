@@ -12,7 +12,7 @@ Description: "Klinisch relevante Angaben aus einem Notfalleinsatz des Rettungsdi
 * ^experimental = false
 * identifier MS
 * status MS
-* type = $LOINC#67796-3
+* type = $LOINC#67796-3 "EMS patient care report - version 3 Document NEMSIS"
 * type ^short = "Rettungsdienstprotokoll (LOINC 67796-3, EMS patient care report)"
 * subject 1..1 MS
 * subject only Reference(AKTIN_PR_patient)
@@ -21,9 +21,9 @@ Description: "Klinisch relevante Angaben aus einem Notfalleinsatz des Rettungsdi
 * encounter ^short = "Notfalleinsatz des Rettungsdienstes"
 * date MS
 * author MS
-* author only Reference(Practitioner or PractitionerRole or Organization)
-* author ^short = "Dokumentierende Person (Datenelement 5036) oder Organisation des Rettungsdienstes"
-* author ^comment = "Der Datensatz nennt keine Organisation des Rettungsdienstes. Vorgesehen ist eine Organization aus Projekt-ID (5004) und Heimatleitstelle (5005). Das Profil dafür steht aus."
+* author only Reference(Practitioner or PractitionerRole or AKTIN_PR_prae_standort)
+* author ^short = "Dokumentierende Person (Datenelement 5036) oder Standort des dokumentierenden Rettungsmittels (Projekt-ID, Datenelement 5004)"
+* author ^comment = "Die Projekt-ID ist ein Pflichtfeld des Protokolls. Der Standort lässt sich deshalb immer als Autor angeben. Die dokumentierende Person ist optional."
 * title 1..1 MS
 * section 1.. MS
 * section.code MS
@@ -54,7 +54,7 @@ Description: "Klinisch relevante Angaben aus einem Notfalleinsatz des Rettungsdi
       Befunde Section, 
       Befunde,
       "Befunde",
-      http://loinc.org#29545-1
+      http://loinc.org#29545-1 "Physical findings note"
     )
   * entry MS
   * entry only Reference(AKTIN_PR_prae_bewusstseinslage or AKTIN_PR_prae_neurologische_auffaelligkeit or AKTIN_PR_pupillenweite or AKTIN_PR_pupillenreaktion or AKTIN_PR_prae_extremitaetenbewegung or AKTIN_PR_prae_ekg_befund or AKTIN_PR_prae_herzrhythmus or AKTIN_PR_prae_atmung or AKTIN_PR_prae_hautbefund or AKTIN_PR_prae_psychischer_zustand)

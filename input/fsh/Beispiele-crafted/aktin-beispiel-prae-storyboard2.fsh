@@ -1,6 +1,6 @@
 // Rettungsdienst-Beispiel zum Storyboard 2 (Urosepsis), erzeugt mit gen_prae_sb2.py.
 // Das Storyboard beschreibt die Notaufnahme. Alle präklinischen Angaben sind für das Beispiel angenommen
-// und fachlich abgestimmt: Vitalwerte, Bewusstseinslage, GCS, Verdachtsdiagnose, Infusion, Zeiten, Einsatznummer.
+// und fachlich abgestimmt: Vitalwerte, Bewusstseinslage, GCS, Verdachtsdiagnose, Infusion, Zeiten, Einsatznummer, Projekt-ID.
 // Das Beispiel ist ein Paar: die QuestionnaireResponse (Auszug) und das Dokument, das aus ihr entstehen soll.
 
 Instance: PSB2Composition
@@ -12,10 +12,11 @@ Usage: #inline
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * date = "2024-01-16T19:18:00+01:00"
-* author.display = "Rettungsdienst Beispielstadt"
+* author.reference = "urn:uuid:bec29895-8bed-57b9-af9a-cf0f839ac877"
+* author.display = "Rettungswache 3 Beispielstadt"
 * title = "Präklinische Episodenzusammenfassung"
 * section[sectionVitalparameter].text.status = #generated
-* section[sectionVitalparameter].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Erstbefund 18:49 Uhr: Atemfrequenz 24/min, SpO2 89 % bei Raumluft, Blutdruck 90/55 mmHg, Herzfrequenz 112/min, Temperatur 38,9 °C, Blutzucker 148 mg/dl, GCS 13, qSOFA 3. Abschlussbefund 19:16 Uhr: Atemfrequenz 22/min, SpO2 93 % unter Sauerstoff, Blutdruck 95/58 mmHg, Herzfrequenz 106/min, GCS 13. Alter 80 Jahre.</div>"
+* section[sectionVitalparameter].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Erstbefund 18:49 Uhr: Atemfrequenz 24/min, SpO2 89 % bei Raumluft, Blutdruck 90/55 mmHg, Herzfrequenz 112/min, Temperatur 38,9 °C, Blutzucker 148 mg/dl, GCS 12, qSOFA 3. Abschlussbefund 19:16 Uhr: Atemfrequenz 22/min, SpO2 93 % unter Sauerstoff, Blutdruck 95/58 mmHg, Herzfrequenz 106/min, GCS 12. Alter 80 Jahre.</div>"
 * section[sectionVitalparameter].entry[+].reference = "urn:uuid:d7439293-a0fc-588b-baac-86d9c2c884c9"
 * section[sectionVitalparameter].entry[+].reference = "urn:uuid:30ab8cdf-c784-5ac8-bf20-182912fba46e"
 * section[sectionVitalparameter].entry[+].reference = "urn:uuid:1304ed3b-bd82-581f-b4f3-c3b518613cd6"
@@ -61,8 +62,17 @@ Usage: #inline
 * class = $v3-act-code#FLD "field"
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * episodeOfCare.reference = "urn:uuid:30450cb7-e40b-5cb4-bfa0-64bccd0fa7b5"
+* serviceProvider.reference = "urn:uuid:bec29895-8bed-57b9-af9a-cf0f839ac877"
 * period.start = "2024-01-16T18:38:00+01:00"
 * period.end = "2024-01-16T19:16:00+01:00"
+
+Instance: PSB2Standort
+InstanceOf: AKTIN_PR_prae_standort
+Usage: #inline
+* identifier[ProjektID].type = $aktin-cs-identifier-type#PROJEKT "Projekt-ID"
+* identifier[ProjektID].system = "https://rettungsdienst.example/sid/projekt-id"
+* identifier[ProjektID].value = "RW-0815-03"
+* name = "Rettungswache 3 Beispielstadt"
 
 Instance: PSB2Notfallepisode
 InstanceOf: AKTIN_PR_notfallepisode
@@ -94,10 +104,10 @@ Usage: #inline
 * effectiveDateTime = "2024-01-16T18:49:00+01:00"
 * category[0] = http://terminology.hl7.org/CodeSystem/observation-category#survey
 * category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
-* valueQuantity = 13 '1' "Punkte"
+* valueQuantity = 12 '1' "Punkte"
 * component[Eye].valueCodeableConcept = $LOINC#LA6555-2 "Eye opening to verbal command"
 * component[Verbal].valueCodeableConcept = $LOINC#LA6560-2 "Confused"
-* component[Motor].valueCodeableConcept = $LOINC#LA6567-7 "Obeys commands"
+* component[Motor].valueCodeableConcept = $LOINC#LA6566-9 "Localizing pain"
 
 Instance: PSB2AtemfrequenzErst
 InstanceOf: AKTIN_PR_vitalsigns_atemfrequenz
@@ -214,10 +224,10 @@ Usage: #inline
 * effectiveDateTime = "2024-01-16T19:16:00+01:00"
 * category[0] = http://terminology.hl7.org/CodeSystem/observation-category#survey
 * category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
-* valueQuantity = 13 '1' "Punkte"
+* valueQuantity = 12 '1' "Punkte"
 * component[Eye].valueCodeableConcept = $LOINC#LA6555-2 "Eye opening to verbal command"
 * component[Verbal].valueCodeableConcept = $LOINC#LA6560-2 "Confused"
-* component[Motor].valueCodeableConcept = $LOINC#LA6567-7 "Obeys commands"
+* component[Motor].valueCodeableConcept = $LOINC#LA6566-9 "Localizing pain"
 
 Instance: PSB2AtemfrequenzAbschluss
 InstanceOf: AKTIN_PR_vitalsigns_atemfrequenz
@@ -313,48 +323,50 @@ Description: "Dokument-Bundle des Rettungsdienstes zum Storyboard 2 mit angenomm
 * entry[1].resource = PSB2Patient
 * entry[2].fullUrl = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * entry[2].resource = PSB2Einsatz
-* entry[3].fullUrl = "urn:uuid:30450cb7-e40b-5cb4-bfa0-64bccd0fa7b5"
-* entry[3].resource = PSB2Notfallepisode
-* entry[4].fullUrl = "urn:uuid:cbd5a4d2-af69-5f5b-b5d6-de96c711e957"
-* entry[4].resource = PSB2BewusstseinErst
-* entry[5].fullUrl = "urn:uuid:d7439293-a0fc-588b-baac-86d9c2c884c9"
-* entry[5].resource = PSB2GCSErst
-* entry[6].fullUrl = "urn:uuid:30ab8cdf-c784-5ac8-bf20-182912fba46e"
-* entry[6].resource = PSB2AtemfrequenzErst
-* entry[7].fullUrl = "urn:uuid:1304ed3b-bd82-581f-b4f3-c3b518613cd6"
-* entry[7].resource = PSB2SpO2Erst
-* entry[8].fullUrl = "urn:uuid:77a704b0-14f0-5511-a277-604483797899"
-* entry[8].resource = PSB2SpO2RaumluftErst
-* entry[9].fullUrl = "urn:uuid:bc0730e3-6055-5234-9c2d-25cdcef71bf3"
-* entry[9].resource = PSB2BlutdruckErst
-* entry[10].fullUrl = "urn:uuid:70bd54ed-4d19-54c8-86a8-ba41e4a2d5ed"
-* entry[10].resource = PSB2HerzfrequenzErst
-* entry[11].fullUrl = "urn:uuid:1fcf33cd-006c-5105-aefc-035097f99335"
-* entry[11].resource = PSB2Temperatur
-* entry[12].fullUrl = "urn:uuid:20fc06f9-c7a5-5f02-ba0b-36ed5767c762"
-* entry[12].resource = PSB2Blutzucker
-* entry[13].fullUrl = "urn:uuid:56b0a05a-9fa8-5b51-898b-1487d63d091b"
-* entry[13].resource = PSB2qSOFA
-* entry[14].fullUrl = "urn:uuid:c5a86538-bcd7-57e6-b956-6759f35d3bef"
-* entry[14].resource = PSB2Alter
-* entry[15].fullUrl = "urn:uuid:7a6b213e-b1f6-5fb8-9f92-ef0302e18cb9"
-* entry[15].resource = PSB2BewusstseinAbschluss
-* entry[16].fullUrl = "urn:uuid:25ca8616-8dcd-523a-a2a7-95fe45691323"
-* entry[16].resource = PSB2GCSAbschluss
-* entry[17].fullUrl = "urn:uuid:b30fdae7-7534-5ae9-9383-4c7f649d26d8"
-* entry[17].resource = PSB2AtemfrequenzAbschluss
-* entry[18].fullUrl = "urn:uuid:6a158417-8b87-5f84-9f03-8aaaf74d8bfa"
-* entry[18].resource = PSB2SpO2Abschluss
-* entry[19].fullUrl = "urn:uuid:b5f87a96-3c29-5413-ac68-c3889b7dda02"
-* entry[19].resource = PSB2SpO2RaumluftAbschluss
-* entry[20].fullUrl = "urn:uuid:79c8137f-51f6-5efc-ba1a-ad8d7537037e"
-* entry[20].resource = PSB2BlutdruckAbschluss
-* entry[21].fullUrl = "urn:uuid:16661405-8969-5d5b-a3f9-be13e9d34776"
-* entry[21].resource = PSB2HerzfrequenzAbschluss
-* entry[22].fullUrl = "urn:uuid:6b33c15e-0d8b-563c-bb71-00866d14e081"
-* entry[22].resource = PSB2Verdachtsdiagnose
-* entry[23].fullUrl = "urn:uuid:b7213706-7401-5096-b7ce-2d536b53820b"
-* entry[23].resource = PSB2Infusion
+* entry[3].fullUrl = "urn:uuid:bec29895-8bed-57b9-af9a-cf0f839ac877"
+* entry[3].resource = PSB2Standort
+* entry[4].fullUrl = "urn:uuid:30450cb7-e40b-5cb4-bfa0-64bccd0fa7b5"
+* entry[4].resource = PSB2Notfallepisode
+* entry[5].fullUrl = "urn:uuid:cbd5a4d2-af69-5f5b-b5d6-de96c711e957"
+* entry[5].resource = PSB2BewusstseinErst
+* entry[6].fullUrl = "urn:uuid:d7439293-a0fc-588b-baac-86d9c2c884c9"
+* entry[6].resource = PSB2GCSErst
+* entry[7].fullUrl = "urn:uuid:30ab8cdf-c784-5ac8-bf20-182912fba46e"
+* entry[7].resource = PSB2AtemfrequenzErst
+* entry[8].fullUrl = "urn:uuid:1304ed3b-bd82-581f-b4f3-c3b518613cd6"
+* entry[8].resource = PSB2SpO2Erst
+* entry[9].fullUrl = "urn:uuid:77a704b0-14f0-5511-a277-604483797899"
+* entry[9].resource = PSB2SpO2RaumluftErst
+* entry[10].fullUrl = "urn:uuid:bc0730e3-6055-5234-9c2d-25cdcef71bf3"
+* entry[10].resource = PSB2BlutdruckErst
+* entry[11].fullUrl = "urn:uuid:70bd54ed-4d19-54c8-86a8-ba41e4a2d5ed"
+* entry[11].resource = PSB2HerzfrequenzErst
+* entry[12].fullUrl = "urn:uuid:1fcf33cd-006c-5105-aefc-035097f99335"
+* entry[12].resource = PSB2Temperatur
+* entry[13].fullUrl = "urn:uuid:20fc06f9-c7a5-5f02-ba0b-36ed5767c762"
+* entry[13].resource = PSB2Blutzucker
+* entry[14].fullUrl = "urn:uuid:56b0a05a-9fa8-5b51-898b-1487d63d091b"
+* entry[14].resource = PSB2qSOFA
+* entry[15].fullUrl = "urn:uuid:c5a86538-bcd7-57e6-b956-6759f35d3bef"
+* entry[15].resource = PSB2Alter
+* entry[16].fullUrl = "urn:uuid:7a6b213e-b1f6-5fb8-9f92-ef0302e18cb9"
+* entry[16].resource = PSB2BewusstseinAbschluss
+* entry[17].fullUrl = "urn:uuid:25ca8616-8dcd-523a-a2a7-95fe45691323"
+* entry[17].resource = PSB2GCSAbschluss
+* entry[18].fullUrl = "urn:uuid:b30fdae7-7534-5ae9-9383-4c7f649d26d8"
+* entry[18].resource = PSB2AtemfrequenzAbschluss
+* entry[19].fullUrl = "urn:uuid:6a158417-8b87-5f84-9f03-8aaaf74d8bfa"
+* entry[19].resource = PSB2SpO2Abschluss
+* entry[20].fullUrl = "urn:uuid:b5f87a96-3c29-5413-ac68-c3889b7dda02"
+* entry[20].resource = PSB2SpO2RaumluftAbschluss
+* entry[21].fullUrl = "urn:uuid:79c8137f-51f6-5efc-ba1a-ad8d7537037e"
+* entry[21].resource = PSB2BlutdruckAbschluss
+* entry[22].fullUrl = "urn:uuid:16661405-8969-5d5b-a3f9-be13e9d34776"
+* entry[22].resource = PSB2HerzfrequenzAbschluss
+* entry[23].fullUrl = "urn:uuid:6b33c15e-0d8b-563c-bb71-00866d14e081"
+* entry[23].resource = PSB2Verdachtsdiagnose
+* entry[24].fullUrl = "urn:uuid:b7213706-7401-5096-b7ce-2d536b53820b"
+* entry[24].resource = PSB2Infusion
 
 Instance: aktin-beispiel-prae-storyboard2-qr
 InstanceOf: QuestionnaireResponse
@@ -366,9 +378,12 @@ Description: "Auszug einer QuestionnaireResponse zum Questionnaire Erfassung Not
 * authored = "2024-01-16T19:18:00+01:00"
 * item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5001"
 * item[0].text = "Strukturdaten"
-* item[0].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5007"
-* item[0].item[0].text = "Einsatznummer"
-* item[0].item[0].answer.valueString = "2024-0116-R-0457"
+* item[0].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5004"
+* item[0].item[0].text = "Projekt-ID"
+* item[0].item[0].answer.valueString = "RW-0815-03"
+* item[0].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5007"
+* item[0].item[1].text = "Einsatznummer"
+* item[0].item[1].answer.valueString = "2024-0116-R-0457"
 * item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5051"
 * item[1].text = "Patientendaten"
 * item[1].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5052"
@@ -387,7 +402,7 @@ Description: "Auszug einer QuestionnaireResponse zum Questionnaire Erfassung Not
 * item[2].item[0].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage#03 "reagiert auf Ansprache"
 * item[2].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5076"
 * item[2].item[1].text = "GCS"
-* item[2].item[1].answer.valueInteger = 13
+* item[2].item[1].answer.valueInteger = 12
 * item[2].item[2].linkId = "2.16.840.1.113883.2.6.60.9.2.5078"
 * item[2].item[2].text = "Blutdruck systolisch"
 * item[2].item[2].answer.valueQuantity = 90 'mm[Hg]' "mmHg"
@@ -426,16 +441,16 @@ Description: "Auszug einer QuestionnaireResponse zum Questionnaire Erfassung Not
 * item[2].item[13].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-verbale-reaktion#03 "Koversationsfähig verwirrt"
 * item[2].item[14].linkId = "2.16.840.1.113883.2.6.60.9.2.5098"
 * item[2].item[14].text = "GCS Motorik Arm rechts"
-* item[2].item[14].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#05 "folgt Aufforderung"
+* item[2].item[14].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
 * item[2].item[15].linkId = "2.16.840.1.113883.2.6.60.9.2.5099"
 * item[2].item[15].text = "GCS Motorik Arm links"
-* item[2].item[15].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#05 "folgt Aufforderung"
+* item[2].item[15].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
 * item[2].item[16].linkId = "2.16.840.1.113883.2.6.60.9.2.5100"
 * item[2].item[16].text = "GCS Motorik Bein rechts"
-* item[2].item[16].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#05 "folgt Aufforderung"
+* item[2].item[16].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
 * item[2].item[17].linkId = "2.16.840.1.113883.2.6.60.9.2.5101"
 * item[2].item[17].text = "GCS Motorik Bein links"
-* item[2].item[17].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#05 "folgt Aufforderung"
+* item[2].item[17].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
 * item[2].item[18].linkId = "2.16.840.1.113883.2.6.60.9.2.5114"
 * item[2].item[18].text = "qSOFA-Score"
 * item[2].item[18].answer.valueInteger = 3
@@ -461,7 +476,7 @@ Description: "Auszug einer QuestionnaireResponse zum Questionnaire Erfassung Not
 * item[5].item[0].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage#03 "reagiert auf Ansprache"
 * item[5].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5208"
 * item[5].item[1].text = "GCS"
-* item[5].item[1].answer.valueInteger = 13
+* item[5].item[1].answer.valueInteger = 12
 * item[5].item[2].linkId = "2.16.840.1.113883.2.6.60.9.2.5210"
 * item[5].item[2].text = "Blutdruck systolisch"
 * item[5].item[2].answer.valueQuantity = 95 'mm[Hg]' "mmHg"

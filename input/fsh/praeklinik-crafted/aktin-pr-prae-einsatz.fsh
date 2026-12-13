@@ -21,5 +21,8 @@ Description: "Notfalleinsatz des Rettungsdienstes als Bezugspunkt der präklinis
 * class ^short = "Kontakt außerhalb einer Einrichtung (Einsatzort)"
 * subject 1..1 MS
 * subject only Reference(AKTIN_PR_patient)
+* serviceProvider MS
+* serviceProvider only Reference(AKTIN_PR_prae_standort)
+* serviceProvider ^short = "Standort des dokumentierenden Rettungsmittels (Projekt-ID, Datenelement 5004)"
 * period MS
 * period ^short = "Einsatzzeitraum"

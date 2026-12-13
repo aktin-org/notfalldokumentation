@@ -14,7 +14,7 @@ Description: "Verweis der Episodenzusammenfassung der Notaufnahme auf die präkl
 * masterIdentifier ^short = "Kennung des präklinischen Dokuments, zum Beispiel Bundle.identifier der präklinischen Episodenzusammenfassung"
 * status MS
 * type 1..1 MS
-* type = $LOINC#67796-3
+* type = $LOINC#67796-3 "EMS patient care report - version 3 Document NEMSIS"
 * type ^short = "Rettungsdienstprotokoll (LOINC 67796-3)"
 * subject 1..1 MS
 * subject only Reference(AKTIN_PR_patient)
