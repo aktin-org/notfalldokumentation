@@ -160,23 +160,25 @@ Die Extraktion kann beim Hersteller oder beim Empfänger laufen. Die [FML-Module
 
 #### Klinisch relevante Elemente und Prioritäten
 
-Von den 262 Elementen der Transaktion [Erfassung Notfalleinsatzprotokoll](scenarios.html#notfalleinsatz) sind 200 als klinisch relevant gekennzeichnet. Sie tragen Angaben, die für die weitere Behandlung von Bedeutung sind und in die Akte gehören. Dazu zählen auch die Angaben zur Person und zum Kostenträger sowie die Zeitpunkte der Reanimation. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs.
+Von den 262 Elementen der Transaktion [Erfassung Notfalleinsatzprotokoll](scenarios.html#notfalleinsatz) sind 201 als klinisch relevant gekennzeichnet. Sie tragen Angaben, die für die weitere Behandlung von Bedeutung sind und in die Akte gehören. Dazu zählen auch die Angaben zur Person und zum Kostenträger sowie die Zeitpunkte der Reanimation. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs.
 
 Die Umsetzung erfolgt in fünf Stufen. In ART-DECOR führt jedes klinisch relevante Element die Eigenschaft `clinical` mit der Stufe als Wert, zum Beispiel `priority-1`.
 
 | Priorität | Kriterium | Elemente |
 |---|---|---|
-| 1 | Kern der Übergabe: Person, Symptombeginn, erste Messwerte und Befunde, Vitalparameter bei Übergabe, Verdachtsdiagnose, Medikation | 63 |
+| 1 | Kern der Übergabe: Person, Symptombeginn, erste Messwerte und Befunde, Vitalparameter bei Übergabe, Verdachtsdiagnose, Medikation, dazu der Standort des Rettungsmittels als Autor des Dokuments | 64 |
 | 2 | Weitere kodierte Kernangaben, für die ein Zielprofil neu entsteht: Anamnese, Verletzungsmuster, Kernmaßnahmen, Abschlussbefunde, Eckdaten der Reanimation, Adresse und Kostenträger | 42 |
 | 3 | Detailangaben zu den Stufen 1 und 2: Details zu Gefäßzugang, Beatmung und Defibrillation, Seitenbefunde bei Übergabe | 57 |
 | 4 | Freitext-Ergänzungen („sonstige“) und Kontextangaben | 26 |
 | 5 | Angaben nur der MIND-Sicht (Erstbefunde Verlegung) und Todesfeststellung | 12 |
 {:.grid}
 
-Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressource, das Zielprofil in der AKTIN Akte, die Priorität und Bemerkungen zur Umsetzung. „neu“ bedeutet, dass ein Zielprofil noch zu erstellen ist. Die Zuordnung ist ein Planungsstand und wird mit der Umsetzung fortgeschrieben.
+Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressource, das Zielprofil in der AKTIN Akte, die Priorität und Bemerkungen zur Umsetzung. „neu“ bedeutet, dass ein Zielprofil noch zu erstellen ist. Die Zuordnung ist ein Planungsstand und wird mit der Umsetzung fortgeschrieben.
 
 | Nr. | Element/Feldname (Code) | FHIR-Ressource (Plan) | Zielprofil AKTIN Akte | Priorität | Bemerkungen |
 |---|---|---|---|---|---|
+|  | **Strukturdaten** |  |  |  |  |
+| 5004 | Projekt-ID<br/>`ProjektID` | Organization | [aktin-pr-prae-standort](StructureDefinition-aktin-pr-prae-standort.html) | 1 | FHIR-Profil neu erstellt.<br/>Standort des dokumentierenden Rettungsmittels, zum Beispiel die Rettungswache. Autor der präklinischen Episodenzusammenfassung. Kein klinischer Inhalt, in die Priorität 1 vorgezogen, weil ein FHIR-Dokument einen Autor verlangt. |
 |  | **Rettungstechnische Daten** |  |  |  |  |
 | 5029 | Kollaps beobachtet<br/>`KollapsBeobachtet` | Observation | neu | 2 |  |
 |  | **Zeiten Einsatzablauf** |  |  |  |  |
@@ -396,7 +398,7 @@ Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressour
 
 #### Profile der Priorität 1
 
-Für die 63 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.
+Für die 64 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.
 
 * **Wiederverwendete Profile.** Blutdruck, Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Schmerzstärke, Glasgow Coma Scale, Pupillenweite, Pupillenreaktion und die Angaben zur Person verwenden unverändert die Profile des Szenarios Notaufnahme.
 * **Neue Profile.** Für Inhalte, die es im Szenario Notaufnahme nicht gibt, kommen 20 Profile mit dem Namensbestandteil `prae` hinzu: Befunde wie [Bewusstseinslage](StructureDefinition-aktin-pr-prae-bewusstseinslage.html), [EKG-Befund](StructureDefinition-aktin-pr-prae-ekg-befund.html) und [Blutzucker](StructureDefinition-aktin-pr-prae-blutzucker.html), die [Verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) auf Basis von ISiKDiagnose, die [Medikamenten- und Infusionsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html) auf Basis von ISiKMedikationsVerabreichung und die [Vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) auf Basis von ISiKMedikationsInformation. Der [Notfalleinsatz](StructureDefinition-aktin-pr-prae-einsatz.html) ist als knappes Encounter-Profil der gemeinsame Bezugspunkt.
@@ -427,7 +429,9 @@ Die Notaufnahme verweist auf dieses Dokument, siehe [Präklinische Daten in der 
 
 Ein [Beispiel zum Storyboard 2](Bundle-aktin-beispiel-prae-storyboard2.html) zeigt das Dokument mit angenommenen Werten, die zugehörige [QuestionnaireResponse](QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html) die Erfassung, aus der es entstehen soll.
 
-Zwei Punkte sind offen. Der Datensatz nennt keine Organisation des Rettungsdienstes, deshalb fehlt ein Profil für den Autor des Dokuments. Ob die Vorbehandlung einen eigenen Abschnitt bekommt, hängt davon ab, was „vorbehandelt mit“ fachlich umfasst.
+Autor des Dokuments ist die dokumentierende Person oder der [Standort des Rettungsmittels](StructureDefinition-aktin-pr-prae-standort.html). Den Standort bezeichnet die Projekt-ID, ein Pflichtfeld des Protokolls. Eine Organisation des Rettungsdienstes oder ihren Träger nennt der Datensatz nicht.
+
+Ein Punkt ist offen. Ob die Vorbehandlung einen eigenen Abschnitt bekommt, hängt davon ab, was „vorbehandelt mit“ fachlich umfasst.
 
 #### ConceptMaps zur Medikation
 
