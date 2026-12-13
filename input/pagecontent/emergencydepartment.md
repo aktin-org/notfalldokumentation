@@ -76,7 +76,7 @@ Tatsächlich kommt im Fall des hier fokussierten Szenarios "Notaufnahmeregister"
 Der CDA-Leitfaden der Transitionsversion und dieser Leitfaden gehen von derselben Transaktion mit 142 Datenelementen aus. Die Abschnitte beider Dokumente sollen sich entsprechen. Mit der Version 2.0.0 ist die Episodenzusammenfassung an sechs Stellen an den CDA-Leitfaden angeglichen.
 
 * **Beschwerden bei Vorstellung** sind ein eigener Abschnitt mit dem Code LOINC 46239-0. Bisher standen sie in der Notfallanamnese.
-* **Direkter Arztkontakt** hat das Profil [aktin-pr-direkter-arztkontakt](StructureDefinition-aktin-pr-direkter-arztkontakt.html) und steht im Abschnitt Ersteinschätzung. Wie im CDA-Leitfaden ist es eine Observation mit dem festen Wert SNOMED CT 305660003.
+* **Direkter Arztkontakt** hat das Profil [aktin-pr-direkter-arztkontakt](StructureDefinition-aktin-pr-direkter-arztkontakt.html) und steht im Abschnitt Ersteinschätzung.
 * **Wildcards** für Diagnostik und Therapie haben die Profile [aktin-pr-wildcard-diagnostik](StructureDefinition-aktin-pr-wildcard-diagnostik.html) und [aktin-pr-wildcard-therapie](StructureDefinition-aktin-pr-wildcard-therapie.html).
 * **Klinische Basisinformationen** ist ein Abschnitt mit dem Code LOINC 55752-0 für Schwangerschaftsstatus und Tetanusschutz. Bisher waren es zwei Abschnitte.
 * **Verlegung und Entlassung** haben keinen eigenen Abschnitt mehr. Typ Verlegung und Typ Entlassung stehen am Aufenthalt, kodiert und als Text.
@@ -92,6 +92,8 @@ Elf Abschnitte tragen in beiden Leitfäden denselben Code: Transportmittel, Zuwe
 | Medikamentöse Therapie | 29549-3 | 87232-5 | Dieser Leitfaden folgt seit der Version 2.0.0 dem Hospital Discharge Report. |
 | Weiteres Procedere | ein Abschnitt (67661-9), enthält auch Verlegung und Entlassung | ein Abschnitt (18776-5). Verlegung und Entlassung stehen nur am Aufenthalt, kodiert und als Text. | Die Struktur ist angeglichen. Für den Code ist eine Angleichung des CDA-Leitfadens vorgeschlagen. |
 | Modified Rankin Scale, multiresistente Erreger | im Abschnitt „Klinische Basisinformationen“ | Rankin-Skala bei den Vitalparametern und Scores, Erreger als Grund der Isolation | Dieser Leitfaden folgt der Gliederung des Datensatzes. |
+| Direkter Arztkontakt | Observation mit dem festen Wert SNOMED CT 305660003 | Observation mit Wahrheitswert | Dieser Leitfaden folgt dem Datensatz, damit auch „nein“ ausdrückbar ist. Eine Angleichung des CDA-Leitfadens ist vorgeschlagen. |
+| Parameter der Ersteinschätzung | verpflichtend | optional | Der Datensatz ist korrigiert. Eine Angleichung des CDA-Leitfadens ist vorgeschlagen. |
 | Pflichtabschnitte | Notfallanamnese und Vitalparameter | keiner | offen |
 {:.grid}
 
@@ -175,7 +177,7 @@ Vier Bausteine setzen das um.
 
 **Verwendung für das Register.** Die Episodenzusammenfassung ist auch Grundlage von Registermeldungen. Einsatznummer und Verweis machen einen Fall mit dem Rettungsdienst verknüpfbar. Ob sie in einer Registermeldung übermittelt werden, ist gesondert festzulegen.
 
-**Stand.** Die vier Profile sind ein Entwurf. Das [Beispiel zum Storyboard 2](Bundle-aktin-beispiel-transitionsversion-storyboard2.html) zeigt sie mit angenommenen Werten.
+**Stand.** Die vier Profile sind ein Entwurf. Das [Beispiel zum Storyboard 2](Bundle-aktin-beispiel-transitionsversion-storyboard2.html) zeigt sie mit angenommenen Werten. Sein Dokumentverweis zeigt auf das [Beispiel der präklinischen Episodenzusammenfassung](Bundle-aktin-beispiel-prae-storyboard2.html) zum selben Fall, beide tragen dieselbe Einsatznummer.
 
 #### Transaktion Notaufnahmeregister Transitionsversion
 

@@ -408,6 +408,27 @@ Für die 63 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Di
 
 Die Zuordnungen nach SNOMED CT sind ein Entwurf. Die Codes sind gegen die internationale Ausgabe von SNOMED CT geprüft, die fachliche Prüfung der Zuordnungen steht aus. Wo kein passender Code gefunden wurde, ist das in der ConceptMap als `unmatched` ausgewiesen.
 
+<a name="episodenzusammenfassung"></a>
+#### Präklinische Episodenzusammenfassung
+
+Die Ressourcen aus einem Notfalleinsatz bilden ein FHIR-Dokument, die [präklinische Episodenzusammenfassung](StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html) im [Dokument-Bundle](StructureDefinition-aktin-pr-prae-bundle-episodenzusammenfassung.html). Sie ist das Gegenstück zur Episodenzusammenfassung der Notaufnahme und umfasst vorerst die Profile der Priorität 1. Dokumenttyp ist LOINC 67796-3 (EMS patient care report).
+
+| Abschnitt | LOINC | Inhalt |
+|---|---|---|
+| Vitalparameter und Scores | 8716-3 | Messwerte, qSOFA, NEWS2, Schmerz und Alter |
+| Befunde | 29545-1 | Bewusstseinslage, neurologische Auffälligkeiten, Pupillen, EKG, Atmung, Haut, psychischer Zustand |
+| Verdachtsdiagnosen | 67666-8 | Verdachtsdiagnosen |
+| Medikation | 87232-5 | Gaben im Einsatz und Vorbehandlung |
+{:.grid}
+
+Für die Abschnittscodes gilt eine Regel: ein generischer LOINC-Code, wo der Inhalt auch in der Episodenzusammenfassung der Notaufnahme oder im Hospital Discharge Report vorkommt. Ein Code der NEMSIS-Familie in LOINC, wo der Inhalt nur im Rettungsdienst vorkommt. Erstbefund und Abschlussbefund stehen in denselben Abschnitten. Die Kategorie Befundzeitpunkt an der Observation unterscheidet sie.
+
+Die Notaufnahme verweist auf dieses Dokument, siehe [Präklinische Daten in der Episodenzusammenfassung](emergencydepartment.html#praeklinik-verweis). Der Einsatz und der Aufenthalt in der Notaufnahme verweisen auf dieselbe [Notfallepisode](StructureDefinition-aktin-pr-notfallepisode.html).
+
+Ein [Beispiel zum Storyboard 2](Bundle-aktin-beispiel-prae-storyboard2.html) zeigt das Dokument mit angenommenen Werten, die zugehörige [QuestionnaireResponse](QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html) die Erfassung, aus der es entstehen soll.
+
+Zwei Punkte sind offen. Der Datensatz nennt keine Organisation des Rettungsdienstes, deshalb fehlt ein Profil für den Autor des Dokuments. Ob die Vorbehandlung einen eigenen Abschnitt bekommt, hängt davon ab, was „vorbehandelt mit“ fachlich umfasst.
+
 #### ConceptMaps zur Medikation
 
 Für die Medikation enthält der Leitfaden zwei ConceptMaps. Beide gehen von den Wertelisten „Medikamente“ und „Infusionen“ der Spezifikation aus.

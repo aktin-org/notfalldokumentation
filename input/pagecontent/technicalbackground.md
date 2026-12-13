@@ -121,7 +121,7 @@ Dieser Leitfaden wählt das Verfahren mit StructureMaps, weil die Transformation
 
 **Das Vorgehen.** Die Transformation des Notfalleinsatzprotokolls folgt sechs Regeln. Sie sind als Entwurf zu lesen und werden mit den weiteren Modulen erprobt.
 
-1. **Ein Hauptskript je Questionnaire.** Das Questionnaire verweist mit `targetStructureMap` auf ein Hauptskript. Dieses legt das Ergebnis an: ein FHIR-Dokument mit Composition, die präklinische Episodenzusammenfassung. Es erzeugt außerdem die Person und den Einsatz aus den Angaben des Protokolls.
+1. **Ein Hauptskript je Questionnaire.** Das Questionnaire verweist mit `targetStructureMap` auf ein Hauptskript. Dieses legt das Ergebnis an: ein FHIR-Dokument mit Composition, die [präklinische Episodenzusammenfassung](StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html). Es erzeugt außerdem die Person und den Einsatz aus den Angaben des Protokolls.
 2. **Module als Bausteine.** Je Themenblock gibt es ein Modul, zum Beispiel für die Medikation oder die Bewusstseinslage. Das Hauptskript bindet die Module ein. Jedes Modul schreibt seine Ressourcen in das gemeinsame Dokument und trägt sie in seinen Abschnitt der Composition ein.
 3. **Die `linkId` ist der Anker.** Wo eine Angabe in der QuestionnaireResponse steht, erkennt das Modul allein an der `linkId`. Sie ist die Kennung des Datenelements in ART-DECOR und ändert sich nicht. Der Feldname der Spezifikation steht nur im Questionnaire und nicht in der QuestionnaireResponse.
 4. **Feste Angaben kommen aus dem Modul.** Die QuestionnaireResponse liefert den Wert. Was die Ressource darüber hinaus braucht, setzt das Modul als Konstante: das Profil, den Status und den Code der Beobachtung. Das Zielprofil legt dieselben Angaben fest. Die Validierung des Ergebnisses gegen das Profil deckt eine Abweichung auf.
@@ -142,6 +142,19 @@ Am Beispiel der Bewusstseinslage zeigt die folgende Tabelle, woher jedes Element
 | `subject`, `encounter` | Person und Einsatz aus dem Hauptskript |
 | `status`, `meta.profile`, `category` (Art) | Konstanten des Moduls |
 {:.grid}
+
+Das Modul [Bewusstseinslage](StructureMap-aktin-sm-prae-bewusstseinslage.html) setzt diese Tabelle um. Sein Kern ist die Unterscheidung zwischen regulärem Wert und Sonderwert:
+
+```
+antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
+  wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage', 'Coding') "snomed";
+  wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+} "wert";
+
+antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
+  wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage', 'Coding') "grund";
+} "sonderwert";
+```
 
 **Das Beispiel Medikation.** Das Notfalleinsatzprotokoll dokumentiert ein Medikament mit einem Code, der Wirkstoff und Applikationsweg verbindet. `1001iv` steht für Fentanyl auf intravenösem Weg. Die Transformation trennt beide Aussagen.
 
@@ -182,7 +195,7 @@ Bei der Vorbehandlung gibt es keinen Applikationsweg und keinen dokumentierten Z
 
 **Sonderwerte.** Dasselbe Verfahren löst die Sonderwerte der Spezifikation auf. Aus einer Herzfrequenz mit dem Wert `-1` wird eine Observation ohne Wert mit `dataAbsentReason`. Die ConceptMaps der Präklinik führen die Sonderwerte kodierter Felder dafür in einer eigenen Gruppe.
 
-**Stand.** Die StructureMap zur Medikation ist ein Entwurf und das erste Skript dieser Art in diesem Leitfaden. Sie erzeugt noch ein eigenes Bundle. Das Hauptskript, das Profil der Composition für die präklinische Episodenzusammenfassung und das Modul zur Bewusstseinslage liegen noch nicht vor. Sie ist noch nicht mit einer Mapping-Engine ausgeführt. Ein Punkt ist offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.
+**Stand.** Zwei Module liegen als Entwurf vor: [Medikation](StructureMap-aktin-sm-prae-medikation.html) und [Bewusstseinslage](StructureMap-aktin-sm-prae-bewusstseinslage.html). Beide sind noch nicht mit einer Mapping-Engine ausgeführt. Beide erzeugen noch ein eigenes Bundle und übernehmen `subject` und `encounter` aus der QuestionnaireResponse. Das Profil der [präklinischen Episodenzusammenfassung](StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html) liegt vor. Das Hauptskript, das die Module einbindet und das Dokument anlegt, steht aus. Es entsteht, sobald ein erster Durchlauf mit einer Mapping-Engine zeigt, wie sich die im selben Lauf erzeugten Ressourcen an die Module übergeben lassen. Bei der Medikation ist ein Punkt offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.
 
 Die weiteren Elemente der Priorität 1 folgen demselben Muster. Alle Module stehen auf der Seite [FHIR Mapping Language Module](fmlmodules.html). Die Übersicht der Elemente, Zielprofile und Prioritäten steht auf der Seite [Präklinische Notfalldokumentation](prehospital.html).
 
