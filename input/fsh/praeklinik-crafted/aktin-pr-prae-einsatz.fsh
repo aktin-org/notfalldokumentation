@@ -12,6 +12,9 @@ Description: "Notfalleinsatz des Rettungsdienstes als Bezugspunkt der präklinis
 * ^experimental = false
 * identifier MS
 * identifier ^short = "Einsatznummer"
+* episodeOfCare MS
+* episodeOfCare only Reference(AKTIN_PR_notfallepisode)
+* episodeOfCare ^short = "Notfallepisode, die den Einsatz mit dem Aufenthalt in der Notaufnahme verbindet"
 * status MS
 * class MS
 * class = $v3-act-code#FLD "field"

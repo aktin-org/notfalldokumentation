@@ -4,13 +4,14 @@ Parent: Observation
 Id: aktin-pr-prae-alter
 Title: "Alter (Präklinik)"
 Description: "Alter der Patientin oder des Patienten zum Zeitpunkt des Einsatzes"
-* . ^comment = "Abbildung: Alter (5052). Das Alter ist im Notfalleinsatzprotokoll verpflichtend, das Geburtsdatum nicht. Ist das Geburtsdatum bekannt, steht es zusätzlich in Patient.birthDate (aktin-pr-patient). Bezugspunkt des Alters ist die Eintreffzeit."
+* . ^comment = "Abbildung: Alter (5052). Das Alter ist im Notfalleinsatzprotokoll verpflichtend, das Geburtsdatum nicht. Ist das Geburtsdatum bekannt, steht es zusätzlich in Patient.birthDate (aktin-pr-patient). Bezugspunkt des Alters ist die Eintreffzeit. Das Alter ist bewusst eine Observation und keine Extension an Patient: Es ist im Einsatz oft geschätzt, es gilt nur zu einem Zeitpunkt, und für die Beobachtung gibt es Standardcodes."
 * insert Meta
 * insert Version
 * insert Publisher
 * ^experimental = false
 * status MS
 * insert PraeCodeSCT ( 424144002, [[Current chronological age]], [[Alter]] )
+* insert PraeCodeLOINCZusatz ( 30525-0, [[Age]] )
 * code MS
 * subject 1..1 MS
 * subject only Reference(AKTIN_PR_patient)
