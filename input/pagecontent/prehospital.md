@@ -52,10 +52,12 @@ Für die Qualitätssicherung und für Register ist diese Form eingeführt, und d
 <a name="korrektur"></a>
 #### Korrektur der Modellierung im originalen DIVI/MIND-Datensatz
 
-Dieser Leitfaden übernimmt den Datensatz der Spezifikation an drei Stellen nicht unverändert. Dort ist die Modellierung der Spezifikation fachlich falsch, und der Fehler betrifft die Patientensicherheit.
+Dieser Leitfaden übernimmt den Datensatz der Spezifikation an drei Stellen nicht unverändert. Die fachliche Absicht der Spezifikation ist dort eindeutig, das Datenmodell setzt sie aber handwerklich falsch um: Für wiederholbare Sätze zusammengehöriger Felder fehlen die Gruppen. Dieser Modellierungsfehler betrifft insbesondere die Patientensicherheit.
 {:.alert .alert-danger}
 
-**Der Fehler: parallele Listen ohne Zusammenhang.** Die Spezifikation führt zusammengehörige Angaben als getrennte, mehrfach belegbare Felder. Für die Medikation gibt es das Mehrfachfeld „Medikamente“ und daneben das Mehrfachfeld „Dosis“. Welche Dosis zu welchem Medikament gehört, steht nirgends. Der Zusammenhang ergibt sich allein aus der Reihenfolge, in der die Werte in beiden Listen stehen.
+**Die fachliche Absicht ist richtig, ihre Umsetzung im Modell ist es nicht.** Fachlich ist gemeint, was im Einsatz geschieht: Jede Medikamentengabe hat ihr Medikament und ihre Dosis, jede Infusion ihre Menge, jeder Gefäßzugang seine Art, seinen Ort und seine Größe. An dieser Absicht ist nichts zu korrigieren. Falsch ist das Handwerk der Modellierung: Das Datenmodell kennt für solche wiederholbaren Sätze zusammengehöriger Felder keine Gruppen.
+
+**Der handwerkliche Fehler: parallele Listen ohne Zusammenhang.** Die Spezifikation führt zusammengehörige Angaben als getrennte, mehrfach belegbare Felder. Für die Medikation gibt es das Mehrfachfeld „Medikamente“ und daneben das Mehrfachfeld „Dosis“. Welche Dosis zu welchem Medikament gehört, steht nirgends. Der Zusammenhang ergibt sich allein aus der Reihenfolge, in der die Werte in beiden Listen stehen.
 
 Ein Beispiel: Im Einsatz werden Fentanyl, Midazolam und Adrenalin gegeben, dokumentiert sind die Dosen 0,1 mg und 5 mg.
 
@@ -77,7 +79,7 @@ Aus den Daten selbst ist nicht zu erkennen, zu welchem der drei Medikamente die 
 | Gefäßzugang | Art (5175), Ort (5177), Seite (5179), Größe (5180), Anzahl (5182) und drei Freitextfelder (5176, 5178, 5181) | Bei mehreren Zugängen ist nicht erkennbar, welche Größe an welchem Ort und auf welcher Seite liegt |
 {:.grid}
 
-**Der Grundsatz dahinter.** Zusammengehörige Angaben bilden eine Gruppe, und die Wiederholung gehört an die Gruppe, nicht an das einzelne Feld. Gruppierung und Kardinalität zählen zu den sechs Grundkonzepten der klinischen Informationsmodellierung, die Scott und Heitmann als Schwellenkonzepte beschreiben: Datendefinitionen, Beispiele und Belege, Gruppierung, Datentypen, Wertelisten und Kardinalität. Wer an einem Datensatz mitarbeitet, muss diese Konzepte verstanden haben, damit ein Modell entsteht, das einen sicheren und verlässlichen Informationsaustausch trägt. Ein flaches Formular mit nebeneinanderstehenden Mehrfachfeldern erfüllt das nicht.
+**Der Grundsatz dahinter.** Zusammengehörige Angaben bilden eine Gruppe, und die Wiederholung gehört an die Gruppe, nicht an das einzelne Feld. Gruppierung und Kardinalität zählen zu den sechs Grundkonzepten der klinischen Informationsmodellierung, die Scott und Heitmann als Schwellenkonzepte beschreiben: Datendefinitionen, Beispiele und Belege, Gruppierung, Datentypen, Wertelisten und Kardinalität. Diese Konzepte gehören zum Handwerk der Modellierung und nicht zum medizinischen Fachinhalt. Ein Datensatz kann deshalb fachlich richtig und zugleich handwerklich falsch modelliert sein. Erst die richtige Anwendung dieser Konzepte ergibt ein Modell, das einen sicheren und verlässlichen Informationsaustausch trägt. Ein flaches Formular mit nebeneinanderstehenden Mehrfachfeldern erfüllt das nicht.
 
 **Die Korrektur.** Im ART-DECOR-Datensatz sind drei wiederholbare Gruppen ergänzt. Sie fassen die Felder zusammen, die zusammengehören. Die Wiederholung liegt an der Gruppe, die Felder darin kommen je Gruppe höchstens einmal vor.
 
@@ -88,11 +90,11 @@ Aus den Daten selbst ist nicht zu erkennen, zu welchem der drei Medikamente die 
 | Einzelner Gefäßzugang | 5283 | 0..* | Art, Ort, Seite, Größe, Anzahl und die drei Freitextfelder (5175 bis 5182), je 0..1 |
 {:.grid}
 
-Die Felder selbst bleiben unverändert: Nummern, Feldnamen, Wertelisten und Beschreibungen entsprechen der Spezifikation. Geändert ist allein die Struktur. Die Gruppen stehen in den Transaktionen [Erfassung Notfalleinsatzprotokoll](scenarios.html#notfalleinsatz) und [MIND-Export](scenarios.html#mind-export), im Questionnaire und in den logischen Modellen. Der MIND-Export als XML kann die flachen Felder weiter liefern, indem er die Gruppen in ihrer Reihenfolge auflöst. Der umgekehrte Weg ist nicht verlässlich möglich.
+Die Felder selbst bleiben unverändert: Nummern, Feldnamen, Wertelisten und Beschreibungen entsprechen der Spezifikation. Geändert ist allein die Struktur. Die Korrektur stellt damit im Modell her, was fachlich gemeint ist. Die Gruppen stehen in den Transaktionen [Erfassung Notfalleinsatzprotokoll](scenarios.html#notfalleinsatz) und [MIND-Export](scenarios.html#mind-export), im Questionnaire und in den logischen Modellen. Der MIND-Export als XML kann die flachen Felder weiter liefern, indem er die Gruppen in ihrer Reihenfolge auflöst. Der umgekehrte Weg ist nicht verlässlich möglich.
 
 Erst mit dieser Korrektur lässt sich eine Medikamentengabe als eigene Ressource mit Wirkstoff, Applikationsweg und Dosis in die AKTIN Akte überführen, wie es der Abschnitt [Transformation mit der FHIR Mapping Language](technicalbackground.html#fml) zeigt.
 
-**Weitere Kandidaten.** Zwei mildere Formen desselben Musters sind noch nicht korrigiert. Freitextfelder wie „Sonstige Diagnose“ oder „Sonstige neurologische Auffälligkeiten“ hängen an einem Code „Sonstige“ in einem anderen Mehrfachfeld. Bei den beteiligten Rettungsmitteln und den Funkrufnamen der Fahrzeuge ist der Zusammenhang zu prüfen. Die Korrekturen sind als Vorschlag für die nächste Fassung der Spezifikation gedacht.
+**Weitere Kandidaten.** Zwei mildere Formen desselben handwerklichen Fehlers sind noch nicht korrigiert. Freitextfelder wie „Sonstige Diagnose“ oder „Sonstige neurologische Auffälligkeiten“ hängen an einem Code „Sonstige“ in einem anderen Mehrfachfeld. Bei den beteiligten Rettungsmitteln und den Funkrufnamen der Fahrzeuge ist der Zusammenhang zu prüfen. Die Korrekturen sind als Vorschlag für die nächste Fassung der Spezifikation gedacht.
 
 #### Vorhaben: von der Erfassung in die AKTIN Akte
 
