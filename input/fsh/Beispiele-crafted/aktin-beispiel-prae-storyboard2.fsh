@@ -100,8 +100,8 @@ Usage: #inline
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * effectiveDateTime = "2024-01-16T18:49:00+01:00"
-* category[0] = http://terminology.hl7.org/CodeSystem/observation-category#survey
-* category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
+* category[survey] = http://terminology.hl7.org/CodeSystem/observation-category#survey
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
 * valueQuantity = 12 '1' "Punkte"
 * component[Eye].valueCodeableConcept = $LOINC#LA6555-2 "Eye opening to verbal command"
 * component[Verbal].valueCodeableConcept = $LOINC#LA6560-2 "Confused"
@@ -116,8 +116,8 @@ Usage: #inline
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * effectiveDateTime = "2024-01-16T18:49:00+01:00"
-* category[0] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
-* category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
+* category[VSCat] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
 * valueQuantity = 24 '/min' "/min"
 
 Instance: PSB2SpO2Erst
@@ -129,8 +129,8 @@ Usage: #inline
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * effectiveDateTime = "2024-01-16T18:49:00+01:00"
-* category[0] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
-* category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
+* category[VSCat] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
 * valueQuantity = 89 '%' "%"
 
 Instance: PSB2SpO2RaumluftErst
@@ -154,8 +154,8 @@ Usage: #inline
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * effectiveDateTime = "2024-01-16T18:49:00+01:00"
-* category[0] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
-* category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
+* category[VSCat] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
 * component[SystolicBP].valueQuantity = 90 'mm[Hg]' "mmHg"
 * component[DiastolicBP].valueQuantity = 55 'mm[Hg]' "mmHg"
 
@@ -168,8 +168,8 @@ Usage: #inline
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * effectiveDateTime = "2024-01-16T18:49:00+01:00"
-* category[0] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
-* category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
+* category[VSCat] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
 * valueQuantity = 112 '/min' "/min"
 
 Instance: PSB2Temperatur
@@ -181,8 +181,8 @@ Usage: #inline
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * effectiveDateTime = "2024-01-16T18:49:00+01:00"
-* category[0] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
-* category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
+* category[VSCat] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
 * valueQuantity = 38.9 'Cel' "°C"
 
 Instance: PSB2Blutzucker
@@ -235,8 +235,8 @@ Usage: #inline
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * effectiveDateTime = "2024-01-16T19:16:00+01:00"
-* category[0] = http://terminology.hl7.org/CodeSystem/observation-category#survey
-* category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
+* category[survey] = http://terminology.hl7.org/CodeSystem/observation-category#survey
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
 * valueQuantity = 12 '1' "Punkte"
 * component[Eye].valueCodeableConcept = $LOINC#LA6555-2 "Eye opening to verbal command"
 * component[Verbal].valueCodeableConcept = $LOINC#LA6560-2 "Confused"
@@ -251,8 +251,8 @@ Usage: #inline
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * effectiveDateTime = "2024-01-16T19:16:00+01:00"
-* category[0] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
-* category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
+* category[VSCat] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
 * valueQuantity = 22 '/min' "/min"
 
 Instance: PSB2SpO2Abschluss
@@ -264,8 +264,8 @@ Usage: #inline
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * effectiveDateTime = "2024-01-16T19:16:00+01:00"
-* category[0] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
-* category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
+* category[VSCat] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
 * valueQuantity = 93 '%' "%"
 
 Instance: PSB2SpO2RaumluftAbschluss
@@ -289,8 +289,8 @@ Usage: #inline
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * effectiveDateTime = "2024-01-16T19:16:00+01:00"
-* category[0] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
-* category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
+* category[VSCat] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
 * component[SystolicBP].valueQuantity = 95 'mm[Hg]' "mmHg"
 * component[DiastolicBP].valueQuantity = 58 'mm[Hg]' "mmHg"
 
@@ -303,8 +303,8 @@ Usage: #inline
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * effectiveDateTime = "2024-01-16T19:16:00+01:00"
-* category[0] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
-* category[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
+* category[VSCat] = http://terminology.hl7.org/CodeSystem/observation-category#vital-signs
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
 * valueQuantity = 106 '/min' "/min"
 
 Instance: PSB2Verdachtsdiagnose
@@ -312,6 +312,7 @@ InstanceOf: AKTIN_PR_prae_verdachtsdiagnose
 Usage: #inline
 * verificationStatus = $condition-ver-status#provisional
 * code.coding[MIND] = http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen#1808 "Sepsis/sept. Schock"
+* code.text = "Sepsis/sept. Schock"
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * recordedDate = "2024-01-16T18:49:00+01:00"
@@ -322,7 +323,7 @@ Usage: #inline
 * status = #completed
 * medicationCodeableConcept.coding[MIND-Infusion] = http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen#3002iv "Vollelektrolytlösung i.v."
 * medicationCodeableConcept.coding[SCT] = $SCT#312061002 "Electrolyte-containing product"
-* medicationCodeableConcept.coding[ATC-DE] = $ATC_DE#B05BB01 "Elektrolyte"
+* medicationCodeableConcept.coding[ATC-DE] = $ATC_DE#B05BB01 "electrolytes"
 * medicationCodeableConcept.coding[ATC-DE].version = "2026"
 * medicationCodeableConcept.text = "Vollelektrolytlösung i.v."
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"

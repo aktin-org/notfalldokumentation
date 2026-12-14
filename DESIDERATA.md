@@ -175,8 +175,8 @@ Diese Punkte stammen aus dem Austausch der Agenten (`_AGENTEN_AMAL_IGOR.md`, Ein
 | Nr | Frage | Vorläufig | Folge, solange offen |
 |---|---|---|---|
 | D-04.1 | Sammelcodes der Spezifikation: Ziel in den ConceptMaps. „Methyl-/Prednisolon“ geht auf ATC `H02AB` und SNOMED CT 419933005 „Glucocorticoid“. „Sedativa/Antiepileptika“ geht auf ATC `N`. „Antihypertensiva/Vasodilatantien“ geht auf ATC `C`. | eingetragen mit der Äquivalenz `wider` | `N` und `C` sind die erste Ebene des ATC und sagen fast nichts. Die Alternative wäre eine Regel im Modul, die zwei Codings erzeugt. |
-| D-04.2 | Codes ohne Ziel in SNOMED CT: `09` Herdblick, `97` vorbestehendes neurologisches Defizit (neurologische Auffälligkeiten), `00` keine (Pupillenweite je Seite) | `unmatched` | Die Transformation bricht bei diesen Werten ab. Für `09` gibt es den Kandidaten 1231632004 „Sustained horizontal conjugate gaze deviation“, er ist enger als „Herdblick“. |
-| D-04.3 | Sprache der ATC-Anzeigenamen. Das System der ConceptMap ist das des BfArM, die Anzeigenamen sind die englischen der WHO. | englisch in der ConceptMap, deutsch im Beispiel zu Storyboard 2 | Ergebnis der Transformation und Beispiel unterscheiden sich im Anzeigenamen. |
+| D-04.2 | Codes ohne Ziel in SNOMED CT: `09` Herdblick, `97` vorbestehendes neurologisches Defizit (neurologische Auffälligkeiten), `00` keine (Pupillenweite je Seite) | `09` geht seit dem 14.12.2026 auf 1231632004 „Sustained horizontal conjugate gaze deviation“ (`narrower`). Geprüfte Alternative: 1119531008 „Visual gaze preference“, weiter gefasst. `97` und `00` bleiben `unmatched`. Für `97` ist 264552009 „Neurological deficit“ geprüft und verworfen: Der Code trägt „vorbestehend“ nicht. | Für `97` steht im Wert nur der Code der Spezifikation, die Transformation bricht nicht ab. Zu entscheiden: Gehört ein vorbestehendes Defizit überhaupt in das Profil der akuten Auffälligkeiten, oder in eine eigene Ressource zur Vorgeschichte? |
+| D-04.3 | Sprache der ATC-Anzeigenamen. Das System der ConceptMap ist das des BfArM, die Anzeigenamen sind die englischen der WHO. | Entschieden von Kai am 14.12.2026: immer englisch. Die Beispiele sind angepasst. | Möglich ist eine Warnung des Validators, wenn das Code System des BfArM deutsche Anzeigenamen führt. |
 | D-04.4 | Zielsystem der Verdachtsdiagnosen (5131): ICD-10-GM oder SNOMED CT | kein Ziel, die Condition trägt nur den Code der Spezifikation | Es gibt keine ConceptMap und kein Modul. |
 | D-04.5 | Reihenfolge der Einträge im Bundle | Composition an erster Stelle, der Rest folgt den Regeln des Hauptskripts | Der Vergleich in den Tests muss Einträge über Profil und Inhalt zuordnen. |
 | D-04.6 | Zeitpunkt der Medikationsgabe. Das Protokoll kennt keinen Zeitpunkt je Gabe. | Zeitpunkt der Dokumentation | Das Beispiel zu Storyboard 2 führt stattdessen einen Zeitraum. |
@@ -203,3 +203,28 @@ Diese Punkte stammen aus dem Austausch der Agenten (`_AGENTEN_AMAL_IGOR.md`, Ein
 **Warum das zählt.** Die Notaufnahme ordnet das Einsatzprotokoll über die Einsatznummer zu. Ohne Namensraum ist eine Einsatznummer nur innerhalb einer Leitstelle eindeutig.
 
 **Zu entscheiden.** Braucht die Spezifikation einen Namensraum je Leitstelle, oder erhält die Laufzeitumgebung ihn als Parameter der Installation? Dasselbe gilt für die Projekt-ID und den Namen des Standorts.
+
+## D-07 Bekannte Fehler im QA-Bericht, die bewusst stehen bleiben
+
+Entschieden von Kai am 14.12.2026. Beide Fehler stammen aus der Terminologieprüfung und nicht aus den Profilen.
+
+| Fehler | Ursache | Entscheidung | Erledigt, wenn |
+|---|---|---|---|
+| SNOMED-CT-Code 4251000202104 „Regular heart rhythm“ ist unbekannt (Werteliste `aktin-vs-prae-herzrhythmus-sct`, ConceptMap `aktin-cm-prae-herzrhythmus`) | Das Konzept steht im Arbeitsstand von SNOMED International im Kernmodul. Die veröffentlichten Ausgaben vom 01.07.2026 und vom 01.12.2026 enthalten es nicht. Ein veröffentlichtes Befundkonzept für einen regelmäßigen Herzrhythmus gibt es nicht. | Code behalten. Kai erwartet das Konzept mit einer der nächsten monatlichen Ausgaben, voraussichtlich im Januar 2027. | der Terminologieserver des IG Publishers eine Ausgabe mit dem Konzept lädt |
+| Medientyp `application/fhir+json` ist nicht in der Werteliste MimeType (Dokumentverweis auf das Einsatzprotokoll im Notaufnahme-Beispiel zu Storyboard 2, zwei Meldungen) | Der Terminologieserver kennt den Medientyp nicht. Er ist der zutreffende Medientyp für ein FHIR-Dokument in JSON. | So lassen. | der Terminologieserver den Medientyp kennt |
+
+Ausweichmuster für den Herzrhythmus, falls das Konzept nicht erscheint: Observation mit dem Code 364074009 „Regularity of heart rhythm“ und den Werten 17854005 „Regular“ und einem Qualifier für „unregelmäßig“.
+
+## D-08 Versichertennummer (5065): Inhalt des Feldes klären
+
+**Befund.** Das Feld „Versichertennummer“ ist im Datensatz 7.1 eine freie Zeichenkette. Die Spezifikation sagt nicht, welche Nummer gemeint ist: die Krankenversichertennummer der gesetzlichen Krankenversicherung, die Nummer einer privaten Versicherung, die Nummer einer Berufsgenossenschaft oder eines anderen Kostenträgers.
+
+**Stand der Transformation (14.12.2026).** Das Hauptskript übernimmt die Antwort nur dann als Kennung der Person (`Patient.identifier`, Typ KVZ10), wenn sie die Form der Krankenversichertennummer der GKV hat, also ein Großbuchstabe und neun Ziffern. Jede andere Antwort wird nicht übernommen. Das Skript gibt dafür eine Meldung aus (`log`), die Meldung nennt die Nummer nicht. Die Prüfziffer wird nicht geprüft. Ein Tippfehler in einer GKV-Nummer führt deshalb entweder zur Meldung oder bleibt unbemerkt.
+
+**Entscheidungsanforderung.**
+
+1. Die Bedeutung des Feldes ist genauer zu beschreiben: Welche Nummern sind zulässig, und woran erkennt ein Empfänger die Art der Nummer? Naheliegend ist der Bezug zu den Feldern des Kostenträgers.
+2. Danach ist die Regel der Transformation zu überdenken. Zur Wahl stehen: die Prüfziffer prüfen, andere Nummern in die Coverage übernehmen (Priorität 2), oder eine Nummer ohne erkennbare Art als Kennung ohne Typ führen.
+
+**Folge, solange offen.** Die Meldung erscheint heute nur in der ausführlichen Ausgabe der Laufzeitumgebung, nicht im Prüfbericht des Laufs.
+

@@ -1,6 +1,6 @@
 map "http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde" = "aktin-sm-prae-befunde"
 
-// Modul Befunde: kodierte Befunde des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Befunde, bisher die Bewusstseinslage
+// Modul Befunde: kodierte Befunde des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Befunde
 
 uses "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse" alias QuestionnaireResponse as source
 uses "http://hl7.org/fhir/StructureDefinition/Bundle" alias Bundle as target
@@ -9,85 +9,268 @@ uses "http://hl7.org/fhir/StructureDefinition/Observation" alias Observation as 
 
 // Quelle: QuestionnaireResponse zum Questionnaire
 //         http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll
-// Ziel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage
+// Ziel:   je Antwort eine Observation nach dem Profil des Befunds
 // Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.
 //         Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.
 //         Es legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.
-//         Weitere kodierte Befunde (EKG, Haut, Atmung und andere) kommen als Regeln dieses Moduls hinzu.
 //
-// Woher kommt was (Bewusstseinslage):
-//   WO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Feld 5075 (Bewusstsein1), Zeitpunkt 5095
-//                               Abschlussbefund: Gruppe 5206, Feld 5207 (Bewusstsein2), Zeitpunkt 5222
-//   Observation.code            Konstante des Moduls: SNOMED CT 6942003 Level of consciousness
+// Befunde dieses Moduls (Feld im Erstbefund, Gruppe 5074):
+//   Bewusstseinslage (5075, im Abschlussbefund 5207)   aktin-pr-prae-bewusstseinslage
+//   Neurologische Auffälligkeiten (5077, Freitext 5102) aktin-pr-prae-neurologische-auffaelligkeit
+//   EKG-Befund (5079)                                   aktin-pr-prae-ekg-befund
+//   Atmung (5089)                                       aktin-pr-prae-atmung
+//   Hautbefund (5090)                                   aktin-pr-prae-hautbefund
+//   Psychischer Zustand (5091)                          aktin-pr-prae-psychischer-zustand
+//   Kraft je Extremität (5103 bis 5106)                 aktin-pr-prae-extremitaetenbewegung
+//   Herzaktion rhythmisch (5113)                        aktin-pr-prae-herzrhythmus
+// Die Pupillenbefunde (5092, 5093, 5107 bis 5110) folgen, sobald ihr Modell entschieden ist.
+//
+// Woher kommt was:
+//   WO (Anker ist die linkId)   Erstbefund: Gruppe 5074, Zeitpunkt 5095. Abschlussbefund: Gruppe 5206, Zeitpunkt 5222
+//   Observation.code            Konstante des Moduls je Befund (SNOMED CT). Das Profil legt denselben Code fest.
 //   Observation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe
-//   Observation.value[x]        Antwort, übersetzt mit ConceptMap aktin-cm-prae-bewusstseinslage (SNOMED CT).
+//   Observation.value[x]        Antwort, übersetzt mit der ConceptMap des Befunds (SNOMED CT).
 //                               Der Code der Spezifikation bleibt als weiteres Coding erhalten.
+//                               Hat ein Code in der ConceptMap kein Ziel, steht nur der Code der Spezifikation im Wert.
 //   Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,
 //                               über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].
-//   Observation.effective[x]    Antwort auf das Zeitpunktfeld derselben Gruppe, falls vorhanden
+//   Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.
+//   Observation.bodySite        nur Kraft je Extremität: Konstante je Feld
 //   subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat
 //   id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt
+//   Mehrfach belegbare Felder   je Antwort eine eigene Observation
 
-group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle, target dokument : Composition, target patient, target einsatz) {
+group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle, target dokument : Composition, target patient : Reference, target einsatz : Reference) {
   // Abschnitt Befunde (LOINC 29545-1). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat.
-  qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5074' or linkId = '2.16.840.1.113883.2.6.60.9.2.5206').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5075' or linkId = '2.16.840.1.113883.2.6.60.9.2.5207').answer.exists()) -> dokument.section as abschnitt then {
+  qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5074' or linkId = '2.16.840.1.113883.2.6.60.9.2.5206').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5075' or linkId = '2.16.840.1.113883.2.6.60.9.2.5077' or linkId = '2.16.840.1.113883.2.6.60.9.2.5079' or linkId = '2.16.840.1.113883.2.6.60.9.2.5089' or linkId = '2.16.840.1.113883.2.6.60.9.2.5090' or linkId = '2.16.840.1.113883.2.6.60.9.2.5091' or linkId = '2.16.840.1.113883.2.6.60.9.2.5102' or linkId = '2.16.840.1.113883.2.6.60.9.2.5103' or linkId = '2.16.840.1.113883.2.6.60.9.2.5104' or linkId = '2.16.840.1.113883.2.6.60.9.2.5105' or linkId = '2.16.840.1.113883.2.6.60.9.2.5106' or linkId = '2.16.840.1.113883.2.6.60.9.2.5113' or linkId = '2.16.840.1.113883.2.6.60.9.2.5207').answer.exists()) -> dokument.section as abschnitt then {
     qr -> abschnitt.title = 'Befunde' "titel";
     qr -> abschnitt.code as code, code.coding as c, c.system = 'http://loinc.org', c.code = '29545-1', c.display = 'Physical findings note', code.text = 'Befunde' "code";
     qr -> abschnitt.text as text, text.status = 'generated', text.div = '<div xmlns="http://www.w3.org/1999/xhtml">Befunde: siehe die strukturierten Einträge dieses Abschnitts.</div>' "text";
 
-
-    // Erstbefund: Gruppe 5074, Feld 5075, Zeitpunkt 5095
-    qr.item as befunde where (linkId = '2.16.840.1.113883.2.6.60.9.2.5074') then {
-      befunde.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5075') then {
+    qr.item as gruppe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5074' or linkId = '2.16.840.1.113883.2.6.60.9.2.5206') then {
+      // Bewusstseinslage (5075)
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5075') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
-          antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'erstbefund' "befundzeitpunkt";
-          befunde.item as zeitFeld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5095') then {
-            zeitFeld.answer as zeitAntwort then {
-              zeitAntwort.value as zeit -> obs.effective = zeit "zeitpunkt";
-            } "zeitAntwort";
-          } "zeitFeld";
-          antwort then Bewusstseinslage(antwort, obs, patient, einsatz) "befundFuellen";
-        } "observation";
-      } "feld";
-    } "erstbefund";
-
-    // Abschlussbefund bei Übergabe: Gruppe 5206, Feld 5207, Zeitpunkt 5222
-    qr.item as befunde where (linkId = '2.16.840.1.113883.2.6.60.9.2.5206') then {
-      befunde.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5207') then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort then Bewusstseinslage(antwort, obs) "befund";
+        } "observation5075";
+      } "feld5075";
+      // Neurologische Auffälligkeit (5077)
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5077') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
-          antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'abschlussbefund' "befundzeitpunkt";
-          befunde.item as zeitFeld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5222') then {
-            zeitFeld.answer as zeitAntwort then {
-              zeitAntwort.value as zeit -> obs.effective = zeit "zeitpunkt";
-            } "zeitAntwort";
-          } "zeitFeld";
-          antwort then Bewusstseinslage(antwort, obs, patient, einsatz) "befundFuellen";
-        } "observation";
-      } "feld";
-    } "abschlussbefund";
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort then NeurologischeAuffaelligkeit(antwort, obs) "befund";
+        } "observation5077";
+      } "feld5077";
+      // EKG-Befund (5079)
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5079') then {
+        feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort then EkgBefund(antwort, obs) "befund";
+        } "observation5079";
+      } "feld5079";
+      // Atmung (klinisch) (5089)
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5089') then {
+        feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort then Atmung(antwort, obs) "befund";
+        } "observation5089";
+      } "feld5089";
+      // Hautbefund (5090)
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5090') then {
+        feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort then Hautbefund(antwort, obs) "befund";
+        } "observation5090";
+      } "feld5090";
+      // Psychischer Zustand (5091)
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5091') then {
+        feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort then PsychischerZustand(antwort, obs) "befund";
+        } "observation5091";
+      } "feld5091";
+      // Kraft der Extremität (5103), Structure of right upper limb
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5103') then {
+        feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '6921000', c.display = 'Structure of right upper limb' "extremitaet";
+          antwort then Extremitaetenbewegung(antwort, obs) "befund";
+        } "observation5103";
+      } "feld5103";
+      // Kraft der Extremität (5104), Structure of left upper limb
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5104') then {
+        feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '80768000', c.display = 'Structure of left upper limb' "extremitaet";
+          antwort then Extremitaetenbewegung(antwort, obs) "befund";
+        } "observation5104";
+      } "feld5104";
+      // Kraft der Extremität (5105), Structure of right lower limb
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5105') then {
+        feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '62175007', c.display = 'Structure of right lower limb' "extremitaet";
+          antwort then Extremitaetenbewegung(antwort, obs) "befund";
+        } "observation5105";
+      } "feld5105";
+      // Kraft der Extremität (5106), Structure of left lower limb
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5106') then {
+        feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '32153003', c.display = 'Structure of left lower limb' "extremitaet";
+          antwort then Extremitaetenbewegung(antwort, obs) "befund";
+        } "observation5106";
+      } "feld5106";
+      // Herzaktion rhythmisch (5113)
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5113') then {
+        feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort then Herzrhythmus(antwort, obs) "befund";
+        } "observation5113";
+      } "feld5113";
+      // Bewusstseinslage (5207)
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5207') then {
+        feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort then Bewusstseinslage(antwort, obs) "befund";
+        } "observation5207";
+      } "feld5207";
+      // Sonstige neurologische Auffälligkeiten (5102): Freitext, Code 74964007 Other
+      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5102') then {
+        feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort then NeurologischeAuffaelligkeitSonstige(antwort, obs) "befund";
+        } "observation5102";
+      } "feld5102";
+    } "gruppe";
   } "abschnitt";
 }
 
-group Bewusstseinslage(source antwort, target obs : Observation, target patient, target einsatz) {
-  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage' "profil";
+// Angaben, die alle Observations dieses Moduls teilen
+group BefundKopf(source qr : QuestionnaireResponse, source gruppe, source antwort, target obs : Observation, target patient : Reference, target einsatz : Reference) {
   antwort -> obs.status = 'final' "status";
   antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'exam' "art";
-
-  // Der Code der Beobachtung ist eine Konstante des Moduls. Das Profil legt denselben Code fest.
-  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '6942003', c.display = 'Level of consciousness', code.text = 'Bewusstseinslage' "code";
-
-  // Verweise auf die im selben Lauf angelegten Ressourcen
+  gruppe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5074') -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'erstbefund' "erstbefund";
+  gruppe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5206') -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'abschlussbefund' "abschlussbefund";
   antwort -> obs.subject = patient "patient";
   antwort -> obs.encounter = einsatz "einsatz";
+  gruppe.item as zeitFeld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5095' or linkId = '2.16.840.1.113883.2.6.60.9.2.5222') then {
+    zeitFeld.answer as zeitAntwort then {
+      zeitAntwort.value as zeit -> obs.effective = zeit "zeitpunkt";
+    } "zeitAntwort";
+  } "zeitFeld";
+  // Ersatzregel (entschieden am 14.12.2026): Fehlt der Zeitpunkt der Gruppe, gilt authored
+  gruppe where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5095' or linkId = '2.16.840.1.113883.2.6.60.9.2.5222').answer.empty()) then {
+    qr.authored as authored -> obs.effective = authored "ersatz";
+  } "zeitErsatz";
+}
 
-  // Regulärer Wert: SNOMED CT aus der ConceptMap, der Code der Spezifikation bleibt daneben stehen
+// Bewusstseinslage: ConceptMap aktin-cm-prae-bewusstseinslage
+group Bewusstseinslage(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '6942003', c.display = 'Level of consciousness', code.text = 'Bewusstseinslage' "code";
   antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
     wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage', 'Coding') "snomed";
     wertcode -> wert.coding = wertcode "codeDerSpezifikation";
   } "wert";
-
-  // Sonderwert: kein Wert, stattdessen dataAbsentReason aus der zweiten Gruppe der ConceptMap
   antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
     wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage', 'Coding') "grund";
   } "sonderwert";
+}
+
+// Neurologische Auffälligkeit: ConceptMap aktin-cm-prae-neurologische-auffaelligkeiten
+group NeurologischeAuffaelligkeit(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-neurologische-auffaelligkeit' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '102957003', c.display = 'Neurological finding', code.text = 'Neurologische Auffälligkeit' "code";
+  antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
+    // Ohne Ziel in der ConceptMap: 97. Dann steht nur der Code der Spezifikation im Wert.
+    wertcode where (code != '97') -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-neurologische-auffaelligkeiten', 'Coding') "snomed";
+    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+  } "wert";
+  antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
+    wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-neurologische-auffaelligkeiten', 'Coding') "grund";
+  } "sonderwert";
+}
+
+// EKG-Befund: ConceptMap aktin-cm-prae-ekg-befund
+group EkgBefund(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-ekg-befund' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '271921002', c.display = 'Electrocardiogram finding', code.text = 'EKG-Befund' "code";
+  antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
+    wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-ekg-befund', 'Coding') "snomed";
+    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+  } "wert";
+  antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
+    wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-ekg-befund', 'Coding') "grund";
+  } "sonderwert";
+}
+
+// Atmung (klinisch): ConceptMap aktin-cm-prae-atmung
+group Atmung(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-atmung' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '106048009', c.display = 'Respiratory finding', code.text = 'Atmung (klinisch)' "code";
+  antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
+    wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-atmung', 'Coding') "snomed";
+    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+  } "wert";
+  antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
+    wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-atmung', 'Coding') "grund";
+  } "sonderwert";
+}
+
+// Hautbefund: ConceptMap aktin-cm-prae-hautbefund
+group Hautbefund(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-hautbefund' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '106076001', c.display = 'Skin finding', code.text = 'Hautbefund' "code";
+  antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
+    wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-hautbefund', 'Coding') "snomed";
+    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+  } "wert";
+  antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
+    wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-hautbefund', 'Coding') "grund";
+  } "sonderwert";
+}
+
+// Psychischer Zustand: ConceptMap aktin-cm-prae-psychischer-zustand
+group PsychischerZustand(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-psychischer-zustand' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '363870007', c.display = 'Mental state, behavior / psychosocial function observable', code.text = 'Psychischer Zustand' "code";
+  antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
+    wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-psychischer-zustand', 'Coding') "snomed";
+    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+  } "wert";
+  antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
+    wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-psychischer-zustand', 'Coding') "grund";
+  } "sonderwert";
+}
+
+// Kraft der Extremität: ConceptMap aktin-cm-prae-extremitaetenbewegung
+group Extremitaetenbewegung(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-extremitaetenbewegung' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '271708004', c.display = 'Finding of power of skeletal muscle', code.text = 'Kraft der Extremität' "code";
+  antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
+    wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-extremitaetenbewegung', 'Coding') "snomed";
+    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+  } "wert";
+  antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
+    wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-extremitaetenbewegung', 'Coding') "grund";
+  } "sonderwert";
+}
+
+// Herzaktion rhythmisch: ConceptMap aktin-cm-prae-herzrhythmus
+group Herzrhythmus(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-herzrhythmus' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '364074009', c.display = 'Regularity of heart rhythm', code.text = 'Herzaktion rhythmisch' "code";
+  antwort.value : Coding as wertcode -> obs.value = create('CodeableConcept') as wert then {
+    wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-herzrhythmus', 'Coding') "snomed";
+    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+  } "wert";
+}
+
+// Sonstige neurologische Auffälligkeiten: Freitext im Wert, Code 74964007 Other
+group NeurologischeAuffaelligkeitSonstige(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-neurologische-auffaelligkeit' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '102957003', c.display = 'Neurological finding', code.text = 'Neurologische Auffälligkeit' "code";
+  antwort.value as freitext -> obs.value = create('CodeableConcept') as wert, wert.coding as c, c.system = 'http://snomed.info/sct', c.code = '74964007', c.display = 'Other', wert.text = freitext "wert";
 }

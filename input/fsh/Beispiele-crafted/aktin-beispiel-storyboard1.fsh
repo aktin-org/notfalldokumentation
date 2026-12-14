@@ -150,7 +150,8 @@ Instance: SB1Diclofenac
 InstanceOf: ISiKMedikationsVerabreichung
 Usage: #inline
 * status = #completed
-* medicationCodeableConcept.coding[ATC-DE] = $ATC_DE#M01AB05 "Diclofenac"
+* medicationCodeableConcept.coding[ATC-DE] = $ATC_DE#M01AB05 "diclofenac"
+* medicationCodeableConcept.coding[ATC-DE].version = "2026"
 * medicationCodeableConcept.text = "Diclofenac"
 * subject.reference = "urn:uuid:28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2"
 * context.reference = "urn:uuid:5ea648a0-ffec-40c2-9a4d-4b3fef4035c6"
@@ -160,7 +161,8 @@ Instance: SB1Ibuprofen
 InstanceOf: ISiKMedikationsVerabreichung
 Usage: #inline
 * status = #completed
-* medicationCodeableConcept.coding[ATC-DE] = $ATC_DE#M01AE01 "Ibuprofen"
+* medicationCodeableConcept.coding[ATC-DE] = $ATC_DE#M01AE01 "ibuprofen"
+* medicationCodeableConcept.coding[ATC-DE].version = "2026"
 * medicationCodeableConcept.text = "Ibuprofen"
 * subject.reference = "urn:uuid:28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2"
 * context.reference = "urn:uuid:5ea648a0-ffec-40c2-9a4d-4b3fef4035c6"

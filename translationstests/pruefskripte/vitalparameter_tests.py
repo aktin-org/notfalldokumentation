@@ -1,11 +1,16 @@
-import json,copy,subprocess,os,sys,collections
-R="/tmp/claude-0/s/319009781366/scratchpad/r3"; W=R+"/vit/out"; os.makedirs(W,exist_ok=True)
-JAR="/mnt/user-data/uploads/fml3t/fml-runtime/target/fml-runtime-0.1.0.jar"
+import json,copy,subprocess,os,sys,collections,argparse,tempfile
+"""Tests des Moduls aktin-sm-prae-vitalparameter (Welle 1, erste Haelfte) ueber das Hauptskript.
+Aufruf: python3 vitalparameter_tests.py --base <translationstests> --maps <input/maps> --conceptmaps <Ordner> --jar <fml-runtime.jar>"""
+ap=argparse.ArgumentParser(); ap.add_argument("--base",required=True); ap.add_argument("--maps",required=True)
+ap.add_argument("--conceptmaps",required=True); ap.add_argument("--jar",required=True); ap.add_argument("--work",default="")
+A=ap.parse_args()
+W=A.work or tempfile.mkdtemp(prefix="vital-"); os.makedirs(W,exist_ok=True)
+JAR=A.jar
 MAIN="http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung"
 P="2.16.840.1.113883.2.6.60.9.2."
-src=json.load(open(R+"/base/aktin-sm-prae-episodenzusammenfassung/input/QuestionnaireResponse-storyboard2.json"))
-exp=json.load(open(R+"/base/aktin-sm-prae-episodenzusammenfassung/expected/Bundle-storyboard2.json"))
-maps=R+"/vmaps"; cms=R+"/base/minimal/conceptmaps"
+src=json.load(open(A.base+"/aktin-sm-prae-episodenzusammenfassung/input/QuestionnaireResponse-storyboard2.json",encoding="utf-8"))
+exp=json.load(open(A.base+"/aktin-sm-prae-episodenzusammenfassung/expected/Bundle-storyboard2.json",encoding="utf-8"))
+maps=A.maps; cms=A.conceptmaps
 def run(key,qr,extra=()):
     p=f"{W}/{key}.qr.json"; json.dump(qr,open(p,"w"),ensure_ascii=False)
     o=f"{W}/{key}.out.json"; r=f"{W}/{key}.rep.json"

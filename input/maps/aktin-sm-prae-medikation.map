@@ -30,7 +30,7 @@ uses "http://hl7.org/fhir/StructureDefinition/MedicationStatement" alias Medicat
 // Dosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum
 // Medikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.
 
-group AbschnittMedikation(source qr : QuestionnaireResponse, target bundle : Bundle, target dokument : Composition, target patient, target einsatz) {
+group AbschnittMedikation(source qr : QuestionnaireResponse, target bundle : Bundle, target dokument : Composition, target patient : Reference, target einsatz : Reference) {
   // Abschnitt Medikation (LOINC 87232-5). Die Negativaussage 999999 allein erzeugt keinen Abschnitt.
   qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5199').item.item.answer.where(value.code != '999999').exists()) -> dokument.section as abschnitt then {
     qr -> abschnitt.title = 'Medikation' "titel";
@@ -62,7 +62,7 @@ group AbschnittMedikation(source qr : QuestionnaireResponse, target bundle : Bun
   } "abschnitt";
 }
 
-group Medikationsgabe(source qr : QuestionnaireResponse, source eintrag, source antwort, target gabe : MedicationAdministration, target patient, target einsatz) {
+group Medikationsgabe(source qr : QuestionnaireResponse, source eintrag, source antwort, target gabe : MedicationAdministration, target patient : Reference, target einsatz : Reference) {
   antwort -> gabe.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe' "profil";
   antwort -> gabe.status = 'completed' "status";
   antwort -> gabe.subject = patient "patient";
@@ -92,7 +92,7 @@ group Medikationsgabe(source qr : QuestionnaireResponse, source eintrag, source 
   } "dosierung";
 }
 
-group Vorbehandlung(source qr : QuestionnaireResponse, source eintrag, source antwort, target vorbehandlung : MedicationStatement, target patient, target einsatz) {
+group Vorbehandlung(source qr : QuestionnaireResponse, source eintrag, source antwort, target vorbehandlung : MedicationStatement, target patient : Reference, target einsatz : Reference) {
   antwort -> vorbehandlung.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-vorbehandlung' "profil";
   antwort -> vorbehandlung.status = 'unknown' "status";
   antwort -> vorbehandlung.subject = patient "patient";

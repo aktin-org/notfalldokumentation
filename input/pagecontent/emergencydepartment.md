@@ -20,11 +20,13 @@ Die Spezifikationen sind mittlerweile in 102 universitären und nicht-universit�
 
 {% include img.html img="Aktinkarte.png" caption="Übersicht über die an AKTIN angeschlossenen universitären und nicht-universitären Notaufnahmen im gesamten Bundesgebiet" width="50%" %}
 
-> **Auszug aus "Betrieb einer AKTIN-Infrastruktur und des Notaufnahmeregisters" AKTIN@NUM**
->
-> In der AKTIN-Infrastruktur werden Daten aus den jeweiligen Dokumentationssystemen über eine standardisierte Schnittstelle (HL7 CDA) kontinuierlich an ein lokales Data-Warehouse (DWH) übertragen. Im DWH gespeichert, stehen die Daten für die verschiedenen Anwendungen zur Verfügung und bleiben dabei primär im Verantwortungsbereich und unter der Kontrolle der jeweiligen Einrichtung. Anfragen zu spezifischen Forschungsfragen werden den DWHs über einen Broker zur Verfügung gestellt. Gibt die Einrichtung ihre Daten für eine spezifische Anfrage frei, werden diese in einem Aggregator gesammelt erfasst und im Trusted Research Environment aufgearbeitet.“
->
-> – aus [AKTIN@NUM](https://www.netzwerk-universitaetsmedizin.de/projekte/aktinnum) – Betrieb einer AKTIN-Infrastruktur und des Notaufnahmeregisters.
+<div class="alert alert-info" role="alert" markdown="1">
+**Auszug aus "Betrieb einer AKTIN-Infrastruktur und des Notaufnahmeregisters" AKTIN@NUM**
+
+In der AKTIN-Infrastruktur werden Daten aus den jeweiligen Dokumentationssystemen über eine standardisierte Schnittstelle (HL7 CDA) kontinuierlich an ein lokales Data-Warehouse (DWH) übertragen. Im DWH gespeichert, stehen die Daten für die verschiedenen Anwendungen zur Verfügung und bleiben dabei primär im Verantwortungsbereich und unter der Kontrolle der jeweiligen Einrichtung. Anfragen zu spezifischen Forschungsfragen werden den DWHs über einen Broker zur Verfügung gestellt. Gibt die Einrichtung ihre Daten für eine spezifische Anfrage frei, werden diese in einem Aggregator gesammelt erfasst und im Trusted Research Environment aufgearbeitet.“
+
+– aus [AKTIN@NUM](https://www.netzwerk-universitaetsmedizin.de/projekte/aktinnum) – Betrieb einer AKTIN-Infrastruktur und des Notaufnahmeregisters.
+</div>
 
 Die resultierenden Routinedaten dienen der Qualitätssicherung, Public Health Surveillance und Versorgungsforschung in der Akut- und Notfallmedizin, Echtzeitforschung mit dem AKTIN-Register, für Pandemieradar und Notaufnahmeberichte, um nur einige Aspekte zu nennen. Schließlich kann auch die Gesundheitspolitik Nutzen für eine moderne und bedarfsgerechte Krankenhausversorgung daraus ziehen.
 

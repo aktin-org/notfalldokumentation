@@ -31,7 +31,7 @@ uses "http://hl7.org/fhir/StructureDefinition/Observation" alias Observation as 
 //   subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat
 //   id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt
 
-group AbschnittVitalparameter(source qr : QuestionnaireResponse, target bundle : Bundle, target dokument : Composition, target patient, target einsatz) {
+group AbschnittVitalparameter(source qr : QuestionnaireResponse, target bundle : Bundle, target dokument : Composition, target patient : Reference, target einsatz : Reference) {
   // Abschnitt Vitalparameter und Scores (LOINC 8716-3). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat.
   qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5074' or linkId = '2.16.840.1.113883.2.6.60.9.2.5206').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5076' or linkId = '2.16.840.1.113883.2.6.60.9.2.5208' or linkId = '2.16.840.1.113883.2.6.60.9.2.5078' or linkId = '2.16.840.1.113883.2.6.60.9.2.5210' or linkId = '2.16.840.1.113883.2.6.60.9.2.5111' or linkId = '2.16.840.1.113883.2.6.60.9.2.5234' or linkId = '2.16.840.1.113883.2.6.60.9.2.5080' or linkId = '2.16.840.1.113883.2.6.60.9.2.5212' or linkId = '2.16.840.1.113883.2.6.60.9.2.5081' or linkId = '2.16.840.1.113883.2.6.60.9.2.5213' or linkId = '2.16.840.1.113883.2.6.60.9.2.5082' or linkId = '2.16.840.1.113883.2.6.60.9.2.5214' or linkId = '2.16.840.1.113883.2.6.60.9.2.5084' or linkId = '2.16.840.1.113883.2.6.60.9.2.5215' or linkId = '2.16.840.1.113883.2.6.60.9.2.5088').answer.exists()) -> dokument.section as abschnitt then {
     qr -> abschnitt.title = 'Vitalparameter und Scores' "titel";
@@ -86,7 +86,7 @@ group AbschnittVitalparameter(source qr : QuestionnaireResponse, target bundle :
 }
 
 // Angaben, die alle Observations dieses Moduls teilen
-group Kopf(source qr : QuestionnaireResponse, source gruppe, source antwort, target obs : Observation, target patient, target einsatz) {
+group Kopf(source qr : QuestionnaireResponse, source gruppe, source antwort, target obs : Observation, target patient : Reference, target einsatz : Reference) {
   antwort -> obs.status = 'final' "status";
   antwort -> obs.subject = patient "patient";
   antwort -> obs.encounter = einsatz "einsatz";

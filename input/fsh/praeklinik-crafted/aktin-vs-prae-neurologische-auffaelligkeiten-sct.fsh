@@ -17,6 +17,7 @@ Description: "SNOMED-CT-Codes für Akute neurologische Auffälligkeiten in den Z
 * $SCT#40739000 "Dysphagia"
 * $SCT#85972008 "Sensory disorder"
 * $SCT#404640003 "Dizziness"
+* $SCT#1231632004 "Sustained horizontal conjugate gaze deviation"
 * $SCT#16932000 "Nausea and vomiting"
 * $SCT#25064002 "Headache"
 * $SCT#437986008 "Meningism"

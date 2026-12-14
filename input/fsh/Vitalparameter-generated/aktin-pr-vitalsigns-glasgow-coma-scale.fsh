@@ -69,6 +69,9 @@ Description: "Glasgow Coma Scale (GCS) mit Summe und Einzelwerten, für Notaufna
 * component[Motor].value[x] only CodeableConcept
 * component[Motor].value[x] from http://fhir.de/ValueSet/glasgow-coma-score-motor (required)
 
+// Befundzeitpunkt der präklinischen Notfalldokumentation (Erstbefund, Abschlussbefund)
+* insert BefundzeitpunktSlice
+
 Invariant: aktin-gcs-1
 Description: "Die GCS MUSS entweder einen Wert oder einen Grund für den fehlenden Wert tragen."
 Severity: #error

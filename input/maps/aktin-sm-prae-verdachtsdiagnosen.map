@@ -1,0 +1,88 @@
+map "http://aktin.org/fhir/StructureMap/aktin-sm-prae-verdachtsdiagnosen" = "aktin-sm-prae-verdachtsdiagnosen"
+
+// Modul Verdachtsdiagnosen: je Verdachtsdiagnose des Notfalleinsatzes eine Condition im Abschnitt Verdachtsdiagnosen
+
+uses "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse" alias QuestionnaireResponse as source
+uses "http://hl7.org/fhir/StructureDefinition/Bundle" alias Bundle as target
+uses "http://hl7.org/fhir/StructureDefinition/Composition" alias Composition as target
+uses "http://hl7.org/fhir/StructureDefinition/Condition" alias Condition as target
+
+// Quelle: QuestionnaireResponse zum Questionnaire
+//         http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll
+// Ziel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose
+// Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.
+//
+// Woher kommt was:
+//   WO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar
+//   Condition.code                Antwort als Coding der Spezifikation, der Anzeigename zusätzlich als Text.
+//                                 Eine ConceptMap nach ICD-10-GM oder SNOMED CT gibt es noch nicht.
+//   Condition.verificationStatus  Konstante provisional
+//   Condition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.
+//   Condition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose
+//   Extensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),
+//                                 ebenfalls nur an der ersten Verdachtsdiagnose
+//   subject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat
+
+group AbschnittVerdachtsdiagnosen(source qr : QuestionnaireResponse, target bundle : Bundle, target dokument : Composition, target patient : Reference, target einsatz : Reference) {
+  // Abschnitt Verdachtsdiagnosen (LOINC 67666-8). Er entsteht nur, wenn das Feld 5131 eine Antwort hat.
+  qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5130').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5131').answer.exists()) -> dokument.section as abschnitt then {
+    qr -> abschnitt.title = 'Verdachtsdiagnosen' "titel";
+    qr -> abschnitt.code as code, code.coding as c, c.system = 'http://loinc.org', c.code = '67666-8', c.display = 'EMS situation Narrative NEMSIS', code.text = 'Verdachtsdiagnosen' "code";
+    qr -> abschnitt.text as text, text.status = 'generated', text.div = '<div xmlns="http://www.w3.org/1999/xhtml">Verdachtsdiagnosen: siehe die strukturierten Einträge dieses Abschnitts.</div>' "text";
+
+    qr.item as diagnosen where (linkId = '2.16.840.1.113883.2.6.60.9.2.5130') then {
+      diagnosen.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5131') then {
+        // Die erste Verdachtsdiagnose trägt den Symptombeginn.
+        feld.answer first as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Condition') as diagnose, diagnose.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Verdachtsdiagnose(qr, antwort, diagnose, patient, einsatz) "diagnose";
+          antwort then Symptombeginn(qr, diagnose) "symptombeginn";
+        } "ersteDiagnose";
+        feld.answer not_first as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Condition') as diagnose, diagnose.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Verdachtsdiagnose(qr, antwort, diagnose, patient, einsatz) "diagnose";
+        } "weitereDiagnose";
+      } "feld";
+    } "diagnosen";
+  } "abschnitt";
+}
+
+group Verdachtsdiagnose(source qr : QuestionnaireResponse, source antwort, target diagnose : Condition, target patient : Reference, target einsatz : Reference) {
+  antwort -> diagnose.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-verdachtsdiagnose' "profil";
+  antwort -> diagnose.verificationStatus as status, status.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/condition-ver-status', c.code = 'provisional' "status";
+  antwort.value : Coding as wertcode -> diagnose.code as code, code.coding = wertcode then {
+    wertcode.display as anzeige -> code.text = anzeige "text";
+  } "code";
+  antwort -> diagnose.subject = patient "patient";
+  antwort -> diagnose.encounter = einsatz "einsatz";
+  // recordedDate: Zeitpunkt Erstbefund (5095), ersatzweise der Zeitpunkt der Dokumentation
+  qr.item as befunde where (linkId = '2.16.840.1.113883.2.6.60.9.2.5074') then {
+    befunde.item as zeitFeld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5095') then {
+      zeitFeld.answer as zeitAntwort then {
+        zeitAntwort.value as zeit -> diagnose.recordedDate = zeit "erstbefund";
+      } "zeitAntwort";
+    } "zeitFeld";
+  } "befunde";
+  qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5074').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5095').answer.empty()) then {
+    qr.authored as authored -> diagnose.recordedDate = authored "ersatz";
+  } "zeitErsatz";
+}
+
+// Symptombeginn aus den Zeiten des Einsatzablaufs (Gruppe 5037)
+group Symptombeginn(source qr : QuestionnaireResponse, target diagnose : Condition) {
+  qr.item as zeiten where (linkId = '2.16.840.1.113883.2.6.60.9.2.5037') then {
+    zeiten.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5040') then {
+      feld.answer as antwort then {
+        antwort.value as beginn -> diagnose.onset = beginn "symptombeginn";
+      } "symptombeginnAntwort";
+    } "symptombeginnFeld";
+    zeiten.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5041') then {
+      feld.answer as antwort then {
+        antwort.value : Coding as wertcode -> diagnose.extension as ext, ext.url = 'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit', ext.value = wertcode "sicherheit";
+      } "sicherheitAntwort";
+    } "sicherheitFeld";
+    zeiten.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5039') then {
+      feld.answer as antwort then {
+        antwort.value : Coding as wertcode -> diagnose.extension as ext, ext.url = 'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h', ext.value = wertcode "vor24h";
+      } "vor24hAntwort";
+    } "vor24hFeld";
+  } "zeiten";
+}

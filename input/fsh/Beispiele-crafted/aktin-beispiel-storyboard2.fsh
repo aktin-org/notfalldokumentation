@@ -247,7 +247,8 @@ Instance: SB2Imipenem
 InstanceOf: ISiKMedikationsVerabreichung
 Usage: #inline
 * status = #completed
-* medicationCodeableConcept.coding[ATC-DE] = $ATC_DE#J01DH51 "Imipenem und Cilastatin"
+* medicationCodeableConcept.coding[ATC-DE] = $ATC_DE#J01DH51 "imipenem and cilastatin"
+* medicationCodeableConcept.coding[ATC-DE].version = "2026"
 * medicationCodeableConcept.text = "Imipenem 1 g i.v."
 * subject.reference = "urn:uuid:6fd08c8f-731f-4354-815a-63692d0faf11"
 * context.reference = "urn:uuid:9dfb916b-3569-4064-baeb-21f071ab69fa"
@@ -260,7 +261,8 @@ Instance: SB2Vollelektrolytloesung
 InstanceOf: ISiKMedikationsVerabreichung
 Usage: #inline
 * status = #completed
-* medicationCodeableConcept.coding[ATC-DE] = $ATC_DE#B05BB01 "Elektrolyte"
+* medicationCodeableConcept.coding[ATC-DE] = $ATC_DE#B05BB01 "electrolytes"
+* medicationCodeableConcept.coding[ATC-DE].version = "2026"
 * medicationCodeableConcept.text = "Kristalloide Vollelektrolytlösung E153"
 * subject.reference = "urn:uuid:6fd08c8f-731f-4354-815a-63692d0faf11"
 * context.reference = "urn:uuid:9dfb916b-3569-4064-baeb-21f071ab69fa"

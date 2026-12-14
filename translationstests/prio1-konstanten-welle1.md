@@ -75,3 +75,16 @@ Regeln für diese Hälfte:
 - **SpO₂ bei Raumluft (5112, 5235):** Werteliste ja/nein. Die Abbildung auf den Wert steht im Profil.
 - **Alter (5052, 5053):** eigenes Profil `aktin-pr-prae-alter`, ohne Befundzeitpunkt. Es gehört in denselben Abschnitt.
 - Felder ohne Eintrag in der Spalte „Sonderwerte“ haben im Questionnaire keinen Hilfetext dazu. Ob die Spezifikation für sie Sonderwerte kennt, ist am Datensatz zu prüfen.
+
+### Antwortcodes und Werte (VI-17)
+
+| Feld | Werteliste | Antwortcode | Wert in der Observation |
+|---|---|---|---|
+| SpO₂ bei Raumluft gemessen (5112, 5235) | `http://aktin.org/fhir/CodeSystem/aktin-cs-ja-nein` | `01` Ja | `valueBoolean = true` |
+| | | `02` Nein | `valueBoolean = false` |
+| Schmerz tolerabel (5085) | `http://aktin.org/fhir/CodeSystem/aktin-cs-tolerabel-nicht-tolerabel` | `00` tolerabel | `valueBoolean = true` |
+| | | `01` nicht tolerabel | `valueBoolean = false` |
+
+Codes der Beobachtung aus `http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen`: `schmerz-tolerabel` mit dem Anzeigenamen „Schmerz tolerabel“, `news2` mit dem Anzeigenamen „NEWS2-Score“. Beide Wertelisten kennen keine Sonderwerte. Ohne Antwort entsteht keine Observation.
+
+Die Gruppenparameter `patient` und `einsatz` sind in allen Modulen als `Reference` typisiert, nicht als `Patient` und `Encounter`. Das Hauptskript übergibt die Verweise, nicht die Ressourcen.

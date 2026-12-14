@@ -91,8 +91,10 @@ Description: "Ordnet die Codes der Werteliste „Akute neurologische Auffälligk
     * code = #09
     * display = "Herdblick"
     * target[0]
-      * equivalence = #unmatched
-      * comment = "Kein passender Code im Zielsystem gefunden. Der Quellcode bleibt als zusätzliches Coding erhalten."
+      * code = #1231632004
+      * display = "Sustained horizontal conjugate gaze deviation"
+      * equivalence = #narrower
+      * comment = "Herdblick als anhaltende horizontale konjugierte Blickabweichung. Der Zielcode legt Richtung und Dauer fest und ist damit enger. Geprüfte Alternative: 1119531008 Visual gaze preference, weiter gefasst."
   * element[+]
     * code = #10
     * display = "Übelkeit/Erbrechen"
@@ -134,7 +136,7 @@ Description: "Ordnet die Codes der Werteliste „Akute neurologische Auffälligk
     * display = "vorbestehendes neurolog. Defizit"
     * target[0]
       * equivalence = #unmatched
-      * comment = "Kein passender Code im Zielsystem gefunden. Der Quellcode bleibt als zusätzliches Coding erhalten."
+      * comment = "Kein Zielcode. 264552009 Neurological deficit trägt den Zeitbezug „vorbestehend“ nicht und stünde in einem Profil für akute Befunde. Der Quellcode bleibt als Coding erhalten."
   * element[+]
     * code = #98
     * display = "Sonstige"

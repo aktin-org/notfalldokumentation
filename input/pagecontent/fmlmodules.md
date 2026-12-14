@@ -81,7 +81,8 @@ qr then AbschnittBefunde(qr, bundle, dokument, patientVerweis, einsatzVerweis) "
 | Abschnitt | Modul | Inhalt |
 |---|---|---|
 | Vitalparameter und Scores | [aktin-sm-prae-vitalparameter](StructureMap-aktin-sm-prae-vitalparameter.html) | Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körperkerntemperatur, Blutdruck, Glasgow Coma Scale und Schmerz |
-| Befunde | [aktin-sm-prae-befunde](StructureMap-aktin-sm-prae-befunde.html) | Bewusstseinslage. Die weiteren kodierten Befunde kommen als Regeln dieses Moduls hinzu. |
+| Befunde | [aktin-sm-prae-befunde](StructureMap-aktin-sm-prae-befunde.html) | Bewusstseinslage, neurologische Auffälligkeiten mit Freitext, EKG-Befund, Atmung, Hautbefund, psychischer Zustand, Kraft je Extremität, Herzaktion rhythmisch. Die Pupillenbefunde folgen. |
+| Verdachtsdiagnosen | [aktin-sm-prae-verdachtsdiagnosen](StructureMap-aktin-sm-prae-verdachtsdiagnosen.html) | Verdachtsdiagnosen, Symptombeginn an der ersten Verdachtsdiagnose |
 | Medikation | [aktin-sm-prae-medikation](StructureMap-aktin-sm-prae-medikation.html) | Medikamenten- und Infusionsgaben, Vorbehandlung |
 {:.grid}
 
@@ -89,7 +90,7 @@ qr then AbschnittBefunde(qr, bundle, dokument, patientVerweis, einsatzVerweis) "
 
 **Ein Abschnitt entsteht nur mit Inhalt.** Ein Modul legt seinen Abschnitt nur an, wenn die QuestionnaireResponse Angaben für eines seiner Felder enthält. Die Bedingung steht im Modul und wächst mit jedem weiteren Feld. Der Text eines Abschnitts ist ein fester Hinweis auf die strukturierten Einträge.
 
-**Umfang.** Das Hauptskript ruft die Module für die Abschnitte Vitalparameter und Scores, Befunde und Medikation auf. Von der Person übernimmt es Geschlecht, Geburtsdatum, Postleitzahl und Versichertennummer. Die Versichertennummer wird nur dann zur Kennung der Person, wenn sie die Form einer Krankenversichertennummer der gesetzlichen Krankenversicherung hat, also ein Großbuchstabe und neun Ziffern. Andere Nummern gehören zum Kostenträger. Vom Einsatz übernimmt es Einsatznummer und Zeitraum. Das Protokoll kennt keine Namensräume für Einsatznummer und Projekt-ID und keinen Namen des Standorts. Diese Angaben trägt das Dokument deshalb nicht. Name und übrige Anschrift, der Kostenträger, die übrigen Befunde und Messwerte und der Abschnitt Verdachtsdiagnosen folgen. Der Verweis vom Questionnaire auf das Hauptskript mit der Extension `sdc-questionnaire-targetStructureMap` ist vorgesehen.
+**Umfang.** Das Hauptskript ruft die Module für die Abschnitte Vitalparameter und Scores, Befunde, Verdachtsdiagnosen und Medikation auf. Für 40 der 64 Elemente der Priorität 1 gibt es damit eine Regel. Es fehlen Alter, Blutzucker, etCO₂, Rekapillarisierungszeit, die Angabe zur Raumluft, Schmerz tolerabel, qSOFA und NEWS2, die Komponenten der Glasgow Coma Scale, die Pupillenbefunde und der Name der Person. Von der Person übernimmt es Geschlecht, Geburtsdatum, Postleitzahl und Versichertennummer. Die Versichertennummer wird nur dann zur Kennung der Person, wenn sie die Form einer Krankenversichertennummer der gesetzlichen Krankenversicherung hat, also ein Großbuchstabe und neun Ziffern. Andere Nummern gehören zum Kostenträger. Das Skript gibt für sie eine Meldung aus, die Nummer selbst steht nicht in der Meldung. Vom Einsatz übernimmt es Einsatznummer und Zeitraum. Das Protokoll kennt keine Namensräume für Einsatznummer und Projekt-ID und keinen Namen des Standorts. Diese Angaben trägt das Dokument deshalb nicht. Name und übrige Anschrift und der Kostenträger folgen. Der Verweis vom Questionnaire auf das Hauptskript mit der Extension `sdc-questionnaire-targetStructureMap` ist vorgesehen.
 
 #### Testfälle
 
