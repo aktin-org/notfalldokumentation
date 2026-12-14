@@ -2,9 +2,9 @@
 
 <ImplementationGuide xmlns="http://hl7.org/fhir">
   <id value="org.aktin.notfalldokumentation"/>
-  <language value="en"/>
+  <language value="de"/>
   <text>
-    <status value="generated"/><div xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en"><p class="res-header-id"><b>Generated Narrative: ImplementationGuide org.aktin.notfalldokumentation</b></p><a name="org.aktin.notfalldokumentation"> </a><a name="hcorg.aktin.notfalldokumentation"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><h2>AKTIN_Notfalldokumentation</h2><p>The official URL for this implementation guide is: </p><pre>http://aktin.org/fhir/ImplementationGuide/org.aktin.notfalldokumentation</pre><div><p>FHIR-Artefakte für die AKTIN Notfalldokumentation und einem kommenden FHIR Implementation Guide</p>
+    <status value="generated"/><div xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de"><p class="res-header-id"><b>Generated Narrative: ImplementationGuide org.aktin.notfalldokumentation</b></p><a name="org.aktin.notfalldokumentation"> </a><a name="hcorg.aktin.notfalldokumentation"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de</p></div><h2>AKTIN_Notfalldokumentation</h2><p>The official URL for this implementation guide is: </p><pre>http://aktin.org/fhir/ImplementationGuide/org.aktin.notfalldokumentation</pre><div><p>FHIR-Artefakte für die AKTIN Notfalldokumentation und einem kommenden FHIR Implementation Guide</p>
 </div></div>
   </text>
   <url value="http://aktin.org/fhir/ImplementationGuide/org.aktin.notfalldokumentation"/>
@@ -132,6 +132,14 @@
       </extension>
       <extension url="value">
         <valueString value="ci-build"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="i18n-default-lang"/>
+      </extension>
+      <extension url="value">
+        <valueString value="de"/>
       </extension>
     </extension>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
@@ -356,14 +364,6 @@
       </extension>
       <extension url="value">
         <valueString value="true"/>
-      </extension>
-    </extension>
-    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
-      <extension url="code">
-        <valueCode value="i18n-default-lang"/>
-      </extension>
-      <extension url="value">
-        <valueString value="en"/>
       </extension>
     </extension>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
@@ -4856,7 +4856,7 @@
         <reference value="StructureMap/aktin-sm-prae-befunde"/>
       </reference>
       <name value="aktin-sm-prae-befunde"/>
-      <description value="Modul Befunde: kodierte Befunde des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Befunde, bisher die Bewusstseinslage"/>
+      <description value="Modul Befunde: kodierte Befunde des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Befunde"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4877,6 +4877,16 @@
       </reference>
       <name value="aktin-sm-prae-medikation"/>
       <description value="Modul Medikation: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement im Abschnitt Medikation"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureMap"/>
+      </extension>
+      <reference>
+        <reference value="StructureMap/aktin-sm-prae-verdachtsdiagnosen"/>
+      </reference>
+      <name value="aktin-sm-prae-verdachtsdiagnosen"/>
+      <description value="Modul Verdachtsdiagnosen: je Verdachtsdiagnose des Notfalleinsatzes eine Condition im Abschnitt Verdachtsdiagnosen"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">

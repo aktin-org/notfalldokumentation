@@ -1,0 +1,395 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>MTS-Indikatoren ROT - AKTIN Notfalldokumentation v2.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link href="assets/css/artdecor.css" rel="stylesheet"/>
+<link href="assets/css/decor.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"13.177"}
+    h3,h4,h5,h6{--heading-prefix:"13.177"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <a id="project-logo" no-external="true" href="http://aktin.org"><img height="60" alt="AKTIN.org" src="assets/images/aktin-hl7-artdecor-logo.png"/> </a>
+        </div>
+
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="60" alt="AKTIN.org" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <!--
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+        -->      
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">AKTIN Notfalldokumentation</span>
+            <br/>
+            <span style="display:inline-block;">2.0.0 - ci-build
+
+
+
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Startseite</a>
+  </li>
+  <li>
+    <a href="introduction.html">Einführung</a>
+  </li>
+  <li>
+    <a href="technicalbackground.html">Technischer Hintergrund</a>
+  </li>
+  <li>
+    <a href="scenarios.html">Datenmodelle / Szenarien</a>
+  </li>
+  <li>
+    <a href="emergencydepartment.html">Notaufnahme</a>
+  </li>
+  <li>
+    <a href="prehospital.html">Präklinik</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Technische Artefakte
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profile / Beispiele</a>
+      </li>
+      <li>
+        <a href="fmlmodules.html">FHIR Mapping Language Module</a>
+      </li>
+      <li>
+        <a href="registrymessages.html">Registermeldungen</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminologien</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artefaktübersicht</b></a></li><li><b>MTS-Indikatoren ROT</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-valueset -->
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">AKTIN Notfalldokumentation - Local Development build (v2.0.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='http://aktin.org/fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrativer Inhalt</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="ValueSet-aktin-vs-mts-indicators-red.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="ValueSet-aktin-vs-mts-indicators-red.json.html">JSON</a>
+    </li>
+  
+
+
+
+
+</ul>
+
+  <a name="root"> </a>
+  <h2 id="root">ValueSet: MTS-Indikatoren ROT
+
+  </h2>
+  <table class="colsi" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Offizielle URL</i>: <span class="copy-text">http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-red<button title="Klicken zum Kopieren der URL" class="btn-copy" data-clipboard-text="http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-red"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">2.0.0<button title="Klicken zum Kopieren der versionierten URL" class="btn-copy" data-clipboard-text="http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-red|2.0.0"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Aktivieren Sie dies, um Änderungen seit der letzten offiziellen Veröffentlichung zu sehen">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Textänderungen hervorheben?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" data-fhir-action="toggle-changes"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Active
+          
+
+            Stand: 
+2026-12-14
+
+          
+        
+      </td>
+
+
+
+      <td><i>Maschinenlesbarer Name</i>: <span style="font-family: monospace;">AKTIN_VS_mts_indicators_red</span></td>
+    </tr>
+
+    <tr>
+      <td colspan="6">
+        <i>Weitere Identifikatoren:</i> OID:1.2.276.0.76.3.1.195.11.13 (use: official)
+      </td>
+    </tr>
+
+
+
+
+  </table>
+
+<div data-fhir="generated">
+<p>MTS-Indikatoren ROT</p>
+
+</div>
+
+
+  <p>
+    <b>References</b>
+  </p>
+  
+<ul>
+ <li><a href="StructureDefinition-aktin-pr-manchester-triage-system.html">Manchester Triage System (AKTIN)</a></li>
+ <li><a href="Questionnaire-aktin-qq-ersteinschatzung.html">AKTIN Registermeldung als Questionnaire: Ersteinschätzung</a></li>
+ <li><a href="Questionnaire-aktin-qq-nokeda.html">AKTIN Registermeldung als Questionnaire: NoKeda</a></li>
+</ul>
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+  <a name="definition"> </a>
+
+<!-- Content Logical Definition heading in the fragment -->
+  <h3>Logical Definition (CLD)</h3>
+<div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated"><p class="res-header-id"></p><a name="aktin-vs-mts-indicators-red"> </a><a name="hcaktin-vs-mts-indicators-red"> </a>
+<div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"></p><p style="margin-bottom: 0px">Profil: <a href="http://hl7.org/fhir/R4/shareablevalueset.html">Shareable ValueSet</a></p></div>
+<ul><li>Include codes from<a href="CodeSystem-aktin-cs-mts-indicators.html"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2.0.0</span> wo concept  is-a <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-red">red</a></li></ul></div>
+
+  <p>&#160;</p>
+  <a name="expansion"> </a>
+  <h3 id="expansion">Expansion</h3>
+
+  <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated"><p class="res-header-id"/><p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion performed internally based on <a href="CodeSystem-aktin-cs-mts-indicators.html">codesystem MTS-Indikatoren v2.0.0 (CodeSystem)</a><span class="copy-text-inline"><button data-clipboard-text="http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators|2.0.0" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></p><p>This value set contains 17 concepts</p><table class="codes" data-fhir="generated"><tr><td><b>Level</b></td><td><b>System</b></td><td style="white-space:nowrap"><b>Code</b></td><td><b>Display (de)</b></td><td><b>JSON</b></td><td><b>XML</b></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-red"> </a>1</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">  <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-red">red</a></td><td>rote Indikatoren</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;red&quot;, &quot;display&quot;: &quot;rote Indikatoren&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;red&quot;/&gt;&lt;display value=&quot;rote Indikatoren&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-A"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-A">A</a></td><td>A-Problem (Atemwege)</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;A&quot;, &quot;display&quot;: &quot;A-Problem (Atemwege)&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;A&quot;/&gt;&lt;display value=&quot;A-Problem (Atemwege)&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-B"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-B">B</a></td><td>B-Problem (Atmung)</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;B&quot;, &quot;display&quot;: &quot;B-Problem (Atmung)&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;B&quot;/&gt;&lt;display value=&quot;B-Problem (Atmung)&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-C"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-C">C</a></td><td>C-Problem (Zirkulation)</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;C&quot;, &quot;display&quot;: &quot;C-Problem (Zirkulation)&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;C&quot;/&gt;&lt;display value=&quot;C-Problem (Zirkulation)&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-5"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-5">5</a></td><td>Akute Augenverletzung mit Chemikalien</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;5&quot;, &quot;display&quot;: &quot;Akute Augenverletzung mit Chemikalien&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;5&quot;/&gt;&lt;display value=&quot;Akute Augenverletzung mit Chemikalien&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-11"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-11">11</a></td><td>Anhaltender Krampfanfall</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;11&quot;, &quot;display&quot;: &quot;Anhaltender Krampfanfall&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;11&quot;/&gt;&lt;display value=&quot;Anhaltender Krampfanfall&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-17"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-17">17</a></td><td>Atmet nach Freimachen der Atemwege</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;17&quot;, &quot;display&quot;: &quot;Atmet nach Freimachen der Atemwege&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;17&quot;/&gt;&lt;display value=&quot;Atmet nach Freimachen der Atemwege&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-75"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-75">75</a></td><td>Hypoglykämie</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;75&quot;, &quot;display&quot;: &quot;Hypoglykämie&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;75&quot;/&gt;&lt;display value=&quot;Hypoglykämie&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-113"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-113">113</a></td><td>Nabelschnurvorfall</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;113&quot;, &quot;display&quot;: &quot;Nabelschnurvorfall&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;113&quot;/&gt;&lt;display value=&quot;Nabelschnurvorfall&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-117"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-117">117</a></td><td>Nicht ansprechbar</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;117&quot;, &quot;display&quot;: &quot;Nicht ansprechbar&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;117&quot;/&gt;&lt;display value=&quot;Nicht ansprechbar&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-118"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-118">118</a></td><td>Nicht ansprechbares Kind</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;118&quot;, &quot;display&quot;: &quot;Nicht ansprechbares Kind&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;118&quot;/&gt;&lt;display value=&quot;Nicht ansprechbares Kind&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-130"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-130">130</a></td><td>Puls unnormal</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;130&quot;, &quot;display&quot;: &quot;Puls unnormal&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;130&quot;/&gt;&lt;display value=&quot;Puls unnormal&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-136"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-136">136</a></td><td>Rekapillarisierungszeit unnormal</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;136&quot;, &quot;display&quot;: &quot;Rekapillarisierungszeit unnormal&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;136&quot;/&gt;&lt;display value=&quot;Rekapillarisierungszeit unnormal&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-153"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-153">153</a></td><td>Sichtbare Körperteile des Fötus</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;153&quot;, &quot;display&quot;: &quot;Sichtbare Körperteile des Fötus&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;153&quot;/&gt;&lt;display value=&quot;Sichtbare Körperteile des Fötus&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-157"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-157">157</a></td><td>Speichelfluss</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;157&quot;, &quot;display&quot;: &quot;Speichelfluss&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;157&quot;/&gt;&lt;display value=&quot;Speichelfluss&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-162"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-162">162</a></td><td>Stridor</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;162&quot;, &quot;display&quot;: &quot;Stridor&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;162&quot;/&gt;&lt;display value=&quot;Stridor&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators-172"> </a>2</td><td><code>http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators</code></td><td style="white-space:nowrap">    <a href="CodeSystem-aktin-cs-mts-indicators.html#aktin-cs-mts-indicators-172">172</a></td><td>Unnormale Atemfrequenz</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;172&quot;, &quot;display&quot;: &quot;Unnormale Atemfrequenz&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-mts-indicators&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;172&quot;/&gt;&lt;display value=&quot;Unnormale Atemfrequenz&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr></table></div>
+
+  <hr/>
+  <p>
+    <a href="http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#terminology">Beschreibung der obigen Tabelle(n)</a>.
+  </p>
+
+  
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
+          Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Erstellt 
+  <span title="2026-12-14 21:52:00 +0000">
+    2026-12-14
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333">
+
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="../qa.html">QA Report</a>
+  <!--
+                 <a style="color: #81BEF7" target="_blank" href="http://aktin.org/fhir/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> |
+-->
+  <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;"
+      alt="CC0" src="cc0.png" /></a>
+  <!--<a style="color: #81BEF7" href="todo.html">Search</a> | -->
+  <a style="color: #81BEF7" target="_blank" href="https://github.com/aktin-org/notfalldokumentation">Propose a change<img alt="external"
+      style="vertical-align: baseline" src="external.png" /></a>
+  <div>
+  </div>
+
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -34,7 +34,7 @@
 <span style="color: navy">// </span><span style="color: green">- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg</span>
 <span style="color: navy">// </span><span style="color: green">Dosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum</span>
 <span style="color: navy">// </span><span style="color: green">Medikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.</span>
-<b>group </b>AbschnittMedikation<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle, <b>target</b> <span style="color: maroon">dokument</span><span style="color: navy"> : </span>Composition, <b>target</b> <span style="color: maroon">patient</span>, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy">)</span><span style="color: navy"> {
+<b>group </b>AbschnittMedikation<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle, <b>target</b> <span style="color: maroon">dokument</span><span style="color: navy"> : </span>Composition, <b>target</b> <span style="color: maroon">patient</span><span style="color: navy"> : </span>Reference, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy"> : </span>Reference<span style="color: navy">)</span><span style="color: navy"> {
 </span>  <span style="color: navy">// </span><span style="color: green">Abschnitt Medikation (LOINC 87232-5). Die Negativaussage 999999 allein erzeugt keinen Abschnitt.</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5199').item.item.answer.where(value.code != '999999').exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
 </span>    qr<span style="color: navy"><b> -&gt; </b></span>abschnitt.title = <span style="color: blue">'Medikation'</span> <i>&quot;titel&quot;</i><span style="color: navy">;</span>
@@ -60,7 +60,7 @@
   <span style="color: navy">}</span> <i>&quot;abschnitt&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
-</span><b>group </b>Medikationsgabe<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">eintrag</span>, <b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">gabe</span><span style="color: navy"> : </span>MedicationAdministration, <b>target</b> <span style="color: maroon">patient</span>, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy">)</span><span style="color: navy"> {
+</span><b>group </b>Medikationsgabe<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">eintrag</span>, <b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">gabe</span><span style="color: navy"> : </span>MedicationAdministration, <b>target</b> <span style="color: maroon">patient</span><span style="color: navy"> : </span>Reference, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy"> : </span>Reference<span style="color: navy">)</span><span style="color: navy"> {
 </span>  antwort<span style="color: navy"><b> -&gt; </b></span> gabe.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
   antwort<span style="color: navy"><b> -&gt; </b></span>gabe.status = <span style="color: blue">'completed'</span> <i>&quot;status&quot;</i><span style="color: navy">;</span>
   antwort<span style="color: navy"><b> -&gt; </b></span>gabe.subject = <span style="color: maroon">patient</span> <i>&quot;patient&quot;</i><span style="color: navy">;</span>
@@ -87,7 +87,7 @@
   <span style="color: navy">}</span> <i>&quot;dosierung&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
-</span><b>group </b>Vorbehandlung<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">eintrag</span>, <b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">vorbehandlung</span><span style="color: navy"> : </span>MedicationStatement, <b>target</b> <span style="color: maroon">patient</span>, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy">)</span><span style="color: navy"> {
+</span><b>group </b>Vorbehandlung<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">eintrag</span>, <b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">vorbehandlung</span><span style="color: navy"> : </span>MedicationStatement, <b>target</b> <span style="color: maroon">patient</span><span style="color: navy"> : </span>Reference, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy"> : </span>Reference<span style="color: navy">)</span><span style="color: navy"> {
 </span>  antwort<span style="color: navy"><b> -&gt; </b></span> vorbehandlung.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-vorbehandlung'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
   antwort<span style="color: navy"><b> -&gt; </b></span>vorbehandlung.status = <span style="color: blue">'unknown'</span> <i>&quot;status&quot;</i><span style="color: navy">;</span>
   antwort<span style="color: navy"><b> -&gt; </b></span>vorbehandlung.subject = <span style="color: maroon">patient</span> <i>&quot;patient&quot;</i><span style="color: navy">;</span>
@@ -116,7 +116,7 @@
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-medikation"/>
   <status value="draft"/>
-  <date value="2026-12-14T20:37:02+00:00"/>
+  <date value="2026-12-14T21:52:57+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -185,10 +185,12 @@
     </input>
     <input>
       <name value="patient"/>
+      <type value="Reference"/>
       <mode value="target"/>
     </input>
     <input>
       <name value="einsatz"/>
+      <type value="Reference"/>
       <mode value="target"/>
     </input>
     <rule>
@@ -522,10 +524,12 @@
     </input>
     <input>
       <name value="patient"/>
+      <type value="Reference"/>
       <mode value="target"/>
     </input>
     <input>
       <name value="einsatz"/>
+      <type value="Reference"/>
       <mode value="target"/>
     </input>
     <rule>
@@ -817,10 +821,12 @@
     </input>
     <input>
       <name value="patient"/>
+      <type value="Reference"/>
       <mode value="target"/>
     </input>
     <input>
       <name value="einsatz"/>
+      <type value="Reference"/>
       <mode value="target"/>
     </input>
     <rule>

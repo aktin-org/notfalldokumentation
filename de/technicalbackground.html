@@ -1,0 +1,624 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Technischer Hintergrund - AKTIN Notfalldokumentation v2.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link href="assets/css/artdecor.css" rel="stylesheet"/>
+<link href="assets/css/decor.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"3"}
+    h3,h4,h5,h6{--heading-prefix:"3"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <a id="project-logo" no-external="true" href="http://aktin.org"><img height="60" alt="AKTIN.org" src="assets/images/aktin-hl7-artdecor-logo.png"/> </a>
+        </div>
+
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="60" alt="AKTIN.org" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <!--
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+        -->      
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">AKTIN Notfalldokumentation</span>
+            <br/>
+            <span style="display:inline-block;">2.0.0 - ci-build
+
+
+
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Startseite</a>
+  </li>
+  <li>
+    <a href="introduction.html">Einführung</a>
+  </li>
+  <li>
+    <a href="technicalbackground.html">Technischer Hintergrund</a>
+  </li>
+  <li>
+    <a href="scenarios.html">Datenmodelle / Szenarien</a>
+  </li>
+  <li>
+    <a href="emergencydepartment.html">Notaufnahme</a>
+  </li>
+  <li>
+    <a href="prehospital.html">Präklinik</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Technische Artefakte
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profile / Beispiele</a>
+      </li>
+      <li>
+        <a href="fmlmodules.html">FHIR Mapping Language Module</a>
+      </li>
+      <li>
+        <a href="registrymessages.html">Registermeldungen</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminologien</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Technischer Hintergrund</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">AKTIN Notfalldokumentation - Local Development build (v2.0.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='http://aktin.org/fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Technischer Hintergrund</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#hintergrund" id="markdown-toc-hintergrund">Hintergrund</a></li>
+  <li><a href="#registermeldung-vs-episodenzusammenfassung" id="markdown-toc-registermeldung-vs-episodenzusammenfassung">Registermeldung vs Episodenzusammenfassung</a></li>
+  <li><a href="#aktin-akte-notfalldokumentation" id="markdown-toc-aktin-akte-notfalldokumentation">AKTIN Akte „Notfalldokumentation“</a></li>
+</ul>
+
+</div>
+<h3 id="hintergrund">Hintergrund</h3>
+
+<p>Dieser Implementierungsleitfaden und die  Sammlung von weiteren FHIR-Artefakten ist im Rahmen des "AKTIN e.V. - Aktionsbündnis zur Verbesserung der Kommunikations- und Informationstechnologie in der Intensiv- und Notfallmedizin" (AKTIN) zusammengestellt.</p>
+
+<p>Die <strong>FHIR-Profile</strong> für das <strong>Notaufnahmeregister 2025 FHIR</strong> wurden nach weiterer Diskussion und Umsetzung sukzessive in diesen Implementierungsleitfaden überführt und werden der Community in Kommentierungsverfahren zugeführt. Die <strong>Terminologien</strong> sind hierbei die gleichen, wie für den CDA-Leitfaden. Es hat sich allerdings in der Arbeit des Technischen Komittees FHIR von HL7 Deutschland als Best Practice herausgestellt, Terminologien separat zu führen. Deshalb werden die zurzeit noch hier zugleich veröffentlichten Terminologien in Kürze in einen <strong>eigenständigen Leitfaden</strong> überführt und selbständig fortgeschrieben und konsentiert.</p>
+
+<p>Nicht nur das <strong>Notaufnahmeregister</strong> allein spielt hier eine Rolle, sondern weitere moderne niederschwellige Lösungen aus dem FHIR-Repertoire, um Prinzipien zur Ausrüstung auch anderer Register zur Notfalldokumentation wie dem Traumaregister u.a. zu etablieren. Diese Prinzipien wie zum Beispiel <strong>FHIR Questionnaires</strong> als Szenario-basierten, summarischen, spezifischen und agilen Ansatz für Registermeldungen (siehe auch folgenden Abschnitt). Questionnaires und Questionnaire Responses ergänzen den klassischen Ansatz der FHIR-Profilierung von z. B. Observation oder ServiceRequest etc., die für die Unterstützung des Data Warehouse Konzepts (siehe <a href="emergencydepartment.html#heutige-implementierungen-und-infrastrukturen">Notaufnahme</a>) ebenso notwendig sind.</p>
+
+<p>Der Übergang zu FHIR markiert auch die Einführung des Konzepts der <strong>AKTIN Akte „Notfalldokumentation“</strong>. Nähere Erläuterungen finden sich in den folgenden Abschnitten.</p>
+
+<h3 id="registermeldung-vs-episodenzusammenfassung">Registermeldung vs Episodenzusammenfassung</h3>
+
+<p>Bei üblichen Registern liegt es auf der Hand, dass es für die Informationsübermittlung von der Versorgung in das Register folglich um die Spezifikation einer <em>Registermeldung</em> geht. Klassische Registermeldungen sind in ihren Eigenschaften <strong>summarisch</strong>, <strong>spezifisch</strong> und <strong>agil</strong>. Sie …</p>
+
+<ul>
+  <li>… stellen eine Zusammenfassung von und ggf. Informations-Extraktion aus komplexen Prozessen und Daten aus der Versorgung dar (Anamnese, Diagnostik, Maßnahmen, Medikation) dar,</li>
+  <li>
+    <p>… erheben spezifische Fragen und erwarten fokussierten Antworten (Antibiose gegeben? Rö-Thorax gemacht? Pathologisch? War Patient in den letzten 30 Tagen im Ausland?)</p>
+  </li>
+  <li>… fordern die Notwendigkeit, ggf. schnell mit neuen Daten in der Meldung zu reagieren (Symptom "Geschmacksverlust" beobachtet?).</li>
+</ul>
+
+<p>Beispiele für Daten für klassische Registermeldungen sind das Alter der Patient zu einem Stichtag. Wenn überhaupt als Observation oder Extension im Versorgungszusammenhang eingebunden, muss immer der Kontext (z. B. das Aufnahmedatum als Stichtag) deutlich sein. Register können daraus abgeleitete Altersangaben anfordern. So wird in pädiatrischen Registern das Alter unter Umständen in Tagen oder Monaten erforderlich sein, andere wollen etwa nur kategorisierte Altersklassen verfügbar haben. Letztere Beispiele werden dabei aus den Datumsangaben berechnet. In FHIR biete sich hier klar die Verwendung von Fragebögen (FHIR Questionnaires) an, bei denen die Berechnungen vorbelegt sein können und automatisiert als "Antwort" verfügbar sind. Es bleibt zu erwähnen, dass die Angabe des Alters allerdings für Zusammenfassungen von Episoden im Sinne von Arztbriefen oder Entlassberichten Sinn machen.</p>
+
+<p>Ein Beispiel für die notwendige Agilität ist noch immer die zurückliegende Corona-Pandemie, wo Geschmacksverlust als "neues" Symptom summarisch abgefragt werden musste. Für die Zukunft kann das bedeuten, dass die Reiseanamnese, an sich eine anamestische Liste von Orten/Ländern und Aufenthaltsperioden den Versorgungskontext befriedigen. Bei der hier postulierten, neuartig aufgetretenen marokkanischen Sommergrippe wird aus diesen Reise-Informationen im besten Fall die Frage zu beantworten sein, ob sich die Patientin in den letzten 30 Tagen in Marokko aufhielt.</p>
+
+<p>Bei Registermeldungen sollen als Ziele <strong>Versorungsnähe</strong>, <strong>Vollständigkeit</strong> und <strong>Qualität</strong> verfolgt werden. Das heißt insbesondere</p>
+
+<ul>
+  <li>keine "Schattendatenhaltung" zur Versorgung (Dokumentation der „Bausteine“ der Versorgung und nicht der Register)</li>
+  <li>Nacherhebung muss sehr einfach möglich sein (z. B. durch "Frage" an eine eingebende Person zur Nachdokumentation)</li>
+  <li>die Ableitung der Registermeldungen geschieht aus qualitativ gesicherten Versorgungsdaten (primär sowieso Dokumentiertes verwenden, statt Extras).</li>
+</ul>
+
+<p>Weitere an die Notfalldokumentation angeschlossene Register wie beispielsweise das Traumaregister sind vom Character her diese eben beschriebenen Registermeldungen. Deren technische Umsetzung wird in der Regel durch summarische, spezifische und agile <strong>Fragebögen (Questionnaires)</strong> bewerkstelligt. Zur Erläuterung des Prinzips der klassische Registermeldung in FHIR ist – neben den tatsächlichen Registermeldungen – unter dem Kapitel "Registermeldungen" auch ein kurzes Questionnaire-Beispiel "Ersteinschätzung" als Erläuterung aufgeführt.</p>
+
+<p>Beispiele für die notwendige Versorgungsnähe ist die Medikation. Register wollen in der Regel keine ganze Liste aller Medikamente (und dürfen sie womöglich auch nicht bekommen), sondern stellen Fragen wie "Gabe von Katecholaminen?" Auch hier wird der Frage-Antwort-Charakter von Registermeldungen deutlich.</p>
+
+<p>Für das Szenario Notaufnahmeregister folgt daraus, dass die Leitfäden auf eine <strong>Episodenzusammenfassung</strong> abzielen. Die Begründung und den Weg von den CDA-Leitfäden zu den FHIR-Definitionen beschreibt die Seite <a href="emergencydepartment.html#episodenzusammenfassung-statt-registermeldung">Notaufnahme</a>.</p>
+
+<h3 id="aktin-akte-notfalldokumentation">AKTIN Akte „Notfalldokumentation“</h3>
+
+<p>Wie erwähnt markiert der Übergang zu FHIR auch die Einführung des Konzepts der <strong>AKTIN Akte „Notfalldokumentation“</strong> Bei der Verfassung der fachinhaltlichen Modelle stand unter den Notfall-Versorgern in der AKTIN-Initiative früh fest, dass keine Registerdaten im Vordergrund stehen, sondern dass es um die Standardisierung der Versorgungsdaten in den Anwendungssystemen geht, aus denen sekundär auch summarische Registerdaten entzogen werden können. Dabei waren die Bedürfnisse der Register wie dem Traumregister natürlich auch Quelle der Modellierungen, die auf die Standardisierung der Versorgungsdaten einwirkten, aber nicht alleinbestimmend waren.</p>
+
+<p>Zur Realisierung der AKTIN Akte „Notfalldokumentation“ werden <strong>bekannte Bausteine</strong>, die derzeit in weiter in Zukunft in den Systemen etabliert werden (z. B. Module zur Datenübermittlung nach § 373 Sozialgesetzbuch V –Informationssysteme im Krankenhaus) ergänzt um die <strong>AKTIN-spezifischen Bausteine</strong> der Notfall- und Intensivmedizin wie Ersteinschätzung, Notfallanamnese etc. Zudem findet sich eine Sammlung weiterer FHIR Artefakte, die in diesem Leitfaden noch nicht eingebunden sind, aber für spätere Erweiterungen eingesetzt werden.</p>
+
+<div style="clear:both;"></div>
+<p><img src="Aktinakte-Bausteine.png" class="figure-img img-responsive img-rounded center-block" alt="Übersicht über die AKTIN Akte „Notfalldokumentation“: Sie verbindet bekannte Bausteine aus ISiK mit AKTIN-spezifischen Ergänzungen für Notaufnahme und Präklinik. Registermeldungen sind Auszüge aus der Akte" style="width:80%" /></p>
+<p><i><strong>Abbildung: </strong>Übersicht über die AKTIN Akte „Notfalldokumentation“: Sie verbindet bekannte Bausteine aus ISiK mit AKTIN-spezifischen Ergänzungen für Notaufnahme und Präklinik. Registermeldungen sind Auszüge aus der Akte</i></p>
+<div style="clear:both;"></div>
+
+<h4 id="fhir-profilierungen-für-die-aktin-akte-notfalldokumentation">FHIR-Profilierungen für die AKTIN Akte „Notfalldokumentation“</h4>
+
+<p>Die Hersteller von Informationssystemen im Gesundheitswesen beklagen einstweilen, dass jede Organisation, Projekt oder Behörde die Informationsbausteine wie z. B. "Patient" stets wieder auf ein Neues profilieren, was zu einer nicht immer gerechtfertigten Variabilität und erhöhtem Implementierungsaufwand führt. Tatsächlich sind einige dieser "Spezialprofile" außerordentlich diskutabel.</p>
+
+<p>Beispiele für den "deutschen Patienten" in FHIR sind</p>
+
+<ul>
+  <li>ISiK Patient</li>
+  <li>Medizininformatik-Initiative Patient</li>
+  <li>MIO/KBV ePA Patient</li>
+  <li>DGUV Patient</li>
+  <li>…</li>
+</ul>
+
+<p>Zwar sind die meisten der Profile wiederum von den <strong>Basisprofilen HL7 Deutschland</strong> abgeleitet, doch die Variabilität entfaltet sich dennoch in den Endprodukten. Auch muss erwähnt werden, dass Variationen auch deshalb entstehen, weil die gesetzlichen Grundlagen verschieden sind.</p>
+
+<div style="clear:both;"></div>
+<p><img src="Deutschepatientenvielfalt.png" class="figure-img img-responsive img-rounded center-block" alt="Vielfalt in der Profilierung des 'deutschen Patienten'" style="width:70%" /></p>
+<p><i><strong>Abbildung: </strong>Vielfalt in der Profilierung des 'deutschen Patienten'</i></p>
+<div style="clear:both;"></div>
+
+<p>Für die AKTIN Akte "Notfalldokumentation" soll daher nicht auch noch ein "AKTIN Patient" u.ä. entworfen werden, sondern es soll auf <strong>bekannte Bausteine</strong> zurückgegriffen werden. Dies geschieht auch im Hinblick darauf, dass klassische Registermeldung eher Auszüge aus Informationsbausteine der Versorgung sind.</p>
+
+<p>Natürlich müssen die spezifischen Sachverhalte der Notfallmedizin wie beispielsweise die Ersteinschätzung, Notfallanamnese und Informationen zur Entlassung aus der Notaufnahme neu abgebildet und profiliert werden. Andere Informationseinheiten wie spezifische Laborwerte, Diagnostik, Medikation und andere Maßnahmen bedürfen vor allem semantischer Annotationen des jeweiligen zugrundeliegenden Konzepts und optional der Bindung der Valusets an Antwort-Auswahllisten, kodierten Zusatzinformationen und Maßeinheiten. Hierzu werden die Profile in dieser Zusammenstellung wenn möglich so definiert, dass sie als formale Restriktion der bekannten Bausteine gelten.</p>
+
+<h4 id="technische-umsetzung-für-zusammenfassungen-der-versorgungsepisode-und-klassischer-registermeldungen">Technische Umsetzung für Zusammenfassungen der Versorgungsepisode und klassischer Registermeldungen</h4>
+
+<p>Mit der AKTIN Akte „Notfalldokumentation“ werden beide Reporting-Ziele bewerkstelligt:</p>
+
+<ul>
+  <li>sowohl der Abschlussbericht als Zusammenfassung einer Behandlung in der Notaufnahme (Bericht zur Versorgungsepisode), der alle Daten im Detail zusammenfasst, bestehend aus den bekannten und den spezifischen AKTIN FHIR-Bausteinen,</li>
+  <li>als auch die klassische summarische, spezifische und agile Registermeldung mittels Fragebögen (FHIR Questionnaires) mit Pre-Population aus der AKTIN Akte.</li>
+</ul>
+
+<p>Es kann erwartet werden, dass der Aufwand für die Implementierung der Akte höher ist, als Einzeldaten in immer wieder anderen Kontexten zu speichern und zu kommunizieren. Dennoch wird erwartet, dass "Fragen" auch neuerer Register niederschwellig beantwortbar und rasche umsetzbar sind. Neue Aspekte können zunächst auch Fragebögen selbst mit Questionnaire Pre-Population aus der AKTIN-Akte vorab ausfüllen. Nutzerinnen und Nutzer können notfalls mit Intervention (Ergänzen der Antworten) den Informationsstand vervollständigen. Die einzelnen Aspekte einer solchen Meldung können bereits semantisch annotiert sein und beispielsweise Maßeinheiten oder Auswahllisten das Ausfüllen erleichtern. Wenn neuerliche Aspekte in die Akte überführt sind und damit auch von den Anwendungssystem in die Routine-Dokumentation eingebunden sind, kann ein automatischer Registerauszug ohne ausführliche Nutzerintervention erzeugt werden.</p>
+
+<div style="clear:both;"></div>
+<p><img src="Ersttriage.png" class="figure-img img-responsive img-rounded center-block" alt="Für ein neuartiges Ersteinschätzungs-Register (fiktiv) können initial Fragebögen präsentiert und von Nutzerinnen und Nutzern ausgefüllt werden. Als natürlicher Bestandteil der AKTIN Akte Notfalldokumentation kann der Fragebogen aber teilweise oder ganz aus den vorhandenen Informationen vorausgefüllt und versendet werden." style="width:70%" /></p>
+<p><i><strong>Abbildung: </strong>Für ein neuartiges Ersteinschätzungs-Register (fiktiv) können initial Fragebögen präsentiert und von Nutzerinnen und Nutzern ausgefüllt werden. Als natürlicher Bestandteil der AKTIN Akte Notfalldokumentation kann der Fragebogen aber teilweise oder ganz aus den vorhandenen Informationen vorausgefüllt und versendet werden.</i></p>
+<div style="clear:both;"></div>
+
+<p>Als Beispiele für Pre-Population aus der AKTIN Akte für die summarischen, spezifischen und agile klassischen Registermeldungs-Konzepte sei hier die Anforderung Bildgebung (ServiceRequest) und die Medikation (MedicationAdministration) genannt.</p>
+
+<div style="clear:both;"></div>
+<p><img src="Aktinakte-Vorbefuellung-ServiceRequest.png" class="figure-img img-responsive img-rounded center-block" alt="Vorbefüllung (Pre-Population) für zwei Register mit unterschiedlichen Fragen, regelhaft gespeist aus der AKTIN Akte für einen ServiceRequest, Kodierung hier in SNOMED CT" style="width:80%" /></p>
+<p><i><strong>Abbildung: </strong>Vorbefüllung (Pre-Population) für zwei Register mit unterschiedlichen Fragen, regelhaft gespeist aus der AKTIN Akte für einen ServiceRequest, Kodierung hier in SNOMED CT</i></p>
+<div style="clear:both;"></div>
+
+<div style="clear:both;"></div>
+<p><img src="Aktinakte-Vorbefuellung-Medikation.png" class="figure-img img-responsive img-rounded center-block" alt="Vorbefüllung (Pre-Population) für zwei Register mit unterschiedlichen Fragen, regelhaft gespeist aus der AKTIN Akte für eine MedicationAdministration, Kodierung hier in ATC" style="width:80%" /></p>
+<p><i><strong>Abbildung: </strong>Vorbefüllung (Pre-Population) für zwei Register mit unterschiedlichen Fragen, regelhaft gespeist aus der AKTIN Akte für eine MedicationAdministration, Kodierung hier in ATC</i></p>
+<div style="clear:both;"></div>
+
+<p> </p>
+
+<p><a name="fml"></a></p>
+<h4 id="transformation-mit-der-fhir-mapping-language">Transformation mit der FHIR Mapping Language</h4>
+
+<p>Die Vorbefüllung von Fragebögen liest Daten aus der Akte. Für die präklinische Notfalldokumentation ist die Gegenrichtung nötig: Die Antworten eines erfassten Fragebogens werden in Ressourcen der AKTIN Akte „Notfalldokumentation“ überführt. Dieses Verfahren heißt Extraktion. Dieser Leitfaden beschreibt die Extraktion mit der FHIR Mapping Language (FML).</p>
+
+<div style="clear:both;"></div>
+<p><img src="Praeklinik-Erfassung-drei-Empfaenger.png" class="figure-img img-responsive img-rounded center-block" alt="Aus dem Datensatz in ART-DECOR entstehen Questionnaire, Terminologien und Mappings. Die StructureMap überführt die QuestionnaireResponse in ein Bundle mit FHIR-Ressourcen" style="width:80%" /></p>
+<p><i><strong>Abbildung: </strong>Aus dem Datensatz in ART-DECOR entstehen Questionnaire, Terminologien und Mappings. Die StructureMap überführt die QuestionnaireResponse in ein Bundle mit FHIR-Ressourcen</i></p>
+<div style="clear:both;"></div>
+
+<p><strong>Die Bausteine.</strong> Am Verfahren sind vier Artefakte beteiligt.</p>
+
+<ul>
+  <li>Das <strong>Questionnaire</strong> legt Abschnitte, Felder, Wertebereiche und Regeln der Erfassung fest. Die <strong>QuestionnaireResponse</strong> enthält die Antworten aus dem Primärsystem.</li>
+  <li>Die <strong>StructureMap</strong> enthält die Regeln der Transformation. Sie wird als FML-Skript geschrieben und legt fest, aus welcher Antwort welches Element welcher Ressource entsteht.</li>
+  <li><strong>ConceptMaps</strong> übersetzen die Codes der Spezifikation in Standardterminologien. Die StructureMap ruft sie mit der Funktion <code class="language-plaintext highlighter-rouge">translate()</code> auf.</li>
+  <li>Die <strong>Zielprofile</strong> beschreiben, wie die entstehenden Ressourcen aussehen müssen. Gegen sie wird das Ergebnis validiert.</li>
+</ul>
+
+<p>Eine Mapping-Engine führt die StructureMap aus, zum Beispiel über die Operation <code class="language-plaintext highlighter-rouge">$transform</code>. Das Ergebnis ist ein Bundle mit den Ressourcen.</p>
+
+<p><strong>Warum FML.</strong> Der Leitfaden Structured Data Capture (SDC) kennt drei Verfahren, aus einer QuestionnaireResponse Ressourcen zu gewinnen. Sie werden über die Operation <code class="language-plaintext highlighter-rouge">$extract</code> aufgerufen.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Verfahren nach SDC</th>
+      <th>Funktionsweise</th>
+      <th>Eignung für das Notfalleinsatzprotokoll</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Observation-basiert</td>
+      <td>Der Code eines Items erzeugt je Antwort eine Observation.</td>
+      <td>Ausreichend für einfache Messwerte, nicht für Person, Medikation oder Maßnahmen</td>
+    </tr>
+    <tr>
+      <td>Definition-basiert</td>
+      <td>Das Item verweist auf ein Element eines Profils, ein Kontext legt die Ressource fest.</td>
+      <td>Geeignet für Angaben zur Person und zur Versicherung, ohne Zugriff auf ConceptMaps</td>
+    </tr>
+    <tr>
+      <td>StructureMap-basiert</td>
+      <td>Das Questionnaire verweist auf eine StructureMap, die die gesamte Antwort transformiert.</td>
+      <td>Nötig für die Zerlegung kombinierter Codes, für Sonderwerte und für Ressourcen, die aus mehreren Antworten entstehen</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Dieser Leitfaden wählt das Verfahren mit StructureMaps, weil die Transformation Terminologie braucht. Ein Medikamentencode wie <code class="language-plaintext highlighter-rouge">1001iv</code> wird über ConceptMaps in Wirkstoff und Applikationsweg zerlegt, und Sonderwerte wie <code class="language-plaintext highlighter-rouge">-1</code> werden zu <code class="language-plaintext highlighter-rouge">dataAbsentReason</code>. Diese Schritte lassen sich in FML mit <code class="language-plaintext highlighter-rouge">translate()</code> und eigenen Gruppen ausdrücken, in den beiden anderen Verfahren nicht.</p>
+
+<p><strong>Wo die einfacheren Verfahren zu kurz greifen.</strong> SDC liefert den Rahmen, den dieser Leitfaden nutzt: die Operation <code class="language-plaintext highlighter-rouge">$extract</code> und die Extension <code class="language-plaintext highlighter-rouge">sdc-questionnaire-targetStructureMap</code>, mit der ein Questionnaire auf seine StructureMap verweist. Die Observation-basierte und die Definition-basierte Extraktion reichen für das Notfalleinsatzprotokoll an fünf Stellen nicht aus.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Anforderung</th>
+      <th>Beispiel</th>
+      <th>Warum eine StructureMap nötig ist</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Codes übersetzen</td>
+      <td>Bewusstseinslage <code class="language-plaintext highlighter-rouge">04</code> wird zu SNOMED CT 450847001</td>
+      <td>Beide Verfahren übernehmen den Code der Antwort. Eine Übersetzung über ConceptMaps sehen sie nicht vor.</td>
+    </tr>
+    <tr>
+      <td>Sonderwerte umlenken</td>
+      <td><code class="language-plaintext highlighter-rouge">99</code> = nicht beurteilbar</td>
+      <td>Die Antwort gehört dann nach <code class="language-plaintext highlighter-rouge">dataAbsentReason</code> und nicht nach <code class="language-plaintext highlighter-rouge">value</code>. Beide Verfahren schreiben jede Antwort eines Items an dieselbe Stelle.</td>
+    </tr>
+    <tr>
+      <td>Einen Code in mehrere Aussagen zerlegen</td>
+      <td><code class="language-plaintext highlighter-rouge">1001iv</code> = Fentanyl intravenös</td>
+      <td>Aus einer Antwort entstehen Wirkstoff und Applikationsweg.</td>
+    </tr>
+    <tr>
+      <td>Den Ressourcentyp aus der Antwort bestimmen</td>
+      <td><code class="language-plaintext highlighter-rouge">1097xx</code> = vorbehandelt mit Analgetika</td>
+      <td>Aus demselben Feld entsteht je nach Code eine MedicationAdministration oder ein MedicationStatement.</td>
+    </tr>
+    <tr>
+      <td>Kontext aus der Umgebung lesen</td>
+      <td>Bewusstseinslage im Erstbefund und im Abschlussbefund</td>
+      <td>Die Gruppe, in der die Frage steht, bestimmt die Kategorie. Der Zeitpunkt kommt aus einem anderen Feld derselben Gruppe.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Das Vorgehen.</strong> Die Transformation des Notfalleinsatzprotokolls folgt sechs Regeln.</p>
+
+<ol>
+  <li><strong>Ein Hauptskript je Questionnaire.</strong> Das Questionnaire verweist mit <code class="language-plaintext highlighter-rouge">targetStructureMap</code> auf ein Hauptskript. Dieses legt das Ergebnis an: ein FHIR-Dokument mit Composition, die <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">präklinische Episodenzusammenfassung</a>. Es erzeugt außerdem die Person und den Einsatz aus den Angaben des Protokolls.</li>
+  <li><strong>Module als Bausteine.</strong> Je Abschnitt der Composition gibt es ein Modul, zum Beispiel für die Medikation oder die Befunde. Das Hauptskript bindet die Module ein. Jedes Modul legt seinen Abschnitt an, schreibt seine Ressourcen in das gemeinsame Dokument und trägt sie in den Abschnitt ein.</li>
+  <li><strong>Die <code class="language-plaintext highlighter-rouge">linkId</code> ist der Anker.</strong> Wo eine Angabe in der QuestionnaireResponse steht, erkennt das Modul allein an der <code class="language-plaintext highlighter-rouge">linkId</code>. Sie ist die Kennung des Datenelements in ART-DECOR und ändert sich nicht. Der Feldname der Spezifikation steht nur im Questionnaire und nicht in der QuestionnaireResponse.</li>
+  <li><strong>Feste Angaben kommen aus dem Modul.</strong> Die QuestionnaireResponse liefert den Wert. Was die Ressource darüber hinaus braucht, setzt das Modul als Konstante: das Profil, den Status und den Code der Beobachtung. Das Zielprofil legt dieselben Angaben fest. Die Validierung des Ergebnisses gegen das Profil deckt eine Abweichung auf.</li>
+  <li><strong>Werte laufen über ConceptMaps.</strong> Das Modul übersetzt den Code der Spezifikation mit <code class="language-plaintext highlighter-rouge">translate()</code>. Der ursprüngliche Code bleibt als weiteres Coding erhalten. Für Sonderwerte hat jedes Modul eine eigene Regel, die <code class="language-plaintext highlighter-rouge">dataAbsentReason</code> füllt.</li>
+  <li><strong>Verweise entstehen im selben Lauf.</strong> <code class="language-plaintext highlighter-rouge">subject</code> und <code class="language-plaintext highlighter-rouge">encounter</code> zeigen auf die Person und den Einsatz, die das Hauptskript angelegt hat. Den Abgleich mit einer im Krankenhaus schon bekannten Person leistet das empfangende System.</li>
+</ol>
+
+<p>Die Module setzen eine Laufzeitumgebung voraus, der die StructureMaps und alle benötigten ConceptMaps vorliegen. Beides liefert das Paket dieses Leitfadens.</p>
+
+<p><strong>Äquivalenzen in den ConceptMaps.</strong> Im Transformationsweg liefert jede Zuordnung ein Ziel, deren Äquivalenz nicht <code class="language-plaintext highlighter-rouge">unmatched</code> oder <code class="language-plaintext highlighter-rouge">disjoint</code> lautet. Je Quellcode führt eine ConceptMap genau ein Ziel. <code class="language-plaintext highlighter-rouge">wider</code> zeigt an, dass das Ziel weiter gefasst ist als der Code der Spezifikation: Aus „Fentanyl i.v.“ wird in der ConceptMap für den Wirkstoff das Ziel Fentanyl. Der Applikationsweg steht in einer eigenen ConceptMap. Der Informationsverlust je ConceptMap ist gewollt, weil der Code der Spezifikation als weiteres Coding erhalten bleibt. Fasst die Spezifikation mehrere Wirkstoffe in einem Code zusammen, zum Beispiel „Methyl-/Prednisolon“, ist das Ziel der gemeinsame Oberbegriff.</p>
+
+<p><strong>Version des ATC-Index.</strong> Das Coding nach ATC trägt eine Version. Die Deutschen Basisprofile verlangen sie, und ein ATC-Code ohne Version ist nicht eindeutig, weil der Index jährlich erscheint. Die ConceptMap nach ATC nennt für das Kommentierungsverfahren die Version „2026“, die Transformation überträgt sie in das Coding. Den Versionszyklus der amtlichen deutschen Fassung bestimmt das Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM). Welche Versionen in den Quellsystemen vorkommen und wie ein Versionswechsel in den ConceptMaps nachgezogen wird, ist noch zu analysieren. Die Frage reicht über diesen Leitfaden hinaus: Deutschland braucht für Terminologien eine robuste Versionierungsstrategie, die mindestens für die Patientenversorgung offiziell verbindlich ist. Ein Code mit der Äquivalenz <code class="language-plaintext highlighter-rouge">unmatched</code> hat kein Ziel. Die Angaben „kein Medikament“ und „keine Infusion“ (<code class="language-plaintext highlighter-rouge">999999</code>) sind Negativaussagen und erzeugen keine Ressource.</p>
+
+<p>Am Beispiel der Bewusstseinslage zeigt die folgende Tabelle, woher jedes Element der Observation nach dem Profil <a href="StructureDefinition-aktin-pr-prae-bewusstseinslage.html">aktin-pr-prae-bewusstseinslage</a> stammt.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Element der Observation</th>
+      <th>Herkunft</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">code</code></td>
+      <td>Konstante des Moduls: SNOMED CT 6942003, vom Profil festgelegt</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">value[x]</code></td>
+      <td>Antwort auf das Feld Bewusstseinslage, übersetzt über die ConceptMap <a href="ConceptMap-aktin-cm-prae-bewusstseinslage.html">aktin-cm-prae-bewusstseinslage</a></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">dataAbsentReason</code></td>
+      <td>Antwort <code class="language-plaintext highlighter-rouge">-1</code> oder <code class="language-plaintext highlighter-rouge">99</code>, über die zweite Gruppe derselben ConceptMap</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">category</code> (Befundzeitpunkt)</td>
+      <td>Gruppe, in der das Feld steht: „Erste Messwerte und Befunde“ oder „Abschlussbefunde bei Transport“</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">effective[x]</code></td>
+      <td>Antwort auf das Feld „Zeitpunkt Erstbefund“ beziehungsweise „Zeitpunkt Abschlussbefund“ derselben Gruppe</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">subject</code>, <code class="language-plaintext highlighter-rouge">encounter</code></td>
+      <td>Person und Einsatz aus dem Hauptskript</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">status</code>, <code class="language-plaintext highlighter-rouge">meta.profile</code>, <code class="language-plaintext highlighter-rouge">category</code> (Art)</td>
+      <td>Konstanten des Moduls</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Das Modul <a href="StructureMap-aktin-sm-prae-befunde.html">Befunde</a> setzt diese Tabelle um. Sein Kern ist die Unterscheidung zwischen regulärem Wert und Sonderwert:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>antwort.value : Coding as wertcode where (code != '-1' and code != '99') -&gt; obs.value = create('CodeableConcept') as wert then {
+  wertcode -&gt; wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage', 'Coding') "snomed";
+  wertcode -&gt; wert.coding = wertcode "codeDerSpezifikation";
+} "wert";
+
+antwort.value : Coding as wertcode where (code = '-1' or code = '99') -&gt; obs.dataAbsentReason = create('CodeableConcept') as grund then {
+  wertcode -&gt; grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage', 'Coding') "grund";
+} "sonderwert";
+</code></pre></div></div>
+
+<p><strong>Das Beispiel Medikation.</strong> Das Notfalleinsatzprotokoll dokumentiert ein Medikament mit einem Code, der Wirkstoff und Applikationsweg verbindet. <code class="language-plaintext highlighter-rouge">1001iv</code> steht für Fentanyl auf intravenösem Weg. Die Transformation trennt beide Aussagen.</p>
+
+<div style="clear:both;"></div>
+<p><img src="Praeklinik-ConceptMap-Medikation.png" class="figure-img img-responsive img-rounded center-block" alt="Aus einem Code der Spezifikation werden über ConceptMaps Wirkstoff und Applikationsweg einer MedicationAdministration" style="width:80%" /></p>
+<p><i><strong>Abbildung: </strong>Aus einem Code der Spezifikation werden über ConceptMaps Wirkstoff und Applikationsweg einer MedicationAdministration</i></p>
+<div style="clear:both;"></div>
+
+<p>Das Modul <a href="StructureMap-aktin-sm-prae-medikation.html">Medikation</a> setzt das um. Der folgende Auszug zeigt den Kern: Je Antwort entsteht eine MedicationAdministration. Der Code der Spezifikation bleibt als Coding erhalten, die ConceptMaps <a href="ConceptMap-aktin-cm-medikamente-wirkstoff.html">Wirkstoff</a> und <a href="ConceptMap-aktin-cm-medikamente-atc.html">ATC</a> ergänzen den Wirkstoff in SNOMED CT und den ATC-Code, und die ConceptMap <a href="ConceptMap-aktin-cm-medikamente-applikationsweg.html">Applikationsweg</a> liefert <code class="language-plaintext highlighter-rouge">dosage.route</code>.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>antwort.value : Coding as code -&gt; gabe.medication = create('CodeableConcept') as medikament then {
+  code -&gt; medikament.coding = code "codeDerSpezifikation";
+  code -&gt; medikament.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-wirkstoff', 'Coding') "wirkstoff";
+  code -&gt; medikament.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-atc', 'Coding') "atc";
+} "medikament";
+
+antwort -&gt; gabe.dosage as dosierung then {
+  antwort.value : Coding as code -&gt; dosierung.route = create('CodeableConcept') as weg then {
+    code -&gt; weg.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-applikationsweg', 'Coding') "applikationsweg";
+  } "weg";
+  eintrag.item as angabe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5202' or linkId = '2.16.840.1.113883.2.6.60.9.2.5203') then {
+    angabe.answer as wert then {
+      wert.value as text -&gt; dosierung.text = text "dosisText";
+    } "dosisAntwort";
+  } "dosisOderMenge";
+} "dosierung";
+</code></pre></div></div>
+
+<p><strong>Dosis und Menge.</strong> Die Spezifikation führt Medikamente und Dosis als getrennte Mehrfachfelder. Dieser Leitfaden fasst sie je Gabe in einer wiederholbaren Gruppe zusammen, siehe <a href="prehospital.html#korrektur">Korrektur der Modellierung</a>. Die StructureMap liest Dosis oder Infusionsmenge deshalb aus derselben Gruppe wie das Medikament und schreibt sie nach <code class="language-plaintext highlighter-rouge">dosage.text</code>.</p>
+
+<p><strong>Gabe im Einsatz oder Vorbehandlung.</strong> Codes mit der Endung <code class="language-plaintext highlighter-rouge">xx</code> („vorbehandelt mit …“) bezeichnen keine Gabe im Einsatz, sondern eine Vorbehandlung, zum Beispiel eine Dauermedikation. Die StructureMap unterscheidet beide Fälle an der Endung des Codes.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Antwort</th>
+      <th>Ressource</th>
+      <th>Profil</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Code ohne die Endung <code class="language-plaintext highlighter-rouge">xx</code>, zum Beispiel <code class="language-plaintext highlighter-rouge">1001iv</code></td>
+      <td>MedicationAdministration</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-medikationsgabe.html">aktin-pr-prae-medikationsgabe</a></td>
+    </tr>
+    <tr>
+      <td>Code mit der Endung <code class="language-plaintext highlighter-rouge">xx</code>, zum Beispiel <code class="language-plaintext highlighter-rouge">1097xx</code></td>
+      <td>MedicationStatement</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-vorbehandlung.html">aktin-pr-prae-vorbehandlung</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Bei der Vorbehandlung gibt es keinen Applikationsweg und keinen dokumentierten Zeitpunkt. Die StructureMap setzt deshalb <code class="language-plaintext highlighter-rouge">effective[x]</code> mit der Extension data-absent-reason.</p>
+
+<p><strong>Sonderwerte.</strong> Dasselbe Verfahren löst die Sonderwerte der Spezifikation auf. Aus einer Herzfrequenz mit dem Wert <code class="language-plaintext highlighter-rouge">-1</code> wird eine Observation ohne Wert mit <code class="language-plaintext highlighter-rouge">dataAbsentReason</code>. Die ConceptMaps der Präklinik führen die Sonderwerte kodierter Felder dafür in einer eigenen Gruppe.</p>
+
+<p><strong>Zeitpunkt der Befunde.</strong> Die Profile der Vitalparameter verlangen <code class="language-plaintext highlighter-rouge">effective[x]</code>, FHIR selbst schreibt den Zeitpunkt für Vitalparameter vor. Im Notfalleinsatzprotokoll ist der Zeitpunkt des Erstbefunds und des Abschlussbefunds optional. Die Transformation setzt deshalb eine Ersatzregel um: Ist der Zeitpunkt der Gruppe dokumentiert, steht er in <code class="language-plaintext highlighter-rouge">effective[x]</code>. Fehlt er, steht dort der Zeitpunkt der Dokumentation aus <code class="language-plaintext highlighter-rouge">QuestionnaireResponse.authored</code>. Dieser Wert ist eine obere Schranke für den Messzeitpunkt und kein gemessener Zeitpunkt. Die Profile nennen die Ersatzregel im Kommentar zu <code class="language-plaintext highlighter-rouge">effective[x]</code>.</p>
+
+<p><strong>Stand.</strong> Das <a href="StructureMap-aktin-sm-prae-episodenzusammenfassung.html">Hauptskript</a> und vier Module liegen vor: <a href="StructureMap-aktin-sm-prae-vitalparameter.html">Vitalparameter</a>, <a href="StructureMap-aktin-sm-prae-befunde.html">Befunde</a>, <a href="StructureMap-aktin-sm-prae-verdachtsdiagnosen.html">Verdachtsdiagnosen</a> und <a href="StructureMap-aktin-sm-prae-medikation.html">Medikation</a>. Je Abschnitt des Dokuments gibt es ein Modul. Das Hauptskript erzeugt die <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">präklinische Episodenzusammenfassung</a> mit Person, Einsatz, Standort und Notfallepisode und ruft die Module auf. Seinen Aufbau beschreibt die Seite <a href="fmlmodules.html#hauptskript">FHIR Mapping Language Module</a>. Der Abschnitt Verdachtsdiagnosen und die übrigen Befunde und Messwerte folgen. Bei der Medikation ist ein Punkt offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.</p>
+
+<p>Die weiteren Elemente der Priorität 1 folgen demselben Muster. Alle Module stehen auf der Seite <a href="fmlmodules.html">FHIR Mapping Language Module</a>. Die Übersicht der Elemente, Zielprofile und Prioritäten steht auf der Seite <a href="prehospital.html">Präklinische Notfalldokumentation</a>.</p>
+
+<h4 id="terminologie-auswahl">Terminologie-Auswahl</h4>
+
+<p>Bei vielen Beobachtungen sind LOINC-Codes vorgesehen, vor allem in den bekannten Bausteinen. So wird Atemfrequenz mit LOINC 9279-1 "Respiratory rate" annotiert. Im Zuge der Förderung der Nutzung von SNOMED-CT wird in den AKTIN-Profilen vielerorts ebenfalls fixe SNOMED-CT Codes zur Annotation genutzt, die sich regelhaft auch in den fachinhaltlichen ART-DECOR Definitionen als Terminologie-Assoziationen wiederfinden.</p>
+
+<p><strong>SNOMED CT als Referenzterminologie.</strong> SNOMED CT ist die Referenzterminologie der AKTIN Akte „Notfalldokumentation“. Neue Profile legen den Code einer Beobachtung und ihre kodierten Werte in SNOMED CT fest. Eine Ausnahme gilt für abgeleitete Profile: Gibt das Profil, von dem abgeleitet wird, LOINC als primären Code vor und sieht es SNOMED CT als weiteren Code vor oder lässt es ihn zu, dann bleibt LOINC der primäre Code. Das gilt zum Beispiel für die Vitalparameter nach ISiK, bei denen LOINC der Pflichtcode ist. In den neuen Profilen der Präklinik steht ein LOINC-Code als zusätzliches, optionales Coding neben dem SNOMED-CT-Code, wo ein passender Code vorliegt. Die Codes stammen aus dem LOINC-Panel 88677-0, das die DIVI für das MIND-Protokoll eingerichtet hat. Gibt es weder in SNOMED CT noch in LOINC einen passenden Code, führt das Code System <a href="CodeSystem-aktin-cs-beobachtungen.html">AKTIN-Codes für Beobachtungen ohne Standardcode</a> einen eigenen Code.</p>
+
+<div style="clear:both;"></div>
+<p><img src="TermAssocBeispiel.png" class="figure-img img-responsive img-rounded center-block" alt="Mehrere Terminologie-Assoziationen am Beispiel der Atemfrequenz" style="width:70%" /></p>
+<p><i><strong>Abbildung: </strong>Mehrere Terminologie-Assoziationen am Beispiel der Atemfrequenz</i></p>
+<div style="clear:both;"></div>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
+          Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Erstellt 
+  <span title="2026-12-14 21:52:00 +0000">
+    2026-12-14
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333">
+
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="../qa.html">QA Report</a>
+  <!--
+                 <a style="color: #81BEF7" target="_blank" href="http://aktin.org/fhir/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> |
+-->
+  <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;"
+      alt="CC0" src="cc0.png" /></a>
+  <!--<a style="color: #81BEF7" href="todo.html">Search</a> | -->
+  <a style="color: #81BEF7" target="_blank" href="https://github.com/aktin-org/notfalldokumentation">Propose a change<img alt="external"
+      style="vertical-align: baseline" src="external.png" /></a>
+  <div>
+  </div>
+
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

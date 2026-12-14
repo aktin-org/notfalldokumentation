@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-prae-geschlecht"/>
+  <language value="de"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-prae-geschlecht</b></p><a name="aktin-cm-prae-geschlecht"> </a><a name="hcaktin-cm-prae-geschlecht"> </a><p>Mapping from <a href="ValueSet-aktin-vs-geschlecht-des-patienten.html">Geschlecht des Patienten</a> to <a href="http://hl7.org/fhir/R4/valueset-administrative-gender.html">AdministrativeGender</a></p><br/><p>Mapping from <a href="CodeSystem-aktin-cs-geschlecht-des-patienten.html">Geschlecht des Patienten</a> to<a href="http://hl7.org/fhir/R4/codesystem-administrative-gender.html">AdministrativeGender</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>01 (männlich)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>male</td></tr><tr><td>02 (weiblich)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>female</td></tr><tr><td>03 (divers)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>other</td></tr><tr><td>-1 (nicht dokumentiert)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-geschlecht"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM_prae_geschlecht"/>
+  <title value="ConceptMap Präklinik: Geschlecht des Patienten (DIVI/MIND 7.1) nach administrativem Geschlecht"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „Geschlecht des Patienten“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes für Patient.gender zu. Der Sonderwert „nicht dokumentiert“ wird auf unknown abgebildet."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <sourceUri value="http://aktin.org/fhir/ValueSet/aktin-vs-geschlecht-des-patienten"/>
+  <targetUri value="http://hl7.org/fhir/ValueSet/administrative-gender"/>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-geschlecht-des-patienten"/>
+    <target value="http://hl7.org/fhir/administrative-gender"/>
+    <element>
+      <code value="01"/>
+      <display value="männlich"/>
+      <target>
+        <code value="male"/>
+        <display value="Male"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="02"/>
+      <display value="weiblich"/>
+      <target>
+        <code value="female"/>
+        <display value="Female"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="03"/>
+      <display value="divers"/>
+      <target>
+        <code value="other"/>
+        <display value="Other"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="-1"/>
+      <display value="nicht dokumentiert"/>
+      <target>
+        <code value="unknown"/>
+        <display value="Unknown"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

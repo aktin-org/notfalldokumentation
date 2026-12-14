@@ -1,10 +1,10 @@
 {
   "resourceType" : "ImplementationGuide",
   "id" : "org.aktin.notfalldokumentation",
-  "language" : "en",
+  "language" : "de",
   "text" : {
     "status" : "generated",
-    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p class=\"res-header-id\"><b>Generated Narrative: ImplementationGuide org.aktin.notfalldokumentation</b></p><a name=\"org.aktin.notfalldokumentation\"> </a><a name=\"hcorg.aktin.notfalldokumentation\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\">Language: en</p></div><h2>AKTIN_Notfalldokumentation</h2><p>The official URL for this implementation guide is: </p><pre>http://aktin.org/fhir/ImplementationGuide/org.aktin.notfalldokumentation</pre><div><p>FHIR-Artefakte für die AKTIN Notfalldokumentation und einem kommenden FHIR Implementation Guide</p>\n</div></div>"
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"de\" lang=\"de\"><p class=\"res-header-id\"><b>Generated Narrative: ImplementationGuide org.aktin.notfalldokumentation</b></p><a name=\"org.aktin.notfalldokumentation\"> </a><a name=\"hcorg.aktin.notfalldokumentation\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\">Language: de</p></div><h2>AKTIN_Notfalldokumentation</h2><p>The official URL for this implementation guide is: </p><pre>http://aktin.org/fhir/ImplementationGuide/org.aktin.notfalldokumentation</pre><div><p>FHIR-Artefakte für die AKTIN Notfalldokumentation und einem kommenden FHIR Implementation Guide</p>\n</div></div>"
   },
   "url" : "http://aktin.org/fhir/ImplementationGuide/org.aktin.notfalldokumentation",
   "version" : "2.0.0",
@@ -153,6 +153,17 @@
       {
         "url" : "value",
         "valueString" : "ci-build"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "i18n-default-lang"
+      },
+      {
+        "url" : "value",
+        "valueString" : "de"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -461,17 +472,6 @@
       {
         "url" : "value",
         "valueString" : "true"
-      }],
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
-    },
-    {
-      "extension" : [{
-        "url" : "code",
-        "valueCode" : "i18n-default-lang"
-      },
-      {
-        "url" : "value",
-        "valueString" : "en"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -5378,7 +5378,7 @@
         "reference" : "StructureMap/aktin-sm-prae-befunde"
       },
       "name" : "aktin-sm-prae-befunde",
-      "description" : "Modul Befunde: kodierte Befunde des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Befunde, bisher die Bewusstseinslage"
+      "description" : "Modul Befunde: kodierte Befunde des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Befunde"
     },
     {
       "extension" : [{
@@ -5401,6 +5401,17 @@
       },
       "name" : "aktin-sm-prae-medikation",
       "description" : "Modul Medikation: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement im Abschnitt Medikation"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureMap"
+      }],
+      "reference" : {
+        "reference" : "StructureMap/aktin-sm-prae-verdachtsdiagnosen"
+      },
+      "name" : "aktin-sm-prae-verdachtsdiagnosen",
+      "description" : "Modul Verdachtsdiagnosen: je Verdachtsdiagnose des Notfalleinsatzes eine Condition im Abschnitt Verdachtsdiagnosen"
     },
     {
       "extension" : [{

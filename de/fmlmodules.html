@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>FHIR Mapping Language Module - AKTIN Notfalldokumentation v2.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link href="assets/css/artdecor.css" rel="stylesheet"/>
+<link href="assets/css/decor.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"8"}
+    h3,h4,h5,h6{--heading-prefix:"8"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <a id="project-logo" no-external="true" href="http://aktin.org"><img height="60" alt="AKTIN.org" src="assets/images/aktin-hl7-artdecor-logo.png"/> </a>
+        </div>
+
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="60" alt="AKTIN.org" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <!--
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+        -->      
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">AKTIN Notfalldokumentation</span>
+            <br/>
+            <span style="display:inline-block;">2.0.0 - ci-build
+
+
+
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Startseite</a>
+  </li>
+  <li>
+    <a href="introduction.html">Einführung</a>
+  </li>
+  <li>
+    <a href="technicalbackground.html">Technischer Hintergrund</a>
+  </li>
+  <li>
+    <a href="scenarios.html">Datenmodelle / Szenarien</a>
+  </li>
+  <li>
+    <a href="emergencydepartment.html">Notaufnahme</a>
+  </li>
+  <li>
+    <a href="prehospital.html">Präklinik</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Technische Artefakte
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profile / Beispiele</a>
+      </li>
+      <li>
+        <a href="fmlmodules.html">FHIR Mapping Language Module</a>
+      </li>
+      <li>
+        <a href="registrymessages.html">Registermeldungen</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminologien</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>FHIR Mapping Language Module</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">AKTIN Notfalldokumentation - Local Development build (v2.0.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='http://aktin.org/fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>FHIR Mapping Language Module</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+<h3 id="fhir-mapping-language-module">FHIR Mapping Language Module</h3>
+
+<p>Diese Seite führt die Module in der FHIR Mapping Language (FML) auf, die zu diesem Leitfaden gehören. Ein Modul ist eine StructureMap. Es überführt die Antworten eines erfassten Fragebogens in Ressourcen der AKTIN Akte „Notfalldokumentation“. Das Verfahren beschreibt der Abschnitt <a href="technicalbackground.html#fml">Transformation mit der FHIR Mapping Language</a>.</p>
+
+<h4 id="module">Module</h4>
+
+<table style="border-collapse: collapse; width: 100%" border="1">
+<thead>
+<tr style="text-align: left;">
+<td><strong>Modul</strong></td>
+<td><strong>Beschreibung</strong></td>
+<td><strong>Skript</strong></td>
+<td><strong>Version</strong></td>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="StructureMap-aktin-sm-prae-befunde.html">aktin-sm-prae-befunde</a></td>
+  <td>Modul Befunde: kodierte Befunde des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Befunde</td>
+  <td><code>input/maps/aktin-sm-prae-befunde.map</code></td>
+  <td>2.0.0</td>
+</tr><tr>
+  <td><a href="StructureMap-aktin-sm-prae-episodenzusammenfassung.html">aktin-sm-prae-episodenzusammenfassung</a></td>
+  <td>Hauptskript zum Notfalleinsatzprotokoll: präklinische Episodenzusammenfassung als FHIR-Dokument, bindet die Module ein</td>
+  <td><code>input/maps/aktin-sm-prae-episodenzusammenfassung.map</code></td>
+  <td>2.0.0</td>
+</tr><tr>
+  <td><a href="StructureMap-aktin-sm-prae-medikation.html">aktin-sm-prae-medikation</a></td>
+  <td>Modul Medikation: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement im Abschnitt Medikation</td>
+  <td><code>input/maps/aktin-sm-prae-medikation.map</code></td>
+  <td>2.0.0</td>
+</tr><tr>
+  <td><a href="StructureMap-aktin-sm-prae-verdachtsdiagnosen.html">aktin-sm-prae-verdachtsdiagnosen</a></td>
+  <td>Modul Verdachtsdiagnosen: je Verdachtsdiagnose des Notfalleinsatzes eine Condition im Abschnitt Verdachtsdiagnosen</td>
+  <td><code>input/maps/aktin-sm-prae-verdachtsdiagnosen.map</code></td>
+  <td>2.0.0</td>
+</tr><tr>
+  <td><a href="StructureMap-aktin-sm-prae-vitalparameter.html">aktin-sm-prae-vitalparameter</a></td>
+  <td>Modul Vitalparameter (Welle 1): Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Blutdruck,
+Glasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und Scores</td>
+  <td><code>input/maps/aktin-sm-prae-vitalparameter.map</code></td>
+  <td>2.0.0</td>
+</tr></tbody>
+</table>
+
+<p>Die Tabelle wird beim Erzeugen des Leitfadens aus den vorhandenen StructureMaps gefüllt. Der Link in der Spalte Modul führt auf die Seite der StructureMap mit dem FML-Skript. Die Beschreibung stammt aus der ersten Kommentarzeile des Skripts. Quelle, Zielprofile und ConceptMaps eines Moduls stehen im Kommentar vor der ersten Gruppe des Skripts.</p>
+
+<h4 id="aufbau-eines-moduls">Aufbau eines Moduls</h4>
+
+<p>Jedes Modul liegt als FML-Skript im Ordner <code class="language-plaintext highlighter-rouge">input/maps</code> des Repositories. Der IG Publisher erzeugt daraus die StructureMap und zeigt auf ihrer Seite das Skript und die Ressource in JSON und XML.</p>
+
+<ul>
+  <li>Der Name des Skripts, der Name der StructureMap und der letzte Teil ihrer Adresse sind gleich und beginnen mit <code class="language-plaintext highlighter-rouge">aktin-sm-</code>.</li>
+  <li>Die erste Kommentarzeile nach der Kopfzeile ist die Beschreibung des Moduls. Sie erscheint in der Tabelle oben.</li>
+  <li>Ein Modul behandelt einen Abschnitt der Composition, zum Beispiel die Medikation. Es erzeugt je dokumentierter Angabe eine Ressource.</li>
+  <li>Ein Modul hat keinen eigenen Einstieg. Das Hauptskript ruft es auf und übergibt das Bundle, die Composition und die Verweise auf Person und Einsatz. Den Abschnitt legt das Modul selbst an.</li>
+  <li>Jede Ressource bekommt eine UUID als <code class="language-plaintext highlighter-rouge">id</code>. Ihre <code class="language-plaintext highlighter-rouge">fullUrl</code> lautet <code class="language-plaintext highlighter-rouge">urn:uuid:&lt;id&gt;</code>, und derselbe Verweis steht im Abschnitt der Composition.</li>
+  <li>Der Kommentar vor der ersten Gruppe nennt in einer kleinen Tabelle, woher jedes Element der Zielressource stammt: die <code class="language-plaintext highlighter-rouge">linkId</code> der Quelle, die Konstanten des Moduls und die ConceptMaps.</li>
+  <li>Sonderwerte haben in jedem Modul eine eigene Regel, die <code class="language-plaintext highlighter-rouge">dataAbsentReason</code> füllt.</li>
+  <li>Der Code der Spezifikation bleibt in der Ressource als Coding erhalten. ConceptMaps ergänzen die Codes der Standardterminologien.</li>
+  <li>Die Zielprofile stehen in <code class="language-plaintext highlighter-rouge">meta.profile</code> der erzeugten Ressourcen. Gegen sie wird das Ergebnis validiert.</li>
+</ul>
+
+<h4 id="stand-und-geplante-module">Stand und geplante Module</h4>
+
+<p>Das Hauptskript und drei Module liegen vor: Vitalparameter, Befunde und Medikation.</p>
+
+<p>Die weiteren Module folgen den <a href="prehospital.html">Prioritäten der klinisch relevanten Elemente</a>. Für die Priorität 1 sind Module für die übrigen Erst- und Abschlussbefunde, die Vitalparameter, die Verdachtsdiagnosen, das Alter und die Angaben zur Person vorgesehen. Die Zielprofile und die ConceptMaps dafür liegen als Entwurf vor. Das Vorgehen beschreibt der Abschnitt <a href="technicalbackground.html#fml">Transformation mit der FHIR Mapping Language</a>.</p>
+
+<p><a name="hauptskript"></a></p>
+
+<h4 id="das-hauptskript">Das Hauptskript</h4>
+
+<p><strong>Das Hauptskript ist selbst eine StructureMap.</strong> Es heißt <a href="StructureMap-aktin-sm-prae-episodenzusammenfassung.html">aktin-sm-prae-episodenzusammenfassung</a> und liegt wie die Module als FML-Skript in <code class="language-plaintext highlighter-rouge">input/maps</code>. Es ist der einzige Einstieg der Transformation: Die Laufzeitumgebung ruft das Hauptskript mit der QuestionnaireResponse auf und erhält ein Dokument zurück, die <a href="StructureDefinition-aktin-pr-prae-bundle-episodenzusammenfassung.html">präklinische Episodenzusammenfassung</a>. Die Module bindet das Hauptskript mit <code class="language-plaintext highlighter-rouge">imports</code> ein.</p>
+
+<p>Das Hauptskript übernimmt vier Aufgaben.</p>
+
+<ol>
+  <li><strong>Bundle.</strong> Es legt das Bundle mit dem Typ <code class="language-plaintext highlighter-rouge">document</code>, einer Kennung und dem Zeitstempel an. Die Composition trägt dieselbe Kennung.</li>
+  <li><strong>Composition.</strong> Es legt die <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">Composition</a> als erste Ressource an und setzt ihre festen Angaben: Profil, Dokumenttyp, Titel und Datum. Der Status folgt der QuestionnaireResponse. Aus <code class="language-plaintext highlighter-rouge">completed</code> wird <code class="language-plaintext highlighter-rouge">final</code>, aus jedem anderen Status <code class="language-plaintext highlighter-rouge">preliminary</code>.</li>
+  <li><strong>Bezugsressourcen.</strong> Es erzeugt aus den Angaben des Protokolls die Person, den Einsatz, den Standort des Rettungsmittels und die Notfallepisode. Der Standort ist Autor des Dokuments.</li>
+  <li><strong>Module.</strong> Es ruft je Abschnitt der Composition ein Modul auf. Die Reihenfolge der Aufrufe ist die Reihenfolge der Abschnitte im Dokument.</li>
+</ol>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Ressource</th>
+      <th>Quelle im Protokoll</th>
+      <th>Profil</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Person</td>
+      <td>Patientendaten (5051): Geschlecht (5054) über die ConceptMap <a href="ConceptMap-aktin-cm-prae-geschlecht.html">aktin-cm-prae-geschlecht</a>, Geburtsdatum (5058), Postleitzahl der Wohnadresse (5061), Versichertennummer (5065)</td>
+      <td><a href="StructureDefinition-aktin-pr-patient.html">aktin-pr-patient</a></td>
+    </tr>
+    <tr>
+      <td>Einsatz</td>
+      <td>Strukturdaten (5001): Einsatznummer (5007). Zeiten des Einsatzablaufs (5037): Alarmierung (5043) als Beginn, Patientenübergabe (5049) als Ende</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-einsatz.html">aktin-pr-prae-einsatz</a></td>
+    </tr>
+    <tr>
+      <td>Standort des Rettungsmittels</td>
+      <td>Strukturdaten (5001): Projekt-ID (5004)</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-standort.html">aktin-pr-prae-standort</a></td>
+    </tr>
+    <tr>
+      <td>Notfallepisode</td>
+      <td>Strukturdaten (5001): Einsatznummer (5007). Zeiten des Einsatzablaufs (5037): Alarmierung (5043) als Beginn</td>
+      <td><a href="StructureDefinition-aktin-pr-notfallepisode.html">aktin-pr-notfallepisode</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Je Abschnitt der Composition gibt es ein Modul.</strong> Jedes Modul bekommt die QuestionnaireResponse, das Bundle, die Composition und die Verweise auf Person und Einsatz. Es legt seinen Abschnitt mit Titel, Code und Text an, schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein. Der Aufruf im Hauptskript lautet zum Beispiel:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qr then AbschnittBefunde(qr, bundle, dokument, patientVerweis, einsatzVerweis) "befunde";
+</code></pre></div></div>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Abschnitt</th>
+      <th>Modul</th>
+      <th>Inhalt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vitalparameter und Scores</td>
+      <td><a href="StructureMap-aktin-sm-prae-vitalparameter.html">aktin-sm-prae-vitalparameter</a></td>
+      <td>Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körperkerntemperatur, Blutdruck, Glasgow Coma Scale und Schmerz</td>
+    </tr>
+    <tr>
+      <td>Befunde</td>
+      <td><a href="StructureMap-aktin-sm-prae-befunde.html">aktin-sm-prae-befunde</a></td>
+      <td>Bewusstseinslage, neurologische Auffälligkeiten mit Freitext, EKG-Befund, Atmung, Hautbefund, psychischer Zustand, Kraft je Extremität, Herzaktion rhythmisch. Die Pupillenbefunde folgen.</td>
+    </tr>
+    <tr>
+      <td>Verdachtsdiagnosen</td>
+      <td><a href="StructureMap-aktin-sm-prae-verdachtsdiagnosen.html">aktin-sm-prae-verdachtsdiagnosen</a></td>
+      <td>Verdachtsdiagnosen, Symptombeginn an der ersten Verdachtsdiagnose</td>
+    </tr>
+    <tr>
+      <td>Medikation</td>
+      <td><a href="StructureMap-aktin-sm-prae-medikation.html">aktin-sm-prae-medikation</a></td>
+      <td>Medikamenten- und Infusionsgaben, Vorbehandlung</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Verweise entstehen im selben Lauf.</strong> Jede Ressource bekommt eine UUID als <code class="language-plaintext highlighter-rouge">id</code>, ihre <code class="language-plaintext highlighter-rouge">fullUrl</code> lautet <code class="language-plaintext highlighter-rouge">urn:uuid:&lt;id&gt;</code>. <code class="language-plaintext highlighter-rouge">subject</code>, <code class="language-plaintext highlighter-rouge">encounter</code> und die Einträge der Abschnitte nutzen dieselbe Form. Die Kennungen entstehen bei jedem Lauf neu.</p>
+
+<p><strong>Ein Abschnitt entsteht nur mit Inhalt.</strong> Ein Modul legt seinen Abschnitt nur an, wenn die QuestionnaireResponse Angaben für eines seiner Felder enthält. Die Bedingung steht im Modul und wächst mit jedem weiteren Feld. Der Text eines Abschnitts ist ein fester Hinweis auf die strukturierten Einträge.</p>
+
+<p><strong>Umfang.</strong> Das Hauptskript ruft die Module für die Abschnitte Vitalparameter und Scores, Befunde, Verdachtsdiagnosen und Medikation auf. Für 40 der 64 Elemente der Priorität 1 gibt es damit eine Regel. Es fehlen Alter, Blutzucker, etCO₂, Rekapillarisierungszeit, die Angabe zur Raumluft, Schmerz tolerabel, qSOFA und NEWS2, die Komponenten der Glasgow Coma Scale, die Pupillenbefunde und der Name der Person. Von der Person übernimmt es Geschlecht, Geburtsdatum, Postleitzahl und Versichertennummer. Die Versichertennummer wird nur dann zur Kennung der Person, wenn sie die Form einer Krankenversichertennummer der gesetzlichen Krankenversicherung hat, also ein Großbuchstabe und neun Ziffern. Andere Nummern gehören zum Kostenträger. Das Skript gibt für sie eine Meldung aus, die Nummer selbst steht nicht in der Meldung. Vom Einsatz übernimmt es Einsatznummer und Zeitraum. Das Protokoll kennt keine Namensräume für Einsatznummer und Projekt-ID und keinen Namen des Standorts. Diese Angaben trägt das Dokument deshalb nicht. Name und übrige Anschrift und der Kostenträger folgen. Der Verweis vom Questionnaire auf das Hauptskript mit der Extension <code class="language-plaintext highlighter-rouge">sdc-questionnaire-targetStructureMap</code> ist vorgesehen.</p>
+
+<h4 id="testfälle">Testfälle</h4>
+
+<p>Testfälle sind Paare aus einer QuestionnaireResponse und dem erwarteten Dokument. Sie liegen im Repository im Ordner <code class="language-plaintext highlighter-rouge">translationstests</code>. Das erste Paar gehört zum Storyboard 2: die <a href="QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html">QuestionnaireResponse</a> als Auszug der Erfassung und die <a href="Bundle-aktin-beispiel-prae-storyboard2.html">präklinische Episodenzusammenfassung</a> als erwartetes Dokument. Die Werte sind angenommen. Das Paar beschreibt das Ziel des Hauptskripts mit allen Modulen der Priorität 1. Ein zweites, kleineres Paar im Ordner <code class="language-plaintext highlighter-rouge">minimal</code> deckt den heutigen Umfang ab: die Bezugsressourcen und die Abschnitte Befunde und Medikation.</p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
+          Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Erstellt 
+  <span title="2026-12-14 21:52:00 +0000">
+    2026-12-14
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333">
+
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="../qa.html">QA Report</a>
+  <!--
+                 <a style="color: #81BEF7" target="_blank" href="http://aktin.org/fhir/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> |
+-->
+  <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;"
+      alt="CC0" src="cc0.png" /></a>
+  <!--<a style="color: #81BEF7" href="todo.html">Search</a> | -->
+  <a style="color: #81BEF7" target="_blank" href="https://github.com/aktin-org/notfalldokumentation">Propose a change<img alt="external"
+      style="vertical-align: baseline" src="external.png" /></a>
+  <div>
+  </div>
+
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

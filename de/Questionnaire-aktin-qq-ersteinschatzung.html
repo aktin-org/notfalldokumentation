@@ -1,0 +1,594 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>AKTIN Registermeldung als Questionnaire: Ersteinschätzung - AKTIN Notfalldokumentation v2.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link href="assets/css/artdecor.css" rel="stylesheet"/>
+<link href="assets/css/decor.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"13.4"}
+    h3,h4,h5,h6{--heading-prefix:"13.4"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <a id="project-logo" no-external="true" href="http://aktin.org"><img height="60" alt="AKTIN.org" src="assets/images/aktin-hl7-artdecor-logo.png"/> </a>
+        </div>
+
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="60" alt="AKTIN.org" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <!--
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+        -->      
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">AKTIN Notfalldokumentation</span>
+            <br/>
+            <span style="display:inline-block;">2.0.0 - ci-build
+
+
+
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Startseite</a>
+  </li>
+  <li>
+    <a href="introduction.html">Einführung</a>
+  </li>
+  <li>
+    <a href="technicalbackground.html">Technischer Hintergrund</a>
+  </li>
+  <li>
+    <a href="scenarios.html">Datenmodelle / Szenarien</a>
+  </li>
+  <li>
+    <a href="emergencydepartment.html">Notaufnahme</a>
+  </li>
+  <li>
+    <a href="prehospital.html">Präklinik</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Technische Artefakte
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profile / Beispiele</a>
+      </li>
+      <li>
+        <a href="fmlmodules.html">FHIR Mapping Language Module</a>
+      </li>
+      <li>
+        <a href="registrymessages.html">Registermeldungen</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminologien</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artefaktübersicht</b></a></li><li><b>AKTIN Registermeldung als Questionnaire: Ersteinschätzung</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-valueset -->
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">AKTIN Notfalldokumentation - Local Development build (v2.0.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='http://aktin.org/fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrativer Inhalt</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="Questionnaire-aktin-qq-ersteinschatzung.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="Questionnaire-aktin-qq-ersteinschatzung.json.html">JSON</a>
+    </li>
+  
+
+
+
+
+</ul>
+
+  <a name="root"> </a>
+  <h2 id="root">Questionnaire: AKTIN Registermeldung als Questionnaire: Ersteinschätzung
+
+  </h2>
+  <table class="colsd" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Offizielle URL</i>: <span class="copy-text">http://aktin.org/fhir/Questionnaire/aktin-qq-ersteinschatzung<button title="Klicken zum Kopieren der URL" class="btn-copy" data-clipboard-text="http://aktin.org/fhir/Questionnaire/aktin-qq-ersteinschatzung"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">2.0.0<button title="Klicken zum Kopieren der versionierten URL" class="btn-copy" data-clipboard-text="http://aktin.org/fhir/Questionnaire/aktin-qq-ersteinschatzung|2.0.0"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Aktivieren Sie dies, um Änderungen seit der letzten offiziellen Veröffentlichung zu sehen">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Textänderungen hervorheben?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" data-fhir-action="toggle-changes"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Draft
+          
+
+            Stand: 
+2024-07-26
+
+          
+        
+      </td>
+
+
+
+      <td><i>Maschinenlesbarer Name</i>: <span style="font-family: monospace;">Beispiel_Registermeldung_Ersteinschatzung</span></td>
+    </tr>
+
+    <tr>
+      <td colspan="6">
+        <i>Weitere Identifikatoren:</i> OID:2.16.840.1.113883.2.6.60.3.26.1
+      </td>
+    </tr>
+
+
+
+
+  </table>
+
+<div data-fhir="generated">
+<p>AKTIN Registermeldung als Questionnaire: Ersteinschätzung, Beispiel nicht zur Implementierung.</p>
+
+<p>Szenario mit Datenelementen aus dem Datensatz Notfalldokumentation (2025) als kleine Beispiel-Registermeldung.</p>
+
+<p>Entwickelt durch die Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung
+für Intensiv- und Notfallmedizin e.V. (DIVI), das Aktionsbündnis für Informations- und
+Kommunikationstechnologie in Intensiv- und Notfallmedizin (AKTIN), die Universität Magdeburg
+und dem RWTH Aachen, dem Robert-Koch-Institut (RKI) und HL7 Deutschland.</p>
+
+</div>
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+  <div id="tabs">
+    <ul>
+      <li>
+        <a href="#tabs-tree">Baumansicht</a>
+      </li>
+      <li>
+        <a href="#tabs-sample">Beispielanzeige</a>
+      </li>
+      <li>
+        <a href="#tabs-logic">Formularlogik</a>
+      </li>
+    </ul>
+    <a name="tabs-tree"> </a>
+    <div id="tabs-tree">
+      <div id="tbl-tree">
+        <div id="tbl-tree-inner">
+          <div data-fhir="generated"><p class="res-header-id"></p><a name="aktin-qq-ersteinschatzung"> </a><a name="hcaktin-qq-ersteinschatzung"> </a>
+<div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Last updated: 2024-07-26 14:26:10+0000; Language: de-DE; </p><p style="margin-bottom: 0px">Information Source: <a href="https://simplifier.net/resolve?scope=de.ihe-d.terminology@3.0.1&amp;canonical=https://art-decor.org/fhir/4.0/aktin-">https://art-decor.org/fhir/4.0/aktin-</a></p><p style="margin-bottom: 0px">Tag: <a href="http://hl7.org/fhir/R4/codesystem-FHIR-version.html">4.0.1 (Details: FHIRVersion code 4.0.1)</a></p></div>
+<table border="1" fhir="generated-heirarchy" cellpadding="0" cellspacing="0" id="qtree=aktin-qq-ersteinschatzung" class="xhtTableBorder1" data-fhir="generated-heirarchy"><tr fhir="generated-heirarchy" class="xhtRowBorder2" data-fhir="generated-heirarchy"><th scope="col" style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/formats.html#table" title="The linkID for the item">LinkID</a></th><th scope="col" style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/formats.html#table" title="Text for the item">Text</a></th><th scope="col" style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/formats.html#table" title="Minimum and Maximum # of times the item can appear in the instance">Cardinality</a></th><th scope="col" style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/formats.html#table" title="The type of the item">Type</a></th><th scope="col" style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/formats.html#table" title="Other attributes of the item">Flags</a></th><th scope="col" style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/formats.html#table" title="Additional information about the item">Description &amp; Constraints</a><span style="float: right"><a href="https://hl7.org/fhir/R4/formats.html#table" title="Legend for this format"><img src="https://hl7.org/fhir/R4/help16.png" alt="doco" style="background-color: inherit" data-fhir-table-init="true"/></a></span></th></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-a" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_q_root.gif" alt="" style="background-color: white; background-color: inherit" title="QuestionnaireRoot" class="hierarchy"/> Beispiel_Registermeldung_Ersteinschatzung</td>
+<td style="" class="hierarchy xhtCellBorder1">AKTIN Registermeldung als Questionnaire: Ersteinschätzung, Beispiel nicht zur Implementierung.
+
+Szenario mit Datenelementen aus dem Datensatz Notfalldokumentation (2025) als kleine Beispiel-Registermeldung.
+
+Entwickelt durch die Sektion Notfalldokumentation der Deutschen Interdisziplinären Vereinigung
+für Intensiv- und Notfallmedizin e.V. (DIVI), das Aktionsbündnis für Informations- und
+Kommunikationstechnologie in Intensiv- und Notfallmedizin (AKTIN), die Universität Magdeburg
+und dem RWTH Aachen, dem Robert-Koch-Institut (RKI) und HL7 Deutschland.</td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1">Questionnaire</td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1">http://aktin.org/fhir/Questionnaire/aktin-qq-ersteinschatzung#2.0.0</td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aa" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck01.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.10029" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin_end-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-group.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="group" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / </span>2.16.840.1.113883.2.6.60.3.2.9.10029</td>
+<td style="" class="hierarchy xhtCellBorder1">Ersteinschätzung</td>
+<td style="" class="hierarchy xhtCellBorder1">1..*</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-group">group</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1"></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aaa" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck010.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.21559" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-boolean.png" alt="" style="background-color: white; background-color: inherit" title="boolean" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / </span>2.16.840.1.113883.2.6.60.3.2.9.21559</td>
+<td style="" class="hierarchy xhtCellBorder1">Direkter Arztkontakt</td>
+<td style="" class="hierarchy xhtCellBorder1">0..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-boolean">boolean</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1"></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aab" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck011.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.29249" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-group.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="group" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / </span>2.16.840.1.113883.2.6.60.3.2.9.29249</td>
+<td style="" class="hierarchy xhtCellBorder1">Parameter der Ersteinschätzung</td>
+<td style="" class="hierarchy xhtCellBorder1">1..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-group">group</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1"></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aaba" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck0110.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.21746" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: white; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.29249 / </span>2.16.840.1.113883.2.6.60.3.2.9.21746</td>
+<td style="" class="hierarchy xhtCellBorder1">Ergebnis der Ersteinschätzung</td>
+<td style="" class="hierarchy xhtCellBorder1">1..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-coding">coding</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-generic-5level-triage-system.html">Generic five level triage system</a></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aabb" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck0110.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.770" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-datetime.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="dateTime" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.29249 / </span>2.16.840.1.113883.2.6.60.3.2.9.770</td>
+<td style="" class="hierarchy xhtCellBorder1">Zeitpunkt der Ersteinschätzung</td>
+<td style="" class="hierarchy xhtCellBorder1">1..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-dateTime">dateTime</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1"></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aabc" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck0110.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.804" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: white; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.29249 / </span>2.16.840.1.113883.2.6.60.3.2.9.804</td>
+<td style="" class="hierarchy xhtCellBorder1">Verwendetes Ersteinschätzungssystem</td>
+<td style="" class="hierarchy xhtCellBorder1">1..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-coding">coding</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-used-triage-system.html">Used Triage System</a></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aabd" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck0100.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.21560" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-string.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="string" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.29249 / </span>2.16.840.1.113883.2.6.60.3.2.9.21560</td>
+<td style="" class="hierarchy xhtCellBorder1">Version Ersteinschätzungssystem</td>
+<td style="" class="hierarchy xhtCellBorder1">0..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-string">string</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1"></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aac" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck011.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.21715" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-group.png" alt="" style="background-color: white; background-color: inherit" title="group" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / </span>2.16.840.1.113883.2.6.60.3.2.9.21715</td>
+<td style="" class="hierarchy xhtCellBorder1">Manchester Triage System</td>
+<td style="" class="hierarchy xhtCellBorder1">0..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-group">group</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1">Enable When: <span><a href="#item.2.16.840.1.113883.2.6.60.3.2.9.804">2.16.840.1.113883.2.6.60.3.2.9.804</a> = Manchester Triage System (assessment scale) (SNOMED CT#713009001)</span></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aaca" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck0110.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.21074" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.21715 / </span>2.16.840.1.113883.2.6.60.3.2.9.21074</td>
+<td style="" class="hierarchy xhtCellBorder1">MTS-Präsentationsdiagramm</td>
+<td style="" class="hierarchy xhtCellBorder1">0..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-coding">coding</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-mts-presenting-diagram.html">MTS-Präsentationsdiagramm</a></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aacb" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck0101.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.22156" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin_end-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-group.png" alt="" style="background-color: white; background-color: inherit" title="group" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.21715 / </span>2.16.840.1.113883.2.6.60.3.2.9.22156</td>
+<td style="" class="hierarchy xhtCellBorder1">MTS-Indikator</td>
+<td style="" class="hierarchy xhtCellBorder1">0..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-group">group</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1"></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aacba" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck01010.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.21047" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.21715 / 2.16.840.1.113883.2.6.60.3.2.9.22156 / </span>2.16.840.1.113883.2.6.60.3.2.9.21047</td>
+<td style="" class="hierarchy xhtCellBorder1">MTS-Indikatoren ROT</td>
+<td style="" class="hierarchy xhtCellBorder1">0..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-coding">coding</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-mts-indicators-red.html">MTS-Indikatoren ROT</a></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aacbb" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck01010.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.21048" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: white; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.21715 / 2.16.840.1.113883.2.6.60.3.2.9.22156 / </span>2.16.840.1.113883.2.6.60.3.2.9.21048</td>
+<td style="" class="hierarchy xhtCellBorder1">MTS-Indikatoren ORANGE</td>
+<td style="" class="hierarchy xhtCellBorder1">0..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-coding">coding</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-mts-indicators-orange.html">MTS-Indikatoren ORANGE</a></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aacbc" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck01010.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.21049" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.21715 / 2.16.840.1.113883.2.6.60.3.2.9.22156 / </span>2.16.840.1.113883.2.6.60.3.2.9.21049</td>
+<td style="" class="hierarchy xhtCellBorder1">MTS-Indikatoren GELB</td>
+<td style="" class="hierarchy xhtCellBorder1">0..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-coding">coding</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-mts-indicators-yellow.html">MTS-Indikatoren GELB</a></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aacbd" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck01000.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.21050" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: white; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.21715 / 2.16.840.1.113883.2.6.60.3.2.9.22156 / </span>2.16.840.1.113883.2.6.60.3.2.9.21050</td>
+<td style="" class="hierarchy xhtCellBorder1">MTS-Indikatoren GRÜN</td>
+<td style="" class="hierarchy xhtCellBorder1">0..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-coding">coding</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-mts-indicators-green.html">MTS-Indikatoren GRÜN</a></td></tr>
+<tr fhir="generated-heirarchy" id="qt-aktin-qq-ersteinschatzung-aad" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck000.png)" id="item.2.16.840.1.113883.2.6.60.3.2.9.21073" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Beispiel_Registermeldung_Ersteinschatzung / 2.16.840.1.113883.2.6.60.3.2.9.10029 / </span>2.16.840.1.113883.2.6.60.3.2.9.21073</td>
+<td style="" class="hierarchy xhtCellBorder1">ESI-Triage</td>
+<td style="" class="hierarchy xhtCellBorder1">0..1</td>
+<td style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/codesystem-item-type.html#item-type-coding">coding</a></td>
+<td style="" class="hierarchy xhtCellBorder1"></td>
+<td style="" class="hierarchy xhtCellBorder1">Enable When: <span><a href="#item.2.16.840.1.113883.2.6.60.3.2.9.804">2.16.840.1.113883.2.6.60.3.2.9.804</a> = Emergency Severity Index (assessment scale) (SNOMED CT#713010006)</span><br/>Value Set: http://aktin.org/fhir/CodeSystem/aktin-vs-esi-triage-factors</td></tr>
+<tr fhir="generated-heirarchy" data-fhir="generated-heirarchy"><td colspan="6" class="hierarchy"><br/><a href="https://hl7.org/fhir/R4/formats.html#table" title="Legend for this format"><img src="https://hl7.org/fhir/R4/help16.png" alt="doco" style="background-color: inherit"/> Documentation for this format</a></td></tr></table></div>
+        </div>
+      </div>
+    </div>
+    <a name="tabs-sample"> </a>
+    <div id="tabs-sample">
+      <div id="tbl-sample">
+        <div id="tbl-sample-inner">
+          <div data-fhir="generated"><p class="res-header-id"></p>
+<div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Last updated: 2024-07-26 14:26:10+0000; Language: de-DE; </p><p style="margin-bottom: 0px">Information Source: <a href="https://simplifier.net/resolve?scope=de.ihe-d.terminology@3.0.1&amp;canonical=https://art-decor.org/fhir/4.0/aktin-">https://art-decor.org/fhir/4.0/aktin-</a></p><p style="margin-bottom: 0px">Tag: <a href="http://hl7.org/fhir/R4/codesystem-FHIR-version.html">4.0.1 (Details: FHIRVersion code 4.0.1)</a></p></div>
+<div><div style="width: 900px; border-top: 1px #eeeeee solid"><div style="display: inline-block; width: 500px"><p><b><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.10029">Ersteinschätzung</span><span style="color: red" title="Mandatory">*</span></b></p></div><div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.10029</li></ul></div></div>
+<div style="width: 890px; border-top: 1px #eeeeee solid; margin-left: 10px"><div style="display: inline-block; width: 490px"><p><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.21559">Direkter Arztkontakt</span> <input size="1" name="2.16.840.1.113883.2.6.60.3.2.9.21559" placeholder="Boolean" type="checkbox" aria-label="Direkter Arztkontakt"/></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.21559</li></ul></div></div>
+<div style="width: 890px; border-top: 1px #eeeeee solid; margin-left: 10px"><div style="display: inline-block; width: 490px"><p><b><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.29249">Parameter der Ersteinschätzung</span><span style="color: red" title="Mandatory">*</span></b></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.29249</li></ul></div></div>
+<div style="width: 880px; border-top: 1px #eeeeee solid; margin-left: 20px"><div style="display: inline-block; width: 480px"><p><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.21746">Ergebnis der Ersteinschätzung</span><span style="color: red" title="Mandatory">*</span><select size="1" name="2.16.840.1.113883.2.6.60.3.2.9.21746" aria-label="Ergebnis der Ersteinschätzung"><option value="LA21538-6" selected="false">Resuscitation</option><option value="LA19759-2" selected="false">Emergent</option><option value="LA21544-4" selected="false">Urgent</option><option value="LA21587-3" selected="false">Less urgent</option><option value="LA21545-1" selected="false">Nonurgent</option></select></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.21746</li><li style="font-size: 10px">Answers: <a href="ValueSet-aktin-vs-generic-5level-triage-system.html">Generic five level triage system</a></li></ul></div></div>
+<div style="width: 880px; border-top: 1px #eeeeee solid; margin-left: 20px"><div style="display: inline-block; width: 480px"><p><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.770">Zeitpunkt der Ersteinschätzung</span><span style="color: red" title="Mandatory">*</span> <input size="25" name="2.16.840.1.113883.2.6.60.3.2.9.770" placeholder="Date Time" type="datetime-local" aria-label="Zeitpunkt der Ersteinschätzung"/></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.770</li></ul></div></div>
+<div style="width: 880px; border-top: 1px #eeeeee solid; margin-left: 20px"><div style="display: inline-block; width: 480px"><p><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.804">Verwendetes Ersteinschätzungssystem</span><span style="color: red" title="Mandatory">*</span><select size="1" name="2.16.840.1.113883.2.6.60.3.2.9.804" aria-label="Verwendetes Ersteinschätzungssystem"><option value="713009001" selected="false">713009001</option><option value="713010006" selected="false">713010006</option><option value="74964007" selected="false">74964007</option><option value="260413007" selected="false">260413007</option><option value="smed" selected="false">smed</option></select></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.804</li><li style="font-size: 10px">Answers: <a href="ValueSet-aktin-vs-used-triage-system.html">Used Triage System</a></li></ul></div></div>
+<div style="width: 880px; border-top: 1px #eeeeee solid; margin-left: 20px"><div style="display: inline-block; width: 480px"><p><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.21560">Version Ersteinschätzungssystem</span> <input size="60" name="2.16.840.1.113883.2.6.60.3.2.9.21560" placeholder="String" type="text" aria-label="Version Ersteinschätzungssystem"/></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.21560</li></ul></div></div>
+<div style="width: 890px; border-top: 1px #eeeeee solid; margin-left: 10px"><div style="display: inline-block; width: 490px"><p><b><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.21715">Manchester Triage System</span></b></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.21715</li><li style="font-size: 10px">Enable When: todo</li></ul></div></div>
+<div style="width: 880px; border-top: 1px #eeeeee solid; margin-left: 20px"><div style="display: inline-block; width: 480px"><p><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.21074">MTS-Präsentationsdiagramm</span><select size="1" name="2.16.840.1.113883.2.6.60.3.2.9.21074" aria-label="MTS-Präsentationsdiagramm"><option value="1" selected="false">Abdominelle Schmerzen bei Erwachsenen</option><option value="2" selected="false">Abdominelle Schmerzen bei Kindern</option><option value="3" selected="false">Abszesse und lokale Infektionen</option><option value="4" selected="false">Allergie</option><option value="5" selected="false">Angriff (Zustand nach)</option><option value="6" selected="false">Asthma</option><option value="7" selected="false">Atemproblem bei Erwachsenen</option><option value="8" selected="false">Atemproblem bei Kindern</option><option value="9" selected="false">Auffälliges Verhalten</option><option value="10" selected="false">Augenprobleme</option><option value="11" selected="false">Besorgte Eltern</option><option value="12" selected="false">Betrunkener Eindruck</option><option value="13" selected="false">Bisse und Stiche</option><option value="14" selected="false">Chemikalienkontakt</option><option value="15" selected="false">Diabetes</option><option value="16" selected="false">Durchfälle und Erbrechen</option><option value="17" selected="false">Extremitätenprobleme</option><option value="18" selected="false">Fremdkörper</option><option value="19" selected="false">Gastrointestinale Blutung</option><option value="20" selected="false">Gesichtsprobleme</option><option value="21" selected="false">Halsschmerz</option><option value="22" selected="false">Hautausschläge</option><option value="23" selected="false">Herzklopfen</option><option value="24" selected="false">Hinkendes Kind</option><option value="25" selected="false">Hodenschmerz</option><option value="26" selected="false">Irritables (erregbares/reizbares) Kind </option><option value="27" selected="false">Körperstammverletzung</option><option value="28" selected="false">Kollaps</option><option value="29" selected="false">Kopfschmerz</option><option value="30" selected="false">Kopfverletzung</option><option value="31" selected="false">Krampfanfall</option><option value="32" selected="false">Nackenschmerz</option><option value="33" selected="false">Ohrenprobleme</option><option value="34" selected="false">Psychiatrische Erkrankung</option><option value="35" selected="false">Rückenschmerz</option><option value="36" selected="false">Schreiendes Baby</option><option value="37" selected="false">Schwangerschaftsproblem</option><option value="38" selected="false">Schweres Trauma</option><option value="39" selected="false">Selbstverletzung</option><option value="40" selected="false">Sexualinfektion</option><option value="41" selected="false">Stürze</option><option value="42" selected="false">Thoraxschmerz</option><option value="43" selected="false">Überdosierung und Vergiftung</option><option value="44" selected="false">Unwohlsein bei Erwachsenen</option><option value="45" selected="false">Unwohlsein bei Kindern</option><option value="46" selected="false">Unwohlsein bei Neugeborenen</option><option value="47" selected="false">Unwohlsein bei Säuglingen</option><option value="48" selected="false">Urologische Probleme</option><option value="49" selected="false">Vaginale Blutung</option><option value="50" selected="false">Verbrennungen und Verbrühungen</option><option value="51" selected="false">Wunden</option><option value="52" selected="false">Zahnprobleme</option><option value="53" selected="false">Generelle Indikatoren</option></select></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.21074</li><li style="font-size: 10px">Answers: <a href="ValueSet-aktin-vs-mts-presenting-diagram.html">MTS-Präsentationsdiagramm</a></li></ul></div></div>
+<div style="width: 880px; border-top: 1px #eeeeee solid; margin-left: 20px"><div style="display: inline-block; width: 480px"><p><b><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.22156">MTS-Indikator</span></b></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.22156</li></ul></div></div>
+<div style="width: 870px; border-top: 1px #eeeeee solid; margin-left: 30px"><div style="display: inline-block; width: 470px"><p><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.21047">MTS-Indikatoren ROT</span><select size="1" name="2.16.840.1.113883.2.6.60.3.2.9.21047" aria-label="MTS-Indikatoren ROT"><option value="red" selected="false">rote Indikatoren</option><option value="A" selected="false">A-Problem (Atemwege)</option><option value="B" selected="false">B-Problem (Atmung)</option><option value="C" selected="false">C-Problem (Zirkulation)</option><option value="5" selected="false">Akute Augenverletzung mit Chemikalien</option><option value="11" selected="false">Anhaltender Krampfanfall</option><option value="17" selected="false">Atmet nach Freimachen der Atemwege</option><option value="75" selected="false">Hypoglykämie</option><option value="113" selected="false">Nabelschnurvorfall</option><option value="117" selected="false">Nicht ansprechbar</option><option value="118" selected="false">Nicht ansprechbares Kind</option><option value="130" selected="false">Puls unnormal</option><option value="136" selected="false">Rekapillarisierungszeit unnormal</option><option value="153" selected="false">Sichtbare Körperteile des Fötus</option><option value="157" selected="false">Speichelfluss</option><option value="162" selected="false">Stridor</option><option value="172" selected="false">Unnormale Atemfrequenz</option></select></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.21047</li><li style="font-size: 10px">Answers: <a href="ValueSet-aktin-vs-mts-indicators-red.html">MTS-Indikatoren ROT</a></li></ul></div></div>
+<div style="width: 870px; border-top: 1px #eeeeee solid; margin-left: 30px"><div style="display: inline-block; width: 470px"><p><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.21048">MTS-Indikatoren ORANGE</span><select size="1" name="2.16.840.1.113883.2.6.60.3.2.9.21048" aria-label="MTS-Indikatoren ORANGE"><option value="orange" selected="false">orange Indikatoren</option><option value="1" selected="false">Abdominalschmerz</option><option value="2" selected="false">Abruptes Einsetzen</option><option value="3" selected="false">Aktive Wehentätigkeit</option><option value="4" selected="false">Akute Atemnot</option><option value="6" selected="false">Akuter vollständiger Visusverlust</option><option value="8" selected="false">Akutes Einsetzen nach einer Verletzung</option><option value="9" selected="false">Akutes neurologisches Defizit</option><option value="10" selected="false">Alter unter 25 Jahren</option><option value="16" selected="false">Anzeichen für stärkste Schmerzen</option><option value="18" selected="false">Auffällige Allergieanamnese</option><option value="19" selected="false">Auffällige Anamnese mit GI-Blutungen</option><option value="24" selected="false">Auffällige respiratorische Anamnese</option><option value="26" selected="false">Auffälliger Verletzungsmechanismus</option><option value="28" selected="false">Bekannte oder vermutete Immunsuppression</option><option value="33" selected="false">Bericht über Krampfanfall</option><option value="34" selected="false">Bericht über Überdosierung oder Vergiftung</option><option value="36" selected="false">Besonderes Infektionsrisiko</option><option value="44" selected="false">Erbrechen von Blut</option><option value="45" selected="false">Erhöhte Atemarbeit</option><option value="46" selected="false">Erschöpfungszustand</option><option value="49" selected="false">Frisch- oder altblutiger Stuhlgang</option><option value="52" selected="false">Gefährdete (distale) Durchblutung</option><option value="53" selected="false">Gefährdete distale Durchblutung</option><option value="57" selected="false">Gesichtsödem</option><option value="64" selected="false">Heißer Säugling</option><option value="65" selected="false">Hervortreten von Organen</option><option value="66" selected="false">Hoch letale Chemikalie</option><option value="67" selected="false">Hoch letaler Tierbiss</option><option value="69" selected="false">Hohe Letalität</option><option value="71" selected="false">Hohes Risiko (künftiger) Eigengefährdung</option><option value="72" selected="false">Hohes Risiko (künftiger) Fremdgefährdung</option><option value="74" selected="false">Hyperglykämie mit Ketose</option><option value="77" selected="false">Inhalationstrauma</option><option value="85" selected="false">Kann nicht in ganzen Sätzen sprechen</option><option value="87" selected="false">Kardialer Schmerz</option><option value="91" selected="false">Keine Reaktion auf die Eltern</option><option value="98" selected="false">Kritischer Hautzustand</option><option value="112" selected="false">Meningismuszeichen</option><option value="114" selected="false">Neuer unnormaler Puls</option><option value="119" selected="false">Nicht verblassender Ausschlag</option><option value="125" selected="false">Penetrationstrauma des Auges</option><option value="127" selected="false">Potentiell gefährlicher Fremdkörper</option><option value="128" selected="false">Priapismus</option><option value="131" selected="false">Purpura</option><option value="135" selected="false">Reagiert nur auf Ansprache oder Schmerz</option><option value="137" selected="false">Risiko anhaltender Kontamination</option><option value="140" selected="false">Schlaffes Kind</option><option value="141" selected="false">Schmerzausstrahlung in den Rücken</option><option value="148" selected="false">Sehr heiß</option><option value="149" selected="false">Sehr niedrige O2-Sättigung</option><option value="150" selected="false">Sehr niedriger Peakflow</option><option value="151" selected="false">Sepsisverdacht</option><option value="152" selected="false">Sichtbare abdominelle Massierung</option><option value="154" selected="false">Skrotalgangrän</option><option value="158" selected="false">Starker vaginaler Blutverlust</option><option value="160" selected="false">Stärkster Schmerz</option><option value="159" selected="false">Stärkster Schmerz oder Juckreiz</option><option value="164" selected="false">Subkutane Gasansammlung</option><option value="174" selected="false">Unstillbare große Blutung</option><option value="177" selected="false">Unterkühlt</option><option value="181" selected="false">Unzureichende Vorgeschichte (des Alkoholkonsums)</option><option value="183" selected="false">Vaginaler Blutverlust zweite Schwangerschaftshälfte</option><option value="186" selected="false">Veränderter Bewusstseinszustand</option><option value="187" selected="false">Veränderter Bewusstseinszustand nicht vollständig durch Alkoholgenuss erklärbar</option><option value="190" selected="false">Verringerte Kindsbewegungen 2. SSH</option><option value="191" selected="false">Zungenödem</option></select></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.21048</li><li style="font-size: 10px">Answers: <a href="ValueSet-aktin-vs-mts-indicators-orange.html">MTS-Indikatoren ORANGE</a></li></ul></div></div>
+<div style="width: 870px; border-top: 1px #eeeeee solid; margin-left: 30px"><div style="display: inline-block; width: 470px"><p><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.21049">MTS-Indikatoren GELB</span><select size="1" name="2.16.840.1.113883.2.6.60.3.2.9.21049" aria-label="MTS-Indikatoren GELB"><option value="yellow" selected="false">gelbe Indikatoren</option><option value="7" selected="false">Akuter Zahnverlust</option><option value="12" selected="false">Anhaltendes Erbrechen</option><option value="13" selected="false">Anhaltendes Herzklopfen</option><option value="14" selected="false">Anzeichen für Dehydration</option><option value="15" selected="false">Anzeichen für mäßige Schmerzen</option><option value="20" selected="false">Auffällige hämatologische oder metabolische Anamnese</option><option value="21" selected="false">Auffällige kardiale Anamnese</option><option value="22" selected="false">Auffällige medizinische Vorgeschichte</option><option value="23" selected="false">Auffällige psychiatrische Anamnese</option><option value="25" selected="false">Auffällige Unruhe</option><option value="29" selected="false">Bericht über akutes Erbrechen von Blut</option><option value="30" selected="false">Bericht über Bewusstlosigkeit</option><option value="31" selected="false">Bericht über jüngeren Auslandsaufenthalt</option><option value="32" selected="false">Bericht über Kopfverletzung</option><option value="35" selected="false">Bericht über Unfall</option><option value="37" selected="false">Blutungsneigung</option><option value="38" selected="false">Direktes Nackentrauma</option><option value="39" selected="false">Direktes Rückentrauma</option><option value="42" selected="false">Empfindliche Kopfhaut</option><option value="51" selected="false">Frisches neurologisches Defizit</option><option value="55" selected="false">Gehfähig</option><option value="59" selected="false">Grobe Fehlstellung</option><option value="60" selected="false">Großflächige Absonderungen oder Bläschenbildungen</option><option value="62" selected="false">Harnverhalt</option><option value="63" selected="false">Heiß</option><option value="68" selected="false">Hodenschmerz</option><option value="70" selected="false">Hoher Blutdruck</option><option value="73" selected="false">Hyperglykämie</option><option value="78" selected="false">Jünger reduzierte Sehschärfe</option><option value="88" selected="false">Kein Ansprechen auf eigene Asthmamedikation</option><option value="89" selected="false">Keine Nahrungsaufnahme</option><option value="90" selected="false">Keine Nahrungsaufnahme möglich</option><option value="92" selected="false">Keine Urinausscheidung</option><option value="94" selected="false">Kolikartige Schmerzen</option><option value="99" selected="false">Langanhaltendes oder ununterbrochenes Schreien</option><option value="104" selected="false">Makrohämaturie</option><option value="105" selected="false">Mäßig letale Chemikalie</option><option value="106" selected="false">Mäßig letaler Tierbiss</option><option value="107" selected="false">Mäßige Letalität</option><option value="109" selected="false">Mäßiger Schmerz</option><option value="108" selected="false">Mäßiger Schmerz oder Juckreiz</option><option value="110" selected="false">Mäßiges Risiko (künftiger) Eigengefährdung</option><option value="111" selected="false">Mäßiges Risiko (künftiger) Fremdgefährdung</option><option value="115" selected="false">Neuer Verwirrtheitszustand</option><option value="116" selected="false">Nicht ablenkbar</option><option value="120" selected="false">Niedrige O2-Sättigung</option><option value="121" selected="false">Niedriger Peakflow</option><option value="122" selected="false">Offene Fraktur</option><option value="126" selected="false">Pleuraschmerz</option><option value="132" selected="false">Rasches Einsetzen</option><option value="133" selected="false">Rauchexposition</option><option value="142" selected="false">Schmerzausstrahlung in die Schulter</option><option value="143" selected="false">Schmerzen bei Bewegung im Gelenk</option><option value="145" selected="false">Schwangerschaft möglich</option><option value="156" selected="false">Skrotumschwellung/-rötung</option><option value="161" selected="false">Störend</option><option value="163" selected="false">Stromunfall</option><option value="165" selected="false">Teerstuhl oder frische Blutauflagerung</option><option value="169" selected="false">Überwärmtes Gelenk</option><option value="170" selected="false">Überwärmtes Neugeborenes</option><option value="171" selected="false">Unfähig zu Gehen</option><option value="173" selected="false">Unpassende Vorgeschichte</option><option value="175" selected="false">Unstillbare kleine Blutung</option><option value="176" selected="false">Unterbauchschmerz</option><option value="178" selected="false">Untröstbar durch die Eltern</option><option value="182" selected="false">Vaginaler Blutverlust</option><option value="184" selected="false">Vaginaltrauma</option><option value="188" selected="false">Veränderter Bewusstseinszustand vollständig durch Alkoholgenuss erklärbar</option></select></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.21049</li><li style="font-size: 10px">Answers: <a href="ValueSet-aktin-vs-mts-indicators-yellow.html">MTS-Indikatoren GELB</a></li></ul></div></div>
+<div style="width: 870px; border-top: 1px #eeeeee solid; margin-left: 30px"><div style="display: inline-block; width: 470px"><p><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.21050">MTS-Indikatoren GRÜN</span><select size="1" name="2.16.840.1.113883.2.6.60.3.2.9.21050" aria-label="MTS-Indikatoren GRÜN"><option value="green" selected="false">grüne Indikatoren</option><option value="27" selected="false">Ausfluss</option><option value="40" selected="false">Doppelbilder</option><option value="41" selected="false">Dysurie</option><option value="43" selected="false">Erbrechen</option><option value="47" selected="false">Fehlstellung</option><option value="48" selected="false">Fremdkörpergefühl</option><option value="56" selected="false">Gerötetes Auge</option><option value="58" selected="false">Gesichtsschwellung</option><option value="76" selected="false">Ikterus</option><option value="80" selected="false">Jüngere Verletzung</option><option value="81" selected="false">Jüngerer Hörverlust</option><option value="83" selected="false">Jüngerer leichter Schmerz</option><option value="82" selected="false">Jüngerer leichter Schmerz oder Juckreiz</option><option value="84" selected="false">Jüngeres Problem</option><option value="93" selected="false">Keuchen</option><option value="95" selected="false">Kopfhauthämatom</option><option value="96" selected="false">Kopfschmerzen</option><option value="102" selected="false">Lokale Infektion</option><option value="103" selected="false">Lokale Inflammation</option><option value="123" selected="false">Ohrmuschelhämatom</option><option value="129" selected="false">Produktiver Husten</option><option value="146" selected="false">Schwellung</option><option value="147" selected="false">Schwindel</option><option value="155" selected="false">Skrotaltrauma</option><option value="166" selected="false">Thoraxverletzung</option><option value="168" selected="false">Überwärmt</option><option value="179" selected="false">Untypisches Verhalten</option><option value="185" selected="false">Veränderte Sensibilität im Gesicht</option></select></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.21050</li><li style="font-size: 10px">Answers: <a href="ValueSet-aktin-vs-mts-indicators-green.html">MTS-Indikatoren GRÜN</a></li></ul></div></div>
+<div style="width: 890px; border-top: 1px #eeeeee solid; margin-left: 10px"><div style="display: inline-block; width: 490px"><p><span title="linkId: 2.16.840.1.113883.2.6.60.3.2.9.21073">ESI-Triage</span><select size="1" name="2.16.840.1.113883.2.6.60.3.2.9.21073" aria-label="ESI-Triage"><option value="a" selected="false">??</option></select></p></div>
+<div style="border: 1px #ccccff solid; padding: 2px; display: inline-block; background-color: #fefce7; width: 380px"><ul><li style="font-size: 10px">linkId: 2.16.840.1.113883.2.6.60.3.2.9.21073</li><li style="font-size: 10px">Enable When: todo</li><li style="font-size: 10px">Answers: http://aktin.org/fhir/CodeSystem/aktin-vs-esi-triage-factors</li></ul></div></div></div></div>
+        </div>
+      </div>
+    </div>
+    <a name="tabs-logic"> </a>
+    <div id="tabs-logic">
+      <div id="tbl-logic">
+        <div id="tbl-logic-inner">
+          <div data-fhir="generated"><p class="res-header-id"></p>
+<div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Last updated: 2024-07-26 14:26:10+0000; Language: de-DE; </p><p style="margin-bottom: 0px">Information Source: <a href="https://simplifier.net/resolve?scope=de.ihe-d.terminology@3.0.1&amp;canonical=https://art-decor.org/fhir/4.0/aktin-">https://art-decor.org/fhir/4.0/aktin-</a></p><p style="margin-bottom: 0px">Tag: <a href="http://hl7.org/fhir/R4/codesystem-FHIR-version.html">4.0.1 (Details: FHIRVersion code 4.0.1)</a></p></div>
+<table border="1" fhir="generated-heirarchy" cellpadding="0" cellspacing="0" id="qlogic=aktin-qq-ersteinschatzung" class="xhtTableBorder1" data-fhir="generated-heirarchy"><tr fhir="generated-heirarchy" class="xhtRowBorder2" data-fhir="generated-heirarchy"><th scope="col" style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/formats.html#table" title="The linkID for the item">LinkID</a></th><th scope="col" style="" class="hierarchy xhtCellBorder1"><a href="https://hl7.org/fhir/R4/formats.html#table" title="Additional information about the item">Description &amp; Constraints</a><span style="float: right"><a href="https://hl7.org/fhir/R4/formats.html#table" title="Legend for this format"><img src="https://hl7.org/fhir/R4/help16.png" alt="doco" style="background-color: inherit" data-fhir-table-init="true"/></a></span></th></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-a" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-group.png" alt="" style="background-color: white; background-color: inherit" title="group" class="hierarchy"/> 2.16.840.1.113883.2.6.60.3.2.9.10029</td>
+<td style="" class="hierarchy xhtCellBorder1"></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-aa" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-boolean.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="boolean" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / </span>2.16.840.1.113883.2.6.60.3.2.9.21559</td>
+<td style="" class="hierarchy xhtCellBorder1"></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-ab" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck11.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-group.png" alt="" style="background-color: white; background-color: inherit" title="group" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / </span>2.16.840.1.113883.2.6.60.3.2.9.29249</td>
+<td style="" class="hierarchy xhtCellBorder1"></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-aba" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck110.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.29249 / </span>2.16.840.1.113883.2.6.60.3.2.9.21746</td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-generic-5level-triage-system.html">Generic five level triage system</a></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-abb" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck110.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-datetime.png" alt="" style="background-color: white; background-color: inherit" title="dateTime" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.29249 / </span>2.16.840.1.113883.2.6.60.3.2.9.770</td>
+<td style="" class="hierarchy xhtCellBorder1"></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-abc" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck110.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.29249 / </span>2.16.840.1.113883.2.6.60.3.2.9.804</td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-used-triage-system.html">Used Triage System</a></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-abd" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck100.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-string.png" alt="" style="background-color: white; background-color: inherit" title="string" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.29249 / </span>2.16.840.1.113883.2.6.60.3.2.9.21560</td>
+<td style="" class="hierarchy xhtCellBorder1"></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-ac" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck11.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-group.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="group" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / </span>2.16.840.1.113883.2.6.60.3.2.9.21715</td>
+<td style="" class="hierarchy xhtCellBorder1">Enable When: Noch nicht unterstützt</td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-aca" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck110.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: white; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.21715 / </span>2.16.840.1.113883.2.6.60.3.2.9.21074</td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-mts-presenting-diagram.html">MTS-Präsentationsdiagramm</a></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-acb" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck101.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin_end-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-group.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="group" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.21715 / </span>2.16.840.1.113883.2.6.60.3.2.9.22156</td>
+<td style="" class="hierarchy xhtCellBorder1"></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-acba" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1010.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: white; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.21715 / 2.16.840.1.113883.2.6.60.3.2.9.22156 / </span>2.16.840.1.113883.2.6.60.3.2.9.21047</td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-mts-indicators-red.html">MTS-Indikatoren ROT</a></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-acbb" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1010.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.21715 / 2.16.840.1.113883.2.6.60.3.2.9.22156 / </span>2.16.840.1.113883.2.6.60.3.2.9.21048</td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-mts-indicators-orange.html">MTS-Indikatoren ORANGE</a></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-acbc" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1010.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: white; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.21715 / 2.16.840.1.113883.2.6.60.3.2.9.22156 / </span>2.16.840.1.113883.2.6.60.3.2.9.21049</td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-mts-indicators-yellow.html">MTS-Indikatoren GELB</a></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-acbd" class="xhtRowBorder1 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1000.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / 2.16.840.1.113883.2.6.60.3.2.9.21715 / 2.16.840.1.113883.2.6.60.3.2.9.22156 / </span>2.16.840.1.113883.2.6.60.3.2.9.21050</td>
+<td style="" class="hierarchy xhtCellBorder1">Value Set: <a href="ValueSet-aktin-vs-mts-indicators-green.html">MTS-Indikatoren GRÜN</a></td></tr>
+<tr fhir="generated-heirarchy" id="ql-aktin-qq-ersteinschatzung-ad" class="xhtRowBorder1 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck00.png)" class="hierarchy xhtCellBorder1 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon-q-coding.png" alt="" style="background-color: white; background-color: inherit" title="coding" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">2.16.840.1.113883.2.6.60.3.2.9.10029 / </span>2.16.840.1.113883.2.6.60.3.2.9.21073</td>
+<td style="" class="hierarchy xhtCellBorder1">Enable When: Noch nicht unterstützt<br/>Value Set: http://aktin.org/fhir/CodeSystem/aktin-vs-esi-triage-factors</td></tr>
+<tr fhir="generated-heirarchy" data-fhir="generated-heirarchy"><td colspan="2" class="hierarchy"><br/><a href="https://hl7.org/fhir/R4/formats.html#table" title="Legend for this format"><img src="https://hl7.org/fhir/R4/help16.png" alt="doco" style="background-color: inherit"/> Documentation for this format</a></td></tr></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <a name="test"> </a>
+  <h3>Diesen Fragebogen testen</h3>
+  <div data-fhir="generated"><p>Try this questionnaire out:</p>
+<ul><li><a href="http://hl7.me/lhcformviewer/?lfv=latest&amp;s=default&amp;qCanonical=http://aktin.org/fhir/Questionnaire/aktin-qq-ersteinschatzung&amp;pID=org.aktin.notfalldokumentation&amp;pVersion=2.0.0">NLM Forms Library</a></li></ul></div>
+
+  <a name="responses"> </a>
+  <h3>Antworten zu diesem Fragebogen</h3>
+  
+  
+  <p>Es sind derzeit keine QuestionnaireResponse-Instanzen für diesen Fragebogen in diesem IG definiert.</p>
+  
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/tabs.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
+          Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Erstellt 
+  <span title="2026-12-14 21:52:00 +0000">
+    2026-12-14
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333">
+
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="../qa.html">QA Report</a>
+  <!--
+                 <a style="color: #81BEF7" target="_blank" href="http://aktin.org/fhir/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> |
+-->
+  <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;"
+      alt="CC0" src="cc0.png" /></a>
+  <!--<a style="color: #81BEF7" href="todo.html">Search</a> | -->
+  <a style="color: #81BEF7" target="_blank" href="https://github.com/aktin-org/notfalldokumentation">Propose a change<img alt="external"
+      style="vertical-align: baseline" src="external.png" /></a>
+  <div>
+  </div>
+
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

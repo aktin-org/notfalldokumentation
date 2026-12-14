@@ -35,7 +35,7 @@
 <span style="color: navy">// </span><span style="color: green">Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.</span>
 <span style="color: navy">// </span><span style="color: green">subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat</span>
 <span style="color: navy">// </span><span style="color: green">id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&lt;id&gt;, derselbe Verweis im Abschnitt</span>
-<b>group </b>AbschnittVitalparameter<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle, <b>target</b> <span style="color: maroon">dokument</span><span style="color: navy"> : </span>Composition, <b>target</b> <span style="color: maroon">patient</span>, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy">)</span><span style="color: navy"> {
+<b>group </b>AbschnittVitalparameter<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle, <b>target</b> <span style="color: maroon">dokument</span><span style="color: navy"> : </span>Composition, <b>target</b> <span style="color: maroon">patient</span><span style="color: navy"> : </span>Reference, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy"> : </span>Reference<span style="color: navy">)</span><span style="color: navy"> {
 </span>  <span style="color: navy">// </span><span style="color: green">Abschnitt Vitalparameter und Scores (LOINC 8716-3). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat.</span>
   qr<b> where </b><span style="color: navy">(</span>item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')).item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5076') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5208') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5078') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5210') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5111') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5234') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5080') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5212') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5081') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5213') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5082') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5214') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5084') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5215') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5088')).answer.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
 </span>    qr<span style="color: navy"><b> -&gt; </b></span>abschnitt.title = <span style="color: blue">'Vitalparameter und Scores'</span> <i>&quot;titel&quot;</i><span style="color: navy">;</span>
@@ -88,7 +88,7 @@
 <span style="color: navy">}
 
 </span><span style="color: navy">// </span><span style="color: green">Angaben, die alle Observations dieses Moduls teilen</span>
-<b>group </b>Kopf<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">gruppe</span>, <b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation, <b>target</b> <span style="color: maroon">patient</span>, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy">)</span><span style="color: navy"> {
+<b>group </b>Kopf<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">gruppe</span>, <b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation, <b>target</b> <span style="color: maroon">patient</span><span style="color: navy"> : </span>Reference, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy"> : </span>Reference<span style="color: navy">)</span><span style="color: navy"> {
 </span>  antwort<span style="color: navy"><b> -&gt; </b></span>obs.status = <span style="color: blue">'final'</span> <i>&quot;status&quot;</i><span style="color: navy">;</span>
   antwort<span style="color: navy"><b> -&gt; </b></span>obs.subject = <span style="color: maroon">patient</span> <i>&quot;patient&quot;</i><span style="color: navy">;</span>
   antwort<span style="color: navy"><b> -&gt; </b></span>obs.encounter = <span style="color: maroon">einsatz</span> <i>&quot;einsatz&quot;</i><span style="color: navy">;</span>
@@ -193,7 +193,7 @@
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-vitalparameter"/>
   <status value="draft"/>
-  <date value="2026-12-14T20:37:02+00:00"/>
+  <date value="2026-12-14T21:52:57+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -257,10 +257,12 @@
     </input>
     <input>
       <name value="patient"/>
+      <type value="Reference"/>
       <mode value="target"/>
     </input>
     <input>
       <name value="einsatz"/>
+      <type value="Reference"/>
       <mode value="target"/>
     </input>
     <rule>
@@ -1101,10 +1103,12 @@
     </input>
     <input>
       <name value="patient"/>
+      <type value="Reference"/>
       <mode value="target"/>
     </input>
     <input>
       <name value="einsatz"/>
+      <type value="Reference"/>
       <mode value="target"/>
     </input>
     <rule>

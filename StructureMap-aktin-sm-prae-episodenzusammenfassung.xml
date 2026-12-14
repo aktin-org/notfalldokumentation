@@ -16,6 +16,7 @@
 
 <b>imports</b><span style="color: navy"> &quot;</span><a href="StructureMap-aktin-sm-prae-vitalparameter.html" title="aktin-sm-prae-vitalparameter">http://aktin.org/fhir/StructureMap/aktin-sm-prae-vitalparameter</a><span style="color: navy">&quot;
 </span><b>imports</b><span style="color: navy"> &quot;</span><a href="StructureMap-aktin-sm-prae-befunde.html" title="aktin-sm-prae-befunde">http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde</a><span style="color: navy">&quot;
+</span><b>imports</b><span style="color: navy"> &quot;</span><a href="StructureMap-aktin-sm-prae-verdachtsdiagnosen.html" title="aktin-sm-prae-verdachtsdiagnosen">http://aktin.org/fhir/StructureMap/aktin-sm-prae-verdachtsdiagnosen</a><span style="color: navy">&quot;
 </span><b>imports</b><span style="color: navy"> &quot;</span><a href="StructureMap-aktin-sm-prae-medikation.html" title="aktin-sm-prae-medikation">http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation</a><span style="color: navy">&quot;
 </span>
 <span style="color: navy">// </span><span style="color: green">Quelle: QuestionnaireResponse zum Questionnaire</span>
@@ -49,6 +50,7 @@
     qr<b> then </b>Einsatz<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">)</span> <i>&quot;einsatz&quot;</i><span style="color: navy">;</span>
     qr<b> then </b>AbschnittVitalparameter<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;vitalparameter&quot;</i><span style="color: navy">;</span>
     qr<b> then </b>AbschnittBefunde<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;befunde&quot;</i><span style="color: navy">;</span>
+    qr<b> then </b>AbschnittVerdachtsdiagnosen<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;verdachtsdiagnosen&quot;</i><span style="color: navy">;</span>
     qr<b> then </b>AbschnittMedikation<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;medikation&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;dokument&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
@@ -86,7 +88,10 @@
     <span style="color: navy">// </span><span style="color: green">Versichertennummer (5065): Nur eine Krankenversichertennummer der GKV (ein Großbuchstabe, neun Ziffern) wird zur Kennung der Person.</span>
     <span style="color: navy">// </span><span style="color: green">Andere Nummern gehören zum Kostenträger (Coverage, Priorität 2).</span>
     kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5065'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
-</span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.matches('^[A-Z][0-9]{9}$')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      <span style="color: navy">// </span><span style="color: green">Hat die Antwort nicht die Form einer Krankenversichertennummer der GKV, entsteht keine Kennung.</span>
+      <span style="color: navy">// </span><span style="color: green">Die Laufzeitumgebung gibt dazu eine Meldung aus. Die Meldung nennt die Nummer nicht.</span>
+      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.matches('^[A-Z][0-9]{9}$').not()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Versichertennummer (5065): keine Krankenversichertennummer der GKV, nicht als Kennung der Person übernommen'<span style="color: navy">)</span> <i>&quot;versichertennummerOhneGkvForm&quot;</i><span style="color: navy">;</span>
+      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.matches('^[A-Z][0-9]{9}$')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>        antwort.value<b> as </b><span style="color: maroon">nummer</span><span style="color: navy"><b> -&gt; </b></span> person.identifier<b> as </b><span style="color: maroon">k</span><span style="color: navy">, </span> k.type<b> as </b><span style="color: maroon">typ</span><span style="color: navy">, </span> typ.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://fhir.de/CodeSystem/identifier-type-de-basis'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'KVZ10'</span><span style="color: navy">, </span> k.system = <span style="color: blue">'http://fhir.de/sid/gkv/kvid-10'</span><span style="color: navy">, </span> k.value = <span style="color: maroon">nummer</span> <i>&quot;versichertennummer&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;versichertennummerAntwort&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;versichertennummerFeld&quot;</i><span style="color: navy">;</span>
@@ -96,7 +101,7 @@
 </span><span style="color: navy">// </span><span style="color: green">Einsatz aus den Strukturdaten (5001). Aus der Projekt-ID (5004) entsteht der Standort des Rettungsmittels,</span>
 <span style="color: navy">// </span><span style="color: green">er ist Autor des Dokuments. Aus der Einsatznummer (5007) entsteht die Notfallepisode,</span>
 <span style="color: navy">// </span><span style="color: green">über die die Notaufnahme den Einsatz ihrem Aufenthalt zuordnet.</span>
-<b>group </b>Einsatz<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle, <b>target</b> <span style="color: maroon">dokument</span><span style="color: navy"> : </span>Composition, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy"> : </span>Encounter, <b>target</b> <span style="color: maroon">patient</span><span style="color: navy">)</span><span style="color: navy"> {
+<b>group </b>Einsatz<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle, <b>target</b> <span style="color: maroon">dokument</span><span style="color: navy"> : </span>Composition, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy"> : </span>Encounter, <b>target</b> <span style="color: maroon">patient</span><span style="color: navy"> : </span>Reference<span style="color: navy">)</span><span style="color: navy"> {
 </span>  qr<span style="color: navy"><b> -&gt; </b></span> einsatz.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-einsatz'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
   qr<span style="color: navy"><b> -&gt; </b></span>einsatz.status = <span style="color: blue">'finished'</span> <i>&quot;status&quot;</i><span style="color: navy">;</span>
   qr<span style="color: navy"><b> -&gt; </b></span> einsatz.class<b> as </b><span style="color: maroon">klasse</span><span style="color: navy">, </span> klasse.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/v3-ActCode'</span><span style="color: navy">, </span> klasse.code = <span style="color: blue">'FLD'</span><span style="color: navy">, </span> klasse.display = <span style="color: blue">'field'</span> <i>&quot;klasse&quot;</i><span style="color: navy">;</span>
@@ -151,7 +156,7 @@
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-episodenzusammenfassung"/>
   <status value="draft"/>
-  <date value="2026-12-14T20:37:02+00:00"/>
+  <date value="2026-12-14T21:52:57+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -201,6 +206,7 @@
   </structure>
   <import value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-vitalparameter"/>
   <import value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde"/>
+  <import value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-verdachtsdiagnosen"/>
   <import value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation"/>
   <group>
     <name value="Episodenzusammenfassung"/>
@@ -562,6 +568,20 @@
         </dependent>
       </rule>
       <rule>
+        <name value="verdachtsdiagnosen"/>
+        <source>
+          <context value="qr"/>
+        </source>
+        <dependent>
+          <name value="AbschnittVerdachtsdiagnosen"/>
+          <variable value="qr"/>
+          <variable value="bundle"/>
+          <variable value="dokument"/>
+          <variable value="patientVerweis"/>
+          <variable value="einsatzVerweis"/>
+        </dependent>
+      </rule>
+      <rule>
         <name value="medikation"/>
         <source>
           <context value="qr"/>
@@ -890,6 +910,17 @@
           <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5065'"/>
         </source>
         <rule>
+          <name value="versichertennummerOhneGkvForm"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+            <condition value="value.matches('^[A-Z][0-9]{9}$').not()"/>
+            <logMessage value="'Versichertennummer (5065): keine Krankenversichertennummer der GKV, nicht als Kennung der Person übernommen'"/>
+          </source>
+          <documentation value="Hat die Antwort nicht die Form einer Krankenversichertennummer der GKV, entsteht keine Kennung.&#xD;&#xA;Die Laufzeitumgebung gibt dazu eine Meldung aus. Die Meldung nennt die Nummer nicht."/>
+        </rule>
+        <rule>
           <name value="versichertennummerAntwort"/>
           <source>
             <context value="feld"/>
@@ -990,6 +1021,7 @@
     </input>
     <input>
       <name value="patient"/>
+      <type value="Reference"/>
       <mode value="target"/>
     </input>
     <rule>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-prae-pupillenweite"/>
+  <language value="de"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-prae-pupillenweite</b></p><a name="aktin-cm-prae-pupillenweite"> </a><a name="hcaktin-cm-prae-pupillenweite"> </a><p>Mapping from <a href="ValueSet-aktin-vs-prae-pupillenweite.html">Pupillenweite</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href="CodeSystem-aktin-cs-prae-pupillenweite.html">Pupillenweite</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>01 (beidseits eng)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>301939004 (Constricted pupil)</td><td>Die Angabe „beidseits“ geht in zwei Observations auf, je Auge eine.</td></tr><tr><td>02 (beidseits mittelweit)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>420335002 (Medium size pupil)</td><td>Die Angabe „beidseits“ geht in zwei Observations auf, je Auge eine.</td></tr><tr><td>03 (beidseits weit)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>37125009 (Dilated pupil)</td><td>Die Angabe „beidseits“ geht in zwei Observations auf, je Auge eine.</td></tr><tr><td>04 (Anisokorie)</td><td colspan="2" style="background-color: #efefef">(not mapped)</td><td style="background-color: #efefef">Die Angabe lässt sich nicht je Auge mit einem Wert ausdrücken. Kein Ziel, Entscheidung offen.</td></tr><tr><td>05 (entrundet)</td><td colspan="2" style="background-color: #efefef">(not mapped)</td><td style="background-color: #efefef">Die Angabe nennt keine Seite. Kein Ziel, Entscheidung offen.</td></tr><tr><td>98 (Sonstige)</td><td colspan="2" style="background-color: #efefef">(not mapped)</td><td style="background-color: #efefef">Kein Ziel, Entscheidung offen.</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="CodeSystem-aktin-cs-prae-pupillenweite.html">Pupillenweite</a> to<a href="http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite"/>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM_prae_pupillenweite"/>
+  <title value="ConceptMap Präklinik: Pupillenweite ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „Pupillenweite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Die Werteliste beschreibt beide Augen in einer Angabe. Das Zielprofil führt je Auge eine Observation, das Modul legt deshalb aus einer Angabe zwei Observations mit demselben Wert an. Angaben, die einen Unterschied zwischen den Augen ausdrücken, haben kein Ziel. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <sourceUri value="http://aktin.org/fhir/ValueSet/aktin-vs-prae-pupillenweite"/>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="01"/>
+      <display value="beidseits eng"/>
+      <target>
+        <code value="301939004"/>
+        <display value="Constricted pupil"/>
+        <equivalence value="wider"/>
+        <comment value="Die Angabe „beidseits“ geht in zwei Observations auf, je Auge eine."/>
+      </target>
+    </element>
+    <element>
+      <code value="02"/>
+      <display value="beidseits mittelweit"/>
+      <target>
+        <code value="420335002"/>
+        <display value="Medium size pupil"/>
+        <equivalence value="wider"/>
+        <comment value="Die Angabe „beidseits“ geht in zwei Observations auf, je Auge eine."/>
+      </target>
+    </element>
+    <element>
+      <code value="03"/>
+      <display value="beidseits weit"/>
+      <target>
+        <code value="37125009"/>
+        <display value="Dilated pupil"/>
+        <equivalence value="wider"/>
+        <comment value="Die Angabe „beidseits“ geht in zwei Observations auf, je Auge eine."/>
+      </target>
+    </element>
+    <element>
+      <code value="04"/>
+      <display value="Anisokorie"/>
+      <target>
+        <equivalence value="unmatched"/>
+        <comment value="Die Angabe lässt sich nicht je Auge mit einem Wert ausdrücken. Kein Ziel, Entscheidung offen."/>
+      </target>
+    </element>
+    <element>
+      <code value="05"/>
+      <display value="entrundet"/>
+      <target>
+        <equivalence value="unmatched"/>
+        <comment value="Die Angabe nennt keine Seite. Kein Ziel, Entscheidung offen."/>
+      </target>
+    </element>
+    <element>
+      <code value="98"/>
+      <display value="Sonstige"/>
+      <target>
+        <equivalence value="unmatched"/>
+        <comment value="Kein Ziel, Entscheidung offen."/>
+      </target>
+    </element>
+  </group>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite"/>
+    <target value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+    <element>
+      <code value="-1"/>
+      <display value="nicht untersucht"/>
+      <target>
+        <code value="not-performed"/>
+        <display value="Not Performed"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="99"/>
+      <display value="nicht beurteilbar"/>
+      <target>
+        <code value="unknown"/>
+        <display value="Unknown"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

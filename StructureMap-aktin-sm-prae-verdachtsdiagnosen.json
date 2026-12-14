@@ -1,0 +1,770 @@
+{
+  "resourceType" : "StructureMap",
+  "id" : "aktin-sm-prae-verdachtsdiagnosen",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: StructureMap aktin-sm-prae-verdachtsdiagnosen</b></p><a name=\"aktin-sm-prae-verdachtsdiagnosen\"> </a><a name=\"hcaktin-sm-prae-verdachtsdiagnosen\"> </a><pre class=\"fml\">\r\n<b>map</b><span style=\"color: navy\"> &quot;</span>http://aktin.org/fhir/StructureMap/aktin-sm-prae-verdachtsdiagnosen<span style=\"color: navy\">&quot; = &quot;</span>aktin-sm-prae-verdachtsdiagnosen<span style=\"color: navy\">&quot;\r\n\r\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">Modul Verdachtsdiagnosen: je Verdachtsdiagnose des Notfalleinsatzes eine Condition im Abschnitt Verdachtsdiagnosen</span>\r\n\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/questionnaireresponse.html\" title=\"QuestionnaireResponse\">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style=\"color: navy\">&quot; </span><b>alias </b>QuestionnaireResponse <b>as </b><b>source</b>\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/bundle.html\" title=\"Bundle\">http://hl7.org/fhir/StructureDefinition/Bundle</a><span style=\"color: navy\">&quot; </span><b>alias </b>Bundle <b>as </b><b>target</b>\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/composition.html\" title=\"Composition\">http://hl7.org/fhir/StructureDefinition/Composition</a><span style=\"color: navy\">&quot; </span><b>alias </b>Composition <b>as </b><b>target</b>\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/condition.html\" title=\"Condition\">http://hl7.org/fhir/StructureDefinition/Condition</a><span style=\"color: navy\">&quot; </span><b>alias </b>Condition <b>as </b><b>target</b>\r\n\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Quelle: QuestionnaireResponse zum Questionnaire</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Ziel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Woher kommt was:</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">WO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Condition.code                Antwort als Coding der Spezifikation, der Anzeigename zusätzlich als Text.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Eine ConceptMap nach ICD-10-GM oder SNOMED CT gibt es noch nicht.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Condition.verificationStatus  Konstante provisional</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Condition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Condition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Extensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">ebenfalls nur an der ersten Verdachtsdiagnose</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">subject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat</span>\r\n<b>group </b>AbschnittVerdachtsdiagnosen<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">qr</span><span style=\"color: navy\"> : </span>QuestionnaireResponse, <b>target</b> <span style=\"color: maroon\">bundle</span><span style=\"color: navy\"> : </span>Bundle, <b>target</b> <span style=\"color: maroon\">dokument</span><span style=\"color: navy\"> : </span>Composition, <b>target</b> <span style=\"color: maroon\">patient</span><span style=\"color: navy\"> : </span>Reference, <b>target</b> <span style=\"color: maroon\">einsatz</span><span style=\"color: navy\"> : </span>Reference<span style=\"color: navy\">)</span><span style=\"color: navy\"> {\r\n</span>  <span style=\"color: navy\">// </span><span style=\"color: green\">Abschnitt Verdachtsdiagnosen (LOINC 67666-8). Er entsteht nur, wenn das Feld 5131 eine Antwort hat.</span>\r\n  qr<b> where </b><span style=\"color: navy\">(</span>item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5130').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5131').answer.exists()<span style=\"color: navy\">)</span><span style=\"color: navy\"><b> -&gt; </b></span>dokument.section<b> as </b><span style=\"color: maroon\">abschnitt</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    qr<span style=\"color: navy\"><b> -&gt; </b></span>abschnitt.title = <span style=\"color: blue\">'Verdachtsdiagnosen'</span> <i>&quot;titel&quot;</i><span style=\"color: navy\">;</span>\r\n    qr<span style=\"color: navy\"><b> -&gt; </b></span> abschnitt.code<b> as </b><span style=\"color: maroon\">code</span><span style=\"color: navy\">, </span> code.coding<b> as </b><span style=\"color: maroon\">c</span><span style=\"color: navy\">, </span> c.system = <span style=\"color: blue\">'http://loinc.org'</span><span style=\"color: navy\">, </span> c.code = <span style=\"color: blue\">'67666-8'</span><span style=\"color: navy\">, </span> c.display = <span style=\"color: blue\">'EMS situation Narrative NEMSIS'</span><span style=\"color: navy\">, </span> code.text = <span style=\"color: blue\">'Verdachtsdiagnosen'</span> <i>&quot;code&quot;</i><span style=\"color: navy\">;</span>\r\n    qr<span style=\"color: navy\"><b> -&gt; </b></span> abschnitt.text<b> as </b><span style=\"color: maroon\">text</span><span style=\"color: navy\">, </span> text.status = <span style=\"color: blue\">'generated'</span><span style=\"color: navy\">, </span> text.div = <span style=\"color: blue\">'&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Verdachtsdiagnosen: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;'</span> <i>&quot;text&quot;</i><span style=\"color: navy\">;</span>\r\n    qr.item<b> as </b><span style=\"color: maroon\">diagnosen</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5130'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      diagnosen.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5131'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        <span style=\"color: navy\">// </span><span style=\"color: green\">Die erste Verdachtsdiagnose trägt den Symptombeginn.</span>\r\n        feld.answer first<b> as </b><span style=\"color: maroon\">antwort</span><span style=\"color: navy\"><b> -&gt; </b></span> bundle.entry<b> as </b><span style=\"color: maroon\">eintragImBundle</span><span style=\"color: navy\">, </span> eintragImBundle.resource = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Condition'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">diagnose</span><span style=\"color: navy\">, </span> diagnose.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">, </span> eintragImBundle.fullUrl = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> abschnitt.entry = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Reference'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">verweis</span><span style=\"color: navy\">, </span> verweis.reference = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>          antwort<b> then </b>Verdachtsdiagnose<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">antwort</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">diagnose</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">patient</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatz</span><span style=\"color: navy\">)</span> <i>&quot;diagnose&quot;</i><span style=\"color: navy\">;</span>\r\n          antwort<b> then </b>Symptombeginn<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">diagnose</span><span style=\"color: navy\">)</span> <i>&quot;symptombeginn&quot;</i><span style=\"color: navy\">;</span>\r\n        <span style=\"color: navy\">}</span> <i>&quot;ersteDiagnose&quot;</i><span style=\"color: navy\">;</span>\r\n        feld.answer not_first<b> as </b><span style=\"color: maroon\">antwort</span><span style=\"color: navy\"><b> -&gt; </b></span> bundle.entry<b> as </b><span style=\"color: maroon\">eintragImBundle</span><span style=\"color: navy\">, </span> eintragImBundle.resource = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Condition'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">diagnose</span><span style=\"color: navy\">, </span> diagnose.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">, </span> eintragImBundle.fullUrl = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> abschnitt.entry = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Reference'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">verweis</span><span style=\"color: navy\">, </span> verweis.reference = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>          antwort<b> then </b>Verdachtsdiagnose<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">antwort</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">diagnose</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">patient</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatz</span><span style=\"color: navy\">)</span> <i>&quot;diagnose&quot;</i><span style=\"color: navy\">;</span>\r\n        <span style=\"color: navy\">}</span> <i>&quot;weitereDiagnose&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;feld&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;diagnosen&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;abschnitt&quot;</i><span style=\"color: navy\">;</span>\r\n<span style=\"color: navy\">}\r\n\r\n</span><b>group </b>Verdachtsdiagnose<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">qr</span><span style=\"color: navy\"> : </span>QuestionnaireResponse, <b>source</b> <span style=\"color: maroon\">antwort</span>, <b>target</b> <span style=\"color: maroon\">diagnose</span><span style=\"color: navy\"> : </span>Condition, <b>target</b> <span style=\"color: maroon\">patient</span><span style=\"color: navy\"> : </span>Reference, <b>target</b> <span style=\"color: maroon\">einsatz</span><span style=\"color: navy\"> : </span>Reference<span style=\"color: navy\">)</span><span style=\"color: navy\"> {\r\n</span>  antwort<span style=\"color: navy\"><b> -&gt; </b></span> diagnose.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-verdachtsdiagnose'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n  antwort<span style=\"color: navy\"><b> -&gt; </b></span> diagnose.verificationStatus<b> as </b><span style=\"color: maroon\">status</span><span style=\"color: navy\">, </span> status.coding<b> as </b><span style=\"color: maroon\">c</span><span style=\"color: navy\">, </span> c.system = <span style=\"color: blue\">'http://terminology.hl7.org/CodeSystem/condition-ver-status'</span><span style=\"color: navy\">, </span> c.code = <span style=\"color: blue\">'provisional'</span> <i>&quot;status&quot;</i><span style=\"color: navy\">;</span>\r\n  antwort.value<span style=\"color: navy\"> : </span>Coding<b> as </b><span style=\"color: maroon\">wertcode</span><span style=\"color: navy\"><b> -&gt; </b></span> diagnose.code<b> as </b><span style=\"color: maroon\">code</span><span style=\"color: navy\">, </span> code.coding = <span style=\"color: maroon\">wertcode</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    wertcode.display<b> as </b><span style=\"color: maroon\">anzeige</span><span style=\"color: navy\"><b> -&gt; </b></span>code.text = <span style=\"color: maroon\">anzeige</span> <i>&quot;text&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;code&quot;</i><span style=\"color: navy\">;</span>\r\n  antwort<span style=\"color: navy\"><b> -&gt; </b></span>diagnose.subject = <span style=\"color: maroon\">patient</span> <i>&quot;patient&quot;</i><span style=\"color: navy\">;</span>\r\n  antwort<span style=\"color: navy\"><b> -&gt; </b></span>diagnose.encounter = <span style=\"color: maroon\">einsatz</span> <i>&quot;einsatz&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">// </span><span style=\"color: green\">recordedDate: Zeitpunkt Erstbefund (5095), ersatzweise der Zeitpunkt der Dokumentation</span>\r\n  qr.item<b> as </b><span style=\"color: maroon\">befunde</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5074'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    befunde.item<b> as </b><span style=\"color: maroon\">zeitFeld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5095'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      zeitFeld.answer<b> as </b><span style=\"color: maroon\">zeitAntwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        zeitAntwort.value<b> as </b><span style=\"color: maroon\">zeit</span><span style=\"color: navy\"><b> -&gt; </b></span>diagnose.recordedDate = <span style=\"color: maroon\">zeit</span> <i>&quot;erstbefund&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;zeitAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;zeitFeld&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;befunde&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<b> where </b><span style=\"color: navy\">(</span>item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5074').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5095').answer.empty()<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    qr.authored<b> as </b><span style=\"color: maroon\">authored</span><span style=\"color: navy\"><b> -&gt; </b></span>diagnose.recordedDate = <span style=\"color: maroon\">authored</span> <i>&quot;ersatz&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;zeitErsatz&quot;</i><span style=\"color: navy\">;</span>\r\n<span style=\"color: navy\">}\r\n\r\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">Symptombeginn aus den Zeiten des Einsatzablaufs (Gruppe 5037)</span>\r\n<b>group </b>Symptombeginn<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">qr</span><span style=\"color: navy\"> : </span>QuestionnaireResponse, <b>target</b> <span style=\"color: maroon\">diagnose</span><span style=\"color: navy\"> : </span>Condition<span style=\"color: navy\">)</span><span style=\"color: navy\"> {\r\n</span>  qr.item<b> as </b><span style=\"color: maroon\">zeiten</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5037'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    zeiten.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5040'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<b> as </b><span style=\"color: maroon\">beginn</span><span style=\"color: navy\"><b> -&gt; </b></span>diagnose.onset = <span style=\"color: maroon\">beginn</span> <i>&quot;symptombeginn&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;symptombeginnAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;symptombeginnFeld&quot;</i><span style=\"color: navy\">;</span>\r\n    zeiten.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5041'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<span style=\"color: navy\"> : </span>Coding<b> as </b><span style=\"color: maroon\">wertcode</span><span style=\"color: navy\"><b> -&gt; </b></span> diagnose.extension<b> as </b><span style=\"color: maroon\">ext</span><span style=\"color: navy\">, </span> ext.url = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit'</span><span style=\"color: navy\">, </span> ext.value = <span style=\"color: maroon\">wertcode</span> <i>&quot;sicherheit&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;sicherheitAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;sicherheitFeld&quot;</i><span style=\"color: navy\">;</span>\r\n    zeiten.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5039'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<span style=\"color: navy\"> : </span>Coding<b> as </b><span style=\"color: maroon\">wertcode</span><span style=\"color: navy\"><b> -&gt; </b></span> diagnose.extension<b> as </b><span style=\"color: maroon\">ext</span><span style=\"color: navy\">, </span> ext.url = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h'</span><span style=\"color: navy\">, </span> ext.value = <span style=\"color: maroon\">wertcode</span> <i>&quot;vor24h&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;vor24hAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;vor24hFeld&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;zeiten&quot;</i><span style=\"color: navy\">;</span>\r\n<span style=\"color: navy\">}\r\n\r\n</span></pre></div>"
+  },
+  "url" : "http://aktin.org/fhir/StructureMap/aktin-sm-prae-verdachtsdiagnosen",
+  "version" : "2.0.0",
+  "name" : "aktin-sm-prae-verdachtsdiagnosen",
+  "status" : "draft",
+  "date" : "2026-12-14T21:52:57+00:00",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Modul Verdachtsdiagnosen: je Verdachtsdiagnose des Notfalleinsatzes eine Condition im Abschnitt Verdachtsdiagnosen",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "structure" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse",
+    "mode" : "source",
+    "alias" : "QuestionnaireResponse"
+  },
+  {
+    "url" : "http://hl7.org/fhir/StructureDefinition/Bundle",
+    "mode" : "target",
+    "alias" : "Bundle"
+  },
+  {
+    "url" : "http://hl7.org/fhir/StructureDefinition/Composition",
+    "mode" : "target",
+    "alias" : "Composition"
+  },
+  {
+    "url" : "http://hl7.org/fhir/StructureDefinition/Condition",
+    "mode" : "target",
+    "alias" : "Condition"
+  }],
+  "group" : [{
+    "name" : "AbschnittVerdachtsdiagnosen",
+    "typeMode" : "none",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nWoher kommt was:\r\nWO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar\r\nCondition.code                Antwort als Coding der Spezifikation, der Anzeigename zusätzlich als Text.\r\nEine ConceptMap nach ICD-10-GM oder SNOMED CT gibt es noch nicht.\r\nCondition.verificationStatus  Konstante provisional\r\nCondition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.\r\nCondition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose\r\nExtensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),\r\nebenfalls nur an der ersten Verdachtsdiagnose\r\nsubject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat",
+    "input" : [{
+      "name" : "qr",
+      "type" : "QuestionnaireResponse",
+      "mode" : "source"
+    },
+    {
+      "name" : "bundle",
+      "type" : "Bundle",
+      "mode" : "target"
+    },
+    {
+      "name" : "dokument",
+      "type" : "Composition",
+      "mode" : "target"
+    },
+    {
+      "name" : "patient",
+      "type" : "Reference",
+      "mode" : "target"
+    },
+    {
+      "name" : "einsatz",
+      "type" : "Reference",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "abschnitt",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5130').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5131').answer.exists()"
+      }],
+      "target" : [{
+        "context" : "dokument",
+        "contextType" : "variable",
+        "element" : "section",
+        "variable" : "abschnitt"
+      }],
+      "rule" : [{
+        "name" : "titel",
+        "source" : [{
+          "context" : "qr"
+        }],
+        "target" : [{
+          "context" : "abschnitt",
+          "contextType" : "variable",
+          "element" : "title",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Verdachtsdiagnosen"
+          }]
+        }]
+      },
+      {
+        "name" : "code",
+        "source" : [{
+          "context" : "qr"
+        }],
+        "target" : [{
+          "context" : "abschnitt",
+          "contextType" : "variable",
+          "element" : "code",
+          "variable" : "code"
+        },
+        {
+          "context" : "code",
+          "contextType" : "variable",
+          "element" : "coding",
+          "variable" : "c"
+        },
+        {
+          "context" : "c",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "http://loinc.org"
+          }]
+        },
+        {
+          "context" : "c",
+          "contextType" : "variable",
+          "element" : "code",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "67666-8"
+          }]
+        },
+        {
+          "context" : "c",
+          "contextType" : "variable",
+          "element" : "display",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "EMS situation Narrative NEMSIS"
+          }]
+        },
+        {
+          "context" : "code",
+          "contextType" : "variable",
+          "element" : "text",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Verdachtsdiagnosen"
+          }]
+        }]
+      },
+      {
+        "name" : "text",
+        "source" : [{
+          "context" : "qr"
+        }],
+        "target" : [{
+          "context" : "abschnitt",
+          "contextType" : "variable",
+          "element" : "text",
+          "variable" : "text"
+        },
+        {
+          "context" : "text",
+          "contextType" : "variable",
+          "element" : "status",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "generated"
+          }]
+        },
+        {
+          "context" : "text",
+          "contextType" : "variable",
+          "element" : "div",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "<div xmlns=\"http://www.w3.org/1999/xhtml\">Verdachtsdiagnosen: siehe die strukturierten Einträge dieses Abschnitts.</div>"
+          }]
+        }]
+      },
+      {
+        "name" : "diagnosen",
+        "source" : [{
+          "context" : "qr",
+          "element" : "item",
+          "variable" : "diagnosen",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5130'"
+        }],
+        "rule" : [{
+          "name" : "feld",
+          "source" : [{
+            "context" : "diagnosen",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5131'"
+          }],
+          "rule" : [{
+            "name" : "ersteDiagnose",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "listMode" : "first",
+              "variable" : "antwort"
+            }],
+            "target" : [{
+              "context" : "bundle",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "eintragImBundle"
+            },
+            {
+              "context" : "eintragImBundle",
+              "contextType" : "variable",
+              "element" : "resource",
+              "variable" : "diagnose",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Condition"
+              }]
+            },
+            {
+              "context" : "diagnose",
+              "contextType" : "variable",
+              "element" : "id",
+              "variable" : "kennung",
+              "transform" : "uuid"
+            },
+            {
+              "context" : "eintragImBundle",
+              "contextType" : "variable",
+              "element" : "fullUrl",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            },
+            {
+              "context" : "abschnitt",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "verweis",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Reference"
+              }]
+            },
+            {
+              "context" : "verweis",
+              "contextType" : "variable",
+              "element" : "reference",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            }],
+            "rule" : [{
+              "name" : "diagnose",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Verdachtsdiagnose",
+                "variable" : ["qr",
+                "antwort",
+                "diagnose",
+                "patient",
+                "einsatz"]
+              }]
+            },
+            {
+              "name" : "symptombeginn",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Symptombeginn",
+                "variable" : ["qr",
+                "diagnose"]
+              }]
+            }],
+            "documentation" : "Die erste Verdachtsdiagnose trägt den Symptombeginn."
+          },
+          {
+            "name" : "weitereDiagnose",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "listMode" : "not_first",
+              "variable" : "antwort"
+            }],
+            "target" : [{
+              "context" : "bundle",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "eintragImBundle"
+            },
+            {
+              "context" : "eintragImBundle",
+              "contextType" : "variable",
+              "element" : "resource",
+              "variable" : "diagnose",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Condition"
+              }]
+            },
+            {
+              "context" : "diagnose",
+              "contextType" : "variable",
+              "element" : "id",
+              "variable" : "kennung",
+              "transform" : "uuid"
+            },
+            {
+              "context" : "eintragImBundle",
+              "contextType" : "variable",
+              "element" : "fullUrl",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            },
+            {
+              "context" : "abschnitt",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "verweis",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Reference"
+              }]
+            },
+            {
+              "context" : "verweis",
+              "contextType" : "variable",
+              "element" : "reference",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            }],
+            "rule" : [{
+              "name" : "diagnose",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Verdachtsdiagnose",
+                "variable" : ["qr",
+                "antwort",
+                "diagnose",
+                "patient",
+                "einsatz"]
+              }]
+            }]
+          }]
+        }]
+      }],
+      "documentation" : "Abschnitt Verdachtsdiagnosen (LOINC 67666-8). Er entsteht nur, wenn das Feld 5131 eine Antwort hat."
+    }]
+  },
+  {
+    "name" : "Verdachtsdiagnose",
+    "typeMode" : "none",
+    "input" : [{
+      "name" : "qr",
+      "type" : "QuestionnaireResponse",
+      "mode" : "source"
+    },
+    {
+      "name" : "antwort",
+      "mode" : "source"
+    },
+    {
+      "name" : "diagnose",
+      "type" : "Condition",
+      "mode" : "target"
+    },
+    {
+      "name" : "patient",
+      "type" : "Reference",
+      "mode" : "target"
+    },
+    {
+      "name" : "einsatz",
+      "type" : "Reference",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "profil",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "diagnose",
+        "contextType" : "variable",
+        "element" : "meta",
+        "variable" : "meta"
+      },
+      {
+        "context" : "meta",
+        "contextType" : "variable",
+        "element" : "profile",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-verdachtsdiagnose"
+        }]
+      }]
+    },
+    {
+      "name" : "status",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "diagnose",
+        "contextType" : "variable",
+        "element" : "verificationStatus",
+        "variable" : "status"
+      },
+      {
+        "context" : "status",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "provisional"
+        }]
+      }]
+    },
+    {
+      "name" : "code",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Coding",
+        "element" : "value",
+        "variable" : "wertcode"
+      }],
+      "target" : [{
+        "context" : "diagnose",
+        "contextType" : "variable",
+        "element" : "code",
+        "variable" : "code"
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "wertcode"
+        }]
+      }],
+      "rule" : [{
+        "name" : "text",
+        "source" : [{
+          "context" : "wertcode",
+          "element" : "display",
+          "variable" : "anzeige"
+        }],
+        "target" : [{
+          "context" : "code",
+          "contextType" : "variable",
+          "element" : "text",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueId" : "anzeige"
+          }]
+        }]
+      }]
+    },
+    {
+      "name" : "patient",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "diagnose",
+        "contextType" : "variable",
+        "element" : "subject",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "patient"
+        }]
+      }]
+    },
+    {
+      "name" : "einsatz",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "diagnose",
+        "contextType" : "variable",
+        "element" : "encounter",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "einsatz"
+        }]
+      }]
+    },
+    {
+      "name" : "befunde",
+      "source" : [{
+        "context" : "qr",
+        "element" : "item",
+        "variable" : "befunde",
+        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5074'"
+      }],
+      "rule" : [{
+        "name" : "zeitFeld",
+        "source" : [{
+          "context" : "befunde",
+          "element" : "item",
+          "variable" : "zeitFeld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5095'"
+        }],
+        "rule" : [{
+          "name" : "zeitAntwort",
+          "source" : [{
+            "context" : "zeitFeld",
+            "element" : "answer",
+            "variable" : "zeitAntwort"
+          }],
+          "rule" : [{
+            "name" : "erstbefund",
+            "source" : [{
+              "context" : "zeitAntwort",
+              "element" : "value",
+              "variable" : "zeit"
+            }],
+            "target" : [{
+              "context" : "diagnose",
+              "contextType" : "variable",
+              "element" : "recordedDate",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "zeit"
+              }]
+            }]
+          }]
+        }]
+      }],
+      "documentation" : "recordedDate: Zeitpunkt Erstbefund (5095), ersatzweise der Zeitpunkt der Dokumentation"
+    },
+    {
+      "name" : "zeitErsatz",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5074').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5095').answer.empty()"
+      }],
+      "rule" : [{
+        "name" : "ersatz",
+        "source" : [{
+          "context" : "qr",
+          "element" : "authored",
+          "variable" : "authored"
+        }],
+        "target" : [{
+          "context" : "diagnose",
+          "contextType" : "variable",
+          "element" : "recordedDate",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueId" : "authored"
+          }]
+        }]
+      }]
+    }]
+  },
+  {
+    "name" : "Symptombeginn",
+    "typeMode" : "none",
+    "documentation" : "Symptombeginn aus den Zeiten des Einsatzablaufs (Gruppe 5037)",
+    "input" : [{
+      "name" : "qr",
+      "type" : "QuestionnaireResponse",
+      "mode" : "source"
+    },
+    {
+      "name" : "diagnose",
+      "type" : "Condition",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "zeiten",
+      "source" : [{
+        "context" : "qr",
+        "element" : "item",
+        "variable" : "zeiten",
+        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"
+      }],
+      "rule" : [{
+        "name" : "symptombeginnFeld",
+        "source" : [{
+          "context" : "zeiten",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5040'"
+        }],
+        "rule" : [{
+          "name" : "symptombeginnAntwort",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort"
+          }],
+          "rule" : [{
+            "name" : "symptombeginn",
+            "source" : [{
+              "context" : "antwort",
+              "element" : "value",
+              "variable" : "beginn"
+            }],
+            "target" : [{
+              "context" : "diagnose",
+              "contextType" : "variable",
+              "element" : "onset",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "beginn"
+              }]
+            }]
+          }]
+        }]
+      },
+      {
+        "name" : "sicherheitFeld",
+        "source" : [{
+          "context" : "zeiten",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5041'"
+        }],
+        "rule" : [{
+          "name" : "sicherheitAntwort",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort"
+          }],
+          "rule" : [{
+            "name" : "sicherheit",
+            "source" : [{
+              "context" : "antwort",
+              "type" : "Coding",
+              "element" : "value",
+              "variable" : "wertcode"
+            }],
+            "target" : [{
+              "context" : "diagnose",
+              "contextType" : "variable",
+              "element" : "extension",
+              "variable" : "ext"
+            },
+            {
+              "context" : "ext",
+              "contextType" : "variable",
+              "element" : "url",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit"
+              }]
+            },
+            {
+              "context" : "ext",
+              "contextType" : "variable",
+              "element" : "value",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "wertcode"
+              }]
+            }]
+          }]
+        }]
+      },
+      {
+        "name" : "vor24hFeld",
+        "source" : [{
+          "context" : "zeiten",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5039'"
+        }],
+        "rule" : [{
+          "name" : "vor24hAntwort",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort"
+          }],
+          "rule" : [{
+            "name" : "vor24h",
+            "source" : [{
+              "context" : "antwort",
+              "type" : "Coding",
+              "element" : "value",
+              "variable" : "wertcode"
+            }],
+            "target" : [{
+              "context" : "diagnose",
+              "contextType" : "variable",
+              "element" : "extension",
+              "variable" : "ext"
+            },
+            {
+              "context" : "ext",
+              "contextType" : "variable",
+              "element" : "url",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h"
+              }]
+            },
+            {
+              "context" : "ext",
+              "contextType" : "variable",
+              "element" : "value",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "wertcode"
+              }]
+            }]
+          }]
+        }]
+      }]
+    }]
+  }]
+}
