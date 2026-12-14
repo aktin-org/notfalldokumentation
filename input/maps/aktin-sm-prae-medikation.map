@@ -1,6 +1,6 @@
 map "http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation" = "aktin-sm-prae-medikation"
 
-// Medikation aus dem Notfalleinsatzprotokoll: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement
+// Modul Medikation: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement im Abschnitt Medikation
 
 uses "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse" alias QuestionnaireResponse as source
 uses "http://hl7.org/fhir/StructureDefinition/Bundle" alias Bundle as target
@@ -12,11 +12,14 @@ uses "http://hl7.org/fhir/StructureDefinition/MedicationStatement" alias Medicat
 //         Gruppe "Medikamentöse Therapie" (5199) mit den wiederholbaren Untergruppen
 //         - "Einzelne Medikamentengabe" (5281): Medikamente (5200), Dosis (5202)
 //         - "Einzelne Infusionsgabe" (5282):    Infusionen (5201), Infusionsmenge (5203)
-// Ziel:   Bundle mit je einer Ressource pro Untergruppe:
+// Ziel:   je Untergruppe eine Ressource:
 //         - MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,
 //           zum Beispiel 1001iv = Fentanyl i.v.
 //         - MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx
 //           ("vorbehandelt mit ..."), zum Beispiel 1097xx.
+// Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.
+//         Es bekommt das Bundle, den Abschnitt Medikation der Composition und die Verweise auf Person und Einsatz.
+//         Je Ressource eine UUID als id, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt.
 // Übersetzung der Codes:
 //         - Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)
 //         - ATC:              ConceptMap aktin-cm-medikamente-atc
@@ -25,8 +28,7 @@ uses "http://hl7.org/fhir/StructureDefinition/MedicationStatement" alias Medicat
 // Dosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum
 // Medikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.
 
-group Medikation(source qr : QuestionnaireResponse, target bundle : Bundle) {
-  qr -> bundle.type = 'collection' "bundleTyp";
+group MedikationGaben(source qr : QuestionnaireResponse, target bundle : Bundle, target abschnitt, target patient, target einsatz) {
 
   // Gruppe Medikamentöse Therapie (5199)
   qr.item as kapitel where (linkId = '2.16.840.1.113883.2.6.60.9.2.5199') then {
@@ -38,24 +40,24 @@ group Medikation(source qr : QuestionnaireResponse, target bundle : Bundle) {
       eintrag.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5200' or linkId = '2.16.840.1.113883.2.6.60.9.2.5201') then {
 
         // Gabe im Einsatz: Code endet nicht auf xx
-        feld.answer as antwort where (value.code.endsWith('xx').not()) -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('MedicationAdministration') as gabe then {
-          antwort then Medikationsgabe(qr, eintrag, antwort, gabe) "gabeFuellen";
+        feld.answer as antwort where (value.code.endsWith('xx').not()) -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('MedicationAdministration') as gabe, gabe.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Medikationsgabe(qr, eintrag, antwort, gabe, patient, einsatz) "gabeFuellen";
         } "gabe";
 
         // Vorbehandlung: Code endet auf xx
-        feld.answer as antwort where (value.code.endsWith('xx')) -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('MedicationStatement') as vorbehandlung then {
-          antwort then Vorbehandlung(qr, eintrag, antwort, vorbehandlung) "vorbehandlungFuellen";
+        feld.answer as antwort where (value.code.endsWith('xx')) -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('MedicationStatement') as vorbehandlung, vorbehandlung.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Vorbehandlung(qr, eintrag, antwort, vorbehandlung, patient, einsatz) "vorbehandlungFuellen";
         } "vorbehandlung";
       } "medikamentOderInfusion";
     } "einzelneGabe";
   } "medikamentoeseTherapie";
 }
 
-group Medikationsgabe(source qr : QuestionnaireResponse, source eintrag, source antwort, target gabe : MedicationAdministration) {
+group Medikationsgabe(source qr : QuestionnaireResponse, source eintrag, source antwort, target gabe : MedicationAdministration, target patient, target einsatz) {
   antwort -> gabe.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe' "profil";
   antwort -> gabe.status = 'completed' "status";
-  qr.subject as patient -> gabe.subject = patient "patient";
-  qr.encounter as einsatz -> gabe.context = einsatz "einsatz";
+  antwort -> gabe.subject = patient "patient";
+  antwort -> gabe.context = einsatz "einsatz";
 
   // Das Protokoll kennt keinen Zeitpunkt je Gabe. Vorläufig gilt der Zeitpunkt der Dokumentation.
   qr.authored as zeit -> gabe.effective = zeit "zeitpunkt";
@@ -81,11 +83,11 @@ group Medikationsgabe(source qr : QuestionnaireResponse, source eintrag, source 
   } "dosierung";
 }
 
-group Vorbehandlung(source qr : QuestionnaireResponse, source eintrag, source antwort, target vorbehandlung : MedicationStatement) {
+group Vorbehandlung(source qr : QuestionnaireResponse, source eintrag, source antwort, target vorbehandlung : MedicationStatement, target patient, target einsatz) {
   antwort -> vorbehandlung.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-vorbehandlung' "profil";
   antwort -> vorbehandlung.status = 'unknown' "status";
-  qr.subject as patient -> vorbehandlung.subject = patient "patient";
-  qr.encounter as einsatz -> vorbehandlung.context = einsatz "einsatz";
+  antwort -> vorbehandlung.subject = patient "patient";
+  antwort -> vorbehandlung.context = einsatz "einsatz";
   qr.authored as zeit -> vorbehandlung.dateAsserted = zeit "dokumentiertAm";
 
   // Ein Zeitpunkt der Vorbehandlung ist nicht dokumentiert: effective[x] mit data-absent-reason

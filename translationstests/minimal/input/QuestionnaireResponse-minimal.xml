@@ -1,17 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <QuestionnaireResponse xmlns="http://hl7.org/fhir">
-  <id value="aktin-test-minimal-medikation-bewusstseinslage"/>
+  <id value="aktin-test-minimal"/>
   <questionnaire value="http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll"/>
   <status value="in-progress"/>
-  <subject>
-    <reference value="Patient/test-patient"/>
-    <display value="Testpatientin"/>
-  </subject>
-  <encounter>
-    <reference value="Encounter/test-einsatz"/>
-    <display value="Testeinsatz"/>
-  </encounter>
   <authored value="2024-01-16T19:18:00+01:00"/>
+  <item>
+    <linkId value="2.16.840.1.113883.2.6.60.9.2.5001"/>
+    <text value="Strukturdaten"/>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.9.2.5004"/>
+      <text value="Projekt-ID"/>
+      <answer>
+        <valueString value="RW-0815-03"/>
+      </answer>
+    </item>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.9.2.5007"/>
+      <text value="Einsatznummer"/>
+      <answer>
+        <valueString value="2024-0116-R-0457"/>
+      </answer>
+    </item>
+  </item>
+  <item>
+    <linkId value="2.16.840.1.113883.2.6.60.9.2.5051"/>
+    <text value="Patientendaten"/>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.9.2.5054"/>
+      <text value="Geschlecht"/>
+      <answer>
+        <valueCoding>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-geschlecht-des-patienten"/>
+          <code value="02"/>
+          <display value="weiblich"/>
+        </valueCoding>
+      </answer>
+    </item>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.9.2.5058"/>
+      <text value="Geburtsdatum"/>
+      <answer>
+        <valueDate value="1943-09-12"/>
+      </answer>
+    </item>
+  </item>
   <item>
     <linkId value="2.16.840.1.113883.2.6.60.9.2.5074"/>
     <text value="Erste Messwerte und Befunde"/>
