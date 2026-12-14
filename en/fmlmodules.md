@@ -30,13 +30,13 @@ Jedes Modul liegt als FML-Skript im Ordner `input/maps` des Repositories. Der IG
 
 #### Stand und geplante Module
 
-Zwei Module liegen als Entwurf vor: Medikation und Bewusstseinslage. Keines ist bisher mit einer Mapping-Engine ausgeführt. Die Module sind so veröffentlicht, wie sie sind, damit das Verfahren kommentiert werden kann.
+Zwei Module liegen vor: Medikation und Bewusstseinslage.
 
 Die weiteren Module folgen den [Prioritäten der klinisch relevanten Elemente](prehospital.md). Für die Priorität 1 sind Module für die übrigen Erst- und Abschlussbefunde, die Vitalparameter, die Verdachtsdiagnosen, das Alter und die Angaben zur Person vorgesehen. Die Zielprofile und die ConceptMaps dafür liegen als Entwurf vor. Das Vorgehen beschreibt der Abschnitt [Transformation mit der FHIR Mapping Language](technicalbackground.md#fml).
 
 #### Das Hauptskript
 
-Heute erzeugt jedes Modul ein eigenes Bundle. Vorgesehen ist ein Hauptskript je Questionnaire, das die Module einbindet und ein einziges Dokument anlegt: die [präklinische Episodenzusammenfassung](StructureDefinition-aktin-pr-prae-episodenzusammenfassung.md). Die folgende Skizze zeigt den Aufbau. Sie ist kein Modul dieses Leitfadens und nicht ausgeführt.
+Heute erzeugt jedes Modul ein eigenes Bundle. Vorgesehen ist ein Hauptskript je Questionnaire, das die Module einbindet und ein einziges Dokument anlegt: die [präklinische Episodenzusammenfassung](StructureDefinition-aktin-pr-prae-episodenzusammenfassung.md). Die folgende Skizze zeigt den Aufbau. Sie ist noch kein Modul dieses Leitfadens.
 
 ```
 map "http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung" = "aktin-sm-prae-episodenzusammenfassung"

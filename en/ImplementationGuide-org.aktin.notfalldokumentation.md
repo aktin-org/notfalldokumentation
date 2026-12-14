@@ -1681,7 +1681,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-neurologische-auffaelligkeiten"
       },
       "name" : "ConceptMap Präklinik: Akute neurologische Auffälligkeiten (DIVI/MIND 7.1) nach SNOMED CT",
-      "description" : "Ordnet die Codes der Werteliste „Akute neurologische Auffälligkeiten“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „Akute neurologische Auffälligkeiten“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {
@@ -1697,7 +1697,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-bewusstseinslage"
       },
       "name" : "ConceptMap Präklinik: Bewusstseinslage (DIVI/MIND 7.1) nach SNOMED CT",
-      "description" : "Ordnet die Codes der Werteliste „Bewusstseinslage“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „Bewusstseinslage“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {
@@ -1713,7 +1713,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-ekg-befund"
       },
       "name" : "ConceptMap Präklinik: EKG-Befund (DIVI/MIND 7.1) nach SNOMED CT",
-      "description" : "Ordnet die Codes der Werteliste „EKG-Befund“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „EKG-Befund“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {
@@ -1729,7 +1729,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-extremitaetenbewegung"
       },
       "name" : "ConceptMap Präklinik: Extremitätenbewegung (DIVI/MIND 7.1) nach SNOMED CT",
-      "description" : "Ordnet die Codes der Werteliste „Extremitätenbewegung“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „Extremitätenbewegung“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {
@@ -1745,7 +1745,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-gcs-augen"
       },
       "name" : "ConceptMap Präklinik: GCS Augenöffnen (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
-      "description" : "Ordnet die Codes der Werteliste „GCS Augenöffnen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „GCS Augenöffnen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {
@@ -1761,7 +1761,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-gcs-motorik"
       },
       "name" : "ConceptMap Präklinik: GCS beste motorische Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
-      "description" : "Ordnet die Codes der Werteliste „GCS beste motorische Reaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „GCS beste motorische Reaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {
@@ -1777,7 +1777,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-gcs-verbal"
       },
       "name" : "ConceptMap Präklinik: GCS beste verbale Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
-      "description" : "Ordnet die Codes der Werteliste „GCS beste verbale Reaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „GCS beste verbale Reaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {
@@ -1793,7 +1793,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-hautbefund"
       },
       "name" : "ConceptMap Präklinik: Hautbefunde (DIVI/MIND 7.1) nach SNOMED CT",
-      "description" : "Ordnet die Codes der Werteliste „Hautbefunde“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „Hautbefunde“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {
@@ -1809,7 +1809,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-herzrhythmus"
       },
       "name" : "ConceptMap Präklinik: Herzaktion rhythmisch (DIVI/MIND 7.1) nach SNOMED CT",
-      "description" : "Ordnet die Codes der Werteliste „Herzaktion rhythmisch“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „Herzaktion rhythmisch“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {
@@ -1825,7 +1825,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-atmung"
       },
       "name" : "ConceptMap Präklinik: Klinische Befunde Atmung (DIVI/MIND 7.1) nach SNOMED CT",
-      "description" : "Ordnet die Codes der Werteliste „Klinische Befunde Atmung“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „Klinische Befunde Atmung“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {
@@ -1841,7 +1841,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-lichtreaktion-seite"
       },
       "name" : "ConceptMap Präklinik: Lichtreaktion je Seite (DIVI/MIND 7.1) nach SNOMED CT",
-      "description" : "Ordnet die Codes der Werteliste „Lichtreaktion je Seite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „Lichtreaktion je Seite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {
@@ -1857,7 +1857,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-psychischer-zustand"
       },
       "name" : "ConceptMap Präklinik: Psychischer Zustand (DIVI/MIND 7.1) nach SNOMED CT",
-      "description" : "Ordnet die Codes der Werteliste „Psychischer Zustand“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „Psychischer Zustand“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {
@@ -1873,7 +1873,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-pupillenweite-seite"
       },
       "name" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT",
-      "description" : "Ordnet die Codes der Werteliste „Pupillenweite je Seite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus.",
+      "description" : "Ordnet die Codes der Werteliste „Pupillenweite je Seite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
     {

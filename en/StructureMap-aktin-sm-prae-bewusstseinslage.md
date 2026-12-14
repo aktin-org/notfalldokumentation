@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-bewusstseinslage",
   "status" : "draft",
-  "date" : "2026-12-13T20:05:57+00:00",
+  "date" : "2026-12-14T11:08:44+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -55,7 +55,7 @@
   "group" : [{
     "name" : "Bewusstseinslage",
     "typeMode" : "none",
-    "documentation" : "Entwurf, noch nicht mit einer Mapping-Engine ausgeführt.\r\nQuelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage\r\nWoher kommt was:\r\nWO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Feld 5075 (Bewusstsein1), Zeitpunkt 5095\r\nAbschlussbefund: Gruppe 5206, Feld 5207 (Bewusstsein2), Zeitpunkt 5222\r\nObservation.code            Konstante des Moduls: SNOMED CT 6942003 Level of consciousness\r\nObservation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe\r\nObservation.value[x]        Antwort, übersetzt mit ConceptMap aktin-cm-prae-bewusstseinslage (SNOMED CT).\r\nDer Code der Spezifikation bleibt als weiteres Coding erhalten.\r\nObservation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,\r\nüber die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].\r\nObservation.effective[x]    Antwort auf das Zeitpunktfeld derselben Gruppe, falls vorhanden\r\nsubject, encounter          vorläufig aus der QuestionnaireResponse. Mit dem Hauptskript kommen sie\r\naus den im selben Lauf erzeugten Ressourcen.",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage\r\nWoher kommt was:\r\nWO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Feld 5075 (Bewusstsein1), Zeitpunkt 5095\r\nAbschlussbefund: Gruppe 5206, Feld 5207 (Bewusstsein2), Zeitpunkt 5222\r\nObservation.code            Konstante des Moduls: SNOMED CT 6942003 Level of consciousness\r\nObservation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe\r\nObservation.value[x]        Antwort, übersetzt mit ConceptMap aktin-cm-prae-bewusstseinslage (SNOMED CT).\r\nDer Code der Spezifikation bleibt als weiteres Coding erhalten.\r\nObservation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,\r\nüber die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].\r\nObservation.effective[x]    Antwort auf das Zeitpunktfeld derselben Gruppe, falls vorhanden\r\nsubject, encounter          vorläufig aus der QuestionnaireResponse. Mit dem Hauptskript kommen sie\r\naus den im selben Lauf erzeugten Ressourcen.",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",

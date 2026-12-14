@@ -13,7 +13,6 @@
 <b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/medicationadministration.html" title="MedicationAdministration">http://hl7.org/fhir/StructureDefinition/MedicationAdministration</a><span style="color: navy">&quot; </span><b>alias </b>MedicationAdministration <b>as </b><b>target</b>
 <b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/medicationstatement.html" title="MedicationStatement">http://hl7.org/fhir/StructureDefinition/MedicationStatement</a><span style="color: navy">&quot; </span><b>alias </b>MedicationStatement <b>as </b><b>target</b>
 
-<span style="color: navy">// </span><span style="color: green">Entwurf, noch nicht mit einer Mapping-Engine ausgeführt.</span>
 <span style="color: navy">// </span><span style="color: green">Quelle: QuestionnaireResponse zum Questionnaire</span>
 <span style="color: navy">// </span><span style="color: green">http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll</span>
 <span style="color: navy">// </span><span style="color: green">Gruppe &quot;Medikamentöse Therapie&quot; (5199) mit den wiederholbaren Untergruppen</span>
@@ -107,7 +106,7 @@
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-medikation"/>
   <status value="draft"/>
-  <date value="2026-12-13T20:05:57+00:00"/>
+  <date value="2026-12-14T11:08:44+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -153,7 +152,7 @@
   <group>
     <name value="Medikation"/>
     <typeMode value="none"/>
-    <documentation value="Entwurf, noch nicht mit einer Mapping-Engine ausgeführt.&#xD;&#xA;Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Gruppe &quot;Medikamentöse Therapie&quot; (5199) mit den wiederholbaren Untergruppen&#xD;&#xA;- &quot;Einzelne Medikamentengabe&quot; (5281): Medikamente (5200), Dosis (5202)&#xD;&#xA;- &quot;Einzelne Infusionsgabe&quot; (5282):    Infusionen (5201), Infusionsmenge (5203)&#xD;&#xA;Ziel:   Bundle mit je einer Ressource pro Untergruppe:&#xD;&#xA;- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,&#xD;&#xA;zum Beispiel 1001iv = Fentanyl i.v.&#xD;&#xA;- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx&#xD;&#xA;(&quot;vorbehandelt mit ...&quot;), zum Beispiel 1097xx.&#xD;&#xA;Übersetzung der Codes:&#xD;&#xA;- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)&#xD;&#xA;- ATC:              ConceptMap aktin-cm-medikamente-atc&#xD;&#xA;- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg&#xD;&#xA;Dosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum&#xD;&#xA;Medikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten."/>
+    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Gruppe &quot;Medikamentöse Therapie&quot; (5199) mit den wiederholbaren Untergruppen&#xD;&#xA;- &quot;Einzelne Medikamentengabe&quot; (5281): Medikamente (5200), Dosis (5202)&#xD;&#xA;- &quot;Einzelne Infusionsgabe&quot; (5282):    Infusionen (5201), Infusionsmenge (5203)&#xD;&#xA;Ziel:   Bundle mit je einer Ressource pro Untergruppe:&#xD;&#xA;- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,&#xD;&#xA;zum Beispiel 1001iv = Fentanyl i.v.&#xD;&#xA;- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx&#xD;&#xA;(&quot;vorbehandelt mit ...&quot;), zum Beispiel 1097xx.&#xD;&#xA;Übersetzung der Codes:&#xD;&#xA;- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)&#xD;&#xA;- ATC:              ConceptMap aktin-cm-medikamente-atc&#xD;&#xA;- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg&#xD;&#xA;Dosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum&#xD;&#xA;Medikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten."/>
     <input>
       <name value="qr"/>
       <type value="QuestionnaireResponse"/>

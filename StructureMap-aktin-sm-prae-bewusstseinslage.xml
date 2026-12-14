@@ -12,7 +12,6 @@
 <b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/bundle.html" title="Bundle">http://hl7.org/fhir/StructureDefinition/Bundle</a><span style="color: navy">&quot; </span><b>alias </b>Bundle <b>as </b><b>target</b>
 <b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/observation.html" title="Observation">http://hl7.org/fhir/StructureDefinition/Observation</a><span style="color: navy">&quot; </span><b>alias </b>Observation <b>as </b><b>target</b>
 
-<span style="color: navy">// </span><span style="color: green">Entwurf, noch nicht mit einer Mapping-Engine ausgeführt.</span>
 <span style="color: navy">// </span><span style="color: green">Quelle: QuestionnaireResponse zum Questionnaire</span>
 <span style="color: navy">// </span><span style="color: green">http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll</span>
 <span style="color: navy">// </span><span style="color: green">Ziel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage</span>
@@ -85,7 +84,7 @@
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-bewusstseinslage"/>
   <status value="draft"/>
-  <date value="2026-12-13T20:05:57+00:00"/>
+  <date value="2026-12-14T11:08:44+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -126,7 +125,7 @@
   <group>
     <name value="Bewusstseinslage"/>
     <typeMode value="none"/>
-    <documentation value="Entwurf, noch nicht mit einer Mapping-Engine ausgeführt.&#xD;&#xA;Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Feld 5075 (Bewusstsein1), Zeitpunkt 5095&#xD;&#xA;Abschlussbefund: Gruppe 5206, Feld 5207 (Bewusstsein2), Zeitpunkt 5222&#xD;&#xA;Observation.code            Konstante des Moduls: SNOMED CT 6942003 Level of consciousness&#xD;&#xA;Observation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe&#xD;&#xA;Observation.value[x]        Antwort, übersetzt mit ConceptMap aktin-cm-prae-bewusstseinslage (SNOMED CT).&#xD;&#xA;Der Code der Spezifikation bleibt als weiteres Coding erhalten.&#xD;&#xA;Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,&#xD;&#xA;über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].&#xD;&#xA;Observation.effective[x]    Antwort auf das Zeitpunktfeld derselben Gruppe, falls vorhanden&#xD;&#xA;subject, encounter          vorläufig aus der QuestionnaireResponse. Mit dem Hauptskript kommen sie&#xD;&#xA;aus den im selben Lauf erzeugten Ressourcen."/>
+    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Feld 5075 (Bewusstsein1), Zeitpunkt 5095&#xD;&#xA;Abschlussbefund: Gruppe 5206, Feld 5207 (Bewusstsein2), Zeitpunkt 5222&#xD;&#xA;Observation.code            Konstante des Moduls: SNOMED CT 6942003 Level of consciousness&#xD;&#xA;Observation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe&#xD;&#xA;Observation.value[x]        Antwort, übersetzt mit ConceptMap aktin-cm-prae-bewusstseinslage (SNOMED CT).&#xD;&#xA;Der Code der Spezifikation bleibt als weiteres Coding erhalten.&#xD;&#xA;Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,&#xD;&#xA;über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].&#xD;&#xA;Observation.effective[x]    Antwort auf das Zeitpunktfeld derselben Gruppe, falls vorhanden&#xD;&#xA;subject, encounter          vorläufig aus der QuestionnaireResponse. Mit dem Hauptskript kommen sie&#xD;&#xA;aus den im selben Lauf erzeugten Ressourcen."/>
     <input>
       <name value="qr"/>
       <type value="QuestionnaireResponse"/>

@@ -242,13 +242,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="stand-und-geplante-module">Stand und geplante Module</h4>
 
-<p>Zwei Module liegen als Entwurf vor: Medikation und Bewusstseinslage. Keines ist bisher mit einer Mapping-Engine ausgeführt. Die Module sind so veröffentlicht, wie sie sind, damit das Verfahren kommentiert werden kann.</p>
+<p>Zwei Module liegen vor: Medikation und Bewusstseinslage.</p>
 
 <p>Die weiteren Module folgen den <a href="prehospital.html">Prioritäten der klinisch relevanten Elemente</a>. Für die Priorität 1 sind Module für die übrigen Erst- und Abschlussbefunde, die Vitalparameter, die Verdachtsdiagnosen, das Alter und die Angaben zur Person vorgesehen. Die Zielprofile und die ConceptMaps dafür liegen als Entwurf vor. Das Vorgehen beschreibt der Abschnitt <a href="technicalbackground.html#fml">Transformation mit der FHIR Mapping Language</a>.</p>
 
 <h4 id="das-hauptskript">Das Hauptskript</h4>
 
-<p>Heute erzeugt jedes Modul ein eigenes Bundle. Vorgesehen ist ein Hauptskript je Questionnaire, das die Module einbindet und ein einziges Dokument anlegt: die <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">präklinische Episodenzusammenfassung</a>. Die folgende Skizze zeigt den Aufbau. Sie ist kein Modul dieses Leitfadens und nicht ausgeführt.</p>
+<p>Heute erzeugt jedes Modul ein eigenes Bundle. Vorgesehen ist ein Hauptskript je Questionnaire, das die Module einbindet und ein einziges Dokument anlegt: die <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">präklinische Episodenzusammenfassung</a>. Die folgende Skizze zeigt den Aufbau. Sie ist noch kein Modul dieses Leitfadens.</p>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>map "http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung" = "aktin-sm-prae-episodenzusammenfassung"
 
@@ -300,8 +300,8 @@ group Episode(source qr : QuestionnaireResponse, target bundle : Bundle) {
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-13 20:05:00 +0000">
-    2026-12-13
+  <span title="2026-12-14 11:08:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

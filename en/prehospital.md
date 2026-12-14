@@ -57,9 +57,9 @@ Beide Datensätze werden bisher als XML übertragen. Das DIVI-Protokoll 6.0 nutz
 | Sonderwert im Zahlenfeld | Herzfrequenz`-1`= nicht gemessen,`999`= nicht messbar | Observation ohne Wert mit`dataAbsentReason`. Im Questionnaire bleibt der Sonderwert im Feld und steht im Hilfetext. | ConceptMaps und Profile der Priorität 1 im Entwurf |
 | Wert außerhalb des Messbereichs | Blutzucker`997`= low,`998`= high | Observation ohne Wert mit`interpretation`unterhalb beziehungsweise oberhalb des Messbereichs | Profil im Entwurf |
 | Technischer Default für leere Felder | `-2`,`222:00`,`1902-02-02T22:00:00.000+01:00` | Das Element fehlt. Der Default entsteht erst beim MIND-Export. | Grundsatz, gilt für alle Profile |
-| Kombinierter Code | `1001iv`= Fentanyl intravenös | Wirkstoff und Applikationsweg getrennt kodiert, über ConceptMaps | ConceptMaps, Profil und FML-Modul im Entwurf |
+| Kombinierter Code | `1001iv`= Fentanyl intravenös | Wirkstoff und Applikationsweg getrennt kodiert, über ConceptMaps | ConceptMaps und Profil im Entwurf, FML-Modul liegt vor |
 | „Keine“ als Code in einer Liste | Medikamente`999999`= kein Medikament, Einsatzbesonderheiten`00`= keine | Ausdrückliche Negativaussage oder keine Ressource. Im Questionnaire eine Antwort, die sich mit anderen ausschließt. | geplant |
-| Vorbehandlung als Code | `1097xx`= vorbehandelt mit Analgetika | Eigene Aussage über eine Gabe vor dem Einsatz als MedicationStatement | Profil und FML-Modul im Entwurf |
+| Vorbehandlung als Code | `1097xx`= vorbehandelt mit Analgetika | Eigene Aussage über eine Gabe vor dem Einsatz als MedicationStatement | Profil im Entwurf, FML-Modul liegt vor |
 | Sammelcode mit Bereichsangabe | Zielklinik`770000000`bis`779999999`= Standortnummer | Identifier mit eigenem Namensraum statt Code | geplant |
 | Kodiertes Alter | `045:03`,`999:00`= Neugeboren | Geburtsdatum an der Person. Alter als Quantity, wo kein Geburtsdatum vorliegt. | Profil im Entwurf |
 | Ja und Nein als`01`und`02` | Sauerstoffsättigung bei Raumluft gemessen | Wahrheitswert oder eine Aussage, die vorhanden ist oder fehlt | für einzelne Elemente im Entwurf |
@@ -409,7 +409,7 @@ Für die 64 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Di
 * **Alter als Observation.** Das [Alter](StructureDefinition-aktin-pr-prae-alter.md) ist eine Observation und keine Extension an der Person. Dafür gibt es drei Gründe. Erstens ist das Alter im Notfalleinsatzprotokoll ein Pflichtfeld, das Geburtsdatum nicht. Im Einsatz ist das Alter oft geschätzt, und aus `Patient.birthDate` lässt es sich dann nicht berechnen. Zweitens gilt ein Alter nur zu einem Zeitpunkt. Die Observation trägt diesen Zeitpunkt, eine Angabe an der Person veraltet, sobald ein empfangendes System die Person in seinen Bestand übernimmt. Drittens gibt es für das Alter keine verbreitete Standard-Extension an der Person, wohl aber Standardcodes für die Beobachtung. Ist das Geburtsdatum bekannt, steht es zusätzlich in `Patient.birthDate`. Im Szenario Notaufnahme wird das Alter nicht übermittelt, weil es sich dort aus Geburtsdatum und Aufnahmezeitpunkt berechnen lässt.
 * **Mehrfachangaben.** Felder mit mehreren Ausprägungen, zum Beispiel EKG-Befund oder Hautbefund, ergeben je Ausprägung eine eigene Observation.
 
-Die Zuordnungen nach SNOMED CT sind ein Entwurf. Die Codes sind gegen die internationale Ausgabe von SNOMED CT geprüft, die fachliche Prüfung der Zuordnungen steht aus. Wo kein passender Code gefunden wurde, ist das in der ConceptMap als `unmatched` ausgewiesen.
+ Die Zuordnungen nach SNOMED CT sind fachlich vorgeprüft, und die Codes sind gegen die internationale Ausgabe von SNOMED CT geprüft. Im Kommentierungsverfahren stehen die Zuordnungen zum Peer-Review. Wo kein passender Code gefunden wurde, ist das in der ConceptMap als `unmatched` ausgewiesen.
 
 #### Präklinische Episodenzusammenfassung
 
