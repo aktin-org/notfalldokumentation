@@ -1,4 +1,4 @@
-// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Fachliche Prüfung der Zuordnungen steht aus.
+// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Zuordnungen fachlich vorgeprüft, Peer-Review im Kommentierungsverfahren.
 CodeSystem: AKTIN_CS_prae_befundzeitpunkt
 Id: aktin-cs-prae-befundzeitpunkt
 Title: "Befundzeitpunkt Präklinik"

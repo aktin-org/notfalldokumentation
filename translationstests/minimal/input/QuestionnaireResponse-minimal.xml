@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuestionnaireResponse xmlns="http://hl7.org/fhir">
+  <id value="aktin-test-minimal-medikation-bewusstseinslage"/>
+  <questionnaire value="http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll"/>
+  <status value="in-progress"/>
+  <subject>
+    <reference value="Patient/test-patient"/>
+    <display value="Testpatientin"/>
+  </subject>
+  <encounter>
+    <reference value="Encounter/test-einsatz"/>
+    <display value="Testeinsatz"/>
+  </encounter>
+  <authored value="2024-01-16T19:18:00+01:00"/>
+  <item>
+    <linkId value="2.16.840.1.113883.2.6.60.9.2.5074"/>
+    <text value="Erste Messwerte und Befunde"/>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.9.2.5075"/>
+      <text value="Bewusstseinslage"/>
+      <answer>
+        <valueCoding>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage"/>
+          <code value="03"/>
+          <display value="reagiert auf Ansprache"/>
+        </valueCoding>
+      </answer>
+    </item>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.9.2.5095"/>
+      <text value="Zeitpunkt Erstbefund"/>
+      <answer>
+        <valueDateTime value="2024-01-16T18:49:00+01:00"/>
+      </answer>
+    </item>
+  </item>
+  <item>
+    <linkId value="2.16.840.1.113883.2.6.60.9.2.5199"/>
+    <text value="Medikamentöse Therapie"/>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.9.2.5281"/>
+      <text value="Einzelne Medikamentengabe"/>
+      <item>
+        <linkId value="2.16.840.1.113883.2.6.60.9.2.5200"/>
+        <text value="Medikamente"/>
+        <answer>
+          <valueCoding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente"/>
+            <code value="1001iv"/>
+            <display value="Fentanyl i.v."/>
+          </valueCoding>
+        </answer>
+      </item>
+      <item>
+        <linkId value="2.16.840.1.113883.2.6.60.9.2.5202"/>
+        <text value="Dosis"/>
+        <answer>
+          <valueString value="0,1 mg"/>
+        </answer>
+      </item>
+    </item>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.9.2.5281"/>
+      <text value="Einzelne Medikamentengabe"/>
+      <item>
+        <linkId value="2.16.840.1.113883.2.6.60.9.2.5200"/>
+        <text value="Medikamente"/>
+        <answer>
+          <valueCoding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente"/>
+            <code value="1097xx"/>
+            <display value="vorbehandelt mit Analgetika (sämtliche Applikationsformen)"/>
+          </valueCoding>
+        </answer>
+      </item>
+    </item>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.9.2.5282"/>
+      <text value="Einzelne Infusionsgabe"/>
+      <item>
+        <linkId value="2.16.840.1.113883.2.6.60.9.2.5201"/>
+        <text value="Infusionen"/>
+        <answer>
+          <valueCoding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen"/>
+            <code value="3002iv"/>
+            <display value="Vollelektrolytlösung i.v."/>
+          </valueCoding>
+        </answer>
+      </item>
+      <item>
+        <linkId value="2.16.840.1.113883.2.6.60.9.2.5203"/>
+        <text value="Infusionsmenge"/>
+        <answer>
+          <valueString value="500 ml"/>
+        </answer>
+      </item>
+    </item>
+  </item>
+  <item>
+    <linkId value="2.16.840.1.113883.2.6.60.9.2.5206"/>
+    <text value="Abschlussbefunde bei Transport"/>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.9.2.5207"/>
+      <text value="Bewusstseinslage"/>
+      <answer>
+        <valueCoding>
+          <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage"/>
+          <code value="99"/>
+          <display value="nicht beurteilbar"/>
+        </valueCoding>
+      </answer>
+    </item>
+    <item>
+      <linkId value="2.16.840.1.113883.2.6.60.9.2.5222"/>
+      <text value="Zeitpunkt Abschlussbefund"/>
+      <answer>
+        <valueDateTime value="2024-01-16T19:16:00+01:00"/>
+      </answer>
+    </item>
+  </item>
+</QuestionnaireResponse>

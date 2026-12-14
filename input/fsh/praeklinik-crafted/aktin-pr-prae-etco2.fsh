@@ -1,4 +1,4 @@
-// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Fachliche Prüfung der Zuordnungen steht aus.
+// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Zuordnungen fachlich vorgeprüft, Peer-Review im Kommentierungsverfahren.
 Profile: AKTIN_PR_prae_etco2
 Parent: Observation
 Id: aktin-pr-prae-etco2

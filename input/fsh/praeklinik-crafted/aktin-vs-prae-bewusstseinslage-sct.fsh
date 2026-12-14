@@ -1,4 +1,4 @@
-// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Fachliche Prüfung der Zuordnungen steht aus.
+// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Zuordnungen fachlich vorgeprüft, Peer-Review im Kommentierungsverfahren.
 ValueSet: AKTIN_VS_prae_bewusstseinslage_sct
 Id: aktin-vs-prae-bewusstseinslage-sct
 Title: "Bewusstseinslage (SNOMED CT)"

@@ -1,4 +1,4 @@
-// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Fachliche Prüfung der Zuordnungen steht aus.
+// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Zuordnungen fachlich vorgeprüft, Peer-Review im Kommentierungsverfahren.
 Extension: AKTIN_XT_prae_symptombeginn_sicherheit
 Id: aktin-xt-prae-symptombeginn-sicherheit
 Title: "Symptombeginn gesichert oder geschätzt"

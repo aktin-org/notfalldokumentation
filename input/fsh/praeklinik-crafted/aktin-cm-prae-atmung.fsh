@@ -1,9 +1,9 @@
-// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Fachliche Prüfung der Zuordnungen steht aus.
+// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Zuordnungen fachlich vorgeprüft, Peer-Review im Kommentierungsverfahren.
 Instance: aktin-cm-prae-atmung
 InstanceOf: ConceptMap
 Usage: #definition
 Title: "ConceptMap Präklinik: Klinische Befunde Atmung (DIVI/MIND 7.1) nach SNOMED CT"
-Description: "Ordnet die Codes der Werteliste „Klinische Befunde Atmung“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus."
+Description: "Ordnet die Codes der Werteliste „Klinische Befunde Atmung“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review."
 * url = "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-atmung"
 * version = "2.0.0"
 * name = "AKTIN_CM_prae_atmung"
@@ -12,7 +12,7 @@ Description: "Ordnet die Codes der Werteliste „Klinische Befunde Atmung“ der
 * experimental = false
 * date = "2026-12-14"
 * insert AKTIN_Publisher
-* description = "Ordnet die Codes der Werteliste „Klinische Befunde Atmung“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus."
+* description = "Ordnet die Codes der Werteliste „Klinische Befunde Atmung“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review."
 * sourceUri = "http://aktin.org/fhir/ValueSet/aktin-vs-klinische-befunde-atmung"
 * group[0]
   * source = "http://aktin.org/fhir/CodeSystem/aktin-cs-klinische-befunde-atmung"

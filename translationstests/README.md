@@ -2,7 +2,7 @@
 
 Dieser Ordner nimmt die Testfälle für die Module der FHIR Mapping Language (FML) auf. Die Module selbst liegen in `input/maps/`, die ConceptMaps in `input/fsh/Mappings-crafted/` und `input/fsh/praeklinik-crafted/`.
 
-Stand: Es gibt ein erstes Paar zum Storyboard 2, siehe unten. Die Module `aktin-sm-prae-medikation` und `aktin-sm-prae-bewusstseinslage` sind Entwürfe und wurden noch von keiner Mapping-Engine ausgeführt.
+Stand: Es gibt ein erstes Paar zum Storyboard 2, siehe unten. Die Module `aktin-sm-prae-medikation` und `aktin-sm-prae-bewusstseinslage` werden mit der Java-Anwendung `fml-converter` auf der Grundlage von HAPI FHIR ausgeführt.
 
 ## Ablauf einer Transformation
 
@@ -60,12 +60,40 @@ Für das Modul zur Medikation bieten sich diese Fälle an:
 
 ## Ausführung
 
-Die Mapping-Engine ist noch nicht festgelegt. In Frage kommen der HL7 FHIR Validator mit der Option `-transform` und Matchbox. Beide brauchen das gebaute Paket des Leitfadens (`output/package.tgz`), weil es die StructureMaps und ConceptMaps enthält. Der genaue Aufruf wird hier ergänzt, sobald das erste Modul mit einer Engine gelaufen ist.
+Die Tests laufen mit der Java-Anwendung `fml-converter` auf der Grundlage von HAPI FHIR. Sie braucht die StructureMaps und die ConceptMaps, die der Testfall `minimal/` mitbringt und die auch im gebauten Paket des Leitfadens (`package.tgz`) stehen.
 
 ## Vorhandene Testfälle
 
 | Ordner | Eingabe | Erwartet | Hinweis |
 |---|---|---|---|
 | `aktin-sm-prae-episodenzusammenfassung/` | `input/QuestionnaireResponse-storyboard2.json` | `expected/Bundle-storyboard2.json` | Rettungsdienst-Beispiel zum Storyboard 2 (Urosepsis) mit angenommenen Werten. Die QuestionnaireResponse ist ein Auszug mit dem Status `in-progress`. Das erwartete Bundle ist das vollständige Dokument und damit das Ziel des Hauptskripts, das noch aussteht. |
+| `minimal/` | `input/QuestionnaireResponse-minimal.json`, dieselbe als `.xml` | noch keine Datei, siehe unten | Kleinster Testfall für die Module Medikation und Bewusstseinslage. Nur die Felder, die beide Module lesen. Status `in-progress`. |
 
 Die beiden Dateien werden aus `input/fsh/Beispiele-crafted/aktin-beispiel-prae-storyboard2.fsh` erzeugt (SUSHI, Ordner `fsh-generated/resources`) und hierher kopiert. Maßgeblich ist die FSH-Datei.
+
+### Testfall `minimal`: was die Module daraus erzeugen sollen
+
+Die QuestionnaireResponse enthält 15 Items in drei Gruppen. `subject` und `encounter` sind Platzhalter (`Patient/test-patient`, `Encounter/test-einsatz`), weil beide Module sie derzeit aus der QuestionnaireResponse übernehmen.
+
+| Eingabe | Erwartete Ressource | Prüft |
+|---|---|---|
+| Bewusstseinslage im Erstbefund `03`, Zeitpunkt 18:49 Uhr | Observation mit `valueCodeableConcept` SNOMED CT 300202002 und dem Code `03`, Kategorie `erstbefund`, `effectiveDateTime` 18:49 Uhr | regulärer Wert, Übersetzung über die ConceptMap |
+| Bewusstseinslage im Abschlussbefund `99`, Zeitpunkt 19:16 Uhr | Observation ohne Wert, `dataAbsentReason` `unknown`, Kategorie `abschlussbefund` | Sonderwert |
+| Medikamentengabe `1001iv` mit Dosis „0,1 mg“ | MedicationAdministration mit Fentanyl (SNOMED CT und ATC), Applikationsweg intravenös, `dosage.text` „0,1 mg“ | Zerlegung des kombinierten Codes, Dosis aus derselben Gruppe |
+| Medikamentengabe `1097xx` ohne Dosis | MedicationStatement, kein Applikationsweg | Vorbehandlung statt Gabe |
+| Infusionsgabe `3002iv` mit Menge „500 ml“ | MedicationAdministration mit Vollelektrolytlösung, `dosage.text` „500 ml“ | zweite Untergruppe, Menge nicht bei der Fentanyl-Gabe |
+
+Erwartet werden also fünf Ressourcen: zwei Observations aus dem Modul Bewusstseinslage, zwei MedicationAdministrations und ein MedicationStatement aus dem Modul Medikation. Die Dateien mit dem erwarteten Ergebnis liegen im Unterordner `expected/`, sobald sie aus einem Lauf übernommen sind.
+
+Der Ordner `minimal/` enthält alles, was eine Engine für diesen Testfall braucht.
+
+| Unterordner | Inhalt | Herkunft |
+|---|---|---|
+| `input/` | QuestionnaireResponse als JSON und XML | für den Test geschrieben |
+| `maps/` | die beiden FML-Skripte | Kopie aus `input/maps` |
+| `structuremaps/` | dieselben Module als StructureMap, JSON und XML | vom IG Publisher aus den FML-Skripten erzeugt |
+| `conceptmaps/` | `aktin-cm-prae-bewusstseinslage`, `aktin-cm-medikamente-wirkstoff`, `aktin-cm-medikamente-atc`, `aktin-cm-medikamente-applikationsweg`, je als JSON und XML | JSON von SUSHI, XML vom IG Publisher |
+
+Die Dateien in `maps/`, `structuremaps/` und `conceptmaps/` sind Kopien vom 14.12.2026. Maßgeblich bleiben `input/maps` und die FSH-Dateien unter `input/fsh`. Nach einer Änderung dort sind die Kopien neu zu ziehen.
+
+Eine Engine, die FML selbst liest, nimmt die Skripte aus `maps/`. Eine Engine, die StructureMaps erwartet, nimmt `structuremaps/`. Die Zielstrukturen (Observation, MedicationAdministration, MedicationStatement, Bundle) stammen aus FHIR R4 und liegen nicht bei.

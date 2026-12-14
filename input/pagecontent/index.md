@@ -23,6 +23,8 @@ Die Fachinhalte sind als FHIR-Questionnaires abgebildet. Hinzu kommen mögliche 
 
 Das Verfahren richtet sich auf die technische Spezifikation der Notfalldokumentation und die zugehörigen Terminologien. Zur Kommentierung dieses eher technischen Teils ist jede und jeder aufgerufen. Technische Expertinnen und Experten sind ausdrücklich eingeladen.
 
+**Terminologische Expertise ist besonders gefragt.** Die Profile der präklinischen Notfallversorgung ordnen die Codes der Spezifikation Konzepten aus SNOMED CT zu. Diese Zuordnungen sind fachlich vorgeprüft und stehen in diesem Verfahren zum Peer-Review. Kommentare von Terminologie-Expertinnen und -Experten zu den [Zuordnungen nach SNOMED CT](prehospital.html#snomed-zuordnungen) und den zugehörigen ConceptMaps sind deshalb ausdrücklich erbeten.
+
 </div>
 
 

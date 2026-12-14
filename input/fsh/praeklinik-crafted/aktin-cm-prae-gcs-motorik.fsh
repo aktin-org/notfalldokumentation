@@ -1,9 +1,9 @@
-// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Fachliche Prüfung der Zuordnungen steht aus.
+// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Zuordnungen fachlich vorgeprüft, Peer-Review im Kommentierungsverfahren.
 Instance: aktin-cm-prae-gcs-motorik
 InstanceOf: ConceptMap
 Usage: #definition
 Title: "ConceptMap Präklinik: GCS beste motorische Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes"
-Description: "Ordnet die Codes der Werteliste „GCS beste motorische Reaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus."
+Description: "Ordnet die Codes der Werteliste „GCS beste motorische Reaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review."
 * url = "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-motorik"
 * version = "2.0.0"
 * name = "AKTIN_CM_prae_gcs_motorik"
@@ -12,7 +12,7 @@ Description: "Ordnet die Codes der Werteliste „GCS beste motorische Reaktion�
 * experimental = false
 * date = "2026-12-14"
 * insert AKTIN_Publisher
-* description = "Ordnet die Codes der Werteliste „GCS beste motorische Reaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Entwurf, die fachliche Prüfung steht aus."
+* description = "Ordnet die Codes der Werteliste „GCS beste motorische Reaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review."
 * sourceUri = "http://aktin.org/fhir/ValueSet/aktin-vs-beste-motorische-reaktion"
 * group[0]
   * source = "http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion"

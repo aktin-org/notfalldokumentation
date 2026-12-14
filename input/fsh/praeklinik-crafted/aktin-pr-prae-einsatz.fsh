@@ -1,4 +1,4 @@
-// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Fachliche Prüfung der Zuordnungen steht aus.
+// Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Zuordnungen fachlich vorgeprüft, Peer-Review im Kommentierungsverfahren.
 // Der Einsatz gehört nicht zu den Elementen der Priorität 1. Das Profil ist als Bezugspunkt der Befunde nötig und deshalb bewusst knapp gehalten.
 Profile: AKTIN_PR_prae_einsatz
 Parent: Encounter

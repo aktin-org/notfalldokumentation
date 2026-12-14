@@ -1,0 +1,154 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "aktin-test-minimal-medikation-bewusstseinslage",
+  "questionnaire": "http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll",
+  "status": "in-progress",
+  "subject": {
+    "reference": "Patient/test-patient",
+    "display": "Testpatientin"
+  },
+  "encounter": {
+    "reference": "Encounter/test-einsatz",
+    "display": "Testeinsatz"
+  },
+  "authored": "2024-01-16T19:18:00+01:00",
+  "item": [
+    {
+      "linkId": "2.16.840.1.113883.2.6.60.9.2.5074",
+      "text": "Erste Messwerte und Befunde",
+      "item": [
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5075",
+          "text": "Bewusstseinslage",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage",
+                "code": "03",
+                "display": "reagiert auf Ansprache"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5095",
+          "text": "Zeitpunkt Erstbefund",
+          "answer": [
+            {
+              "valueDateTime": "2024-01-16T18:49:00+01:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "2.16.840.1.113883.2.6.60.9.2.5199",
+      "text": "Medikamentöse Therapie",
+      "item": [
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5281",
+          "text": "Einzelne Medikamentengabe",
+          "item": [
+            {
+              "linkId": "2.16.840.1.113883.2.6.60.9.2.5200",
+              "text": "Medikamente",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente",
+                    "code": "1001iv",
+                    "display": "Fentanyl i.v."
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "2.16.840.1.113883.2.6.60.9.2.5202",
+              "text": "Dosis",
+              "answer": [
+                {
+                  "valueString": "0,1 mg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5281",
+          "text": "Einzelne Medikamentengabe",
+          "item": [
+            {
+              "linkId": "2.16.840.1.113883.2.6.60.9.2.5200",
+              "text": "Medikamente",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente",
+                    "code": "1097xx",
+                    "display": "vorbehandelt mit Analgetika (sämtliche Applikationsformen)"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5282",
+          "text": "Einzelne Infusionsgabe",
+          "item": [
+            {
+              "linkId": "2.16.840.1.113883.2.6.60.9.2.5201",
+              "text": "Infusionen",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen",
+                    "code": "3002iv",
+                    "display": "Vollelektrolytlösung i.v."
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "2.16.840.1.113883.2.6.60.9.2.5203",
+              "text": "Infusionsmenge",
+              "answer": [
+                {
+                  "valueString": "500 ml"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "2.16.840.1.113883.2.6.60.9.2.5206",
+      "text": "Abschlussbefunde bei Transport",
+      "item": [
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5207",
+          "text": "Bewusstseinslage",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage",
+                "code": "99",
+                "display": "nicht beurteilbar"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5222",
+          "text": "Zeitpunkt Abschlussbefund",
+          "answer": [
+            {
+              "valueDateTime": "2024-01-16T19:16:00+01:00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
