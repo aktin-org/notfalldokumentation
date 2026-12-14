@@ -170,7 +170,7 @@
           "system": "urn:ietf:rfc:3986",
           "value": "urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407"
         },
-        "status": "final",
+        "status": "preliminary",
         "subject": {
           "reference": "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
         },
@@ -180,8 +180,7 @@
         "date": "2024-01-16T19:18:00+01:00",
         "author": [
           {
-            "reference": "urn:uuid:bec29895-8bed-57b9-af9a-cf0f839ac877",
-            "display": "Rettungswache 3 Beispielstadt"
+            "reference": "urn:uuid:bec29895-8bed-57b9-af9a-cf0f839ac877"
           }
         ],
         "title": "Präklinische Episodenzusammenfassung"
@@ -237,7 +236,6 @@
         },
         "identifier": [
           {
-            "system": "https://leitstelle.example/sid/einsatznummer",
             "value": "2024-0116-R-0457"
           }
         ],
@@ -280,11 +278,9 @@
                 }
               ]
             },
-            "system": "https://rettungsdienst.example/sid/projekt-id",
             "value": "RW-0815-03"
           }
-        ],
-        "name": "Rettungswache 3 Beispielstadt"
+        ]
       }
     },
     {
@@ -308,7 +304,6 @@
                 }
               ]
             },
-            "system": "https://leitstelle.example/sid/einsatznummer",
             "value": "2024-0116-R-0457"
           }
         ],
@@ -331,13 +326,22 @@
             "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage"
           ]
         },
+        "code": {
+          "coding": [
+            {
+              "code": "6942003",
+              "system": "http://snomed.info/sct",
+              "display": "Level of consciousness"
+            }
+          ],
+          "text": "Bewusstseinslage"
+        },
         "category": [
           {
             "coding": [
               {
-                "code": "exam",
                 "system": "http://terminology.hl7.org/CodeSystem/observation-category",
-                "display": "Exam"
+                "code": "exam"
               }
             ]
           },
@@ -350,15 +354,6 @@
             ]
           }
         ],
-        "code": {
-          "coding": [
-            {
-              "code": "6942003",
-              "system": "http://snomed.info/sct",
-              "display": "Level of consciousness"
-            }
-          ]
-        },
         "status": "final",
         "subject": {
           "reference": "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
@@ -397,8 +392,8 @@
           {
             "coding": [
               {
-                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
-                "code": "survey"
+                "code": "survey",
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category"
               }
             ]
           },
@@ -411,27 +406,27 @@
             ]
           }
         ],
-        "valueQuantity": {
-          "system": "http://unitsofmeasure.org",
-          "code": "1",
-          "value": 12,
-          "unit": "Punkte"
-        },
         "code": {
           "coding": [
             {
-              "system": "http://loinc.org",
-              "code": "9269-2"
+              "code": "9269-2",
+              "system": "http://loinc.org"
+            },
+            {
+              "code": "248241002",
+              "system": "http://snomed.info/sct",
+              "display": "Glasgow coma score (observable entity)"
             }
-          ]
+          ],
+          "text": "Glasgow Coma Scale (GCS)"
         },
         "component": [
           {
             "code": {
               "coding": [
                 {
-                  "system": "http://loinc.org",
-                  "code": "9267-6"
+                  "code": "9267-6",
+                  "system": "http://loinc.org"
                 }
               ]
             },
@@ -449,8 +444,8 @@
             "code": {
               "coding": [
                 {
-                  "system": "http://loinc.org",
-                  "code": "9270-0"
+                  "code": "9270-0",
+                  "system": "http://loinc.org"
                 }
               ]
             },
@@ -468,8 +463,8 @@
             "code": {
               "coding": [
                 {
-                  "system": "http://loinc.org",
-                  "code": "9268-4"
+                  "code": "9268-4",
+                  "system": "http://loinc.org"
                 }
               ]
             },
@@ -491,7 +486,13 @@
         "encounter": {
           "reference": "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
         },
-        "effectiveDateTime": "2024-01-16T18:49:00+01:00"
+        "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+        "valueQuantity": {
+          "value": 12,
+          "code": "1",
+          "system": "http://unitsofmeasure.org",
+          "unit": "Punkte"
+        }
       }
     },
     {
@@ -527,8 +528,14 @@
             {
               "system": "http://loinc.org",
               "code": "9279-1"
+            },
+            {
+              "code": "86290005",
+              "system": "http://snomed.info/sct",
+              "display": "Respiratory rate (observable entity)"
             }
-          ]
+          ],
+          "text": "Atemfrequenz"
         },
         "valueQuantity": {
           "system": "http://unitsofmeasure.org",
@@ -579,8 +586,14 @@
             {
               "system": "http://loinc.org",
               "code": "2708-6"
+            },
+            {
+              "code": "442476006",
+              "system": "http://snomed.info/sct",
+              "display": "Arterial oxygen saturation (observable entity)"
             }
-          ]
+          ],
+          "text": "Pulsoximetrische Sauerstoffsättigung"
         },
         "valueQuantity": {
           "system": "http://unitsofmeasure.org",
@@ -608,13 +621,21 @@
             "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-spo2-raumluft"
           ]
         },
+        "code": {
+          "coding": [
+            {
+              "code": "722742002",
+              "system": "http://snomed.info/sct",
+              "display": "Breathing room air"
+            }
+          ]
+        },
         "category": [
           {
             "coding": [
               {
-                "code": "exam",
                 "system": "http://terminology.hl7.org/CodeSystem/observation-category",
-                "display": "Exam"
+                "code": "exam"
               }
             ]
           },
@@ -627,15 +648,6 @@
             ]
           }
         ],
-        "code": {
-          "coding": [
-            {
-              "code": "722742002",
-              "system": "http://snomed.info/sct",
-              "display": "Breathing room air"
-            }
-          ]
-        },
         "status": "final",
         "subject": {
           "reference": "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
@@ -680,13 +692,23 @@
             {
               "system": "http://loinc.org",
               "code": "85354-9"
+            },
+            {
+              "system": "http://snomed.info/sct",
+              "code": "75367002"
             }
-          ]
+          ],
+          "text": "Blutdruck"
         },
         "component": [
           {
             "code": {
               "coding": [
+                {
+                  "code": "271649006",
+                  "system": "http://snomed.info/sct",
+                  "display": "Systolic blood pressure (observable entity)"
+                },
                 {
                   "system": "http://loinc.org",
                   "code": "8480-6"
@@ -703,6 +725,11 @@
           {
             "code": {
               "coding": [
+                {
+                  "code": "271650006",
+                  "system": "http://snomed.info/sct",
+                  "display": "Diastolic blood pressure (observable entity)"
+                },
                 {
                   "system": "http://loinc.org",
                   "code": "8462-4"
@@ -760,8 +787,14 @@
             {
               "system": "http://loinc.org",
               "code": "8867-4"
+            },
+            {
+              "code": "364075005",
+              "system": "http://snomed.info/sct",
+              "display": "Heart rate (observable entity)"
             }
-          ]
+          ],
+          "text": "Herzfrequenz"
         },
         "valueQuantity": {
           "system": "http://unitsofmeasure.org",
@@ -814,10 +847,16 @@
               "code": "8310-5"
             },
             {
+              "code": "276885007",
+              "system": "http://snomed.info/sct",
+              "display": "Core body temperature (observable entity)"
+            },
+            {
               "system": "http://loinc.org",
               "code": "8329-5"
             }
-          ]
+          ],
+          "text": "Körperkerntemperatur"
         },
         "valueQuantity": {
           "system": "http://unitsofmeasure.org",
@@ -845,13 +884,21 @@
             "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-blutzucker"
           ]
         },
+        "code": {
+          "coding": [
+            {
+              "code": "434912009",
+              "system": "http://snomed.info/sct",
+              "display": "Blood glucose concentration"
+            }
+          ]
+        },
         "category": [
           {
             "coding": [
               {
-                "code": "laboratory",
                 "system": "http://terminology.hl7.org/CodeSystem/observation-category",
-                "display": "Laboratory"
+                "code": "laboratory"
               }
             ]
           },
@@ -864,15 +911,6 @@
             ]
           }
         ],
-        "code": {
-          "coding": [
-            {
-              "code": "434912009",
-              "system": "http://snomed.info/sct",
-              "display": "Blood glucose concentration"
-            }
-          ]
-        },
         "valueQuantity": {
           "system": "http://unitsofmeasure.org",
           "value": 148,
@@ -899,13 +937,21 @@
             "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-qsofa"
           ]
         },
+        "code": {
+          "coding": [
+            {
+              "code": "96791-9",
+              "system": "http://loinc.org",
+              "display": "Quick SOFA score"
+            }
+          ]
+        },
         "category": [
           {
             "coding": [
               {
-                "code": "survey",
                 "system": "http://terminology.hl7.org/CodeSystem/observation-category",
-                "display": "Survey"
+                "code": "survey"
               }
             ]
           },
@@ -918,15 +964,6 @@
             ]
           }
         ],
-        "code": {
-          "coding": [
-            {
-              "code": "96791-9",
-              "system": "http://loinc.org",
-              "display": "Quick SOFA score"
-            }
-          ]
-        },
         "status": "final",
         "subject": {
           "reference": "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
@@ -983,13 +1020,22 @@
             "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage"
           ]
         },
+        "code": {
+          "coding": [
+            {
+              "code": "6942003",
+              "system": "http://snomed.info/sct",
+              "display": "Level of consciousness"
+            }
+          ],
+          "text": "Bewusstseinslage"
+        },
         "category": [
           {
             "coding": [
               {
-                "code": "exam",
                 "system": "http://terminology.hl7.org/CodeSystem/observation-category",
-                "display": "Exam"
+                "code": "exam"
               }
             ]
           },
@@ -1002,15 +1048,6 @@
             ]
           }
         ],
-        "code": {
-          "coding": [
-            {
-              "code": "6942003",
-              "system": "http://snomed.info/sct",
-              "display": "Level of consciousness"
-            }
-          ]
-        },
         "status": "final",
         "subject": {
           "reference": "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
@@ -1049,8 +1086,8 @@
           {
             "coding": [
               {
-                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
-                "code": "survey"
+                "code": "survey",
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category"
               }
             ]
           },
@@ -1063,27 +1100,27 @@
             ]
           }
         ],
-        "valueQuantity": {
-          "system": "http://unitsofmeasure.org",
-          "code": "1",
-          "value": 12,
-          "unit": "Punkte"
-        },
         "code": {
           "coding": [
             {
-              "system": "http://loinc.org",
-              "code": "9269-2"
+              "code": "9269-2",
+              "system": "http://loinc.org"
+            },
+            {
+              "code": "248241002",
+              "system": "http://snomed.info/sct",
+              "display": "Glasgow coma score (observable entity)"
             }
-          ]
+          ],
+          "text": "Glasgow Coma Scale (GCS)"
         },
         "component": [
           {
             "code": {
               "coding": [
                 {
-                  "system": "http://loinc.org",
-                  "code": "9267-6"
+                  "code": "9267-6",
+                  "system": "http://loinc.org"
                 }
               ]
             },
@@ -1101,8 +1138,8 @@
             "code": {
               "coding": [
                 {
-                  "system": "http://loinc.org",
-                  "code": "9270-0"
+                  "code": "9270-0",
+                  "system": "http://loinc.org"
                 }
               ]
             },
@@ -1120,8 +1157,8 @@
             "code": {
               "coding": [
                 {
-                  "system": "http://loinc.org",
-                  "code": "9268-4"
+                  "code": "9268-4",
+                  "system": "http://loinc.org"
                 }
               ]
             },
@@ -1143,7 +1180,13 @@
         "encounter": {
           "reference": "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
         },
-        "effectiveDateTime": "2024-01-16T19:16:00+01:00"
+        "effectiveDateTime": "2024-01-16T19:16:00+01:00",
+        "valueQuantity": {
+          "value": 12,
+          "code": "1",
+          "system": "http://unitsofmeasure.org",
+          "unit": "Punkte"
+        }
       }
     },
     {
@@ -1179,8 +1222,14 @@
             {
               "system": "http://loinc.org",
               "code": "9279-1"
+            },
+            {
+              "code": "86290005",
+              "system": "http://snomed.info/sct",
+              "display": "Respiratory rate (observable entity)"
             }
-          ]
+          ],
+          "text": "Atemfrequenz"
         },
         "valueQuantity": {
           "system": "http://unitsofmeasure.org",
@@ -1231,8 +1280,14 @@
             {
               "system": "http://loinc.org",
               "code": "2708-6"
+            },
+            {
+              "code": "442476006",
+              "system": "http://snomed.info/sct",
+              "display": "Arterial oxygen saturation (observable entity)"
             }
-          ]
+          ],
+          "text": "Pulsoximetrische Sauerstoffsättigung"
         },
         "valueQuantity": {
           "system": "http://unitsofmeasure.org",
@@ -1260,13 +1315,21 @@
             "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-spo2-raumluft"
           ]
         },
+        "code": {
+          "coding": [
+            {
+              "code": "722742002",
+              "system": "http://snomed.info/sct",
+              "display": "Breathing room air"
+            }
+          ]
+        },
         "category": [
           {
             "coding": [
               {
-                "code": "exam",
                 "system": "http://terminology.hl7.org/CodeSystem/observation-category",
-                "display": "Exam"
+                "code": "exam"
               }
             ]
           },
@@ -1279,15 +1342,6 @@
             ]
           }
         ],
-        "code": {
-          "coding": [
-            {
-              "code": "722742002",
-              "system": "http://snomed.info/sct",
-              "display": "Breathing room air"
-            }
-          ]
-        },
         "status": "final",
         "subject": {
           "reference": "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
@@ -1332,13 +1386,23 @@
             {
               "system": "http://loinc.org",
               "code": "85354-9"
+            },
+            {
+              "system": "http://snomed.info/sct",
+              "code": "75367002"
             }
-          ]
+          ],
+          "text": "Blutdruck"
         },
         "component": [
           {
             "code": {
               "coding": [
+                {
+                  "code": "271649006",
+                  "system": "http://snomed.info/sct",
+                  "display": "Systolic blood pressure (observable entity)"
+                },
                 {
                   "system": "http://loinc.org",
                   "code": "8480-6"
@@ -1355,6 +1419,11 @@
           {
             "code": {
               "coding": [
+                {
+                  "code": "271650006",
+                  "system": "http://snomed.info/sct",
+                  "display": "Diastolic blood pressure (observable entity)"
+                },
                 {
                   "system": "http://loinc.org",
                   "code": "8462-4"
@@ -1412,8 +1481,14 @@
             {
               "system": "http://loinc.org",
               "code": "8867-4"
+            },
+            {
+              "code": "364075005",
+              "system": "http://snomed.info/sct",
+              "display": "Heart rate (observable entity)"
             }
-          ]
+          ],
+          "text": "Herzfrequenz"
         },
         "valueQuantity": {
           "system": "http://unitsofmeasure.org",
@@ -1483,7 +1558,8 @@
             {
               "system": "http://fhir.de/CodeSystem/bfarm/atc",
               "code": "B05BB01",
-              "display": "Elektrolyte"
+              "display": "Elektrolyte",
+              "version": "2026"
             },
             {
               "system": "http://snomed.info/sct",

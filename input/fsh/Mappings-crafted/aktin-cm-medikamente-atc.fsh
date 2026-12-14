@@ -19,6 +19,7 @@ Description: "Ordnet die Codes der Wertelisten „Medikamente“ und „Infusion
 * group[0]
   * source = "http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente"
   * target = "http://fhir.de/CodeSystem/bfarm/atc"
+  * targetVersion = "2026"
   * element[0]
     * code = #1001iv
     * display = "Fentanyl i.v."
@@ -1342,145 +1343,90 @@ Description: "Ordnet die Codes der Wertelisten „Medikamente“ und „Infusion
     * code = #1497xx
     * display = "vorbehandelt mit Sedativa/Antiepileptika (sämtliche Applikationsformen)"
     * target[0]
-      * code = #N05C
-      * display = "HYPNOTICS AND SEDATIVES"
+      * code = #N
+      * display = "NERVOUS SYSTEM"
       * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-    * target[+]
-      * code = #N03
-      * display = "ANTIEPILEPTICS"
-      * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+      * comment = "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
   * element[+]
     * code = #1498iv
     * display = "sonstiges Sedativum/Antiepileptikum i.v."
     * target[0]
-      * code = #N05C
-      * display = "HYPNOTICS AND SEDATIVES"
+      * code = #N
+      * display = "NERVOUS SYSTEM"
       * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-    * target[+]
-      * code = #N03
-      * display = "ANTIEPILEPTICS"
-      * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+      * comment = "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
   * element[+]
     * code = #1498io
     * display = "sonstiges Sedativum/Antiepileptikum i.o."
     * target[0]
-      * code = #N05C
-      * display = "HYPNOTICS AND SEDATIVES"
+      * code = #N
+      * display = "NERVOUS SYSTEM"
       * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-    * target[+]
-      * code = #N03
-      * display = "ANTIEPILEPTICS"
-      * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+      * comment = "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
   * element[+]
     * code = #1498im
     * display = "sonstiges Sedativum/Antiepileptikum i.m."
     * target[0]
-      * code = #N05C
-      * display = "HYPNOTICS AND SEDATIVES"
+      * code = #N
+      * display = "NERVOUS SYSTEM"
       * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-    * target[+]
-      * code = #N03
-      * display = "ANTIEPILEPTICS"
-      * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+      * comment = "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
   * element[+]
     * code = #1498sc
     * display = "sonstiges Sedativum/Antiepileptikum s.c."
     * target[0]
-      * code = #N05C
-      * display = "HYPNOTICS AND SEDATIVES"
+      * code = #N
+      * display = "NERVOUS SYSTEM"
       * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-    * target[+]
-      * code = #N03
-      * display = "ANTIEPILEPTICS"
-      * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+      * comment = "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
   * element[+]
     * code = #1498nl
     * display = "sonstiges Sedativum/Antiepileptikum nasal"
     * target[0]
-      * code = #N05C
-      * display = "HYPNOTICS AND SEDATIVES"
+      * code = #N
+      * display = "NERVOUS SYSTEM"
       * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-    * target[+]
-      * code = #N03
-      * display = "ANTIEPILEPTICS"
-      * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+      * comment = "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
   * element[+]
     * code = #1498ih
     * display = "sonstiges Sedativum/Antiepileptikum inhalativ"
     * target[0]
-      * code = #N05C
-      * display = "HYPNOTICS AND SEDATIVES"
+      * code = #N
+      * display = "NERVOUS SYSTEM"
       * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-    * target[+]
-      * code = #N03
-      * display = "ANTIEPILEPTICS"
-      * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+      * comment = "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
   * element[+]
     * code = #1498po
     * display = "sonstiges Sedativum/Antiepileptikum oral"
     * target[0]
-      * code = #N05C
-      * display = "HYPNOTICS AND SEDATIVES"
+      * code = #N
+      * display = "NERVOUS SYSTEM"
       * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-    * target[+]
-      * code = #N03
-      * display = "ANTIEPILEPTICS"
-      * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+      * comment = "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
   * element[+]
     * code = #1498sl
     * display = "sonstiges Sedativum/Antiepileptikum sublingual/bukkal"
     * target[0]
-      * code = #N05C
-      * display = "HYPNOTICS AND SEDATIVES"
+      * code = #N
+      * display = "NERVOUS SYSTEM"
       * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-    * target[+]
-      * code = #N03
-      * display = "ANTIEPILEPTICS"
-      * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+      * comment = "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
   * element[+]
     * code = #1498rl
     * display = "sonstiges Sedativum/Antiepileptikum rektal"
     * target[0]
-      * code = #N05C
-      * display = "HYPNOTICS AND SEDATIVES"
+      * code = #N
+      * display = "NERVOUS SYSTEM"
       * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-    * target[+]
-      * code = #N03
-      * display = "ANTIEPILEPTICS"
-      * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+      * comment = "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
   * element[+]
     * code = #1498td
     * display = "sonstiges Sedativum/Antiepileptikum transdermal"
     * target[0]
-      * code = #N05C
-      * display = "HYPNOTICS AND SEDATIVES"
+      * code = #N
+      * display = "NERVOUS SYSTEM"
       * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-    * target[+]
-      * code = #N03
-      * display = "ANTIEPILEPTICS"
-      * equivalence = #wider
-      * comment = "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+      * comment = "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
   * element[+]
     * code = #1501iv
     * display = "Urapidil i.v."
@@ -1542,145 +1488,90 @@ Description: "Ordnet die Codes der Wertelisten „Medikamente“ und „Infusion
     * code = #1597xx
     * display = "vorbehandelt mit Antihypertensiva/Vasodilatantien (sämtliche Applikationsformen)"
     * target[0]
-      * code = #C02
-      * display = "ANTIHYPERTENSIVES"
+      * code = #C
+      * display = "CARDIOVASCULAR SYSTEM"
       * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-    * target[+]
-      * code = #C01D
-      * display = "VASODILATORS USED IN CARDIAC DISEASES"
-      * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+      * comment = "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
   * element[+]
     * code = #1598iv
     * display = "sonstiges Antihypertensivum/Vasodilatans i.v."
     * target[0]
-      * code = #C02
-      * display = "ANTIHYPERTENSIVES"
+      * code = #C
+      * display = "CARDIOVASCULAR SYSTEM"
       * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-    * target[+]
-      * code = #C01D
-      * display = "VASODILATORS USED IN CARDIAC DISEASES"
-      * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+      * comment = "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
   * element[+]
     * code = #1598io
     * display = "sonstiges Antihypertensivum/Vasodilatans i.o."
     * target[0]
-      * code = #C02
-      * display = "ANTIHYPERTENSIVES"
+      * code = #C
+      * display = "CARDIOVASCULAR SYSTEM"
       * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-    * target[+]
-      * code = #C01D
-      * display = "VASODILATORS USED IN CARDIAC DISEASES"
-      * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+      * comment = "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
   * element[+]
     * code = #1598im
     * display = "sonstiges Antihypertensivum/Vasodilatans i.m."
     * target[0]
-      * code = #C02
-      * display = "ANTIHYPERTENSIVES"
+      * code = #C
+      * display = "CARDIOVASCULAR SYSTEM"
       * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-    * target[+]
-      * code = #C01D
-      * display = "VASODILATORS USED IN CARDIAC DISEASES"
-      * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+      * comment = "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
   * element[+]
     * code = #1598sc
     * display = "sonstiges Antihypertensivum/Vasodilatans s.c."
     * target[0]
-      * code = #C02
-      * display = "ANTIHYPERTENSIVES"
+      * code = #C
+      * display = "CARDIOVASCULAR SYSTEM"
       * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-    * target[+]
-      * code = #C01D
-      * display = "VASODILATORS USED IN CARDIAC DISEASES"
-      * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+      * comment = "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
   * element[+]
     * code = #1598nl
     * display = "sonstiges Antihypertensivum/Vasodilatans nasal"
     * target[0]
-      * code = #C02
-      * display = "ANTIHYPERTENSIVES"
+      * code = #C
+      * display = "CARDIOVASCULAR SYSTEM"
       * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-    * target[+]
-      * code = #C01D
-      * display = "VASODILATORS USED IN CARDIAC DISEASES"
-      * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+      * comment = "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
   * element[+]
     * code = #1598ih
     * display = "sonstiges Antihypertensivum/Vasodilatans inhalativ"
     * target[0]
-      * code = #C02
-      * display = "ANTIHYPERTENSIVES"
+      * code = #C
+      * display = "CARDIOVASCULAR SYSTEM"
       * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-    * target[+]
-      * code = #C01D
-      * display = "VASODILATORS USED IN CARDIAC DISEASES"
-      * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+      * comment = "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
   * element[+]
     * code = #1598po
     * display = "sonstiges Antihypertensivum/Vasodilatans oral"
     * target[0]
-      * code = #C02
-      * display = "ANTIHYPERTENSIVES"
+      * code = #C
+      * display = "CARDIOVASCULAR SYSTEM"
       * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-    * target[+]
-      * code = #C01D
-      * display = "VASODILATORS USED IN CARDIAC DISEASES"
-      * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+      * comment = "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
   * element[+]
     * code = #1598sl
     * display = "sonstiges Antihypertensivum/Vasodilatans sublingual/bukkal"
     * target[0]
-      * code = #C02
-      * display = "ANTIHYPERTENSIVES"
+      * code = #C
+      * display = "CARDIOVASCULAR SYSTEM"
       * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-    * target[+]
-      * code = #C01D
-      * display = "VASODILATORS USED IN CARDIAC DISEASES"
-      * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+      * comment = "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
   * element[+]
     * code = #1598rl
     * display = "sonstiges Antihypertensivum/Vasodilatans rektal"
     * target[0]
-      * code = #C02
-      * display = "ANTIHYPERTENSIVES"
+      * code = #C
+      * display = "CARDIOVASCULAR SYSTEM"
       * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-    * target[+]
-      * code = #C01D
-      * display = "VASODILATORS USED IN CARDIAC DISEASES"
-      * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+      * comment = "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
   * element[+]
     * code = #1598td
     * display = "sonstiges Antihypertensivum/Vasodilatans transdermal"
     * target[0]
-      * code = #C02
-      * display = "ANTIHYPERTENSIVES"
+      * code = #C
+      * display = "CARDIOVASCULAR SYSTEM"
       * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-    * target[+]
-      * code = #C01D
-      * display = "VASODILATORS USED IN CARDIAC DISEASES"
-      * equivalence = #wider
-      * comment = "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+      * comment = "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
   * element[+]
     * code = #1601iv
     * display = "Salbutamol i.v."
@@ -2161,54 +2052,34 @@ Description: "Ordnet die Codes der Wertelisten „Medikamente“ und „Infusion
     * code = #1902iv
     * display = "Methyl-/Prednisolon i.v."
     * target[0]
-      * code = #H02AB04
-      * display = "methylprednisolone"
+      * code = #H02AB
+      * display = "Glucocorticoids"
       * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
-    * target[+]
-      * code = #H02AB06
-      * display = "prednisolone"
-      * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
+      * comment = "Die Spezifikation fasst Methylprednisolon (H02AB04) und Prednisolon (H02AB06) in einem Code zusammen. Ziel ist die gemeinsame Gruppe H02AB."
   * element[+]
     * code = #1902io
     * display = "Methyl-/Prednisolon i.o."
     * target[0]
-      * code = #H02AB04
-      * display = "methylprednisolone"
+      * code = #H02AB
+      * display = "Glucocorticoids"
       * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
-    * target[+]
-      * code = #H02AB06
-      * display = "prednisolone"
-      * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
+      * comment = "Die Spezifikation fasst Methylprednisolon (H02AB04) und Prednisolon (H02AB06) in einem Code zusammen. Ziel ist die gemeinsame Gruppe H02AB."
   * element[+]
     * code = #1902ih
     * display = "Methyl-/Prednisolon inhalativ"
     * target[0]
-      * code = #H02AB04
-      * display = "methylprednisolone"
+      * code = #H02AB
+      * display = "Glucocorticoids"
       * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
-    * target[+]
-      * code = #H02AB06
-      * display = "prednisolone"
-      * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
+      * comment = "Die Spezifikation fasst Methylprednisolon (H02AB04) und Prednisolon (H02AB06) in einem Code zusammen. Ziel ist die gemeinsame Gruppe H02AB."
   * element[+]
     * code = #1902rl
     * display = "Methyl-/Prednisolon rektal"
     * target[0]
-      * code = #H02AB04
-      * display = "methylprednisolone"
+      * code = #H02AB
+      * display = "Glucocorticoids"
       * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
-    * target[+]
-      * code = #H02AB06
-      * display = "prednisolone"
-      * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
+      * comment = "Die Spezifikation fasst Methylprednisolon (H02AB04) und Prednisolon (H02AB06) in einem Code zusammen. Ziel ist die gemeinsame Gruppe H02AB."
   * element[+]
     * code = #1997xx
     * display = "vorbehandelt mit Kortikosteroiden (sämtliche Applikationsformen)"
@@ -3356,9 +3227,16 @@ Description: "Ordnet die Codes der Wertelisten „Medikamente“ und „Infusion
       * display = "ALL OTHER THERAPEUTIC PRODUCTS"
       * equivalence = #wider
       * comment = "ATC V03 als Sammelgruppe für sonstige therapeutische Produkte."
+  * element[+]
+    * code = #999999
+    * display = "kein Medikament"
+    * target[0]
+      * equivalence = #unmatched
+      * comment = "Negativaussage, kein Medikament und daher kein Ziel. Das Modul Medikation erzeugt dafür keine Ressource."
 * group[1]
   * source = "http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen"
   * target = "http://fhir.de/CodeSystem/bfarm/atc"
+  * targetVersion = "2026"
   * element[0]
     * code = #999999
     * display = "keine Infusion"

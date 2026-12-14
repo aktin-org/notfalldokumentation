@@ -8,12 +8,11 @@ InstanceOf: AKTIN_PR_prae_episodenzusammenfassung
 Usage: #inline
 * identifier.system = "urn:ietf:rfc:3986"
 * identifier.value = "urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407"
-* status = #final
+* status = #preliminary
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
 * date = "2024-01-16T19:18:00+01:00"
 * author.reference = "urn:uuid:bec29895-8bed-57b9-af9a-cf0f839ac877"
-* author.display = "Rettungswache 3 Beispielstadt"
 * title = "Präklinische Episodenzusammenfassung"
 * section[sectionVitalparameter].text.status = #generated
 * section[sectionVitalparameter].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Erstbefund 18:49 Uhr: Atemfrequenz 24/min, SpO2 89 % bei Raumluft, Blutdruck 90/55 mmHg, Herzfrequenz 112/min, Temperatur 38,9 °C, Blutzucker 148 mg/dl, GCS 12, qSOFA 3. Abschlussbefund 19:16 Uhr: Atemfrequenz 22/min, SpO2 93 % unter Sauerstoff, Blutdruck 95/58 mmHg, Herzfrequenz 106/min, GCS 12. Alter 80 Jahre.</div>"
@@ -56,7 +55,6 @@ Usage: #inline
 Instance: PSB2Einsatz
 InstanceOf: AKTIN_PR_prae_einsatz
 Usage: #inline
-* identifier.system = "https://leitstelle.example/sid/einsatznummer"
 * identifier.value = "2024-0116-R-0457"
 * status = #finished
 * class = $v3-act-code#FLD "field"
@@ -70,15 +68,12 @@ Instance: PSB2Standort
 InstanceOf: AKTIN_PR_prae_standort
 Usage: #inline
 * identifier[ProjektID].type = $aktin-cs-identifier-type#PROJEKT "Projekt-ID"
-* identifier[ProjektID].system = "https://rettungsdienst.example/sid/projekt-id"
 * identifier[ProjektID].value = "RW-0815-03"
-* name = "Rettungswache 3 Beispielstadt"
 
 Instance: PSB2Notfallepisode
 InstanceOf: AKTIN_PR_notfallepisode
 Usage: #inline
 * identifier[Einsatznummer].type = $aktin-cs-identifier-type#EINSATZ "Einsatznummer"
-* identifier[Einsatznummer].system = "https://leitstelle.example/sid/einsatznummer"
 * identifier[Einsatznummer].value = "2024-0116-R-0457"
 * status = #active
 * patient.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
@@ -87,6 +82,7 @@ Usage: #inline
 Instance: PSB2BewusstseinErst
 InstanceOf: AKTIN_PR_prae_bewusstseinslage
 Usage: #inline
+* code.text = "Bewusstseinslage"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -98,6 +94,8 @@ Usage: #inline
 Instance: PSB2GCSErst
 InstanceOf: AKTIN_PR_vitalsigns_glasgow_coma_scale
 Usage: #inline
+* code.coding[snomed] = $SCT#248241002 "Glasgow coma score (observable entity)"
+* code.text = "Glasgow Coma Scale (GCS)"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -112,6 +110,8 @@ Usage: #inline
 Instance: PSB2AtemfrequenzErst
 InstanceOf: AKTIN_PR_vitalsigns_atemfrequenz
 Usage: #inline
+* code.coding[snomed] = $SCT#86290005 "Respiratory rate (observable entity)"
+* code.text = "Atemfrequenz"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -123,6 +123,8 @@ Usage: #inline
 Instance: PSB2SpO2Erst
 InstanceOf: AKTIN_PR_vitalsigns_pulsoximetrische_sauerstoffsattigung
 Usage: #inline
+* code.coding[snomed] = $SCT#442476006 "Arterial oxygen saturation (observable entity)"
+* code.text = "Pulsoximetrische Sauerstoffsättigung"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -144,6 +146,10 @@ Usage: #inline
 Instance: PSB2BlutdruckErst
 InstanceOf: AKTIN_PR_vitalsigns_blutdruck
 Usage: #inline
+* code.coding[snomed] = $SCT#75367002
+* code.text = "Blutdruck"
+* component[SystolicBP].code.coding[SCT] = $SCT#271649006 "Systolic blood pressure (observable entity)"
+* component[DiastolicBP].code.coding[SCT] = $SCT#271650006 "Diastolic blood pressure (observable entity)"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -156,6 +162,8 @@ Usage: #inline
 Instance: PSB2HerzfrequenzErst
 InstanceOf: AKTIN_PR_vitalsigns_herzfrequenz
 Usage: #inline
+* code.coding[snomed] = $SCT#364075005 "Heart rate (observable entity)"
+* code.text = "Herzfrequenz"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -167,6 +175,8 @@ Usage: #inline
 Instance: PSB2Temperatur
 InstanceOf: AKTIN_PR_vitalsigns_korperkerntemperatur
 Usage: #inline
+* code.coding[snomed] = $SCT#276885007 "Core body temperature (observable entity)"
+* code.text = "Körperkerntemperatur"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -207,6 +217,7 @@ Usage: #inline
 Instance: PSB2BewusstseinAbschluss
 InstanceOf: AKTIN_PR_prae_bewusstseinslage
 Usage: #inline
+* code.text = "Bewusstseinslage"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -218,6 +229,8 @@ Usage: #inline
 Instance: PSB2GCSAbschluss
 InstanceOf: AKTIN_PR_vitalsigns_glasgow_coma_scale
 Usage: #inline
+* code.coding[snomed] = $SCT#248241002 "Glasgow coma score (observable entity)"
+* code.text = "Glasgow Coma Scale (GCS)"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -232,6 +245,8 @@ Usage: #inline
 Instance: PSB2AtemfrequenzAbschluss
 InstanceOf: AKTIN_PR_vitalsigns_atemfrequenz
 Usage: #inline
+* code.coding[snomed] = $SCT#86290005 "Respiratory rate (observable entity)"
+* code.text = "Atemfrequenz"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -243,6 +258,8 @@ Usage: #inline
 Instance: PSB2SpO2Abschluss
 InstanceOf: AKTIN_PR_vitalsigns_pulsoximetrische_sauerstoffsattigung
 Usage: #inline
+* code.coding[snomed] = $SCT#442476006 "Arterial oxygen saturation (observable entity)"
+* code.text = "Pulsoximetrische Sauerstoffsättigung"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -264,6 +281,10 @@ Usage: #inline
 Instance: PSB2BlutdruckAbschluss
 InstanceOf: AKTIN_PR_vitalsigns_blutdruck
 Usage: #inline
+* code.coding[snomed] = $SCT#75367002
+* code.text = "Blutdruck"
+* component[SystolicBP].code.coding[SCT] = $SCT#271649006 "Systolic blood pressure (observable entity)"
+* component[DiastolicBP].code.coding[SCT] = $SCT#271650006 "Diastolic blood pressure (observable entity)"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -276,6 +297,8 @@ Usage: #inline
 Instance: PSB2HerzfrequenzAbschluss
 InstanceOf: AKTIN_PR_vitalsigns_herzfrequenz
 Usage: #inline
+* code.coding[snomed] = $SCT#364075005 "Heart rate (observable entity)"
+* code.text = "Herzfrequenz"
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -300,6 +323,7 @@ Usage: #inline
 * medicationCodeableConcept.coding[MIND-Infusion] = http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen#3002iv "Vollelektrolytlösung i.v."
 * medicationCodeableConcept.coding[SCT] = $SCT#312061002 "Electrolyte-containing product"
 * medicationCodeableConcept.coding[ATC-DE] = $ATC_DE#B05BB01 "Elektrolyte"
+* medicationCodeableConcept.coding[ATC-DE].version = "2026"
 * medicationCodeableConcept.text = "Vollelektrolytlösung i.v."
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * context.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -384,117 +408,137 @@ Description: "Auszug einer QuestionnaireResponse zum Questionnaire Erfassung Not
 * item[0].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5007"
 * item[0].item[1].text = "Einsatznummer"
 * item[0].item[1].answer.valueString = "2024-0116-R-0457"
-* item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5051"
-* item[1].text = "Patientendaten"
-* item[1].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5052"
-* item[1].item[0].text = "Alter"
-* item[1].item[0].answer.valueQuantity = 80 'a' "Jahre"
-* item[1].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5053"
-* item[1].item[1].text = "Alter gesichert oder geschätzt"
-* item[1].item[1].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-gesichert-geschaetzt#01 "gesichert"
-* item[1].item[2].linkId = "2.16.840.1.113883.2.6.60.9.2.5054"
-* item[1].item[2].text = "Geschlecht"
-* item[1].item[2].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-geschlecht-des-patienten#02 "weiblich"
-* item[2].linkId = "2.16.840.1.113883.2.6.60.9.2.5074"
-* item[2].text = "Erste Messwerte und Befunde"
-* item[2].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5075"
-* item[2].item[0].text = "Bewusstseinslage"
-* item[2].item[0].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage#03 "reagiert auf Ansprache"
-* item[2].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5076"
-* item[2].item[1].text = "GCS"
-* item[2].item[1].answer.valueInteger = 12
-* item[2].item[2].linkId = "2.16.840.1.113883.2.6.60.9.2.5078"
-* item[2].item[2].text = "Blutdruck systolisch"
-* item[2].item[2].answer.valueQuantity = 90 'mm[Hg]' "mmHg"
-* item[2].item[3].linkId = "2.16.840.1.113883.2.6.60.9.2.5111"
-* item[2].item[3].text = "Blutdruck diastolisch"
-* item[2].item[3].answer.valueQuantity = 55 'mm[Hg]' "mmHg"
-* item[2].item[4].linkId = "2.16.840.1.113883.2.6.60.9.2.5080"
-* item[2].item[4].text = "Herzfrequenz"
-* item[2].item[4].answer.valueQuantity = 112 '/min' "/min"
-* item[2].item[5].linkId = "2.16.840.1.113883.2.6.60.9.2.5081"
-* item[2].item[5].text = "Atemfrequenz"
-* item[2].item[5].answer.valueQuantity = 24 '/min' "/min"
-* item[2].item[6].linkId = "2.16.840.1.113883.2.6.60.9.2.5082"
-* item[2].item[6].text = "Sauerstoffsättigung (SpO₂)"
-* item[2].item[6].answer.valueQuantity = 89 '%' "%"
-* item[2].item[7].linkId = "2.16.840.1.113883.2.6.60.9.2.5112"
-* item[2].item[7].text = "SpO₂ bei Raumluft gemessen"
-* item[2].item[7].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-ja-nein#01 "Ja"
-* item[2].item[8].linkId = "2.16.840.1.113883.2.6.60.9.2.5086"
-* item[2].item[8].text = "Blutzucker"
-* item[2].item[8].answer.valueQuantity = 148 'mg/dL' "mg/dl"
-* item[2].item[9].linkId = "2.16.840.1.113883.2.6.60.9.2.5087"
-* item[2].item[9].text = "Einheit Blutzucker"
-* item[2].item[9].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-mg-dl-mmol-l#01 "mg/dl"
-* item[2].item[10].linkId = "2.16.840.1.113883.2.6.60.9.2.5088"
-* item[2].item[10].text = "Körpertemperatur"
-* item[2].item[10].answer.valueQuantity = 38.9 'Cel' "°C"
-* item[2].item[11].linkId = "2.16.840.1.113883.2.6.60.9.2.5095"
-* item[2].item[11].text = "Zeitpunkt Erstbefund"
-* item[2].item[11].answer.valueDateTime = "2024-01-16T18:49:00+01:00"
-* item[2].item[12].linkId = "2.16.840.1.113883.2.6.60.9.2.5096"
-* item[2].item[12].text = "GCS Augenöffnen"
-* item[2].item[12].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-augen-oeffnen#02 "auf Geräusch"
-* item[2].item[13].linkId = "2.16.840.1.113883.2.6.60.9.2.5097"
-* item[2].item[13].text = "GCS verbale Reaktion"
-* item[2].item[13].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-verbale-reaktion#03 "Koversationsfähig verwirrt"
-* item[2].item[14].linkId = "2.16.840.1.113883.2.6.60.9.2.5098"
-* item[2].item[14].text = "GCS Motorik Arm rechts"
-* item[2].item[14].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
-* item[2].item[15].linkId = "2.16.840.1.113883.2.6.60.9.2.5099"
-* item[2].item[15].text = "GCS Motorik Arm links"
-* item[2].item[15].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
-* item[2].item[16].linkId = "2.16.840.1.113883.2.6.60.9.2.5100"
-* item[2].item[16].text = "GCS Motorik Bein rechts"
-* item[2].item[16].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
-* item[2].item[17].linkId = "2.16.840.1.113883.2.6.60.9.2.5101"
-* item[2].item[17].text = "GCS Motorik Bein links"
-* item[2].item[17].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
-* item[2].item[18].linkId = "2.16.840.1.113883.2.6.60.9.2.5114"
-* item[2].item[18].text = "qSOFA-Score"
-* item[2].item[18].answer.valueInteger = 3
-* item[3].linkId = "2.16.840.1.113883.2.6.60.9.2.5130"
-* item[3].text = "Diagnosen"
-* item[3].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5131"
-* item[3].item[0].text = "Verdachtsdiagnosen"
-* item[3].item[0].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen#1808 "Sepsis/sept. Schock"
-* item[4].linkId = "2.16.840.1.113883.2.6.60.9.2.5199"
-* item[4].text = "Medikamentöse Therapie"
-* item[4].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5282"
-* item[4].item[0].text = "Einzelne Infusionsgabe"
-* item[4].item[0].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5201"
-* item[4].item[0].item[0].text = "Infusionen"
-* item[4].item[0].item[0].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen#3002iv "Vollelektrolytlösung i.v."
-* item[4].item[0].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5203"
-* item[4].item[0].item[1].text = "Infusionsmenge"
-* item[4].item[0].item[1].answer.valueString = "500 ml"
-* item[5].linkId = "2.16.840.1.113883.2.6.60.9.2.5206"
-* item[5].text = "Abschlussbefunde bei Transport"
-* item[5].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5207"
-* item[5].item[0].text = "Bewusstseinslage"
-* item[5].item[0].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage#03 "reagiert auf Ansprache"
-* item[5].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5208"
-* item[5].item[1].text = "GCS"
-* item[5].item[1].answer.valueInteger = 12
-* item[5].item[2].linkId = "2.16.840.1.113883.2.6.60.9.2.5210"
-* item[5].item[2].text = "Blutdruck systolisch"
-* item[5].item[2].answer.valueQuantity = 95 'mm[Hg]' "mmHg"
-* item[5].item[3].linkId = "2.16.840.1.113883.2.6.60.9.2.5234"
-* item[5].item[3].text = "Blutdruck diastolisch"
-* item[5].item[3].answer.valueQuantity = 58 'mm[Hg]' "mmHg"
-* item[5].item[4].linkId = "2.16.840.1.113883.2.6.60.9.2.5212"
-* item[5].item[4].text = "Herzfrequenz"
-* item[5].item[4].answer.valueQuantity = 106 '/min' "/min"
-* item[5].item[5].linkId = "2.16.840.1.113883.2.6.60.9.2.5213"
-* item[5].item[5].text = "Atemfrequenz"
-* item[5].item[5].answer.valueQuantity = 22 '/min' "/min"
-* item[5].item[6].linkId = "2.16.840.1.113883.2.6.60.9.2.5214"
-* item[5].item[6].text = "Sauerstoffsättigung (SpO₂)"
-* item[5].item[6].answer.valueQuantity = 93 '%' "%"
-* item[5].item[7].linkId = "2.16.840.1.113883.2.6.60.9.2.5235"
-* item[5].item[7].text = "SpO₂ bei Raumluft gemessen"
-* item[5].item[7].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-ja-nein#02 "Nein"
-* item[5].item[8].linkId = "2.16.840.1.113883.2.6.60.9.2.5222"
-* item[5].item[8].text = "Zeitpunkt Abschlussbefund"
-* item[5].item[8].answer.valueDateTime = "2024-01-16T19:16:00+01:00"
+* item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5037"
+* item[1].text = "Zeiten Einsatzablauf"
+* item[1].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5038"
+* item[1].item[0].text = "Einsatzdatum"
+* item[1].item[0].answer.valueDate = "2024-01-16"
+* item[1].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5043"
+* item[1].item[1].text = "Alarmierung"
+* item[1].item[1].answer.valueDateTime = "2024-01-16T18:38:00+01:00"
+* item[1].item[2].linkId = "2.16.840.1.113883.2.6.60.9.2.5049"
+* item[1].item[2].text = "Patientenübergabe"
+* item[1].item[2].answer.valueDateTime = "2024-01-16T19:16:00+01:00"
+* item[2].linkId = "2.16.840.1.113883.2.6.60.9.2.5051"
+* item[2].text = "Patientendaten"
+* item[2].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5052"
+* item[2].item[0].text = "Alter"
+* item[2].item[0].answer.valueQuantity = 80 'a' "Jahre"
+* item[2].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5053"
+* item[2].item[1].text = "Alter gesichert oder geschätzt"
+* item[2].item[1].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-gesichert-geschaetzt#01 "gesichert"
+* item[2].item[2].linkId = "2.16.840.1.113883.2.6.60.9.2.5054"
+* item[2].item[2].text = "Geschlecht"
+* item[2].item[2].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-geschlecht-des-patienten#02 "weiblich"
+* item[2].item[3].linkId = "2.16.840.1.113883.2.6.60.9.2.5058"
+* item[2].item[3].text = "Geburtsdatum"
+* item[2].item[3].answer.valueDate = "1943-09-12"
+* item[2].item[4].linkId = "2.16.840.1.113883.2.6.60.9.2.5061"
+* item[2].item[4].text = "Wohnadresse Postleitzahl"
+* item[2].item[4].answer.valueString = "01999"
+* item[2].item[5].linkId = "2.16.840.1.113883.2.6.60.9.2.5065"
+* item[2].item[5].text = "Versichertennummer"
+* item[2].item[5].answer.valueString = "E123456789"
+* item[3].linkId = "2.16.840.1.113883.2.6.60.9.2.5074"
+* item[3].text = "Erste Messwerte und Befunde"
+* item[3].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5075"
+* item[3].item[0].text = "Bewusstseinslage"
+* item[3].item[0].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage#03 "reagiert auf Ansprache"
+* item[3].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5076"
+* item[3].item[1].text = "GCS"
+* item[3].item[1].answer.valueInteger = 12
+* item[3].item[2].linkId = "2.16.840.1.113883.2.6.60.9.2.5078"
+* item[3].item[2].text = "Blutdruck systolisch"
+* item[3].item[2].answer.valueQuantity = 90 'mm[Hg]' "mmHg"
+* item[3].item[16].linkId = "2.16.840.1.113883.2.6.60.9.2.5111"
+* item[3].item[16].text = "Blutdruck diastolisch"
+* item[3].item[16].answer.valueQuantity = 55 'mm[Hg]' "mmHg"
+* item[3].item[3].linkId = "2.16.840.1.113883.2.6.60.9.2.5080"
+* item[3].item[3].text = "Herzfrequenz"
+* item[3].item[3].answer.valueQuantity = 112 '/min' "/min"
+* item[3].item[4].linkId = "2.16.840.1.113883.2.6.60.9.2.5081"
+* item[3].item[4].text = "Atemfrequenz"
+* item[3].item[4].answer.valueQuantity = 24 '/min' "/min"
+* item[3].item[5].linkId = "2.16.840.1.113883.2.6.60.9.2.5082"
+* item[3].item[5].text = "Sauerstoffsättigung (SpO₂)"
+* item[3].item[5].answer.valueQuantity = 89 '%' "%"
+* item[3].item[17].linkId = "2.16.840.1.113883.2.6.60.9.2.5112"
+* item[3].item[17].text = "SpO₂ bei Raumluft gemessen"
+* item[3].item[17].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-ja-nein#01 "Ja"
+* item[3].item[6].linkId = "2.16.840.1.113883.2.6.60.9.2.5086"
+* item[3].item[6].text = "Blutzucker"
+* item[3].item[6].answer.valueQuantity = 148 'mg/dL' "mg/dl"
+* item[3].item[7].linkId = "2.16.840.1.113883.2.6.60.9.2.5087"
+* item[3].item[7].text = "Einheit Blutzucker"
+* item[3].item[7].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-mg-dl-mmol-l#01 "mg/dl"
+* item[3].item[8].linkId = "2.16.840.1.113883.2.6.60.9.2.5088"
+* item[3].item[8].text = "Körpertemperatur"
+* item[3].item[8].answer.valueQuantity = 38.9 'Cel' "°C"
+* item[3].item[9].linkId = "2.16.840.1.113883.2.6.60.9.2.5095"
+* item[3].item[9].text = "Zeitpunkt Erstbefund"
+* item[3].item[9].answer.valueDateTime = "2024-01-16T18:49:00+01:00"
+* item[3].item[10].linkId = "2.16.840.1.113883.2.6.60.9.2.5096"
+* item[3].item[10].text = "GCS Augenöffnen"
+* item[3].item[10].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-augen-oeffnen#02 "auf Geräusch"
+* item[3].item[11].linkId = "2.16.840.1.113883.2.6.60.9.2.5097"
+* item[3].item[11].text = "GCS verbale Reaktion"
+* item[3].item[11].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-verbale-reaktion#03 "Koversationsfähig verwirrt"
+* item[3].item[12].linkId = "2.16.840.1.113883.2.6.60.9.2.5098"
+* item[3].item[12].text = "GCS Motorik Arm rechts"
+* item[3].item[12].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
+* item[3].item[13].linkId = "2.16.840.1.113883.2.6.60.9.2.5099"
+* item[3].item[13].text = "GCS Motorik Arm links"
+* item[3].item[13].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
+* item[3].item[14].linkId = "2.16.840.1.113883.2.6.60.9.2.5100"
+* item[3].item[14].text = "GCS Motorik Bein rechts"
+* item[3].item[14].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
+* item[3].item[15].linkId = "2.16.840.1.113883.2.6.60.9.2.5101"
+* item[3].item[15].text = "GCS Motorik Bein links"
+* item[3].item[15].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
+* item[3].item[18].linkId = "2.16.840.1.113883.2.6.60.9.2.5114"
+* item[3].item[18].text = "qSOFA-Score"
+* item[3].item[18].answer.valueInteger = 3
+* item[4].linkId = "2.16.840.1.113883.2.6.60.9.2.5130"
+* item[4].text = "Diagnosen"
+* item[4].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5131"
+* item[4].item[0].text = "Verdachtsdiagnosen"
+* item[4].item[0].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen#1808 "Sepsis/sept. Schock"
+* item[5].linkId = "2.16.840.1.113883.2.6.60.9.2.5199"
+* item[5].text = "Medikamentöse Therapie"
+* item[5].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5282"
+* item[5].item[0].text = "Einzelne Infusionsgabe"
+* item[5].item[0].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5201"
+* item[5].item[0].item[0].text = "Infusionen"
+* item[5].item[0].item[0].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen#3002iv "Vollelektrolytlösung i.v."
+* item[5].item[0].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5203"
+* item[5].item[0].item[1].text = "Infusionsmenge"
+* item[5].item[0].item[1].answer.valueString = "500 ml"
+* item[6].linkId = "2.16.840.1.113883.2.6.60.9.2.5206"
+* item[6].text = "Abschlussbefunde bei Transport"
+* item[6].item[0].linkId = "2.16.840.1.113883.2.6.60.9.2.5207"
+* item[6].item[0].text = "Bewusstseinslage"
+* item[6].item[0].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage#03 "reagiert auf Ansprache"
+* item[6].item[1].linkId = "2.16.840.1.113883.2.6.60.9.2.5208"
+* item[6].item[1].text = "GCS"
+* item[6].item[1].answer.valueInteger = 12
+* item[6].item[2].linkId = "2.16.840.1.113883.2.6.60.9.2.5210"
+* item[6].item[2].text = "Blutdruck systolisch"
+* item[6].item[2].answer.valueQuantity = 95 'mm[Hg]' "mmHg"
+* item[6].item[7].linkId = "2.16.840.1.113883.2.6.60.9.2.5234"
+* item[6].item[7].text = "Blutdruck diastolisch"
+* item[6].item[7].answer.valueQuantity = 58 'mm[Hg]' "mmHg"
+* item[6].item[3].linkId = "2.16.840.1.113883.2.6.60.9.2.5212"
+* item[6].item[3].text = "Herzfrequenz"
+* item[6].item[3].answer.valueQuantity = 106 '/min' "/min"
+* item[6].item[4].linkId = "2.16.840.1.113883.2.6.60.9.2.5213"
+* item[6].item[4].text = "Atemfrequenz"
+* item[6].item[4].answer.valueQuantity = 22 '/min' "/min"
+* item[6].item[5].linkId = "2.16.840.1.113883.2.6.60.9.2.5214"
+* item[6].item[5].text = "Sauerstoffsättigung (SpO₂)"
+* item[6].item[5].answer.valueQuantity = 93 '%' "%"
+* item[6].item[8].linkId = "2.16.840.1.113883.2.6.60.9.2.5235"
+* item[6].item[8].text = "SpO₂ bei Raumluft gemessen"
+* item[6].item[8].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-ja-nein#02 "Nein"
+* item[6].item[6].linkId = "2.16.840.1.113883.2.6.60.9.2.5222"
+* item[6].item[6].text = "Zeitpunkt Abschlussbefund"
+* item[6].item[6].answer.valueDateTime = "2024-01-16T19:16:00+01:00"

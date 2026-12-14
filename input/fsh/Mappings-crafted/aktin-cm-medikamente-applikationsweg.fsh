@@ -3162,6 +3162,12 @@ Description: "Ordnet die Codes der Wertelisten „Medikamente“ und „Infusion
       * code = #45890007
       * display = "Transdermal route"
       * equivalence = #relatedto
+  * element[+]
+    * code = #999999
+    * display = "kein Medikament"
+    * target[0]
+      * equivalence = #unmatched
+      * comment = "Negativaussage, kein Medikament und daher kein Ziel. Das Modul Medikation erzeugt dafür keine Ressource."
 * group[1]
   * source = "http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen"
   * target = "http://snomed.info/sct"

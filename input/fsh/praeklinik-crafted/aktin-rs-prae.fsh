@@ -10,7 +10,12 @@ RuleSet: PraeBefund ( katcode, katdisplay )
 * category ^slicing.discriminator.path = "coding.system"
 * category ^slicing.rules = #open
 * category contains art 1..1 MS and befundzeitpunkt 1..1 MS
-* category[art] = $observation-category#{katcode} "{katdisplay}"
+* category[art] ^short = "Art der Beobachtung: {katdisplay}"
+* category[art].coding 1..1 MS
+* category[art].coding.system 1..1
+* category[art].coding.system = "http://terminology.hl7.org/CodeSystem/observation-category"
+* category[art].coding.code 1..1
+* category[art].coding.code = #{katcode}
 * category[befundzeitpunkt] from aktin-vs-prae-befundzeitpunkt (required)
 * category[befundzeitpunkt] ^short = "Erstbefund oder Abschlussbefund bei Übergabe"
 * category[befundzeitpunkt].coding 1..1 MS

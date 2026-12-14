@@ -16,7 +16,7 @@ Description: "Notfallepisode von der präklinischen Versorgung bis zur Notaufnah
 * identifier ^slicing.discriminator.path = "type"
 * identifier ^slicing.rules = #open
 * identifier contains Einsatznummer 1..1 MS
-* identifier[Einsatznummer] ^patternIdentifier.type.coding = $aktin-cs-identifier-type#EINSATZ "Einsatznummer"
+* identifier[Einsatznummer].type = $aktin-cs-identifier-type#EINSATZ "Einsatznummer"
 * identifier[Einsatznummer]
   * ^short = "Einsatznummer des Rettungsdienstes (Notfalleinsatzprotokoll, Datenelement 5007)"
   * ^definition = "Einsatznummer, unter der die Leitstelle oder der Rettungsdienst den Einsatz führt. Sie ordnet das Notfalleinsatzprotokoll dem Aufenthalt in der Notaufnahme zu."

@@ -1,0 +1,378 @@
+{
+  "resourceType": "Bundle",
+  "id": "a2485871-2287-4503-9ac4-0b88e1db2c1a",
+  "meta": {
+    "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung" ]
+  },
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:a2485871-2287-4503-9ac4-0b88e1db2c1a"
+  },
+  "type": "document",
+  "timestamp": "2024-01-16T19:18:00+01:00",
+  "entry": [ {
+    "fullUrl": "urn:uuid:03884034-8ca3-43e8-b1eb-22fe21e35112",
+    "resource": {
+      "resourceType": "Composition",
+      "id": "03884034-8ca3-43e8-b1eb-22fe21e35112",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-episodenzusammenfassung" ]
+      },
+      "status": "preliminary",
+      "type": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "67796-3",
+          "display": "EMS patient care report - version 3 Document NEMSIS"
+        } ]
+      },
+      "subject": {
+        "reference": "urn:uuid:34719fe0-7917-4424-89d0-b8fbeff62e39"
+      },
+      "encounter": {
+        "reference": "urn:uuid:b2737046-fac7-4a78-a102-63daca20c081"
+      },
+      "date": "2024-01-16T19:18:00+01:00",
+      "author": [ {
+        "reference": "urn:uuid:777c2d64-0fd1-4c84-899d-52aa5d1861bd"
+      } ],
+      "title": "Präklinische Episodenzusammenfassung",
+      "section": [ {
+        "title": "Befunde",
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "29545-1",
+            "display": "Physical findings note"
+          } ],
+          "text": "Befunde"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Befunde: siehe die strukturierten Einträge dieses Abschnitts.</div>"
+        },
+        "entry": [ {
+          "reference": "urn:uuid:2469a7c3-195b-4979-adfd-2542e332b5d0"
+        }, {
+          "reference": "urn:uuid:c9942f3f-a7bc-46fb-8cfd-02b105062053"
+        } ]
+      }, {
+        "title": "Medikation",
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "87232-5",
+            "display": "Medication administration.brief"
+          } ],
+          "text": "Medikation"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Medikation: siehe die strukturierten Einträge dieses Abschnitts.</div>"
+        },
+        "entry": [ {
+          "reference": "urn:uuid:de644e38-eb86-464c-9927-fb86a9d31ea1"
+        }, {
+          "reference": "urn:uuid:939010d1-ab79-4630-aa6d-e8eef1376ad3"
+        }, {
+          "reference": "urn:uuid:5fc70ffd-c550-47b7-a05d-fe2fc36164d3"
+        } ]
+      } ]
+    }
+  }, {
+    "fullUrl": "urn:uuid:34719fe0-7917-4424-89d0-b8fbeff62e39",
+    "resource": {
+      "resourceType": "Patient",
+      "id": "34719fe0-7917-4424-89d0-b8fbeff62e39",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-patient" ]
+      },
+      "gender": "female",
+      "birthDate": "1943-09-12"
+    }
+  }, {
+    "fullUrl": "urn:uuid:b2737046-fac7-4a78-a102-63daca20c081",
+    "resource": {
+      "resourceType": "Encounter",
+      "id": "b2737046-fac7-4a78-a102-63daca20c081",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-einsatz" ]
+      },
+      "identifier": [ {
+        "value": "2024-0116-R-0457"
+      } ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "FLD",
+        "display": "field"
+      },
+      "subject": {
+        "reference": "urn:uuid:34719fe0-7917-4424-89d0-b8fbeff62e39"
+      },
+      "episodeOfCare": [ {
+        "reference": "urn:uuid:2ba60bc8-dd00-43b6-94f5-44a5f4e13dc0"
+      } ],
+      "serviceProvider": {
+        "reference": "urn:uuid:777c2d64-0fd1-4c84-899d-52aa5d1861bd"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:777c2d64-0fd1-4c84-899d-52aa5d1861bd",
+    "resource": {
+      "resourceType": "Organization",
+      "id": "777c2d64-0fd1-4c84-899d-52aa5d1861bd",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-standort" ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type",
+            "code": "PROJEKT",
+            "display": "Projekt-ID"
+          } ]
+        },
+        "value": "RW-0815-03"
+      } ]
+    }
+  }, {
+    "fullUrl": "urn:uuid:2ba60bc8-dd00-43b6-94f5-44a5f4e13dc0",
+    "resource": {
+      "resourceType": "EpisodeOfCare",
+      "id": "2ba60bc8-dd00-43b6-94f5-44a5f4e13dc0",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-notfallepisode" ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type",
+            "code": "EINSATZ",
+            "display": "Einsatznummer"
+          } ]
+        },
+        "value": "2024-0116-R-0457"
+      } ],
+      "status": "active",
+      "patient": {
+        "reference": "urn:uuid:34719fe0-7917-4424-89d0-b8fbeff62e39"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:2469a7c3-195b-4979-adfd-2542e332b5d0",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "2469a7c3-195b-4979-adfd-2542e332b5d0",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "6942003",
+          "display": "Level of consciousness"
+        } ],
+        "text": "Bewusstseinslage"
+      },
+      "subject": {
+        "reference": "urn:uuid:34719fe0-7917-4424-89d0-b8fbeff62e39"
+      },
+      "encounter": {
+        "reference": "urn:uuid:b2737046-fac7-4a78-a102-63daca20c081"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueCodeableConcept": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "300202002",
+          "display": "Responds to voice"
+        }, {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage",
+          "code": "03",
+          "display": "reagiert auf Ansprache"
+        } ]
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:c9942f3f-a7bc-46fb-8cfd-02b105062053",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "c9942f3f-a7bc-46fb-8cfd-02b105062053",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "abschlussbefund"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "6942003",
+          "display": "Level of consciousness"
+        } ],
+        "text": "Bewusstseinslage"
+      },
+      "subject": {
+        "reference": "urn:uuid:34719fe0-7917-4424-89d0-b8fbeff62e39"
+      },
+      "encounter": {
+        "reference": "urn:uuid:b2737046-fac7-4a78-a102-63daca20c081"
+      },
+      "effectiveDateTime": "2024-01-16T19:16:00+01:00",
+      "dataAbsentReason": {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+          "code": "unknown",
+          "display": "Unknown"
+        } ]
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:de644e38-eb86-464c-9927-fb86a9d31ea1",
+    "resource": {
+      "resourceType": "MedicationAdministration",
+      "id": "de644e38-eb86-464c-9927-fb86a9d31ea1",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe" ]
+      },
+      "status": "completed",
+      "medicationCodeableConcept": {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente",
+          "code": "1001iv",
+          "display": "Fentanyl i.v."
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "373492002",
+          "display": "Fentanyl"
+        }, {
+          "system": "http://fhir.de/CodeSystem/bfarm/atc",
+          "code": "N02AB03",
+          "display": "fentanyl"
+        } ],
+        "text": "Fentanyl i.v."
+      },
+      "subject": {
+        "reference": "urn:uuid:34719fe0-7917-4424-89d0-b8fbeff62e39"
+      },
+      "context": {
+        "reference": "urn:uuid:b2737046-fac7-4a78-a102-63daca20c081"
+      },
+      "effectiveDateTime": "2024-01-16T19:18:00+01:00",
+      "dosage": {
+        "text": "0,1 mg",
+        "route": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "code": "47625008",
+            "display": "Intravenous route"
+          } ]
+        }
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:939010d1-ab79-4630-aa6d-e8eef1376ad3",
+    "resource": {
+      "resourceType": "MedicationStatement",
+      "id": "939010d1-ab79-4630-aa6d-e8eef1376ad3",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-vorbehandlung" ]
+      },
+      "status": "unknown",
+      "medicationCodeableConcept": {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente",
+          "code": "1097xx",
+          "display": "vorbehandelt mit Analgetika (sämtliche Applikationsformen)"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "373265006",
+          "display": "Analgesic"
+        }, {
+          "system": "http://fhir.de/CodeSystem/bfarm/atc",
+          "code": "N02",
+          "display": "ANALGESICS"
+        } ],
+        "text": "vorbehandelt mit Analgetika (sämtliche Applikationsformen)"
+      },
+      "subject": {
+        "reference": "urn:uuid:34719fe0-7917-4424-89d0-b8fbeff62e39"
+      },
+      "context": {
+        "reference": "urn:uuid:b2737046-fac7-4a78-a102-63daca20c081"
+      },
+      "_effectiveDateTime": {
+        "extension": [ {
+          "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+          "valueCode": "unknown"
+        } ]
+      },
+      "dateAsserted": "2024-01-16T19:18:00+01:00"
+    }
+  }, {
+    "fullUrl": "urn:uuid:5fc70ffd-c550-47b7-a05d-fe2fc36164d3",
+    "resource": {
+      "resourceType": "MedicationAdministration",
+      "id": "5fc70ffd-c550-47b7-a05d-fe2fc36164d3",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe" ]
+      },
+      "status": "completed",
+      "medicationCodeableConcept": {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen",
+          "code": "3002iv",
+          "display": "Vollelektrolytlösung i.v."
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "312061002",
+          "display": "Electrolyte-containing product"
+        }, {
+          "system": "http://fhir.de/CodeSystem/bfarm/atc",
+          "code": "B05BB01",
+          "display": "electrolytes"
+        } ],
+        "text": "Vollelektrolytlösung i.v."
+      },
+      "subject": {
+        "reference": "urn:uuid:34719fe0-7917-4424-89d0-b8fbeff62e39"
+      },
+      "context": {
+        "reference": "urn:uuid:b2737046-fac7-4a78-a102-63daca20c081"
+      },
+      "effectiveDateTime": "2024-01-16T19:18:00+01:00",
+      "dosage": {
+        "text": "500 ml",
+        "route": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "code": "47625008",
+            "display": "Intravenous route"
+          } ]
+        }
+      }
+    }
+  } ]
+}

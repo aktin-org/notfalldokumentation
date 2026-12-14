@@ -242,8 +242,6 @@ Usage: #inline
 * code = $SCT#40174006 "Isolation procedure (procedure)"
 * subject.reference = "urn:uuid:6fd08c8f-731f-4354-815a-63692d0faf11"
 * encounter.reference = "urn:uuid:9dfb916b-3569-4064-baeb-21f071ab69fa"
-* performedDateTime.extension[0].url = "http://hl7.org/fhir/StructureDefinition/data-absent-reason"
-* performedDateTime.extension[0].valueCode = #not-applicable
 
 Instance: SB2Imipenem
 InstanceOf: ISiKMedikationsVerabreichung

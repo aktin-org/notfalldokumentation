@@ -8,5 +8,3 @@ Usage: #example
 * category = $SCT#363679005 "Imaging (procedure)"
 * code = $SCT#303653007 "Computed tomography of head (procedure)"
 * subject.reference = "Patient/BeispielPatient"
-* performedDateTime.extension[0].url = "http://hl7.org/fhir/StructureDefinition/data-absent-reason"
-* performedDateTime.extension[0].valueCode = #not-applicable

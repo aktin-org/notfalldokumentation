@@ -30,6 +30,39 @@
       ]
     },
     {
+      "linkId": "2.16.840.1.113883.2.6.60.9.2.5037",
+      "text": "Zeiten Einsatzablauf",
+      "item": [
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5038",
+          "text": "Einsatzdatum",
+          "answer": [
+            {
+              "valueDate": "2024-01-16"
+            }
+          ]
+        },
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5043",
+          "text": "Alarmierung",
+          "answer": [
+            {
+              "valueDateTime": "2024-01-16T18:38:00+01:00"
+            }
+          ]
+        },
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5049",
+          "text": "Patientenübergabe",
+          "answer": [
+            {
+              "valueDateTime": "2024-01-16T19:16:00+01:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "linkId": "2.16.840.1.113883.2.6.60.9.2.5051",
       "text": "Patientendaten",
       "item": [
@@ -70,6 +103,33 @@
                 "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-geschlecht-des-patienten",
                 "display": "weiblich"
               }
+            }
+          ]
+        },
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5058",
+          "text": "Geburtsdatum",
+          "answer": [
+            {
+              "valueDate": "1943-09-12"
+            }
+          ]
+        },
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5061",
+          "text": "Wohnadresse Postleitzahl",
+          "answer": [
+            {
+              "valueString": "01999"
+            }
+          ]
+        },
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5065",
+          "text": "Versichertennummer",
+          "answer": [
+            {
+              "valueString": "E123456789"
             }
           ]
         }
@@ -116,20 +176,6 @@
           ]
         },
         {
-          "linkId": "2.16.840.1.113883.2.6.60.9.2.5111",
-          "text": "Blutdruck diastolisch",
-          "answer": [
-            {
-              "valueQuantity": {
-                "value": 55,
-                "code": "mm[Hg]",
-                "system": "http://unitsofmeasure.org",
-                "unit": "mmHg"
-              }
-            }
-          ]
-        },
-        {
           "linkId": "2.16.840.1.113883.2.6.60.9.2.5080",
           "text": "Herzfrequenz",
           "answer": [
@@ -167,19 +213,6 @@
                 "code": "%",
                 "system": "http://unitsofmeasure.org",
                 "unit": "%"
-              }
-            }
-          ]
-        },
-        {
-          "linkId": "2.16.840.1.113883.2.6.60.9.2.5112",
-          "text": "SpO₂ bei Raumluft gemessen",
-          "answer": [
-            {
-              "valueCoding": {
-                "code": "01",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-ja-nein",
-                "display": "Ja"
               }
             }
           ]
@@ -313,6 +346,33 @@
           ]
         },
         {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5111",
+          "text": "Blutdruck diastolisch",
+          "answer": [
+            {
+              "valueQuantity": {
+                "value": 55,
+                "code": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "unit": "mmHg"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5112",
+          "text": "SpO₂ bei Raumluft gemessen",
+          "answer": [
+            {
+              "valueCoding": {
+                "code": "01",
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-ja-nein",
+                "display": "Ja"
+              }
+            }
+          ]
+        },
+        {
           "linkId": "2.16.840.1.113883.2.6.60.9.2.5114",
           "text": "qSOFA-Score",
           "answer": [
@@ -417,20 +477,6 @@
           ]
         },
         {
-          "linkId": "2.16.840.1.113883.2.6.60.9.2.5234",
-          "text": "Blutdruck diastolisch",
-          "answer": [
-            {
-              "valueQuantity": {
-                "value": 58,
-                "code": "mm[Hg]",
-                "system": "http://unitsofmeasure.org",
-                "unit": "mmHg"
-              }
-            }
-          ]
-        },
-        {
           "linkId": "2.16.840.1.113883.2.6.60.9.2.5212",
           "text": "Herzfrequenz",
           "answer": [
@@ -473,6 +519,29 @@
           ]
         },
         {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5222",
+          "text": "Zeitpunkt Abschlussbefund",
+          "answer": [
+            {
+              "valueDateTime": "2024-01-16T19:16:00+01:00"
+            }
+          ]
+        },
+        {
+          "linkId": "2.16.840.1.113883.2.6.60.9.2.5234",
+          "text": "Blutdruck diastolisch",
+          "answer": [
+            {
+              "valueQuantity": {
+                "value": 58,
+                "code": "mm[Hg]",
+                "system": "http://unitsofmeasure.org",
+                "unit": "mmHg"
+              }
+            }
+          ]
+        },
+        {
           "linkId": "2.16.840.1.113883.2.6.60.9.2.5235",
           "text": "SpO₂ bei Raumluft gemessen",
           "answer": [
@@ -482,15 +551,6 @@
                 "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-ja-nein",
                 "display": "Nein"
               }
-            }
-          ]
-        },
-        {
-          "linkId": "2.16.840.1.113883.2.6.60.9.2.5222",
-          "text": "Zeitpunkt Abschlussbefund",
-          "answer": [
-            {
-              "valueDateTime": "2024-01-16T19:16:00+01:00"
             }
           ]
         }

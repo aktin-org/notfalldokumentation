@@ -37,8 +37,8 @@ Jedes Modul liegt als FML-Skript im Ordner `input/maps` des Repositories. Der IG
 
 * Der Name des Skripts, der Name der StructureMap und der letzte Teil ihrer Adresse sind gleich und beginnen mit `aktin-sm-`.
 * Die erste Kommentarzeile nach der Kopfzeile ist die Beschreibung des Moduls. Sie erscheint in der Tabelle oben.
-* Ein Modul behandelt einen fachlichen Bereich, zum Beispiel die Medikation. Es erzeugt je dokumentierter Angabe eine Ressource.
-* Ein Modul hat keinen eigenen Einstieg. Das Hauptskript ruft es auf und übergibt das Bundle, den Abschnitt der Composition und die Verweise auf Person und Einsatz.
+* Ein Modul behandelt einen Abschnitt der Composition, zum Beispiel die Medikation. Es erzeugt je dokumentierter Angabe eine Ressource.
+* Ein Modul hat keinen eigenen Einstieg. Das Hauptskript ruft es auf und übergibt das Bundle, die Composition und die Verweise auf Person und Einsatz. Den Abschnitt legt das Modul selbst an.
 * Jede Ressource bekommt eine UUID als `id`. Ihre `fullUrl` lautet `urn:uuid:<id>`, und derselbe Verweis steht im Abschnitt der Composition.
 * Der Kommentar vor der ersten Gruppe nennt in einer kleinen Tabelle, woher jedes Element der Zielressource stammt: die `linkId` der Quelle, die Konstanten des Moduls und die ConceptMaps.
 * Sonderwerte haben in jedem Modul eine eigene Regel, die `dataAbsentReason` füllt.
@@ -47,7 +47,7 @@ Jedes Modul liegt als FML-Skript im Ordner `input/maps` des Repositories. Der IG
 
 #### Stand und geplante Module
 
-Das Hauptskript und zwei Module liegen vor: Medikation und Bewusstseinslage.
+Das Hauptskript und drei Module liegen vor: Vitalparameter, Befunde und Medikation.
 
 Die weiteren Module folgen den [Prioritäten der klinisch relevanten Elemente](prehospital.html). Für die Priorität 1 sind Module für die übrigen Erst- und Abschlussbefunde, die Vitalparameter, die Verdachtsdiagnosen, das Alter und die Angaben zur Person vorgesehen. Die Zielprofile und die ConceptMaps dafür liegen als Entwurf vor. Das Vorgehen beschreibt der Abschnitt [Transformation mit der FHIR Mapping Language](technicalbackground.html#fml).
 
@@ -59,30 +59,37 @@ Die weiteren Module folgen den [Prioritäten der klinisch relevanten Elemente](p
 
 Das Hauptskript übernimmt vier Aufgaben.
 
-1. **Bundle.** Es legt das Bundle mit dem Typ `document`, einer Kennung und dem Zeitstempel an.
+1. **Bundle.** Es legt das Bundle mit dem Typ `document`, einer Kennung und dem Zeitstempel an. Die Composition trägt dieselbe Kennung.
 2. **Composition.** Es legt die [Composition](StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html) als erste Ressource an und setzt ihre festen Angaben: Profil, Dokumenttyp, Titel und Datum. Der Status folgt der QuestionnaireResponse. Aus `completed` wird `final`, aus jedem anderen Status `preliminary`.
 3. **Bezugsressourcen.** Es erzeugt aus den Angaben des Protokolls die Person, den Einsatz, den Standort des Rettungsmittels und die Notfallepisode. Der Standort ist Autor des Dokuments.
-4. **Abschnitte und Module.** Es legt je Abschnitt der Composition Titel, Code und Text an und ruft die Module auf, die in diesen Abschnitt schreiben.
+4. **Module.** Es ruft je Abschnitt der Composition ein Modul auf. Die Reihenfolge der Aufrufe ist die Reihenfolge der Abschnitte im Dokument.
 
 | Ressource | Quelle im Protokoll | Profil |
 |---|---|---|
-| Person | Patientendaten (5051): Geschlecht (5054) über die ConceptMap [aktin-cm-prae-geschlecht](ConceptMap-aktin-cm-prae-geschlecht.html), Geburtsdatum (5058) | [aktin-pr-patient](StructureDefinition-aktin-pr-patient.html) |
-| Einsatz | Strukturdaten (5001): Einsatznummer (5007) | [aktin-pr-prae-einsatz](StructureDefinition-aktin-pr-prae-einsatz.html) |
+| Person | Patientendaten (5051): Geschlecht (5054) über die ConceptMap [aktin-cm-prae-geschlecht](ConceptMap-aktin-cm-prae-geschlecht.html), Geburtsdatum (5058), Postleitzahl der Wohnadresse (5061), Versichertennummer (5065) | [aktin-pr-patient](StructureDefinition-aktin-pr-patient.html) |
+| Einsatz | Strukturdaten (5001): Einsatznummer (5007). Zeiten des Einsatzablaufs (5037): Alarmierung (5043) als Beginn, Patientenübergabe (5049) als Ende | [aktin-pr-prae-einsatz](StructureDefinition-aktin-pr-prae-einsatz.html) |
 | Standort des Rettungsmittels | Strukturdaten (5001): Projekt-ID (5004) | [aktin-pr-prae-standort](StructureDefinition-aktin-pr-prae-standort.html) |
-| Notfallepisode | Strukturdaten (5001): Einsatznummer (5007) | [aktin-pr-notfallepisode](StructureDefinition-aktin-pr-notfallepisode.html) |
+| Notfallepisode | Strukturdaten (5001): Einsatznummer (5007). Zeiten des Einsatzablaufs (5037): Alarmierung (5043) als Beginn | [aktin-pr-notfallepisode](StructureDefinition-aktin-pr-notfallepisode.html) |
 {:.grid}
 
-**Die Schnittstelle zu den Modulen ist einheitlich.** Jedes Modul bekommt die QuestionnaireResponse, das Bundle, seinen Abschnitt der Composition und die Verweise auf Person und Einsatz. Es schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein. Der Aufruf im Hauptskript lautet zum Beispiel:
+**Je Abschnitt der Composition gibt es ein Modul.** Jedes Modul bekommt die QuestionnaireResponse, das Bundle, die Composition und die Verweise auf Person und Einsatz. Es legt seinen Abschnitt mit Titel, Code und Text an, schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein. Der Aufruf im Hauptskript lautet zum Beispiel:
 
 ```
-qr then BewusstseinslageBefunde(qr, bundle, abschnitt, patientVerweis, einsatzVerweis) "bewusstseinslage";
+qr then AbschnittBefunde(qr, bundle, dokument, patientVerweis, einsatzVerweis) "befunde";
 ```
+
+| Abschnitt | Modul | Inhalt |
+|---|---|---|
+| Vitalparameter und Scores | [aktin-sm-prae-vitalparameter](StructureMap-aktin-sm-prae-vitalparameter.html) | Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körperkerntemperatur, Blutdruck, Glasgow Coma Scale und Schmerz |
+| Befunde | [aktin-sm-prae-befunde](StructureMap-aktin-sm-prae-befunde.html) | Bewusstseinslage. Die weiteren kodierten Befunde kommen als Regeln dieses Moduls hinzu. |
+| Medikation | [aktin-sm-prae-medikation](StructureMap-aktin-sm-prae-medikation.html) | Medikamenten- und Infusionsgaben, Vorbehandlung |
+{:.grid}
 
 **Verweise entstehen im selben Lauf.** Jede Ressource bekommt eine UUID als `id`, ihre `fullUrl` lautet `urn:uuid:<id>`. `subject`, `encounter` und die Einträge der Abschnitte nutzen dieselbe Form. Die Kennungen entstehen bei jedem Lauf neu.
 
-**Ein Abschnitt entsteht nur mit Inhalt.** Das Hauptskript legt einen Abschnitt nur an, wenn die QuestionnaireResponse Angaben für eines seiner Module enthält. Mit jedem weiteren Modul wächst diese Bedingung um dessen Felder. Der Text eines Abschnitts ist ein fester Hinweis auf die strukturierten Einträge.
+**Ein Abschnitt entsteht nur mit Inhalt.** Ein Modul legt seinen Abschnitt nur an, wenn die QuestionnaireResponse Angaben für eines seiner Felder enthält. Die Bedingung steht im Modul und wächst mit jedem weiteren Feld. Der Text eines Abschnitts ist ein fester Hinweis auf die strukturierten Einträge.
 
-**Umfang.** Das Hauptskript legt die Abschnitte Befunde und Medikation an und ruft dafür die Module Bewusstseinslage und Medikation auf. Von der Person übernimmt es Geschlecht und Geburtsdatum. Name, Anschrift und Versicherung, die Einsatzzeiten und die Abschnitte Vitalparameter und Verdachtsdiagnosen folgen mit ihren Modulen. Der Verweis vom Questionnaire auf das Hauptskript mit der Extension `sdc-questionnaire-targetStructureMap` ist vorgesehen.
+**Umfang.** Das Hauptskript ruft die Module für die Abschnitte Vitalparameter und Scores, Befunde und Medikation auf. Von der Person übernimmt es Geschlecht, Geburtsdatum, Postleitzahl und Versichertennummer. Die Versichertennummer wird nur dann zur Kennung der Person, wenn sie die Form einer Krankenversichertennummer der gesetzlichen Krankenversicherung hat, also ein Großbuchstabe und neun Ziffern. Andere Nummern gehören zum Kostenträger. Vom Einsatz übernimmt es Einsatznummer und Zeitraum. Das Protokoll kennt keine Namensräume für Einsatznummer und Projekt-ID und keinen Namen des Standorts. Diese Angaben trägt das Dokument deshalb nicht. Name und übrige Anschrift, der Kostenträger, die übrigen Befunde und Messwerte und der Abschnitt Verdachtsdiagnosen folgen. Der Verweis vom Questionnaire auf das Hauptskript mit der Extension `sdc-questionnaire-targetStructureMap` ist vorgesehen.
 
 #### Testfälle
 

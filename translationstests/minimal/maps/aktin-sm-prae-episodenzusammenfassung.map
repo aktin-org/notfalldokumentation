@@ -35,7 +35,8 @@ group Episodenzusammenfassung(source qr : QuestionnaireResponse, target bundle :
   qr -> bundle.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung' "profil";
   qr -> bundle.id = uuid() as bundleKennung, bundle.identifier as kennung, kennung.system = 'urn:ietf:rfc:3986', kennung.value = append('urn:uuid:', bundleKennung) "kennung";
   qr -> bundle.type = 'document' "typ";
-  qr.authored as zeit -> bundle.timestamp = zeit "zeitstempel";
+  // Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen.
+  qr.authored as zeit -> bundle.timestamp = create('instant') as zeitstempel, zeitstempel.value = cast(zeit, 'string') "zeitstempel";
 
   // Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle
   // und die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung.
@@ -58,7 +59,8 @@ group Episodenzusammenfassung(source qr : QuestionnaireResponse, target bundle :
     } "abschnittBefunde";
 
     // Abschnitt Medikation (LOINC 87232-5). Modul: Medikation (Gruppe 5199 mit den Untergruppen 5281 und 5282).
-    qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5199').item.item.answer.exists()) -> dokument.section as abschnitt then {
+    // Die Negativaussage 999999 allein erzeugt keinen Abschnitt.
+    qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5199').item.item.answer.where(value.code != '999999').exists()) -> dokument.section as abschnitt then {
       qr -> abschnitt.title = 'Medikation' "titel";
       qr -> abschnitt.code as code, code.coding as c, c.system = 'http://loinc.org', c.code = '87232-5', c.display = 'Medication administration.brief', code.text = 'Medikation' "code";
       qr -> abschnitt.text as text, text.status = 'generated', text.div = '<div xmlns="http://www.w3.org/1999/xhtml">Medikation: siehe die strukturierten Einträge dieses Abschnitts.</div>' "text";

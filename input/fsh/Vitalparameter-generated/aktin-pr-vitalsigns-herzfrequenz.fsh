@@ -16,3 +16,4 @@ Description: "Herzfrequenz des Patienten [Schläge/min] per EKG abgeleitet"
 
 * code.coding[snomed] = $SCT#364075005 "Heart rate (observable entity)"
 * code.text =  "Herzfrequenz"
+* effective[x] ^comment = "Im Notfalleinsatzprotokoll ist der Zeitpunkt des Befunds optional (Datenelemente 5095 und 5222). Fehlt er, trägt effective[x] den Zeitpunkt der Dokumentation (QuestionnaireResponse.authored). Der Wert ist dann eine obere Schranke für den Messzeitpunkt und kein gemessener Zeitpunkt."

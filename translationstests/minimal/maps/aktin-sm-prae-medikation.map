@@ -39,8 +39,8 @@ group MedikationGaben(source qr : QuestionnaireResponse, target bundle : Bundle,
       // Medikamente (5200) beziehungsweise Infusionen (5201)
       eintrag.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5200' or linkId = '2.16.840.1.113883.2.6.60.9.2.5201') then {
 
-        // Gabe im Einsatz: Code endet nicht auf xx
-        feld.answer as antwort where (value.code.endsWith('xx').not()) -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('MedicationAdministration') as gabe, gabe.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+        // Gabe im Einsatz: Code endet nicht auf xx. 999999 (kein Medikament, keine Infusion) ist eine Negativaussage und erzeugt keine Ressource.
+        feld.answer as antwort where (value.code.endsWith('xx').not() and value.code != '999999') -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('MedicationAdministration') as gabe, gabe.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then Medikationsgabe(qr, eintrag, antwort, gabe, patient, einsatz) "gabeFuellen";
         } "gabe";
 
@@ -91,7 +91,7 @@ group Vorbehandlung(source qr : QuestionnaireResponse, source eintrag, source an
   qr.authored as zeit -> vorbehandlung.dateAsserted = zeit "dokumentiertAm";
 
   // Ein Zeitpunkt der Vorbehandlung ist nicht dokumentiert: effective[x] mit data-absent-reason
-  antwort -> vorbehandlung.effective = create('dateTime') as zeitpunkt, zeitpunkt.extension as grund, grund.url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason', grund.value = cast('unknown', 'code') "zeitpunktUnbekannt";
+  antwort -> vorbehandlung.effective = create('dateTime') as zeitpunkt, zeitpunkt.extension as grund, grund.url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason', grund.value = create('code') as unbekannt, unbekannt.value = 'unknown' "zeitpunktUnbekannt";
 
   // Medikament: ursprünglicher Code der Spezifikation plus Wirkstoffgruppe (SNOMED CT) und ATC-Code aus den ConceptMaps, kein Applikationsweg
   antwort.value : Coding as code -> vorbehandlung.medication = create('CodeableConcept') as medikament then {

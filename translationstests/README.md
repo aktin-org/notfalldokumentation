@@ -2,7 +2,7 @@
 
 Dieser Ordner nimmt die Testfälle für die Module der FHIR Mapping Language (FML) auf. Die Module selbst liegen in `input/maps/`, die ConceptMaps in `input/fsh/Mappings-crafted/` und `input/fsh/praeklinik-crafted/`.
 
-Stand: Es gibt zwei Testfälle, siehe unten. Einstieg jeder Transformation ist das Hauptskript `aktin-sm-prae-episodenzusammenfassung`. Es bindet die Module `aktin-sm-prae-bewusstseinslage` und `aktin-sm-prae-medikation` ein. Die Tests laufen mit der Java-Anwendung `fml-converter` auf der Grundlage von HAPI FHIR.
+Stand: Es gibt zwei Testfälle, siehe unten. Einstieg jeder Transformation ist das Hauptskript `aktin-sm-prae-episodenzusammenfassung`. Es bindet die Module `aktin-sm-prae-vitalparameter`, `aktin-sm-prae-befunde` und `aktin-sm-prae-medikation` ein. Je Abschnitt des Dokuments gibt es ein Modul. Die Tests laufen mit der Java-Anwendung `fml-converter` auf der Grundlage von HAPI FHIR.
 
 ## Ablauf einer Transformation
 
@@ -107,7 +107,7 @@ Der Ordner `minimal/` enthält alles, was eine Engine für diesen Testfall brauc
 |---|---|---|
 | `input/` | QuestionnaireResponse als JSON und XML | für den Test geschrieben |
 | `maps/` | das Hauptskript und die beiden Module als FML-Skripte | Kopie aus `input/maps` |
-| `conceptmaps/` | `aktin-cm-prae-geschlecht`, `aktin-cm-prae-bewusstseinslage`, `aktin-cm-medikamente-wirkstoff`, `aktin-cm-medikamente-atc`, `aktin-cm-medikamente-applikationsweg`, je als JSON und XML | aus den FSH-Dateien erzeugt |
+| `conceptmaps/` | `aktin-cm-prae-geschlecht`, `aktin-cm-prae-bewusstseinslage`, `aktin-cm-medikamente-wirkstoff`, `aktin-cm-medikamente-atc`, `aktin-cm-medikamente-applikationsweg`, als JSON | aus den FSH-Dateien erzeugt |
 | `expected/` | das erwartete Dokument als JSON | aus den Regeln der Skripte abgeleitet |
 
 Die Dateien in `maps/` und `conceptmaps/` sind Kopien vom 14.12.2026. Maßgeblich bleiben `input/maps` und die FSH-Dateien unter `input/fsh`. Nach einer Änderung dort sind die Kopien neu zu ziehen. Die drei StructureMaps als JSON und XML erzeugt der IG Publisher aus den FML-Skripten. Sie stehen im gebauten Leitfaden.

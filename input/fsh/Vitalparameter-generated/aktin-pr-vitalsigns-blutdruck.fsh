@@ -17,3 +17,4 @@ Description: "Datenelemente des Blutdrucks"
 * component[SystolicBP].code.coding[SCT] = $SCT#271649006 "Systolic blood pressure (observable entity)"
 * component[DiastolicBP].code.coding[SCT] = $SCT#271650006 "Diastolic blood pressure (observable entity)"
 * component[meanBP] 0..0
+* effective[x] ^comment = "Im Notfalleinsatzprotokoll ist der Zeitpunkt des Befunds optional (Datenelemente 5095 und 5222). Fehlt er, trägt effective[x] den Zeitpunkt der Dokumentation (QuestionnaireResponse.authored). Der Wert ist dann eine obere Schranke für den Messzeitpunkt und kein gemessener Zeitpunkt."

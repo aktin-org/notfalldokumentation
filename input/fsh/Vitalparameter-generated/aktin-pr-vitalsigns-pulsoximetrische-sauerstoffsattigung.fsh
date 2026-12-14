@@ -18,4 +18,4 @@ Description: "Pulsoximetrisch bestimmte periphere Sauerstoffsättigung des Patie
 * code.coding[loinc-zusatzcode] = $LOINC#59408-5 "Oxygen saturation in Arterial blood by Pulse oximetry"
 * code.coding[snomed] = $SCT#442476006 "Arterial oxygen saturation (observable entity)"
 * code.text =  "Pulsoximetrische Sauerstoffsättigung"
-
+* effective[x] ^comment = "Im Notfalleinsatzprotokoll ist der Zeitpunkt des Befunds optional (Datenelemente 5095 und 5222). Fehlt er, trägt effective[x] den Zeitpunkt der Dokumentation (QuestionnaireResponse.authored). Der Wert ist dann eine obere Schranke für den Messzeitpunkt und kein gemessener Zeitpunkt."

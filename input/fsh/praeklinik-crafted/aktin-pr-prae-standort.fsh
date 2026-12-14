@@ -14,7 +14,7 @@ Description: "Standort, dem das dokumentierende Rettungsmittel zugeordnet ist, z
 * identifier ^slicing.discriminator.path = "type"
 * identifier ^slicing.rules = #open
 * identifier contains ProjektID 1..1 MS
-* identifier[ProjektID] ^patternIdentifier.type.coding = $aktin-cs-identifier-type#PROJEKT "Projekt-ID"
+* identifier[ProjektID].type = $aktin-cs-identifier-type#PROJEKT "Projekt-ID"
 * identifier[ProjektID]
   * ^short = "Projekt-ID des Standorts (Datenelement 5004)"
   * type 1..1 MS

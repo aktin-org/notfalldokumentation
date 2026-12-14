@@ -8,7 +8,8 @@ uses "http://hl7.org/fhir/StructureDefinition/Composition" alias Composition as 
 uses "http://hl7.org/fhir/StructureDefinition/Patient" alias Patient as target
 uses "http://hl7.org/fhir/StructureDefinition/Encounter" alias Encounter as target
 
-imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bewusstseinslage"
+imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-vitalparameter"
+imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde"
 imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation"
 
 // Quelle: QuestionnaireResponse zum Questionnaire
@@ -19,51 +20,41 @@ imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation"
 //   1. legt das Bundle an (Typ document, Kennung, Zeitstempel),
 //   2. legt die Composition als erste Ressource an (aktin-pr-prae-episodenzusammenfassung),
 //   3. erzeugt die Bezugsressourcen aus den Angaben des Protokolls:
-//      Person (Patientendaten, 5051), Einsatz (Einsatznummer, 5007),
+//      Person (Patientendaten, 5051), Einsatz (Einsatznummer, 5007, und Zeiten des Einsatzablaufs, 5037),
 //      Standort des Rettungsmittels (Projekt-ID, 5004) und Notfallepisode (Einsatznummer, 5007),
-//   4. legt je Abschnitt der Composition den Kopf an und ruft die Module auf.
+//   4. ruft je Abschnitt der Composition ein Modul auf.
 //
-// Jedes Modul bekommt das Bundle, seinen Abschnitt und die Verweise auf Person und Einsatz.
-// Es schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein.
+// Je Abschnitt gibt es ein Modul. Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.
+// Es legt seinen Abschnitt an, schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein.
+// Ein Abschnitt entsteht nur, wenn die QuestionnaireResponse Angaben dafür enthält. Die Bedingung steht im Modul.
 // Alle Ressourcen bekommen eine UUID als id, die fullUrl lautet urn:uuid:<id>.
 // Verweise innerhalb des Dokuments nutzen dieselbe Form.
-//
-// Ein Abschnitt entsteht nur, wenn die QuestionnaireResponse Angaben dafür enthält.
-// Mit jedem weiteren Modul wächst die Bedingung des Abschnitts um dessen Felder.
+// Die Reihenfolge der Aufrufe ist die Reihenfolge der Abschnitte im Dokument.
 
 group Episodenzusammenfassung(source qr : QuestionnaireResponse, target bundle : Bundle) {
   qr -> bundle.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung' "profil";
-  qr -> bundle.id = uuid() as bundleKennung, bundle.identifier as kennung, kennung.system = 'urn:ietf:rfc:3986', kennung.value = append('urn:uuid:', bundleKennung) "kennung";
   qr -> bundle.type = 'document' "typ";
-  qr.authored as zeit -> bundle.timestamp = zeit "zeitstempel";
+  // Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen.
+  qr.authored as zeit -> bundle.timestamp = create('instant') as zeitstempel, zeitstempel.value = cast(zeit, 'string') "zeitstempel";
 
-  // Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle
+  // Kennung des Bundles, Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle
   // und die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung.
-  qr -> bundle.entry as eintragDokument, eintragDokument.resource = create('Composition') as dokument, dokument.id = uuid() as dokumentKennung, eintragDokument.fullUrl = append('urn:uuid:', dokumentKennung),
+  qr -> bundle.id = uuid() as bundleKennung, bundle.identifier as kennung, kennung.system = 'urn:ietf:rfc:3986', kennung.value = append('urn:uuid:', bundleKennung),
+        bundle.entry as eintragDokument, eintragDokument.resource = create('Composition') as dokument, dokument.id = uuid() as dokumentKennung, eintragDokument.fullUrl = append('urn:uuid:', dokumentKennung),
         bundle.entry as eintragPerson, eintragPerson.resource = create('Patient') as person, person.id = uuid() as personKennung, eintragPerson.fullUrl = append('urn:uuid:', personKennung),
         bundle.entry as eintragEinsatz, eintragEinsatz.resource = create('Encounter') as einsatz, einsatz.id = uuid() as einsatzKennung, eintragEinsatz.fullUrl = append('urn:uuid:', einsatzKennung),
         dokument.subject as patientVerweis, patientVerweis.reference = append('urn:uuid:', personKennung),
         dokument.encounter as einsatzVerweis, einsatzVerweis.reference = append('urn:uuid:', einsatzKennung) then {
 
+    // Die Composition trägt dieselbe Kennung wie das Bundle.
+    qr -> dokument.identifier as dokumentKennzeichen, dokumentKennzeichen.system = 'urn:ietf:rfc:3986', dokumentKennzeichen.value = append('urn:uuid:', bundleKennung) "dokumentKennung";
     qr then Dokumentkopf(qr, dokument) "dokumentkopf";
     qr then Person(qr, person) "person";
     qr then Einsatz(qr, bundle, dokument, einsatz, patientVerweis) "einsatz";
 
-    // Abschnitt Befunde (LOINC 29545-1). Bisher ein Modul: Bewusstseinslage (5075 im Erstbefund, 5207 im Abschlussbefund).
-    qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5074' or linkId = '2.16.840.1.113883.2.6.60.9.2.5206').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5075' or linkId = '2.16.840.1.113883.2.6.60.9.2.5207').answer.exists()) -> dokument.section as abschnitt then {
-      qr -> abschnitt.title = 'Befunde' "titel";
-      qr -> abschnitt.code as code, code.coding as c, c.system = 'http://loinc.org', c.code = '29545-1', c.display = 'Physical findings note', code.text = 'Befunde' "code";
-      qr -> abschnitt.text as text, text.status = 'generated', text.div = '<div xmlns="http://www.w3.org/1999/xhtml">Befunde: siehe die strukturierten Einträge dieses Abschnitts.</div>' "text";
-      qr then BewusstseinslageBefunde(qr, bundle, abschnitt, patientVerweis, einsatzVerweis) "bewusstseinslage";
-    } "abschnittBefunde";
-
-    // Abschnitt Medikation (LOINC 87232-5). Modul: Medikation (Gruppe 5199 mit den Untergruppen 5281 und 5282).
-    qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5199').item.item.answer.exists()) -> dokument.section as abschnitt then {
-      qr -> abschnitt.title = 'Medikation' "titel";
-      qr -> abschnitt.code as code, code.coding as c, c.system = 'http://loinc.org', c.code = '87232-5', c.display = 'Medication administration.brief', code.text = 'Medikation' "code";
-      qr -> abschnitt.text as text, text.status = 'generated', text.div = '<div xmlns="http://www.w3.org/1999/xhtml">Medikation: siehe die strukturierten Einträge dieses Abschnitts.</div>' "text";
-      qr then MedikationGaben(qr, bundle, abschnitt, patientVerweis, einsatzVerweis) "medikation";
-    } "abschnittMedikation";
+    qr then AbschnittVitalparameter(qr, bundle, dokument, patientVerweis, einsatzVerweis) "vitalparameter";
+    qr then AbschnittBefunde(qr, bundle, dokument, patientVerweis, einsatzVerweis) "befunde";
+    qr then AbschnittMedikation(qr, bundle, dokument, patientVerweis, einsatzVerweis) "medikation";
   } "dokument";
 }
 
@@ -77,8 +68,8 @@ group Dokumentkopf(source qr : QuestionnaireResponse, target dokument : Composit
   qr -> dokument.title = 'Präklinische Episodenzusammenfassung' "titel";
 }
 
-// Person aus den Patientendaten (5051): Geschlecht (5054) und Geburtsdatum (5058).
-// Name, Anschrift und Versicherung folgen mit dem Modul für die Angaben zur Person.
+// Person aus den Patientendaten (5051): Geschlecht (5054), Geburtsdatum (5058), Postleitzahl (5061)
+// und Krankenversichertennummer der GKV (5065). Name, übrige Anschrift und Kostenträger folgen.
 group Person(source qr : QuestionnaireResponse, target person : Patient) {
   qr -> person.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-patient' "profil";
   qr.item as kapitel where (linkId = '2.16.840.1.113883.2.6.60.9.2.5051') then {
@@ -92,6 +83,18 @@ group Person(source qr : QuestionnaireResponse, target person : Patient) {
         antwort.value as datum -> person.birthDate = datum "geburtsdatum";
       } "geburtsdatumAntwort";
     } "geburtsdatumFeld";
+    kapitel.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5061') then {
+      feld.answer as antwort then {
+        antwort.value as plz -> person.address as anschrift, anschrift.postalCode = plz "postleitzahl";
+      } "postleitzahlAntwort";
+    } "postleitzahlFeld";
+    // Versichertennummer (5065): Nur eine Krankenversichertennummer der GKV (ein Großbuchstabe, neun Ziffern) wird zur Kennung der Person.
+    // Andere Nummern gehören zum Kostenträger (Coverage, Priorität 2).
+    kapitel.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5065') then {
+      feld.answer as antwort where (value.matches('^[A-Z][0-9]{9}$')) then {
+        antwort.value as nummer -> person.identifier as k, k.type as typ, typ.coding as c, c.system = 'http://fhir.de/CodeSystem/identifier-type-de-basis', c.code = 'KVZ10', k.system = 'http://fhir.de/sid/gkv/kvid-10', k.value = nummer "versichertennummer";
+      } "versichertennummerAntwort";
+    } "versichertennummerFeld";
   } "patientendaten";
 }
 
@@ -103,6 +106,20 @@ group Einsatz(source qr : QuestionnaireResponse, target bundle : Bundle, target 
   qr -> einsatz.status = 'finished' "status";
   qr -> einsatz.class as klasse, klasse.system = 'http://terminology.hl7.org/CodeSystem/v3-ActCode', klasse.code = 'FLD', klasse.display = 'field' "klasse";
   qr -> einsatz.subject = patient "patient";
+
+  // Zeitraum des Einsatzes aus den Zeiten des Einsatzablaufs (5037): Alarmierung (5043) bis Patientenübergabe (5049)
+  qr.item as zeiten where (linkId = '2.16.840.1.113883.2.6.60.9.2.5037') then {
+    zeiten.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5043') then {
+      feld.answer as antwort then {
+        antwort.value as beginn -> einsatz.period as zeitraum, zeitraum.start = beginn "alarmierung";
+      } "alarmierungAntwort";
+    } "alarmierungFeld";
+    zeiten.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5049') then {
+      feld.answer as antwort then {
+        antwort.value as ende -> einsatz.period as zeitraum, zeitraum.end = ende "uebergabe";
+      } "uebergabeAntwort";
+    } "uebergabeFeld";
+  } "zeiten";
 
   qr.item as kapitel where (linkId = '2.16.840.1.113883.2.6.60.9.2.5001') then {
 
@@ -127,6 +144,14 @@ group Einsatz(source qr : QuestionnaireResponse, target bundle : Bundle, target 
         antwort.value as nummer -> episode.identifier as k, k.type as typ, typ.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type', c.code = 'EINSATZ', c.display = 'Einsatznummer', k.value = nummer "einsatznummer";
         antwort -> episode.status = 'active' "status";
         antwort -> episode.patient = patient "patient";
+        // Beginn der Notfallepisode ist die Alarmierung (5043)
+        qr.item as zeiten where (linkId = '2.16.840.1.113883.2.6.60.9.2.5037') then {
+          zeiten.item as zeitFeld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5043') then {
+            zeitFeld.answer as zeitAntwort then {
+              zeitAntwort.value as beginn -> episode.period as zeitraum, zeitraum.start = beginn "beginn";
+            } "beginnAntwort";
+          } "beginnFeld";
+        } "zeiten";
       } "notfallepisode";
     } "einsatznummerFeld";
   } "strukturdaten";

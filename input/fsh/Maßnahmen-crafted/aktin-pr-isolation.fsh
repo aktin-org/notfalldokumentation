@@ -5,7 +5,7 @@
 // ART-DECOR Scenario/Dataset Item#: 2.16.840.1.113883.2.6.60.3.2.9.7
 // ART-DECOR Scenario/Dataset Item#: 2.16.840.1.113883.2.6.60.3.2.9.8
 Profile: AKTIN_PR_isolation
-Parent:  ISiKProzedur
+Parent:  Procedure
 Id:      aktin-pr-isolation
 Title:   "Isolation (AKTIN)"
 Description: "Patient muss aufgrund einer (z.B. möglicherweise übertragbaren Erkrankung) isoliert werden."
@@ -14,7 +14,8 @@ Description: "Patient muss aufgrund einer (z.B. möglicherweise übertragbaren E
 * insert Meta
 * insert Version
 * insert Publisher
-* insert ProfileOnKnownProfile ( Procedure, ISiKProzedur )
+* insert ProfileNachVorbild ( Procedure, ISiKProzedur )
+* . ^comment = "Eigenständiges Profil nach dem Vorbild von ISiKProzedur (ISiK 6.0.0). Abweichung: performed[x] ist 0..1 statt 1..1 und nur bei status = completed Pflicht. Begründung: Der Datensatz kennt die Antworten „nein“ und „unbekannt“, für die es keinen Durchführungszeitpunkt gibt."
 
 * identifier MS
 
@@ -29,7 +30,7 @@ Description: "Patient muss aufgrund einer (z.B. möglicherweise übertragbaren E
 
 * reasonCode 0..1 MS
   * ^short = "Grund der Isolation; verpflichtend, außer bei status not-done oder unknown"
-* obeys aktin-iso-1
+* obeys aktin-iso-1 and aktin-proc-1
 * reasonCode.coding from aktin-vs-isolation-reason (required)
-* performed[x] 1..1 MS
-  * ^short = "Zeitpunkt oder Zeitraum der Isolation (in ISiKProzedur verpflichtend)"
+* performed[x] 0..1 MS
+  * ^short = "Zeitpunkt oder Zeitraum der Isolation, entfällt bei not-done und unknown"

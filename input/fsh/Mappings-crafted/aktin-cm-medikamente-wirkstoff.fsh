@@ -2018,54 +2018,34 @@ Description: "Ordnet die Codes der Wertelisten „Medikamente“ und „Infusion
     * code = #1902iv
     * display = "Methyl-/Prednisolon i.v."
     * target[0]
-      * code = #116593003
-      * display = "Methylprednisolone"
+      * code = #419933005
+      * display = "Glucocorticoid"
       * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
-    * target[+]
-      * code = #116601002
-      * display = "Prednisolone"
-      * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+      * comment = "Die Spezifikation fasst Methylprednisolon (116593003) und Prednisolon (116601002) in einem Code zusammen. Ziel ist der gemeinsame Oberbegriff."
   * element[+]
     * code = #1902io
     * display = "Methyl-/Prednisolon i.o."
     * target[0]
-      * code = #116593003
-      * display = "Methylprednisolone"
+      * code = #419933005
+      * display = "Glucocorticoid"
       * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
-    * target[+]
-      * code = #116601002
-      * display = "Prednisolone"
-      * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+      * comment = "Die Spezifikation fasst Methylprednisolon (116593003) und Prednisolon (116601002) in einem Code zusammen. Ziel ist der gemeinsame Oberbegriff."
   * element[+]
     * code = #1902ih
     * display = "Methyl-/Prednisolon inhalativ"
     * target[0]
-      * code = #116593003
-      * display = "Methylprednisolone"
+      * code = #419933005
+      * display = "Glucocorticoid"
       * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
-    * target[+]
-      * code = #116601002
-      * display = "Prednisolone"
-      * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+      * comment = "Die Spezifikation fasst Methylprednisolon (116593003) und Prednisolon (116601002) in einem Code zusammen. Ziel ist der gemeinsame Oberbegriff."
   * element[+]
     * code = #1902rl
     * display = "Methyl-/Prednisolon rektal"
     * target[0]
-      * code = #116593003
-      * display = "Methylprednisolone"
+      * code = #419933005
+      * display = "Glucocorticoid"
       * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
-    * target[+]
-      * code = #116601002
-      * display = "Prednisolone"
-      * equivalence = #wider
-      * comment = "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+      * comment = "Die Spezifikation fasst Methylprednisolon (116593003) und Prednisolon (116601002) in einem Code zusammen. Ziel ist der gemeinsame Oberbegriff."
   * element[+]
     * code = #1997xx
     * display = "vorbehandelt mit Kortikosteroiden (sämtliche Applikationsformen)"
@@ -3204,6 +3184,12 @@ Description: "Ordnet die Codes der Wertelisten „Medikamente“ und „Infusion
       * display = "Pharmaceutical / biologic product"
       * equivalence = #wider
       * comment = "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+  * element[+]
+    * code = #999999
+    * display = "kein Medikament"
+    * target[0]
+      * equivalence = #unmatched
+      * comment = "Negativaussage, kein Medikament und daher kein Ziel. Das Modul Medikation erzeugt dafür keine Ressource."
 * group[1]
   * source = "http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen"
   * target = "http://snomed.info/sct"

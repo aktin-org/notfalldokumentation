@@ -1,0 +1,205 @@
+# Desiderata
+
+Diese Datei sammelt Grundsatzfragen des Leitfadens „AKTIN Notfalldokumentation“, die eine abschließende Entscheidung brauchen. Jeder Eintrag nennt den Befund, die Analyse, die Optionen und eine vorläufige Empfehlung. Entschieden wird später. Bis dahin gilt der Stand, der unter „Vorläufig“ steht.
+
+Stand: 14.12.2026. Grundlage der Analysen sind die Pakete `de.gematik.isik` 6.0.0, `de.basisprofil.r4` 1.6.0 und `de.medizininformatikinitiative.kerndatensatz.base` 2026.0.0 sowie der Datensatz MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2).
+
+| Nr | Gegenstand | Stand |
+|---|---|---|
+| D-01 | Ableitung der Profile von ISiK: Preis und Alternativen | entschieden am 14.12.2026, Folgefragen offen |
+| D-02 | Abschlussbefund im Datensatz 7.1: zwei Felder für die GCS, fehlende Untergruppe | offen |
+| D-03 | Pupillenbefunde: drei Modelle, die nicht zusammenpassen | offen |
+| D-04 | Offene Festlegungen aus der Arbeit an den FML-Modulen | offen |
+
+## D-01 Ableitung der Profile von ISiK: Preis und Alternativen
+
+### Befund
+
+Seit der Version 2.0.0 leiten die Profile von ISiK ab, wo ISiK ein passendes Profil bereitstellt. Der Gewinn: Eine Instanz nach dem AKTIN-Profil ist zugleich eine gültige ISiK-Instanz. Der Preis sind Ausnahmen und Sonderregeln, und ihre Zahl wächst mit jedem Bereich, den der Leitfaden abdeckt.
+
+| Bereich | Vorgabe des Elternprofils | Folge im Leitfaden |
+|---|---|---|
+| Prozeduren (CT, Röntgen, Isolation) | `performed[x]` mit 1..1 | Bei „nein“ und „unbekannt“ gibt es keinen Zeitpunkt. Das Element trägt dann nur die Extension data-absent-reason. Zwei Invarianten (aktin-proc-1, aktin-proc-2) sichern das ab, eine dritte regelt den Grund der Isolation. |
+| Anforderungen (ServiceRequest) | kein passendes ISiK-Profil | eigene Profile. „Nein“ wird hier aus dem Fehlen der Ressource geschlossen, bei den Prozeduren ausdrücklich übermittelt. Zwei Regeln für dieselbe Art von Frage. |
+| Glasgow Coma Scale | `value[x]` mit 1..1 | Die Sonderwerte „nicht untersucht“ und „nicht beurteilbar“ des Notfalleinsatzprotokolls sind nicht abbildbar. Eine Observation ohne Wert und mit `dataAbsentReason` ist nicht valide. |
+| Vitalparameter | `effective[x]` mit 1..1, LOINC als Pflichtcode | Der Zeitpunkt ist im Protokoll optional, die Transformation braucht eine Ersatzregel. SNOMED CT ist die Referenzterminologie des Leitfadens, steht hier aber an zweiter Stelle. |
+| Körperkerntemperatur | zwei LOINC-Codes als Pflicht | Konstante im FML-Modul, ohne fachlichen Gewinn für die Notfalldokumentation |
+| Medikation | `version` am ATC-Coding mit 1..1 | Die ConceptMap braucht `targetVersion`, die Laufzeitumgebung muss sie in das Coding übertragen. |
+| Patient | ISiKPatient passt nicht zum Notfalleinsatzprotokoll | schon entschieden: eigenes Profil |
+| Pupillen | kein ISiK-Profil, aber Profile der MII im ISiK-Paket | eigene Profile nach dem Vorbild der MII, siehe D-03 |
+| Build | Das ISiK-Paket der Registry kommt ohne Snapshots an. | eigener Build mit zusätzlichem Werkzeug, kein Build auf build.fhir.org |
+
+### Analyse
+
+**Erstens stammen die härtesten Vorgaben nicht aus ISiK.** Die Elternkette zeigt, wo jede Pflicht entsteht.
+
+| Vorgabe | entsteht in | gilt auch für die MII |
+|---|---|---|
+| GCS: `value[x]` 1..1 | `ScoreDE_GCS`, Deutsche Basisprofile | ja, soweit die MII von den Basisprofilen ableitet |
+| ATC: `version` 1..1 | `CodingATC`, Deutsche Basisprofile | ja, soweit `CodingATC` verwendet wird. Das Modul Medikation der MII lag für diese Analyse nicht vor. |
+| Vitalparameter: `effective[x]` 1..1 | `VitalSignDE`, Deutsche Basisprofile, in Anlehnung an das Vital-Signs-Profil von FHIR | ja |
+| Prozedur: `performed[x]` 1..1 | `ISiKProzedur` | ja, `MII_PR_Prozedur_Procedure` verlangt dasselbe |
+
+Ein Wechsel von ISiK zur MII löst damit keinen der vier Fälle. Die Frage lautet nicht „ISiK oder MII“, sondern „ableiten oder nicht ableiten“.
+
+**Zweitens sind nicht alle Vorgaben gleich zu bewerten.** Die Version am ATC-Coding ist sachlich begründet: Der ATC-Index erscheint jährlich, ein Code ohne Version ist nicht eindeutig. Diese Vorgabe würde ein eigenes Profil vernünftigerweise beibehalten. Die Pflicht zum Wert bei der GCS und zum Zeitpunkt bei der Prozedur dagegen schließt Aussagen aus, die der Datensatz ausdrücklich vorsieht.
+
+**Drittens ist der Nutzen der Ableitung je Szenario verschieden.** In der Notaufnahme arbeiten Krankenhausinformationssysteme, die ISiK umsetzen. Dort spart die Ableitung Arbeit. In der Präklinik dokumentieren Systeme des Rettungsdienstes, die ISiK nicht umsetzen. Empfänger ist zwar das Krankenhaus, aber die Sonderwerte des Protokolls gehören zum Inhalt und lassen sich nicht wegdefinieren.
+
+**Viertens hat jede Ausnahme Folgekosten an drei Stellen:** im Profil (Invariante oder Extension), im FML-Modul (Sonderregel) und in der Erklärung für die Hersteller. Die Prozeduren zeigen das: eine Tabelle, zwei Invarianten und ein Beispiel für einen Sachverhalt, der in einem eigenen Profil eine optionale Angabe wäre.
+
+### Optionen
+
+| Option | Inhalt | Gewinn | Preis |
+|---|---|---|---|
+| A | Ableitung wie heute, Ausnahmen je Fall | „zugleich gültige ISiK-Instanz“ bleibt für alle abgeleiteten Profile wahr | Die Zahl der Sonderregeln wächst weiter. Die GCS mit Sonderwert bleibt nicht abbildbar. |
+| B | ISiK als Vorlage: eigenes Profil auf dem FHIR-Basistyp, das die ISiK-Festlegungen übernimmt und nur die hinderliche Vorgabe lockert | keine Klimmzüge, jede Aussage des Datensatzes ist abbildbar | Die Zusage der ISiK-Konformität entfällt für diese Profile. Änderungen an ISiK müssen von Hand nachgezogen werden. |
+| C | Ableitung von den Profilen der MII | für die Pupillen fachlich näher, siehe D-03 | löst die vier Fälle oben nicht |
+| D | Kriterium statt Grundsatz: Ableitung nur, wo sie nichts kostet | hält den Nutzen dort, wo er entsteht | zwei Arten von Profilen im Leitfaden, die Regel muss erklärt werden |
+
+### Neubewertung mit `compliesWithProfile`
+
+Zwei Vorgaben von Kai Heitmann ändern die Abwägung. Erstens: Umgehungen sind nicht gewollt, auch wenn ein Profil dann nicht mehr konform zu den Deutschen Basisprofilen ist. Die Abweichung muss begründet sein. Zweitens: Die Begründungen sollen in die kommenden Kernprofile einfließen, die die Basisprofile perspektivisch ablösen.
+
+**Was `compliesWithProfile` leistet.** Die Extension `structuredefinition-compliesWithProfile` sagt aus: Jede Instanz, die nach dem Profil mit der Extension gültig ist, ist auch nach dem genannten Profil gültig. Das Profil muss dazu nicht ableiten. Die Extension hat den Status „draft“. Ob der IG Publisher die Behauptung prüft, ist nicht untersucht.
+
+**Was sie nicht leistet.** Die Behauptung gilt nur für ein Profil, das mindestens so streng ist wie das genannte. Für ein gelockertes Profil wäre sie falsch: Eine GCS ohne Wert ist nach dem eigenen Profil gültig und nach ISiKGCS nicht. Genau die Fälle, die Schwierigkeiten machen, lassen sich mit der Extension nicht als konform ausweisen.
+
+**Wo sie trotzdem trägt.**
+
+- Ein Profil, das nicht ableitet und nichts lockert, kann seine Verträglichkeit damit maschinenlesbar erklären. Das wäre der Weg für eine Architektur ganz ohne Ableitung.
+- Ein strengeres Profil für ein Szenario kann auf das Vorbild verweisen, wenn das gemeinsame Profil gelockert ist.
+- Für die Kernprofile ist die Liste der Profile ohne diese Erklärung die Liste der begründeten Abweichungen.
+
+### Entscheidung vom 14.12.2026
+
+| Nr | Frage | Entscheidung |
+|---|---|---|
+| E-1 | Grundsatz | Eigen, wo es klemmt. Abgeleitet bleibt, was ohne Abweichung passt. Wo eine Vorgabe eine Aussage des Datensatzes ausschließt, entsteht ein eigenes Profil auf dem FHIR-Basistyp mit Begründung und ohne `compliesWithProfile`. |
+| E-2 | Glasgow Coma Scale | Ein eigenes Profil für beide Szenarien nach dem Vorbild von ISiKGCS. `value[x]` 0..1, ohne Wert ist `dataAbsentReason` Pflicht. |
+| E-3 | Vitalparameter ohne Zeitpunkt | Ersatzregel: Fehlt der Zeitpunkt des Befunds, gilt der Zeitpunkt der Dokumentation. Die Ersatzregel steht im Profil und im Leitfaden bei den technischen Details. |
+| E-4 | Prozeduren der Notaufnahme | Eigene Profile nach dem Vorbild von ISiKProzedur. `performed[x]` 0..1 und nur bei `completed` Pflicht. Die Extension am leeren Element und die Invariante aktin-proc-2 entfallen. |
+
+Umgesetzt am selben Tag in den Profilen, den Beispielen und auf der Seite „Profile / Beispiele“. Die Vitalparameter, die Medikationsgabe und die übrigen abgeleiteten Profile bleiben abgeleitet. Die Version am ATC-Coding bleibt Pflicht, sie ist sachlich begründet.
+
+### Folgefragen
+
+- ATC-Version: entschieden am 14.12.2026 für das Kommentierungsverfahren, siehe D-05.
+- Soll ein Profil, das nicht ableitet und nichts lockert, `compliesWithProfile` tragen? Heute gibt es kein solches Profil. Vor dem ersten Einsatz ist zu prüfen, ob der IG Publisher die Behauptung prüft.
+- Die Begründungen der Abweichungen als Eingabe an die Deutschen Basisprofile und die Kernprofile: Wer bringt sie ein, und in welcher Form?
+- Körperkerntemperatur: Das abgeleitete Profil verlangt zwei LOINC-Codes. Das ist keine Umgehung, aber eine Vorgabe ohne Nutzen für die Notfalldokumentation.
+- Die geplanten Prozeduren der Präklinik (Priorität 2 und 3) folgen derselben Regel wie E-4.
+
+## D-02 Abschlussbefund im Datensatz 7.1: zwei Felder für die GCS, fehlende Untergruppe
+
+### Befund
+
+Die Gruppe „Abschlussbefunde bei Transport“ (5206) hat 34 Datenelemente. Zwei davon tragen die Glasgow Coma Scale.
+
+| Nr | Name | Kardinalität | Definition im Datensatz |
+|---|---|---|---|
+| 5208 | GCS (`GlasgowComaScale2`) | 1..1 | „Glasgow Coma Scale. Bei Seitendifferenz bessere Seite. Wertebereich: 3 bis 15“, dazu die Sonderwerte `-1` und `99` |
+| 5224 | GCS-Summe (`GCSWert2`) | 0..1 | „Abschließende Werte: GCS-Summe“ |
+
+Aus der Struktur ist nicht zu erkennen, worin sich beide unterscheiden. Nach Auskunft von Kai Heitmann ist 5208 eine GCS-Summe und 5224 die GCS im Abschlussbefund. Diese Unterscheidung steht nur im Beschreibungstext.
+
+### Analyse
+
+18 Datenelemente des Datensatzes beginnen ihre Definition mit „Abschließende Werte:“. Sie stehen zusammen mit anderen Elementen in einer flachen Liste. Die Zugehörigkeit zum abschließenden neurologischen Befund ist damit eine Eigenschaft des Textes und nicht des Modells. Ein Modell mit einer eigenen Untergruppe hätte die Frage nach dem Unterschied von 5208 und 5224 nicht aufkommen lassen.
+
+Auffällig ist die Lage der Nummern: 5207 bis 5222 wiederholen die Felder des Erstbefunds, ab 5223 folgen die Felder mit dem Zusatz „Abschließende Werte“. Das spricht dafür, dass hier zwei Quellen aneinandergefügt wurden, ohne die Überschneidung aufzulösen. Das ist eine Vermutung und mit der Sektion zu klären.
+
+Der Befund gehört in dieselbe Reihe wie die Korrektur der parallelen Mehrfachfelder: Die fachliche Absicht ist vorhanden, das Modell drückt sie nicht aus.
+
+### Optionen
+
+- **A:** Untergruppe „Abschließender neurologischer Befund“ im ART-DECOR-Datensatz für die Elemente mit „Abschließende Werte“, wie bei den Gruppen für Medikamentengabe, Infusionsgabe und Gefäßzugang. Questionnaire, logisches Modell und Lesesicht ziehen nach.
+- **B:** Klärung mit der Sektion, ob 5208 und 5224 dasselbe meinen. Wenn ja, entfällt eines der beiden.
+- **C:** Der Datensatz bleibt, der Leitfaden beschreibt den Unterschied im Text.
+
+### Vorläufig
+
+Die Transformation liest 5208 als GCS des Abschlussbefunds. 5224 bleibt unberücksichtigt.
+
+### Offen für die Entscheidung
+
+- Was unterscheidet 5208 und 5224 fachlich?
+- Welche Elemente gehören in die neue Untergruppe?
+- Wird die Kritik an der Dokumentation des Datensatzes im Leitfaden genannt, wie bei der Korrektur der Modellierung?
+
+## D-03 Pupillenbefunde: drei Modelle, die nicht zusammenpassen
+
+### Befund
+
+Für die Pupillen gibt es drei Modelle. Jedes ist für sich schlüssig, sie lassen sich aber nicht ohne Verlust ineinander überführen.
+
+| | AKTIN Notaufnahme | Notfalleinsatzprotokoll 7.1 | MII, Modul Intensivmedizin (im ISiK-Paket) |
+|---|---|---|---|
+| Weite | je Auge eine Observation, `bodySite` rechts oder links, Wert eng, mittel, weit | zweimal: eine Angabe für beide Augen (5092: beidseits eng, mittelweit, weit, Anisokorie, entrundet) und je Seite (5107, 5108) | je Auge, Wert als Code (eng, mittel, weit) oder in Millimetern |
+| Lichtreaktion | je Auge, Wert prompt, träge, keine | zweimal: für beide Augen (5093: beidseits prompt, träge, keine, Seitendifferenz) und je Seite (5109, 5110) | je Auge, Wert mit LOINC-Antwortcodes |
+| Seitenvergleich | nicht vorgesehen | als Wert in der Angabe für beide Augen (Anisokorie, Seitendifferenz) | eigene Observation „Pupillensymmetrie“ für beide Augen: gleich oder Anisokorie |
+| Form | nicht vorgesehen | als Wert der Weite (entrundet) | eigene Werteliste: rund, entrundet |
+| Codes | SNOMED CT, „weit“ als 37125009 | eigene Wertelisten | SNOMED CT, „weit“ als 188557000, Lichtreaktion in LOINC |
+
+### Analyse
+
+**Das Problem liegt in der Angabe für beide Augen.** Die Werteliste von 5092 mischt drei Arten von Aussagen: die Weite beider Augen (eng, mittelweit, weit), einen Vergleich der Augen (Anisokorie) und die Form (entrundet). Die Profile der Notaufnahme kennen nur die erste Art und nur je Auge. „Beidseits eng“ lässt sich in zwei Observations zerlegen. „Anisokorie“ ist keine Eigenschaft eines Auges und hat in den Profilen keinen Platz. „Entrundet“ beschreibt die Form und nicht die Weite, dazu fehlt die Seite. Für die Lichtreaktion gilt dasselbe mit „Seitendifferenz“.
+
+**Dazu kommt die Doppelung im Datensatz.** Das Protokoll führt die Pupillen in der Angabe für beide Augen und je Seite. Sind beide ausgefüllt, entstehen aus einem Befund bis zu vier Observations zur Weite, und sie können sich widersprechen. Welche Angabe gilt, sagt der Datensatz nicht.
+
+**Die MII hat die fehlenden Bausteine.** Das Profil „Pupillensymmetrie“ trägt genau die Aussage „Anisokorie“. Die Werteliste zur Form trägt „entrundet“. Beide liegen im ISiK-Paket 6.0.0 vor. Die Profile der Notaufnahme sind dem Modell der MII nachgebildet, aber nicht davon abgeleitet, und weichen in zwei Punkten ab: im Code für „weit“ und in der Terminologie der Lichtreaktion.
+
+Die Pupillen sind damit ein weiterer Fall für D-01, mit umgekehrtem Vorzeichen: Hier fehlt eine Ableitung, die fachlich tragen würde.
+
+### Optionen
+
+- **A:** Zwei neue Profile nach dem Vorbild der MII: Pupillensymmetrie (beide Augen) und Pupillenform (je Auge). „Anisokorie“ und „Seitendifferenz“ gehen in die Symmetrie, „entrundet“ in die Form. Die Profile für Weite und Lichtreaktion bleiben.
+- **B:** Die vier Pupillenprofile leiten von den Profilen der MII ab. Das verlangt den Wechsel des Codes für „weit“ und der Terminologie der Lichtreaktion und ändert die Profile der Notaufnahme.
+- **C:** Die Angaben für beide Augen (5092, 5093) werden nicht transformiert, es gelten nur die Felder je Seite. Anisokorie und Seitendifferenz ergeben sich dann aus dem Vergleich der beiden Observations.
+- **D:** Wie C, aber die Doppelung wird im Datensatz bereinigt.
+
+### Vorläufig
+
+Aus „beidseits eng, mittelweit, weit“ und „beidseits prompt, träge, keine“ entstehen je zwei Observations. Anisokorie, entrundet, Seitendifferenz und „Sonstige“ haben in den ConceptMaps kein Ziel. Die Transformation bricht bei diesen Werten ab.
+
+### Offen für die Entscheidung
+
+- Welche Angabe gilt, wenn die Angabe für beide Augen und die Felder je Seite ausgefüllt sind?
+- Option A oder B? B hängt an D-01.
+- „Seitendifferenz“ der Lichtreaktion: Die MII hat dafür kein Profil. Reicht der Vergleich der beiden Observations?
+
+## D-04 Offene Festlegungen aus der Arbeit an den FML-Modulen
+
+Diese Punkte stammen aus dem Austausch der Agenten (`_AGENTEN_AMAL_IGOR.md`, Einträge I-001 und I-002). Jeder hat einen vorläufigen Stand, mit dem die Transformation läuft.
+
+| Nr | Frage | Vorläufig | Folge, solange offen |
+|---|---|---|---|
+| D-04.1 | Sammelcodes der Spezifikation: Ziel in den ConceptMaps. „Methyl-/Prednisolon“ geht auf ATC `H02AB` und SNOMED CT 419933005 „Glucocorticoid“. „Sedativa/Antiepileptika“ geht auf ATC `N`. „Antihypertensiva/Vasodilatantien“ geht auf ATC `C`. | eingetragen mit der Äquivalenz `wider` | `N` und `C` sind die erste Ebene des ATC und sagen fast nichts. Die Alternative wäre eine Regel im Modul, die zwei Codings erzeugt. |
+| D-04.2 | Codes ohne Ziel in SNOMED CT: `09` Herdblick, `97` vorbestehendes neurologisches Defizit (neurologische Auffälligkeiten), `00` keine (Pupillenweite je Seite) | `unmatched` | Die Transformation bricht bei diesen Werten ab. Für `09` gibt es den Kandidaten 1231632004 „Sustained horizontal conjugate gaze deviation“, er ist enger als „Herdblick“. |
+| D-04.3 | Sprache der ATC-Anzeigenamen. Das System der ConceptMap ist das des BfArM, die Anzeigenamen sind die englischen der WHO. | englisch in der ConceptMap, deutsch im Beispiel zu Storyboard 2 | Ergebnis der Transformation und Beispiel unterscheiden sich im Anzeigenamen. |
+| D-04.4 | Zielsystem der Verdachtsdiagnosen (5131): ICD-10-GM oder SNOMED CT | kein Ziel, die Condition trägt nur den Code der Spezifikation | Es gibt keine ConceptMap und kein Modul. |
+| D-04.5 | Reihenfolge der Einträge im Bundle | Composition an erster Stelle, der Rest folgt den Regeln des Hauptskripts | Der Vergleich in den Tests muss Einträge über Profil und Inhalt zuordnen. |
+| D-04.6 | Zeitpunkt der Medikationsgabe. Das Protokoll kennt keinen Zeitpunkt je Gabe. | Zeitpunkt der Dokumentation | Das Beispiel zu Storyboard 2 führt stattdessen einen Zeitraum. |
+| D-04.7 | Was umfasst „vorbehandelt mit“: Dauermedikation, Behandlung vor Eintreffen oder beides? | MedicationStatement mit dem Status `unknown` im Abschnitt Medikation | Ein eigener Abschnitt für die Vorbehandlung hängt davon ab. |
+
+## D-05 Versionierung von Terminologien
+
+**Anlass.** Das Coding nach ATC verlangt eine Version (`CodingATC`, Deutsche Basisprofile). Die ConceptMap `aktin-cm-medikamente-atc` muss sie als `targetVersion` führen, damit die Transformation ein gültiges Coding erzeugt.
+
+**Entscheidung (Kai, 14.12.2026).** Für das Kommentierungsverfahren gilt die Version „2026“. Die Zeichenfolge ist nicht gegen eine Veröffentlichung des BfArM geprüft.
+
+**Offen.**
+
+- Welche ATC-Versionen kommen in den Quellsystemen vor, und welche Zeichenfolge führt das BfArM für seine Fassungen? Den Versionszyklus bestimmt das BfArM. Kai will dazu voraussichtlich selbst einen Kommentar im Verfahren einreichen.
+- Wie wird ein Versionswechsel in den ConceptMaps nachgezogen: neue Fassung der ConceptMap je ATC-Jahrgang, oder eine Gruppe je Version?
+- Dieselbe Frage stellt sich für SNOMED CT (Ausgabe und Stand) und für LOINC. Der Leitfaden nennt dort bisher keine Version.
+
+**Über den Leitfaden hinaus.** Deutschland braucht für Terminologien eine robuste Versionierungsstrategie, die mindestens für die Patientenversorgung offiziell verbindlich ist. Der Leitfaden hält das auf der Seite „Technischer Hintergrund“ fest (Absatz „Version des ATC-Index“).
+
+## D-06 Namensräume für Einsatznummer und Projekt-ID
+
+**Befund (14.12.2026, Beispiel zu Storyboard 2).** Das Dokument trägt nur Angaben, die das Protokoll hergibt. Einsatznummer (5007) und Projekt-ID (5004) stehen deshalb ohne Namensraum (`identifier.system`), der Standort ohne Namen.
+
+**Warum das zählt.** Die Notaufnahme ordnet das Einsatzprotokoll über die Einsatznummer zu. Ohne Namensraum ist eine Einsatznummer nur innerhalb einer Leitstelle eindeutig.
+
+**Zu entscheiden.** Braucht die Spezifikation einen Namensraum je Leitstelle, oder erhält die Laufzeitumgebung ihn als Parameter der Installation? Dasselbe gilt für die Projekt-ID und den Namen des Standorts.

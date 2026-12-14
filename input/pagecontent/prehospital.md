@@ -290,43 +290,43 @@ Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressour
 |  | **Scores** |  |  |  |  |
 | 5158 | NACA-Score<br/>`NACAScore` | Observation | neu | 2 |  |
 |  | **Rettungsdienstliche Maßnahmen** |  |  |  |  |
-| 5161 | Atemwegsmaßnahmen<br/>`Airway` | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
-| 5162 | Atemunterstützung und Beatmung<br/>`Atemunterst` | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
-| 5163 | Gefäßzugang<br/>`CirculationZugang` | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
-| 5164 | Spezielle Maßnahmen<br/>`SpezMassn` | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
-| 5165 | 12-Kanal-EKG<br/>`EKG12Kanal` | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
-| 5166 | Medizintechnik<br/>`Medizintechnik` | DeviceUseStatement oder Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5167 | Lagerung und Rettungstechnik<br/>`LagTrans` | Procedure | neu, auf Basis ISiKProzedur | 2 |  |
-| 5168 | Eigenverantwortliche heilkundliche Maßnahmen<br/>`DurchfHeilkundlMassn` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5170 | Atemwegsmaßnahmen (Detail)<br/>`Airway2` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5171 | Tubusgröße<br/>`EndotrachealGroesse` | Procedure (Device) | neu, auf Basis ISiKProzedur | 3 |  |
-| 5172 | Sauerstoff (l/min)<br/>`SauerstoffgabeLiterMin` | MedicationAdministration oder Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5173 | Anzahl Intubationsversuche<br/>`IntubationVersuchAnzahl` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5174 | Vorhandene Zugänge<br/>`CirculationZugang2` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5175 | Art Gefäßzugang<br/>`ZugangArt` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5176 | Art Gefäßzugang, sonstige<br/>`ZugangArtSonstige` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
-| 5177 | Ort Gefäßzugang<br/>`ZugangOrt` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5178 | Ort Gefäßzugang, sonstiger<br/>`ZugangOrtSonstige` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
-| 5179 | Seite Gefäßzugang<br/>`ZugangSeite` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5180 | Größe Gefäßzugang<br/>`ZugangGroesse` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5181 | Größe Gefäßzugang, sonstige<br/>`ZugangGroesseSonstige` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
-| 5182 | Anzahl Gefäßzugänge<br/>`ZugangAnzahl` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5183 | Zugang erschwert<br/>`ZugangErschwert` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5184 | Beatmungsform<br/>`Beatmung` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5185 | FiO₂ maximal<br/>`BeatmungFiO2` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5186 | Beatmungsfrequenz maximal<br/>`BeatmungAF` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5187 | Atemminutenvolumen maximal<br/>`BeatmungAMV` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5188 | PEEP maximal<br/>`BeatmungPEEP` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5189 | Spitzendruck maximal<br/>`BeatmungPmax` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5190 | Art des Defibrillators<br/>`DefiArtGeraet` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5191 | Zeitpunkt erster Schock<br/>`DefiSchockZ1` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5192 | Anzahl Schocks<br/>`DefiSchockAnzahl` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5193 | Energie maximal<br/>`DefiSchockEnergie` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5194 | Weitere Maßnahmen<br/>`MassnahmenWeitere` | Procedure | neu, auf Basis ISiKProzedur | 3 |  |
-| 5195 | Lagerung, sonstige<br/>`MassnahmenLagerungSonstige` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
-| 5196 | Anzahl Spritzenpumpen<br/>`MassnahmenSpritzenpumpenAnzahl` | Observation | neu, auf Basis ISiKProzedur | 3 |  |
-| 5197 | Sonstige Maßnahmen<br/>`MassnahmenSonstige` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
-| 5198 | Heilkundliche Maßnahmen (Freitext)<br/>`DurchfHeilkundlMassnText` | Procedure | neu, auf Basis ISiKProzedur | 4 |  |
+| 5161 | Atemwegsmaßnahmen<br/>`Airway` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 2 |  |
+| 5162 | Atemunterstützung und Beatmung<br/>`Atemunterst` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 2 |  |
+| 5163 | Gefäßzugang<br/>`CirculationZugang` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 2 |  |
+| 5164 | Spezielle Maßnahmen<br/>`SpezMassn` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 2 |  |
+| 5165 | 12-Kanal-EKG<br/>`EKG12Kanal` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 2 |  |
+| 5166 | Medizintechnik<br/>`Medizintechnik` | DeviceUseStatement oder Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5167 | Lagerung und Rettungstechnik<br/>`LagTrans` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 2 |  |
+| 5168 | Eigenverantwortliche heilkundliche Maßnahmen<br/>`DurchfHeilkundlMassn` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5170 | Atemwegsmaßnahmen (Detail)<br/>`Airway2` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5171 | Tubusgröße<br/>`EndotrachealGroesse` | Procedure (Device) | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5172 | Sauerstoff (l/min)<br/>`SauerstoffgabeLiterMin` | MedicationAdministration oder Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5173 | Anzahl Intubationsversuche<br/>`IntubationVersuchAnzahl` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5174 | Vorhandene Zugänge<br/>`CirculationZugang2` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5175 | Art Gefäßzugang<br/>`ZugangArt` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5176 | Art Gefäßzugang, sonstige<br/>`ZugangArtSonstige` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 4 |  |
+| 5177 | Ort Gefäßzugang<br/>`ZugangOrt` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5178 | Ort Gefäßzugang, sonstiger<br/>`ZugangOrtSonstige` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 4 |  |
+| 5179 | Seite Gefäßzugang<br/>`ZugangSeite` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5180 | Größe Gefäßzugang<br/>`ZugangGroesse` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5181 | Größe Gefäßzugang, sonstige<br/>`ZugangGroesseSonstige` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 4 |  |
+| 5182 | Anzahl Gefäßzugänge<br/>`ZugangAnzahl` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5183 | Zugang erschwert<br/>`ZugangErschwert` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5184 | Beatmungsform<br/>`Beatmung` | Observation | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5185 | FiO₂ maximal<br/>`BeatmungFiO2` | Observation | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5186 | Beatmungsfrequenz maximal<br/>`BeatmungAF` | Observation | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5187 | Atemminutenvolumen maximal<br/>`BeatmungAMV` | Observation | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5188 | PEEP maximal<br/>`BeatmungPEEP` | Observation | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5189 | Spitzendruck maximal<br/>`BeatmungPmax` | Observation | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5190 | Art des Defibrillators<br/>`DefiArtGeraet` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5191 | Zeitpunkt erster Schock<br/>`DefiSchockZ1` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5192 | Anzahl Schocks<br/>`DefiSchockAnzahl` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5193 | Energie maximal<br/>`DefiSchockEnergie` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5194 | Weitere Maßnahmen<br/>`MassnahmenWeitere` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5195 | Lagerung, sonstige<br/>`MassnahmenLagerungSonstige` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 4 |  |
+| 5196 | Anzahl Spritzenpumpen<br/>`MassnahmenSpritzenpumpenAnzahl` | Observation | neu, nach dem Vorbild von ISiKProzedur | 3 |  |
+| 5197 | Sonstige Maßnahmen<br/>`MassnahmenSonstige` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 4 |  |
+| 5198 | Heilkundliche Maßnahmen (Freitext)<br/>`DurchfHeilkundlMassnText` | Procedure | neu, nach dem Vorbild von ISiKProzedur | 4 |  |
 |  | **Medikamentöse Therapie** |  |  |  |  |
 | 5200 | Medikamente<br/>`Medikamentengabe` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html), [aktin-pr-prae-vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) | 1 | FHIR-Profil neu erstellt.<br/>Codes mit der Endung xx („vorbehandelt mit …“) bezeichnen eine Vorbehandlung und keine Gabe im Einsatz: MedicationStatement statt MedicationAdministration, ohne Applikationsweg. |
 | 5201 | Infusionen<br/>`Infusionsgabe` | MedicationAdministration | [aktin-pr-prae-medikationsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html), [aktin-pr-prae-vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) | 1 | FHIR-Profil neu erstellt.<br/>Die Codes 3097xx und 3197xx („vorbehandelt mit …“) bezeichnen eine Vorbehandlung: MedicationStatement, ohne Applikationsweg. „Sonstige Infusion“ (3198) ist in der ConceptMap einer Darreichungsform zugeordnet und keinem Wirkstoff, die Zuordnung ist zu prüfen. |

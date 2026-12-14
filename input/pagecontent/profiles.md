@@ -134,14 +134,31 @@ Diese ist die Liste der AKTIN-spezifischen FHIR-Profile, die nicht oder nicht vo
 
 Die folgenden Entscheidungen betreffen die Profile des Szenarios [Notaufnahme](emergencydepartment.html).
 
-#### Ableitung von ISiK
+#### Ableitung von ISiK und eigene Profile nach dem Vorbild von ISiK
 
-Wo die Informationssysteme im Krankenhaus (ISiK) ein passendes Profil bereitstellen, sind die AKTIN-Profile ab Version 2.0.0 davon abgeleitet. Eine Instanz, die einem solchen AKTIN-Profil entspricht, ist damit zugleich eine gültige ISiK-Instanz. Das betrifft:
+**Abgeleitet wird, wo die Ableitung nichts ausschließt.** Wo die Informationssysteme im Krankenhaus (ISiK) ein passendes Profil bereitstellen und keine seiner Vorgaben eine Aussage des Datensatzes ausschließt, sind die AKTIN-Profile ab Version 2.0.0 davon abgeleitet. Eine Instanz, die einem solchen AKTIN-Profil entspricht, ist damit zugleich eine gültige ISiK-Instanz. Das betrifft:
 
-* die Prozedur-Profile der Diagnostik (CT Kopf, CT HWS, CT Thorax, CT Abdomen, CT- bzw. MR- bzw. DS-Angiographie, Röntgen-Thorax, Röntgen-Becken, Röntgen-Wirbelsäule sowie die allgemeinen Profile für MRT und Röntgen) und die Isolation, abgeleitet von ISiKProzedur,
+* die Vitalparameter Atemfrequenz, Blutdruck, Herzfrequenz, Körperkerntemperatur und Sauerstoffsättigung,
+* Diagnose, Allergie und Unverträglichkeit, Schwangerschaftsstatus, Aufenthalt und Versicherungsverhältnis,
+* die Medikationsgabe und die Medikationsinformation,
 * die ärztliche Rolle im Aufenthalt, abgeleitet von ISiKRolleImKrankenhaus.
 
-Die Kodierung der Prozeduren nutzt den SNOMED-CT-Slice von ISiKProzedur. Eigene Profile bleiben dort bestehen, wo ISiK kein Gegenstück bietet oder eine Ableitung die fachliche Aussage des Datensatzes verändern würde. Das gilt unter anderem für die Anforderungen (ServiceRequest), die Beschwerden bei Vorstellung nach CEDIS, die Allergie als Freitext sowie für Bundle und Composition.
+**Wo eine Vorgabe eine Aussage des Datensatzes ausschließt, ist das Profil eigenständig.** Es setzt auf dem FHIR-Basistyp auf, übernimmt die Festlegungen des Vorbilds und lockert nur die hinderliche Vorgabe. Umgehungen über Extensions an leeren Elementen gibt es nicht.
+
+| Profile | Vorbild | Abweichung | Begründung |
+|---|---|---|---|
+| Prozeduren der Diagnostik (CT Kopf, CT HWS, CT Thorax, CT Abdomen, CT- bzw. MR- bzw. DS-Angiographie, Röntgen-Thorax, Röntgen-Becken, Röntgen-Wirbelsäule, MRT und Röntgen allgemein) und die Isolation | ISiKProzedur | `performed[x]` ist 0..1 statt 1..1 und nur bei `completed` Pflicht | Der Datensatz kennt die Antworten „nein“ und „unbekannt“. Für sie gibt es keinen Durchführungszeitpunkt. |
+| [Glasgow Coma Scale](StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html) | ISiKGCS und ScoreDE_GCS der Deutschen Basisprofile | `value[x]` ist 0..1 statt 1..1, ohne Wert ist `dataAbsentReason` Pflicht | Das Notfalleinsatzprotokoll kennt die Angaben „nicht untersucht“ und „nicht beurteilbar“. |
+{:.grid}
+
+Eine Instanz, die auch die strengere Vorgabe erfüllt, ist weiterhin nach dem Vorbild gültig: eine Prozedur mit Durchführungszeitpunkt, eine GCS mit Wert. Die Zusage gilt für diese Profile aber nicht mehr allgemein. Die Abweichungen sind auch als Rückmeldung für die Weiterentwicklung der deutschen Basisprofile und der kommenden Kernprofile gedacht.
+
+Eigene Profile bleiben außerdem dort bestehen, wo ISiK kein Gegenstück bietet. Das gilt unter anderem für die Anforderungen (ServiceRequest), die Beschwerden bei Vorstellung nach CEDIS, die Allergie als Freitext, den Patienten sowie für Bundle und Composition.
+
+Quellen der ISiK-Festlegungen, auf die sich die Profile dieses Leitfadens stützen:
+
+* gematik: ISiK, Paket `de.gematik.isik` in der Version 6.0.0, von dem die Profile abgeleitet sind
+* [gematik: ISiK ICU, Stufe 5, Version 5.2.0, Festlegungen](https://simplifier.net/guide/isik-icu-stufe-5/Einfuehrung/Festlegungen?version=5.2.0)
 
 #### Ja, nein und unbekannt bei durchgeführten Prozeduren
 
@@ -150,16 +167,15 @@ Der Datensatz fragt bei mehreren Untersuchungen, ob sie durchgeführt wurden, et
 | Antwort im Datensatz | `Procedure.status` | `Procedure.performed[x]` |
 |---|---|---|
 | ja | `completed` | Zeitpunkt oder Zeitraum der Durchführung |
-| nein | `not-done` | kein Wert, nur Extension data-absent-reason |
-| unbekannt | `unknown` | kein Wert, nur Extension data-absent-reason |
+| nein | `not-done` | entfällt |
+| unbekannt | `unknown` | entfällt |
 {:.grid}
 
 Die Antwort „nein“ wird bei durchgeführten Prozeduren ausdrücklich übermittelt und nicht aus dem Fehlen einer Ressource geschlossen. Eine fehlende Procedure kann sonst sowohl „nicht durchgeführt“ als auch „nicht übertragen“ bedeuten. Eine fehlende Procedure gilt daher als „nicht dokumentiert“.
 
-ISiKProzedur verlangt `performed[x]` mit der Kardinalität 1..1. Bei `not-done` und `unknown` gibt es keinen Durchführungszeitpunkt. In diesen Fällen trägt das Element statt eines Wertes die Extension [data-absent-reason](http://hl7.org/fhir/R4/extension-data-absent-reason.html), etwa mit dem Code `not-applicable` bei `not-done` und `unknown` bei `unknown`. Damit bleibt das Profil konform zu ISiK, auch wenn Implementierende einen etwas höheren Aufwand haben. Zwei Invarianten sichern die Regel ab:
+`performed[x]` ist optional. Bei `not-done` und `unknown` gibt es keinen Durchführungszeitpunkt, das Element entfällt. Eine Invariante sichert die Regel ab:
 
 * **aktin-proc-1**: Bei `completed` muss `performed[x]` einen Wert haben.
-* **aktin-proc-2**: Bei `not-done` oder `unknown` darf `performed[x]` keinen Wert haben und muss die Extension data-absent-reason tragen.
 
 Die Beispiel-Instanz [Kopf-CT nicht durchgeführt](Procedure-BeispielCTKopfNichtDurchgefuehrt.html) zeigt die Antwort „nein“.
 
