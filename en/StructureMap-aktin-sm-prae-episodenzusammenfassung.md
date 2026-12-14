@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-episodenzusammenfassung",
   "status" : "draft",
-  "date" : "2026-12-14T11:49:36+00:00",
+  "date" : "2026-12-14T17:52:55+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
