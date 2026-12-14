@@ -4,13 +4,13 @@
   "language" : "en",
   "text" : {
     "status" : "generated",
-    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: StructureMap aktin-sm-prae-episodenzusammenfassung</b></p><a name=\"aktin-sm-prae-episodenzusammenfassung\"> </a><a name=\"hcaktin-sm-prae-episodenzusammenfassung\"> </a><pre class=\"fml\">\r\n<b>map</b><span style=\"color: navy\"> &quot;</span>http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung<span style=\"color: navy\">&quot; = &quot;</span>aktin-sm-prae-episodenzusammenfassung<span style=\"color: navy\">&quot;\r\n\r\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">Hauptskript zum Notfalleinsatzprotokoll: präklinische Episodenzusammenfassung als FHIR-Dokument, bindet die Module ein</span>\r\n\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/questionnaireresponse.html\" title=\"QuestionnaireResponse\">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style=\"color: navy\">&quot; </span><b>alias </b>QuestionnaireResponse <b>as </b><b>source</b>\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/bundle.html\" title=\"Bundle\">http://hl7.org/fhir/StructureDefinition/Bundle</a><span style=\"color: navy\">&quot; </span><b>alias </b>Bundle <b>as </b><b>target</b>\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/composition.html\" title=\"Composition\">http://hl7.org/fhir/StructureDefinition/Composition</a><span style=\"color: navy\">&quot; </span><b>alias </b>Composition <b>as </b><b>target</b>\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/patient.html\" title=\"Patient\">http://hl7.org/fhir/StructureDefinition/Patient</a><span style=\"color: navy\">&quot; </span><b>alias </b>Patient <b>as </b><b>target</b>\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/encounter.html\" title=\"Encounter\">http://hl7.org/fhir/StructureDefinition/Encounter</a><span style=\"color: navy\">&quot; </span><b>alias </b>Encounter <b>as </b><b>target</b>\r\n\r\n<b>imports</b><span style=\"color: navy\"> &quot;</span><a href=\"StructureMap-aktin-sm-prae-bewusstseinslage.html\" title=\"aktin-sm-prae-bewusstseinslage\">http://aktin.org/fhir/StructureMap/aktin-sm-prae-bewusstseinslage</a><span style=\"color: navy\">&quot;\r\n</span><b>imports</b><span style=\"color: navy\"> &quot;</span><a href=\"StructureMap-aktin-sm-prae-medikation.html\" title=\"aktin-sm-prae-medikation\">http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation</a><span style=\"color: navy\">&quot;\r\n</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Quelle: QuestionnaireResponse zum Questionnaire</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Ziel:   ein Dokument-Bundle nach aktin-pr-prae-bundle-episodenzusammenfassung</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Das Hauptskript ist der einzige Einstieg der Transformation. Es</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">1. legt das Bundle an (Typ document, Kennung, Zeitstempel),</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">2. legt die Composition als erste Ressource an (aktin-pr-prae-episodenzusammenfassung),</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">3. erzeugt die Bezugsressourcen aus den Angaben des Protokolls:</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Person (Patientendaten, 5051), Einsatz (Einsatznummer, 5007),</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Standort des Rettungsmittels (Projekt-ID, 5004) und Notfallepisode (Einsatznummer, 5007),</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">4. legt je Abschnitt der Composition den Kopf an und ruft die Module auf.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Jedes Modul bekommt das Bundle, seinen Abschnitt und die Verweise auf Person und Einsatz.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Es schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Alle Ressourcen bekommen eine UUID als id, die fullUrl lautet urn:uuid:&lt;id&gt;.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Verweise innerhalb des Dokuments nutzen dieselbe Form.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Ein Abschnitt entsteht nur, wenn die QuestionnaireResponse Angaben dafür enthält.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Mit jedem weiteren Modul wächst die Bedingung des Abschnitts um dessen Felder.</span>\r\n<b>group </b>Episodenzusammenfassung<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">qr</span><span style=\"color: navy\"> : </span>QuestionnaireResponse, <b>target</b> <span style=\"color: maroon\">bundle</span><span style=\"color: navy\"> : </span>Bundle<span style=\"color: navy\">)</span><span style=\"color: navy\"> {\r\n</span>  qr<span style=\"color: navy\"><b> -&gt; </b></span> bundle.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span> bundle.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">bundleKennung</span><span style=\"color: navy\">, </span> bundle.identifier<b> as </b><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">, </span> kennung.system = <span style=\"color: blue\">'urn:ietf:rfc:3986'</span><span style=\"color: navy\">, </span> kennung.value = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">bundleKennung</span><span style=\"color: navy\">)</span> <i>&quot;kennung&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span>bundle.type = <span style=\"color: blue\">'document'</span> <i>&quot;typ&quot;</i><span style=\"color: navy\">;</span>\r\n  qr.authored<b> as </b><span style=\"color: maroon\">zeit</span><span style=\"color: navy\"><b> -&gt; </b></span>bundle.timestamp = <span style=\"color: maroon\">zeit</span> <i>&quot;zeitstempel&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">// </span><span style=\"color: green\">Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle</span>\r\n  <span style=\"color: navy\">// </span><span style=\"color: green\">und die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung.</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span> bundle.entry<b> as </b><span style=\"color: maroon\">eintragDokument</span><span style=\"color: navy\">, </span> eintragDokument.resource = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Composition'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">dokument</span><span style=\"color: navy\">, </span> dokument.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">dokumentKennung</span><span style=\"color: navy\">, </span> eintragDokument.fullUrl = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">dokumentKennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> bundle.entry<b> as </b><span style=\"color: maroon\">eintragPerson</span><span style=\"color: navy\">, </span> eintragPerson.resource = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Patient'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">person</span><span style=\"color: navy\">, </span> person.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">personKennung</span><span style=\"color: navy\">, </span> eintragPerson.fullUrl = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">personKennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> bundle.entry<b> as </b><span style=\"color: maroon\">eintragEinsatz</span><span style=\"color: navy\">, </span> eintragEinsatz.resource = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Encounter'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">einsatz</span><span style=\"color: navy\">, </span> einsatz.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">einsatzKennung</span><span style=\"color: navy\">, </span> eintragEinsatz.fullUrl = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatzKennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> dokument.subject<b> as </b><span style=\"color: maroon\">patientVerweis</span><span style=\"color: navy\">, </span> patientVerweis.reference = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">personKennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> dokument.encounter<b> as </b><span style=\"color: maroon\">einsatzVerweis</span><span style=\"color: navy\">, </span> einsatzVerweis.reference = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatzKennung</span><span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    qr<b> then </b>Dokumentkopf<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">dokument</span><span style=\"color: navy\">)</span> <i>&quot;dokumentkopf&quot;</i><span style=\"color: navy\">;</span>\r\n    qr<b> then </b>Person<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">person</span><span style=\"color: navy\">)</span> <i>&quot;person&quot;</i><span style=\"color: navy\">;</span>\r\n    qr<b> then </b>Einsatz<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">bundle</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">dokument</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatz</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">patientVerweis</span><span style=\"color: navy\">)</span> <i>&quot;einsatz&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">// </span><span style=\"color: green\">Abschnitt Befunde (LOINC 29545-1). Bisher ein Modul: Bewusstseinslage (5075 im Erstbefund, 5207 im Abschlussbefund).</span>\r\n    qr<b> where </b><span style=\"color: navy\">(</span>item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')).item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5075') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5207')).answer.exists()<span style=\"color: navy\">)</span><span style=\"color: navy\"><b> -&gt; </b></span>dokument.section<b> as </b><span style=\"color: maroon\">abschnitt</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      qr<span style=\"color: navy\"><b> -&gt; </b></span>abschnitt.title = <span style=\"color: blue\">'Befunde'</span> <i>&quot;titel&quot;</i><span style=\"color: navy\">;</span>\r\n      qr<span style=\"color: navy\"><b> -&gt; </b></span> abschnitt.code<b> as </b><span style=\"color: maroon\">code</span><span style=\"color: navy\">, </span> code.coding<b> as </b><span style=\"color: maroon\">c</span><span style=\"color: navy\">, </span> c.system = <span style=\"color: blue\">'http://loinc.org'</span><span style=\"color: navy\">, </span> c.code = <span style=\"color: blue\">'29545-1'</span><span style=\"color: navy\">, </span> c.display = <span style=\"color: blue\">'Physical findings note'</span><span style=\"color: navy\">, </span> code.text = <span style=\"color: blue\">'Befunde'</span> <i>&quot;code&quot;</i><span style=\"color: navy\">;</span>\r\n      qr<span style=\"color: navy\"><b> -&gt; </b></span> abschnitt.text<b> as </b><span style=\"color: maroon\">text</span><span style=\"color: navy\">, </span> text.status = <span style=\"color: blue\">'generated'</span><span style=\"color: navy\">, </span> text.div = <span style=\"color: blue\">'&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Befunde: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;'</span> <i>&quot;text&quot;</i><span style=\"color: navy\">;</span>\r\n      qr<b> then </b>BewusstseinslageBefunde<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">bundle</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">abschnitt</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">patientVerweis</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatzVerweis</span><span style=\"color: navy\">)</span> <i>&quot;bewusstseinslage&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;abschnittBefunde&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">// </span><span style=\"color: green\">Abschnitt Medikation (LOINC 87232-5). Modul: Medikation (Gruppe 5199 mit den Untergruppen 5281 und 5282).</span>\r\n    qr<b> where </b><span style=\"color: navy\">(</span>item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5199').item.item.answer.exists()<span style=\"color: navy\">)</span><span style=\"color: navy\"><b> -&gt; </b></span>dokument.section<b> as </b><span style=\"color: maroon\">abschnitt</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      qr<span style=\"color: navy\"><b> -&gt; </b></span>abschnitt.title = <span style=\"color: blue\">'Medikation'</span> <i>&quot;titel&quot;</i><span style=\"color: navy\">;</span>\r\n      qr<span style=\"color: navy\"><b> -&gt; </b></span> abschnitt.code<b> as </b><span style=\"color: maroon\">code</span><span style=\"color: navy\">, </span> code.coding<b> as </b><span style=\"color: maroon\">c</span><span style=\"color: navy\">, </span> c.system = <span style=\"color: blue\">'http://loinc.org'</span><span style=\"color: navy\">, </span> c.code = <span style=\"color: blue\">'87232-5'</span><span style=\"color: navy\">, </span> c.display = <span style=\"color: blue\">'Medication administration.brief'</span><span style=\"color: navy\">, </span> code.text = <span style=\"color: blue\">'Medikation'</span> <i>&quot;code&quot;</i><span style=\"color: navy\">;</span>\r\n      qr<span style=\"color: navy\"><b> -&gt; </b></span> abschnitt.text<b> as </b><span style=\"color: maroon\">text</span><span style=\"color: navy\">, </span> text.status = <span style=\"color: blue\">'generated'</span><span style=\"color: navy\">, </span> text.div = <span style=\"color: blue\">'&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Medikation: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;'</span> <i>&quot;text&quot;</i><span style=\"color: navy\">;</span>\r\n      qr<b> then </b>MedikationGaben<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">bundle</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">abschnitt</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">patientVerweis</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatzVerweis</span><span style=\"color: navy\">)</span> <i>&quot;medikation&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;abschnittMedikation&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;dokument&quot;</i><span style=\"color: navy\">;</span>\r\n<span style=\"color: navy\">}\r\n\r\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">Feste Angaben der Composition. Der Status folgt dem Status der QuestionnaireResponse.</span>\r\n<b>group </b>Dokumentkopf<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">qr</span><span style=\"color: navy\"> : </span>QuestionnaireResponse, <b>target</b> <span style=\"color: maroon\">dokument</span><span style=\"color: navy\"> : </span>Composition<span style=\"color: navy\">)</span><span style=\"color: navy\"> {\r\n</span>  qr<span style=\"color: navy\"><b> -&gt; </b></span> dokument.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-episodenzusammenfassung'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<b> where </b><span style=\"color: navy\">(</span>status = 'completed'<span style=\"color: navy\">)</span><span style=\"color: navy\"><b> -&gt; </b></span>dokument.status = <span style=\"color: blue\">'final'</span> <i>&quot;abgeschlossen&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<b> where </b><span style=\"color: navy\">(</span>status != 'completed'<span style=\"color: navy\">)</span><span style=\"color: navy\"><b> -&gt; </b></span>dokument.status = <span style=\"color: blue\">'preliminary'</span> <i>&quot;vorlaeufig&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span> dokument.type<b> as </b><span style=\"color: maroon\">typ</span><span style=\"color: navy\">, </span> typ.coding<b> as </b><span style=\"color: maroon\">c</span><span style=\"color: navy\">, </span> c.system = <span style=\"color: blue\">'http://loinc.org'</span><span style=\"color: navy\">, </span> c.code = <span style=\"color: blue\">'67796-3'</span><span style=\"color: navy\">, </span> c.display = <span style=\"color: blue\">'EMS patient care report - version 3 Document NEMSIS'</span> <i>&quot;typ&quot;</i><span style=\"color: navy\">;</span>\r\n  qr.authored<b> as </b><span style=\"color: maroon\">zeit</span><span style=\"color: navy\"><b> -&gt; </b></span>dokument.date = <span style=\"color: maroon\">zeit</span> <i>&quot;datum&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span>dokument.title = <span style=\"color: blue\">'Präklinische Episodenzusammenfassung'</span> <i>&quot;titel&quot;</i><span style=\"color: navy\">;</span>\r\n<span style=\"color: navy\">}\r\n\r\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">Person aus den Patientendaten (5051): Geschlecht (5054) und Geburtsdatum (5058).</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Name, Anschrift und Versicherung folgen mit dem Modul für die Angaben zur Person.</span>\r\n<b>group </b>Person<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">qr</span><span style=\"color: navy\"> : </span>QuestionnaireResponse, <b>target</b> <span style=\"color: maroon\">person</span><span style=\"color: navy\"> : </span>Patient<span style=\"color: navy\">)</span><span style=\"color: navy\"> {\r\n</span>  qr<span style=\"color: navy\"><b> -&gt; </b></span> person.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-patient'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n  qr.item<b> as </b><span style=\"color: maroon\">kapitel</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5051'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    kapitel.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5054'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<span style=\"color: navy\"> : </span>Coding<b> as </b><span style=\"color: maroon\">code</span><span style=\"color: navy\"><b> -&gt; </b></span>person.gender = <b>translate</b><span style=\"color: navy\">(</span><span style=\"color: maroon\">code</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-geschlecht'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'code'</span><span style=\"color: navy\">)</span> <i>&quot;geschlecht&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;geschlechtAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;geschlechtFeld&quot;</i><span style=\"color: navy\">;</span>\r\n    kapitel.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5058'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<b> as </b><span style=\"color: maroon\">datum</span><span style=\"color: navy\"><b> -&gt; </b></span>person.birthDate = <span style=\"color: maroon\">datum</span> <i>&quot;geburtsdatum&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;geburtsdatumAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;geburtsdatumFeld&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;patientendaten&quot;</i><span style=\"color: navy\">;</span>\r\n<span style=\"color: navy\">}\r\n\r\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">Einsatz aus den Strukturdaten (5001). Aus der Projekt-ID (5004) entsteht der Standort des Rettungsmittels,</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">er ist Autor des Dokuments. Aus der Einsatznummer (5007) entsteht die Notfallepisode,</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">über die die Notaufnahme den Einsatz ihrem Aufenthalt zuordnet.</span>\r\n<b>group </b>Einsatz<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">qr</span><span style=\"color: navy\"> : </span>QuestionnaireResponse, <b>target</b> <span style=\"color: maroon\">bundle</span><span style=\"color: navy\"> : </span>Bundle, <b>target</b> <span style=\"color: maroon\">dokument</span><span style=\"color: navy\"> : </span>Composition, <b>target</b> <span style=\"color: maroon\">einsatz</span><span style=\"color: navy\"> : </span>Encounter, <b>target</b> <span style=\"color: maroon\">patient</span><span style=\"color: navy\">)</span><span style=\"color: navy\"> {\r\n</span>  qr<span style=\"color: navy\"><b> -&gt; </b></span> einsatz.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-einsatz'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span>einsatz.status = <span style=\"color: blue\">'finished'</span> <i>&quot;status&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span> einsatz.class<b> as </b><span style=\"color: maroon\">klasse</span><span style=\"color: navy\">, </span> klasse.system = <span style=\"color: blue\">'http://terminology.hl7.org/CodeSystem/v3-ActCode'</span><span style=\"color: navy\">, </span> klasse.code = <span style=\"color: blue\">'FLD'</span><span style=\"color: navy\">, </span> klasse.display = <span style=\"color: blue\">'field'</span> <i>&quot;klasse&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span>einsatz.subject = <span style=\"color: maroon\">patient</span> <i>&quot;patient&quot;</i><span style=\"color: navy\">;</span>\r\n  qr.item<b> as </b><span style=\"color: maroon\">kapitel</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5001'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    <span style=\"color: navy\">// </span><span style=\"color: green\">Projekt-ID (5004): Standort des dokumentierenden Rettungsmittels</span>\r\n    kapitel.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5004'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><span style=\"color: navy\"><b> -&gt; </b></span> bundle.entry<b> as </b><span style=\"color: maroon\">eintragImBundle</span><span style=\"color: navy\">, </span> eintragImBundle.resource = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Organization'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">standort</span><span style=\"color: navy\">, </span> standort.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">, </span> eintragImBundle.fullUrl = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> einsatz.serviceProvider<b> as </b><span style=\"color: maroon\">traeger</span><span style=\"color: navy\">, </span> traeger.reference = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> dokument.author<b> as </b><span style=\"color: maroon\">autor</span><span style=\"color: navy\">, </span> autor.reference = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort<span style=\"color: navy\"><b> -&gt; </b></span> standort.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-standort'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n        antwort.value<b> as </b><span style=\"color: maroon\">projektId</span><span style=\"color: navy\"><b> -&gt; </b></span> standort.identifier<b> as </b><span style=\"color: maroon\">k</span><span style=\"color: navy\">, </span> k.type<b> as </b><span style=\"color: maroon\">typ</span><span style=\"color: navy\">, </span> typ.coding<b> as </b><span style=\"color: maroon\">c</span><span style=\"color: navy\">, </span> c.system = <span style=\"color: blue\">'http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type'</span><span style=\"color: navy\">, </span> c.code = <span style=\"color: blue\">'PROJEKT'</span><span style=\"color: navy\">, </span> c.display = <span style=\"color: blue\">'Projekt-ID'</span><span style=\"color: navy\">, </span> k.value = <span style=\"color: maroon\">projektId</span> <i>&quot;projektId&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;standort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;projektIdFeld&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">// </span><span style=\"color: green\">Einsatznummer (5007): Kennung des Einsatzes und der Notfallepisode</span>\r\n    kapitel.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5007'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<b> as </b><span style=\"color: maroon\">nummer</span><span style=\"color: navy\"><b> -&gt; </b></span> einsatz.identifier<b> as </b><span style=\"color: maroon\">k</span><span style=\"color: navy\">, </span> k.value = <span style=\"color: maroon\">nummer</span> <i>&quot;einsatznummer&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;einsatznummerAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><span style=\"color: navy\"><b> -&gt; </b></span> bundle.entry<b> as </b><span style=\"color: maroon\">eintragImBundle</span><span style=\"color: navy\">, </span> eintragImBundle.resource = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'EpisodeOfCare'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">episode</span><span style=\"color: navy\">, </span> episode.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">, </span> eintragImBundle.fullUrl = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> einsatz.episodeOfCare<b> as </b><span style=\"color: maroon\">episodeVerweis</span><span style=\"color: navy\">, </span> episodeVerweis.reference = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort<span style=\"color: navy\"><b> -&gt; </b></span> episode.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-notfallepisode'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n        antwort.value<b> as </b><span style=\"color: maroon\">nummer</span><span style=\"color: navy\"><b> -&gt; </b></span> episode.identifier<b> as </b><span style=\"color: maroon\">k</span><span style=\"color: navy\">, </span> k.type<b> as </b><span style=\"color: maroon\">typ</span><span style=\"color: navy\">, </span> typ.coding<b> as </b><span style=\"color: maroon\">c</span><span style=\"color: navy\">, </span> c.system = <span style=\"color: blue\">'http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type'</span><span style=\"color: navy\">, </span> c.code = <span style=\"color: blue\">'EINSATZ'</span><span style=\"color: navy\">, </span> c.display = <span style=\"color: blue\">'Einsatznummer'</span><span style=\"color: navy\">, </span> k.value = <span style=\"color: maroon\">nummer</span> <i>&quot;einsatznummer&quot;</i><span style=\"color: navy\">;</span>\r\n        antwort<span style=\"color: navy\"><b> -&gt; </b></span>episode.status = <span style=\"color: blue\">'active'</span> <i>&quot;status&quot;</i><span style=\"color: navy\">;</span>\r\n        antwort<span style=\"color: navy\"><b> -&gt; </b></span>episode.patient = <span style=\"color: maroon\">patient</span> <i>&quot;patient&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;notfallepisode&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;einsatznummerFeld&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;strukturdaten&quot;</i><span style=\"color: navy\">;</span>\r\n<span style=\"color: navy\">}\r\n\r\n</span></pre></div>"
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: StructureMap aktin-sm-prae-episodenzusammenfassung</b></p><a name=\"aktin-sm-prae-episodenzusammenfassung\"> </a><a name=\"hcaktin-sm-prae-episodenzusammenfassung\"> </a><pre class=\"fml\">\r\n<b>map</b><span style=\"color: navy\"> &quot;</span>http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung<span style=\"color: navy\">&quot; = &quot;</span>aktin-sm-prae-episodenzusammenfassung<span style=\"color: navy\">&quot;\r\n\r\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">Hauptskript zum Notfalleinsatzprotokoll: präklinische Episodenzusammenfassung als FHIR-Dokument, bindet die Module ein</span>\r\n\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/questionnaireresponse.html\" title=\"QuestionnaireResponse\">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style=\"color: navy\">&quot; </span><b>alias </b>QuestionnaireResponse <b>as </b><b>source</b>\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/bundle.html\" title=\"Bundle\">http://hl7.org/fhir/StructureDefinition/Bundle</a><span style=\"color: navy\">&quot; </span><b>alias </b>Bundle <b>as </b><b>target</b>\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/composition.html\" title=\"Composition\">http://hl7.org/fhir/StructureDefinition/Composition</a><span style=\"color: navy\">&quot; </span><b>alias </b>Composition <b>as </b><b>target</b>\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/patient.html\" title=\"Patient\">http://hl7.org/fhir/StructureDefinition/Patient</a><span style=\"color: navy\">&quot; </span><b>alias </b>Patient <b>as </b><b>target</b>\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/encounter.html\" title=\"Encounter\">http://hl7.org/fhir/StructureDefinition/Encounter</a><span style=\"color: navy\">&quot; </span><b>alias </b>Encounter <b>as </b><b>target</b>\r\n\r\n<b>imports</b><span style=\"color: navy\"> &quot;</span><a href=\"StructureMap-aktin-sm-prae-vitalparameter.html\" title=\"aktin-sm-prae-vitalparameter\">http://aktin.org/fhir/StructureMap/aktin-sm-prae-vitalparameter</a><span style=\"color: navy\">&quot;\r\n</span><b>imports</b><span style=\"color: navy\"> &quot;</span><a href=\"StructureMap-aktin-sm-prae-befunde.html\" title=\"aktin-sm-prae-befunde\">http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde</a><span style=\"color: navy\">&quot;\r\n</span><b>imports</b><span style=\"color: navy\"> &quot;</span><a href=\"StructureMap-aktin-sm-prae-medikation.html\" title=\"aktin-sm-prae-medikation\">http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation</a><span style=\"color: navy\">&quot;\r\n</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Quelle: QuestionnaireResponse zum Questionnaire</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Ziel:   ein Dokument-Bundle nach aktin-pr-prae-bundle-episodenzusammenfassung</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Das Hauptskript ist der einzige Einstieg der Transformation. Es</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">1. legt das Bundle an (Typ document, Kennung, Zeitstempel),</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">2. legt die Composition als erste Ressource an (aktin-pr-prae-episodenzusammenfassung),</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">3. erzeugt die Bezugsressourcen aus den Angaben des Protokolls:</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Person (Patientendaten, 5051), Einsatz (Einsatznummer, 5007, und Zeiten des Einsatzablaufs, 5037),</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Standort des Rettungsmittels (Projekt-ID, 5004) und Notfallepisode (Einsatznummer, 5007),</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">4. ruft je Abschnitt der Composition ein Modul auf.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Je Abschnitt gibt es ein Modul. Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Es legt seinen Abschnitt an, schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Ein Abschnitt entsteht nur, wenn die QuestionnaireResponse Angaben dafür enthält. Die Bedingung steht im Modul.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Alle Ressourcen bekommen eine UUID als id, die fullUrl lautet urn:uuid:&lt;id&gt;.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Verweise innerhalb des Dokuments nutzen dieselbe Form.</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">Die Reihenfolge der Aufrufe ist die Reihenfolge der Abschnitte im Dokument.</span>\r\n<b>group </b>Episodenzusammenfassung<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">qr</span><span style=\"color: navy\"> : </span>QuestionnaireResponse, <b>target</b> <span style=\"color: maroon\">bundle</span><span style=\"color: navy\"> : </span>Bundle<span style=\"color: navy\">)</span><span style=\"color: navy\"> {\r\n</span>  qr<span style=\"color: navy\"><b> -&gt; </b></span> bundle.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span>bundle.type = <span style=\"color: blue\">'document'</span> <i>&quot;typ&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">// </span><span style=\"color: green\">Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen.</span>\r\n  qr.authored<b> as </b><span style=\"color: maroon\">zeit</span><span style=\"color: navy\"><b> -&gt; </b></span> bundle.timestamp = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'instant'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">zeitstempel</span><span style=\"color: navy\">, </span> zeitstempel.value = <b>cast</b><span style=\"color: navy\">(</span><span style=\"color: maroon\">zeit</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'string'</span><span style=\"color: navy\">)</span> <i>&quot;zeitstempel&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">// </span><span style=\"color: green\">Kennung des Bundles, Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle</span>\r\n  <span style=\"color: navy\">// </span><span style=\"color: green\">und die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung.</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span> bundle.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">bundleKennung</span><span style=\"color: navy\">, </span> bundle.identifier<b> as </b><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">, </span> kennung.system = <span style=\"color: blue\">'urn:ietf:rfc:3986'</span><span style=\"color: navy\">, </span> kennung.value = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">bundleKennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> bundle.entry<b> as </b><span style=\"color: maroon\">eintragDokument</span><span style=\"color: navy\">, </span> eintragDokument.resource = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Composition'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">dokument</span><span style=\"color: navy\">, </span> dokument.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">dokumentKennung</span><span style=\"color: navy\">, </span> eintragDokument.fullUrl = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">dokumentKennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> bundle.entry<b> as </b><span style=\"color: maroon\">eintragPerson</span><span style=\"color: navy\">, </span> eintragPerson.resource = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Patient'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">person</span><span style=\"color: navy\">, </span> person.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">personKennung</span><span style=\"color: navy\">, </span> eintragPerson.fullUrl = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">personKennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> bundle.entry<b> as </b><span style=\"color: maroon\">eintragEinsatz</span><span style=\"color: navy\">, </span> eintragEinsatz.resource = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Encounter'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">einsatz</span><span style=\"color: navy\">, </span> einsatz.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">einsatzKennung</span><span style=\"color: navy\">, </span> eintragEinsatz.fullUrl = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatzKennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> dokument.subject<b> as </b><span style=\"color: maroon\">patientVerweis</span><span style=\"color: navy\">, </span> patientVerweis.reference = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">personKennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> dokument.encounter<b> as </b><span style=\"color: maroon\">einsatzVerweis</span><span style=\"color: navy\">, </span> einsatzVerweis.reference = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatzKennung</span><span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    <span style=\"color: navy\">// </span><span style=\"color: green\">Die Composition trägt dieselbe Kennung wie das Bundle.</span>\r\n    qr<span style=\"color: navy\"><b> -&gt; </b></span> dokument.identifier<b> as </b><span style=\"color: maroon\">dokumentKennzeichen</span><span style=\"color: navy\">, </span> dokumentKennzeichen.system = <span style=\"color: blue\">'urn:ietf:rfc:3986'</span><span style=\"color: navy\">, </span> dokumentKennzeichen.value = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">bundleKennung</span><span style=\"color: navy\">)</span> <i>&quot;dokumentKennung&quot;</i><span style=\"color: navy\">;</span>\r\n    qr<b> then </b>Dokumentkopf<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">dokument</span><span style=\"color: navy\">)</span> <i>&quot;dokumentkopf&quot;</i><span style=\"color: navy\">;</span>\r\n    qr<b> then </b>Person<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">person</span><span style=\"color: navy\">)</span> <i>&quot;person&quot;</i><span style=\"color: navy\">;</span>\r\n    qr<b> then </b>Einsatz<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">bundle</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">dokument</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatz</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">patientVerweis</span><span style=\"color: navy\">)</span> <i>&quot;einsatz&quot;</i><span style=\"color: navy\">;</span>\r\n    qr<b> then </b>AbschnittVitalparameter<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">bundle</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">dokument</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">patientVerweis</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatzVerweis</span><span style=\"color: navy\">)</span> <i>&quot;vitalparameter&quot;</i><span style=\"color: navy\">;</span>\r\n    qr<b> then </b>AbschnittBefunde<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">bundle</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">dokument</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">patientVerweis</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatzVerweis</span><span style=\"color: navy\">)</span> <i>&quot;befunde&quot;</i><span style=\"color: navy\">;</span>\r\n    qr<b> then </b>AbschnittMedikation<span style=\"color: navy\">(</span><span style=\"color: maroon\">qr</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">bundle</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">dokument</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">patientVerweis</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">einsatzVerweis</span><span style=\"color: navy\">)</span> <i>&quot;medikation&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;dokument&quot;</i><span style=\"color: navy\">;</span>\r\n<span style=\"color: navy\">}\r\n\r\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">Feste Angaben der Composition. Der Status folgt dem Status der QuestionnaireResponse.</span>\r\n<b>group </b>Dokumentkopf<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">qr</span><span style=\"color: navy\"> : </span>QuestionnaireResponse, <b>target</b> <span style=\"color: maroon\">dokument</span><span style=\"color: navy\"> : </span>Composition<span style=\"color: navy\">)</span><span style=\"color: navy\"> {\r\n</span>  qr<span style=\"color: navy\"><b> -&gt; </b></span> dokument.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-episodenzusammenfassung'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<b> where </b><span style=\"color: navy\">(</span>status = 'completed'<span style=\"color: navy\">)</span><span style=\"color: navy\"><b> -&gt; </b></span>dokument.status = <span style=\"color: blue\">'final'</span> <i>&quot;abgeschlossen&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<b> where </b><span style=\"color: navy\">(</span>status != 'completed'<span style=\"color: navy\">)</span><span style=\"color: navy\"><b> -&gt; </b></span>dokument.status = <span style=\"color: blue\">'preliminary'</span> <i>&quot;vorlaeufig&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span> dokument.type<b> as </b><span style=\"color: maroon\">typ</span><span style=\"color: navy\">, </span> typ.coding<b> as </b><span style=\"color: maroon\">c</span><span style=\"color: navy\">, </span> c.system = <span style=\"color: blue\">'http://loinc.org'</span><span style=\"color: navy\">, </span> c.code = <span style=\"color: blue\">'67796-3'</span><span style=\"color: navy\">, </span> c.display = <span style=\"color: blue\">'EMS patient care report - version 3 Document NEMSIS'</span> <i>&quot;typ&quot;</i><span style=\"color: navy\">;</span>\r\n  qr.authored<b> as </b><span style=\"color: maroon\">zeit</span><span style=\"color: navy\"><b> -&gt; </b></span>dokument.date = <span style=\"color: maroon\">zeit</span> <i>&quot;datum&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span>dokument.title = <span style=\"color: blue\">'Präklinische Episodenzusammenfassung'</span> <i>&quot;titel&quot;</i><span style=\"color: navy\">;</span>\r\n<span style=\"color: navy\">}\r\n\r\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">Person aus den Patientendaten (5051): Geschlecht (5054), Geburtsdatum (5058), Postleitzahl (5061)</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">und Krankenversichertennummer der GKV (5065). Name, übrige Anschrift und Kostenträger folgen.</span>\r\n<b>group </b>Person<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">qr</span><span style=\"color: navy\"> : </span>QuestionnaireResponse, <b>target</b> <span style=\"color: maroon\">person</span><span style=\"color: navy\"> : </span>Patient<span style=\"color: navy\">)</span><span style=\"color: navy\"> {\r\n</span>  qr<span style=\"color: navy\"><b> -&gt; </b></span> person.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-patient'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n  qr.item<b> as </b><span style=\"color: maroon\">kapitel</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5051'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    kapitel.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5054'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<span style=\"color: navy\"> : </span>Coding<b> as </b><span style=\"color: maroon\">code</span><span style=\"color: navy\"><b> -&gt; </b></span>person.gender = <b>translate</b><span style=\"color: navy\">(</span><span style=\"color: maroon\">code</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-geschlecht'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'code'</span><span style=\"color: navy\">)</span> <i>&quot;geschlecht&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;geschlechtAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;geschlechtFeld&quot;</i><span style=\"color: navy\">;</span>\r\n    kapitel.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5058'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<b> as </b><span style=\"color: maroon\">datum</span><span style=\"color: navy\"><b> -&gt; </b></span>person.birthDate = <span style=\"color: maroon\">datum</span> <i>&quot;geburtsdatum&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;geburtsdatumAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;geburtsdatumFeld&quot;</i><span style=\"color: navy\">;</span>\r\n    kapitel.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5061'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<b> as </b><span style=\"color: maroon\">plz</span><span style=\"color: navy\"><b> -&gt; </b></span> person.address<b> as </b><span style=\"color: maroon\">anschrift</span><span style=\"color: navy\">, </span> anschrift.postalCode = <span style=\"color: maroon\">plz</span> <i>&quot;postleitzahl&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;postleitzahlAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;postleitzahlFeld&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">// </span><span style=\"color: green\">Versichertennummer (5065): Nur eine Krankenversichertennummer der GKV (ein Großbuchstabe, neun Ziffern) wird zur Kennung der Person.</span>\r\n    <span style=\"color: navy\">// </span><span style=\"color: green\">Andere Nummern gehören zum Kostenträger (Coverage, Priorität 2).</span>\r\n    kapitel.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5065'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> where </b><span style=\"color: navy\">(</span>value.matches('^[A-Z][0-9]{9}$')<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<b> as </b><span style=\"color: maroon\">nummer</span><span style=\"color: navy\"><b> -&gt; </b></span> person.identifier<b> as </b><span style=\"color: maroon\">k</span><span style=\"color: navy\">, </span> k.type<b> as </b><span style=\"color: maroon\">typ</span><span style=\"color: navy\">, </span> typ.coding<b> as </b><span style=\"color: maroon\">c</span><span style=\"color: navy\">, </span> c.system = <span style=\"color: blue\">'http://fhir.de/CodeSystem/identifier-type-de-basis'</span><span style=\"color: navy\">, </span> c.code = <span style=\"color: blue\">'KVZ10'</span><span style=\"color: navy\">, </span> k.system = <span style=\"color: blue\">'http://fhir.de/sid/gkv/kvid-10'</span><span style=\"color: navy\">, </span> k.value = <span style=\"color: maroon\">nummer</span> <i>&quot;versichertennummer&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;versichertennummerAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;versichertennummerFeld&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;patientendaten&quot;</i><span style=\"color: navy\">;</span>\r\n<span style=\"color: navy\">}\r\n\r\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">Einsatz aus den Strukturdaten (5001). Aus der Projekt-ID (5004) entsteht der Standort des Rettungsmittels,</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">er ist Autor des Dokuments. Aus der Einsatznummer (5007) entsteht die Notfallepisode,</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">über die die Notaufnahme den Einsatz ihrem Aufenthalt zuordnet.</span>\r\n<b>group </b>Einsatz<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">qr</span><span style=\"color: navy\"> : </span>QuestionnaireResponse, <b>target</b> <span style=\"color: maroon\">bundle</span><span style=\"color: navy\"> : </span>Bundle, <b>target</b> <span style=\"color: maroon\">dokument</span><span style=\"color: navy\"> : </span>Composition, <b>target</b> <span style=\"color: maroon\">einsatz</span><span style=\"color: navy\"> : </span>Encounter, <b>target</b> <span style=\"color: maroon\">patient</span><span style=\"color: navy\">)</span><span style=\"color: navy\"> {\r\n</span>  qr<span style=\"color: navy\"><b> -&gt; </b></span> einsatz.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-einsatz'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span>einsatz.status = <span style=\"color: blue\">'finished'</span> <i>&quot;status&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span> einsatz.class<b> as </b><span style=\"color: maroon\">klasse</span><span style=\"color: navy\">, </span> klasse.system = <span style=\"color: blue\">'http://terminology.hl7.org/CodeSystem/v3-ActCode'</span><span style=\"color: navy\">, </span> klasse.code = <span style=\"color: blue\">'FLD'</span><span style=\"color: navy\">, </span> klasse.display = <span style=\"color: blue\">'field'</span> <i>&quot;klasse&quot;</i><span style=\"color: navy\">;</span>\r\n  qr<span style=\"color: navy\"><b> -&gt; </b></span>einsatz.subject = <span style=\"color: maroon\">patient</span> <i>&quot;patient&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">// </span><span style=\"color: green\">Zeitraum des Einsatzes aus den Zeiten des Einsatzablaufs (5037): Alarmierung (5043) bis Patientenübergabe (5049)</span>\r\n  qr.item<b> as </b><span style=\"color: maroon\">zeiten</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5037'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    zeiten.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5043'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<b> as </b><span style=\"color: maroon\">beginn</span><span style=\"color: navy\"><b> -&gt; </b></span> einsatz.period<b> as </b><span style=\"color: maroon\">zeitraum</span><span style=\"color: navy\">, </span> zeitraum.start = <span style=\"color: maroon\">beginn</span> <i>&quot;alarmierung&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;alarmierungAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;alarmierungFeld&quot;</i><span style=\"color: navy\">;</span>\r\n    zeiten.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5049'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<b> as </b><span style=\"color: maroon\">ende</span><span style=\"color: navy\"><b> -&gt; </b></span> einsatz.period<b> as </b><span style=\"color: maroon\">zeitraum</span><span style=\"color: navy\">, </span> zeitraum.end = <span style=\"color: maroon\">ende</span> <i>&quot;uebergabe&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;uebergabeAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;uebergabeFeld&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;zeiten&quot;</i><span style=\"color: navy\">;</span>\r\n  qr.item<b> as </b><span style=\"color: maroon\">kapitel</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5001'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    <span style=\"color: navy\">// </span><span style=\"color: green\">Projekt-ID (5004): Standort des dokumentierenden Rettungsmittels</span>\r\n    kapitel.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5004'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><span style=\"color: navy\"><b> -&gt; </b></span> bundle.entry<b> as </b><span style=\"color: maroon\">eintragImBundle</span><span style=\"color: navy\">, </span> eintragImBundle.resource = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Organization'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">standort</span><span style=\"color: navy\">, </span> standort.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">, </span> eintragImBundle.fullUrl = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> einsatz.serviceProvider<b> as </b><span style=\"color: maroon\">traeger</span><span style=\"color: navy\">, </span> traeger.reference = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> dokument.author<b> as </b><span style=\"color: maroon\">autor</span><span style=\"color: navy\">, </span> autor.reference = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort<span style=\"color: navy\"><b> -&gt; </b></span> standort.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-standort'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n        antwort.value<b> as </b><span style=\"color: maroon\">projektId</span><span style=\"color: navy\"><b> -&gt; </b></span> standort.identifier<b> as </b><span style=\"color: maroon\">k</span><span style=\"color: navy\">, </span> k.type<b> as </b><span style=\"color: maroon\">typ</span><span style=\"color: navy\">, </span> typ.coding<b> as </b><span style=\"color: maroon\">c</span><span style=\"color: navy\">, </span> c.system = <span style=\"color: blue\">'http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type'</span><span style=\"color: navy\">, </span> c.code = <span style=\"color: blue\">'PROJEKT'</span><span style=\"color: navy\">, </span> c.display = <span style=\"color: blue\">'Projekt-ID'</span><span style=\"color: navy\">, </span> k.value = <span style=\"color: maroon\">projektId</span> <i>&quot;projektId&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;standort&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;projektIdFeld&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">// </span><span style=\"color: green\">Einsatznummer (5007): Kennung des Einsatzes und der Notfallepisode</span>\r\n    kapitel.item<b> as </b><span style=\"color: maroon\">feld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5007'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort.value<b> as </b><span style=\"color: maroon\">nummer</span><span style=\"color: navy\"><b> -&gt; </b></span> einsatz.identifier<b> as </b><span style=\"color: maroon\">k</span><span style=\"color: navy\">, </span> k.value = <span style=\"color: maroon\">nummer</span> <i>&quot;einsatznummer&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;einsatznummerAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n      feld.answer<b> as </b><span style=\"color: maroon\">antwort</span><span style=\"color: navy\"><b> -&gt; </b></span> bundle.entry<b> as </b><span style=\"color: maroon\">eintragImBundle</span><span style=\"color: navy\">, </span> eintragImBundle.resource = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'EpisodeOfCare'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">episode</span><span style=\"color: navy\">, </span> episode.id = <b>uuid</b><span style=\"color: navy\">(</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">, </span> eintragImBundle.fullUrl = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> einsatz.episodeOfCare<b> as </b><span style=\"color: maroon\">episodeVerweis</span><span style=\"color: navy\">, </span> episodeVerweis.reference = <b>append</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'urn:uuid:'</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">kennung</span><span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        antwort<span style=\"color: navy\"><b> -&gt; </b></span> episode.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'http://aktin.org/fhir/StructureDefinition/aktin-pr-notfallepisode'</span> <i>&quot;profil&quot;</i><span style=\"color: navy\">;</span>\r\n        antwort.value<b> as </b><span style=\"color: maroon\">nummer</span><span style=\"color: navy\"><b> -&gt; </b></span> episode.identifier<b> as </b><span style=\"color: maroon\">k</span><span style=\"color: navy\">, </span> k.type<b> as </b><span style=\"color: maroon\">typ</span><span style=\"color: navy\">, </span> typ.coding<b> as </b><span style=\"color: maroon\">c</span><span style=\"color: navy\">, </span> c.system = <span style=\"color: blue\">'http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type'</span><span style=\"color: navy\">, </span> c.code = <span style=\"color: blue\">'EINSATZ'</span><span style=\"color: navy\">, </span> c.display = <span style=\"color: blue\">'Einsatznummer'</span><span style=\"color: navy\">, </span> k.value = <span style=\"color: maroon\">nummer</span> <i>&quot;einsatznummer&quot;</i><span style=\"color: navy\">;</span>\r\n        antwort<span style=\"color: navy\"><b> -&gt; </b></span>episode.status = <span style=\"color: blue\">'active'</span> <i>&quot;status&quot;</i><span style=\"color: navy\">;</span>\r\n        antwort<span style=\"color: navy\"><b> -&gt; </b></span>episode.patient = <span style=\"color: maroon\">patient</span> <i>&quot;patient&quot;</i><span style=\"color: navy\">;</span>\r\n        <span style=\"color: navy\">// </span><span style=\"color: green\">Beginn der Notfallepisode ist die Alarmierung (5043)</span>\r\n        qr.item<b> as </b><span style=\"color: maroon\">zeiten</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5037'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>          zeiten.item<b> as </b><span style=\"color: maroon\">zeitFeld</span><b> where </b><span style=\"color: navy\">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5043'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>            zeitFeld.answer<b> as </b><span style=\"color: maroon\">zeitAntwort</span><b> then</b><span style=\"color: navy\"> {\r\n</span>              zeitAntwort.value<b> as </b><span style=\"color: maroon\">beginn</span><span style=\"color: navy\"><b> -&gt; </b></span> episode.period<b> as </b><span style=\"color: maroon\">zeitraum</span><span style=\"color: navy\">, </span> zeitraum.start = <span style=\"color: maroon\">beginn</span> <i>&quot;beginn&quot;</i><span style=\"color: navy\">;</span>\r\n            <span style=\"color: navy\">}</span> <i>&quot;beginnAntwort&quot;</i><span style=\"color: navy\">;</span>\r\n          <span style=\"color: navy\">}</span> <i>&quot;beginnFeld&quot;</i><span style=\"color: navy\">;</span>\r\n        <span style=\"color: navy\">}</span> <i>&quot;zeiten&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;notfallepisode&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;einsatznummerFeld&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;strukturdaten&quot;</i><span style=\"color: navy\">;</span>\r\n<span style=\"color: navy\">}\r\n\r\n</span></pre></div>"
   },
   "url" : "http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung",
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-episodenzusammenfassung",
   "status" : "draft",
-  "date" : "2026-12-14T17:52:55+00:00",
+  "date" : "2026-12-14T20:37:02+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -58,12 +58,13 @@
     "mode" : "target",
     "alias" : "Encounter"
   }],
-  "import" : ["http://aktin.org/fhir/StructureMap/aktin-sm-prae-bewusstseinslage",
+  "import" : ["http://aktin.org/fhir/StructureMap/aktin-sm-prae-vitalparameter",
+  "http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde",
   "http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation"],
   "group" : [{
     "name" : "Episodenzusammenfassung",
     "typeMode" : "none",
-    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   ein Dokument-Bundle nach aktin-pr-prae-bundle-episodenzusammenfassung\r\nDas Hauptskript ist der einzige Einstieg der Transformation. Es\r\n1. legt das Bundle an (Typ document, Kennung, Zeitstempel),\r\n2. legt die Composition als erste Ressource an (aktin-pr-prae-episodenzusammenfassung),\r\n3. erzeugt die Bezugsressourcen aus den Angaben des Protokolls:\r\nPerson (Patientendaten, 5051), Einsatz (Einsatznummer, 5007),\r\nStandort des Rettungsmittels (Projekt-ID, 5004) und Notfallepisode (Einsatznummer, 5007),\r\n4. legt je Abschnitt der Composition den Kopf an und ruft die Module auf.\r\nJedes Modul bekommt das Bundle, seinen Abschnitt und die Verweise auf Person und Einsatz.\r\nEs schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein.\r\nAlle Ressourcen bekommen eine UUID als id, die fullUrl lautet urn:uuid:<id>.\r\nVerweise innerhalb des Dokuments nutzen dieselbe Form.\r\nEin Abschnitt entsteht nur, wenn die QuestionnaireResponse Angaben dafür enthält.\r\nMit jedem weiteren Modul wächst die Bedingung des Abschnitts um dessen Felder.",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   ein Dokument-Bundle nach aktin-pr-prae-bundle-episodenzusammenfassung\r\nDas Hauptskript ist der einzige Einstieg der Transformation. Es\r\n1. legt das Bundle an (Typ document, Kennung, Zeitstempel),\r\n2. legt die Composition als erste Ressource an (aktin-pr-prae-episodenzusammenfassung),\r\n3. erzeugt die Bezugsressourcen aus den Angaben des Protokolls:\r\nPerson (Patientendaten, 5051), Einsatz (Einsatznummer, 5007, und Zeiten des Einsatzablaufs, 5037),\r\nStandort des Rettungsmittels (Projekt-ID, 5004) und Notfallepisode (Einsatznummer, 5007),\r\n4. ruft je Abschnitt der Composition ein Modul auf.\r\nJe Abschnitt gibt es ein Modul. Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.\r\nEs legt seinen Abschnitt an, schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein.\r\nEin Abschnitt entsteht nur, wenn die QuestionnaireResponse Angaben dafür enthält. Die Bedingung steht im Modul.\r\nAlle Ressourcen bekommen eine UUID als id, die fullUrl lautet urn:uuid:<id>.\r\nVerweise innerhalb des Dokuments nutzen dieselbe Form.\r\nDie Reihenfolge der Aufrufe ist die Reihenfolge der Abschnitte im Dokument.",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -96,7 +97,53 @@
       }]
     },
     {
-      "name" : "kennung",
+      "name" : "typ",
+      "source" : [{
+        "context" : "qr"
+      }],
+      "target" : [{
+        "context" : "bundle",
+        "contextType" : "variable",
+        "element" : "type",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "document"
+        }]
+      }]
+    },
+    {
+      "name" : "zeitstempel",
+      "source" : [{
+        "context" : "qr",
+        "element" : "authored",
+        "variable" : "zeit"
+      }],
+      "target" : [{
+        "context" : "bundle",
+        "contextType" : "variable",
+        "element" : "timestamp",
+        "variable" : "zeitstempel",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "instant"
+        }]
+      },
+      {
+        "context" : "zeitstempel",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "cast",
+        "parameter" : [{
+          "valueId" : "zeit"
+        },
+        {
+          "valueString" : "string"
+        }]
+      }],
+      "documentation" : "Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen."
+    },
+    {
+      "name" : "dokument",
       "source" : [{
         "context" : "qr"
       }],
@@ -133,46 +180,8 @@
         {
           "valueId" : "bundleKennung"
         }]
-      }]
-    },
-    {
-      "name" : "typ",
-      "source" : [{
-        "context" : "qr"
-      }],
-      "target" : [{
-        "context" : "bundle",
-        "contextType" : "variable",
-        "element" : "type",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "document"
-        }]
-      }]
-    },
-    {
-      "name" : "zeitstempel",
-      "source" : [{
-        "context" : "qr",
-        "element" : "authored",
-        "variable" : "zeit"
-      }],
-      "target" : [{
-        "context" : "bundle",
-        "contextType" : "variable",
-        "element" : "timestamp",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueId" : "zeit"
-        }]
-      }]
-    },
-    {
-      "name" : "dokument",
-      "source" : [{
-        "context" : "qr"
-      }],
-      "target" : [{
+      },
+      {
         "context" : "bundle",
         "contextType" : "variable",
         "element" : "entry",
@@ -314,6 +323,40 @@
         }]
       }],
       "rule" : [{
+        "name" : "dokumentKennung",
+        "source" : [{
+          "context" : "qr"
+        }],
+        "target" : [{
+          "context" : "dokument",
+          "contextType" : "variable",
+          "element" : "identifier",
+          "variable" : "dokumentKennzeichen"
+        },
+        {
+          "context" : "dokumentKennzeichen",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "urn:ietf:rfc:3986"
+          }]
+        },
+        {
+          "context" : "dokumentKennzeichen",
+          "contextType" : "variable",
+          "element" : "value",
+          "transform" : "append",
+          "parameter" : [{
+            "valueString" : "urn:uuid:"
+          },
+          {
+            "valueId" : "bundleKennung"
+          }]
+        }],
+        "documentation" : "Die Composition trägt dieselbe Kennung wie das Bundle."
+      },
+      {
         "name" : "dokumentkopf",
         "source" : [{
           "context" : "qr"
@@ -350,260 +393,48 @@
         }]
       },
       {
-        "name" : "abschnittBefunde",
+        "name" : "vitalparameter",
         "source" : [{
-          "context" : "qr",
-          "condition" : "item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')).item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5075') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5207')).answer.exists()"
+          "context" : "qr"
         }],
-        "target" : [{
-          "context" : "dokument",
-          "contextType" : "variable",
-          "element" : "section",
-          "variable" : "abschnitt"
-        }],
-        "rule" : [{
-          "name" : "titel",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "target" : [{
-            "context" : "abschnitt",
-            "contextType" : "variable",
-            "element" : "title",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "Befunde"
-            }]
-          }]
-        },
-        {
-          "name" : "code",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "target" : [{
-            "context" : "abschnitt",
-            "contextType" : "variable",
-            "element" : "code",
-            "variable" : "code"
-          },
-          {
-            "context" : "code",
-            "contextType" : "variable",
-            "element" : "coding",
-            "variable" : "c"
-          },
-          {
-            "context" : "c",
-            "contextType" : "variable",
-            "element" : "system",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "http://loinc.org"
-            }]
-          },
-          {
-            "context" : "c",
-            "contextType" : "variable",
-            "element" : "code",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "29545-1"
-            }]
-          },
-          {
-            "context" : "c",
-            "contextType" : "variable",
-            "element" : "display",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "Physical findings note"
-            }]
-          },
-          {
-            "context" : "code",
-            "contextType" : "variable",
-            "element" : "text",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "Befunde"
-            }]
-          }]
-        },
-        {
-          "name" : "text",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "target" : [{
-            "context" : "abschnitt",
-            "contextType" : "variable",
-            "element" : "text",
-            "variable" : "text"
-          },
-          {
-            "context" : "text",
-            "contextType" : "variable",
-            "element" : "status",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "generated"
-            }]
-          },
-          {
-            "context" : "text",
-            "contextType" : "variable",
-            "element" : "div",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "<div xmlns=\"http://www.w3.org/1999/xhtml\">Befunde: siehe die strukturierten Einträge dieses Abschnitts.</div>"
-            }]
-          }]
-        },
-        {
-          "name" : "bewusstseinslage",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "dependent" : [{
-            "name" : "BewusstseinslageBefunde",
-            "variable" : ["qr",
-            "bundle",
-            "abschnitt",
-            "patientVerweis",
-            "einsatzVerweis"]
-          }]
-        }],
-        "documentation" : "Abschnitt Befunde (LOINC 29545-1). Bisher ein Modul: Bewusstseinslage (5075 im Erstbefund, 5207 im Abschlussbefund)."
+        "dependent" : [{
+          "name" : "AbschnittVitalparameter",
+          "variable" : ["qr",
+          "bundle",
+          "dokument",
+          "patientVerweis",
+          "einsatzVerweis"]
+        }]
       },
       {
-        "name" : "abschnittMedikation",
+        "name" : "befunde",
         "source" : [{
-          "context" : "qr",
-          "condition" : "item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5199').item.item.answer.exists()"
+          "context" : "qr"
         }],
-        "target" : [{
-          "context" : "dokument",
-          "contextType" : "variable",
-          "element" : "section",
-          "variable" : "abschnitt"
+        "dependent" : [{
+          "name" : "AbschnittBefunde",
+          "variable" : ["qr",
+          "bundle",
+          "dokument",
+          "patientVerweis",
+          "einsatzVerweis"]
+        }]
+      },
+      {
+        "name" : "medikation",
+        "source" : [{
+          "context" : "qr"
         }],
-        "rule" : [{
-          "name" : "titel",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "target" : [{
-            "context" : "abschnitt",
-            "contextType" : "variable",
-            "element" : "title",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "Medikation"
-            }]
-          }]
-        },
-        {
-          "name" : "code",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "target" : [{
-            "context" : "abschnitt",
-            "contextType" : "variable",
-            "element" : "code",
-            "variable" : "code"
-          },
-          {
-            "context" : "code",
-            "contextType" : "variable",
-            "element" : "coding",
-            "variable" : "c"
-          },
-          {
-            "context" : "c",
-            "contextType" : "variable",
-            "element" : "system",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "http://loinc.org"
-            }]
-          },
-          {
-            "context" : "c",
-            "contextType" : "variable",
-            "element" : "code",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "87232-5"
-            }]
-          },
-          {
-            "context" : "c",
-            "contextType" : "variable",
-            "element" : "display",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "Medication administration.brief"
-            }]
-          },
-          {
-            "context" : "code",
-            "contextType" : "variable",
-            "element" : "text",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "Medikation"
-            }]
-          }]
-        },
-        {
-          "name" : "text",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "target" : [{
-            "context" : "abschnitt",
-            "contextType" : "variable",
-            "element" : "text",
-            "variable" : "text"
-          },
-          {
-            "context" : "text",
-            "contextType" : "variable",
-            "element" : "status",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "generated"
-            }]
-          },
-          {
-            "context" : "text",
-            "contextType" : "variable",
-            "element" : "div",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "<div xmlns=\"http://www.w3.org/1999/xhtml\">Medikation: siehe die strukturierten Einträge dieses Abschnitts.</div>"
-            }]
-          }]
-        },
-        {
-          "name" : "medikation",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "dependent" : [{
-            "name" : "MedikationGaben",
-            "variable" : ["qr",
-            "bundle",
-            "abschnitt",
-            "patientVerweis",
-            "einsatzVerweis"]
-          }]
-        }],
-        "documentation" : "Abschnitt Medikation (LOINC 87232-5). Modul: Medikation (Gruppe 5199 mit den Untergruppen 5281 und 5282)."
+        "dependent" : [{
+          "name" : "AbschnittMedikation",
+          "variable" : ["qr",
+          "bundle",
+          "dokument",
+          "patientVerweis",
+          "einsatzVerweis"]
+        }]
       }],
-      "documentation" : "Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle\r\nund die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung."
+      "documentation" : "Kennung des Bundles, Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle\r\nund die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung."
     }]
   },
   {
@@ -754,7 +585,7 @@
   {
     "name" : "Person",
     "typeMode" : "none",
-    "documentation" : "Person aus den Patientendaten (5051): Geschlecht (5054) und Geburtsdatum (5058).\r\nName, Anschrift und Versicherung folgen mit dem Modul für die Angaben zur Person.",
+    "documentation" : "Person aus den Patientendaten (5051): Geschlecht (5054), Geburtsdatum (5058), Postleitzahl (5061)\r\nund Krankenversichertennummer der GKV (5065). Name, übrige Anschrift und Kostenträger folgen.",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -868,6 +699,127 @@
             }]
           }]
         }]
+      },
+      {
+        "name" : "postleitzahlFeld",
+        "source" : [{
+          "context" : "kapitel",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5061'"
+        }],
+        "rule" : [{
+          "name" : "postleitzahlAntwort",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort"
+          }],
+          "rule" : [{
+            "name" : "postleitzahl",
+            "source" : [{
+              "context" : "antwort",
+              "element" : "value",
+              "variable" : "plz"
+            }],
+            "target" : [{
+              "context" : "person",
+              "contextType" : "variable",
+              "element" : "address",
+              "variable" : "anschrift"
+            },
+            {
+              "context" : "anschrift",
+              "contextType" : "variable",
+              "element" : "postalCode",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "plz"
+              }]
+            }]
+          }]
+        }]
+      },
+      {
+        "name" : "versichertennummerFeld",
+        "source" : [{
+          "context" : "kapitel",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5065'"
+        }],
+        "rule" : [{
+          "name" : "versichertennummerAntwort",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort",
+            "condition" : "value.matches('^[A-Z][0-9]{9}$')"
+          }],
+          "rule" : [{
+            "name" : "versichertennummer",
+            "source" : [{
+              "context" : "antwort",
+              "element" : "value",
+              "variable" : "nummer"
+            }],
+            "target" : [{
+              "context" : "person",
+              "contextType" : "variable",
+              "element" : "identifier",
+              "variable" : "k"
+            },
+            {
+              "context" : "k",
+              "contextType" : "variable",
+              "element" : "type",
+              "variable" : "typ"
+            },
+            {
+              "context" : "typ",
+              "contextType" : "variable",
+              "element" : "coding",
+              "variable" : "c"
+            },
+            {
+              "context" : "c",
+              "contextType" : "variable",
+              "element" : "system",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://fhir.de/CodeSystem/identifier-type-de-basis"
+              }]
+            },
+            {
+              "context" : "c",
+              "contextType" : "variable",
+              "element" : "code",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "KVZ10"
+              }]
+            },
+            {
+              "context" : "k",
+              "contextType" : "variable",
+              "element" : "system",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://fhir.de/sid/gkv/kvid-10"
+              }]
+            },
+            {
+              "context" : "k",
+              "contextType" : "variable",
+              "element" : "value",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "nummer"
+              }]
+            }]
+          }]
+        }],
+        "documentation" : "Versichertennummer (5065): Nur eine Krankenversichertennummer der GKV (ein Großbuchstabe, neun Ziffern) wird zur Kennung der Person.\r\nAndere Nummern gehören zum Kostenträger (Coverage, Priorität 2)."
       }]
     }]
   },
@@ -988,6 +940,96 @@
           "valueId" : "patient"
         }]
       }]
+    },
+    {
+      "name" : "zeiten",
+      "source" : [{
+        "context" : "qr",
+        "element" : "item",
+        "variable" : "zeiten",
+        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"
+      }],
+      "rule" : [{
+        "name" : "alarmierungFeld",
+        "source" : [{
+          "context" : "zeiten",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5043'"
+        }],
+        "rule" : [{
+          "name" : "alarmierungAntwort",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort"
+          }],
+          "rule" : [{
+            "name" : "alarmierung",
+            "source" : [{
+              "context" : "antwort",
+              "element" : "value",
+              "variable" : "beginn"
+            }],
+            "target" : [{
+              "context" : "einsatz",
+              "contextType" : "variable",
+              "element" : "period",
+              "variable" : "zeitraum"
+            },
+            {
+              "context" : "zeitraum",
+              "contextType" : "variable",
+              "element" : "start",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "beginn"
+              }]
+            }]
+          }]
+        }]
+      },
+      {
+        "name" : "uebergabeFeld",
+        "source" : [{
+          "context" : "zeiten",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5049'"
+        }],
+        "rule" : [{
+          "name" : "uebergabeAntwort",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort"
+          }],
+          "rule" : [{
+            "name" : "uebergabe",
+            "source" : [{
+              "context" : "antwort",
+              "element" : "value",
+              "variable" : "ende"
+            }],
+            "target" : [{
+              "context" : "einsatz",
+              "contextType" : "variable",
+              "element" : "period",
+              "variable" : "zeitraum"
+            },
+            {
+              "context" : "zeitraum",
+              "contextType" : "variable",
+              "element" : "end",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "ende"
+              }]
+            }]
+          }]
+        }]
+      }],
+      "documentation" : "Zeitraum des Einsatzes aus den Zeiten des Einsatzablaufs (5037): Alarmierung (5043) bis Patientenübergabe (5049)"
     },
     {
       "name" : "strukturdaten",
@@ -1380,6 +1422,56 @@
                 "valueId" : "patient"
               }]
             }]
+          },
+          {
+            "name" : "zeiten",
+            "source" : [{
+              "context" : "qr",
+              "element" : "item",
+              "variable" : "zeiten",
+              "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"
+            }],
+            "rule" : [{
+              "name" : "beginnFeld",
+              "source" : [{
+                "context" : "zeiten",
+                "element" : "item",
+                "variable" : "zeitFeld",
+                "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5043'"
+              }],
+              "rule" : [{
+                "name" : "beginnAntwort",
+                "source" : [{
+                  "context" : "zeitFeld",
+                  "element" : "answer",
+                  "variable" : "zeitAntwort"
+                }],
+                "rule" : [{
+                  "name" : "beginn",
+                  "source" : [{
+                    "context" : "zeitAntwort",
+                    "element" : "value",
+                    "variable" : "beginn"
+                  }],
+                  "target" : [{
+                    "context" : "episode",
+                    "contextType" : "variable",
+                    "element" : "period",
+                    "variable" : "zeitraum"
+                  },
+                  {
+                    "context" : "zeitraum",
+                    "contextType" : "variable",
+                    "element" : "start",
+                    "transform" : "copy",
+                    "parameter" : [{
+                      "valueId" : "beginn"
+                    }]
+                  }]
+                }]
+              }]
+            }],
+            "documentation" : "Beginn der Notfallepisode ist die Alarmierung (5043)"
           }]
         }],
         "documentation" : "Einsatznummer (5007): Kennung des Einsatzes und der Notfallepisode"

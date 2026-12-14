@@ -46,6 +46,7 @@
   "group" : [{
     "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-medikamente",
     "target" : "http://fhir.de/CodeSystem/bfarm/atc",
+    "targetVersion" : "2026",
     "element" : [{
       "code" : "1001iv",
       "display" : "Fentanyl i.v.",
@@ -1739,176 +1740,110 @@
       "code" : "1497xx",
       "display" : "vorbehandelt mit Sedativa/Antiepileptika (sämtliche Applikationsformen)",
       "target" : [{
-        "code" : "N05C",
-        "display" : "HYPNOTICS AND SEDATIVES",
+        "code" : "N",
+        "display" : "NERVOUS SYSTEM",
         "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-      },
-      {
-        "code" : "N03",
-        "display" : "ANTIEPILEPTICS",
-        "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+        "comment" : "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
       }]
     },
     {
       "code" : "1498iv",
       "display" : "sonstiges Sedativum/Antiepileptikum i.v.",
       "target" : [{
-        "code" : "N05C",
-        "display" : "HYPNOTICS AND SEDATIVES",
+        "code" : "N",
+        "display" : "NERVOUS SYSTEM",
         "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-      },
-      {
-        "code" : "N03",
-        "display" : "ANTIEPILEPTICS",
-        "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+        "comment" : "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
       }]
     },
     {
       "code" : "1498io",
       "display" : "sonstiges Sedativum/Antiepileptikum i.o.",
       "target" : [{
-        "code" : "N05C",
-        "display" : "HYPNOTICS AND SEDATIVES",
+        "code" : "N",
+        "display" : "NERVOUS SYSTEM",
         "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-      },
-      {
-        "code" : "N03",
-        "display" : "ANTIEPILEPTICS",
-        "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+        "comment" : "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
       }]
     },
     {
       "code" : "1498im",
       "display" : "sonstiges Sedativum/Antiepileptikum i.m.",
       "target" : [{
-        "code" : "N05C",
-        "display" : "HYPNOTICS AND SEDATIVES",
+        "code" : "N",
+        "display" : "NERVOUS SYSTEM",
         "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-      },
-      {
-        "code" : "N03",
-        "display" : "ANTIEPILEPTICS",
-        "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+        "comment" : "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
       }]
     },
     {
       "code" : "1498sc",
       "display" : "sonstiges Sedativum/Antiepileptikum s.c.",
       "target" : [{
-        "code" : "N05C",
-        "display" : "HYPNOTICS AND SEDATIVES",
+        "code" : "N",
+        "display" : "NERVOUS SYSTEM",
         "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-      },
-      {
-        "code" : "N03",
-        "display" : "ANTIEPILEPTICS",
-        "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+        "comment" : "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
       }]
     },
     {
       "code" : "1498nl",
       "display" : "sonstiges Sedativum/Antiepileptikum nasal",
       "target" : [{
-        "code" : "N05C",
-        "display" : "HYPNOTICS AND SEDATIVES",
+        "code" : "N",
+        "display" : "NERVOUS SYSTEM",
         "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-      },
-      {
-        "code" : "N03",
-        "display" : "ANTIEPILEPTICS",
-        "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+        "comment" : "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
       }]
     },
     {
       "code" : "1498ih",
       "display" : "sonstiges Sedativum/Antiepileptikum inhalativ",
       "target" : [{
-        "code" : "N05C",
-        "display" : "HYPNOTICS AND SEDATIVES",
+        "code" : "N",
+        "display" : "NERVOUS SYSTEM",
         "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-      },
-      {
-        "code" : "N03",
-        "display" : "ANTIEPILEPTICS",
-        "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+        "comment" : "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
       }]
     },
     {
       "code" : "1498po",
       "display" : "sonstiges Sedativum/Antiepileptikum oral",
       "target" : [{
-        "code" : "N05C",
-        "display" : "HYPNOTICS AND SEDATIVES",
+        "code" : "N",
+        "display" : "NERVOUS SYSTEM",
         "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-      },
-      {
-        "code" : "N03",
-        "display" : "ANTIEPILEPTICS",
-        "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+        "comment" : "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
       }]
     },
     {
       "code" : "1498sl",
       "display" : "sonstiges Sedativum/Antiepileptikum sublingual/bukkal",
       "target" : [{
-        "code" : "N05C",
-        "display" : "HYPNOTICS AND SEDATIVES",
+        "code" : "N",
+        "display" : "NERVOUS SYSTEM",
         "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-      },
-      {
-        "code" : "N03",
-        "display" : "ANTIEPILEPTICS",
-        "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+        "comment" : "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
       }]
     },
     {
       "code" : "1498rl",
       "display" : "sonstiges Sedativum/Antiepileptikum rektal",
       "target" : [{
-        "code" : "N05C",
-        "display" : "HYPNOTICS AND SEDATIVES",
+        "code" : "N",
+        "display" : "NERVOUS SYSTEM",
         "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-      },
-      {
-        "code" : "N03",
-        "display" : "ANTIEPILEPTICS",
-        "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+        "comment" : "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
       }]
     },
     {
       "code" : "1498td",
       "display" : "sonstiges Sedativum/Antiepileptikum transdermal",
       "target" : [{
-        "code" : "N05C",
-        "display" : "HYPNOTICS AND SEDATIVES",
+        "code" : "N",
+        "display" : "NERVOUS SYSTEM",
         "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
-      },
-      {
-        "code" : "N03",
-        "display" : "ANTIEPILEPTICS",
-        "equivalence" : "wider",
-        "comment" : "MIND kombiniert Sedativa und Antiepileptika; ATC N05C und N03."
+        "comment" : "Die Spezifikation fasst Sedativa (N05C) und Antiepileptika (N03) in einem Code zusammen. Die erste gemeinsame Ebene ist N."
       }]
     },
     {
@@ -1988,176 +1923,110 @@
       "code" : "1597xx",
       "display" : "vorbehandelt mit Antihypertensiva/Vasodilatantien (sämtliche Applikationsformen)",
       "target" : [{
-        "code" : "C02",
-        "display" : "ANTIHYPERTENSIVES",
+        "code" : "C",
+        "display" : "CARDIOVASCULAR SYSTEM",
         "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-      },
-      {
-        "code" : "C01D",
-        "display" : "VASODILATORS USED IN CARDIAC DISEASES",
-        "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+        "comment" : "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
       }]
     },
     {
       "code" : "1598iv",
       "display" : "sonstiges Antihypertensivum/Vasodilatans i.v.",
       "target" : [{
-        "code" : "C02",
-        "display" : "ANTIHYPERTENSIVES",
+        "code" : "C",
+        "display" : "CARDIOVASCULAR SYSTEM",
         "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-      },
-      {
-        "code" : "C01D",
-        "display" : "VASODILATORS USED IN CARDIAC DISEASES",
-        "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+        "comment" : "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
       }]
     },
     {
       "code" : "1598io",
       "display" : "sonstiges Antihypertensivum/Vasodilatans i.o.",
       "target" : [{
-        "code" : "C02",
-        "display" : "ANTIHYPERTENSIVES",
+        "code" : "C",
+        "display" : "CARDIOVASCULAR SYSTEM",
         "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-      },
-      {
-        "code" : "C01D",
-        "display" : "VASODILATORS USED IN CARDIAC DISEASES",
-        "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+        "comment" : "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
       }]
     },
     {
       "code" : "1598im",
       "display" : "sonstiges Antihypertensivum/Vasodilatans i.m.",
       "target" : [{
-        "code" : "C02",
-        "display" : "ANTIHYPERTENSIVES",
+        "code" : "C",
+        "display" : "CARDIOVASCULAR SYSTEM",
         "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-      },
-      {
-        "code" : "C01D",
-        "display" : "VASODILATORS USED IN CARDIAC DISEASES",
-        "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+        "comment" : "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
       }]
     },
     {
       "code" : "1598sc",
       "display" : "sonstiges Antihypertensivum/Vasodilatans s.c.",
       "target" : [{
-        "code" : "C02",
-        "display" : "ANTIHYPERTENSIVES",
+        "code" : "C",
+        "display" : "CARDIOVASCULAR SYSTEM",
         "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-      },
-      {
-        "code" : "C01D",
-        "display" : "VASODILATORS USED IN CARDIAC DISEASES",
-        "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+        "comment" : "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
       }]
     },
     {
       "code" : "1598nl",
       "display" : "sonstiges Antihypertensivum/Vasodilatans nasal",
       "target" : [{
-        "code" : "C02",
-        "display" : "ANTIHYPERTENSIVES",
+        "code" : "C",
+        "display" : "CARDIOVASCULAR SYSTEM",
         "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-      },
-      {
-        "code" : "C01D",
-        "display" : "VASODILATORS USED IN CARDIAC DISEASES",
-        "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+        "comment" : "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
       }]
     },
     {
       "code" : "1598ih",
       "display" : "sonstiges Antihypertensivum/Vasodilatans inhalativ",
       "target" : [{
-        "code" : "C02",
-        "display" : "ANTIHYPERTENSIVES",
+        "code" : "C",
+        "display" : "CARDIOVASCULAR SYSTEM",
         "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-      },
-      {
-        "code" : "C01D",
-        "display" : "VASODILATORS USED IN CARDIAC DISEASES",
-        "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+        "comment" : "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
       }]
     },
     {
       "code" : "1598po",
       "display" : "sonstiges Antihypertensivum/Vasodilatans oral",
       "target" : [{
-        "code" : "C02",
-        "display" : "ANTIHYPERTENSIVES",
+        "code" : "C",
+        "display" : "CARDIOVASCULAR SYSTEM",
         "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-      },
-      {
-        "code" : "C01D",
-        "display" : "VASODILATORS USED IN CARDIAC DISEASES",
-        "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+        "comment" : "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
       }]
     },
     {
       "code" : "1598sl",
       "display" : "sonstiges Antihypertensivum/Vasodilatans sublingual/bukkal",
       "target" : [{
-        "code" : "C02",
-        "display" : "ANTIHYPERTENSIVES",
+        "code" : "C",
+        "display" : "CARDIOVASCULAR SYSTEM",
         "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-      },
-      {
-        "code" : "C01D",
-        "display" : "VASODILATORS USED IN CARDIAC DISEASES",
-        "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+        "comment" : "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
       }]
     },
     {
       "code" : "1598rl",
       "display" : "sonstiges Antihypertensivum/Vasodilatans rektal",
       "target" : [{
-        "code" : "C02",
-        "display" : "ANTIHYPERTENSIVES",
+        "code" : "C",
+        "display" : "CARDIOVASCULAR SYSTEM",
         "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-      },
-      {
-        "code" : "C01D",
-        "display" : "VASODILATORS USED IN CARDIAC DISEASES",
-        "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+        "comment" : "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
       }]
     },
     {
       "code" : "1598td",
       "display" : "sonstiges Antihypertensivum/Vasodilatans transdermal",
       "target" : [{
-        "code" : "C02",
-        "display" : "ANTIHYPERTENSIVES",
+        "code" : "C",
+        "display" : "CARDIOVASCULAR SYSTEM",
         "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
-      },
-      {
-        "code" : "C01D",
-        "display" : "VASODILATORS USED IN CARDIAC DISEASES",
-        "equivalence" : "wider",
-        "comment" : "ATC C02 und C01D als Sammelgruppen für Antihypertensiva/Vasodilatatoren."
+        "comment" : "Die Spezifikation fasst Antihypertensiva (C02) und Vasodilatantien (C01D) in einem Code zusammen. Die erste gemeinsame Ebene ist C."
       }]
     },
     {
@@ -2772,64 +2641,40 @@
       "code" : "1902iv",
       "display" : "Methyl-/Prednisolon i.v.",
       "target" : [{
-        "code" : "H02AB04",
-        "display" : "methylprednisolone",
+        "code" : "H02AB",
+        "display" : "Glucocorticoids",
         "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
-      },
-      {
-        "code" : "H02AB06",
-        "display" : "prednisolone",
-        "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
+        "comment" : "Die Spezifikation fasst Methylprednisolon (H02AB04) und Prednisolon (H02AB06) in einem Code zusammen. Ziel ist die gemeinsame Gruppe H02AB."
       }]
     },
     {
       "code" : "1902io",
       "display" : "Methyl-/Prednisolon i.o.",
       "target" : [{
-        "code" : "H02AB04",
-        "display" : "methylprednisolone",
+        "code" : "H02AB",
+        "display" : "Glucocorticoids",
         "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
-      },
-      {
-        "code" : "H02AB06",
-        "display" : "prednisolone",
-        "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
+        "comment" : "Die Spezifikation fasst Methylprednisolon (H02AB04) und Prednisolon (H02AB06) in einem Code zusammen. Ziel ist die gemeinsame Gruppe H02AB."
       }]
     },
     {
       "code" : "1902ih",
       "display" : "Methyl-/Prednisolon inhalativ",
       "target" : [{
-        "code" : "H02AB04",
-        "display" : "methylprednisolone",
+        "code" : "H02AB",
+        "display" : "Glucocorticoids",
         "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
-      },
-      {
-        "code" : "H02AB06",
-        "display" : "prednisolone",
-        "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
+        "comment" : "Die Spezifikation fasst Methylprednisolon (H02AB04) und Prednisolon (H02AB06) in einem Code zusammen. Ziel ist die gemeinsame Gruppe H02AB."
       }]
     },
     {
       "code" : "1902rl",
       "display" : "Methyl-/Prednisolon rektal",
       "target" : [{
-        "code" : "H02AB04",
-        "display" : "methylprednisolone",
+        "code" : "H02AB",
+        "display" : "Glucocorticoids",
         "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
-      },
-      {
-        "code" : "H02AB06",
-        "display" : "prednisolone",
-        "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; ATC H02AB04 und H02AB06."
+        "comment" : "Die Spezifikation fasst Methylprednisolon (H02AB04) und Prednisolon (H02AB06) in einem Code zusammen. Ziel ist die gemeinsame Gruppe H02AB."
       }]
     },
     {
@@ -4298,11 +4143,20 @@
         "equivalence" : "wider",
         "comment" : "ATC V03 als Sammelgruppe für sonstige therapeutische Produkte."
       }]
+    },
+    {
+      "code" : "999999",
+      "display" : "kein Medikament",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Negativaussage, kein Medikament und daher kein Ziel. Das Modul Medikation erzeugt dafür keine Ressource."
+      }]
     }]
   },
   {
     "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen",
     "target" : "http://fhir.de/CodeSystem/bfarm/atc",
+    "targetVersion" : "2026",
     "element" : [{
       "code" : "999999",
       "display" : "keine Infusion",

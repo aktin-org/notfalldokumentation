@@ -101,21 +101,19 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-notfalle
       "definition" : "Einsatznummer, unter der die Leitstelle oder der Rettungsdienst den Einsatz führt. Sie ordnet das Notfalleinsatzprotokoll dem Aufenthalt in der Notaufnahme zu.",
       "min" : 1,
       "max" : "1",
-      "patternIdentifier" : {
-        "type" : {
-          "coding" : [{
-            "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type",
-            "code" : "EINSATZ",
-            "display" : "Einsatznummer"
-          }]
-        }
-      },
       "mustSupport" : true
     },
     {
       "id" : "EpisodeOfCare.identifier:Einsatznummer.type",
       "path" : "EpisodeOfCare.identifier.type",
       "min" : 1,
+      "patternCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type",
+          "code" : "EINSATZ",
+          "display" : "Einsatznummer"
+        }]
+      },
       "mustSupport" : true
     },
     {

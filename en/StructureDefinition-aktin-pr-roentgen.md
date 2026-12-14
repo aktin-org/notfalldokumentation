@@ -53,7 +53,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-roentgen
       "code" : "DEU"
     }]
   }],
-  "purpose" : "Hinweise, bitte beachten\n\nDieses AKTIN-Profil zu 'Procedure' ist direkt abgeleitet vom Profil des bekannten Bausteins 'ISiKProzedur'.\nEs gibt die formalen Erfordernisse an, welche die AKTIN-spezifischen Eigenschaften\nzum existierendes Profil zusätzlich vorhanden sein müssen und welche Constraints gelten.\nDiese sind im 'Differential View' direkt ersichtlich.\n\nEs dient dem Aufzeigen der semantischen Annotationen des zugrundeliegenden Konzepts und optional der Bindung\nder Valusets an Antwort-Auswahllisten, kodierten Zusatzinformationen und Maßeinheiten.",
+  "purpose" : "Hinweise, bitte beachten\n\nDieses AKTIN-Profil zu 'Procedure' ist ein eigenständiges Profil nach dem Vorbild von 'ISiKProzedur'.\nEs leitet nicht von 'ISiKProzedur' ab, weil eine Vorgabe des Vorbilds eine Aussage des Datensatzes ausschließt.\nEs übernimmt die Festlegungen des Vorbilds und lockert nur diese Vorgabe. Die Abweichung und ihre Begründung\nstehen im Kommentar des Profils. Eine Instanz, die auch die strengere Vorgabe erfüllt, ist weiterhin nach 'ISiKProzedur' gültig.",
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",
@@ -78,14 +78,19 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-roentgen
   "kind" : "resource",
   "abstract" : false,
   "type" : "Procedure",
-  "baseDefinition" : "https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur",
+  "baseDefinition" : "http://hl7.org/fhir/StructureDefinition/Procedure",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{
       "id" : "Procedure",
       "path" : "Procedure",
       "definition" : "Durchgeführte Röntgenuntersuchung mit Untersuchungsregion",
-      "comment" : "Profil ist Übersicht über AKTIN-spezifische Gegebenheiten"
+      "comment" : "Eigenständiges Profil nach dem Vorbild von ISiKProzedur (ISiK 6.0.0). Abweichung: performed[x] ist 0..1 statt 1..1 und nur bei status = completed Pflicht. Begründung: Der Datensatz kennt die Antworten „nein“ und „unbekannt“, für die es keinen Durchführungszeitpunkt gibt."
+    },
+    {
+      "id" : "Procedure.status",
+      "path" : "Procedure.status",
+      "mustSupport" : true
     },
     {
       "id" : "Procedure.category",
@@ -96,23 +101,40 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-roentgen
           "code" : "363679005",
           "display" : "Imaging (procedure)"
         }]
-      }
+      },
+      "mustSupport" : true
+    },
+    {
+      "id" : "Procedure.code",
+      "path" : "Procedure.code",
+      "min" : 1,
+      "mustSupport" : true
     },
     {
       "id" : "Procedure.code.coding",
       "path" : "Procedure.code.coding",
-      "min" : 1
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "pattern",
+          "path" : "$this"
+        }],
+        "rules" : "open"
+      },
+      "min" : 1,
+      "mustSupport" : true
     },
     {
       "id" : "Procedure.code.coding:SNOMED-CT",
       "path" : "Procedure.code.coding",
       "sliceName" : "SNOMED-CT",
       "min" : 1,
+      "max" : "1",
       "patternCoding" : {
         "system" : "http://snomed.info/sct",
         "code" : "363680008",
         "display" : "Radiographic imaging procedure (procedure)"
-      }
+      },
+      "mustSupport" : true
     },
     {
       "id" : "Procedure.subject",
@@ -120,7 +142,18 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-roentgen
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-patient"]
-      }]
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Procedure.encounter",
+      "path" : "Procedure.encounter",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Procedure.performed[x]",
+      "path" : "Procedure.performed[x]",
+      "mustSupport" : true
     },
     {
       "id" : "Procedure.bodySite",

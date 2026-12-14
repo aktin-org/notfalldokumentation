@@ -162,9 +162,6 @@
     "http://fhir.de/StructureDefinition/Entlassungsgrund": [
       "Encounter.hospitalization.dischargeDisposition"
     ],
-    "http://fhir.de/StructureDefinition/ProzedurDokumentationsdatum": [
-      "Procedure"
-    ],
     "http://fhir.de/StructureDefinition/Wahlleistung": [
       "Encounter.hospitalization"
     ],
@@ -180,8 +177,7 @@
       "Condition.onset[x]"
     ],
     "http://fhir.de/StructureDefinition/seitenlokalisation": [
-      "Condition.code.coding",
-      "Procedure.code.coding"
+      "Condition.code.coding"
     ],
     "http://hl7.org/fhir/5.0/StructureDefinition/extension-Dosage.asNeededFor": [
       "MedicationStatement.dosage"
@@ -196,15 +192,10 @@
       "AllergyIntolerance"
     ],
     "http://hl7.org/fhir/StructureDefinition/bodySite": [
-      "Condition.bodySite",
-      "Procedure.bodySite"
+      "Condition.bodySite"
     ],
     "http://hl7.org/fhir/StructureDefinition/condition-related": [
       "Condition"
-    ],
-    "http://hl7.org/fhir/StructureDefinition/data-absent-reason": [
-      "Bundle.entry.resource.performedDateTime",
-      "Procedure.performedDateTime"
     ],
     "http://hl7.org/fhir/StructureDefinition/elementdefinition-bestpractice": [
       "StructureDefinition.snapshot.element.constraint"

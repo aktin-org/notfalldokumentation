@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-medikation",
   "status" : "draft",
-  "date" : "2026-12-14T17:52:55+00:00",
+  "date" : "2026-12-14T20:37:02+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -48,6 +48,11 @@
     "alias" : "Bundle"
   },
   {
+    "url" : "http://hl7.org/fhir/StructureDefinition/Composition",
+    "mode" : "target",
+    "alias" : "Composition"
+  },
+  {
     "url" : "http://hl7.org/fhir/StructureDefinition/MedicationAdministration",
     "mode" : "target",
     "alias" : "MedicationAdministration"
@@ -58,9 +63,9 @@
     "alias" : "MedicationStatement"
   }],
   "group" : [{
-    "name" : "MedikationGaben",
+    "name" : "AbschnittMedikation",
     "typeMode" : "none",
-    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nGruppe \"Medikamentöse Therapie\" (5199) mit den wiederholbaren Untergruppen\r\n- \"Einzelne Medikamentengabe\" (5281): Medikamente (5200), Dosis (5202)\r\n- \"Einzelne Infusionsgabe\" (5282):    Infusionen (5201), Infusionsmenge (5203)\r\nZiel:   je Untergruppe eine Ressource:\r\n- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,\r\nzum Beispiel 1001iv = Fentanyl i.v.\r\n- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx\r\n(\"vorbehandelt mit ...\"), zum Beispiel 1097xx.\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nEs bekommt das Bundle, den Abschnitt Medikation der Composition und die Verweise auf Person und Einsatz.\r\nJe Ressource eine UUID als id, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt.\r\nÜbersetzung der Codes:\r\n- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)\r\n- ATC:              ConceptMap aktin-cm-medikamente-atc\r\n- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg\r\nDosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum\r\nMedikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nGruppe \"Medikamentöse Therapie\" (5199) mit den wiederholbaren Untergruppen\r\n- \"Einzelne Medikamentengabe\" (5281): Medikamente (5200), Dosis (5202)\r\n- \"Einzelne Infusionsgabe\" (5282):    Infusionen (5201), Infusionsmenge (5203)\r\nZiel:   je Untergruppe eine Ressource:\r\n- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,\r\nzum Beispiel 1001iv = Fentanyl i.v.\r\n- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx\r\n(\"vorbehandelt mit ...\"), zum Beispiel 1097xx.\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nEs bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.\r\nEs legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.\r\nJe Ressource eine UUID als id, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt.\r\nÜbersetzung der Codes:\r\n- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)\r\n- ATC:              ConceptMap aktin-cm-medikamente-atc\r\n- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg\r\nDosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum\r\nMedikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -72,7 +77,8 @@
       "mode" : "target"
     },
     {
-      "name" : "abschnitt",
+      "name" : "dokument",
+      "type" : "Composition",
       "mode" : "target"
     },
     {
@@ -84,180 +90,301 @@
       "mode" : "target"
     }],
     "rule" : [{
-      "name" : "medikamentoeseTherapie",
+      "name" : "abschnitt",
       "source" : [{
         "context" : "qr",
-        "element" : "item",
-        "variable" : "kapitel",
-        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5199'"
+        "condition" : "item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5199').item.item.answer.where(value.code != '999999').exists()"
+      }],
+      "target" : [{
+        "context" : "dokument",
+        "contextType" : "variable",
+        "element" : "section",
+        "variable" : "abschnitt"
       }],
       "rule" : [{
-        "name" : "einzelneGabe",
+        "name" : "titel",
         "source" : [{
-          "context" : "kapitel",
+          "context" : "qr"
+        }],
+        "target" : [{
+          "context" : "abschnitt",
+          "contextType" : "variable",
+          "element" : "title",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Medikation"
+          }]
+        }]
+      },
+      {
+        "name" : "code",
+        "source" : [{
+          "context" : "qr"
+        }],
+        "target" : [{
+          "context" : "abschnitt",
+          "contextType" : "variable",
+          "element" : "code",
+          "variable" : "code"
+        },
+        {
+          "context" : "code",
+          "contextType" : "variable",
+          "element" : "coding",
+          "variable" : "c"
+        },
+        {
+          "context" : "c",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "http://loinc.org"
+          }]
+        },
+        {
+          "context" : "c",
+          "contextType" : "variable",
+          "element" : "code",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "87232-5"
+          }]
+        },
+        {
+          "context" : "c",
+          "contextType" : "variable",
+          "element" : "display",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Medication administration.brief"
+          }]
+        },
+        {
+          "context" : "code",
+          "contextType" : "variable",
+          "element" : "text",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Medikation"
+          }]
+        }]
+      },
+      {
+        "name" : "text",
+        "source" : [{
+          "context" : "qr"
+        }],
+        "target" : [{
+          "context" : "abschnitt",
+          "contextType" : "variable",
+          "element" : "text",
+          "variable" : "text"
+        },
+        {
+          "context" : "text",
+          "contextType" : "variable",
+          "element" : "status",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "generated"
+          }]
+        },
+        {
+          "context" : "text",
+          "contextType" : "variable",
+          "element" : "div",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "<div xmlns=\"http://www.w3.org/1999/xhtml\">Medikation: siehe die strukturierten Einträge dieses Abschnitts.</div>"
+          }]
+        }]
+      },
+      {
+        "name" : "medikamentoeseTherapie",
+        "source" : [{
+          "context" : "qr",
           "element" : "item",
-          "variable" : "eintrag",
-          "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5281') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5282')"
+          "variable" : "kapitel",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5199'"
         }],
         "rule" : [{
-          "name" : "medikamentOderInfusion",
+          "name" : "einzelneGabe",
           "source" : [{
-            "context" : "eintrag",
+            "context" : "kapitel",
             "element" : "item",
-            "variable" : "feld",
-            "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5200') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5201')"
+            "variable" : "eintrag",
+            "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5281') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5282')"
           }],
           "rule" : [{
-            "name" : "gabe",
+            "name" : "medikamentOderInfusion",
             "source" : [{
-              "context" : "feld",
-              "element" : "answer",
-              "variable" : "antwort",
-              "condition" : "value.code.endsWith('xx').not()"
-            }],
-            "target" : [{
-              "context" : "bundle",
-              "contextType" : "variable",
-              "element" : "entry",
-              "variable" : "eintragImBundle"
-            },
-            {
-              "context" : "eintragImBundle",
-              "contextType" : "variable",
-              "element" : "resource",
-              "variable" : "gabe",
-              "transform" : "create",
-              "parameter" : [{
-                "valueString" : "MedicationAdministration"
-              }]
-            },
-            {
-              "context" : "gabe",
-              "contextType" : "variable",
-              "element" : "id",
-              "variable" : "kennung",
-              "transform" : "uuid"
-            },
-            {
-              "context" : "eintragImBundle",
-              "contextType" : "variable",
-              "element" : "fullUrl",
-              "transform" : "append",
-              "parameter" : [{
-                "valueString" : "urn:uuid:"
-              },
-              {
-                "valueId" : "kennung"
-              }]
-            },
-            {
-              "context" : "abschnitt",
-              "contextType" : "variable",
-              "element" : "entry",
-              "variable" : "verweis"
-            },
-            {
-              "context" : "verweis",
-              "contextType" : "variable",
-              "element" : "reference",
-              "transform" : "append",
-              "parameter" : [{
-                "valueString" : "urn:uuid:"
-              },
-              {
-                "valueId" : "kennung"
-              }]
+              "context" : "eintrag",
+              "element" : "item",
+              "variable" : "feld",
+              "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5200') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5201')"
             }],
             "rule" : [{
-              "name" : "gabeFuellen",
+              "name" : "gabe",
               "source" : [{
-                "context" : "antwort"
+                "context" : "feld",
+                "element" : "answer",
+                "variable" : "antwort",
+                "condition" : "value.code.endsWith('xx').not() and (value.code != '999999')"
               }],
-              "dependent" : [{
-                "name" : "Medikationsgabe",
-                "variable" : ["qr", "eintrag", "antwort", "gabe", "patient", "einsatz"]
-              }]
-            }],
-            "documentation" : "Gabe im Einsatz: Code endet nicht auf xx"
-          },
-          {
-            "name" : "vorbehandlung",
-            "source" : [{
-              "context" : "feld",
-              "element" : "answer",
-              "variable" : "antwort",
-              "condition" : "value.code.endsWith('xx')"
-            }],
-            "target" : [{
-              "context" : "bundle",
-              "contextType" : "variable",
-              "element" : "entry",
-              "variable" : "eintragImBundle"
-            },
-            {
-              "context" : "eintragImBundle",
-              "contextType" : "variable",
-              "element" : "resource",
-              "variable" : "vorbehandlung",
-              "transform" : "create",
-              "parameter" : [{
-                "valueString" : "MedicationStatement"
-              }]
-            },
-            {
-              "context" : "vorbehandlung",
-              "contextType" : "variable",
-              "element" : "id",
-              "variable" : "kennung",
-              "transform" : "uuid"
-            },
-            {
-              "context" : "eintragImBundle",
-              "contextType" : "variable",
-              "element" : "fullUrl",
-              "transform" : "append",
-              "parameter" : [{
-                "valueString" : "urn:uuid:"
+              "target" : [{
+                "context" : "bundle",
+                "contextType" : "variable",
+                "element" : "entry",
+                "variable" : "eintragImBundle"
               },
               {
-                "valueId" : "kennung"
-              }]
-            },
-            {
-              "context" : "abschnitt",
-              "contextType" : "variable",
-              "element" : "entry",
-              "variable" : "verweis"
-            },
-            {
-              "context" : "verweis",
-              "contextType" : "variable",
-              "element" : "reference",
-              "transform" : "append",
-              "parameter" : [{
-                "valueString" : "urn:uuid:"
+                "context" : "eintragImBundle",
+                "contextType" : "variable",
+                "element" : "resource",
+                "variable" : "gabe",
+                "transform" : "create",
+                "parameter" : [{
+                  "valueString" : "MedicationAdministration"
+                }]
               },
               {
-                "valueId" : "kennung"
-              }]
-            }],
-            "rule" : [{
-              "name" : "vorbehandlungFuellen",
-              "source" : [{
-                "context" : "antwort"
+                "context" : "gabe",
+                "contextType" : "variable",
+                "element" : "id",
+                "variable" : "kennung",
+                "transform" : "uuid"
+              },
+              {
+                "context" : "eintragImBundle",
+                "contextType" : "variable",
+                "element" : "fullUrl",
+                "transform" : "append",
+                "parameter" : [{
+                  "valueString" : "urn:uuid:"
+                },
+                {
+                  "valueId" : "kennung"
+                }]
+              },
+              {
+                "context" : "abschnitt",
+                "contextType" : "variable",
+                "element" : "entry",
+                "variable" : "verweis",
+                "transform" : "create",
+                "parameter" : [{
+                  "valueString" : "Reference"
+                }]
+              },
+              {
+                "context" : "verweis",
+                "contextType" : "variable",
+                "element" : "reference",
+                "transform" : "append",
+                "parameter" : [{
+                  "valueString" : "urn:uuid:"
+                },
+                {
+                  "valueId" : "kennung"
+                }]
               }],
-              "dependent" : [{
-                "name" : "Vorbehandlung",
-                "variable" : ["qr", "eintrag", "antwort", "vorbehandlung", "patient", "einsatz"]
-              }]
+              "rule" : [{
+                "name" : "gabeFuellen",
+                "source" : [{
+                  "context" : "antwort"
+                }],
+                "dependent" : [{
+                  "name" : "Medikationsgabe",
+                  "variable" : ["qr", "eintrag", "antwort", "gabe", "patient", "einsatz"]
+                }]
+              }],
+              "documentation" : "Gabe im Einsatz: Code endet nicht auf xx. 999999 (kein Medikament, keine Infusion) ist eine Negativaussage und erzeugt keine Ressource."
+            },
+            {
+              "name" : "vorbehandlung",
+              "source" : [{
+                "context" : "feld",
+                "element" : "answer",
+                "variable" : "antwort",
+                "condition" : "value.code.endsWith('xx')"
+              }],
+              "target" : [{
+                "context" : "bundle",
+                "contextType" : "variable",
+                "element" : "entry",
+                "variable" : "eintragImBundle"
+              },
+              {
+                "context" : "eintragImBundle",
+                "contextType" : "variable",
+                "element" : "resource",
+                "variable" : "vorbehandlung",
+                "transform" : "create",
+                "parameter" : [{
+                  "valueString" : "MedicationStatement"
+                }]
+              },
+              {
+                "context" : "vorbehandlung",
+                "contextType" : "variable",
+                "element" : "id",
+                "variable" : "kennung",
+                "transform" : "uuid"
+              },
+              {
+                "context" : "eintragImBundle",
+                "contextType" : "variable",
+                "element" : "fullUrl",
+                "transform" : "append",
+                "parameter" : [{
+                  "valueString" : "urn:uuid:"
+                },
+                {
+                  "valueId" : "kennung"
+                }]
+              },
+              {
+                "context" : "abschnitt",
+                "contextType" : "variable",
+                "element" : "entry",
+                "variable" : "verweis",
+                "transform" : "create",
+                "parameter" : [{
+                  "valueString" : "Reference"
+                }]
+              },
+              {
+                "context" : "verweis",
+                "contextType" : "variable",
+                "element" : "reference",
+                "transform" : "append",
+                "parameter" : [{
+                  "valueString" : "urn:uuid:"
+                },
+                {
+                  "valueId" : "kennung"
+                }]
+              }],
+              "rule" : [{
+                "name" : "vorbehandlungFuellen",
+                "source" : [{
+                  "context" : "antwort"
+                }],
+                "dependent" : [{
+                  "name" : "Vorbehandlung",
+                  "variable" : ["qr", "eintrag", "antwort", "vorbehandlung", "patient", "einsatz"]
+                }]
+              }],
+              "documentation" : "Vorbehandlung: Code endet auf xx"
             }],
-            "documentation" : "Vorbehandlung: Code endet auf xx"
+            "documentation" : "Medikamente (5200) beziehungsweise Infusionen (5201)"
           }],
-          "documentation" : "Medikamente (5200) beziehungsweise Infusionen (5201)"
+          "documentation" : "Einzelne Medikamentengabe (5281) und Einzelne Infusionsgabe (5282), je Gabe eine Untergruppe"
         }],
-        "documentation" : "Einzelne Medikamentengabe (5281) und Einzelne Infusionsgabe (5282), je Gabe eine Untergruppe"
+        "documentation" : "Gruppe Medikamentöse Therapie (5199)"
       }],
-      "documentation" : "Gruppe Medikamentöse Therapie (5199)"
+      "documentation" : "Abschnitt Medikation (LOINC 87232-5). Die Negativaussage 999999 allein erzeugt keinen Abschnitt."
     }]
   },
   {
@@ -701,12 +828,19 @@
         "context" : "grund",
         "contextType" : "variable",
         "element" : "value",
-        "transform" : "cast",
+        "variable" : "unbekannt",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "code"
+        }]
+      },
+      {
+        "context" : "unbekannt",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
         "parameter" : [{
           "valueString" : "unknown"
-        },
-        {
-          "valueString" : "code"
         }]
       }],
       "documentation" : "Ein Zeitpunkt der Vorbehandlung ist nicht dokumentiert: effective[x] mit data-absent-reason"

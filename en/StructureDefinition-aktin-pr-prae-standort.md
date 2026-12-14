@@ -106,21 +106,19 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-sta
       "short" : "Projekt-ID des Standorts (Datenelement 5004)",
       "min" : 1,
       "max" : "1",
-      "patternIdentifier" : {
-        "type" : {
-          "coding" : [{
-            "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type",
-            "code" : "PROJEKT",
-            "display" : "Projekt-ID"
-          }]
-        }
-      },
       "mustSupport" : true
     },
     {
       "id" : "Organization.identifier:ProjektID.type",
       "path" : "Organization.identifier.type",
       "min" : 1,
+      "patternCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type",
+          "code" : "PROJEKT",
+          "display" : "Projekt-ID"
+        }]
+      },
       "mustSupport" : true
     },
     {

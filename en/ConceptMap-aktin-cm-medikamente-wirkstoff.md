@@ -2607,64 +2607,40 @@
       "code" : "1902iv",
       "display" : "Methyl-/Prednisolon i.v.",
       "target" : [{
-        "code" : "116593003",
-        "display" : "Methylprednisolone",
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
         "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
-      },
-      {
-        "code" : "116601002",
-        "display" : "Prednisolone",
-        "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+        "comment" : "Die Spezifikation fasst Methylprednisolon (116593003) und Prednisolon (116601002) in einem Code zusammen. Ziel ist der gemeinsame Oberbegriff."
       }]
     },
     {
       "code" : "1902io",
       "display" : "Methyl-/Prednisolon i.o.",
       "target" : [{
-        "code" : "116593003",
-        "display" : "Methylprednisolone",
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
         "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
-      },
-      {
-        "code" : "116601002",
-        "display" : "Prednisolone",
-        "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+        "comment" : "Die Spezifikation fasst Methylprednisolon (116593003) und Prednisolon (116601002) in einem Code zusammen. Ziel ist der gemeinsame Oberbegriff."
       }]
     },
     {
       "code" : "1902ih",
       "display" : "Methyl-/Prednisolon inhalativ",
       "target" : [{
-        "code" : "116593003",
-        "display" : "Methylprednisolone",
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
         "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
-      },
-      {
-        "code" : "116601002",
-        "display" : "Prednisolone",
-        "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+        "comment" : "Die Spezifikation fasst Methylprednisolon (116593003) und Prednisolon (116601002) in einem Code zusammen. Ziel ist der gemeinsame Oberbegriff."
       }]
     },
     {
       "code" : "1902rl",
       "display" : "Methyl-/Prednisolon rektal",
       "target" : [{
-        "code" : "116593003",
-        "display" : "Methylprednisolone",
+        "code" : "419933005",
+        "display" : "Glucocorticoid",
         "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
-      },
-      {
-        "code" : "116601002",
-        "display" : "Prednisolone",
-        "equivalence" : "wider",
-        "comment" : "MIND fasst Methylprednisolon und Prednisolon zusammen; zwei SNOMED-CT-Ziele."
+        "comment" : "Die Spezifikation fasst Methylprednisolon (116593003) und Prednisolon (116601002) in einem Code zusammen. Ziel ist der gemeinsame Oberbegriff."
       }]
     },
     {
@@ -4123,6 +4099,14 @@
         "display" : "Pharmaceutical / biologic product",
         "equivalence" : "wider",
         "comment" : "Sammelzuordnung für sonstige Medikamente ohne spezifischen Wirkstoffbegriff."
+      }]
+    },
+    {
+      "code" : "999999",
+      "display" : "kein Medikament",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Negativaussage, kein Medikament und daher kein Ziel. Das Modul Medikation erzeugt dafür keine Ressource."
       }]
     }]
   },

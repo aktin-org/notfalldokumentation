@@ -1,0 +1,3777 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<StructureMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-sm-prae-vitalparameter"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: StructureMap aktin-sm-prae-vitalparameter</b></p><a name="aktin-sm-prae-vitalparameter"> </a><a name="hcaktin-sm-prae-vitalparameter"> </a><pre class="fml">
+<b>map</b><span style="color: navy"> &quot;</span>http://aktin.org/fhir/StructureMap/aktin-sm-prae-vitalparameter<span style="color: navy">&quot; = &quot;</span>aktin-sm-prae-vitalparameter<span style="color: navy">&quot;
+
+</span><span style="color: navy">// </span><span style="color: green">Modul Vitalparameter (Welle 1): Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Blutdruck,</span>
+<span style="color: navy">// </span><span style="color: green">Glasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und Scores</span>
+
+<b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/questionnaireresponse.html" title="QuestionnaireResponse">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style="color: navy">&quot; </span><b>alias </b>QuestionnaireResponse <b>as </b><b>source</b>
+<b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/bundle.html" title="Bundle">http://hl7.org/fhir/StructureDefinition/Bundle</a><span style="color: navy">&quot; </span><b>alias </b>Bundle <b>as </b><b>target</b>
+<b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/composition.html" title="Composition">http://hl7.org/fhir/StructureDefinition/Composition</a><span style="color: navy">&quot; </span><b>alias </b>Composition <b>as </b><b>target</b>
+<b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/observation.html" title="Observation">http://hl7.org/fhir/StructureDefinition/Observation</a><span style="color: navy">&quot; </span><b>alias </b>Observation <b>as </b><b>target</b>
+
+<span style="color: navy">// </span><span style="color: green">Quelle: QuestionnaireResponse zum Questionnaire</span>
+<span style="color: navy">// </span><span style="color: green">http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll</span>
+<span style="color: navy">// </span><span style="color: green">Ziel:   je Antwort eine Observation nach dem Profil aus translationstests/prio1-konstanten-welle1.md</span>
+<span style="color: navy">// </span><span style="color: green">Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.</span>
+<span style="color: navy">// </span><span style="color: green">Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.</span>
+<span style="color: navy">// </span><span style="color: green">Es legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.</span>
+<span style="color: navy">// </span><span style="color: green">Woher kommt was:</span>
+<span style="color: navy">// </span><span style="color: green">WO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Zeitpunkt 5095</span>
+<span style="color: navy">// </span><span style="color: green">Abschlussbefund: Gruppe 5206, Zeitpunkt 5222</span>
+<span style="color: navy">// </span><span style="color: green">Felder je Gruppe            Herzfrequenz 5080 | 5212, Atemfrequenz 5081 | 5213, Sauerstoffsättigung 5082 | 5214,</span>
+<span style="color: navy">// </span><span style="color: green">Körpertemperatur 5088 (nur Erstbefund), Blutdruck 5078 und 5111 | 5210 und 5234,</span>
+<span style="color: navy">// </span><span style="color: green">GCS 5076 | 5208, Schmerz 5084 | 5215</span>
+<span style="color: navy">// </span><span style="color: green">Observation.code            Konstanten des Profils (LOINC, SNOMED CT)</span>
+<span style="color: navy">// </span><span style="color: green">Observation.category        zuerst die Kategorie des Profils, danach erstbefund oder abschlussbefund je nach Gruppe</span>
+<span style="color: navy">// </span><span style="color: green">Observation.value[x]        Quantity der Antwort. GCS und Schmerz kommen als Zahl und werden zur Quantity.</span>
+<span style="color: navy">// </span><span style="color: green">Observation.dataAbsentReason  Sonderwerte der Felder (-1 nicht gemessen, 99 oder 999 nicht beurteilbar oder nicht messbar,</span>
+<span style="color: navy">// </span><span style="color: green">99.9 bei der Temperatur). Dann entfällt value[x]. Verglichen wird mit &lt; und &gt;=, nicht mit = und !=:</span>
+<span style="color: navy">// </span><span style="color: green">Die R4-Engine wertet 'value != -1' für -1 als wahr, und 'value = -1' für -1.0 als falsch.</span>
+<span style="color: navy">// </span><span style="color: green">Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.</span>
+<span style="color: navy">// </span><span style="color: green">subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat</span>
+<span style="color: navy">// </span><span style="color: green">id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&lt;id&gt;, derselbe Verweis im Abschnitt</span>
+<b>group </b>AbschnittVitalparameter<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle, <b>target</b> <span style="color: maroon">dokument</span><span style="color: navy"> : </span>Composition, <b>target</b> <span style="color: maroon">patient</span>, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy">)</span><span style="color: navy"> {
+</span>  <span style="color: navy">// </span><span style="color: green">Abschnitt Vitalparameter und Scores (LOINC 8716-3). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat.</span>
+  qr<b> where </b><span style="color: navy">(</span>item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')).item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5076') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5208') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5078') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5210') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5111') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5234') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5080') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5212') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5081') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5213') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5082') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5214') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5084') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5215') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5088')).answer.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
+</span>    qr<span style="color: navy"><b> -&gt; </b></span>abschnitt.title = <span style="color: blue">'Vitalparameter und Scores'</span> <i>&quot;titel&quot;</i><span style="color: navy">;</span>
+    qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'8716-3'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Vital signs'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Vitalparameter und Scores'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+    qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.text<b> as </b><span style="color: maroon">text</span><span style="color: navy">, </span> text.status = <span style="color: blue">'generated'</span><span style="color: navy">, </span> text.div = <span style="color: blue">'&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Vitalparameter und Scores: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;'</span> <i>&quot;text&quot;</i><span style="color: navy">;</span>
+    qr.item<b> as </b><span style="color: maroon">gruppe</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5080') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5212')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintrag</span><span style="color: navy">, </span> eintrag.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintrag.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>Herzfrequenz<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;inhalt&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Kopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;observation&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;herzfrequenz&quot;</i><span style="color: navy">;</span>
+      gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5081') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5213')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintrag</span><span style="color: navy">, </span> eintrag.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintrag.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>Atemfrequenz<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;inhalt&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Kopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;observation&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;atemfrequenz&quot;</i><span style="color: navy">;</span>
+      gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5082') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5214')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintrag</span><span style="color: navy">, </span> eintrag.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintrag.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>Sauerstoffsaettigung<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;inhalt&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Kopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;observation&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;sauerstoffsaettigung&quot;</i><span style="color: navy">;</span>
+      gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5088'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintrag</span><span style="color: navy">, </span> eintrag.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintrag.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>Temperatur<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;inhalt&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Kopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;observation&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;temperatur&quot;</i><span style="color: navy">;</span>
+      gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5076') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5208')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintrag</span><span style="color: navy">, </span> eintrag.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintrag.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>Gcs<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;inhalt&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Kopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;observation&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;gcs&quot;</i><span style="color: navy">;</span>
+      gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5084') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5215')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintrag</span><span style="color: navy">, </span> eintrag.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintrag.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>Schmerz<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;inhalt&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Kopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;observation&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;schmerz&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">// </span><span style="color: green">Blutdruck: systolisch und diastolisch derselben Gruppe ergeben eine Observation mit zwei Komponenten</span>
+      gruppe<b> where </b><span style="color: navy">(</span>item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5078') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5210') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5111') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5234')).answer.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintrag</span><span style="color: navy">, </span> eintrag.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintrag.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        gruppe<b> then </b>Blutdruck<span style="color: navy">(</span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;inhalt&quot;</i><span style="color: navy">;</span>
+        gruppe<b> then </b>Kopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;blutdruck&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;gruppe&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;abschnitt&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Angaben, die alle Observations dieses Moduls teilen</span>
+<b>group </b>Kopf<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">gruppe</span>, <b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation, <b>target</b> <span style="color: maroon">patient</span>, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span>obs.status = <span style="color: blue">'final'</span> <i>&quot;status&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span>obs.subject = <span style="color: maroon">patient</span> <i>&quot;patient&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span>obs.encounter = <span style="color: maroon">einsatz</span> <i>&quot;einsatz&quot;</i><span style="color: navy">;</span>
+  gruppe<b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5074'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.category<b> as </b><span style="color: maroon">kategorie</span><span style="color: navy">, </span> kategorie.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'erstbefund'</span> <i>&quot;erstbefund&quot;</i><span style="color: navy">;</span>
+  gruppe<b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5206'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.category<b> as </b><span style="color: maroon">kategorie</span><span style="color: navy">, </span> kategorie.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'abschlussbefund'</span> <i>&quot;abschlussbefund&quot;</i><span style="color: navy">;</span>
+  gruppe.item<b> as </b><span style="color: maroon">zeitFeld</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5095') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5222')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    zeitFeld.answer<b> as </b><span style="color: maroon">zeitAntwort</span><b> then</b><span style="color: navy"> {
+</span>      zeitAntwort.value<b> as </b><span style="color: maroon">zeit</span><span style="color: navy"><b> -&gt; </b></span>obs.effective = <span style="color: maroon">zeit</span> <i>&quot;zeitpunkt&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;zeitAntwort&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;zeitFeld&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Ersatzregel (entschieden am 14.12.2026): Fehlt der Zeitpunkt der Gruppe, gilt authored</span>
+  gruppe<b> where </b><span style="color: navy">(</span>item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5095') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5222')).answer.empty()<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    qr.authored<b> as </b><span style="color: maroon">authored</span><span style="color: navy"><b> -&gt; </b></span>obs.effective = <span style="color: maroon">authored</span> <i>&quot;ersatz&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;zeitErsatz&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Herzfrequenz: -1 nicht gemessen, 999 nicht beurteilbar</span>
+<b>group </b>Herzfrequenz<span style="color: navy">(</span><b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> obs.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-herzfrequenz'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.category<b> as </b><span style="color: maroon">kategorie</span><span style="color: navy">, </span> kategorie.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/observation-category'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'vital-signs'</span> <i>&quot;art&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'8867-4'</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'364075005'</span><span style="color: navy">, </span> s.display = <span style="color: blue">'Heart rate (observable entity)'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Herzfrequenz'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 999)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.value = <span style="color: maroon">q</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &lt; 0<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'not-performed'</span> <i>&quot;nichtGemessen&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &gt;= 999<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'unknown'</span> <i>&quot;nichtBeurteilbar&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Atemfrequenz: -1 nicht gemessen, 99 nicht beurteilbar</span>
+<b>group </b>Atemfrequenz<span style="color: navy">(</span><b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> obs.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-atemfrequenz'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.category<b> as </b><span style="color: maroon">kategorie</span><span style="color: navy">, </span> kategorie.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/observation-category'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'vital-signs'</span> <i>&quot;art&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'9279-1'</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'86290005'</span><span style="color: navy">, </span> s.display = <span style="color: blue">'Respiratory rate (observable entity)'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Atemfrequenz'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 99)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.value = <span style="color: maroon">q</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &lt; 0<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'not-performed'</span> <i>&quot;nichtGemessen&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &gt;= 99<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'unknown'</span> <i>&quot;nichtBeurteilbar&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Sauerstoffsättigung: -1 nicht gemessen, 999 nicht messbar</span>
+<b>group </b>Sauerstoffsaettigung<span style="color: navy">(</span><b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> obs.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.category<b> as </b><span style="color: maroon">kategorie</span><span style="color: navy">, </span> kategorie.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/observation-category'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'vital-signs'</span> <i>&quot;art&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'2708-6'</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'442476006'</span><span style="color: navy">, </span> s.display = <span style="color: blue">'Arterial oxygen saturation (observable entity)'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Pulsoximetrische Sauerstoffsättigung'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 999)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.value = <span style="color: maroon">q</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &lt; 0<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'not-performed'</span> <i>&quot;nichtGemessen&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &gt;= 999<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'unknown'</span> <i>&quot;nichtBeurteilbar&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Körpertemperatur: -1 nicht gemessen, 99.9 nicht messbar. Das Profil verlangt zwei LOINC-Codes.</span>
+<b>group </b>Temperatur<span style="color: navy">(</span><b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> obs.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-korperkerntemperatur'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.category<b> as </b><span style="color: maroon">kategorie</span><span style="color: navy">, </span> kategorie.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/observation-category'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'vital-signs'</span> <i>&quot;art&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">l1</span><span style="color: navy">, </span> l1.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l1.code = <span style="color: blue">'8310-5'</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">l2</span><span style="color: navy">, </span> l2.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l2.code = <span style="color: blue">'8329-5'</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'276885007'</span><span style="color: navy">, </span> s.display = <span style="color: blue">'Core body temperature (observable entity)'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Körperkerntemperatur'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 99.9)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.value = <span style="color: maroon">q</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &lt; 0<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'not-performed'</span> <i>&quot;nichtGemessen&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &gt;= 99.9<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'unknown'</span> <i>&quot;nichtMessbar&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Glasgow Coma Scale: -1 nicht untersucht, 99 nicht beurteilbar. Die Teilwerte (5096 bis 5101) gehören nicht zur Welle 1.</span>
+<b>group </b>Gcs<span style="color: navy">(</span><b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> obs.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-glasgow-coma-scale'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.category<b> as </b><span style="color: maroon">kategorie</span><span style="color: navy">, </span> kategorie.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/observation-category'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'survey'</span> <i>&quot;art&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'9269-2'</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'248241002'</span><span style="color: navy">, </span> s.display = <span style="color: blue">'Glasgow coma score (observable entity)'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Glasgow Coma Scale (GCS)'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>integer<b> as </b><span style="color: maroon">zahl</span><b> where </b><span style="color: navy">(</span>(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 99)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">menge</span><span style="color: navy">, </span> menge.value = <span style="color: maroon">zahl</span><span style="color: navy">, </span> menge.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> menge.code = <span style="color: blue">'1'</span><span style="color: navy">, </span> menge.unit = <span style="color: blue">'Punkte'</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>integer<b> as </b><span style="color: maroon">zahl</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &lt; 0<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'not-performed'</span> <i>&quot;nichtGemessen&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>integer<b> as </b><span style="color: maroon">zahl</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &gt;= 99<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'unknown'</span> <i>&quot;nichtBeurteilbar&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Schmerz (NRS): -1 nicht gemessen, 99 nicht beurteilbar. Das Profil verlangt beide Codings samt display.</span>
+<b>group </b>Schmerz<span style="color: navy">(</span><b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> obs.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-schmerz'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.category<b> as </b><span style="color: maroon">kategorie</span><span style="color: navy">, </span> kategorie.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/observation-category'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'vital-signs'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Vital Signs'</span><span style="color: navy">, </span> kategorie.text = <span style="color: blue">'Vital Signs'</span> <i>&quot;art&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'225908003'</span><span style="color: navy">, </span> s.display = <span style="color: blue">'Pain score (observable entity)'</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'72514-3'</span><span style="color: navy">, </span> l.display = <span style="color: blue">'Pain severity - 0-10 verbal numeric rating [Score] - Reported'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Schmerz'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>integer<b> as </b><span style="color: maroon">zahl</span><b> where </b><span style="color: navy">(</span>(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 99)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">menge</span><span style="color: navy">, </span> menge.value = <span style="color: maroon">zahl</span><span style="color: navy">, </span> menge.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> menge.code = <span style="color: blue">'{score}'</span><span style="color: navy">, </span> menge.unit = <span style="color: blue">'Punkte'</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>integer<b> as </b><span style="color: maroon">zahl</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &lt; 0<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'not-performed'</span> <i>&quot;nichtGemessen&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>integer<b> as </b><span style="color: maroon">zahl</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &gt;= 99<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'unknown'</span> <i>&quot;nichtBeurteilbar&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Blutdruck: -1 nicht gemessen, 999 nicht messbar. value[x] ist am Profil verboten, die Werte stehen in den Komponenten.</span>
+<span style="color: navy">// </span><span style="color: green">Ein Sonderwert an einer Komponente steht in component.dataAbsentReason.</span>
+<b>group </b>Blutdruck<span style="color: navy">(</span><b>source</b> <span style="color: maroon">gruppe</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation<span style="color: navy">)</span><span style="color: navy"> {
+</span>  gruppe<span style="color: navy"><b> -&gt; </b></span> obs.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-blutdruck'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  gruppe<span style="color: navy"><b> -&gt; </b></span> obs.category<b> as </b><span style="color: maroon">kategorie</span><span style="color: navy">, </span> kategorie.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/observation-category'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'vital-signs'</span> <i>&quot;art&quot;</i><span style="color: navy">;</span>
+  gruppe<span style="color: navy"><b> -&gt; </b></span> obs.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'85354-9'</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'75367002'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Blutdruck'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+  gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5078') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5210')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
+</span>      antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 999)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.component<b> as </b><span style="color: maroon">komponente</span><span style="color: navy">, </span> komponente.code = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'8480-6'</span><span style="color: navy">, </span> cc.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'271649006'</span><span style="color: navy">, </span> s.display = <span style="color: blue">'Systolic blood pressure (observable entity)'</span><span style="color: navy">, </span> komponente.value = <span style="color: maroon">q</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+      antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &lt; 0<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.component<b> as </b><span style="color: maroon">komponente</span><span style="color: navy">, </span> komponente.code = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'8480-6'</span><span style="color: navy">, </span> cc.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'271649006'</span><span style="color: navy">, </span> s.display = <span style="color: blue">'Systolic blood pressure (observable entity)'</span><span style="color: navy">, </span> komponente.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'not-performed'</span> <i>&quot;nichtGemessen&quot;</i><span style="color: navy">;</span>
+      antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &gt;= 999<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.component<b> as </b><span style="color: maroon">komponente</span><span style="color: navy">, </span> komponente.code = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'8480-6'</span><span style="color: navy">, </span> cc.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'271649006'</span><span style="color: navy">, </span> s.display = <span style="color: blue">'Systolic blood pressure (observable entity)'</span><span style="color: navy">, </span> komponente.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'unknown'</span> <i>&quot;nichtMessbar&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;antwort&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;systolisch&quot;</i><span style="color: navy">;</span>
+  gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>(linkId = '2.16.840.1.113883.2.6.60.9.2.5111') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5234')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
+</span>      antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 999)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.component<b> as </b><span style="color: maroon">komponente</span><span style="color: navy">, </span> komponente.code = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'8462-4'</span><span style="color: navy">, </span> cc.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'271650006'</span><span style="color: navy">, </span> s.display = <span style="color: blue">'Diastolic blood pressure (observable entity)'</span><span style="color: navy">, </span> komponente.value = <span style="color: maroon">q</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+      antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &lt; 0<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.component<b> as </b><span style="color: maroon">komponente</span><span style="color: navy">, </span> komponente.code = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'8462-4'</span><span style="color: navy">, </span> cc.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'271650006'</span><span style="color: navy">, </span> s.display = <span style="color: blue">'Diastolic blood pressure (observable entity)'</span><span style="color: navy">, </span> komponente.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'not-performed'</span> <i>&quot;nichtGemessen&quot;</i><span style="color: navy">;</span>
+      antwort.value<span style="color: navy"> : </span>Quantity<b> as </b><span style="color: maroon">q</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &gt;= 999<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.component<b> as </b><span style="color: maroon">komponente</span><span style="color: navy">, </span> komponente.code = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'8462-4'</span><span style="color: navy">, </span> cc.coding<b> as </b><span style="color: maroon">s</span><span style="color: navy">, </span> s.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> s.code = <span style="color: blue">'271650006'</span><span style="color: navy">, </span> s.display = <span style="color: blue">'Diastolic blood pressure (observable entity)'</span><span style="color: navy">, </span> komponente.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'unknown'</span> <i>&quot;nichtMessbar&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;antwort&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;diastolisch&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span></pre></div>
+  </text>
+  <url value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-vitalparameter"/>
+  <version value="2.0.0"/>
+  <name value="aktin-sm-prae-vitalparameter"/>
+  <status value="draft"/>
+  <date value="2026-12-14T20:37:02+00:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Modul Vitalparameter (Welle 1): Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Blutdruck,&#xD;&#xA;Glasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und Scores"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <structure>
+    <url value="http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse"/>
+    <mode value="source"/>
+    <alias value="QuestionnaireResponse"/>
+  </structure>
+  <structure>
+    <url value="http://hl7.org/fhir/StructureDefinition/Bundle"/>
+    <mode value="target"/>
+    <alias value="Bundle"/>
+  </structure>
+  <structure>
+    <url value="http://hl7.org/fhir/StructureDefinition/Composition"/>
+    <mode value="target"/>
+    <alias value="Composition"/>
+  </structure>
+  <structure>
+    <url value="http://hl7.org/fhir/StructureDefinition/Observation"/>
+    <mode value="target"/>
+    <alias value="Observation"/>
+  </structure>
+  <group>
+    <name value="AbschnittVitalparameter"/>
+    <typeMode value="none"/>
+    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Observation nach dem Profil aus translationstests/prio1-konstanten-welle1.md&#xD;&#xA;Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.&#xD;&#xA;Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.&#xD;&#xA;Es legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Zeitpunkt 5095&#xD;&#xA;Abschlussbefund: Gruppe 5206, Zeitpunkt 5222&#xD;&#xA;Felder je Gruppe            Herzfrequenz 5080 | 5212, Atemfrequenz 5081 | 5213, Sauerstoffsättigung 5082 | 5214,&#xD;&#xA;Körpertemperatur 5088 (nur Erstbefund), Blutdruck 5078 und 5111 | 5210 und 5234,&#xD;&#xA;GCS 5076 | 5208, Schmerz 5084 | 5215&#xD;&#xA;Observation.code            Konstanten des Profils (LOINC, SNOMED CT)&#xD;&#xA;Observation.category        zuerst die Kategorie des Profils, danach erstbefund oder abschlussbefund je nach Gruppe&#xD;&#xA;Observation.value[x]        Quantity der Antwort. GCS und Schmerz kommen als Zahl und werden zur Quantity.&#xD;&#xA;Observation.dataAbsentReason  Sonderwerte der Felder (-1 nicht gemessen, 99 oder 999 nicht beurteilbar oder nicht messbar,&#xD;&#xA;99.9 bei der Temperatur). Dann entfällt value[x]. Verglichen wird mit &lt; und &gt;=, nicht mit = und !=:&#xD;&#xA;Die R4-Engine wertet 'value != -1' für -1 als wahr, und 'value = -1' für -1.0 als falsch.&#xD;&#xA;Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.&#xD;&#xA;subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat&#xD;&#xA;id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&lt;id&gt;, derselbe Verweis im Abschnitt"/>
+    <input>
+      <name value="qr"/>
+      <type value="QuestionnaireResponse"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="bundle"/>
+      <type value="Bundle"/>
+      <mode value="target"/>
+    </input>
+    <input>
+      <name value="dokument"/>
+      <type value="Composition"/>
+      <mode value="target"/>
+    </input>
+    <input>
+      <name value="patient"/>
+      <mode value="target"/>
+    </input>
+    <input>
+      <name value="einsatz"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="abschnitt"/>
+      <source>
+        <context value="qr"/>
+        <condition value="item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')).item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5076') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5208') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5078') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5210') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5111') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5234') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5080') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5212') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5081') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5213') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5082') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5214') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5084') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5215') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5088')).answer.exists()"/>
+      </source>
+      <target>
+        <context value="dokument"/>
+        <contextType value="variable"/>
+        <element value="section"/>
+        <variable value="abschnitt"/>
+      </target>
+      <rule>
+        <name value="titel"/>
+        <source>
+          <context value="qr"/>
+        </source>
+        <target>
+          <context value="abschnitt"/>
+          <contextType value="variable"/>
+          <element value="title"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="Vitalparameter und Scores"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="code"/>
+        <source>
+          <context value="qr"/>
+        </source>
+        <target>
+          <context value="abschnitt"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <variable value="code"/>
+        </target>
+        <target>
+          <context value="code"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <variable value="c"/>
+        </target>
+        <target>
+          <context value="c"/>
+          <contextType value="variable"/>
+          <element value="system"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="http://loinc.org"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="c"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="8716-3"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="c"/>
+          <contextType value="variable"/>
+          <element value="display"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="Vital signs"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="code"/>
+          <contextType value="variable"/>
+          <element value="text"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="Vitalparameter und Scores"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="text"/>
+        <source>
+          <context value="qr"/>
+        </source>
+        <target>
+          <context value="abschnitt"/>
+          <contextType value="variable"/>
+          <element value="text"/>
+          <variable value="text"/>
+        </target>
+        <target>
+          <context value="text"/>
+          <contextType value="variable"/>
+          <element value="status"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="generated"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="text"/>
+          <contextType value="variable"/>
+          <element value="div"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Vitalparameter und Scores: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="gruppe"/>
+        <source>
+          <context value="qr"/>
+          <element value="item"/>
+          <variable value="gruppe"/>
+          <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')"/>
+        </source>
+        <rule>
+          <name value="herzfrequenz"/>
+          <source>
+            <context value="gruppe"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5080') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5212')"/>
+          </source>
+          <rule>
+            <name value="observation"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintrag"/>
+            </target>
+            <target>
+              <context value="eintrag"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintrag"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="inhalt"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Herzfrequenz"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Kopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+          </rule>
+        </rule>
+        <rule>
+          <name value="atemfrequenz"/>
+          <source>
+            <context value="gruppe"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5081') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5213')"/>
+          </source>
+          <rule>
+            <name value="observation"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintrag"/>
+            </target>
+            <target>
+              <context value="eintrag"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintrag"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="inhalt"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Atemfrequenz"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Kopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+          </rule>
+        </rule>
+        <rule>
+          <name value="sauerstoffsaettigung"/>
+          <source>
+            <context value="gruppe"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5082') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5214')"/>
+          </source>
+          <rule>
+            <name value="observation"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintrag"/>
+            </target>
+            <target>
+              <context value="eintrag"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintrag"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="inhalt"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Sauerstoffsaettigung"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Kopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+          </rule>
+        </rule>
+        <rule>
+          <name value="temperatur"/>
+          <source>
+            <context value="gruppe"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5088'"/>
+          </source>
+          <rule>
+            <name value="observation"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintrag"/>
+            </target>
+            <target>
+              <context value="eintrag"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintrag"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="inhalt"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Temperatur"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Kopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+          </rule>
+        </rule>
+        <rule>
+          <name value="gcs"/>
+          <source>
+            <context value="gruppe"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5076') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5208')"/>
+          </source>
+          <rule>
+            <name value="observation"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintrag"/>
+            </target>
+            <target>
+              <context value="eintrag"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintrag"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="inhalt"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Gcs"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Kopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+          </rule>
+        </rule>
+        <rule>
+          <name value="schmerz"/>
+          <source>
+            <context value="gruppe"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5084') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5215')"/>
+          </source>
+          <rule>
+            <name value="observation"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintrag"/>
+            </target>
+            <target>
+              <context value="eintrag"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintrag"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="inhalt"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Schmerz"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Kopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+          </rule>
+        </rule>
+        <rule>
+          <name value="blutdruck"/>
+          <source>
+            <context value="gruppe"/>
+            <condition value="item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5078') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5210') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5111') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5234')).answer.exists()"/>
+          </source>
+          <target>
+            <context value="bundle"/>
+            <contextType value="variable"/>
+            <element value="entry"/>
+            <variable value="eintrag"/>
+          </target>
+          <target>
+            <context value="eintrag"/>
+            <contextType value="variable"/>
+            <element value="resource"/>
+            <variable value="obs"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="Observation"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="obs"/>
+            <contextType value="variable"/>
+            <element value="id"/>
+            <variable value="kennung"/>
+            <transform value="uuid"/>
+          </target>
+          <target>
+            <context value="eintrag"/>
+            <contextType value="variable"/>
+            <element value="fullUrl"/>
+            <transform value="append"/>
+            <parameter>
+              <valueString value="urn:uuid:"/>
+            </parameter>
+            <parameter>
+              <valueId value="kennung"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="abschnitt"/>
+            <contextType value="variable"/>
+            <element value="entry"/>
+            <variable value="verweis"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="Reference"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="verweis"/>
+            <contextType value="variable"/>
+            <element value="reference"/>
+            <transform value="append"/>
+            <parameter>
+              <valueString value="urn:uuid:"/>
+            </parameter>
+            <parameter>
+              <valueId value="kennung"/>
+            </parameter>
+          </target>
+          <rule>
+            <name value="inhalt"/>
+            <source>
+              <context value="gruppe"/>
+            </source>
+            <dependent>
+              <name value="Blutdruck"/>
+              <variable value="gruppe"/>
+              <variable value="obs"/>
+            </dependent>
+          </rule>
+          <rule>
+            <name value="kopf"/>
+            <source>
+              <context value="gruppe"/>
+            </source>
+            <dependent>
+              <name value="Kopf"/>
+              <variable value="qr"/>
+              <variable value="gruppe"/>
+              <variable value="gruppe"/>
+              <variable value="obs"/>
+              <variable value="patient"/>
+              <variable value="einsatz"/>
+            </dependent>
+          </rule>
+          <documentation value="Blutdruck: systolisch und diastolisch derselben Gruppe ergeben eine Observation mit zwei Komponenten"/>
+        </rule>
+      </rule>
+      <documentation value="Abschnitt Vitalparameter und Scores (LOINC 8716-3). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat."/>
+    </rule>
+  </group>
+  <group>
+    <name value="Kopf"/>
+    <typeMode value="none"/>
+    <documentation value="Angaben, die alle Observations dieses Moduls teilen"/>
+    <input>
+      <name value="qr"/>
+      <type value="QuestionnaireResponse"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="gruppe"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <input>
+      <name value="patient"/>
+      <mode value="target"/>
+    </input>
+    <input>
+      <name value="einsatz"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="status"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="status"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="final"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="patient"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="subject"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="patient"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="einsatz"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="encounter"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="einsatz"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="erstbefund"/>
+      <source>
+        <context value="gruppe"/>
+        <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5074'"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="category"/>
+        <variable value="kategorie"/>
+      </target>
+      <target>
+        <context value="kategorie"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="erstbefund"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="abschlussbefund"/>
+      <source>
+        <context value="gruppe"/>
+        <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5206'"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="category"/>
+        <variable value="kategorie"/>
+      </target>
+      <target>
+        <context value="kategorie"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="abschlussbefund"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="zeitFeld"/>
+      <source>
+        <context value="gruppe"/>
+        <element value="item"/>
+        <variable value="zeitFeld"/>
+        <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5095') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5222')"/>
+      </source>
+      <rule>
+        <name value="zeitAntwort"/>
+        <source>
+          <context value="zeitFeld"/>
+          <element value="answer"/>
+          <variable value="zeitAntwort"/>
+        </source>
+        <rule>
+          <name value="zeitpunkt"/>
+          <source>
+            <context value="zeitAntwort"/>
+            <element value="value"/>
+            <variable value="zeit"/>
+          </source>
+          <target>
+            <context value="obs"/>
+            <contextType value="variable"/>
+            <element value="effective"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueId value="zeit"/>
+            </parameter>
+          </target>
+        </rule>
+      </rule>
+    </rule>
+    <rule>
+      <name value="zeitErsatz"/>
+      <source>
+        <context value="gruppe"/>
+        <condition value="item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5095') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5222')).answer.empty()"/>
+      </source>
+      <rule>
+        <name value="ersatz"/>
+        <source>
+          <context value="qr"/>
+          <element value="authored"/>
+          <variable value="authored"/>
+        </source>
+        <target>
+          <context value="obs"/>
+          <contextType value="variable"/>
+          <element value="effective"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueId value="authored"/>
+          </parameter>
+        </target>
+      </rule>
+      <documentation value="Ersatzregel (entschieden am 14.12.2026): Fehlt der Zeitpunkt der Gruppe, gilt authored"/>
+    </rule>
+  </group>
+  <group>
+    <name value="Herzfrequenz"/>
+    <typeMode value="none"/>
+    <documentation value="Herzfrequenz: -1 nicht gemessen, 999 nicht beurteilbar"/>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-herzfrequenz"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="art"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="category"/>
+        <variable value="kategorie"/>
+      </target>
+      <target>
+        <context value="kategorie"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="vital-signs"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="code"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <variable value="code"/>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="l"/>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://loinc.org"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="8867-4"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="s"/>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://snomed.info/sct"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="364075005"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="display"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Heart rate (observable entity)"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="text"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Herzfrequenz"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="wert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Quantity"/>
+        <element value="value"/>
+        <variable value="q"/>
+        <condition value="(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 999)"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="q"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="nichtGemessen"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Quantity"/>
+        <element value="value"/>
+        <variable value="q"/>
+        <condition value="value.toDecimal() &lt; 0"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="d"/>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="not-performed"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="nichtBeurteilbar"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Quantity"/>
+        <element value="value"/>
+        <variable value="q"/>
+        <condition value="value.toDecimal() &gt;= 999"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="d"/>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="unknown"/>
+        </parameter>
+      </target>
+    </rule>
+  </group>
+  <group>
+    <name value="Atemfrequenz"/>
+    <typeMode value="none"/>
+    <documentation value="Atemfrequenz: -1 nicht gemessen, 99 nicht beurteilbar"/>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-atemfrequenz"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="art"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="category"/>
+        <variable value="kategorie"/>
+      </target>
+      <target>
+        <context value="kategorie"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="vital-signs"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="code"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <variable value="code"/>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="l"/>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://loinc.org"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="9279-1"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="s"/>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://snomed.info/sct"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="86290005"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="display"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Respiratory rate (observable entity)"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="text"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Atemfrequenz"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="wert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Quantity"/>
+        <element value="value"/>
+        <variable value="q"/>
+        <condition value="(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 99)"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="q"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="nichtGemessen"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Quantity"/>
+        <element value="value"/>
+        <variable value="q"/>
+        <condition value="value.toDecimal() &lt; 0"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="d"/>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="not-performed"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="nichtBeurteilbar"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Quantity"/>
+        <element value="value"/>
+        <variable value="q"/>
+        <condition value="value.toDecimal() &gt;= 99"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="d"/>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="unknown"/>
+        </parameter>
+      </target>
+    </rule>
+  </group>
+  <group>
+    <name value="Sauerstoffsaettigung"/>
+    <typeMode value="none"/>
+    <documentation value="Sauerstoffsättigung: -1 nicht gemessen, 999 nicht messbar"/>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="art"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="category"/>
+        <variable value="kategorie"/>
+      </target>
+      <target>
+        <context value="kategorie"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="vital-signs"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="code"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <variable value="code"/>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="l"/>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://loinc.org"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="2708-6"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="s"/>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://snomed.info/sct"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="442476006"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="display"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Arterial oxygen saturation (observable entity)"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="text"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Pulsoximetrische Sauerstoffsättigung"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="wert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Quantity"/>
+        <element value="value"/>
+        <variable value="q"/>
+        <condition value="(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 999)"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="q"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="nichtGemessen"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Quantity"/>
+        <element value="value"/>
+        <variable value="q"/>
+        <condition value="value.toDecimal() &lt; 0"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="d"/>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="not-performed"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="nichtBeurteilbar"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Quantity"/>
+        <element value="value"/>
+        <variable value="q"/>
+        <condition value="value.toDecimal() &gt;= 999"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="d"/>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="unknown"/>
+        </parameter>
+      </target>
+    </rule>
+  </group>
+  <group>
+    <name value="Temperatur"/>
+    <typeMode value="none"/>
+    <documentation value="Körpertemperatur: -1 nicht gemessen, 99.9 nicht messbar. Das Profil verlangt zwei LOINC-Codes."/>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-korperkerntemperatur"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="art"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="category"/>
+        <variable value="kategorie"/>
+      </target>
+      <target>
+        <context value="kategorie"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="vital-signs"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="code"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <variable value="code"/>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="l1"/>
+      </target>
+      <target>
+        <context value="l1"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://loinc.org"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="l1"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="8310-5"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="l2"/>
+      </target>
+      <target>
+        <context value="l2"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://loinc.org"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="l2"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="8329-5"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="s"/>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://snomed.info/sct"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="276885007"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="display"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Core body temperature (observable entity)"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="text"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Körperkerntemperatur"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="wert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Quantity"/>
+        <element value="value"/>
+        <variable value="q"/>
+        <condition value="(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 99.9)"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="q"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="nichtGemessen"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Quantity"/>
+        <element value="value"/>
+        <variable value="q"/>
+        <condition value="value.toDecimal() &lt; 0"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="d"/>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="not-performed"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="nichtMessbar"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Quantity"/>
+        <element value="value"/>
+        <variable value="q"/>
+        <condition value="value.toDecimal() &gt;= 99.9"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="d"/>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="unknown"/>
+        </parameter>
+      </target>
+    </rule>
+  </group>
+  <group>
+    <name value="Gcs"/>
+    <typeMode value="none"/>
+    <documentation value="Glasgow Coma Scale: -1 nicht untersucht, 99 nicht beurteilbar. Die Teilwerte (5096 bis 5101) gehören nicht zur Welle 1."/>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-glasgow-coma-scale"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="art"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="category"/>
+        <variable value="kategorie"/>
+      </target>
+      <target>
+        <context value="kategorie"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="survey"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="code"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <variable value="code"/>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="l"/>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://loinc.org"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="9269-2"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="s"/>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://snomed.info/sct"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="248241002"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="display"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Glasgow coma score (observable entity)"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="text"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Glasgow Coma Scale (GCS)"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="wert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="integer"/>
+        <element value="value"/>
+        <variable value="zahl"/>
+        <condition value="(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 99)"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <variable value="menge"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="Quantity"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="menge"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="zahl"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="menge"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://unitsofmeasure.org"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="menge"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="1"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="menge"/>
+        <contextType value="variable"/>
+        <element value="unit"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Punkte"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="nichtGemessen"/>
+      <source>
+        <context value="antwort"/>
+        <type value="integer"/>
+        <element value="value"/>
+        <variable value="zahl"/>
+        <condition value="value.toDecimal() &lt; 0"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="d"/>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="not-performed"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="nichtBeurteilbar"/>
+      <source>
+        <context value="antwort"/>
+        <type value="integer"/>
+        <element value="value"/>
+        <variable value="zahl"/>
+        <condition value="value.toDecimal() &gt;= 99"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="d"/>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="unknown"/>
+        </parameter>
+      </target>
+    </rule>
+  </group>
+  <group>
+    <name value="Schmerz"/>
+    <typeMode value="none"/>
+    <documentation value="Schmerz (NRS): -1 nicht gemessen, 99 nicht beurteilbar. Das Profil verlangt beide Codings samt display."/>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-schmerz"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="art"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="category"/>
+        <variable value="kategorie"/>
+      </target>
+      <target>
+        <context value="kategorie"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="vital-signs"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="display"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Vital Signs"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="kategorie"/>
+        <contextType value="variable"/>
+        <element value="text"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Vital Signs"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="code"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <variable value="code"/>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="s"/>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://snomed.info/sct"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="225908003"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="display"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Pain score (observable entity)"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="l"/>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://loinc.org"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="72514-3"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="display"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Pain severity - 0-10 verbal numeric rating [Score] - Reported"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="text"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Schmerz"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="wert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="integer"/>
+        <element value="value"/>
+        <variable value="zahl"/>
+        <condition value="(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 99)"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <variable value="menge"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="Quantity"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="menge"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="zahl"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="menge"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://unitsofmeasure.org"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="menge"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="{score}"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="menge"/>
+        <contextType value="variable"/>
+        <element value="unit"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Punkte"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="nichtGemessen"/>
+      <source>
+        <context value="antwort"/>
+        <type value="integer"/>
+        <element value="value"/>
+        <variable value="zahl"/>
+        <condition value="value.toDecimal() &lt; 0"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="d"/>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="not-performed"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="nichtBeurteilbar"/>
+      <source>
+        <context value="antwort"/>
+        <type value="integer"/>
+        <element value="value"/>
+        <variable value="zahl"/>
+        <condition value="value.toDecimal() &gt;= 99"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="grund"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="d"/>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="d"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="unknown"/>
+        </parameter>
+      </target>
+    </rule>
+  </group>
+  <group>
+    <name value="Blutdruck"/>
+    <typeMode value="none"/>
+    <documentation value="Blutdruck: -1 nicht gemessen, 999 nicht messbar. value[x] ist am Profil verboten, die Werte stehen in den Komponenten.&#xD;&#xA;Ein Sonderwert an einer Komponente steht in component.dataAbsentReason."/>
+    <input>
+      <name value="gruppe"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="gruppe"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-blutdruck"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="art"/>
+      <source>
+        <context value="gruppe"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="category"/>
+        <variable value="kategorie"/>
+      </target>
+      <target>
+        <context value="kategorie"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="vital-signs"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="code"/>
+      <source>
+        <context value="gruppe"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <variable value="code"/>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="l"/>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://loinc.org"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="l"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="85354-9"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="s"/>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://snomed.info/sct"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="s"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="75367002"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="text"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Blutdruck"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="systolisch"/>
+      <source>
+        <context value="gruppe"/>
+        <element value="item"/>
+        <variable value="feld"/>
+        <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5078') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5210')"/>
+      </source>
+      <rule>
+        <name value="antwort"/>
+        <source>
+          <context value="feld"/>
+          <element value="answer"/>
+          <variable value="antwort"/>
+        </source>
+        <rule>
+          <name value="wert"/>
+          <source>
+            <context value="antwort"/>
+            <type value="Quantity"/>
+            <element value="value"/>
+            <variable value="q"/>
+            <condition value="(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 999)"/>
+          </source>
+          <target>
+            <context value="obs"/>
+            <contextType value="variable"/>
+            <element value="component"/>
+            <variable value="komponente"/>
+          </target>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <variable value="cc"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="cc"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="l"/>
+          </target>
+          <target>
+            <context value="l"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://loinc.org"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="l"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="8480-6"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="cc"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="s"/>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://snomed.info/sct"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="271649006"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="display"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="Systolic blood pressure (observable entity)"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="value"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueId value="q"/>
+            </parameter>
+          </target>
+        </rule>
+        <rule>
+          <name value="nichtGemessen"/>
+          <source>
+            <context value="antwort"/>
+            <type value="Quantity"/>
+            <element value="value"/>
+            <variable value="q"/>
+            <condition value="value.toDecimal() &lt; 0"/>
+          </source>
+          <target>
+            <context value="obs"/>
+            <contextType value="variable"/>
+            <element value="component"/>
+            <variable value="komponente"/>
+          </target>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <variable value="cc"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="cc"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="l"/>
+          </target>
+          <target>
+            <context value="l"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://loinc.org"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="l"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="8480-6"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="cc"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="s"/>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://snomed.info/sct"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="271649006"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="display"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="Systolic blood pressure (observable entity)"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="dataAbsentReason"/>
+            <variable value="grund"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="grund"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="d"/>
+          </target>
+          <target>
+            <context value="d"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="d"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="not-performed"/>
+            </parameter>
+          </target>
+        </rule>
+        <rule>
+          <name value="nichtMessbar"/>
+          <source>
+            <context value="antwort"/>
+            <type value="Quantity"/>
+            <element value="value"/>
+            <variable value="q"/>
+            <condition value="value.toDecimal() &gt;= 999"/>
+          </source>
+          <target>
+            <context value="obs"/>
+            <contextType value="variable"/>
+            <element value="component"/>
+            <variable value="komponente"/>
+          </target>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <variable value="cc"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="cc"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="l"/>
+          </target>
+          <target>
+            <context value="l"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://loinc.org"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="l"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="8480-6"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="cc"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="s"/>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://snomed.info/sct"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="271649006"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="display"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="Systolic blood pressure (observable entity)"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="dataAbsentReason"/>
+            <variable value="grund"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="grund"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="d"/>
+          </target>
+          <target>
+            <context value="d"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="d"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="unknown"/>
+            </parameter>
+          </target>
+        </rule>
+      </rule>
+    </rule>
+    <rule>
+      <name value="diastolisch"/>
+      <source>
+        <context value="gruppe"/>
+        <element value="item"/>
+        <variable value="feld"/>
+        <condition value="(linkId = '2.16.840.1.113883.2.6.60.9.2.5111') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5234')"/>
+      </source>
+      <rule>
+        <name value="antwort"/>
+        <source>
+          <context value="feld"/>
+          <element value="answer"/>
+          <variable value="antwort"/>
+        </source>
+        <rule>
+          <name value="wert"/>
+          <source>
+            <context value="antwort"/>
+            <type value="Quantity"/>
+            <element value="value"/>
+            <variable value="q"/>
+            <condition value="(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 999)"/>
+          </source>
+          <target>
+            <context value="obs"/>
+            <contextType value="variable"/>
+            <element value="component"/>
+            <variable value="komponente"/>
+          </target>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <variable value="cc"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="cc"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="l"/>
+          </target>
+          <target>
+            <context value="l"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://loinc.org"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="l"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="8462-4"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="cc"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="s"/>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://snomed.info/sct"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="271650006"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="display"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="Diastolic blood pressure (observable entity)"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="value"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueId value="q"/>
+            </parameter>
+          </target>
+        </rule>
+        <rule>
+          <name value="nichtGemessen"/>
+          <source>
+            <context value="antwort"/>
+            <type value="Quantity"/>
+            <element value="value"/>
+            <variable value="q"/>
+            <condition value="value.toDecimal() &lt; 0"/>
+          </source>
+          <target>
+            <context value="obs"/>
+            <contextType value="variable"/>
+            <element value="component"/>
+            <variable value="komponente"/>
+          </target>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <variable value="cc"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="cc"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="l"/>
+          </target>
+          <target>
+            <context value="l"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://loinc.org"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="l"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="8462-4"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="cc"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="s"/>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://snomed.info/sct"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="271650006"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="display"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="Diastolic blood pressure (observable entity)"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="dataAbsentReason"/>
+            <variable value="grund"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="grund"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="d"/>
+          </target>
+          <target>
+            <context value="d"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="d"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="not-performed"/>
+            </parameter>
+          </target>
+        </rule>
+        <rule>
+          <name value="nichtMessbar"/>
+          <source>
+            <context value="antwort"/>
+            <type value="Quantity"/>
+            <element value="value"/>
+            <variable value="q"/>
+            <condition value="value.toDecimal() &gt;= 999"/>
+          </source>
+          <target>
+            <context value="obs"/>
+            <contextType value="variable"/>
+            <element value="component"/>
+            <variable value="komponente"/>
+          </target>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <variable value="cc"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="cc"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="l"/>
+          </target>
+          <target>
+            <context value="l"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://loinc.org"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="l"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="8462-4"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="cc"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="s"/>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://snomed.info/sct"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="271650006"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="s"/>
+            <contextType value="variable"/>
+            <element value="display"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="Diastolic blood pressure (observable entity)"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="dataAbsentReason"/>
+            <variable value="grund"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="grund"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <variable value="d"/>
+          </target>
+          <target>
+            <context value="d"/>
+            <contextType value="variable"/>
+            <element value="system"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="d"/>
+            <contextType value="variable"/>
+            <element value="code"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="unknown"/>
+            </parameter>
+          </target>
+        </rule>
+      </rule>
+    </rule>
+  </group>
+</StructureMap>

@@ -117,16 +117,29 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-prae-blu
       "id" : "Observation.category:art",
       "path" : "Observation.category",
       "sliceName" : "art",
+      "short" : "Art der Beobachtung: Laboratory",
       "min" : 1,
       "max" : "1",
-      "patternCodeableConcept" : {
-        "coding" : [{
-          "system" : "http://terminology.hl7.org/CodeSystem/observation-category",
-          "code" : "laboratory",
-          "display" : "Laboratory"
-        }]
-      },
       "mustSupport" : true
+    },
+    {
+      "id" : "Observation.category:art.coding",
+      "path" : "Observation.category.coding",
+      "min" : 1,
+      "max" : "1",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.category:art.coding.system",
+      "path" : "Observation.category.coding.system",
+      "min" : 1,
+      "patternUri" : "http://terminology.hl7.org/CodeSystem/observation-category"
+    },
+    {
+      "id" : "Observation.category:art.coding.code",
+      "path" : "Observation.category.coding.code",
+      "min" : 1,
+      "patternCode" : "laboratory"
     },
     {
       "id" : "Observation.category:befundzeitpunkt",

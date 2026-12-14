@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-episodenzusammenfassung",
   "status" : "draft",
-  "date" : "2026-12-14T17:52:55+00:00",
+  "date" : "2026-12-14T20:37:02+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -62,12 +62,13 @@
     "mode" : "target",
     "alias" : "Encounter"
   }],
-  "import" : ["http://aktin.org/fhir/StructureMap/aktin-sm-prae-bewusstseinslage",
+  "import" : ["http://aktin.org/fhir/StructureMap/aktin-sm-prae-vitalparameter",
+  "http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde",
   "http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation"],
   "group" : [{
     "name" : "Episodenzusammenfassung",
     "typeMode" : "none",
-    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   ein Dokument-Bundle nach aktin-pr-prae-bundle-episodenzusammenfassung\r\nDas Hauptskript ist der einzige Einstieg der Transformation. Es\r\n1. legt das Bundle an (Typ document, Kennung, Zeitstempel),\r\n2. legt die Composition als erste Ressource an (aktin-pr-prae-episodenzusammenfassung),\r\n3. erzeugt die Bezugsressourcen aus den Angaben des Protokolls:\r\nPerson (Patientendaten, 5051), Einsatz (Einsatznummer, 5007),\r\nStandort des Rettungsmittels (Projekt-ID, 5004) und Notfallepisode (Einsatznummer, 5007),\r\n4. legt je Abschnitt der Composition den Kopf an und ruft die Module auf.\r\nJedes Modul bekommt das Bundle, seinen Abschnitt und die Verweise auf Person und Einsatz.\r\nEs schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein.\r\nAlle Ressourcen bekommen eine UUID als id, die fullUrl lautet urn:uuid:<id>.\r\nVerweise innerhalb des Dokuments nutzen dieselbe Form.\r\nEin Abschnitt entsteht nur, wenn die QuestionnaireResponse Angaben dafür enthält.\r\nMit jedem weiteren Modul wächst die Bedingung des Abschnitts um dessen Felder.",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   ein Dokument-Bundle nach aktin-pr-prae-bundle-episodenzusammenfassung\r\nDas Hauptskript ist der einzige Einstieg der Transformation. Es\r\n1. legt das Bundle an (Typ document, Kennung, Zeitstempel),\r\n2. legt die Composition als erste Ressource an (aktin-pr-prae-episodenzusammenfassung),\r\n3. erzeugt die Bezugsressourcen aus den Angaben des Protokolls:\r\nPerson (Patientendaten, 5051), Einsatz (Einsatznummer, 5007, und Zeiten des Einsatzablaufs, 5037),\r\nStandort des Rettungsmittels (Projekt-ID, 5004) und Notfallepisode (Einsatznummer, 5007),\r\n4. ruft je Abschnitt der Composition ein Modul auf.\r\nJe Abschnitt gibt es ein Modul. Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.\r\nEs legt seinen Abschnitt an, schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein.\r\nEin Abschnitt entsteht nur, wenn die QuestionnaireResponse Angaben dafür enthält. Die Bedingung steht im Modul.\r\nAlle Ressourcen bekommen eine UUID als id, die fullUrl lautet urn:uuid:<id>.\r\nVerweise innerhalb des Dokuments nutzen dieselbe Form.\r\nDie Reihenfolge der Aufrufe ist die Reihenfolge der Abschnitte im Dokument.",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -100,7 +101,53 @@
       }]
     },
     {
-      "name" : "kennung",
+      "name" : "typ",
+      "source" : [{
+        "context" : "qr"
+      }],
+      "target" : [{
+        "context" : "bundle",
+        "contextType" : "variable",
+        "element" : "type",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "document"
+        }]
+      }]
+    },
+    {
+      "name" : "zeitstempel",
+      "source" : [{
+        "context" : "qr",
+        "element" : "authored",
+        "variable" : "zeit"
+      }],
+      "target" : [{
+        "context" : "bundle",
+        "contextType" : "variable",
+        "element" : "timestamp",
+        "variable" : "zeitstempel",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "instant"
+        }]
+      },
+      {
+        "context" : "zeitstempel",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "cast",
+        "parameter" : [{
+          "valueId" : "zeit"
+        },
+        {
+          "valueString" : "string"
+        }]
+      }],
+      "documentation" : "Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen."
+    },
+    {
+      "name" : "dokument",
       "source" : [{
         "context" : "qr"
       }],
@@ -137,46 +184,8 @@
         {
           "valueId" : "bundleKennung"
         }]
-      }]
-    },
-    {
-      "name" : "typ",
-      "source" : [{
-        "context" : "qr"
-      }],
-      "target" : [{
-        "context" : "bundle",
-        "contextType" : "variable",
-        "element" : "type",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "document"
-        }]
-      }]
-    },
-    {
-      "name" : "zeitstempel",
-      "source" : [{
-        "context" : "qr",
-        "element" : "authored",
-        "variable" : "zeit"
-      }],
-      "target" : [{
-        "context" : "bundle",
-        "contextType" : "variable",
-        "element" : "timestamp",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueId" : "zeit"
-        }]
-      }]
-    },
-    {
-      "name" : "dokument",
-      "source" : [{
-        "context" : "qr"
-      }],
-      "target" : [{
+      },
+      {
         "context" : "bundle",
         "contextType" : "variable",
         "element" : "entry",
@@ -318,6 +327,40 @@
         }]
       }],
       "rule" : [{
+        "name" : "dokumentKennung",
+        "source" : [{
+          "context" : "qr"
+        }],
+        "target" : [{
+          "context" : "dokument",
+          "contextType" : "variable",
+          "element" : "identifier",
+          "variable" : "dokumentKennzeichen"
+        },
+        {
+          "context" : "dokumentKennzeichen",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "urn:ietf:rfc:3986"
+          }]
+        },
+        {
+          "context" : "dokumentKennzeichen",
+          "contextType" : "variable",
+          "element" : "value",
+          "transform" : "append",
+          "parameter" : [{
+            "valueString" : "urn:uuid:"
+          },
+          {
+            "valueId" : "bundleKennung"
+          }]
+        }],
+        "documentation" : "Die Composition trägt dieselbe Kennung wie das Bundle."
+      },
+      {
         "name" : "dokumentkopf",
         "source" : [{
           "context" : "qr"
@@ -348,252 +391,36 @@
         }]
       },
       {
-        "name" : "abschnittBefunde",
+        "name" : "vitalparameter",
         "source" : [{
-          "context" : "qr",
-          "condition" : "item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')).item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5075') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5207')).answer.exists()"
+          "context" : "qr"
         }],
-        "target" : [{
-          "context" : "dokument",
-          "contextType" : "variable",
-          "element" : "section",
-          "variable" : "abschnitt"
-        }],
-        "rule" : [{
-          "name" : "titel",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "target" : [{
-            "context" : "abschnitt",
-            "contextType" : "variable",
-            "element" : "title",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "Befunde"
-            }]
-          }]
-        },
-        {
-          "name" : "code",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "target" : [{
-            "context" : "abschnitt",
-            "contextType" : "variable",
-            "element" : "code",
-            "variable" : "code"
-          },
-          {
-            "context" : "code",
-            "contextType" : "variable",
-            "element" : "coding",
-            "variable" : "c"
-          },
-          {
-            "context" : "c",
-            "contextType" : "variable",
-            "element" : "system",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "http://loinc.org"
-            }]
-          },
-          {
-            "context" : "c",
-            "contextType" : "variable",
-            "element" : "code",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "29545-1"
-            }]
-          },
-          {
-            "context" : "c",
-            "contextType" : "variable",
-            "element" : "display",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "Physical findings note"
-            }]
-          },
-          {
-            "context" : "code",
-            "contextType" : "variable",
-            "element" : "text",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "Befunde"
-            }]
-          }]
-        },
-        {
-          "name" : "text",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "target" : [{
-            "context" : "abschnitt",
-            "contextType" : "variable",
-            "element" : "text",
-            "variable" : "text"
-          },
-          {
-            "context" : "text",
-            "contextType" : "variable",
-            "element" : "status",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "generated"
-            }]
-          },
-          {
-            "context" : "text",
-            "contextType" : "variable",
-            "element" : "div",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "<div xmlns=\"http://www.w3.org/1999/xhtml\">Befunde: siehe die strukturierten Einträge dieses Abschnitts.</div>"
-            }]
-          }]
-        },
-        {
-          "name" : "bewusstseinslage",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "dependent" : [{
-            "name" : "BewusstseinslageBefunde",
-            "variable" : ["qr", "bundle", "abschnitt", "patientVerweis", "einsatzVerweis"]
-          }]
-        }],
-        "documentation" : "Abschnitt Befunde (LOINC 29545-1). Bisher ein Modul: Bewusstseinslage (5075 im Erstbefund, 5207 im Abschlussbefund)."
+        "dependent" : [{
+          "name" : "AbschnittVitalparameter",
+          "variable" : ["qr", "bundle", "dokument", "patientVerweis", "einsatzVerweis"]
+        }]
       },
       {
-        "name" : "abschnittMedikation",
+        "name" : "befunde",
         "source" : [{
-          "context" : "qr",
-          "condition" : "item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5199').item.item.answer.exists()"
+          "context" : "qr"
         }],
-        "target" : [{
-          "context" : "dokument",
-          "contextType" : "variable",
-          "element" : "section",
-          "variable" : "abschnitt"
+        "dependent" : [{
+          "name" : "AbschnittBefunde",
+          "variable" : ["qr", "bundle", "dokument", "patientVerweis", "einsatzVerweis"]
+        }]
+      },
+      {
+        "name" : "medikation",
+        "source" : [{
+          "context" : "qr"
         }],
-        "rule" : [{
-          "name" : "titel",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "target" : [{
-            "context" : "abschnitt",
-            "contextType" : "variable",
-            "element" : "title",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "Medikation"
-            }]
-          }]
-        },
-        {
-          "name" : "code",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "target" : [{
-            "context" : "abschnitt",
-            "contextType" : "variable",
-            "element" : "code",
-            "variable" : "code"
-          },
-          {
-            "context" : "code",
-            "contextType" : "variable",
-            "element" : "coding",
-            "variable" : "c"
-          },
-          {
-            "context" : "c",
-            "contextType" : "variable",
-            "element" : "system",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "http://loinc.org"
-            }]
-          },
-          {
-            "context" : "c",
-            "contextType" : "variable",
-            "element" : "code",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "87232-5"
-            }]
-          },
-          {
-            "context" : "c",
-            "contextType" : "variable",
-            "element" : "display",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "Medication administration.brief"
-            }]
-          },
-          {
-            "context" : "code",
-            "contextType" : "variable",
-            "element" : "text",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "Medikation"
-            }]
-          }]
-        },
-        {
-          "name" : "text",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "target" : [{
-            "context" : "abschnitt",
-            "contextType" : "variable",
-            "element" : "text",
-            "variable" : "text"
-          },
-          {
-            "context" : "text",
-            "contextType" : "variable",
-            "element" : "status",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "generated"
-            }]
-          },
-          {
-            "context" : "text",
-            "contextType" : "variable",
-            "element" : "div",
-            "transform" : "copy",
-            "parameter" : [{
-              "valueString" : "<div xmlns=\"http://www.w3.org/1999/xhtml\">Medikation: siehe die strukturierten Einträge dieses Abschnitts.</div>"
-            }]
-          }]
-        },
-        {
-          "name" : "medikation",
-          "source" : [{
-            "context" : "qr"
-          }],
-          "dependent" : [{
-            "name" : "MedikationGaben",
-            "variable" : ["qr", "bundle", "abschnitt", "patientVerweis", "einsatzVerweis"]
-          }]
-        }],
-        "documentation" : "Abschnitt Medikation (LOINC 87232-5). Modul: Medikation (Gruppe 5199 mit den Untergruppen 5281 und 5282)."
+        "dependent" : [{
+          "name" : "AbschnittMedikation",
+          "variable" : ["qr", "bundle", "dokument", "patientVerweis", "einsatzVerweis"]
+        }]
       }],
-      "documentation" : "Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle\r\nund die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung."
+      "documentation" : "Kennung des Bundles, Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle\r\nund die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung."
     }]
   },
   {
@@ -744,7 +571,7 @@
   {
     "name" : "Person",
     "typeMode" : "none",
-    "documentation" : "Person aus den Patientendaten (5051): Geschlecht (5054) und Geburtsdatum (5058).\r\nName, Anschrift und Versicherung folgen mit dem Modul für die Angaben zur Person.",
+    "documentation" : "Person aus den Patientendaten (5051): Geschlecht (5054), Geburtsdatum (5058), Postleitzahl (5061)\r\nund Krankenversichertennummer der GKV (5065). Name, übrige Anschrift und Kostenträger folgen.",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -858,6 +685,127 @@
             }]
           }]
         }]
+      },
+      {
+        "name" : "postleitzahlFeld",
+        "source" : [{
+          "context" : "kapitel",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5061'"
+        }],
+        "rule" : [{
+          "name" : "postleitzahlAntwort",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort"
+          }],
+          "rule" : [{
+            "name" : "postleitzahl",
+            "source" : [{
+              "context" : "antwort",
+              "element" : "value",
+              "variable" : "plz"
+            }],
+            "target" : [{
+              "context" : "person",
+              "contextType" : "variable",
+              "element" : "address",
+              "variable" : "anschrift"
+            },
+            {
+              "context" : "anschrift",
+              "contextType" : "variable",
+              "element" : "postalCode",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "plz"
+              }]
+            }]
+          }]
+        }]
+      },
+      {
+        "name" : "versichertennummerFeld",
+        "source" : [{
+          "context" : "kapitel",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5065'"
+        }],
+        "rule" : [{
+          "name" : "versichertennummerAntwort",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort",
+            "condition" : "value.matches('^[A-Z][0-9]{9}$')"
+          }],
+          "rule" : [{
+            "name" : "versichertennummer",
+            "source" : [{
+              "context" : "antwort",
+              "element" : "value",
+              "variable" : "nummer"
+            }],
+            "target" : [{
+              "context" : "person",
+              "contextType" : "variable",
+              "element" : "identifier",
+              "variable" : "k"
+            },
+            {
+              "context" : "k",
+              "contextType" : "variable",
+              "element" : "type",
+              "variable" : "typ"
+            },
+            {
+              "context" : "typ",
+              "contextType" : "variable",
+              "element" : "coding",
+              "variable" : "c"
+            },
+            {
+              "context" : "c",
+              "contextType" : "variable",
+              "element" : "system",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://fhir.de/CodeSystem/identifier-type-de-basis"
+              }]
+            },
+            {
+              "context" : "c",
+              "contextType" : "variable",
+              "element" : "code",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "KVZ10"
+              }]
+            },
+            {
+              "context" : "k",
+              "contextType" : "variable",
+              "element" : "system",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://fhir.de/sid/gkv/kvid-10"
+              }]
+            },
+            {
+              "context" : "k",
+              "contextType" : "variable",
+              "element" : "value",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "nummer"
+              }]
+            }]
+          }]
+        }],
+        "documentation" : "Versichertennummer (5065): Nur eine Krankenversichertennummer der GKV (ein Großbuchstabe, neun Ziffern) wird zur Kennung der Person.\r\nAndere Nummern gehören zum Kostenträger (Coverage, Priorität 2)."
       }]
     }]
   },
@@ -978,6 +926,96 @@
           "valueId" : "patient"
         }]
       }]
+    },
+    {
+      "name" : "zeiten",
+      "source" : [{
+        "context" : "qr",
+        "element" : "item",
+        "variable" : "zeiten",
+        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"
+      }],
+      "rule" : [{
+        "name" : "alarmierungFeld",
+        "source" : [{
+          "context" : "zeiten",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5043'"
+        }],
+        "rule" : [{
+          "name" : "alarmierungAntwort",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort"
+          }],
+          "rule" : [{
+            "name" : "alarmierung",
+            "source" : [{
+              "context" : "antwort",
+              "element" : "value",
+              "variable" : "beginn"
+            }],
+            "target" : [{
+              "context" : "einsatz",
+              "contextType" : "variable",
+              "element" : "period",
+              "variable" : "zeitraum"
+            },
+            {
+              "context" : "zeitraum",
+              "contextType" : "variable",
+              "element" : "start",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "beginn"
+              }]
+            }]
+          }]
+        }]
+      },
+      {
+        "name" : "uebergabeFeld",
+        "source" : [{
+          "context" : "zeiten",
+          "element" : "item",
+          "variable" : "feld",
+          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5049'"
+        }],
+        "rule" : [{
+          "name" : "uebergabeAntwort",
+          "source" : [{
+            "context" : "feld",
+            "element" : "answer",
+            "variable" : "antwort"
+          }],
+          "rule" : [{
+            "name" : "uebergabe",
+            "source" : [{
+              "context" : "antwort",
+              "element" : "value",
+              "variable" : "ende"
+            }],
+            "target" : [{
+              "context" : "einsatz",
+              "contextType" : "variable",
+              "element" : "period",
+              "variable" : "zeitraum"
+            },
+            {
+              "context" : "zeitraum",
+              "contextType" : "variable",
+              "element" : "end",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "ende"
+              }]
+            }]
+          }]
+        }]
+      }],
+      "documentation" : "Zeitraum des Einsatzes aus den Zeiten des Einsatzablaufs (5037): Alarmierung (5043) bis Patientenübergabe (5049)"
     },
     {
       "name" : "strukturdaten",
@@ -1370,6 +1408,56 @@
                 "valueId" : "patient"
               }]
             }]
+          },
+          {
+            "name" : "zeiten",
+            "source" : [{
+              "context" : "qr",
+              "element" : "item",
+              "variable" : "zeiten",
+              "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"
+            }],
+            "rule" : [{
+              "name" : "beginnFeld",
+              "source" : [{
+                "context" : "zeiten",
+                "element" : "item",
+                "variable" : "zeitFeld",
+                "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5043'"
+              }],
+              "rule" : [{
+                "name" : "beginnAntwort",
+                "source" : [{
+                  "context" : "zeitFeld",
+                  "element" : "answer",
+                  "variable" : "zeitAntwort"
+                }],
+                "rule" : [{
+                  "name" : "beginn",
+                  "source" : [{
+                    "context" : "zeitAntwort",
+                    "element" : "value",
+                    "variable" : "beginn"
+                  }],
+                  "target" : [{
+                    "context" : "episode",
+                    "contextType" : "variable",
+                    "element" : "period",
+                    "variable" : "zeitraum"
+                  },
+                  {
+                    "context" : "zeitraum",
+                    "contextType" : "variable",
+                    "element" : "start",
+                    "transform" : "copy",
+                    "parameter" : [{
+                      "valueId" : "beginn"
+                    }]
+                  }]
+                }]
+              }]
+            }],
+            "documentation" : "Beginn der Notfallepisode ist die Alarmierung (5043)"
           }]
         }],
         "documentation" : "Einsatznummer (5007): Kennung des Einsatzes und der Notfallepisode"

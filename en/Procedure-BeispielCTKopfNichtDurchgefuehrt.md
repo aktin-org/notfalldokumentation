@@ -12,8 +12,6 @@ Profile: [CT Kopf durchgeführt (AKTIN)](StructureDefinition-aktin-pr-ct-kopf-du
 
 **subject**: [Patient/BeispielPatient](https://simplifier.net/resolve?scope=de.ihe-d.terminology@3.0.1&canonical=http://fhir.de/packages/de.ihe-d.terminology/Patient/BeispielPatient)
 
-**performed**: Absent because: not-applicable
-
 
 
 ## Resource Content
@@ -42,12 +40,6 @@ Profile: [CT Kopf durchgeführt (AKTIN)](StructureDefinition-aktin-pr-ct-kopf-du
   },
   "subject" : {
     "reference" : "Patient/BeispielPatient"
-  },
-  "_performedDateTime" : {
-    "extension" : [{
-      "url" : "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-      "valueCode" : "not-applicable"
-    }]
   }
 }
 

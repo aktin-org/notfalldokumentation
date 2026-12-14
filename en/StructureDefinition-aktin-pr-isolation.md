@@ -53,7 +53,7 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-isolatio
       "code" : "DEU"
     }]
   }],
-  "purpose" : "Hinweise, bitte beachten\n\nDieses AKTIN-Profil zu 'Procedure' ist direkt abgeleitet vom Profil des bekannten Bausteins 'ISiKProzedur'.\nEs gibt die formalen Erfordernisse an, welche die AKTIN-spezifischen Eigenschaften\nzum existierendes Profil zusätzlich vorhanden sein müssen und welche Constraints gelten.\nDiese sind im 'Differential View' direkt ersichtlich.\n\nEs dient dem Aufzeigen der semantischen Annotationen des zugrundeliegenden Konzepts und optional der Bindung\nder Valusets an Antwort-Auswahllisten, kodierten Zusatzinformationen und Maßeinheiten.",
+  "purpose" : "Hinweise, bitte beachten\n\nDieses AKTIN-Profil zu 'Procedure' ist ein eigenständiges Profil nach dem Vorbild von 'ISiKProzedur'.\nEs leitet nicht von 'ISiKProzedur' ab, weil eine Vorgabe des Vorbilds eine Aussage des Datensatzes ausschließt.\nEs übernimmt die Festlegungen des Vorbilds und lockert nur diese Vorgabe. Die Abweichung und ihre Begründung\nstehen im Kommentar des Profils. Eine Instanz, die auch die strengere Vorgabe erfüllt, ist weiterhin nach 'ISiKProzedur' gültig.",
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",
@@ -78,19 +78,26 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-isolatio
   "kind" : "resource",
   "abstract" : false,
   "type" : "Procedure",
-  "baseDefinition" : "https://gematik.de/fhir/isik/StructureDefinition/ISiKProzedur",
+  "baseDefinition" : "http://hl7.org/fhir/StructureDefinition/Procedure",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{
       "id" : "Procedure",
       "path" : "Procedure",
       "definition" : "Patient muss aufgrund einer (z.B. möglicherweise übertragbaren Erkrankung) isoliert werden.",
-      "comment" : "Profil ist Übersicht über AKTIN-spezifische Gegebenheiten",
+      "comment" : "Eigenständiges Profil nach dem Vorbild von ISiKProzedur (ISiK 6.0.0). Abweichung: performed[x] ist 0..1 statt 1..1 und nur bei status = completed Pflicht. Begründung: Der Datensatz kennt die Antworten „nein“ und „unbekannt“, für die es keinen Durchführungszeitpunkt gibt.",
       "constraint" : [{
         "key" : "aktin-iso-1",
         "severity" : "error",
         "human" : "Der Grund der Isolation MUSS angegeben sein, außer bei status = not-done oder unknown.",
         "expression" : "status = 'not-done' or status = 'unknown' or reasonCode.exists()",
+        "source" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-isolation"
+      },
+      {
+        "key" : "aktin-proc-1",
+        "severity" : "error",
+        "human" : "Bei status = completed MUSS ein Durchführungszeitpunkt angegeben sein.",
+        "expression" : "status = 'completed' implies performed.hasValue()",
         "source" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-isolation"
       }]
     },
@@ -100,13 +107,25 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-isolatio
       "mustSupport" : true
     },
     {
+      "id" : "Procedure.status",
+      "path" : "Procedure.status",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Procedure.code",
+      "path" : "Procedure.code",
+      "min" : 1,
+      "mustSupport" : true
+    },
+    {
       "id" : "Procedure.code.coding",
       "path" : "Procedure.code.coding",
       "patternCoding" : {
         "system" : "http://snomed.info/sct",
         "code" : "40174006",
         "display" : "Isolation procedure (procedure)"
-      }
+      },
+      "mustSupport" : true
     },
     {
       "id" : "Procedure.subject",
@@ -114,12 +133,14 @@ Other representations of profile: [CSV](../StructureDefinition-aktin-pr-isolatio
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-patient"]
-      }]
+      }],
+      "mustSupport" : true
     },
     {
       "id" : "Procedure.performed[x]",
       "path" : "Procedure.performed[x]",
-      "short" : "Zeitpunkt oder Zeitraum der Isolation (in ISiKProzedur verpflichtend)"
+      "short" : "Zeitpunkt oder Zeitraum der Isolation, entfällt bei not-done und unknown",
+      "mustSupport" : true
     },
     {
       "id" : "Procedure.reasonCode",

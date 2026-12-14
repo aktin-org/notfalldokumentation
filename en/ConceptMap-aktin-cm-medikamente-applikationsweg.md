@@ -4078,6 +4078,14 @@
         "display" : "Transdermal route",
         "equivalence" : "relatedto"
       }]
+    },
+    {
+      "code" : "999999",
+      "display" : "kein Medikament",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Negativaussage, kein Medikament und daher kein Ziel. Das Modul Medikation erzeugt dafür keine Ressource."
+      }]
     }]
   },
   {

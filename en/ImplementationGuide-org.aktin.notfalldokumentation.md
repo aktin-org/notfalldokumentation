@@ -1867,6 +1867,22 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ConceptMap-aktin-cm-prae-lichtreaktion.html"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-prae-lichtreaktion"
+      },
+      "name" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT",
+      "description" : "Ordnet die Codes der Werteliste „Lichtreaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Die Werteliste beschreibt beide Augen in einer Angabe. Das Zielprofil führt je Auge eine Observation, das Modul legt deshalb aus einer Angabe zwei Observations mit demselben Wert an. Angaben, die einen Unterschied zwischen den Augen ausdrücken, haben kein Ziel. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "ConceptMap-aktin-cm-prae-psychischer-zustand.html"
       }],
       "reference" : {
@@ -1890,6 +1906,22 @@
       },
       "name" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT",
       "description" : "Ordnet die Codes der Werteliste „Pupillenweite je Seite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ConceptMap-aktin-cm-prae-pupillenweite.html"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-prae-pupillenweite"
+      },
+      "name" : "ConceptMap Präklinik: Pupillenweite ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT",
+      "description" : "Ordnet die Codes der Werteliste „Pupillenweite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Die Werteliste beschreibt beide Augen in einer Angabe. Das Zielprofil führt je Auge eine Observation, das Modul legt deshalb aus einer Angabe zwei Observations mit demselben Wert an. Angaben, die einen Unterschied zwischen den Augen ausdrücken, haben kein Ziel. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet.",
       "exampleBoolean" : false
     },
     {
@@ -2705,7 +2737,7 @@
         "reference" : "StructureDefinition/aktin-pr-vitalsigns-glasgow-coma-scale"
       },
       "name" : "Glasgow Coma Scale (GCS)",
-      "description" : "Glasgow Coma Scale (GCS) mit Summe und Einzelwerten",
+      "description" : "Glasgow Coma Scale (GCS) mit Summe und Einzelwerten, für Notaufnahme und Präklinik",
       "exampleBoolean" : false
     },
     {
@@ -6971,13 +7003,13 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureMap-aktin-sm-prae-bewusstseinslage.html"
+        "valueUri" : "StructureMap-aktin-sm-prae-befunde.html"
       }],
       "reference" : {
-        "reference" : "StructureMap/aktin-sm-prae-bewusstseinslage"
+        "reference" : "StructureMap/aktin-sm-prae-befunde"
       },
-      "name" : "aktin-sm-prae-bewusstseinslage",
-      "description" : "Modul Bewusstseinslage: Erstbefund und Abschlussbefund als Observation im Abschnitt Befunde"
+      "name" : "aktin-sm-prae-befunde",
+      "description" : "Modul Befunde: kodierte Befunde des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Befunde, bisher die Bewusstseinslage"
     },
     {
       "extension" : [{
@@ -7008,6 +7040,21 @@
       },
       "name" : "aktin-sm-prae-medikation",
       "description" : "Modul Medikation: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement im Abschnitt Medikation"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureMap-aktin-sm-prae-vitalparameter.html"
+      }],
+      "reference" : {
+        "reference" : "StructureMap/aktin-sm-prae-vitalparameter"
+      },
+      "name" : "aktin-sm-prae-vitalparameter",
+      "description" : "Modul Vitalparameter (Welle 1): Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Blutdruck,\r\nGlasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und Scores"
     }],
     "page" : {
       "nameUrl" : "toc.html",

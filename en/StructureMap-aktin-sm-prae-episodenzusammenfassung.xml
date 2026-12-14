@@ -15,7 +15,8 @@
 <b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/patient.html" title="Patient">http://hl7.org/fhir/StructureDefinition/Patient</a><span style="color: navy">&quot; </span><b>alias </b>Patient <b>as </b><b>target</b>
 <b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/encounter.html" title="Encounter">http://hl7.org/fhir/StructureDefinition/Encounter</a><span style="color: navy">&quot; </span><b>alias </b>Encounter <b>as </b><b>target</b>
 
-<b>imports</b><span style="color: navy"> &quot;</span><a href="StructureMap-aktin-sm-prae-bewusstseinslage.html" title="aktin-sm-prae-bewusstseinslage">http://aktin.org/fhir/StructureMap/aktin-sm-prae-bewusstseinslage</a><span style="color: navy">&quot;
+<b>imports</b><span style="color: navy"> &quot;</span><a href="StructureMap-aktin-sm-prae-vitalparameter.html" title="aktin-sm-prae-vitalparameter">http://aktin.org/fhir/StructureMap/aktin-sm-prae-vitalparameter</a><span style="color: navy">&quot;
+</span><b>imports</b><span style="color: navy"> &quot;</span><a href="StructureMap-aktin-sm-prae-befunde.html" title="aktin-sm-prae-befunde">http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde</a><span style="color: navy">&quot;
 </span><b>imports</b><span style="color: navy"> &quot;</span><a href="StructureMap-aktin-sm-prae-medikation.html" title="aktin-sm-prae-medikation">http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation</a><span style="color: navy">&quot;
 </span>
 <span style="color: navy">// </span><span style="color: green">Quelle: QuestionnaireResponse zum Questionnaire</span>
@@ -25,40 +26,31 @@
 <span style="color: navy">// </span><span style="color: green">1. legt das Bundle an (Typ document, Kennung, Zeitstempel),</span>
 <span style="color: navy">// </span><span style="color: green">2. legt die Composition als erste Ressource an (aktin-pr-prae-episodenzusammenfassung),</span>
 <span style="color: navy">// </span><span style="color: green">3. erzeugt die Bezugsressourcen aus den Angaben des Protokolls:</span>
-<span style="color: navy">// </span><span style="color: green">Person (Patientendaten, 5051), Einsatz (Einsatznummer, 5007),</span>
+<span style="color: navy">// </span><span style="color: green">Person (Patientendaten, 5051), Einsatz (Einsatznummer, 5007, und Zeiten des Einsatzablaufs, 5037),</span>
 <span style="color: navy">// </span><span style="color: green">Standort des Rettungsmittels (Projekt-ID, 5004) und Notfallepisode (Einsatznummer, 5007),</span>
-<span style="color: navy">// </span><span style="color: green">4. legt je Abschnitt der Composition den Kopf an und ruft die Module auf.</span>
-<span style="color: navy">// </span><span style="color: green">Jedes Modul bekommt das Bundle, seinen Abschnitt und die Verweise auf Person und Einsatz.</span>
-<span style="color: navy">// </span><span style="color: green">Es schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein.</span>
+<span style="color: navy">// </span><span style="color: green">4. ruft je Abschnitt der Composition ein Modul auf.</span>
+<span style="color: navy">// </span><span style="color: green">Je Abschnitt gibt es ein Modul. Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.</span>
+<span style="color: navy">// </span><span style="color: green">Es legt seinen Abschnitt an, schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein.</span>
+<span style="color: navy">// </span><span style="color: green">Ein Abschnitt entsteht nur, wenn die QuestionnaireResponse Angaben dafür enthält. Die Bedingung steht im Modul.</span>
 <span style="color: navy">// </span><span style="color: green">Alle Ressourcen bekommen eine UUID als id, die fullUrl lautet urn:uuid:&lt;id&gt;.</span>
 <span style="color: navy">// </span><span style="color: green">Verweise innerhalb des Dokuments nutzen dieselbe Form.</span>
-<span style="color: navy">// </span><span style="color: green">Ein Abschnitt entsteht nur, wenn die QuestionnaireResponse Angaben dafür enthält.</span>
-<span style="color: navy">// </span><span style="color: green">Mit jedem weiteren Modul wächst die Bedingung des Abschnitts um dessen Felder.</span>
+<span style="color: navy">// </span><span style="color: green">Die Reihenfolge der Aufrufe ist die Reihenfolge der Abschnitte im Dokument.</span>
 <b>group </b>Episodenzusammenfassung<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle<span style="color: navy">)</span><span style="color: navy"> {
 </span>  qr<span style="color: navy"><b> -&gt; </b></span> bundle.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
-  qr<span style="color: navy"><b> -&gt; </b></span> bundle.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">bundleKennung</span><span style="color: navy">, </span> bundle.identifier<b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> kennung.system = <span style="color: blue">'urn:ietf:rfc:3986'</span><span style="color: navy">, </span> kennung.value = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">bundleKennung</span><span style="color: navy">)</span> <i>&quot;kennung&quot;</i><span style="color: navy">;</span>
   qr<span style="color: navy"><b> -&gt; </b></span>bundle.type = <span style="color: blue">'document'</span> <i>&quot;typ&quot;</i><span style="color: navy">;</span>
-  qr.authored<b> as </b><span style="color: maroon">zeit</span><span style="color: navy"><b> -&gt; </b></span>bundle.timestamp = <span style="color: maroon">zeit</span> <i>&quot;zeitstempel&quot;</i><span style="color: navy">;</span>
-  <span style="color: navy">// </span><span style="color: green">Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle</span>
+  <span style="color: navy">// </span><span style="color: green">Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen.</span>
+  qr.authored<b> as </b><span style="color: maroon">zeit</span><span style="color: navy"><b> -&gt; </b></span> bundle.timestamp = <b>create</b><span style="color: navy">(</span><span style="color: blue">'instant'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">zeitstempel</span><span style="color: navy">, </span> zeitstempel.value = <b>cast</b><span style="color: navy">(</span><span style="color: maroon">zeit</span><span style="color: navy">, </span><span style="color: blue">'string'</span><span style="color: navy">)</span> <i>&quot;zeitstempel&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Kennung des Bundles, Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle</span>
   <span style="color: navy">// </span><span style="color: green">und die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung.</span>
-  qr<span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragDokument</span><span style="color: navy">, </span> eintragDokument.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Composition'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">dokument</span><span style="color: navy">, </span> dokument.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">dokumentKennung</span><span style="color: navy">, </span> eintragDokument.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">dokumentKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> bundle.entry<b> as </b><span style="color: maroon">eintragPerson</span><span style="color: navy">, </span> eintragPerson.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Patient'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">person</span><span style="color: navy">, </span> person.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">personKennung</span><span style="color: navy">, </span> eintragPerson.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">personKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> bundle.entry<b> as </b><span style="color: maroon">eintragEinsatz</span><span style="color: navy">, </span> eintragEinsatz.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Encounter'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">einsatz</span><span style="color: navy">, </span> einsatz.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">einsatzKennung</span><span style="color: navy">, </span> eintragEinsatz.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">einsatzKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> dokument.subject<b> as </b><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span> patientVerweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">personKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> dokument.encounter<b> as </b><span style="color: maroon">einsatzVerweis</span><span style="color: navy">, </span> einsatzVerweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">einsatzKennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
-</span>    qr<b> then </b>Dokumentkopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">)</span> <i>&quot;dokumentkopf&quot;</i><span style="color: navy">;</span>
+  qr<span style="color: navy"><b> -&gt; </b></span> bundle.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">bundleKennung</span><span style="color: navy">, </span> bundle.identifier<b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> kennung.system = <span style="color: blue">'urn:ietf:rfc:3986'</span><span style="color: navy">, </span> kennung.value = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">bundleKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> bundle.entry<b> as </b><span style="color: maroon">eintragDokument</span><span style="color: navy">, </span> eintragDokument.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Composition'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">dokument</span><span style="color: navy">, </span> dokument.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">dokumentKennung</span><span style="color: navy">, </span> eintragDokument.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">dokumentKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> bundle.entry<b> as </b><span style="color: maroon">eintragPerson</span><span style="color: navy">, </span> eintragPerson.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Patient'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">person</span><span style="color: navy">, </span> person.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">personKennung</span><span style="color: navy">, </span> eintragPerson.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">personKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> bundle.entry<b> as </b><span style="color: maroon">eintragEinsatz</span><span style="color: navy">, </span> eintragEinsatz.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Encounter'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">einsatz</span><span style="color: navy">, </span> einsatz.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">einsatzKennung</span><span style="color: navy">, </span> eintragEinsatz.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">einsatzKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> dokument.subject<b> as </b><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span> patientVerweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">personKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> dokument.encounter<b> as </b><span style="color: maroon">einsatzVerweis</span><span style="color: navy">, </span> einsatzVerweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">einsatzKennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    <span style="color: navy">// </span><span style="color: green">Die Composition trägt dieselbe Kennung wie das Bundle.</span>
+    qr<span style="color: navy"><b> -&gt; </b></span> dokument.identifier<b> as </b><span style="color: maroon">dokumentKennzeichen</span><span style="color: navy">, </span> dokumentKennzeichen.system = <span style="color: blue">'urn:ietf:rfc:3986'</span><span style="color: navy">, </span> dokumentKennzeichen.value = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">bundleKennung</span><span style="color: navy">)</span> <i>&quot;dokumentKennung&quot;</i><span style="color: navy">;</span>
+    qr<b> then </b>Dokumentkopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">)</span> <i>&quot;dokumentkopf&quot;</i><span style="color: navy">;</span>
     qr<b> then </b>Person<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">person</span><span style="color: navy">)</span> <i>&quot;person&quot;</i><span style="color: navy">;</span>
     qr<b> then </b>Einsatz<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">)</span> <i>&quot;einsatz&quot;</i><span style="color: navy">;</span>
-    <span style="color: navy">// </span><span style="color: green">Abschnitt Befunde (LOINC 29545-1). Bisher ein Modul: Bewusstseinslage (5075 im Erstbefund, 5207 im Abschlussbefund).</span>
-    qr<b> where </b><span style="color: navy">(</span>item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')).item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5075') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5207')).answer.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
-</span>      qr<span style="color: navy"><b> -&gt; </b></span>abschnitt.title = <span style="color: blue">'Befunde'</span> <i>&quot;titel&quot;</i><span style="color: navy">;</span>
-      qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'29545-1'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Physical findings note'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Befunde'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
-      qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.text<b> as </b><span style="color: maroon">text</span><span style="color: navy">, </span> text.status = <span style="color: blue">'generated'</span><span style="color: navy">, </span> text.div = <span style="color: blue">'&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Befunde: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;'</span> <i>&quot;text&quot;</i><span style="color: navy">;</span>
-      qr<b> then </b>BewusstseinslageBefunde<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">abschnitt</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;bewusstseinslage&quot;</i><span style="color: navy">;</span>
-    <span style="color: navy">}</span> <i>&quot;abschnittBefunde&quot;</i><span style="color: navy">;</span>
-    <span style="color: navy">// </span><span style="color: green">Abschnitt Medikation (LOINC 87232-5). Modul: Medikation (Gruppe 5199 mit den Untergruppen 5281 und 5282).</span>
-    qr<b> where </b><span style="color: navy">(</span>item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5199').item.item.answer.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
-</span>      qr<span style="color: navy"><b> -&gt; </b></span>abschnitt.title = <span style="color: blue">'Medikation'</span> <i>&quot;titel&quot;</i><span style="color: navy">;</span>
-      qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'87232-5'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Medication administration.brief'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Medikation'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
-      qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.text<b> as </b><span style="color: maroon">text</span><span style="color: navy">, </span> text.status = <span style="color: blue">'generated'</span><span style="color: navy">, </span> text.div = <span style="color: blue">'&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Medikation: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;'</span> <i>&quot;text&quot;</i><span style="color: navy">;</span>
-      qr<b> then </b>MedikationGaben<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">abschnitt</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;medikation&quot;</i><span style="color: navy">;</span>
-    <span style="color: navy">}</span> <i>&quot;abschnittMedikation&quot;</i><span style="color: navy">;</span>
+    qr<b> then </b>AbschnittVitalparameter<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;vitalparameter&quot;</i><span style="color: navy">;</span>
+    qr<b> then </b>AbschnittBefunde<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;befunde&quot;</i><span style="color: navy">;</span>
+    qr<b> then </b>AbschnittMedikation<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;medikation&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;dokument&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
@@ -72,8 +64,8 @@
   qr<span style="color: navy"><b> -&gt; </b></span>dokument.title = <span style="color: blue">'Präklinische Episodenzusammenfassung'</span> <i>&quot;titel&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
-</span><span style="color: navy">// </span><span style="color: green">Person aus den Patientendaten (5051): Geschlecht (5054) und Geburtsdatum (5058).</span>
-<span style="color: navy">// </span><span style="color: green">Name, Anschrift und Versicherung folgen mit dem Modul für die Angaben zur Person.</span>
+</span><span style="color: navy">// </span><span style="color: green">Person aus den Patientendaten (5051): Geschlecht (5054), Geburtsdatum (5058), Postleitzahl (5061)</span>
+<span style="color: navy">// </span><span style="color: green">und Krankenversichertennummer der GKV (5065). Name, übrige Anschrift und Kostenträger folgen.</span>
 <b>group </b>Person<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">person</span><span style="color: navy"> : </span>Patient<span style="color: navy">)</span><span style="color: navy"> {
 </span>  qr<span style="color: navy"><b> -&gt; </b></span> person.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-patient'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
   qr.item<b> as </b><span style="color: maroon">kapitel</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5051'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
@@ -87,6 +79,18 @@
 </span>        antwort.value<b> as </b><span style="color: maroon">datum</span><span style="color: navy"><b> -&gt; </b></span>person.birthDate = <span style="color: maroon">datum</span> <i>&quot;geburtsdatum&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;geburtsdatumAntwort&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;geburtsdatumFeld&quot;</i><span style="color: navy">;</span>
+    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5061'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
+</span>        antwort.value<b> as </b><span style="color: maroon">plz</span><span style="color: navy"><b> -&gt; </b></span> person.address<b> as </b><span style="color: maroon">anschrift</span><span style="color: navy">, </span> anschrift.postalCode = <span style="color: maroon">plz</span> <i>&quot;postleitzahl&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;postleitzahlAntwort&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;postleitzahlFeld&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">// </span><span style="color: green">Versichertennummer (5065): Nur eine Krankenversichertennummer der GKV (ein Großbuchstabe, neun Ziffern) wird zur Kennung der Person.</span>
+    <span style="color: navy">// </span><span style="color: green">Andere Nummern gehören zum Kostenträger (Coverage, Priorität 2).</span>
+    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5065'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.matches('^[A-Z][0-9]{9}$')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        antwort.value<b> as </b><span style="color: maroon">nummer</span><span style="color: navy"><b> -&gt; </b></span> person.identifier<b> as </b><span style="color: maroon">k</span><span style="color: navy">, </span> k.type<b> as </b><span style="color: maroon">typ</span><span style="color: navy">, </span> typ.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://fhir.de/CodeSystem/identifier-type-de-basis'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'KVZ10'</span><span style="color: navy">, </span> k.system = <span style="color: blue">'http://fhir.de/sid/gkv/kvid-10'</span><span style="color: navy">, </span> k.value = <span style="color: maroon">nummer</span> <i>&quot;versichertennummer&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;versichertennummerAntwort&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;versichertennummerFeld&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;patientendaten&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
@@ -98,6 +102,19 @@
   qr<span style="color: navy"><b> -&gt; </b></span>einsatz.status = <span style="color: blue">'finished'</span> <i>&quot;status&quot;</i><span style="color: navy">;</span>
   qr<span style="color: navy"><b> -&gt; </b></span> einsatz.class<b> as </b><span style="color: maroon">klasse</span><span style="color: navy">, </span> klasse.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/v3-ActCode'</span><span style="color: navy">, </span> klasse.code = <span style="color: blue">'FLD'</span><span style="color: navy">, </span> klasse.display = <span style="color: blue">'field'</span> <i>&quot;klasse&quot;</i><span style="color: navy">;</span>
   qr<span style="color: navy"><b> -&gt; </b></span>einsatz.subject = <span style="color: maroon">patient</span> <i>&quot;patient&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Zeitraum des Einsatzes aus den Zeiten des Einsatzablaufs (5037): Alarmierung (5043) bis Patientenübergabe (5049)</span>
+  qr.item<b> as </b><span style="color: maroon">zeiten</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5037'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    zeiten.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5043'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
+</span>        antwort.value<b> as </b><span style="color: maroon">beginn</span><span style="color: navy"><b> -&gt; </b></span> einsatz.period<b> as </b><span style="color: maroon">zeitraum</span><span style="color: navy">, </span> zeitraum.start = <span style="color: maroon">beginn</span> <i>&quot;alarmierung&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;alarmierungAntwort&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;alarmierungFeld&quot;</i><span style="color: navy">;</span>
+    zeiten.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5049'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
+</span>        antwort.value<b> as </b><span style="color: maroon">ende</span><span style="color: navy"><b> -&gt; </b></span> einsatz.period<b> as </b><span style="color: maroon">zeitraum</span><span style="color: navy">, </span> zeitraum.end = <span style="color: maroon">ende</span> <i>&quot;uebergabe&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;uebergabeAntwort&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;uebergabeFeld&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;zeiten&quot;</i><span style="color: navy">;</span>
   qr.item<b> as </b><span style="color: maroon">kapitel</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5001'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>    <span style="color: navy">// </span><span style="color: green">Projekt-ID (5004): Standort des dokumentierenden Rettungsmittels</span>
     kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5004'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
@@ -116,6 +133,14 @@
         antwort.value<b> as </b><span style="color: maroon">nummer</span><span style="color: navy"><b> -&gt; </b></span> episode.identifier<b> as </b><span style="color: maroon">k</span><span style="color: navy">, </span> k.type<b> as </b><span style="color: maroon">typ</span><span style="color: navy">, </span> typ.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'EINSATZ'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Einsatznummer'</span><span style="color: navy">, </span> k.value = <span style="color: maroon">nummer</span> <i>&quot;einsatznummer&quot;</i><span style="color: navy">;</span>
         antwort<span style="color: navy"><b> -&gt; </b></span>episode.status = <span style="color: blue">'active'</span> <i>&quot;status&quot;</i><span style="color: navy">;</span>
         antwort<span style="color: navy"><b> -&gt; </b></span>episode.patient = <span style="color: maroon">patient</span> <i>&quot;patient&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">// </span><span style="color: green">Beginn der Notfallepisode ist die Alarmierung (5043)</span>
+        qr.item<b> as </b><span style="color: maroon">zeiten</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5037'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          zeiten.item<b> as </b><span style="color: maroon">zeitFeld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5043'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>            zeitFeld.answer<b> as </b><span style="color: maroon">zeitAntwort</span><b> then</b><span style="color: navy"> {
+</span>              zeitAntwort.value<b> as </b><span style="color: maroon">beginn</span><span style="color: navy"><b> -&gt; </b></span> episode.period<b> as </b><span style="color: maroon">zeitraum</span><span style="color: navy">, </span> zeitraum.start = <span style="color: maroon">beginn</span> <i>&quot;beginn&quot;</i><span style="color: navy">;</span>
+            <span style="color: navy">}</span> <i>&quot;beginnAntwort&quot;</i><span style="color: navy">;</span>
+          <span style="color: navy">}</span> <i>&quot;beginnFeld&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;zeiten&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;notfallepisode&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;einsatznummerFeld&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;strukturdaten&quot;</i><span style="color: navy">;</span>
@@ -127,7 +152,7 @@
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-episodenzusammenfassung"/>
   <status value="draft"/>
-  <date value="2026-12-14T17:52:55+00:00"/>
+  <date value="2026-12-14T20:37:02+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -175,12 +200,13 @@
     <mode value="target"/>
     <alias value="Encounter"/>
   </structure>
-  <import value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-bewusstseinslage"/>
+  <import value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-vitalparameter"/>
+  <import value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde"/>
   <import value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-medikation"/>
   <group>
     <name value="Episodenzusammenfassung"/>
     <typeMode value="none"/>
-    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   ein Dokument-Bundle nach aktin-pr-prae-bundle-episodenzusammenfassung&#xD;&#xA;Das Hauptskript ist der einzige Einstieg der Transformation. Es&#xD;&#xA;1. legt das Bundle an (Typ document, Kennung, Zeitstempel),&#xD;&#xA;2. legt die Composition als erste Ressource an (aktin-pr-prae-episodenzusammenfassung),&#xD;&#xA;3. erzeugt die Bezugsressourcen aus den Angaben des Protokolls:&#xD;&#xA;Person (Patientendaten, 5051), Einsatz (Einsatznummer, 5007),&#xD;&#xA;Standort des Rettungsmittels (Projekt-ID, 5004) und Notfallepisode (Einsatznummer, 5007),&#xD;&#xA;4. legt je Abschnitt der Composition den Kopf an und ruft die Module auf.&#xD;&#xA;Jedes Modul bekommt das Bundle, seinen Abschnitt und die Verweise auf Person und Einsatz.&#xD;&#xA;Es schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein.&#xD;&#xA;Alle Ressourcen bekommen eine UUID als id, die fullUrl lautet urn:uuid:&lt;id&gt;.&#xD;&#xA;Verweise innerhalb des Dokuments nutzen dieselbe Form.&#xD;&#xA;Ein Abschnitt entsteht nur, wenn die QuestionnaireResponse Angaben dafür enthält.&#xD;&#xA;Mit jedem weiteren Modul wächst die Bedingung des Abschnitts um dessen Felder."/>
+    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   ein Dokument-Bundle nach aktin-pr-prae-bundle-episodenzusammenfassung&#xD;&#xA;Das Hauptskript ist der einzige Einstieg der Transformation. Es&#xD;&#xA;1. legt das Bundle an (Typ document, Kennung, Zeitstempel),&#xD;&#xA;2. legt die Composition als erste Ressource an (aktin-pr-prae-episodenzusammenfassung),&#xD;&#xA;3. erzeugt die Bezugsressourcen aus den Angaben des Protokolls:&#xD;&#xA;Person (Patientendaten, 5051), Einsatz (Einsatznummer, 5007, und Zeiten des Einsatzablaufs, 5037),&#xD;&#xA;Standort des Rettungsmittels (Projekt-ID, 5004) und Notfallepisode (Einsatznummer, 5007),&#xD;&#xA;4. ruft je Abschnitt der Composition ein Modul auf.&#xD;&#xA;Je Abschnitt gibt es ein Modul. Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.&#xD;&#xA;Es legt seinen Abschnitt an, schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein.&#xD;&#xA;Ein Abschnitt entsteht nur, wenn die QuestionnaireResponse Angaben dafür enthält. Die Bedingung steht im Modul.&#xD;&#xA;Alle Ressourcen bekommen eine UUID als id, die fullUrl lautet urn:uuid:&lt;id&gt;.&#xD;&#xA;Verweise innerhalb des Dokuments nutzen dieselbe Form.&#xD;&#xA;Die Reihenfolge der Aufrufe ist die Reihenfolge der Abschnitte im Dokument."/>
     <input>
       <name value="qr"/>
       <type value="QuestionnaireResponse"/>
@@ -213,7 +239,53 @@
       </target>
     </rule>
     <rule>
-      <name value="kennung"/>
+      <name value="typ"/>
+      <source>
+        <context value="qr"/>
+      </source>
+      <target>
+        <context value="bundle"/>
+        <contextType value="variable"/>
+        <element value="type"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="document"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="zeitstempel"/>
+      <source>
+        <context value="qr"/>
+        <element value="authored"/>
+        <variable value="zeit"/>
+      </source>
+      <target>
+        <context value="bundle"/>
+        <contextType value="variable"/>
+        <element value="timestamp"/>
+        <variable value="zeitstempel"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="instant"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="zeitstempel"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <transform value="cast"/>
+        <parameter>
+          <valueId value="zeit"/>
+        </parameter>
+        <parameter>
+          <valueString value="string"/>
+        </parameter>
+      </target>
+      <documentation value="Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen."/>
+    </rule>
+    <rule>
+      <name value="dokument"/>
       <source>
         <context value="qr"/>
       </source>
@@ -251,44 +323,6 @@
           <valueId value="bundleKennung"/>
         </parameter>
       </target>
-    </rule>
-    <rule>
-      <name value="typ"/>
-      <source>
-        <context value="qr"/>
-      </source>
-      <target>
-        <context value="bundle"/>
-        <contextType value="variable"/>
-        <element value="type"/>
-        <transform value="copy"/>
-        <parameter>
-          <valueString value="document"/>
-        </parameter>
-      </target>
-    </rule>
-    <rule>
-      <name value="zeitstempel"/>
-      <source>
-        <context value="qr"/>
-        <element value="authored"/>
-        <variable value="zeit"/>
-      </source>
-      <target>
-        <context value="bundle"/>
-        <contextType value="variable"/>
-        <element value="timestamp"/>
-        <transform value="copy"/>
-        <parameter>
-          <valueId value="zeit"/>
-        </parameter>
-      </target>
-    </rule>
-    <rule>
-      <name value="dokument"/>
-      <source>
-        <context value="qr"/>
-      </source>
       <target>
         <context value="bundle"/>
         <contextType value="variable"/>
@@ -431,6 +465,40 @@
         </parameter>
       </target>
       <rule>
+        <name value="dokumentKennung"/>
+        <source>
+          <context value="qr"/>
+        </source>
+        <target>
+          <context value="dokument"/>
+          <contextType value="variable"/>
+          <element value="identifier"/>
+          <variable value="dokumentKennzeichen"/>
+        </target>
+        <target>
+          <context value="dokumentKennzeichen"/>
+          <contextType value="variable"/>
+          <element value="system"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="urn:ietf:rfc:3986"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="dokumentKennzeichen"/>
+          <contextType value="variable"/>
+          <element value="value"/>
+          <transform value="append"/>
+          <parameter>
+            <valueString value="urn:uuid:"/>
+          </parameter>
+          <parameter>
+            <valueId value="bundleKennung"/>
+          </parameter>
+        </target>
+        <documentation value="Die Composition trägt dieselbe Kennung wie das Bundle."/>
+      </rule>
+      <rule>
         <name value="dokumentkopf"/>
         <source>
           <context value="qr"/>
@@ -467,260 +535,48 @@
         </dependent>
       </rule>
       <rule>
-        <name value="abschnittBefunde"/>
+        <name value="vitalparameter"/>
         <source>
           <context value="qr"/>
-          <condition value="item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')).item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5075') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5207')).answer.exists()"/>
         </source>
-        <target>
-          <context value="dokument"/>
-          <contextType value="variable"/>
-          <element value="section"/>
-          <variable value="abschnitt"/>
-        </target>
-        <rule>
-          <name value="titel"/>
-          <source>
-            <context value="qr"/>
-          </source>
-          <target>
-            <context value="abschnitt"/>
-            <contextType value="variable"/>
-            <element value="title"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="Befunde"/>
-            </parameter>
-          </target>
-        </rule>
-        <rule>
-          <name value="code"/>
-          <source>
-            <context value="qr"/>
-          </source>
-          <target>
-            <context value="abschnitt"/>
-            <contextType value="variable"/>
-            <element value="code"/>
-            <variable value="code"/>
-          </target>
-          <target>
-            <context value="code"/>
-            <contextType value="variable"/>
-            <element value="coding"/>
-            <variable value="c"/>
-          </target>
-          <target>
-            <context value="c"/>
-            <contextType value="variable"/>
-            <element value="system"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="http://loinc.org"/>
-            </parameter>
-          </target>
-          <target>
-            <context value="c"/>
-            <contextType value="variable"/>
-            <element value="code"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="29545-1"/>
-            </parameter>
-          </target>
-          <target>
-            <context value="c"/>
-            <contextType value="variable"/>
-            <element value="display"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="Physical findings note"/>
-            </parameter>
-          </target>
-          <target>
-            <context value="code"/>
-            <contextType value="variable"/>
-            <element value="text"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="Befunde"/>
-            </parameter>
-          </target>
-        </rule>
-        <rule>
-          <name value="text"/>
-          <source>
-            <context value="qr"/>
-          </source>
-          <target>
-            <context value="abschnitt"/>
-            <contextType value="variable"/>
-            <element value="text"/>
-            <variable value="text"/>
-          </target>
-          <target>
-            <context value="text"/>
-            <contextType value="variable"/>
-            <element value="status"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="generated"/>
-            </parameter>
-          </target>
-          <target>
-            <context value="text"/>
-            <contextType value="variable"/>
-            <element value="div"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Befunde: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;"/>
-            </parameter>
-          </target>
-        </rule>
-        <rule>
-          <name value="bewusstseinslage"/>
-          <source>
-            <context value="qr"/>
-          </source>
-          <dependent>
-            <name value="BewusstseinslageBefunde"/>
-            <variable value="qr"/>
-            <variable value="bundle"/>
-            <variable value="abschnitt"/>
-            <variable value="patientVerweis"/>
-            <variable value="einsatzVerweis"/>
-          </dependent>
-        </rule>
-        <documentation value="Abschnitt Befunde (LOINC 29545-1). Bisher ein Modul: Bewusstseinslage (5075 im Erstbefund, 5207 im Abschlussbefund)."/>
+        <dependent>
+          <name value="AbschnittVitalparameter"/>
+          <variable value="qr"/>
+          <variable value="bundle"/>
+          <variable value="dokument"/>
+          <variable value="patientVerweis"/>
+          <variable value="einsatzVerweis"/>
+        </dependent>
       </rule>
       <rule>
-        <name value="abschnittMedikation"/>
+        <name value="befunde"/>
         <source>
           <context value="qr"/>
-          <condition value="item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5199').item.item.answer.exists()"/>
         </source>
-        <target>
-          <context value="dokument"/>
-          <contextType value="variable"/>
-          <element value="section"/>
-          <variable value="abschnitt"/>
-        </target>
-        <rule>
-          <name value="titel"/>
-          <source>
-            <context value="qr"/>
-          </source>
-          <target>
-            <context value="abschnitt"/>
-            <contextType value="variable"/>
-            <element value="title"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="Medikation"/>
-            </parameter>
-          </target>
-        </rule>
-        <rule>
-          <name value="code"/>
-          <source>
-            <context value="qr"/>
-          </source>
-          <target>
-            <context value="abschnitt"/>
-            <contextType value="variable"/>
-            <element value="code"/>
-            <variable value="code"/>
-          </target>
-          <target>
-            <context value="code"/>
-            <contextType value="variable"/>
-            <element value="coding"/>
-            <variable value="c"/>
-          </target>
-          <target>
-            <context value="c"/>
-            <contextType value="variable"/>
-            <element value="system"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="http://loinc.org"/>
-            </parameter>
-          </target>
-          <target>
-            <context value="c"/>
-            <contextType value="variable"/>
-            <element value="code"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="87232-5"/>
-            </parameter>
-          </target>
-          <target>
-            <context value="c"/>
-            <contextType value="variable"/>
-            <element value="display"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="Medication administration.brief"/>
-            </parameter>
-          </target>
-          <target>
-            <context value="code"/>
-            <contextType value="variable"/>
-            <element value="text"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="Medikation"/>
-            </parameter>
-          </target>
-        </rule>
-        <rule>
-          <name value="text"/>
-          <source>
-            <context value="qr"/>
-          </source>
-          <target>
-            <context value="abschnitt"/>
-            <contextType value="variable"/>
-            <element value="text"/>
-            <variable value="text"/>
-          </target>
-          <target>
-            <context value="text"/>
-            <contextType value="variable"/>
-            <element value="status"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="generated"/>
-            </parameter>
-          </target>
-          <target>
-            <context value="text"/>
-            <contextType value="variable"/>
-            <element value="div"/>
-            <transform value="copy"/>
-            <parameter>
-              <valueString value="&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Medikation: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;"/>
-            </parameter>
-          </target>
-        </rule>
-        <rule>
-          <name value="medikation"/>
-          <source>
-            <context value="qr"/>
-          </source>
-          <dependent>
-            <name value="MedikationGaben"/>
-            <variable value="qr"/>
-            <variable value="bundle"/>
-            <variable value="abschnitt"/>
-            <variable value="patientVerweis"/>
-            <variable value="einsatzVerweis"/>
-          </dependent>
-        </rule>
-        <documentation value="Abschnitt Medikation (LOINC 87232-5). Modul: Medikation (Gruppe 5199 mit den Untergruppen 5281 und 5282)."/>
+        <dependent>
+          <name value="AbschnittBefunde"/>
+          <variable value="qr"/>
+          <variable value="bundle"/>
+          <variable value="dokument"/>
+          <variable value="patientVerweis"/>
+          <variable value="einsatzVerweis"/>
+        </dependent>
       </rule>
-      <documentation value="Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle&#xD;&#xA;und die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung."/>
+      <rule>
+        <name value="medikation"/>
+        <source>
+          <context value="qr"/>
+        </source>
+        <dependent>
+          <name value="AbschnittMedikation"/>
+          <variable value="qr"/>
+          <variable value="bundle"/>
+          <variable value="dokument"/>
+          <variable value="patientVerweis"/>
+          <variable value="einsatzVerweis"/>
+        </dependent>
+      </rule>
+      <documentation value="Kennung des Bundles, Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle&#xD;&#xA;und die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung."/>
     </rule>
   </group>
   <group>
@@ -871,7 +727,7 @@
   <group>
     <name value="Person"/>
     <typeMode value="none"/>
-    <documentation value="Person aus den Patientendaten (5051): Geschlecht (5054) und Geburtsdatum (5058).&#xD;&#xA;Name, Anschrift und Versicherung folgen mit dem Modul für die Angaben zur Person."/>
+    <documentation value="Person aus den Patientendaten (5051): Geschlecht (5054), Geburtsdatum (5058), Postleitzahl (5061)&#xD;&#xA;und Krankenversichertennummer der GKV (5065). Name, übrige Anschrift und Kostenträger folgen."/>
     <input>
       <name value="qr"/>
       <type value="QuestionnaireResponse"/>
@@ -985,6 +841,127 @@
             </target>
           </rule>
         </rule>
+      </rule>
+      <rule>
+        <name value="postleitzahlFeld"/>
+        <source>
+          <context value="kapitel"/>
+          <element value="item"/>
+          <variable value="feld"/>
+          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5061'"/>
+        </source>
+        <rule>
+          <name value="postleitzahlAntwort"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+          </source>
+          <rule>
+            <name value="postleitzahl"/>
+            <source>
+              <context value="antwort"/>
+              <element value="value"/>
+              <variable value="plz"/>
+            </source>
+            <target>
+              <context value="person"/>
+              <contextType value="variable"/>
+              <element value="address"/>
+              <variable value="anschrift"/>
+            </target>
+            <target>
+              <context value="anschrift"/>
+              <contextType value="variable"/>
+              <element value="postalCode"/>
+              <transform value="copy"/>
+              <parameter>
+                <valueId value="plz"/>
+              </parameter>
+            </target>
+          </rule>
+        </rule>
+      </rule>
+      <rule>
+        <name value="versichertennummerFeld"/>
+        <source>
+          <context value="kapitel"/>
+          <element value="item"/>
+          <variable value="feld"/>
+          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5065'"/>
+        </source>
+        <rule>
+          <name value="versichertennummerAntwort"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+            <condition value="value.matches('^[A-Z][0-9]{9}$')"/>
+          </source>
+          <rule>
+            <name value="versichertennummer"/>
+            <source>
+              <context value="antwort"/>
+              <element value="value"/>
+              <variable value="nummer"/>
+            </source>
+            <target>
+              <context value="person"/>
+              <contextType value="variable"/>
+              <element value="identifier"/>
+              <variable value="k"/>
+            </target>
+            <target>
+              <context value="k"/>
+              <contextType value="variable"/>
+              <element value="type"/>
+              <variable value="typ"/>
+            </target>
+            <target>
+              <context value="typ"/>
+              <contextType value="variable"/>
+              <element value="coding"/>
+              <variable value="c"/>
+            </target>
+            <target>
+              <context value="c"/>
+              <contextType value="variable"/>
+              <element value="system"/>
+              <transform value="copy"/>
+              <parameter>
+                <valueString value="http://fhir.de/CodeSystem/identifier-type-de-basis"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="c"/>
+              <contextType value="variable"/>
+              <element value="code"/>
+              <transform value="copy"/>
+              <parameter>
+                <valueString value="KVZ10"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="k"/>
+              <contextType value="variable"/>
+              <element value="system"/>
+              <transform value="copy"/>
+              <parameter>
+                <valueString value="http://fhir.de/sid/gkv/kvid-10"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="k"/>
+              <contextType value="variable"/>
+              <element value="value"/>
+              <transform value="copy"/>
+              <parameter>
+                <valueId value="nummer"/>
+              </parameter>
+            </target>
+          </rule>
+        </rule>
+        <documentation value="Versichertennummer (5065): Nur eine Krankenversichertennummer der GKV (ein Großbuchstabe, neun Ziffern) wird zur Kennung der Person.&#xD;&#xA;Andere Nummern gehören zum Kostenträger (Coverage, Priorität 2)."/>
       </rule>
     </rule>
   </group>
@@ -1105,6 +1082,96 @@
           <valueId value="patient"/>
         </parameter>
       </target>
+    </rule>
+    <rule>
+      <name value="zeiten"/>
+      <source>
+        <context value="qr"/>
+        <element value="item"/>
+        <variable value="zeiten"/>
+        <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"/>
+      </source>
+      <rule>
+        <name value="alarmierungFeld"/>
+        <source>
+          <context value="zeiten"/>
+          <element value="item"/>
+          <variable value="feld"/>
+          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5043'"/>
+        </source>
+        <rule>
+          <name value="alarmierungAntwort"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+          </source>
+          <rule>
+            <name value="alarmierung"/>
+            <source>
+              <context value="antwort"/>
+              <element value="value"/>
+              <variable value="beginn"/>
+            </source>
+            <target>
+              <context value="einsatz"/>
+              <contextType value="variable"/>
+              <element value="period"/>
+              <variable value="zeitraum"/>
+            </target>
+            <target>
+              <context value="zeitraum"/>
+              <contextType value="variable"/>
+              <element value="start"/>
+              <transform value="copy"/>
+              <parameter>
+                <valueId value="beginn"/>
+              </parameter>
+            </target>
+          </rule>
+        </rule>
+      </rule>
+      <rule>
+        <name value="uebergabeFeld"/>
+        <source>
+          <context value="zeiten"/>
+          <element value="item"/>
+          <variable value="feld"/>
+          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5049'"/>
+        </source>
+        <rule>
+          <name value="uebergabeAntwort"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+          </source>
+          <rule>
+            <name value="uebergabe"/>
+            <source>
+              <context value="antwort"/>
+              <element value="value"/>
+              <variable value="ende"/>
+            </source>
+            <target>
+              <context value="einsatz"/>
+              <contextType value="variable"/>
+              <element value="period"/>
+              <variable value="zeitraum"/>
+            </target>
+            <target>
+              <context value="zeitraum"/>
+              <contextType value="variable"/>
+              <element value="end"/>
+              <transform value="copy"/>
+              <parameter>
+                <valueId value="ende"/>
+              </parameter>
+            </target>
+          </rule>
+        </rule>
+      </rule>
+      <documentation value="Zeitraum des Einsatzes aus den Zeiten des Einsatzablaufs (5037): Alarmierung (5043) bis Patientenübergabe (5049)"/>
     </rule>
     <rule>
       <name value="strukturdaten"/>
@@ -1497,6 +1564,56 @@
                 <valueId value="patient"/>
               </parameter>
             </target>
+          </rule>
+          <rule>
+            <name value="zeiten"/>
+            <source>
+              <context value="qr"/>
+              <element value="item"/>
+              <variable value="zeiten"/>
+              <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"/>
+            </source>
+            <rule>
+              <name value="beginnFeld"/>
+              <source>
+                <context value="zeiten"/>
+                <element value="item"/>
+                <variable value="zeitFeld"/>
+                <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5043'"/>
+              </source>
+              <rule>
+                <name value="beginnAntwort"/>
+                <source>
+                  <context value="zeitFeld"/>
+                  <element value="answer"/>
+                  <variable value="zeitAntwort"/>
+                </source>
+                <rule>
+                  <name value="beginn"/>
+                  <source>
+                    <context value="zeitAntwort"/>
+                    <element value="value"/>
+                    <variable value="beginn"/>
+                  </source>
+                  <target>
+                    <context value="episode"/>
+                    <contextType value="variable"/>
+                    <element value="period"/>
+                    <variable value="zeitraum"/>
+                  </target>
+                  <target>
+                    <context value="zeitraum"/>
+                    <contextType value="variable"/>
+                    <element value="start"/>
+                    <transform value="copy"/>
+                    <parameter>
+                      <valueId value="beginn"/>
+                    </parameter>
+                  </target>
+                </rule>
+              </rule>
+            </rule>
+            <documentation value="Beginn der Notfallepisode ist die Alarmierung (5043)"/>
           </rule>
         </rule>
         <documentation value="Einsatznummer (5007): Kennung des Einsatzes und der Notfallepisode"/>

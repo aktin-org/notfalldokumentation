@@ -212,9 +212,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </thead>
 <tbody>
 <tr>
-  <td><a href="StructureMap-aktin-sm-prae-bewusstseinslage.html">aktin-sm-prae-bewusstseinslage</a></td>
-  <td>Modul Bewusstseinslage: Erstbefund und Abschlussbefund als Observation im Abschnitt Befunde</td>
-  <td><code>input/maps/aktin-sm-prae-bewusstseinslage.map</code></td>
+  <td><a href="StructureMap-aktin-sm-prae-befunde.html">aktin-sm-prae-befunde</a></td>
+  <td>Modul Befunde: kodierte Befunde des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Befunde, bisher die Bewusstseinslage</td>
+  <td><code>input/maps/aktin-sm-prae-befunde.map</code></td>
   <td>2.0.0</td>
 </tr><tr>
   <td><a href="StructureMap-aktin-sm-prae-episodenzusammenfassung.html">aktin-sm-prae-episodenzusammenfassung</a></td>
@@ -225,6 +225,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <td><a href="StructureMap-aktin-sm-prae-medikation.html">aktin-sm-prae-medikation</a></td>
   <td>Modul Medikation: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement im Abschnitt Medikation</td>
   <td><code>input/maps/aktin-sm-prae-medikation.map</code></td>
+  <td>2.0.0</td>
+</tr><tr>
+  <td><a href="StructureMap-aktin-sm-prae-vitalparameter.html">aktin-sm-prae-vitalparameter</a></td>
+  <td>Modul Vitalparameter (Welle 1): Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Blutdruck,
+Glasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und Scores</td>
+  <td><code>input/maps/aktin-sm-prae-vitalparameter.map</code></td>
   <td>2.0.0</td>
 </tr></tbody>
 </table>
@@ -238,8 +244,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <ul>
   <li>Der Name des Skripts, der Name der StructureMap und der letzte Teil ihrer Adresse sind gleich und beginnen mit <code class="language-plaintext highlighter-rouge">aktin-sm-</code>.</li>
   <li>Die erste Kommentarzeile nach der Kopfzeile ist die Beschreibung des Moduls. Sie erscheint in der Tabelle oben.</li>
-  <li>Ein Modul behandelt einen fachlichen Bereich, zum Beispiel die Medikation. Es erzeugt je dokumentierter Angabe eine Ressource.</li>
-  <li>Ein Modul hat keinen eigenen Einstieg. Das Hauptskript ruft es auf und übergibt das Bundle, den Abschnitt der Composition und die Verweise auf Person und Einsatz.</li>
+  <li>Ein Modul behandelt einen Abschnitt der Composition, zum Beispiel die Medikation. Es erzeugt je dokumentierter Angabe eine Ressource.</li>
+  <li>Ein Modul hat keinen eigenen Einstieg. Das Hauptskript ruft es auf und übergibt das Bundle, die Composition und die Verweise auf Person und Einsatz. Den Abschnitt legt das Modul selbst an.</li>
   <li>Jede Ressource bekommt eine UUID als <code class="language-plaintext highlighter-rouge">id</code>. Ihre <code class="language-plaintext highlighter-rouge">fullUrl</code> lautet <code class="language-plaintext highlighter-rouge">urn:uuid:&lt;id&gt;</code>, und derselbe Verweis steht im Abschnitt der Composition.</li>
   <li>Der Kommentar vor der ersten Gruppe nennt in einer kleinen Tabelle, woher jedes Element der Zielressource stammt: die <code class="language-plaintext highlighter-rouge">linkId</code> der Quelle, die Konstanten des Moduls und die ConceptMaps.</li>
   <li>Sonderwerte haben in jedem Modul eine eigene Regel, die <code class="language-plaintext highlighter-rouge">dataAbsentReason</code> füllt.</li>
@@ -249,7 +255,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="stand-und-geplante-module">Stand und geplante Module</h4>
 
-<p>Das Hauptskript und zwei Module liegen vor: Medikation und Bewusstseinslage.</p>
+<p>Das Hauptskript und drei Module liegen vor: Vitalparameter, Befunde und Medikation.</p>
 
 <p>Die weiteren Module folgen den <a href="prehospital.html">Prioritäten der klinisch relevanten Elemente</a>. Für die Priorität 1 sind Module für die übrigen Erst- und Abschlussbefunde, die Vitalparameter, die Verdachtsdiagnosen, das Alter und die Angaben zur Person vorgesehen. Die Zielprofile und die ConceptMaps dafür liegen als Entwurf vor. Das Vorgehen beschreibt der Abschnitt <a href="technicalbackground.html#fml">Transformation mit der FHIR Mapping Language</a>.</p>
 
@@ -262,10 +268,10 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <p>Das Hauptskript übernimmt vier Aufgaben.</p>
 
 <ol>
-  <li><strong>Bundle.</strong> Es legt das Bundle mit dem Typ <code class="language-plaintext highlighter-rouge">document</code>, einer Kennung und dem Zeitstempel an.</li>
+  <li><strong>Bundle.</strong> Es legt das Bundle mit dem Typ <code class="language-plaintext highlighter-rouge">document</code>, einer Kennung und dem Zeitstempel an. Die Composition trägt dieselbe Kennung.</li>
   <li><strong>Composition.</strong> Es legt die <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">Composition</a> als erste Ressource an und setzt ihre festen Angaben: Profil, Dokumenttyp, Titel und Datum. Der Status folgt der QuestionnaireResponse. Aus <code class="language-plaintext highlighter-rouge">completed</code> wird <code class="language-plaintext highlighter-rouge">final</code>, aus jedem anderen Status <code class="language-plaintext highlighter-rouge">preliminary</code>.</li>
   <li><strong>Bezugsressourcen.</strong> Es erzeugt aus den Angaben des Protokolls die Person, den Einsatz, den Standort des Rettungsmittels und die Notfallepisode. Der Standort ist Autor des Dokuments.</li>
-  <li><strong>Abschnitte und Module.</strong> Es legt je Abschnitt der Composition Titel, Code und Text an und ruft die Module auf, die in diesen Abschnitt schreiben.</li>
+  <li><strong>Module.</strong> Es ruft je Abschnitt der Composition ein Modul auf. Die Reihenfolge der Aufrufe ist die Reihenfolge der Abschnitte im Dokument.</li>
 </ol>
 
 <table class="grid">
@@ -279,12 +285,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <tbody>
     <tr>
       <td>Person</td>
-      <td>Patientendaten (5051): Geschlecht (5054) über die ConceptMap <a href="ConceptMap-aktin-cm-prae-geschlecht.html">aktin-cm-prae-geschlecht</a>, Geburtsdatum (5058)</td>
+      <td>Patientendaten (5051): Geschlecht (5054) über die ConceptMap <a href="ConceptMap-aktin-cm-prae-geschlecht.html">aktin-cm-prae-geschlecht</a>, Geburtsdatum (5058), Postleitzahl der Wohnadresse (5061), Versichertennummer (5065)</td>
       <td><a href="StructureDefinition-aktin-pr-patient.html">aktin-pr-patient</a></td>
     </tr>
     <tr>
       <td>Einsatz</td>
-      <td>Strukturdaten (5001): Einsatznummer (5007)</td>
+      <td>Strukturdaten (5001): Einsatznummer (5007). Zeiten des Einsatzablaufs (5037): Alarmierung (5043) als Beginn, Patientenübergabe (5049) als Ende</td>
       <td><a href="StructureDefinition-aktin-pr-prae-einsatz.html">aktin-pr-prae-einsatz</a></td>
     </tr>
     <tr>
@@ -294,22 +300,49 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     </tr>
     <tr>
       <td>Notfallepisode</td>
-      <td>Strukturdaten (5001): Einsatznummer (5007)</td>
+      <td>Strukturdaten (5001): Einsatznummer (5007). Zeiten des Einsatzablaufs (5037): Alarmierung (5043) als Beginn</td>
       <td><a href="StructureDefinition-aktin-pr-notfallepisode.html">aktin-pr-notfallepisode</a></td>
     </tr>
   </tbody>
 </table>
 
-<p><strong>Die Schnittstelle zu den Modulen ist einheitlich.</strong> Jedes Modul bekommt die QuestionnaireResponse, das Bundle, seinen Abschnitt der Composition und die Verweise auf Person und Einsatz. Es schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein. Der Aufruf im Hauptskript lautet zum Beispiel:</p>
+<p><strong>Je Abschnitt der Composition gibt es ein Modul.</strong> Jedes Modul bekommt die QuestionnaireResponse, das Bundle, die Composition und die Verweise auf Person und Einsatz. Es legt seinen Abschnitt mit Titel, Code und Text an, schreibt seine Ressourcen in das Bundle und trägt sie in den Abschnitt ein. Der Aufruf im Hauptskript lautet zum Beispiel:</p>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qr then BewusstseinslageBefunde(qr, bundle, abschnitt, patientVerweis, einsatzVerweis) "bewusstseinslage";
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qr then AbschnittBefunde(qr, bundle, dokument, patientVerweis, einsatzVerweis) "befunde";
 </code></pre></div></div>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Abschnitt</th>
+      <th>Modul</th>
+      <th>Inhalt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vitalparameter und Scores</td>
+      <td><a href="StructureMap-aktin-sm-prae-vitalparameter.html">aktin-sm-prae-vitalparameter</a></td>
+      <td>Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körperkerntemperatur, Blutdruck, Glasgow Coma Scale und Schmerz</td>
+    </tr>
+    <tr>
+      <td>Befunde</td>
+      <td><a href="StructureMap-aktin-sm-prae-befunde.html">aktin-sm-prae-befunde</a></td>
+      <td>Bewusstseinslage. Die weiteren kodierten Befunde kommen als Regeln dieses Moduls hinzu.</td>
+    </tr>
+    <tr>
+      <td>Medikation</td>
+      <td><a href="StructureMap-aktin-sm-prae-medikation.html">aktin-sm-prae-medikation</a></td>
+      <td>Medikamenten- und Infusionsgaben, Vorbehandlung</td>
+    </tr>
+  </tbody>
+</table>
 
 <p><strong>Verweise entstehen im selben Lauf.</strong> Jede Ressource bekommt eine UUID als <code class="language-plaintext highlighter-rouge">id</code>, ihre <code class="language-plaintext highlighter-rouge">fullUrl</code> lautet <code class="language-plaintext highlighter-rouge">urn:uuid:&lt;id&gt;</code>. <code class="language-plaintext highlighter-rouge">subject</code>, <code class="language-plaintext highlighter-rouge">encounter</code> und die Einträge der Abschnitte nutzen dieselbe Form. Die Kennungen entstehen bei jedem Lauf neu.</p>
 
-<p><strong>Ein Abschnitt entsteht nur mit Inhalt.</strong> Das Hauptskript legt einen Abschnitt nur an, wenn die QuestionnaireResponse Angaben für eines seiner Module enthält. Mit jedem weiteren Modul wächst diese Bedingung um dessen Felder. Der Text eines Abschnitts ist ein fester Hinweis auf die strukturierten Einträge.</p>
+<p><strong>Ein Abschnitt entsteht nur mit Inhalt.</strong> Ein Modul legt seinen Abschnitt nur an, wenn die QuestionnaireResponse Angaben für eines seiner Felder enthält. Die Bedingung steht im Modul und wächst mit jedem weiteren Feld. Der Text eines Abschnitts ist ein fester Hinweis auf die strukturierten Einträge.</p>
 
-<p><strong>Umfang.</strong> Das Hauptskript legt die Abschnitte Befunde und Medikation an und ruft dafür die Module Bewusstseinslage und Medikation auf. Von der Person übernimmt es Geschlecht und Geburtsdatum. Name, Anschrift und Versicherung, die Einsatzzeiten und die Abschnitte Vitalparameter und Verdachtsdiagnosen folgen mit ihren Modulen. Der Verweis vom Questionnaire auf das Hauptskript mit der Extension <code class="language-plaintext highlighter-rouge">sdc-questionnaire-targetStructureMap</code> ist vorgesehen.</p>
+<p><strong>Umfang.</strong> Das Hauptskript ruft die Module für die Abschnitte Vitalparameter und Scores, Befunde und Medikation auf. Von der Person übernimmt es Geschlecht, Geburtsdatum, Postleitzahl und Versichertennummer. Die Versichertennummer wird nur dann zur Kennung der Person, wenn sie die Form einer Krankenversichertennummer der gesetzlichen Krankenversicherung hat, also ein Großbuchstabe und neun Ziffern. Andere Nummern gehören zum Kostenträger. Vom Einsatz übernimmt es Einsatznummer und Zeitraum. Das Protokoll kennt keine Namensräume für Einsatznummer und Projekt-ID und keinen Namen des Standorts. Diese Angaben trägt das Dokument deshalb nicht. Name und übrige Anschrift, der Kostenträger, die übrigen Befunde und Messwerte und der Abschnitt Verdachtsdiagnosen folgen. Der Verweis vom Questionnaire auf das Hauptskript mit der Extension <code class="language-plaintext highlighter-rouge">sdc-questionnaire-targetStructureMap</code> ist vorgesehen.</p>
 
 <h4 id="testfälle">Testfälle</h4>
 
@@ -343,13 +376,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-14 17:52:00 +0000">
+  <span title="2026-12-14 20:37:00 +0000">
     2026-12-14
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l760">​</a>
+            <div style="color: #333333"><a name="l836">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>

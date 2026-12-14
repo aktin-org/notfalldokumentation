@@ -1,0 +1,445 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+    <title>aktin-sm-prae-befunde - AKTIN Notfalldokumentation v2.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link rel="stylesheet" href="fhir.css"/>
+
+    <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap-fhir.css"/>
+
+    <!-- Project extras -->
+    <link rel="stylesheet" href="assets/css/pygments-manni.css"/>
+    <link rel="stylesheet" href="assets/css/jquery-ui.css"/>
+  	<link rel="stylesheet" href="assets/css/prism.css"/>
+    <link rel="stylesheet" href="assets/css/liquid.css"/>
+    <link rel="stylesheet" href="assets/css/project.css"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link rel="stylesheet" href="assets/css/artdecor.css"/>
+<link rel="stylesheet" href="assets/css/decor.css"/>
+
+    <script src="fhir-table-scripts.js" type="text/javascript"> </script>
+    <script src="fhir-publisher-scripts.js" type="text/javascript"> </script>
+    <script src="assets/js/direction-management.js" type="text/javascript"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- [if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif] -->
+
+    <!-- Favicons -->
+    <link sizes="144x144" rel="fhir-logo" href="assets/ico/icon-fhir-144.png"/>
+    <link sizes="114x114" rel="fhir-logo" href="assets/ico/icon-fhir-114.png"/>
+    <link sizes="72x72" rel="fhir-logo" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script src="assets/js/prism.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-fhirpath.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-cql.js" type="text/javascript"></script>
+    <script src="assets/js/mermaid-init.js" type="text/javascript"></script>
+    <style type="text/css">h2{--heading-prefix:"13.381"}
+    h3,h4,h5,h6{--heading-prefix:"13.381"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <a no-external="true" id="project-logo" href="http://aktin.org"><img src="assets/images/aktin-hl7-artdecor-logo.png" alt="AKTIN.org" height="60"/> </a>
+        </div>
+
+        <div id="family-nav">
+          <a no-external="true" id="family-logo" href="http://hl7.org/fhir"><img src="assets/images/fhir-logo-www.png" alt="AKTIN.org" height="60"/> </a>
+        </div>
+        <!-- <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div> -->      
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">AKTIN Notfalldokumentation</span>
+            <br/>
+            <span style="display:inline-block;">2.0.0 - ci-build
+
+
+
+  <img src="../assets/images/deu.svg" alt="Germany flag" title="Germany" height="16"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!-- status-bar -->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" data-toggle="collapse" type="button" class="navbar-toggle">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a href="http://hl7.org/fhir/R4/index.html" class="navbar-brand hidden">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml -->
+
+<ul class="nav navbar-nav">
+  <li>
+    <a href="index.html">Startseite</a>
+  </li>
+  <li>
+    <a href="introduction.html">Einführung</a>
+  </li>
+  <li>
+    <a href="technicalbackground.html">Technischer Hintergrund</a>
+  </li>
+  <li>
+    <a href="scenarios.html">Datenmodelle / Szenarien</a>
+  </li>
+  <li>
+    <a href="emergencydepartment.html">Notaufnahme</a>
+  </li>
+  <li>
+    <a href="prehospital.html">Präklinik</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Technische Artefakte
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profile / Beispiele</a>
+      </li>
+      <li>
+        <a href="fmlmodules.html">FHIR Mapping Language Module</a>
+      </li>
+      <li>
+        <a href="registrymessages.html">Registermeldungen</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminologien</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!-- status-bar -->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href="toc.html"><b>Table of Contents</b></a></li><li><a href="artifacts.html"><b>Artifacts Summary</b></a></li><li><b>aktin-sm-prae-befunde</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-canonical -->
+<div class="col-12">
+  <!-- ReleaseHeader --><p id="publish-box">AKTIN Notfalldokumentation - Local Development build (v2.0.0) built by the FHIR (HL7&reg; FHIR&reg; Standard) Build Tools. See the <a href="http://aktin.org/fhir/history.html">Directory of published versions</a></p><!-- EndReleaseHeader -->
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Narrative Content</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="StructureMap-aktin-sm-prae-befunde.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="StructureMap-aktin-sm-prae-befunde.json.html">JSON</a>
+    </li>
+  
+
+
+
+
+</ul>
+
+  <a name="root"> </a>
+
+
+  <h2 id="root">StructureMap: aktin-sm-prae-befunde
+
+  </h2>
+
+  <table class="colsd" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>Official URL</i>: <span class="copy-text">http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde<button data-clipboard-text="http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde" title="Click to copy URL" class="btn-copy"></button></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">2.0.0<button data-clipboard-text="http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde|2.0.0" title="Click to copy versioned URL" class="btn-copy"></button></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Enable this to see changes since the last official release">
+        <span id="toggle-change-display"><label for="showChanges" style="margin:0;font-weight:normal">Highlight text changes?</label>
+  
+        <input data-fhir-action="toggle-changes" style="margin:0" id="showChanges" type="checkbox"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Draft
+          
+
+            as of 
+2026-12-14
+
+          
+        
+      </td>
+
+
+
+      <td><i>Computable Name</i>: <span style="font-family: monospace;">aktin-sm-prae-befunde</span></td>
+    </tr>
+
+
+
+
+  </table>
+
+
+<div data-fhir="generated">
+<p>Modul Befunde: kodierte Befunde des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Befunde, bisher die Bewusstseinslage</p>
+
+</div>
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+<!-- <p>
+  Formats: <a href="StructureMap-aktin-sm-prae-befunde.xml.html">XML</a>, <a href="StructureMap-aktin-sm-prae-befunde.json.html">JSON</a>, <a href="StructureMap-aktin-sm-prae-befunde.ttl.html">Turtle</a>
+  </p> -->
+
+  
+
+
+  <div data-fhir="generated"><p class="res-header-id"></p><a name="aktin-sm-prae-befunde"> </a><a name="hcaktin-sm-prae-befunde"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><pre class="fml">
+<b>map</b><span style="color: navy"> "</span>http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde<span style="color: navy">" = "</span>aktin-sm-prae-befunde<span style="color: navy">"
+
+</span><span style="color: navy">// </span><span style="color: green">Modul Befunde: kodierte Befunde des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Befunde, bisher die Bewusstseinslage</span>
+
+<b>uses</b><span style="color: navy"> "</span><a href="http://hl7.org/fhir/R4/questionnaireresponse.html" title="QuestionnaireResponse">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style="color: navy">" </span><b>alias </b>QuestionnaireResponse <b>as </b><b>source</b>
+<b>uses</b><span style="color: navy"> "</span><a href="http://hl7.org/fhir/R4/bundle.html" title="Bundle">http://hl7.org/fhir/StructureDefinition/Bundle</a><span style="color: navy">" </span><b>alias </b>Bundle <b>as </b><b>target</b>
+<b>uses</b><span style="color: navy"> "</span><a href="http://hl7.org/fhir/R4/composition.html" title="Composition">http://hl7.org/fhir/StructureDefinition/Composition</a><span style="color: navy">" </span><b>alias </b>Composition <b>as </b><b>target</b>
+<b>uses</b><span style="color: navy"> "</span><a href="http://hl7.org/fhir/R4/observation.html" title="Observation">http://hl7.org/fhir/StructureDefinition/Observation</a><span style="color: navy">" </span><b>alias </b>Observation <b>as </b><b>target</b>
+
+<span style="color: navy">// </span><span style="color: green">Quelle: QuestionnaireResponse zum Questionnaire</span>
+<span style="color: navy">// </span><span style="color: green">http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll</span>
+<span style="color: navy">// </span><span style="color: green">Ziel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage</span>
+<span style="color: navy">// </span><span style="color: green">Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.</span>
+<span style="color: navy">// </span><span style="color: green">Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.</span>
+<span style="color: navy">// </span><span style="color: green">Es legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.</span>
+<span style="color: navy">// </span><span style="color: green">Weitere kodierte Befunde (EKG, Haut, Atmung und andere) kommen als Regeln dieses Moduls hinzu.</span>
+<span style="color: navy">// </span><span style="color: green">Woher kommt was (Bewusstseinslage):</span>
+<span style="color: navy">// </span><span style="color: green">WO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Feld 5075 (Bewusstsein1), Zeitpunkt 5095</span>
+<span style="color: navy">// </span><span style="color: green">Abschlussbefund: Gruppe 5206, Feld 5207 (Bewusstsein2), Zeitpunkt 5222</span>
+<span style="color: navy">// </span><span style="color: green">Observation.code            Konstante des Moduls: SNOMED CT 6942003 Level of consciousness</span>
+<span style="color: navy">// </span><span style="color: green">Observation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe</span>
+<span style="color: navy">// </span><span style="color: green">Observation.value[x]        Antwort, übersetzt mit ConceptMap aktin-cm-prae-bewusstseinslage (SNOMED CT).</span>
+<span style="color: navy">// </span><span style="color: green">Der Code der Spezifikation bleibt als weiteres Coding erhalten.</span>
+<span style="color: navy">// </span><span style="color: green">Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,</span>
+<span style="color: navy">// </span><span style="color: green">über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].</span>
+<span style="color: navy">// </span><span style="color: green">Observation.effective[x]    Antwort auf das Zeitpunktfeld derselben Gruppe, falls vorhanden</span>
+<span style="color: navy">// </span><span style="color: green">subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat</span>
+<span style="color: navy">// </span><span style="color: green">id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&lt;id&gt;, derselbe Verweis im Abschnitt</span>
+<b>group </b>AbschnittBefunde<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle, <b>target</b> <span style="color: maroon">dokument</span><span style="color: navy"> : </span>Composition, <b>target</b> <span style="color: maroon">patient</span>, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy">)</span><span style="color: navy"> {
+</span>  <span style="color: navy">// </span><span style="color: green">Abschnitt Befunde (LOINC 29545-1). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat.</span>
+  qr<b> where </b><span style="color: navy">(</span>item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')).item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5075') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5207')).answer.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
+</span>    qr<span style="color: navy"><b> -&gt; </b></span>abschnitt.title = <span style="color: blue">'Befunde'</span> <i>"titel"</i><span style="color: navy">;</span>
+    qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'29545-1'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Physical findings note'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Befunde'</span> <i>"code"</i><span style="color: navy">;</span>
+    qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.text<b> as </b><span style="color: maroon">text</span><span style="color: navy">, </span> text.status = <span style="color: blue">'generated'</span><span style="color: navy">, </span> text.div = <span style="color: blue">'&lt;div xmlns="http://www.w3.org/1999/xhtml"&gt;Befunde: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;'</span> <i>"text"</i><span style="color: navy">;</span>
+    <span style="color: navy">// </span><span style="color: green">Erstbefund: Gruppe 5074, Feld 5075, Zeitpunkt 5095</span>
+    qr.item<b> as </b><span style="color: maroon">befunde</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5074'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      befunde.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5075'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<span style="color: navy"><b> -&gt; </b></span> obs.category<b> as </b><span style="color: maroon">kategorie</span><span style="color: navy">, </span> kategorie.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'erstbefund'</span> <i>"befundzeitpunkt"</i><span style="color: navy">;</span>
+          befunde.item<b> as </b><span style="color: maroon">zeitFeld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5095'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>            zeitFeld.answer<b> as </b><span style="color: maroon">zeitAntwort</span><b> then</b><span style="color: navy"> {
+</span>              zeitAntwort.value<b> as </b><span style="color: maroon">zeit</span><span style="color: navy"><b> -&gt; </b></span>obs.effective = <span style="color: maroon">zeit</span> <i>"zeitpunkt"</i><span style="color: navy">;</span>
+            <span style="color: navy">}</span> <i>"zeitAntwort"</i><span style="color: navy">;</span>
+          <span style="color: navy">}</span> <i>"zeitFeld"</i><span style="color: navy">;</span>
+          antwort<b> then </b>Bewusstseinslage<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>"befundFuellen"</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>"observation"</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>"feld"</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>"erstbefund"</i><span style="color: navy">;</span>
+    <span style="color: navy">// </span><span style="color: green">Abschlussbefund bei Übergabe: Gruppe 5206, Feld 5207, Zeitpunkt 5222</span>
+    qr.item<b> as </b><span style="color: maroon">befunde</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5206'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      befunde.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5207'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<span style="color: navy"><b> -&gt; </b></span> obs.category<b> as </b><span style="color: maroon">kategorie</span><span style="color: navy">, </span> kategorie.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'abschlussbefund'</span> <i>"befundzeitpunkt"</i><span style="color: navy">;</span>
+          befunde.item<b> as </b><span style="color: maroon">zeitFeld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5222'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>            zeitFeld.answer<b> as </b><span style="color: maroon">zeitAntwort</span><b> then</b><span style="color: navy"> {
+</span>              zeitAntwort.value<b> as </b><span style="color: maroon">zeit</span><span style="color: navy"><b> -&gt; </b></span>obs.effective = <span style="color: maroon">zeit</span> <i>"zeitpunkt"</i><span style="color: navy">;</span>
+            <span style="color: navy">}</span> <i>"zeitAntwort"</i><span style="color: navy">;</span>
+          <span style="color: navy">}</span> <i>"zeitFeld"</i><span style="color: navy">;</span>
+          antwort<b> then </b>Bewusstseinslage<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>"befundFuellen"</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>"observation"</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>"feld"</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>"abschlussbefund"</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>"abschnitt"</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><b>group </b>Bewusstseinslage<span style="color: navy">(</span><b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation, <b>target</b> <span style="color: maroon">patient</span>, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> obs.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage'</span> <i>"profil"</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span>obs.status = <span style="color: blue">'final'</span> <i>"status"</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.category<b> as </b><span style="color: maroon">kategorie</span><span style="color: navy">, </span> kategorie.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/observation-category'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'exam'</span> <i>"art"</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Der Code der Beobachtung ist eine Konstante des Moduls. Das Profil legt denselben Code fest.</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'6942003'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Level of consciousness'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Bewusstseinslage'</span> <i>"code"</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Verweise auf die im selben Lauf angelegten Ressourcen</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span>obs.subject = <span style="color: maroon">patient</span> <i>"patient"</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span>obs.encounter = <span style="color: maroon">einsatz</span> <i>"einsatz"</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Regulärer Wert: SNOMED CT aus der ConceptMap, der Code der Spezifikation bleibt daneben stehen</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code != '-1') and (code != '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">wert</span><b> then</b><span style="color: navy"> {
+</span>    wertcode<span style="color: navy"><b> -&gt; </b></span>wert.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>"snomed"</i><span style="color: navy">;</span>
+    wertcode<span style="color: navy"><b> -&gt; </b></span>wert.coding = <span style="color: maroon">wertcode</span> <i>"codeDerSpezifikation"</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>"wert"</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Sonderwert: kein Wert, stattdessen dataAbsentReason aus der zweiten Gruppe der ConceptMap</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code = '-1') or (code = '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><b> then</b><span style="color: navy"> {
+</span>    wertcode<span style="color: navy"><b> -&gt; </b></span>grund.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>"grund"</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>"sonderwert"</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span></pre></div>
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script src="assets/js/jquery.js" type="text/javascript"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script src="assets/js/jquery-ui.min.js" type="text/javascript"> </script>
+  <script src="assets/js/flags.js" type="text/javascript"> </script>
+
+  <script src="assets/js/window-hash.js" type="text/javascript"> </script>
+  <script src="assets/js/togglechanges.js" type="text/javascript"> </script>
+  <script src="assets/js/requirements-table.js" type="text/javascript"> </script>
+  <a name="bottom"> </a>
+  <div igtool="footer" id="segment-footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
+          Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-14 20:37:00 +0000">
+    2026-12-14
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333"><a name="l1679">​</a>
+
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="qa.html">QA Report</a>
+  <!-- <a style="color: #81BEF7" target="_blank" href="http://aktin.org/fhir/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> | -->
+  <a rel="license" style="color: #81BEF7" href="http://hl7.org/fhir/R4/license.html"><img src="cc0.png" alt="CC0" style="border-style: none;"/></a>
+  <!-- <a style="color: #81BEF7" href="todo.html">Search</a> | -->
+  <a style="color: #81BEF7" href="https://github.com/aktin-org/notfalldokumentation" target="_blank">Propose a change<img src="external.png" alt="external" style="vertical-align: baseline"/></a>
+  <div>
+  </div>
+
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script src="assets/js/bootstrap.min.js" type="text/javascript"> </script>
+  <script src="assets/js/respond.min.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard-btn.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor-hover.js" type="text/javascript"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
