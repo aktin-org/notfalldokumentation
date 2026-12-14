@@ -249,7 +249,7 @@
     &lt;div xmlns="http://www.w3.org/1999/xhtml"&gt;&lt;p class="res-header-id"&gt;&lt;b&gt;Generated Narrative: StructureMap aktin-sm-prae-bewusstseinslage&lt;/b&gt;&lt;/p&gt;&lt;a name="aktin-sm-prae-bewusstseinslage"&gt; &lt;/a&gt;&lt;a name="hcaktin-sm-prae-bewusstseinslage"&gt; &lt;/a&gt;&lt;pre class="fml"&gt;
 &lt;b&gt;map&lt;/b&gt;&lt;span style="color: navy"&gt; &amp;quot;&lt;/span&gt;http://aktin.org/fhir/StructureMap/aktin-sm-prae-bewusstseinslage&lt;span style="color: navy"&gt;&amp;quot; = &amp;quot;&lt;/span&gt;aktin-sm-prae-bewusstseinslage&lt;span style="color: navy"&gt;&amp;quot;
 
-&lt;/span&gt;&lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Bewusstseinslage aus dem Notfalleinsatzprotokoll: Erstbefund und Abschlussbefund als Observation&lt;/span&gt;
+&lt;/span&gt;&lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Modul Bewusstseinslage: Erstbefund und Abschlussbefund als Observation im Abschnitt Befunde&lt;/span&gt;
 
 &lt;b&gt;uses&lt;/b&gt;&lt;span style="color: navy"&gt; &amp;quot;&lt;/span&gt;&lt;a href="http://hl7.org/fhir/R4/questionnaireresponse.html" title="QuestionnaireResponse"&gt;http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse&lt;/a&gt;&lt;span style="color: navy"&gt;&amp;quot; &lt;/span&gt;&lt;b&gt;alias &lt;/b&gt;QuestionnaireResponse &lt;b&gt;as &lt;/b&gt;&lt;b&gt;source&lt;/b&gt;
 &lt;b&gt;uses&lt;/b&gt;&lt;span style="color: navy"&gt; &amp;quot;&lt;/span&gt;&lt;a href="http://hl7.org/fhir/R4/bundle.html" title="Bundle"&gt;http://hl7.org/fhir/StructureDefinition/Bundle&lt;/a&gt;&lt;span style="color: navy"&gt;&amp;quot; &lt;/span&gt;&lt;b&gt;alias &lt;/b&gt;Bundle &lt;b&gt;as &lt;/b&gt;&lt;b&gt;target&lt;/b&gt;
@@ -258,6 +258,8 @@
 &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Quelle: QuestionnaireResponse zum Questionnaire&lt;/span&gt;
 &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&lt;/span&gt;
 &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Ziel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage&lt;/span&gt;
+&lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.&lt;/span&gt;
+&lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Es bekommt das Bundle, den Abschnitt Befunde der Composition und die Verweise auf Person und Einsatz.&lt;/span&gt;
 &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Woher kommt was:&lt;/span&gt;
 &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;WO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Feld 5075 (Bewusstsein1), Zeitpunkt 5095&lt;/span&gt;
 &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Abschlussbefund: Gruppe 5206, Feld 5207 (Bewusstsein2), Zeitpunkt 5222&lt;/span&gt;
@@ -268,48 +270,48 @@
 &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,&lt;/span&gt;
 &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].&lt;/span&gt;
 &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Observation.effective[x]    Antwort auf das Zeitpunktfeld derselben Gruppe, falls vorhanden&lt;/span&gt;
-&lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;subject, encounter          vorläufig aus der QuestionnaireResponse. Mit dem Hauptskript kommen sie&lt;/span&gt;
-&lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;aus den im selben Lauf erzeugten Ressourcen.&lt;/span&gt;
-&lt;b&gt;group &lt;/b&gt;Bewusstseinslage&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;b&gt;source&lt;/b&gt; &lt;span style="color: maroon"&gt;qr&lt;/span&gt;&lt;span style="color: navy"&gt; : &lt;/span&gt;QuestionnaireResponse, &lt;b&gt;target&lt;/b&gt; &lt;span style="color: maroon"&gt;bundle&lt;/span&gt;&lt;span style="color: navy"&gt; : &lt;/span&gt;Bundle&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;span style="color: navy"&gt; {
-&lt;/span&gt;  qr&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt;bundle.type = &lt;span style="color: blue"&gt;'collection'&lt;/span&gt; &lt;i&gt;&amp;quot;bundleTyp&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
-  &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Erstbefund: Gruppe 5074, Feld 5075, Zeitpunkt 5095&lt;/span&gt;
+&lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat&lt;/span&gt;
+&lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&amp;lt;id&amp;gt;, derselbe Verweis im Abschnitt&lt;/span&gt;
+&lt;b&gt;group &lt;/b&gt;BewusstseinslageBefunde&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;b&gt;source&lt;/b&gt; &lt;span style="color: maroon"&gt;qr&lt;/span&gt;&lt;span style="color: navy"&gt; : &lt;/span&gt;QuestionnaireResponse, &lt;b&gt;target&lt;/b&gt; &lt;span style="color: maroon"&gt;bundle&lt;/span&gt;&lt;span style="color: navy"&gt; : &lt;/span&gt;Bundle, &lt;b&gt;target&lt;/b&gt; &lt;span style="color: maroon"&gt;abschnitt&lt;/span&gt;, &lt;b&gt;target&lt;/b&gt; &lt;span style="color: maroon"&gt;patient&lt;/span&gt;, &lt;b&gt;target&lt;/b&gt; &lt;span style="color: maroon"&gt;einsatz&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;span style="color: navy"&gt; {
+&lt;/span&gt;  &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Erstbefund: Gruppe 5074, Feld 5075, Zeitpunkt 5095&lt;/span&gt;
   qr.item&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;befunde&lt;/span&gt;&lt;b&gt; where &lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;linkId = '2.16.840.1.113883.2.6.60.9.2.5074'&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
 &lt;/span&gt;    befunde.item&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;feld&lt;/span&gt;&lt;b&gt; where &lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;linkId = '2.16.840.1.113883.2.6.60.9.2.5075'&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
-&lt;/span&gt;      feld.answer&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;antwort&lt;/span&gt;&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt; bundle.entry&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;eintragImBundle&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; eintragImBundle.resource = &lt;b&gt;create&lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: blue"&gt;'Observation'&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;obs&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
+&lt;/span&gt;      feld.answer&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;antwort&lt;/span&gt;&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt; bundle.entry&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;eintragImBundle&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; eintragImBundle.resource = &lt;b&gt;create&lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: blue"&gt;'Observation'&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;obs&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; obs.id = &lt;b&gt;uuid&lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;kennung&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; eintragImBundle.fullUrl = &lt;b&gt;append&lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: blue"&gt;'urn:uuid:'&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;kennung&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; abschnitt.entry&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;verweis&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; verweis.reference = &lt;b&gt;append&lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: blue"&gt;'urn:uuid:'&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;kennung&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
 &lt;/span&gt;        antwort&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt; obs.category&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;kategorie&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; kategorie.coding&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;c&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; c.system = &lt;span style="color: blue"&gt;'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt'&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; c.code = &lt;span style="color: blue"&gt;'erstbefund'&lt;/span&gt; &lt;i&gt;&amp;quot;befundzeitpunkt&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
         befunde.item&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;zeitFeld&lt;/span&gt;&lt;b&gt; where &lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;linkId = '2.16.840.1.113883.2.6.60.9.2.5095'&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
 &lt;/span&gt;          zeitFeld.answer&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;zeitAntwort&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
 &lt;/span&gt;            zeitAntwort.value&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;zeit&lt;/span&gt;&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt;obs.effective = &lt;span style="color: maroon"&gt;zeit&lt;/span&gt; &lt;i&gt;&amp;quot;zeitpunkt&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
           &lt;span style="color: navy"&gt;}&lt;/span&gt; &lt;i&gt;&amp;quot;zeitAntwort&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
         &lt;span style="color: navy"&gt;}&lt;/span&gt; &lt;i&gt;&amp;quot;zeitFeld&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
-        antwort&lt;b&gt; then &lt;/b&gt;Befund&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: maroon"&gt;qr&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;antwort&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;obs&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt; &lt;i&gt;&amp;quot;befundFuellen&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
+        antwort&lt;b&gt; then &lt;/b&gt;Befund&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: maroon"&gt;antwort&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;obs&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;patient&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;einsatz&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt; &lt;i&gt;&amp;quot;befundFuellen&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
       &lt;span style="color: navy"&gt;}&lt;/span&gt; &lt;i&gt;&amp;quot;observation&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
     &lt;span style="color: navy"&gt;}&lt;/span&gt; &lt;i&gt;&amp;quot;feld&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
   &lt;span style="color: navy"&gt;}&lt;/span&gt; &lt;i&gt;&amp;quot;erstbefund&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
   &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Abschlussbefund bei Übergabe: Gruppe 5206, Feld 5207, Zeitpunkt 5222&lt;/span&gt;
   qr.item&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;befunde&lt;/span&gt;&lt;b&gt; where &lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;linkId = '2.16.840.1.113883.2.6.60.9.2.5206'&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
 &lt;/span&gt;    befunde.item&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;feld&lt;/span&gt;&lt;b&gt; where &lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;linkId = '2.16.840.1.113883.2.6.60.9.2.5207'&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
-&lt;/span&gt;      feld.answer&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;antwort&lt;/span&gt;&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt; bundle.entry&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;eintragImBundle&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; eintragImBundle.resource = &lt;b&gt;create&lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: blue"&gt;'Observation'&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;obs&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
+&lt;/span&gt;      feld.answer&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;antwort&lt;/span&gt;&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt; bundle.entry&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;eintragImBundle&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; eintragImBundle.resource = &lt;b&gt;create&lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: blue"&gt;'Observation'&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;obs&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; obs.id = &lt;b&gt;uuid&lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;kennung&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; eintragImBundle.fullUrl = &lt;b&gt;append&lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: blue"&gt;'urn:uuid:'&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;kennung&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; abschnitt.entry&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;verweis&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; verweis.reference = &lt;b&gt;append&lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: blue"&gt;'urn:uuid:'&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;kennung&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
 &lt;/span&gt;        antwort&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt; obs.category&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;kategorie&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; kategorie.coding&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;c&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; c.system = &lt;span style="color: blue"&gt;'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt'&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; c.code = &lt;span style="color: blue"&gt;'abschlussbefund'&lt;/span&gt; &lt;i&gt;&amp;quot;befundzeitpunkt&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
         befunde.item&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;zeitFeld&lt;/span&gt;&lt;b&gt; where &lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;linkId = '2.16.840.1.113883.2.6.60.9.2.5222'&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
 &lt;/span&gt;          zeitFeld.answer&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;zeitAntwort&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
 &lt;/span&gt;            zeitAntwort.value&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;zeit&lt;/span&gt;&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt;obs.effective = &lt;span style="color: maroon"&gt;zeit&lt;/span&gt; &lt;i&gt;&amp;quot;zeitpunkt&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
           &lt;span style="color: navy"&gt;}&lt;/span&gt; &lt;i&gt;&amp;quot;zeitAntwort&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
         &lt;span style="color: navy"&gt;}&lt;/span&gt; &lt;i&gt;&amp;quot;zeitFeld&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
-        antwort&lt;b&gt; then &lt;/b&gt;Befund&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: maroon"&gt;qr&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;antwort&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;obs&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt; &lt;i&gt;&amp;quot;befundFuellen&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
+        antwort&lt;b&gt; then &lt;/b&gt;Befund&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: maroon"&gt;antwort&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;obs&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;patient&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: maroon"&gt;einsatz&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt; &lt;i&gt;&amp;quot;befundFuellen&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
       &lt;span style="color: navy"&gt;}&lt;/span&gt; &lt;i&gt;&amp;quot;observation&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
     &lt;span style="color: navy"&gt;}&lt;/span&gt; &lt;i&gt;&amp;quot;feld&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
   &lt;span style="color: navy"&gt;}&lt;/span&gt; &lt;i&gt;&amp;quot;abschlussbefund&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
 &lt;span style="color: navy"&gt;}
 
-&lt;/span&gt;&lt;b&gt;group &lt;/b&gt;Befund&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;b&gt;source&lt;/b&gt; &lt;span style="color: maroon"&gt;qr&lt;/span&gt;&lt;span style="color: navy"&gt; : &lt;/span&gt;QuestionnaireResponse, &lt;b&gt;source&lt;/b&gt; &lt;span style="color: maroon"&gt;antwort&lt;/span&gt;, &lt;b&gt;target&lt;/b&gt; &lt;span style="color: maroon"&gt;obs&lt;/span&gt;&lt;span style="color: navy"&gt; : &lt;/span&gt;Observation&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;span style="color: navy"&gt; {
+&lt;/span&gt;&lt;b&gt;group &lt;/b&gt;Befund&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;b&gt;source&lt;/b&gt; &lt;span style="color: maroon"&gt;antwort&lt;/span&gt;, &lt;b&gt;target&lt;/b&gt; &lt;span style="color: maroon"&gt;obs&lt;/span&gt;&lt;span style="color: navy"&gt; : &lt;/span&gt;Observation, &lt;b&gt;target&lt;/b&gt; &lt;span style="color: maroon"&gt;patient&lt;/span&gt;, &lt;b&gt;target&lt;/b&gt; &lt;span style="color: maroon"&gt;einsatz&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;span style="color: navy"&gt; {
 &lt;/span&gt;  antwort&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt; obs.meta&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;meta&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; meta.profile = &lt;span style="color: blue"&gt;'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage'&lt;/span&gt; &lt;i&gt;&amp;quot;profil&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
   antwort&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt;obs.status = &lt;span style="color: blue"&gt;'final'&lt;/span&gt; &lt;i&gt;&amp;quot;status&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
   antwort&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt; obs.category&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;kategorie&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; kategorie.coding&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;c&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; c.system = &lt;span style="color: blue"&gt;'http://terminology.hl7.org/CodeSystem/observation-category'&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; c.code = &lt;span style="color: blue"&gt;'exam'&lt;/span&gt; &lt;i&gt;&amp;quot;art&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
   &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Der Code der Beobachtung ist eine Konstante des Moduls. Das Profil legt denselben Code fest.&lt;/span&gt;
   antwort&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt; obs.code&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;code&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; code.coding&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;c&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; c.system = &lt;span style="color: blue"&gt;'http://snomed.info/sct'&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; c.code = &lt;span style="color: blue"&gt;'6942003'&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; c.display = &lt;span style="color: blue"&gt;'Level of consciousness'&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt; code.text = &lt;span style="color: blue"&gt;'Bewusstseinslage'&lt;/span&gt; &lt;i&gt;&amp;quot;code&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
-  qr.subject&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;patient&lt;/span&gt;&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt;obs.subject = &lt;span style="color: maroon"&gt;patient&lt;/span&gt; &lt;i&gt;&amp;quot;patient&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
-  qr.encounter&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;einsatz&lt;/span&gt;&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt;obs.encounter = &lt;span style="color: maroon"&gt;einsatz&lt;/span&gt; &lt;i&gt;&amp;quot;einsatz&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
+  &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Verweise auf die im selben Lauf angelegten Ressourcen&lt;/span&gt;
+  antwort&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt;obs.subject = &lt;span style="color: maroon"&gt;patient&lt;/span&gt; &lt;i&gt;&amp;quot;patient&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
+  antwort&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt;obs.encounter = &lt;span style="color: maroon"&gt;einsatz&lt;/span&gt; &lt;i&gt;&amp;quot;einsatz&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
   &lt;span style="color: navy"&gt;// &lt;/span&gt;&lt;span style="color: green"&gt;Regulärer Wert: SNOMED CT aus der ConceptMap, der Code der Spezifikation bleibt daneben stehen&lt;/span&gt;
   antwort.value&lt;span style="color: navy"&gt; : &lt;/span&gt;Coding&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;wertcode&lt;/span&gt;&lt;b&gt; where &lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;(code != '-1') and (code != '99')&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt;obs.value = &lt;b&gt;create&lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: blue"&gt;'CodeableConcept'&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt;&lt;b&gt; as &lt;/b&gt;&lt;span style="color: maroon"&gt;wert&lt;/span&gt;&lt;b&gt; then&lt;/b&gt;&lt;span style="color: navy"&gt; {
 &lt;/span&gt;    wertcode&lt;span style="color: navy"&gt;&lt;b&gt; -&amp;gt; &lt;/b&gt;&lt;/span&gt;wert.coding = &lt;b&gt;translate&lt;/b&gt;&lt;span style="color: navy"&gt;(&lt;/span&gt;&lt;span style="color: maroon"&gt;wertcode&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: blue"&gt;'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage'&lt;/span&gt;&lt;span style="color: navy"&gt;, &lt;/span&gt;&lt;span style="color: blue"&gt;'Coding'&lt;/span&gt;&lt;span style="color: navy"&gt;)&lt;/span&gt; &lt;i&gt;&amp;quot;snomed&amp;quot;&lt;/i&gt;&lt;span style="color: navy"&gt;;&lt;/span&gt;
@@ -328,7 +330,7 @@
   &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.version">version</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="2.0.0"/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="aktin-sm-prae-bewusstseinslage"/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.status">status</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="draft"/&gt;
-  &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.date">date</a> <a href="http://hl7.org/fhir/R4/datatypes.html#dateTime">value</a>="2026-12-14T11:08:44+00:00"/&gt;
+  &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.date">date</a> <a href="http://hl7.org/fhir/R4/datatypes.html#dateTime">value</a>="2026-12-14T11:49:36+00:00"/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.publisher">publisher</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="AKTIN e.V."/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.contact">contact</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/metadatatypes.html#ContactDetail#ContactDetail.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="AKTIN e.V."/&gt;
@@ -345,7 +347,7 @@
     &lt;/<a href="http://hl7.org/fhir/R4/metadatatypes.html#ContactDetail#ContactDetail.telecom">telecom</a>&gt;
   &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.contact">contact</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.description">description</a>
-               <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>="Bewusstseinslage aus dem Notfalleinsatzprotokoll: Erstbefund und Abschlussbefund als Observation"/&gt;
+               <a href="http://hl7.org/fhir/R4/datatypes.html#markdown">value</a>="Modul Bewusstseinslage: Erstbefund und Abschlussbefund als Observation im Abschnitt Befunde"/&gt;
   &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.jurisdiction">jurisdiction</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#CodeableConcept#CodeableConcept.coding">coding</a>&gt;
       &lt;<a href="http://hl7.org/fhir/R4/datatypes.html#Coding#Coding.system">system</a> <a href="http://hl7.org/fhir/R4/datatypes.html#uri">value</a>="urn:iso:std:iso:3166"/&gt;
@@ -369,12 +371,14 @@
     &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.structure.alias">alias</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="Observation"/&gt;
   &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.structure">structure</a>&gt;
   &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group">group</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="Bewusstseinslage"/&gt;
+    &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="BewusstseinslageBefunde"/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.typeMode">typeMode</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="none"/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.documentation">documentation</a>
                    <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="Quelle: QuestionnaireResponse zum Questionnaire
 http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll
 Ziel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage
+Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.
+Es bekommt das Bundle, den Abschnitt Befunde der Composition und die Verweise auf Person und Einsatz.
 Woher kommt was:
 WO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Feld 5075 (Bewusstsein1), Zeitpunkt 5095
 Abschlussbefund: Gruppe 5206, Feld 5207 (Bewusstsein2), Zeitpunkt 5222
@@ -385,8 +389,8 @@ Der Code der Spezifikation bleibt als weiteres Coding erhalten.
 Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,
 über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].
 Observation.effective[x]    Antwort auf das Zeitpunktfeld derselben Gruppe, falls vorhanden
-subject, encounter          vorläufig aus der QuestionnaireResponse. Mit dem Hauptskript kommen sie
-aus den im selben Lauf erzeugten Ressourcen."/&gt;
+subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat
+id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&amp;lt;id&amp;gt;, derselbe Verweis im Abschnitt"/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="qr"/&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.type">type</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="QuestionnaireResponse"/&gt;
@@ -397,21 +401,18 @@ aus den im selben Lauf erzeugten Ressourcen."/&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.type">type</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="Bundle"/&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.mode">mode</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="target"/&gt;
     &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule">rule</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="bundleTyp"/&gt;
-      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source">source</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="qr"/&gt;
-      &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source">source</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="bundle"/&gt;
-        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.contextType">contextType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="variable"/&gt;
-        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.element">element</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="type"/&gt;
-        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.transform">transform</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="copy"/&gt;
-        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
-          &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter.value_x_">valueString</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="collection"/&gt;
-        &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
-      &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
-    &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule">rule</a>&gt;
+    &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="abschnitt"/&gt;
+      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.mode">mode</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="target"/&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
+    &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="patient"/&gt;
+      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.mode">mode</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="target"/&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
+    &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="einsatz"/&gt;
+      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.mode">mode</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="target"/&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule">rule</a>&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="erstbefund"/&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source">source</a>&gt;
@@ -449,6 +450,43 @@ aus den im selben Lauf erzeugten Ressourcen."/&gt;
             &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.transform">transform</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="create"/&gt;
             &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
               &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter.value_x_">valueString</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="Observation"/&gt;
+            &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+          &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+          &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="obs"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.contextType">contextType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="variable"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.element">element</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="id"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="kennung"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.transform">transform</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="uuid"/&gt;
+          &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+          &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="eintragImBundle"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.contextType">contextType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="variable"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.element">element</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="fullUrl"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.transform">transform</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="append"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter.value_x_">valueString</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="urn:uuid:"/&gt;
+            &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter.value_x_">valueId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="kennung"/&gt;
+            &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+          &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+          &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="abschnitt"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.contextType">contextType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="variable"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.element">element</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="entry"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="verweis"/&gt;
+          &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+          &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="verweis"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.contextType">contextType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="variable"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.element">element</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="reference"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.transform">transform</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="append"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter.value_x_">valueString</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="urn:uuid:"/&gt;
+            &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter.value_x_">valueId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="kennung"/&gt;
             &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
           &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
           &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.rule">rule</a>&gt;
@@ -530,9 +568,10 @@ aus den im selben Lauf erzeugten Ressourcen."/&gt;
             &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source">source</a>&gt;
             &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent">dependent</a>&gt;
               &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="Befund"/&gt;
-              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="qr"/&gt;
               &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="antwort"/&gt;
               &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="obs"/&gt;
+              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="patient"/&gt;
+              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="einsatz"/&gt;
             &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent">dependent</a>&gt;
           &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.rule">rule</a>&gt;
         &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.rule">rule</a>&gt;
@@ -577,6 +616,43 @@ aus den im selben Lauf erzeugten Ressourcen."/&gt;
             &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.transform">transform</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="create"/&gt;
             &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
               &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter.value_x_">valueString</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="Observation"/&gt;
+            &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+          &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+          &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="obs"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.contextType">contextType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="variable"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.element">element</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="id"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="kennung"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.transform">transform</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="uuid"/&gt;
+          &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+          &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="eintragImBundle"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.contextType">contextType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="variable"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.element">element</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="fullUrl"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.transform">transform</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="append"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter.value_x_">valueString</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="urn:uuid:"/&gt;
+            &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter.value_x_">valueId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="kennung"/&gt;
+            &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+          &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+          &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="abschnitt"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.contextType">contextType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="variable"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.element">element</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="entry"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="verweis"/&gt;
+          &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+          &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="verweis"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.contextType">contextType</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="variable"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.element">element</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="reference"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.transform">transform</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="append"/&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter.value_x_">valueString</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="urn:uuid:"/&gt;
+            &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+            &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
+              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter.value_x_">valueId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="kennung"/&gt;
             &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
           &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
           &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.rule">rule</a>&gt;
@@ -658,9 +734,10 @@ aus den im selben Lauf erzeugten Ressourcen."/&gt;
             &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source">source</a>&gt;
             &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent">dependent</a>&gt;
               &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="Befund"/&gt;
-              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="qr"/&gt;
               &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="antwort"/&gt;
               &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="obs"/&gt;
+              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="patient"/&gt;
+              &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="einsatz"/&gt;
             &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.dependent">dependent</a>&gt;
           &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.rule">rule</a>&gt;
         &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.rule">rule</a>&gt;
@@ -673,17 +750,20 @@ aus den im selben Lauf erzeugten Ressourcen."/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="Befund"/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.typeMode">typeMode</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="none"/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
-      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="qr"/&gt;
-      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.type">type</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="QuestionnaireResponse"/&gt;
-      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.mode">mode</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="source"/&gt;
-    &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
-    &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="antwort"/&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.mode">mode</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="source"/&gt;
     &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="obs"/&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.type">type</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="Observation"/&gt;
+      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.mode">mode</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="target"/&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
+    &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="patient"/&gt;
+      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.mode">mode</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="target"/&gt;
+    &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
+    &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="einsatz"/&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input.mode">mode</a> <a href="http://hl7.org/fhir/R4/datatypes.html#code">value</a>="target"/&gt;
     &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.input">input</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule">rule</a>&gt;
@@ -819,9 +899,7 @@ aus den im selben Lauf erzeugten Ressourcen."/&gt;
     &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule">rule</a>&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="patient"/&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source">source</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="qr"/&gt;
-        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source.element">element</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="subject"/&gt;
-        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="patient"/&gt;
+        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="antwort"/&gt;
       &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source">source</a>&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
         &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="obs"/&gt;
@@ -832,13 +910,13 @@ aus den im selben Lauf erzeugten Ressourcen."/&gt;
           &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter.value_x_">valueId</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="patient"/&gt;
         &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.parameter">parameter</a>&gt;
       &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
+      &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.documentation">documentation</a>
+                     <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="Verweise auf die im selben Lauf angelegten Ressourcen"/&gt;
     &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule">rule</a>&gt;
     &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule">rule</a>&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.name">name</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="einsatz"/&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source">source</a>&gt;
-        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="qr"/&gt;
-        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source.element">element</a> <a href="http://hl7.org/fhir/R4/datatypes.html#string">value</a>="encounter"/&gt;
-        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source.variable">variable</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="einsatz"/&gt;
+        &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="antwort"/&gt;
       &lt;/<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.source">source</a>&gt;
       &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target">target</a>&gt;
         &lt;<a href="http://hl7.org/fhir/R4/structuremap.html#StructureMap.group.rule.target.context">context</a> <a href="http://hl7.org/fhir/R4/datatypes.html#id">value</a>="obs"/&gt;
@@ -987,13 +1065,13 @@ aus den im selben Lauf erzeugten Ressourcen."/&gt;
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-14 11:08:00 +0000">
+  <span title="2026-12-14 11:49:00 +0000">
     2026-12-14
   </span>
 
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
-            <div style="color: #333333"><a name="l3245">​</a>
+            <div style="color: #333333"><a name="l3587">​</a>
 
   Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
   <a style="color: #81BEF7" href="qa.html">QA Report</a>

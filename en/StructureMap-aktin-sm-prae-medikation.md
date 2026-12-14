@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-medikation",
   "status" : "draft",
-  "date" : "2026-12-14T11:08:44+00:00",
+  "date" : "2026-12-14T11:49:36+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -30,7 +30,7 @@
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Medikation aus dem Notfalleinsatzprotokoll: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement",
+  "description" : "Modul Medikation: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement im Abschnitt Medikation",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -58,9 +58,9 @@
     "alias" : "MedicationStatement"
   }],
   "group" : [{
-    "name" : "Medikation",
+    "name" : "MedikationGaben",
     "typeMode" : "none",
-    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nGruppe \"Medikamentöse Therapie\" (5199) mit den wiederholbaren Untergruppen\r\n- \"Einzelne Medikamentengabe\" (5281): Medikamente (5200), Dosis (5202)\r\n- \"Einzelne Infusionsgabe\" (5282):    Infusionen (5201), Infusionsmenge (5203)\r\nZiel:   Bundle mit je einer Ressource pro Untergruppe:\r\n- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,\r\nzum Beispiel 1001iv = Fentanyl i.v.\r\n- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx\r\n(\"vorbehandelt mit ...\"), zum Beispiel 1097xx.\r\nÜbersetzung der Codes:\r\n- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)\r\n- ATC:              ConceptMap aktin-cm-medikamente-atc\r\n- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg\r\nDosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum\r\nMedikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nGruppe \"Medikamentöse Therapie\" (5199) mit den wiederholbaren Untergruppen\r\n- \"Einzelne Medikamentengabe\" (5281): Medikamente (5200), Dosis (5202)\r\n- \"Einzelne Infusionsgabe\" (5282):    Infusionen (5201), Infusionsmenge (5203)\r\nZiel:   je Untergruppe eine Ressource:\r\n- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,\r\nzum Beispiel 1001iv = Fentanyl i.v.\r\n- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx\r\n(\"vorbehandelt mit ...\"), zum Beispiel 1097xx.\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nEs bekommt das Bundle, den Abschnitt Medikation der Composition und die Verweise auf Person und Einsatz.\r\nJe Ressource eine UUID als id, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt.\r\nÜbersetzung der Codes:\r\n- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)\r\n- ATC:              ConceptMap aktin-cm-medikamente-atc\r\n- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg\r\nDosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum\r\nMedikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -70,23 +70,20 @@
       "name" : "bundle",
       "type" : "Bundle",
       "mode" : "target"
-    }],
-    "rule" : [{
-      "name" : "bundleTyp",
-      "source" : [{
-        "context" : "qr"
-      }],
-      "target" : [{
-        "context" : "bundle",
-        "contextType" : "variable",
-        "element" : "type",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "collection"
-        }]
-      }]
     },
     {
+      "name" : "abschnitt",
+      "mode" : "target"
+    },
+    {
+      "name" : "patient",
+      "mode" : "target"
+    },
+    {
+      "name" : "einsatz",
+      "mode" : "target"
+    }],
+    "rule" : [{
       "name" : "medikamentoeseTherapie",
       "source" : [{
         "context" : "qr",
@@ -133,6 +130,43 @@
               "parameter" : [{
                 "valueString" : "MedicationAdministration"
               }]
+            },
+            {
+              "context" : "gabe",
+              "contextType" : "variable",
+              "element" : "id",
+              "variable" : "kennung",
+              "transform" : "uuid"
+            },
+            {
+              "context" : "eintragImBundle",
+              "contextType" : "variable",
+              "element" : "fullUrl",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            },
+            {
+              "context" : "abschnitt",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "verweis"
+            },
+            {
+              "context" : "verweis",
+              "contextType" : "variable",
+              "element" : "reference",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
             }],
             "rule" : [{
               "name" : "gabeFuellen",
@@ -141,7 +175,7 @@
               }],
               "dependent" : [{
                 "name" : "Medikationsgabe",
-                "variable" : ["qr", "eintrag", "antwort", "gabe"]
+                "variable" : ["qr", "eintrag", "antwort", "gabe", "patient", "einsatz"]
               }]
             }],
             "documentation" : "Gabe im Einsatz: Code endet nicht auf xx"
@@ -169,6 +203,43 @@
               "parameter" : [{
                 "valueString" : "MedicationStatement"
               }]
+            },
+            {
+              "context" : "vorbehandlung",
+              "contextType" : "variable",
+              "element" : "id",
+              "variable" : "kennung",
+              "transform" : "uuid"
+            },
+            {
+              "context" : "eintragImBundle",
+              "contextType" : "variable",
+              "element" : "fullUrl",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            },
+            {
+              "context" : "abschnitt",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "verweis"
+            },
+            {
+              "context" : "verweis",
+              "contextType" : "variable",
+              "element" : "reference",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
             }],
             "rule" : [{
               "name" : "vorbehandlungFuellen",
@@ -177,7 +248,7 @@
               }],
               "dependent" : [{
                 "name" : "Vorbehandlung",
-                "variable" : ["qr", "eintrag", "antwort", "vorbehandlung"]
+                "variable" : ["qr", "eintrag", "antwort", "vorbehandlung", "patient", "einsatz"]
               }]
             }],
             "documentation" : "Vorbehandlung: Code endet auf xx"
@@ -208,6 +279,14 @@
     {
       "name" : "gabe",
       "type" : "MedicationAdministration",
+      "mode" : "target"
+    },
+    {
+      "name" : "patient",
+      "mode" : "target"
+    },
+    {
+      "name" : "einsatz",
       "mode" : "target"
     }],
     "rule" : [{
@@ -249,9 +328,7 @@
     {
       "name" : "patient",
       "source" : [{
-        "context" : "qr",
-        "element" : "subject",
-        "variable" : "patient"
+        "context" : "antwort"
       }],
       "target" : [{
         "context" : "gabe",
@@ -266,9 +343,7 @@
     {
       "name" : "einsatz",
       "source" : [{
-        "context" : "qr",
-        "element" : "encounter",
-        "variable" : "einsatz"
+        "context" : "antwort"
       }],
       "target" : [{
         "context" : "gabe",
@@ -500,6 +575,14 @@
       "name" : "vorbehandlung",
       "type" : "MedicationStatement",
       "mode" : "target"
+    },
+    {
+      "name" : "patient",
+      "mode" : "target"
+    },
+    {
+      "name" : "einsatz",
+      "mode" : "target"
     }],
     "rule" : [{
       "name" : "profil",
@@ -540,9 +623,7 @@
     {
       "name" : "patient",
       "source" : [{
-        "context" : "qr",
-        "element" : "subject",
-        "variable" : "patient"
+        "context" : "antwort"
       }],
       "target" : [{
         "context" : "vorbehandlung",
@@ -557,9 +638,7 @@
     {
       "name" : "einsatz",
       "source" : [{
-        "context" : "qr",
-        "element" : "encounter",
-        "variable" : "einsatz"
+        "context" : "antwort"
       }],
       "target" : [{
         "context" : "vorbehandlung",

@@ -1267,6 +1267,17 @@
         <valueString value="ConceptMap"/>
       </extension>
       <reference>
+        <reference value="ConceptMap/aktin-cm-prae-geschlecht"/>
+      </reference>
+      <name value="ConceptMap Präklinik: Geschlecht des Patienten (DIVI/MIND 7.1) nach administrativem Geschlecht"/>
+      <description value="Ordnet die Codes der Werteliste „Geschlecht des Patienten“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes für Patient.gender zu. Der Sonderwert „nicht dokumentiert“ wird auf unknown abgebildet."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ConceptMap"/>
+      </extension>
+      <reference>
         <reference value="ConceptMap/aktin-cm-prae-hautbefund"/>
       </reference>
       <name value="ConceptMap Präklinik: Hautbefunde (DIVI/MIND 7.1) nach SNOMED CT"/>
@@ -4823,7 +4834,17 @@
         <reference value="StructureMap/aktin-sm-prae-bewusstseinslage"/>
       </reference>
       <name value="aktin-sm-prae-bewusstseinslage"/>
-      <description value="Bewusstseinslage aus dem Notfalleinsatzprotokoll: Erstbefund und Abschlussbefund als Observation"/>
+      <description value="Modul Bewusstseinslage: Erstbefund und Abschlussbefund als Observation im Abschnitt Befunde"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureMap"/>
+      </extension>
+      <reference>
+        <reference value="StructureMap/aktin-sm-prae-episodenzusammenfassung"/>
+      </reference>
+      <name value="aktin-sm-prae-episodenzusammenfassung"/>
+      <description value="Hauptskript zum Notfalleinsatzprotokoll: präklinische Episodenzusammenfassung als FHIR-Dokument, bindet die Module ein"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4833,7 +4854,7 @@
         <reference value="StructureMap/aktin-sm-prae-medikation"/>
       </reference>
       <name value="aktin-sm-prae-medikation"/>
-      <description value="Medikation aus dem Notfalleinsatzprotokoll: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement"/>
+      <description value="Modul Medikation: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement im Abschnitt Medikation"/>
     </resource>
     <page>
       <nameUrl value="toc.html"/>

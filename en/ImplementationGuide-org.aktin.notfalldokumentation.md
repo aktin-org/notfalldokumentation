@@ -1787,6 +1787,22 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ConceptMap-aktin-cm-prae-geschlecht.html"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-prae-geschlecht"
+      },
+      "name" : "ConceptMap Präklinik: Geschlecht des Patienten (DIVI/MIND 7.1) nach administrativem Geschlecht",
+      "description" : "Ordnet die Codes der Werteliste „Geschlecht des Patienten“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes für Patient.gender zu. Der Sonderwert „nicht dokumentiert“ wird auf unknown abgebildet.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "ConceptMap-aktin-cm-prae-hautbefund.html"
       }],
       "reference" : {
@@ -6961,7 +6977,22 @@
         "reference" : "StructureMap/aktin-sm-prae-bewusstseinslage"
       },
       "name" : "aktin-sm-prae-bewusstseinslage",
-      "description" : "Bewusstseinslage aus dem Notfalleinsatzprotokoll: Erstbefund und Abschlussbefund als Observation"
+      "description" : "Modul Bewusstseinslage: Erstbefund und Abschlussbefund als Observation im Abschnitt Befunde"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureMap-aktin-sm-prae-episodenzusammenfassung.html"
+      }],
+      "reference" : {
+        "reference" : "StructureMap/aktin-sm-prae-episodenzusammenfassung"
+      },
+      "name" : "aktin-sm-prae-episodenzusammenfassung",
+      "description" : "Hauptskript zum Notfalleinsatzprotokoll: präklinische Episodenzusammenfassung als FHIR-Dokument, bindet die Module ein"
     },
     {
       "extension" : [{
@@ -6976,7 +7007,7 @@
         "reference" : "StructureMap/aktin-sm-prae-medikation"
       },
       "name" : "aktin-sm-prae-medikation",
-      "description" : "Medikation aus dem Notfalleinsatzprotokoll: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement"
+      "description" : "Modul Medikation: Medikamenten- und Infusionsgaben als MedicationAdministration, Vorbehandlung als MedicationStatement im Abschnitt Medikation"
     }],
     "page" : {
       "nameUrl" : "toc.html",

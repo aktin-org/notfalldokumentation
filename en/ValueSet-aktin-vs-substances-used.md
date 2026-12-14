@@ -38,7 +38,7 @@
   "title" : "Substanz-Einfluss",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-14T11:08:44+00:00",
+  "date" : "2026-12-14T11:49:36+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-bewusstseinslage",
   "status" : "draft",
-  "date" : "2026-12-14T11:08:44+00:00",
+  "date" : "2026-12-14T11:49:36+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -30,7 +30,7 @@
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Bewusstseinslage aus dem Notfalleinsatzprotokoll: Erstbefund und Abschlussbefund als Observation",
+  "description" : "Modul Bewusstseinslage: Erstbefund und Abschlussbefund als Observation im Abschnitt Befunde",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -53,9 +53,9 @@
     "alias" : "Observation"
   }],
   "group" : [{
-    "name" : "Bewusstseinslage",
+    "name" : "BewusstseinslageBefunde",
     "typeMode" : "none",
-    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage\r\nWoher kommt was:\r\nWO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Feld 5075 (Bewusstsein1), Zeitpunkt 5095\r\nAbschlussbefund: Gruppe 5206, Feld 5207 (Bewusstsein2), Zeitpunkt 5222\r\nObservation.code            Konstante des Moduls: SNOMED CT 6942003 Level of consciousness\r\nObservation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe\r\nObservation.value[x]        Antwort, übersetzt mit ConceptMap aktin-cm-prae-bewusstseinslage (SNOMED CT).\r\nDer Code der Spezifikation bleibt als weiteres Coding erhalten.\r\nObservation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,\r\nüber die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].\r\nObservation.effective[x]    Antwort auf das Zeitpunktfeld derselben Gruppe, falls vorhanden\r\nsubject, encounter          vorläufig aus der QuestionnaireResponse. Mit dem Hauptskript kommen sie\r\naus den im selben Lauf erzeugten Ressourcen.",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Observation nach aktin-pr-prae-bewusstseinslage\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nEs bekommt das Bundle, den Abschnitt Befunde der Composition und die Verweise auf Person und Einsatz.\r\nWoher kommt was:\r\nWO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Feld 5075 (Bewusstsein1), Zeitpunkt 5095\r\nAbschlussbefund: Gruppe 5206, Feld 5207 (Bewusstsein2), Zeitpunkt 5222\r\nObservation.code            Konstante des Moduls: SNOMED CT 6942003 Level of consciousness\r\nObservation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe\r\nObservation.value[x]        Antwort, übersetzt mit ConceptMap aktin-cm-prae-bewusstseinslage (SNOMED CT).\r\nDer Code der Spezifikation bleibt als weiteres Coding erhalten.\r\nObservation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,\r\nüber die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].\r\nObservation.effective[x]    Antwort auf das Zeitpunktfeld derselben Gruppe, falls vorhanden\r\nsubject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat\r\nid, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -65,23 +65,20 @@
       "name" : "bundle",
       "type" : "Bundle",
       "mode" : "target"
-    }],
-    "rule" : [{
-      "name" : "bundleTyp",
-      "source" : [{
-        "context" : "qr"
-      }],
-      "target" : [{
-        "context" : "bundle",
-        "contextType" : "variable",
-        "element" : "type",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "collection"
-        }]
-      }]
     },
     {
+      "name" : "abschnitt",
+      "mode" : "target"
+    },
+    {
+      "name" : "patient",
+      "mode" : "target"
+    },
+    {
+      "name" : "einsatz",
+      "mode" : "target"
+    }],
+    "rule" : [{
       "name" : "erstbefund",
       "source" : [{
         "context" : "qr",
@@ -118,6 +115,43 @@
             "transform" : "create",
             "parameter" : [{
               "valueString" : "Observation"
+            }]
+          },
+          {
+            "context" : "obs",
+            "contextType" : "variable",
+            "element" : "id",
+            "variable" : "kennung",
+            "transform" : "uuid"
+          },
+          {
+            "context" : "eintragImBundle",
+            "contextType" : "variable",
+            "element" : "fullUrl",
+            "transform" : "append",
+            "parameter" : [{
+              "valueString" : "urn:uuid:"
+            },
+            {
+              "valueId" : "kennung"
+            }]
+          },
+          {
+            "context" : "abschnitt",
+            "contextType" : "variable",
+            "element" : "entry",
+            "variable" : "verweis"
+          },
+          {
+            "context" : "verweis",
+            "contextType" : "variable",
+            "element" : "reference",
+            "transform" : "append",
+            "parameter" : [{
+              "valueString" : "urn:uuid:"
+            },
+            {
+              "valueId" : "kennung"
             }]
           }],
           "rule" : [{
@@ -197,7 +231,7 @@
             }],
             "dependent" : [{
               "name" : "Befund",
-              "variable" : ["qr", "antwort", "obs"]
+              "variable" : ["antwort", "obs", "patient", "einsatz"]
             }]
           }]
         }]
@@ -241,6 +275,43 @@
             "transform" : "create",
             "parameter" : [{
               "valueString" : "Observation"
+            }]
+          },
+          {
+            "context" : "obs",
+            "contextType" : "variable",
+            "element" : "id",
+            "variable" : "kennung",
+            "transform" : "uuid"
+          },
+          {
+            "context" : "eintragImBundle",
+            "contextType" : "variable",
+            "element" : "fullUrl",
+            "transform" : "append",
+            "parameter" : [{
+              "valueString" : "urn:uuid:"
+            },
+            {
+              "valueId" : "kennung"
+            }]
+          },
+          {
+            "context" : "abschnitt",
+            "contextType" : "variable",
+            "element" : "entry",
+            "variable" : "verweis"
+          },
+          {
+            "context" : "verweis",
+            "contextType" : "variable",
+            "element" : "reference",
+            "transform" : "append",
+            "parameter" : [{
+              "valueString" : "urn:uuid:"
+            },
+            {
+              "valueId" : "kennung"
             }]
           }],
           "rule" : [{
@@ -320,7 +391,7 @@
             }],
             "dependent" : [{
               "name" : "Befund",
-              "variable" : ["qr", "antwort", "obs"]
+              "variable" : ["antwort", "obs", "patient", "einsatz"]
             }]
           }]
         }]
@@ -332,17 +403,20 @@
     "name" : "Befund",
     "typeMode" : "none",
     "input" : [{
-      "name" : "qr",
-      "type" : "QuestionnaireResponse",
-      "mode" : "source"
-    },
-    {
       "name" : "antwort",
       "mode" : "source"
     },
     {
       "name" : "obs",
       "type" : "Observation",
+      "mode" : "target"
+    },
+    {
+      "name" : "patient",
+      "mode" : "target"
+    },
+    {
+      "name" : "einsatz",
       "mode" : "target"
     }],
     "rule" : [{
@@ -475,9 +549,7 @@
     {
       "name" : "patient",
       "source" : [{
-        "context" : "qr",
-        "element" : "subject",
-        "variable" : "patient"
+        "context" : "antwort"
       }],
       "target" : [{
         "context" : "obs",
@@ -487,14 +559,13 @@
         "parameter" : [{
           "valueId" : "patient"
         }]
-      }]
+      }],
+      "documentation" : "Verweise auf die im selben Lauf angelegten Ressourcen"
     },
     {
       "name" : "einsatz",
       "source" : [{
-        "context" : "qr",
-        "element" : "encounter",
-        "variable" : "einsatz"
+        "context" : "antwort"
       }],
       "target" : [{
         "context" : "obs",

@@ -171,7 +171,7 @@ antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dat
 
 ***Abbildung: **Aus einem Code der Spezifikation werden über ConceptMaps Wirkstoff und Applikationsweg einer MedicationAdministration*
 
-Die StructureMap [Medikation aus dem Notfalleinsatzprotokoll](StructureMap-aktin-sm-prae-medikation.md) setzt das um. Der folgende Auszug zeigt den Kern: Je Antwort entsteht eine MedicationAdministration. Der Code der Spezifikation bleibt als Coding erhalten, die ConceptMaps [Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.md) und [ATC](ConceptMap-aktin-cm-medikamente-atc.md) ergänzen den Wirkstoff in SNOMED CT und den ATC-Code, und die ConceptMap [Applikationsweg](ConceptMap-aktin-cm-medikamente-applikationsweg.md) liefert `dosage.route`.
+Das Modul [Medikation](StructureMap-aktin-sm-prae-medikation.md) setzt das um. Der folgende Auszug zeigt den Kern: Je Antwort entsteht eine MedicationAdministration. Der Code der Spezifikation bleibt als Coding erhalten, die ConceptMaps [Wirkstoff](ConceptMap-aktin-cm-medikamente-wirkstoff.md) und [ATC](ConceptMap-aktin-cm-medikamente-atc.md) ergänzen den Wirkstoff in SNOMED CT und den ATC-Code, und die ConceptMap [Applikationsweg](ConceptMap-aktin-cm-medikamente-applikationsweg.md) liefert `dosage.route`.
 
 ```
 antwort.value : Coding as code -> gabe.medication = create('CodeableConcept') as medikament then {
@@ -206,7 +206,7 @@ Bei der Vorbehandlung gibt es keinen Applikationsweg und keinen dokumentierten Z
 
 **Sonderwerte.** Dasselbe Verfahren löst die Sonderwerte der Spezifikation auf. Aus einer Herzfrequenz mit dem Wert `-1` wird eine Observation ohne Wert mit `dataAbsentReason`. Die ConceptMaps der Präklinik führen die Sonderwerte kodierter Felder dafür in einer eigenen Gruppe.
 
-**Stand.** Zwei Module liegen vor: [Medikation](StructureMap-aktin-sm-prae-medikation.md) und [Bewusstseinslage](StructureMap-aktin-sm-prae-bewusstseinslage.md). Beide erzeugen ein eigenes Bundle und übernehmen `subject` und `encounter` aus der QuestionnaireResponse. Das Profil der [präklinischen Episodenzusammenfassung](StructureDefinition-aktin-pr-prae-episodenzusammenfassung.md) liegt vor. Das Hauptskript, das die Module einbindet und das Dokument anlegt, folgt als nächster Schritt. Bei der Medikation ist ein Punkt offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.
+**Stand.** Das [Hauptskript](StructureMap-aktin-sm-prae-episodenzusammenfassung.md) und zwei Module liegen vor: [Medikation](StructureMap-aktin-sm-prae-medikation.md) und [Bewusstseinslage](StructureMap-aktin-sm-prae-bewusstseinslage.md). Das Hauptskript erzeugt die [präklinische Episodenzusammenfassung](StructureDefinition-aktin-pr-prae-episodenzusammenfassung.md) mit Person, Einsatz, Standort und Notfallepisode sowie den Abschnitten Befunde und Medikation. Seinen Aufbau beschreibt die Seite [FHIR Mapping Language Module](fmlmodules.md#hauptskript). Die Abschnitte Vitalparameter und Verdachtsdiagnosen folgen mit ihren Modulen. Bei der Medikation ist ein Punkt offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.
 
 Die weiteren Elemente der Priorität 1 folgen demselben Muster. Alle Module stehen auf der Seite [FHIR Mapping Language Module](fmlmodules.md). Die Übersicht der Elemente, Zielprofile und Prioritäten steht auf der Seite [Präklinische Notfalldokumentation](prehospital.md).
 

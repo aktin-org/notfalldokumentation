@@ -470,7 +470,7 @@ antwort.value : Coding as wertcode where (code = '-1' or code = '99') -&gt; obs.
 <p><i><strong>Abbildung: </strong>Aus einem Code der Spezifikation werden über ConceptMaps Wirkstoff und Applikationsweg einer MedicationAdministration</i></p>
 <div style="clear:both;"></div>
 
-<p>Die StructureMap <a href="StructureMap-aktin-sm-prae-medikation.html">Medikation aus dem Notfalleinsatzprotokoll</a> setzt das um. Der folgende Auszug zeigt den Kern: Je Antwort entsteht eine MedicationAdministration. Der Code der Spezifikation bleibt als Coding erhalten, die ConceptMaps <a href="ConceptMap-aktin-cm-medikamente-wirkstoff.html">Wirkstoff</a> und <a href="ConceptMap-aktin-cm-medikamente-atc.html">ATC</a> ergänzen den Wirkstoff in SNOMED CT und den ATC-Code, und die ConceptMap <a href="ConceptMap-aktin-cm-medikamente-applikationsweg.html">Applikationsweg</a> liefert <code class="language-plaintext highlighter-rouge">dosage.route</code>.</p>
+<p>Das Modul <a href="StructureMap-aktin-sm-prae-medikation.html">Medikation</a> setzt das um. Der folgende Auszug zeigt den Kern: Je Antwort entsteht eine MedicationAdministration. Der Code der Spezifikation bleibt als Coding erhalten, die ConceptMaps <a href="ConceptMap-aktin-cm-medikamente-wirkstoff.html">Wirkstoff</a> und <a href="ConceptMap-aktin-cm-medikamente-atc.html">ATC</a> ergänzen den Wirkstoff in SNOMED CT und den ATC-Code, und die ConceptMap <a href="ConceptMap-aktin-cm-medikamente-applikationsweg.html">Applikationsweg</a> liefert <code class="language-plaintext highlighter-rouge">dosage.route</code>.</p>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>antwort.value : Coding as code -&gt; gabe.medication = create('CodeableConcept') as medikament then {
   code -&gt; medikament.coding = code "codeDerSpezifikation";
@@ -520,7 +520,7 @@ antwort -&gt; gabe.dosage as dosierung then {
 
 <p><strong>Sonderwerte.</strong> Dasselbe Verfahren löst die Sonderwerte der Spezifikation auf. Aus einer Herzfrequenz mit dem Wert <code class="language-plaintext highlighter-rouge">-1</code> wird eine Observation ohne Wert mit <code class="language-plaintext highlighter-rouge">dataAbsentReason</code>. Die ConceptMaps der Präklinik führen die Sonderwerte kodierter Felder dafür in einer eigenen Gruppe.</p>
 
-<p><strong>Stand.</strong> Zwei Module liegen vor: <a href="StructureMap-aktin-sm-prae-medikation.html">Medikation</a> und <a href="StructureMap-aktin-sm-prae-bewusstseinslage.html">Bewusstseinslage</a>. Beide erzeugen ein eigenes Bundle und übernehmen <code class="language-plaintext highlighter-rouge">subject</code> und <code class="language-plaintext highlighter-rouge">encounter</code> aus der QuestionnaireResponse. Das Profil der <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">präklinischen Episodenzusammenfassung</a> liegt vor. Das Hauptskript, das die Module einbindet und das Dokument anlegt, folgt als nächster Schritt. Bei der Medikation ist ein Punkt offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.</p>
+<p><strong>Stand.</strong> Das <a href="StructureMap-aktin-sm-prae-episodenzusammenfassung.html">Hauptskript</a> und zwei Module liegen vor: <a href="StructureMap-aktin-sm-prae-medikation.html">Medikation</a> und <a href="StructureMap-aktin-sm-prae-bewusstseinslage.html">Bewusstseinslage</a>. Das Hauptskript erzeugt die <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">präklinische Episodenzusammenfassung</a> mit Person, Einsatz, Standort und Notfallepisode sowie den Abschnitten Befunde und Medikation. Seinen Aufbau beschreibt die Seite <a href="fmlmodules.html#hauptskript">FHIR Mapping Language Module</a>. Die Abschnitte Vitalparameter und Verdachtsdiagnosen folgen mit ihren Modulen. Bei der Medikation ist ein Punkt offen: Das Protokoll kennt keinen Zeitpunkt je Gabe. Die StructureMap setzt vorläufig den Zeitpunkt der Dokumentation.</p>
 
 <p>Die weiteren Elemente der Priorität 1 folgen demselben Muster. Alle Module stehen auf der Seite <a href="fmlmodules.html">FHIR Mapping Language Module</a>. Die Übersicht der Elemente, Zielprofile und Prioritäten steht auf der Seite <a href="prehospital.html">Präklinische Notfalldokumentation</a>.</p>
 
@@ -563,7 +563,7 @@ antwort -&gt; gabe.dosage as dosierung then {
           IG &copy; 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-14 11:08:00 +0000">
+  <span title="2026-12-14 11:49:00 +0000">
     2026-12-14
   </span>
 
