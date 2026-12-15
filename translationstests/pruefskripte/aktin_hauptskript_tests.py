@@ -268,17 +268,38 @@ def main():
     s = R["D-01"]
     check("D-01 Lauf ohne Fehler (exit 0)", s["rc"] == 0 and not errs(s), s["err"][:200])
     ts = collections.Counter(types(s))
-    check("D-01 neunzehn Ressourcen: Composition, Patient, Encounter, Organization, EpisodeOfCare, 13 Observation, 1 MedicationAdministration",
-          ts == collections.Counter({"Composition": 1, "Patient": 1, "Encounter": 1, "Organization": 1, "EpisodeOfCare": 1, "Observation": 13, "MedicationAdministration": 1}), str(dict(ts)))
+    check("D-01 zwanzig Ressourcen: Composition, Patient, Encounter, Organization, EpisodeOfCare, 13 Observation, 1 Condition, 1 MedicationAdministration",
+          ts == collections.Counter({"Composition": 1, "Patient": 1, "Encounter": 1, "Organization": 1, "EpisodeOfCare": 1, "Observation": 13, "Condition": 1, "MedicationAdministration": 1}), str(dict(ts)))
     integrity("D-01", bundle(s))
     ex = docnorm.load(f"{sb}/expected/Bundle-storyboard2.json")
     print(f"BEFUND Storyboard 2: erwartetes Dokument {len(ex['entry'])} Ressourcen, Ergebnis {len(bundle(s)['entry'])}; "
           f"es fehlen noch Alter, Blutzucker, qSOFA, SpO2 bei Raumluft, Verdachtsdiagnose und die GCS-Komponenten. Kein Gesamtvergleich als Test.")
     # Teilvergleich: nur die Bezugsressourcen, die das Hauptskript vollstaendig erzeugt
-    KEEP = {"Patient", "Encounter", "Organization", "EpisodeOfCare"}
+    KEEP = {"Patient", "Encounter", "Organization", "EpisodeOfCare", "Condition"}
     def part(bd): return {**bd, "entry": [e for e in bd["entry"] if e["resource"]["resourceType"] in KEEP]}
     dpart = docnorm.diff(part(ex), part(bundle(s)))
-    check("D-01b Bezugsressourcen (Patient, Encounter, Organization, EpisodeOfCare) gleich dem erwarteten Bundle", not dpart, str(dpart)[:300])
+    check("D-01b Bezugsressourcen und Verdachtsdiagnose (Patient, Encounter, Organization, EpisodeOfCare, Condition) gleich dem erwarteten Bundle", not dpart, str(dpart)[:300])
+
+    # D-01c: jede Observation des Ergebnisses gegen die Observation mit gleichem Code und gleichen Kategorien im erwarteten Bundle
+    def okey(x):
+        c = x["code"]["coding"][0]
+        return (c["system"], c["code"], tuple(sorted(k["coding"][0]["code"] for k in x.get("category", []))))
+    def one(x): return {"resourceType": "Bundle", "entry": [{"fullUrl": "x", "resource": x}]}
+    exo, reo = {}, {}
+    for e_ in ex["entry"]:
+        if e_["resource"]["resourceType"] == "Observation": exo.setdefault(okey(e_["resource"]), []).append(e_["resource"])
+    for e_ in bundle(s)["entry"]:
+        if e_["resource"]["resourceType"] == "Observation": reo.setdefault(okey(e_["resource"]), []).append(e_["resource"])
+    gleich, abw, fehlt = [], [], []
+    for k, lst in reo.items():
+        if k not in exo or len(exo[k]) != len(lst): fehlt.append(k); continue
+        for a_, b_ in zip(exo[k], lst):
+            (abw if docnorm.diff(one(a_), one(b_), lenient=True) else gleich).append(k)
+    GCS = ("http://loinc.org", "9269-2")
+    echt = [k for k in abw if k[:2] != GCS]
+    check(f"D-01c {len(gleich)} der {sum(len(v) for v in reo.values())} Observations gleich dem erwarteten Bundle (ohne GCS-Komponenten)", not echt and not fehlt, f"abweichend {echt}, ohne Gegenstueck {fehlt}")
+    print(f"BEFUND D-01c GCS (9269-2): {sum(1 for k in abw if k[:2] == GCS)} Observation(s) ohne Komponenten (D-02). Im erwarteten Bundle fehlen im Ergebnis noch {len([k for k in exo if k not in reo])} Observation-Gruppen: "
+          + ", ".join(sorted(f"{k[1]}/{'+'.join(k[2])}" for k in exo if k not in reo)))
 
     print("\n== Fehlerpfade")
     g = R["V-geschlecht-07"]
@@ -320,8 +341,12 @@ def main():
         if c not in ("-1", "99") and not has_v: ok5 = False; bad5.append(c)
     check("R-05 je Code von aktin-cs-bewusstseinslage entweder Wert oder dataAbsentReason, nie beides, nie keines", ok5, str(bad5))
     r6 = R["V-R-06"]
-    known("R-06 ohne Zeitpunkt des Erstbefunds: Observation ohne effectiveDateTime, keine Warnung",
-          silent(r6) and obs(r6, "erstbefund") and "effectiveDateTime" not in obs(r6, "erstbefund")[0], "exit 0, No issues")
+    qauth = docnorm.load(f"{base}/minimal/input/QuestionnaireResponse-minimal.json")["authored"]
+    o6 = obs(r6, "erstbefund")
+    check("R-06 ohne Zeitpunkt des Erstbefunds: effectiveDateTime = authored der QuestionnaireResponse, exit 0",
+          r6["rc"] == 0 and len(o6) == 1 and o6[0].get("effectiveDateTime") == qauth, str(o6[0].get("effectiveDateTime") if o6 else None))
+    known("R-06b ohne Zeitpunkt des Erstbefunds: der Ersatz durch authored bleibt ohne Meldung",
+          silent(r6), "exit 0, No issues")
     f5 = R["V-F-05"]
     check("F-05 Item mit unbekannter linkId: Ergebnis wie M-01, keine Meldung", silent(f5) and not docnorm.diff(bundle(h1), bundle(f5)))
     f1 = R["V-medikament-9999iv"]

@@ -34,8 +34,8 @@
         },
         "section": [
           {
-            "title": "Vitalparameter und Scores",
             "code": {
+              "text": "Vitalparameter und Scores",
               "coding": [
                 {
                   "code": "8716-3",
@@ -44,6 +44,7 @@
                 }
               ]
             },
+            "title": "Vitalparameter und Scores",
             "text": {
               "status": "generated",
               "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Erstbefund 18:49 Uhr: Atemfrequenz 24/min, SpO2 89 % bei Raumluft, Blutdruck 90/55 mmHg, Herzfrequenz 112/min, Temperatur 38,9 °C, Blutzucker 148 mg/dl, GCS 12, qSOFA 3. Abschlussbefund 19:16 Uhr: Atemfrequenz 22/min, SpO2 93 % unter Sauerstoff, Blutdruck 95/58 mmHg, Herzfrequenz 106/min, GCS 12. Alter 80 Jahre.</div>"
@@ -100,8 +101,8 @@
             ]
           },
           {
-            "title": "Befunde",
             "code": {
+              "text": "Befunde",
               "coding": [
                 {
                   "code": "29545-1",
@@ -110,6 +111,7 @@
                 }
               ]
             },
+            "title": "Befunde",
             "text": {
               "status": "generated",
               "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Bewusstseinslage im Erstbefund und im Abschlussbefund: reagiert auf Ansprache</div>"
@@ -124,8 +126,8 @@
             ]
           },
           {
-            "title": "Verdachtsdiagnosen",
             "code": {
+              "text": "Verdachtsdiagnosen",
               "coding": [
                 {
                   "code": "67666-8",
@@ -134,6 +136,7 @@
                 }
               ]
             },
+            "title": "Verdachtsdiagnosen",
             "text": {
               "status": "generated",
               "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Verdachtsdiagnose: Sepsis / septischer Schock</div>"
@@ -145,8 +148,8 @@
             ]
           },
           {
-            "title": "Medikation",
             "code": {
+              "text": "Medikation",
               "coding": [
                 {
                   "code": "87232-5",
@@ -155,6 +158,7 @@
                 }
               ]
             },
+            "title": "Medikation",
             "text": {
               "status": "generated",
               "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Vollelektrolytlösung 500 ml intravenös</div>"
@@ -208,6 +212,15 @@
               ]
             },
             "value": "E123456789"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Meier",
+            "given": [
+              "Erna"
+            ]
           }
         ],
         "gender": "female",
@@ -400,8 +413,8 @@
           {
             "coding": [
               {
-                "code": "erstbefund",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+                "code": "erstbefund"
               }
             ]
           }
@@ -517,8 +530,8 @@
           {
             "coding": [
               {
-                "code": "erstbefund",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+                "code": "erstbefund"
               }
             ]
           }
@@ -575,8 +588,8 @@
           {
             "coding": [
               {
-                "code": "erstbefund",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+                "code": "erstbefund"
               }
             ]
           }
@@ -681,8 +694,8 @@
           {
             "coding": [
               {
-                "code": "erstbefund",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+                "code": "erstbefund"
               }
             ]
           }
@@ -776,8 +789,8 @@
           {
             "coding": [
               {
-                "code": "erstbefund",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+                "code": "erstbefund"
               }
             ]
           }
@@ -834,8 +847,8 @@
           {
             "coding": [
               {
-                "code": "erstbefund",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+                "code": "erstbefund"
               }
             ]
           }
@@ -994,6 +1007,16 @@
             }
           ]
         },
+        "extension": [
+          {
+            "url": "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-alter-sicherheit",
+            "valueCoding": {
+              "code": "01",
+              "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-gesichert-geschaetzt",
+              "display": "gesichert"
+            }
+          }
+        ],
         "valueQuantity": {
           "system": "http://unitsofmeasure.org",
           "value": 80,
@@ -1094,8 +1117,8 @@
           {
             "coding": [
               {
-                "code": "abschlussbefund",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+                "code": "abschlussbefund"
               }
             ]
           }
@@ -1211,8 +1234,8 @@
           {
             "coding": [
               {
-                "code": "abschlussbefund",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+                "code": "abschlussbefund"
               }
             ]
           }
@@ -1269,8 +1292,8 @@
           {
             "coding": [
               {
-                "code": "abschlussbefund",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+                "code": "abschlussbefund"
               }
             ]
           }
@@ -1375,8 +1398,8 @@
           {
             "coding": [
               {
-                "code": "abschlussbefund",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+                "code": "abschlussbefund"
               }
             ]
           }
@@ -1470,8 +1493,8 @@
           {
             "coding": [
               {
-                "code": "abschlussbefund",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+                "code": "abschlussbefund"
               }
             ]
           }
@@ -1600,7 +1623,7 @@
           "reference": "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
         },
         "effectivePeriod": {
-          "start": "2024-01-16T18:49:00+01:00",
+          "start": "2024-01-16T18:38:00+01:00",
           "end": "2024-01-16T19:16:00+01:00"
         }
       }

@@ -30,7 +30,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5001"
+  * linkId = "Strukturdaten"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5001"
   * code = $aktin-cs-feldnamen#Strukturdaten "Strukturdaten"
   * text = "Strukturdaten"
   * type = #group
@@ -41,7 +42,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5002"
+    * linkId = "Protokolltyp"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5002"
     * code = $aktin-cs-feldnamen#Protokolltyp "Protokolltyp (NA/RD)"
     * text = "Protokolltyp (NA/RD)"
     * type = #choice
@@ -54,7 +56,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5003"
+    * linkId = "Standortkennung"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5003"
     * code = $aktin-cs-feldnamen#Standortkennung "Standort Rettungsmittel (AGS)"
     * text = "Standort Rettungsmittel (AGS)"
     * type = #string
@@ -65,14 +68,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5003-help"
+      * linkId = "Standortkennung-help"
       * text = "Sonderwerte: -1 = nicht dokumentiert; 99999999 = nicht bekannt"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5004"
+    * linkId = "ProjektID"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5004"
     * code = $aktin-cs-feldnamen#ProjektID "Projekt-ID"
     * text = "Projekt-ID"
     * type = #string
@@ -83,7 +87,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5005"
+    * linkId = "Leitstelle"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5005"
     * code = $aktin-cs-feldnamen#Leitstelle "Heimatleitstelle"
     * text = "Heimatleitstelle"
     * type = #string
@@ -94,7 +99,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5006"
+    * linkId = "Softwarekennung"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5006"
     * code = $aktin-cs-feldnamen#Softwarekennung "Dokumentationssoftware und Version"
     * text = "Dokumentationssoftware und Version"
     * type = #string
@@ -105,7 +111,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5007"
+    * linkId = "EinsatzNr"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5007"
     * code = $aktin-cs-feldnamen#EinsatzNr "Einsatznummer"
     * text = "Einsatznummer"
     * type = #string
@@ -116,7 +123,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5008"
+    * linkId = "PatNr"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5008"
     * code = $aktin-cs-feldnamen#PatNr "Patientennummer"
     * text = "Patientennummer"
     * type = #string
@@ -127,7 +135,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5009"
+    * linkId = "AuftrNr"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5009"
     * code = $aktin-cs-feldnamen#AuftrNr "Auftragsnummer"
     * text = "Auftragsnummer"
     * type = #string
@@ -138,7 +147,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5010"
+  * linkId = "RettungstechnischeDaten"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5010"
   * code = $aktin-cs-feldnamen#RettungstechnischeDaten "Rettungstechnische Daten"
   * text = "Rettungstechnische Daten"
   * type = #group
@@ -149,7 +159,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5011"
+    * linkId = "Primaerschluessel"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5011"
     * code = $aktin-cs-feldnamen#Primaerschluessel "Primärschlüssel (Auftragsnummer Leitstelle)"
     * text = "Primärschlüssel (Auftragsnummer Leitstelle)"
     * type = #string
@@ -160,7 +171,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5012"
+    * linkId = "EinsatzArt"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5012"
     * code = $aktin-cs-feldnamen#EinsatzArt "Einsatzart"
     * text = "Einsatzart"
     * type = #choice
@@ -173,7 +185,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5013"
+    * linkId = "Gemeindeschluessel"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5013"
     * code = $aktin-cs-feldnamen#Gemeindeschluessel "Gemeindeschlüssel Einsatzort"
     * text = "Gemeindeschlüssel Einsatzort"
     * type = #string
@@ -184,7 +197,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5013-help"
+      * linkId = "Gemeindeschluessel-help"
       * text = "Sonderwerte: -1 = nicht dokumentiert; 99999998 = Einsatzort im Ausland; 99999999 = nicht bekannt"
       * type = #display
   * item[+]
@@ -192,7 +205,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5014"
+    * linkId = "Postleitzahl"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5014"
     * code = $aktin-cs-feldnamen#Postleitzahl "Postleitzahl Einsatzort"
     * text = "Postleitzahl Einsatzort"
     * type = #string
@@ -203,14 +217,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5014-help"
+      * linkId = "Postleitzahl-help"
       * text = "Sonderwerte: -1 = nicht dokumentiert; 99999 = nicht bekannt"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5015"
+    * linkId = "GeoEinsatzort"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5015"
     * code = $aktin-cs-feldnamen#GeoEinsatzort "Geokoordinaten Einsatzort"
     * text = "Geokoordinaten Einsatzort"
     * type = #string
@@ -221,7 +236,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5016"
+    * linkId = "EinsatzortTyp"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5016"
     * code = $aktin-cs-feldnamen#EinsatzortTyp "Art des Einsatzortes"
     * text = "Art des Einsatzortes"
     * type = #choice
@@ -233,7 +249,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5017"
+    * linkId = "RDTransport"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5017"
     * code = $aktin-cs-feldnamen#RDTransport "Transportierendes Rettungsmittel"
     * text = "Transportierendes Rettungsmittel"
     * type = #choice
@@ -245,7 +262,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5018"
+    * linkId = "AerztlBegleit"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5018"
     * code = $aktin-cs-feldnamen#AerztlBegleit "Ärztliche Transportbegleitung"
     * text = "Ärztliche Transportbegleitung"
     * type = #choice
@@ -257,7 +275,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5019"
+    * linkId = "NotarztNachgefordert"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5019"
     * code = $aktin-cs-feldnamen#NotarztNachgefordert "Notarzt nachgefordert"
     * text = "Notarzt nachgefordert"
     * type = #choice
@@ -269,7 +288,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5020"
+    * linkId = "TNANachgefordert"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5020"
     * code = $aktin-cs-feldnamen#TNANachgefordert "Telenotarzt nachgefordert"
     * text = "Telenotarzt nachgefordert"
     * type = #choice
@@ -281,7 +301,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5021"
+    * linkId = "KeinTranspMitPat"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5021"
     * code = $aktin-cs-feldnamen#KeinTranspMitPat "Kein Transport trotz Patientenkontakt"
     * text = "Kein Transport trotz Patientenkontakt"
     * type = #choice
@@ -293,7 +314,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5022"
+    * linkId = "KeinTranspOhnePat"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5022"
     * code = $aktin-cs-feldnamen#KeinTranspOhnePat "Kein Transport ohne Patientenkontakt"
     * text = "Kein Transport ohne Patientenkontakt"
     * type = #choice
@@ -305,7 +327,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5023"
+    * linkId = "DokRM"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5023"
     * code = $aktin-cs-feldnamen#DokRM "Dokumentierendes Rettungsmittel"
     * text = "Dokumentierendes Rettungsmittel"
     * type = #choice
@@ -317,7 +340,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5024"
+    * linkId = "BeteilRM"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5024"
     * code = $aktin-cs-feldnamen#BeteilRM "Beteiligte Rettungsmittel"
     * text = "Beteiligte Rettungsmittel"
     * type = #choice
@@ -329,7 +353,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5025"
+    * linkId = "AerztlQualifikation"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5025"
     * code = $aktin-cs-feldnamen#AerztlQualifikation "Ärztliche Qualifikation"
     * text = "Ärztliche Qualifikation"
     * type = #choice
@@ -341,7 +366,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5026"
+    * linkId = "StatusPersonal"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5026"
     * code = $aktin-cs-feldnamen#StatusPersonal "Qualifikation Personal"
     * text = "Qualifikation Personal"
     * type = #choice
@@ -353,7 +379,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5027"
+    * linkId = "EinsatzOrtName"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5027"
     * code = $aktin-cs-feldnamen#EinsatzOrtName "Einsatzort (Ort)"
     * text = "Einsatzort (Ort)"
     * type = #string
@@ -365,7 +392,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5028"
+    * linkId = "EinsatzStrasseName"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5028"
     * code = $aktin-cs-feldnamen#EinsatzStrasseName "Einsatzort (Straße)"
     * text = "Einsatzort (Straße)"
     * type = #string
@@ -377,7 +405,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5029"
+    * linkId = "KollapsBeobachtet"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5029"
     * code = $aktin-cs-feldnamen#KollapsBeobachtet "Kollaps beobachtet"
     * text = "Kollaps beobachtet"
     * type = #choice
@@ -389,7 +418,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5030"
+    * linkId = "AnkunftVorRettungsdienst"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5030"
     * code = $aktin-cs-feldnamen#AnkunftVorRettungsdienst "Notarzt vor Rettungsdienst eingetroffen"
     * text = "Notarzt vor Rettungsdienst eingetroffen"
     * type = #choice
@@ -401,7 +431,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5031"
+    * linkId = "NotarztName"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5031"
     * code = $aktin-cs-feldnamen#NotarztName "Name Notärztin oder Notarzt"
     * text = "Name Notärztin oder Notarzt"
     * type = #string
@@ -413,7 +444,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5032"
+    * linkId = "AssistenzName"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5032"
     * code = $aktin-cs-feldnamen#AssistenzName "Name Assistenz"
     * text = "Name Assistenz"
     * type = #string
@@ -425,7 +457,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5033"
+    * linkId = "TeamName"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5033"
     * code = $aktin-cs-feldnamen#TeamName "Weitere Teammitglieder"
     * text = "Weitere Teammitglieder"
     * type = #string
@@ -437,7 +470,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5034"
+    * linkId = "RufnameFahrzeug"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5034"
     * code = $aktin-cs-feldnamen#RufnameFahrzeug "Funkrufname Fahrzeug"
     * text = "Funkrufname Fahrzeug"
     * type = #string
@@ -449,7 +483,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5035"
+    * linkId = "FehleinsatzGrund"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5035"
     * code = $aktin-cs-feldnamen#FehleinsatzGrund "Grund Fehleinsatz"
     * text = "Grund Fehleinsatz"
     * type = #choice
@@ -461,7 +496,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5036"
+    * linkId = "Dokumentierend"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5036"
     * code = $aktin-cs-feldnamen#Dokumentierend "Dokumentierende Person"
     * text = "Dokumentierende Person"
     * type = #string
@@ -473,7 +509,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5037"
+  * linkId = "ZeitenEinsatzablauf"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5037"
   * code = $aktin-cs-feldnamen#ZeitenEinsatzablauf "Zeiten Einsatzablauf"
   * text = "Zeiten Einsatzablauf"
   * type = #group
@@ -484,7 +521,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5038"
+    * linkId = "Einsatzdatum"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5038"
     * code = $aktin-cs-feldnamen#Einsatzdatum "Einsatzdatum"
     * text = "Einsatzdatum"
     * type = #date
@@ -495,7 +533,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5039"
+    * linkId = "SymptombeginnVor24h"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5039"
     * code = $aktin-cs-feldnamen#SymptombeginnVor24h "Symptombeginn länger als 24 h"
     * text = "Symptombeginn länger als 24 h"
     * type = #choice
@@ -507,7 +546,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5040"
+    * linkId = "Symptombeginn"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5040"
     * code = $aktin-cs-feldnamen#Symptombeginn "Zeitpunkt Symptombeginn"
     * text = "Zeitpunkt Symptombeginn"
     * type = #dateTime
@@ -518,7 +558,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5041"
+    * linkId = "SymptombeginnGesichert"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5041"
     * code = $aktin-cs-feldnamen#SymptombeginnGesichert "Symptombeginn gesichert oder geschätzt"
     * text = "Symptombeginn gesichert oder geschätzt"
     * type = #choice
@@ -530,7 +571,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5042"
+    * linkId = "ZeitNotfallmeldung"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5042"
     * code = $aktin-cs-feldnamen#ZeitNotfallmeldung "Eingang Notruf"
     * text = "Eingang Notruf"
     * type = #dateTime
@@ -541,7 +583,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5043"
+    * linkId = "ZeitAlarm"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5043"
     * code = $aktin-cs-feldnamen#ZeitAlarm "Alarmierung"
     * text = "Alarmierung"
     * type = #dateTime
@@ -552,7 +595,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5044"
+    * linkId = "ZeitAusruecken"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5044"
     * code = $aktin-cs-feldnamen#ZeitAusruecken "Ausrücken (Status 3)"
     * text = "Ausrücken (Status 3)"
     * type = #dateTime
@@ -563,7 +607,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5045"
+    * linkId = "ZeitAnkunftEinsatzort"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5045"
     * code = $aktin-cs-feldnamen#ZeitAnkunftEinsatzort "Ankunft Einsatzort (Status 4)"
     * text = "Ankunft Einsatzort (Status 4)"
     * type = #dateTime
@@ -574,7 +619,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5046"
+    * linkId = "ZeitAnkunftPatientPatientenkontakt"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5046"
     * code = $aktin-cs-feldnamen#ZeitAnkunftPatientPatientenkontakt "Ankunft beim Patienten"
     * text = "Ankunft beim Patienten"
     * type = #dateTime
@@ -585,7 +631,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5047"
+    * linkId = "ZeitTransportbeginn"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5047"
     * code = $aktin-cs-feldnamen#ZeitTransportbeginn "Transportbeginn (Status 7)"
     * text = "Transportbeginn (Status 7)"
     * type = #dateTime
@@ -596,7 +643,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5048"
+    * linkId = "ZeitEintreffenTransportziel"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5048"
     * code = $aktin-cs-feldnamen#ZeitEintreffenTransportziel "Ankunft Transportziel (Status 8)"
     * text = "Ankunft Transportziel (Status 8)"
     * type = #dateTime
@@ -607,7 +655,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5049"
+    * linkId = "ZeitUebergabePatient"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5049"
     * code = $aktin-cs-feldnamen#ZeitUebergabePatient "Patientenübergabe"
     * text = "Patientenübergabe"
     * type = #dateTime
@@ -618,7 +667,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5050"
+    * linkId = "ZeitEinsatzende"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5050"
     * code = $aktin-cs-feldnamen#ZeitEinsatzende "Einsatzende"
     * text = "Einsatzende"
     * type = #dateTime
@@ -629,7 +679,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5051"
+  * linkId = "Patientendaten"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5051"
   * code = $aktin-cs-feldnamen#Patientendaten "Patientendaten"
   * text = "Patientendaten"
   * type = #group
@@ -649,7 +700,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5052"
+    * linkId = "Alter"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5052"
     * code = $aktin-cs-feldnamen#Alter "Alter"
     * text = "Alter"
     * type = #quantity
@@ -660,7 +712,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5053"
+    * linkId = "ValiditaetAlter"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5053"
     * code = $aktin-cs-feldnamen#ValiditaetAlter "Alter gesichert oder geschätzt"
     * text = "Alter gesichert oder geschätzt"
     * type = #choice
@@ -672,7 +725,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5054"
+    * linkId = "Geschlecht"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5054"
     * code = $aktin-cs-feldnamen#Geschlecht "Geschlecht"
     * text = "Geschlecht"
     * type = #choice
@@ -684,7 +738,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5055"
+    * linkId = "PatName"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5055"
     * code = $aktin-cs-feldnamen#PatName "Nachname"
     * text = "Nachname"
     * type = #string
@@ -696,7 +751,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5056"
+    * linkId = "PatPseudonym"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5056"
     * code = $aktin-cs-feldnamen#PatPseudonym "Pseudonym verwendet"
     * text = "Pseudonym verwendet"
     * type = #choice
@@ -708,7 +764,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5057"
+    * linkId = "PatVorname"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5057"
     * code = $aktin-cs-feldnamen#PatVorname "Vorname"
     * text = "Vorname"
     * type = #string
@@ -720,7 +777,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5058"
+    * linkId = "PatGebDat"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5058"
     * code = $aktin-cs-feldnamen#PatGebDat "Geburtsdatum"
     * text = "Geburtsdatum"
     * type = #date
@@ -731,7 +789,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5059"
+    * linkId = "GebDatGeschaetzt"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5059"
     * code = $aktin-cs-feldnamen#GebDatGeschaetzt "Geburtsdatum geschätzt"
     * text = "Geburtsdatum geschätzt"
     * type = #choice
@@ -743,7 +802,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5060"
+    * linkId = "Strasse"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5060"
     * code = $aktin-cs-feldnamen#Strasse "Wohnadresse Straße"
     * text = "Wohnadresse Straße"
     * type = #string
@@ -755,7 +815,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5061"
+    * linkId = "Plz"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5061"
     * code = $aktin-cs-feldnamen#Plz "Wohnadresse Postleitzahl"
     * text = "Wohnadresse Postleitzahl"
     * type = #string
@@ -767,7 +828,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5062"
+    * linkId = "Ort"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5062"
     * code = $aktin-cs-feldnamen#Ort "Wohnadresse Ort"
     * text = "Wohnadresse Ort"
     * type = #string
@@ -779,7 +841,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5063"
+    * linkId = "Kasse"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5063"
     * code = $aktin-cs-feldnamen#Kasse "Krankenkasse"
     * text = "Krankenkasse"
     * type = #string
@@ -791,7 +854,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5064"
+    * linkId = "KasseNr"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5064"
     * code = $aktin-cs-feldnamen#KasseNr "Kassennummer"
     * text = "Kassennummer"
     * type = #string
@@ -802,7 +866,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5065"
+    * linkId = "VersNr"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5065"
     * code = $aktin-cs-feldnamen#VersNr "Versichertennummer"
     * text = "Versichertennummer"
     * type = #string
@@ -813,7 +878,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5066"
+    * linkId = "Notfallgeschehen"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5066"
     * code = $aktin-cs-feldnamen#Notfallgeschehen "Notfallgeschehen und Anamnese"
     * text = "Notfallgeschehen und Anamnese"
     * type = #string
@@ -825,7 +891,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5067"
+    * linkId = "BMIunter40"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5067"
     * code = $aktin-cs-feldnamen#BMIunter40 "BMI unter 40"
     * text = "BMI unter 40"
     * type = #choice
@@ -837,7 +904,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5068"
+    * linkId = "Versorgungssituation"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5068"
     * code = $aktin-cs-feldnamen#Versorgungssituation "Versorgungssituation vor dem Notfall"
     * text = "Versorgungssituation vor dem Notfall"
     * type = #choice
@@ -849,7 +917,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5069"
+    * linkId = "AntikoagulanzienVorEreignis"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5069"
     * code = $aktin-cs-feldnamen#AntikoagulanzienVorEreignis "Antikoagulation vor dem Notfall"
     * text = "Antikoagulation vor dem Notfall"
     * type = #choice
@@ -861,7 +930,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5070"
+    * linkId = "Ersthelfermassnahmen"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5070"
     * code = $aktin-cs-feldnamen#Ersthelfermassnahmen "Ersthelfermaßnahmen"
     * text = "Ersthelfermaßnahmen"
     * type = #choice
@@ -873,7 +943,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5071"
+    * linkId = "Dialysepflichtigkeit"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5071"
     * code = $aktin-cs-feldnamen#Dialysepflichtigkeit "Dialysepflicht"
     * text = "Dialysepflicht"
     * type = #choice
@@ -885,7 +956,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5072"
+    * linkId = "Infektiositaet"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5072"
     * code = $aktin-cs-feldnamen#Infektiositaet "Bekannte Infektiosität"
     * text = "Bekannte Infektiosität"
     * type = #choice
@@ -897,7 +969,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5073"
+    * linkId = "VitalProblem"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5073"
     * code = $aktin-cs-feldnamen#VitalProblem "Vitale Probleme (cABCDE)"
     * text = "Vitale Probleme (cABCDE)"
     * type = #choice
@@ -909,7 +982,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5074"
+  * linkId = "ErsteMesswerteUndBefunde"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5074"
   * code = $aktin-cs-feldnamen#ErsteMesswerteUndBefunde "Erste Messwerte und Befunde"
   * text = "Erste Messwerte und Befunde"
   * type = #group
@@ -920,7 +994,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5075"
+    * linkId = "Bewusstsein1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5075"
     * code = $aktin-cs-feldnamen#Bewusstsein1 "Bewusstseinslage"
     * text = "Bewusstseinslage"
     * type = #choice
@@ -933,7 +1008,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5076"
+    * linkId = "GlasgowComaScale1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5076"
     * code = $aktin-cs-feldnamen#GlasgowComaScale1 "GCS"
     * text = "GCS"
     * type = #integer
@@ -944,14 +1020,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5076-help"
+      * linkId = "GlasgowComaScale1-help"
       * text = "Sonderwerte: -1 = nicht untersucht; 99 = nicht beurteilbar"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5077"
+    * linkId = "NeurologischeAuffaelligkeiten1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5077"
     * code = $aktin-cs-feldnamen#NeurologischeAuffaelligkeiten1 "Neurologische Auffälligkeiten"
     * text = "Neurologische Auffälligkeiten"
     * type = #choice
@@ -967,7 +1044,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5078"
+    * linkId = "SystolischerBlutdruck1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5078"
     * code = $aktin-cs-feldnamen#SystolischerBlutdruck1 "Blutdruck systolisch"
     * text = "Blutdruck systolisch"
     * type = #quantity
@@ -978,14 +1056,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5078-help"
+      * linkId = "SystolischerBlutdruck1-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5079"
+    * linkId = "EKGBefund1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5079"
     * code = $aktin-cs-feldnamen#EKGBefund1 "EKG-Befund"
     * text = "EKG-Befund"
     * type = #choice
@@ -1001,7 +1080,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5080"
+    * linkId = "Herzfrequenz1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5080"
     * code = $aktin-cs-feldnamen#Herzfrequenz1 "Herzfrequenz"
     * text = "Herzfrequenz"
     * type = #quantity
@@ -1012,7 +1092,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5080-help"
+      * linkId = "Herzfrequenz1-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 999 = nicht beurteilbar"
       * type = #display
   * item[+]
@@ -1023,7 +1103,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5081"
+    * linkId = "Atemfrequenz1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5081"
     * code = $aktin-cs-feldnamen#Atemfrequenz1 "Atemfrequenz"
     * text = "Atemfrequenz"
     * type = #quantity
@@ -1034,7 +1115,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5081-help"
+      * linkId = "Atemfrequenz1-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 99 = nicht beurteilbar"
       * type = #display
   * item[+]
@@ -1045,7 +1126,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5082"
+    * linkId = "Sauerstoffsaettigung1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5082"
     * code = $aktin-cs-feldnamen#Sauerstoffsaettigung1 "Sauerstoffsättigung (SpO₂)"
     * text = "Sauerstoffsättigung (SpO₂)"
     * type = #quantity
@@ -1056,7 +1138,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5082-help"
+      * linkId = "Sauerstoffsaettigung1-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar"
       * type = #display
   * item[+]
@@ -1067,7 +1149,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5083"
+    * linkId = "Rekapillarisierungszeit"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5083"
     * code = $aktin-cs-feldnamen#Rekapillarisierungszeit "Rekapillarisierungszeit"
     * text = "Rekapillarisierungszeit"
     * type = #quantity
@@ -1078,7 +1161,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5083-help"
+      * linkId = "Rekapillarisierungszeit-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 11 = größer 10 Sekunden"
       * type = #display
   * item[+]
@@ -1086,7 +1169,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5084"
+    * linkId = "Schmerzempfinden1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5084"
     * code = $aktin-cs-feldnamen#Schmerzempfinden1 "Schmerz (NRS)"
     * text = "Schmerz (NRS)"
     * type = #integer
@@ -1097,14 +1181,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5084-help"
+      * linkId = "Schmerzempfinden1-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 99 = nicht beurteilbar"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5085"
+    * linkId = "Schmerzerleben"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5085"
     * code = $aktin-cs-feldnamen#Schmerzerleben "Schmerz tolerabel"
     * text = "Schmerz tolerabel"
     * type = #choice
@@ -1126,7 +1211,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5086"
+    * linkId = "Blutzuckerwert1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5086"
     * code = $aktin-cs-feldnamen#Blutzuckerwert1 "Blutzucker"
     * text = "Blutzucker"
     * type = #quantity
@@ -1137,14 +1223,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5086-help"
+      * linkId = "Blutzuckerwert1-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 997 = low; 998 = high; 999 = nicht messbar"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5087"
+    * linkId = "BlutzuckerEinheit"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5087"
     * code = $aktin-cs-feldnamen#BlutzuckerEinheit "Einheit Blutzucker"
     * text = "Einheit Blutzucker"
     * type = #choice
@@ -1163,7 +1250,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5088"
+    * linkId = "Temperatur"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5088"
     * code = $aktin-cs-feldnamen#Temperatur "Körpertemperatur"
     * text = "Körpertemperatur"
     * type = #quantity
@@ -1174,14 +1262,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5088-help"
+      * linkId = "Temperatur-help"
       * text = "Sonderwerte: -1.0 = nicht gemessen; 99.9 = nicht messbar"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5089"
+    * linkId = "Atmung1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5089"
     * code = $aktin-cs-feldnamen#Atmung1 "Atmung (klinisch)"
     * text = "Atmung (klinisch)"
     * type = #choice
@@ -1193,7 +1282,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5090"
+    * linkId = "Hautbefunde"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5090"
     * code = $aktin-cs-feldnamen#Hautbefunde "Hautbefund"
     * text = "Hautbefund"
     * type = #choice
@@ -1205,7 +1295,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5091"
+    * linkId = "Psyche1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5091"
     * code = $aktin-cs-feldnamen#Psyche1 "Psychischer Zustand"
     * text = "Psychischer Zustand"
     * type = #choice
@@ -1217,7 +1308,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5092"
+    * linkId = "Pupillenweite1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5092"
     * code = $aktin-cs-feldnamen#Pupillenweite1 "Pupillenweite"
     * text = "Pupillenweite"
     * type = #choice
@@ -1229,7 +1321,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5093"
+    * linkId = "Lichtreaktion1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5093"
     * code = $aktin-cs-feldnamen#Lichtreaktion1 "Lichtreaktion"
     * text = "Lichtreaktion"
     * type = #choice
@@ -1245,7 +1338,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5094"
+    * linkId = "EtCO2Wert1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5094"
     * code = $aktin-cs-feldnamen#EtCO2Wert1 "etCO₂ unter Beatmung"
     * text = "etCO₂ unter Beatmung"
     * type = #quantity
@@ -1256,14 +1350,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5094-help"
+      * linkId = "EtCO2Wert1-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5095"
+    * linkId = "ZeitErsteWerte"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5095"
     * code = $aktin-cs-feldnamen#ZeitErsteWerte "Zeitpunkt Erstbefund"
     * text = "Zeitpunkt Erstbefund"
     * type = #dateTime
@@ -1274,7 +1369,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5096"
+    * linkId = "GCSAugenOeffnen1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5096"
     * code = $aktin-cs-feldnamen#GCSAugenOeffnen1 "GCS Augenöffnen"
     * text = "GCS Augenöffnen"
     * type = #choice
@@ -1286,7 +1382,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5097"
+    * linkId = "GCSVerbaleReaktion1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5097"
     * code = $aktin-cs-feldnamen#GCSVerbaleReaktion1 "GCS verbale Reaktion"
     * text = "GCS verbale Reaktion"
     * type = #choice
@@ -1298,7 +1395,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5098"
+    * linkId = "GCSMotorischArmRechts1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5098"
     * code = $aktin-cs-feldnamen#GCSMotorischArmRechts1 "GCS Motorik Arm rechts"
     * text = "GCS Motorik Arm rechts"
     * type = #choice
@@ -1310,7 +1408,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5099"
+    * linkId = "GCSMotorischArmLinks1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5099"
     * code = $aktin-cs-feldnamen#GCSMotorischArmLinks1 "GCS Motorik Arm links"
     * text = "GCS Motorik Arm links"
     * type = #choice
@@ -1322,7 +1421,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5100"
+    * linkId = "GCSMotorischBeinRechts1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5100"
     * code = $aktin-cs-feldnamen#GCSMotorischBeinRechts1 "GCS Motorik Bein rechts"
     * text = "GCS Motorik Bein rechts"
     * type = #choice
@@ -1334,7 +1434,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5101"
+    * linkId = "GCSMotorischBeinLinks1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5101"
     * code = $aktin-cs-feldnamen#GCSMotorischBeinLinks1 "GCS Motorik Bein links"
     * text = "GCS Motorik Bein links"
     * type = #choice
@@ -1346,7 +1447,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5102"
+    * linkId = "NeurologischeAuffaelligkeitenSonstige1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5102"
     * code = $aktin-cs-feldnamen#NeurologischeAuffaelligkeitenSonstige1 "Sonstige neurologische Auffälligkeiten"
     * text = "Sonstige neurologische Auffälligkeiten"
     * type = #string
@@ -1358,7 +1460,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5103"
+    * linkId = "ExtremitaetenbewegungArmRechts1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5103"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungArmRechts1 "Kraft Arm rechts"
     * text = "Kraft Arm rechts"
     * type = #choice
@@ -1370,7 +1473,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5104"
+    * linkId = "ExtremitaetenbewegungArmLinks1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5104"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungArmLinks1 "Kraft Arm links"
     * text = "Kraft Arm links"
     * type = #choice
@@ -1382,7 +1486,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5105"
+    * linkId = "ExtremitaetenbewegungBeinRechts1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5105"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungBeinRechts1 "Kraft Bein rechts"
     * text = "Kraft Bein rechts"
     * type = #choice
@@ -1394,7 +1499,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5106"
+    * linkId = "ExtremitaetenbewegungBeinLinks1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5106"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungBeinLinks1 "Kraft Bein links"
     * text = "Kraft Bein links"
     * type = #choice
@@ -1406,7 +1512,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5107"
+    * linkId = "PupillenweiteRechts1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5107"
     * code = $aktin-cs-feldnamen#PupillenweiteRechts1 "Pupillenweite rechts"
     * text = "Pupillenweite rechts"
     * type = #choice
@@ -1418,7 +1525,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5108"
+    * linkId = "PupillenweiteLinks1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5108"
     * code = $aktin-cs-feldnamen#PupillenweiteLinks1 "Pupillenweite links"
     * text = "Pupillenweite links"
     * type = #choice
@@ -1430,7 +1538,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5109"
+    * linkId = "LichtreaktionRechts1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5109"
     * code = $aktin-cs-feldnamen#LichtreaktionRechts1 "Lichtreaktion rechts"
     * text = "Lichtreaktion rechts"
     * type = #choice
@@ -1442,7 +1551,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5110"
+    * linkId = "LichtreaktionLinks1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5110"
     * code = $aktin-cs-feldnamen#LichtreaktionLinks1 "Lichtreaktion links"
     * text = "Lichtreaktion links"
     * type = #choice
@@ -1458,7 +1568,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5111"
+    * linkId = "DiastolischerBlutdruck1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5111"
     * code = $aktin-cs-feldnamen#DiastolischerBlutdruck1 "Blutdruck diastolisch"
     * text = "Blutdruck diastolisch"
     * type = #quantity
@@ -1469,14 +1580,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5111-help"
+      * linkId = "DiastolischerBlutdruck1-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5112"
+    * linkId = "SauerstoffsaettigungRaumluft1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5112"
     * code = $aktin-cs-feldnamen#SauerstoffsaettigungRaumluft1 "SpO₂ bei Raumluft gemessen"
     * text = "SpO₂ bei Raumluft gemessen"
     * type = #choice
@@ -1488,7 +1600,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5113"
+    * linkId = "HerzfrequenzRhythmisch1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5113"
     * code = $aktin-cs-feldnamen#HerzfrequenzRhythmisch1 "Herzaktion rhythmisch"
     * text = "Herzaktion rhythmisch"
     * type = #choice
@@ -1501,7 +1614,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5114"
+    * linkId = "qSOFA"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5114"
     * code = $aktin-cs-feldnamen#qSOFA "qSOFA-Score"
     * text = "qSOFA-Score"
     * type = #integer
@@ -1512,7 +1626,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5114-help"
+      * linkId = "qSOFA-help"
       * text = "Sonderwerte: 99 = nicht errechenbar"
       * type = #display
   * item[+]
@@ -1520,7 +1634,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5115"
+    * linkId = "NEWS2Score"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5115"
     * code = $aktin-cs-feldnamen#NEWS2Score "NEWS2-Score"
     * text = "NEWS2-Score"
     * type = #integer
@@ -1531,14 +1646,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5115-help"
+      * linkId = "NEWS2Score-help"
       * text = "Sonderwerte: 99 = nicht errechenbar"
       * type = #display
 * item[+]
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5116"
+  * linkId = "ErstbefundeVerlegung"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5116"
   * code = $aktin-cs-feldnamen#ErstbefundeVerlegung "Erstbefunde Verlegung"
   * text = "Erstbefunde Verlegung"
   * type = #group
@@ -1549,7 +1665,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5117"
+    * linkId = "VBeatmung"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5117"
     * code = $aktin-cs-feldnamen#VBeatmung "Beatmung bei Verlegung"
     * text = "Beatmung bei Verlegung"
     * type = #choice
@@ -1561,7 +1678,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5118"
+    * linkId = "VBeatmungDetail"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5118"
     * code = $aktin-cs-feldnamen#VBeatmungDetail "Differenzierte Beatmung (FiO₂ > 0,4)"
     * text = "Differenzierte Beatmung (FiO₂ > 0,4)"
     * type = #choice
@@ -1573,7 +1691,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5119"
+    * linkId = "KatecholaminPflicht"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5119"
     * code = $aktin-cs-feldnamen#KatecholaminPflicht "Katecholaminpflichtig"
     * text = "Katecholaminpflichtig"
     * type = #choice
@@ -1585,7 +1704,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5120"
+    * linkId = "KatecholaminTherapie"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5120"
     * code = $aktin-cs-feldnamen#KatecholaminTherapie "Mehr als ein Katecholamin"
     * text = "Mehr als ein Katecholamin"
     * type = #choice
@@ -1597,7 +1717,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5121"
+    * linkId = "FortlaufendSedierung"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5121"
     * code = $aktin-cs-feldnamen#FortlaufendSedierung "Laufende Sedierung oder Narkose"
     * text = "Laufende Sedierung oder Narkose"
     * type = #choice
@@ -1609,7 +1730,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5122"
+    * linkId = "VigilanzMinderung"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5122"
     * code = $aktin-cs-feldnamen#VigilanzMinderung "Vigilanzminderung (GCS < 9)"
     * text = "Vigilanzminderung (GCS < 9)"
     * type = #choice
@@ -1621,7 +1743,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5123"
+    * linkId = "InvasivBlutdruck"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5123"
     * code = $aktin-cs-feldnamen#InvasivBlutdruck "Invasive Blutdruckmessung"
     * text = "Invasive Blutdruckmessung"
     * type = #choice
@@ -1633,7 +1756,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5124"
+    * linkId = "SpezDevices"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5124"
     * code = $aktin-cs-feldnamen#SpezDevices "Spezielle Devices"
     * text = "Spezielle Devices"
     * type = #choice
@@ -1651,7 +1775,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5125"
+    * linkId = "AnzahlPerfusor"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5125"
     * code = $aktin-cs-feldnamen#AnzahlPerfusor "Anzahl Perfusoren"
     * text = "Anzahl Perfusoren"
     * type = #integer
@@ -1662,7 +1787,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5126"
+  * linkId = "EinschaetzungVerlegungsarzt"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5126"
   * code = $aktin-cs-feldnamen#EinschaetzungVerlegungsarzt "Einschätzung ärztliche Verlegungsbegleitung"
   * text = "Einschätzung ärztliche Verlegungsbegleitung"
   * type = #group
@@ -1673,7 +1799,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5127"
+    * linkId = "IndikationArztbegleitung"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5127"
     * code = $aktin-cs-feldnamen#IndikationArztbegleitung "Indikation Arztbegleitung"
     * text = "Indikation Arztbegleitung"
     * type = #choice
@@ -1685,7 +1812,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5128"
+    * linkId = "ZDringlichkeit"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5128"
     * code = $aktin-cs-feldnamen#ZDringlichkeit "Zeitliche Dringlichkeit"
     * text = "Zeitliche Dringlichkeit"
     * type = #choice
@@ -1697,7 +1825,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5129"
+    * linkId = "IndikationIT"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5129"
     * code = $aktin-cs-feldnamen#IndikationIT "Indikation Intensivtransport"
     * text = "Indikation Intensivtransport"
     * type = #choice
@@ -1709,7 +1838,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5130"
+  * linkId = "Diagnosen"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5130"
   * code = $aktin-cs-feldnamen#Diagnosen "Diagnosen"
   * text = "Diagnosen"
   * type = #group
@@ -1720,7 +1850,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5131"
+    * linkId = "Diagnose"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5131"
     * code = $aktin-cs-feldnamen#Diagnose "Verdachtsdiagnosen"
     * text = "Verdachtsdiagnosen"
     * type = #choice
@@ -1732,7 +1863,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5132"
+    * linkId = "DiagnoseSonstige_ZNS"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5132"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_ZNS "Sonstige Diagnose ZNS"
     * text = "Sonstige Diagnose ZNS"
     * type = #string
@@ -1744,7 +1876,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5133"
+    * linkId = "DiagnoseSonstige_HerzKreislauf"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5133"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_HerzKreislauf "Sonstige Diagnose Herz-Kreislauf"
     * text = "Sonstige Diagnose Herz-Kreislauf"
     * type = #string
@@ -1756,7 +1889,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5134"
+    * linkId = "DiagnoseSonstige_Atmung"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5134"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Atmung "Sonstige Diagnose Atmung"
     * text = "Sonstige Diagnose Atmung"
     * type = #string
@@ -1768,7 +1902,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5135"
+    * linkId = "DiagnoseSonstige_Abdomen"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5135"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Abdomen "Sonstige Diagnose Abdomen"
     * text = "Sonstige Diagnose Abdomen"
     * type = #string
@@ -1780,7 +1915,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5136"
+    * linkId = "DiagnoseSonstige_Psychiatrie"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5136"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Psychiatrie "Sonstige Diagnose Psychiatrie"
     * text = "Sonstige Diagnose Psychiatrie"
     * type = #string
@@ -1792,7 +1928,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5137"
+    * linkId = "DiagnoseSonstige_Stoffwechsel"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5137"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Stoffwechsel "Sonstige Diagnose Stoffwechsel"
     * text = "Sonstige Diagnose Stoffwechsel"
     * type = #string
@@ -1804,7 +1941,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5138"
+    * linkId = "DiagnoseSonstige_Paediatrie"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5138"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Paediatrie "Sonstige Diagnose Pädiatrie"
     * text = "Sonstige Diagnose Pädiatrie"
     * type = #string
@@ -1816,7 +1954,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5139"
+    * linkId = "DiagnoseSonstige_Gynaekologie"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5139"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Gynaekologie "Sonstige Diagnose Gynäkologie"
     * text = "Sonstige Diagnose Gynäkologie"
     * type = #string
@@ -1828,7 +1967,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5140"
+    * linkId = "DiagnoseSonstige_Sonstige"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5140"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Sonstige "Sonstige Diagnose, übrige"
     * text = "Sonstige Diagnose, übrige"
     * type = #string
@@ -1840,7 +1980,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5141"
+    * linkId = "Heimbeatmung"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5141"
     * code = $aktin-cs-feldnamen#Heimbeatmung "Heimbeatmung"
     * text = "Heimbeatmung"
     * type = #choice
@@ -1852,7 +1993,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5142"
+    * linkId = "Heimsauerstoff"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5142"
     * code = $aktin-cs-feldnamen#Heimsauerstoff "Heimsauerstoff"
     * text = "Heimsauerstoff"
     * type = #choice
@@ -1864,7 +2006,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5143"
+    * linkId = "Erstdiagnosen"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5143"
     * code = $aktin-cs-feldnamen#Erstdiagnosen "Erstdiagnosen (Freitext)"
     * text = "Erstdiagnosen (Freitext)"
     * type = #string
@@ -1876,7 +2019,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5144"
+  * linkId = "VerletzungenDetails"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5144"
   * code = $aktin-cs-feldnamen#VerletzungenDetails "Verletzungen im Detail"
   * text = "Verletzungen im Detail"
   * type = #group
@@ -1887,7 +2031,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5145"
+    * linkId = "Verletzungsmuster"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5145"
     * code = $aktin-cs-feldnamen#Verletzungsmuster "Verletzungsmuster"
     * text = "Verletzungsmuster"
     * type = #choice
@@ -1899,7 +2044,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5146"
+    * linkId = "Unfallursache"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5146"
     * code = $aktin-cs-feldnamen#Unfallursache "Unfallursache"
     * text = "Unfallursache"
     * type = #choice
@@ -1911,7 +2057,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5147"
+    * linkId = "Unfallmechanismus"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5147"
     * code = $aktin-cs-feldnamen#Unfallmechanismus "Unfallmechanismus"
     * text = "Unfallmechanismus"
     * type = #choice
@@ -1923,7 +2070,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5148"
+    * linkId = "Unfallhergang"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5148"
     * code = $aktin-cs-feldnamen#Unfallhergang "Unfallhergang"
     * text = "Unfallhergang"
     * type = #choice
@@ -1935,7 +2083,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5149"
+    * linkId = "HelmPat"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5149"
     * code = $aktin-cs-feldnamen#HelmPat "Helm getragen"
     * text = "Helm getragen"
     * type = #choice
@@ -1947,7 +2096,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5150"
+    * linkId = "Penetrierend"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5150"
     * code = $aktin-cs-feldnamen#Penetrierend "Penetrierende Verletzung"
     * text = "Penetrierende Verletzung"
     * type = #choice
@@ -1959,7 +2109,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5151"
+    * linkId = "Instabil"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5151"
     * code = $aktin-cs-feldnamen#Instabil "Instabile Verletzung"
     * text = "Instabile Verletzung"
     * type = #choice
@@ -1971,7 +2122,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5152"
+    * linkId = "SensomotorDefizit"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5152"
     * code = $aktin-cs-feldnamen#SensomotorDefizit "Sensomotorisches Defizit"
     * text = "Sensomotorisches Defizit"
     * type = #choice
@@ -1983,7 +2135,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5153"
+    * linkId = "Amputation"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5153"
     * code = $aktin-cs-feldnamen#Amputation "Amputation"
     * text = "Amputation"
     * type = #choice
@@ -1995,7 +2148,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5154"
+    * linkId = "Unfallhergang2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5154"
     * code = $aktin-cs-feldnamen#Unfallhergang2 "Unfallart (Zusatz)"
     * text = "Unfallart (Zusatz)"
     * type = #choice
@@ -2007,7 +2161,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5155"
+    * linkId = "VerletzungenSonstige"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5155"
     * code = $aktin-cs-feldnamen#VerletzungenSonstige "Sonstige Verletzung"
     * text = "Sonstige Verletzung"
     * type = #string
@@ -2019,7 +2174,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5156"
+    * linkId = "GewaltSonstige"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5156"
     * code = $aktin-cs-feldnamen#GewaltSonstige "Sonstige Gewalteinwirkung"
     * text = "Sonstige Gewalteinwirkung"
     * type = #string
@@ -2031,7 +2187,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5157"
+  * linkId = "Scores"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5157"
   * code = $aktin-cs-feldnamen#Scores "Scores"
   * text = "Scores"
   * type = #group
@@ -2042,7 +2199,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5158"
+    * linkId = "NACAScore"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5158"
     * code = $aktin-cs-feldnamen#NACAScore "NACA-Score"
     * text = "NACA-Score"
     * type = #choice
@@ -2054,7 +2212,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5159"
+    * linkId = "MNACAScore"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5159"
     * code = $aktin-cs-feldnamen#MNACAScore "M-NACA-Score (berechnet)"
     * text = "M-NACA-Score (berechnet)"
     * type = #choice
@@ -2066,7 +2225,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5160"
+  * linkId = "RDMassnahmen"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5160"
   * code = $aktin-cs-feldnamen#RDMassnahmen "Rettungsdienstliche Maßnahmen"
   * text = "Rettungsdienstliche Maßnahmen"
   * type = #group
@@ -2077,7 +2237,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5161"
+    * linkId = "Airway"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5161"
     * code = $aktin-cs-feldnamen#Airway "Atemwegsmaßnahmen"
     * text = "Atemwegsmaßnahmen"
     * type = #choice
@@ -2089,7 +2250,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5162"
+    * linkId = "Atemunterst"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5162"
     * code = $aktin-cs-feldnamen#Atemunterst "Atemunterstützung und Beatmung"
     * text = "Atemunterstützung und Beatmung"
     * type = #choice
@@ -2101,7 +2263,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5163"
+    * linkId = "CirculationZugang"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5163"
     * code = $aktin-cs-feldnamen#CirculationZugang "Gefäßzugang"
     * text = "Gefäßzugang"
     * type = #choice
@@ -2113,7 +2276,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5164"
+    * linkId = "SpezMassn"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5164"
     * code = $aktin-cs-feldnamen#SpezMassn "Spezielle Maßnahmen"
     * text = "Spezielle Maßnahmen"
     * type = #choice
@@ -2125,7 +2289,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5165"
+    * linkId = "EKG12Kanal"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5165"
     * code = $aktin-cs-feldnamen#EKG12Kanal "12-Kanal-EKG"
     * text = "12-Kanal-EKG"
     * type = #choice
@@ -2137,7 +2302,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5166"
+    * linkId = "Medizintechnik"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5166"
     * code = $aktin-cs-feldnamen#Medizintechnik "Medizintechnik"
     * text = "Medizintechnik"
     * type = #choice
@@ -2149,7 +2315,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5167"
+    * linkId = "LagTrans"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5167"
     * code = $aktin-cs-feldnamen#LagTrans "Lagerung und Rettungstechnik"
     * text = "Lagerung und Rettungstechnik"
     * type = #choice
@@ -2161,7 +2328,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5168"
+    * linkId = "DurchfHeilkundlMassn"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5168"
     * code = $aktin-cs-feldnamen#DurchfHeilkundlMassn "Eigenverantwortliche heilkundliche Maßnahmen"
     * text = "Eigenverantwortliche heilkundliche Maßnahmen"
     * type = #choice
@@ -2173,7 +2341,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5169"
+    * linkId = "Behandlungspfad"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5169"
     * code = $aktin-cs-feldnamen#Behandlungspfad "Behandlungspfad"
     * text = "Behandlungspfad"
     * type = #string
@@ -2184,7 +2353,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5170"
+    * linkId = "Airway2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5170"
     * code = $aktin-cs-feldnamen#Airway2 "Atemwegsmaßnahmen (Detail)"
     * text = "Atemwegsmaßnahmen (Detail)"
     * type = #choice
@@ -2202,7 +2372,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5171"
+    * linkId = "EndotrachealGroesse"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5171"
     * code = $aktin-cs-feldnamen#EndotrachealGroesse "Tubusgröße"
     * text = "Tubusgröße"
     * type = #quantity
@@ -2219,7 +2390,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5172"
+    * linkId = "SauerstoffgabeLiterMin"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5172"
     * code = $aktin-cs-feldnamen#SauerstoffgabeLiterMin "Sauerstoff (l/min)"
     * text = "Sauerstoff (l/min)"
     * type = #quantity
@@ -2236,7 +2408,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5173"
+    * linkId = "IntubationVersuchAnzahl"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5173"
     * code = $aktin-cs-feldnamen#IntubationVersuchAnzahl "Anzahl Intubationsversuche"
     * text = "Anzahl Intubationsversuche"
     * type = #integer
@@ -2247,7 +2420,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5174"
+    * linkId = "CirculationZugang2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5174"
     * code = $aktin-cs-feldnamen#CirculationZugang2 "Vorhandene Zugänge"
     * text = "Vorhandene Zugänge"
     * type = #choice
@@ -2259,7 +2433,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5283"
+    * linkId = "GefaesszugangEintrag"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5283"
     * code = $aktin-cs-feldnamen#GefaesszugangEintrag "Einzelner Gefäßzugang"
     * text = "Einzelner Gefäßzugang"
     * type = #group
@@ -2270,7 +2445,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5175"
+      * linkId = "ZugangArt"
+      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5175"
       * code = $aktin-cs-feldnamen#ZugangArt "Art Gefäßzugang"
       * text = "Art Gefäßzugang"
       * type = #choice
@@ -2282,7 +2458,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5176"
+      * linkId = "ZugangArtSonstige"
+      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5176"
       * code = $aktin-cs-feldnamen#ZugangArtSonstige "Art Gefäßzugang, sonstige"
       * text = "Art Gefäßzugang, sonstige"
       * type = #string
@@ -2294,7 +2471,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5177"
+      * linkId = "ZugangOrt"
+      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5177"
       * code = $aktin-cs-feldnamen#ZugangOrt "Ort Gefäßzugang"
       * text = "Ort Gefäßzugang"
       * type = #choice
@@ -2306,7 +2484,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5178"
+      * linkId = "ZugangOrtSonstige"
+      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5178"
       * code = $aktin-cs-feldnamen#ZugangOrtSonstige "Ort Gefäßzugang, sonstiger"
       * text = "Ort Gefäßzugang, sonstiger"
       * type = #string
@@ -2318,7 +2497,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5179"
+      * linkId = "ZugangSeite"
+      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5179"
       * code = $aktin-cs-feldnamen#ZugangSeite "Seite Gefäßzugang"
       * text = "Seite Gefäßzugang"
       * type = #choice
@@ -2330,7 +2510,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5180"
+      * linkId = "ZugangGroesse"
+      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5180"
       * code = $aktin-cs-feldnamen#ZugangGroesse "Größe Gefäßzugang"
       * text = "Größe Gefäßzugang"
       * type = #choice
@@ -2342,7 +2523,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5181"
+      * linkId = "ZugangGroesseSonstige"
+      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5181"
       * code = $aktin-cs-feldnamen#ZugangGroesseSonstige "Größe Gefäßzugang, sonstige"
       * text = "Größe Gefäßzugang, sonstige"
       * type = #string
@@ -2360,7 +2542,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[+]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5182"
+      * linkId = "ZugangAnzahl"
+      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5182"
       * code = $aktin-cs-feldnamen#ZugangAnzahl "Anzahl Gefäßzugänge"
       * text = "Anzahl Gefäßzugänge"
       * type = #integer
@@ -2371,7 +2554,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5183"
+    * linkId = "ZugangErschwert"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5183"
     * code = $aktin-cs-feldnamen#ZugangErschwert "Zugang erschwert"
     * text = "Zugang erschwert"
     * type = #choice
@@ -2383,7 +2567,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5184"
+    * linkId = "Beatmung"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5184"
     * code = $aktin-cs-feldnamen#Beatmung "Beatmungsform"
     * text = "Beatmungsform"
     * type = #choice
@@ -2395,7 +2580,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5185"
+    * linkId = "BeatmungFiO2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5185"
     * code = $aktin-cs-feldnamen#BeatmungFiO2 "FiO₂ maximal"
     * text = "FiO₂ maximal"
     * type = #decimal
@@ -2409,7 +2595,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5186"
+    * linkId = "BeatmungAF"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5186"
     * code = $aktin-cs-feldnamen#BeatmungAF "Beatmungsfrequenz maximal"
     * text = "Beatmungsfrequenz maximal"
     * type = #quantity
@@ -2423,7 +2610,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5187"
+    * linkId = "BeatmungAMV"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5187"
     * code = $aktin-cs-feldnamen#BeatmungAMV "Atemminutenvolumen maximal"
     * text = "Atemminutenvolumen maximal"
     * type = #quantity
@@ -2437,7 +2625,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5188"
+    * linkId = "BeatmungPEEP"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5188"
     * code = $aktin-cs-feldnamen#BeatmungPEEP "PEEP maximal"
     * text = "PEEP maximal"
     * type = #quantity
@@ -2451,7 +2640,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5189"
+    * linkId = "BeatmungPmax"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5189"
     * code = $aktin-cs-feldnamen#BeatmungPmax "Spitzendruck maximal"
     * text = "Spitzendruck maximal"
     * type = #quantity
@@ -2462,7 +2652,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5190"
+    * linkId = "DefiArtGeraet"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5190"
     * code = $aktin-cs-feldnamen#DefiArtGeraet "Art des Defibrillators"
     * text = "Art des Defibrillators"
     * type = #choice
@@ -2474,7 +2665,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5191"
+    * linkId = "DefiSchockZ1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5191"
     * code = $aktin-cs-feldnamen#DefiSchockZ1 "Zeitpunkt erster Schock"
     * text = "Zeitpunkt erster Schock"
     * type = #dateTime
@@ -2491,7 +2683,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5192"
+    * linkId = "DefiSchockAnzahl"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5192"
     * code = $aktin-cs-feldnamen#DefiSchockAnzahl "Anzahl Schocks"
     * text = "Anzahl Schocks"
     * type = #integer
@@ -2511,7 +2704,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5193"
+    * linkId = "DefiSchockEnergie"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5193"
     * code = $aktin-cs-feldnamen#DefiSchockEnergie "Energie maximal"
     * text = "Energie maximal"
     * type = #quantity
@@ -2522,7 +2716,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5194"
+    * linkId = "MassnahmenWeitere"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5194"
     * code = $aktin-cs-feldnamen#MassnahmenWeitere "Weitere Maßnahmen"
     * text = "Weitere Maßnahmen"
     * type = #choice
@@ -2534,7 +2729,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5195"
+    * linkId = "MassnahmenLagerungSonstige"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5195"
     * code = $aktin-cs-feldnamen#MassnahmenLagerungSonstige "Lagerung, sonstige"
     * text = "Lagerung, sonstige"
     * type = #string
@@ -2552,7 +2748,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5196"
+    * linkId = "MassnahmenSpritzenpumpenAnzahl"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5196"
     * code = $aktin-cs-feldnamen#MassnahmenSpritzenpumpenAnzahl "Anzahl Spritzenpumpen"
     * text = "Anzahl Spritzenpumpen"
     * type = #integer
@@ -2563,7 +2760,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5197"
+    * linkId = "MassnahmenSonstige"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5197"
     * code = $aktin-cs-feldnamen#MassnahmenSonstige "Sonstige Maßnahmen"
     * text = "Sonstige Maßnahmen"
     * type = #string
@@ -2575,7 +2773,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5198"
+    * linkId = "DurchfHeilkundlMassnText"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5198"
     * code = $aktin-cs-feldnamen#DurchfHeilkundlMassnText "Heilkundliche Maßnahmen (Freitext)"
     * text = "Heilkundliche Maßnahmen (Freitext)"
     * type = #string
@@ -2587,7 +2786,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5199"
+  * linkId = "MedikamentoeseTherapie"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5199"
   * code = $aktin-cs-feldnamen#MedikamentoeseTherapie "Medikamentöse Therapie"
   * text = "Medikamentöse Therapie"
   * type = #group
@@ -2598,7 +2798,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5281"
+    * linkId = "MedikamentengabeEintrag"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5281"
     * code = $aktin-cs-feldnamen#MedikamentengabeEintrag "Einzelne Medikamentengabe"
     * text = "Einzelne Medikamentengabe"
     * type = #group
@@ -2609,7 +2810,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5200"
+      * linkId = "Medikamentengabe"
+      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5200"
       * code = $aktin-cs-feldnamen#Medikamentengabe "Medikamente"
       * text = "Medikamente"
       * type = #choice
@@ -2621,7 +2823,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5202"
+      * linkId = "MedikamentengabeDosis"
+      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5202"
       * code = $aktin-cs-feldnamen#MedikamentengabeDosis "Dosis"
       * text = "Dosis"
       * type = #string
@@ -2633,7 +2836,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5282"
+    * linkId = "InfusionsgabeEintrag"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5282"
     * code = $aktin-cs-feldnamen#InfusionsgabeEintrag "Einzelne Infusionsgabe"
     * text = "Einzelne Infusionsgabe"
     * type = #group
@@ -2644,7 +2848,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5201"
+      * linkId = "Infusionsgabe"
+      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5201"
       * code = $aktin-cs-feldnamen#Infusionsgabe "Infusionen"
       * text = "Infusionen"
       * type = #choice
@@ -2656,7 +2861,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5203"
+      * linkId = "InfusionsgabeMenge"
+      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5203"
       * code = $aktin-cs-feldnamen#InfusionsgabeMenge "Infusionsmenge"
       * text = "Infusionsmenge"
       * type = #string
@@ -2668,7 +2874,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5204"
+    * linkId = "Lysetherapie"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5204"
     * code = $aktin-cs-feldnamen#Lysetherapie "Lysetherapie"
     * text = "Lysetherapie"
     * type = #choice
@@ -2680,7 +2887,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5205"
+    * linkId = "LysetherapieBeginn"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5205"
     * code = $aktin-cs-feldnamen#LysetherapieBeginn "Beginn Lysetherapie"
     * text = "Beginn Lysetherapie"
     * type = #dateTime
@@ -2691,7 +2899,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5206"
+  * linkId = "AbschlussBefundeBT"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5206"
   * code = $aktin-cs-feldnamen#AbschlussBefundeBT "Abschlussbefunde bei Transport"
   * text = "Abschlussbefunde bei Transport"
   * type = #group
@@ -2702,7 +2911,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5207"
+    * linkId = "Bewusstsein2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5207"
     * code = $aktin-cs-feldnamen#Bewusstsein2 "Bewusstseinslage"
     * text = "Bewusstseinslage"
     * type = #choice
@@ -2715,7 +2925,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5208"
+    * linkId = "GlasgowComaScale2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5208"
     * code = $aktin-cs-feldnamen#GlasgowComaScale2 "GCS"
     * text = "GCS"
     * type = #integer
@@ -2726,14 +2937,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5208-help"
+      * linkId = "GlasgowComaScale2-help"
       * text = "Sonderwerte: -1 = nicht untersucht; 99 = nicht beurteilbar"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5209"
+    * linkId = "NeurologischeAuffaelligkeiten2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5209"
     * code = $aktin-cs-feldnamen#NeurologischeAuffaelligkeiten2 "Neurologische Auffälligkeiten"
     * text = "Neurologische Auffälligkeiten"
     * type = #choice
@@ -2749,7 +2961,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5210"
+    * linkId = "SystolischerBlutdruck2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5210"
     * code = $aktin-cs-feldnamen#SystolischerBlutdruck2 "Blutdruck systolisch"
     * text = "Blutdruck systolisch"
     * type = #quantity
@@ -2760,14 +2973,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5210-help"
+      * linkId = "SystolischerBlutdruck2-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5211"
+    * linkId = "EKGBefund2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5211"
     * code = $aktin-cs-feldnamen#EKGBefund2 "EKG-Befund"
     * text = "EKG-Befund"
     * type = #choice
@@ -2783,7 +2997,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5212"
+    * linkId = "Herzfrequenz2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5212"
     * code = $aktin-cs-feldnamen#Herzfrequenz2 "Herzfrequenz"
     * text = "Herzfrequenz"
     * type = #quantity
@@ -2794,7 +3009,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5212-help"
+      * linkId = "Herzfrequenz2-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 999 = nicht beurteilbar"
       * type = #display
   * item[+]
@@ -2805,7 +3020,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5213"
+    * linkId = "Atemfrequenz2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5213"
     * code = $aktin-cs-feldnamen#Atemfrequenz2 "Atemfrequenz"
     * text = "Atemfrequenz"
     * type = #quantity
@@ -2816,7 +3032,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5213-help"
+      * linkId = "Atemfrequenz2-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 99 = nicht beurteilbar"
       * type = #display
   * item[+]
@@ -2827,7 +3043,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5214"
+    * linkId = "Sauerstoffsaettigung2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5214"
     * code = $aktin-cs-feldnamen#Sauerstoffsaettigung2 "Sauerstoffsättigung (SpO₂)"
     * text = "Sauerstoffsättigung (SpO₂)"
     * type = #quantity
@@ -2838,7 +3055,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5214-help"
+      * linkId = "Sauerstoffsaettigung2-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar"
       * type = #display
   * item[+]
@@ -2846,7 +3063,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5215"
+    * linkId = "Schmerzempfinden2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5215"
     * code = $aktin-cs-feldnamen#Schmerzempfinden2 "Schmerz (NRS)"
     * text = "Schmerz (NRS)"
     * type = #integer
@@ -2857,14 +3075,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5215-help"
+      * linkId = "Schmerzempfinden2-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 99 = nicht beurteilbar"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5216"
+    * linkId = "Atmung2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5216"
     * code = $aktin-cs-feldnamen#Atmung2 "Atmung (klinisch)"
     * text = "Atmung (klinisch)"
     * type = #choice
@@ -2876,7 +3095,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5217"
+    * linkId = "Psyche2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5217"
     * code = $aktin-cs-feldnamen#Psyche2 "Psychischer Zustand"
     * text = "Psychischer Zustand"
     * type = #choice
@@ -2888,7 +3108,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5218"
+    * linkId = "Pupillenweite2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5218"
     * code = $aktin-cs-feldnamen#Pupillenweite2 "Pupillenweite"
     * text = "Pupillenweite"
     * type = #choice
@@ -2900,7 +3121,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5219"
+    * linkId = "Lichtreaktion2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5219"
     * code = $aktin-cs-feldnamen#Lichtreaktion2 "Lichtreaktion"
     * text = "Lichtreaktion"
     * type = #choice
@@ -2912,7 +3134,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5220"
+    * linkId = "SoSiTransport"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5220"
     * code = $aktin-cs-feldnamen#SoSiTransport "Sondersignal bei Transport"
     * text = "Sondersignal bei Transport"
     * type = #choice
@@ -2924,7 +3147,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5221"
+    * linkId = "OrtPatUeberg"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5221"
     * code = $aktin-cs-feldnamen#OrtPatUeberg "Übergabeort"
     * text = "Übergabeort"
     * type = #choice
@@ -2936,7 +3160,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5222"
+    * linkId = "ZeitWerte2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5222"
     * code = $aktin-cs-feldnamen#ZeitWerte2 "Zeitpunkt Abschlussbefund"
     * text = "Zeitpunkt Abschlussbefund"
     * type = #dateTime
@@ -2947,7 +3172,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5223"
+    * linkId = "NeurologieVerlauf"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5223"
     * code = $aktin-cs-feldnamen#NeurologieVerlauf "Neurologischer Verlauf"
     * text = "Neurologischer Verlauf"
     * type = #choice
@@ -2965,7 +3191,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5224"
+    * linkId = "GCSWert2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5224"
     * code = $aktin-cs-feldnamen#GCSWert2 "GCS-Summe"
     * text = "GCS-Summe"
     * type = #integer
@@ -2976,7 +3203,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5225"
+    * linkId = "NeurologischeAuffaelligkeitenSonstige2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5225"
     * code = $aktin-cs-feldnamen#NeurologischeAuffaelligkeitenSonstige2 "Sonstige neurologische Auffälligkeiten"
     * text = "Sonstige neurologische Auffälligkeiten"
     * type = #string
@@ -2988,7 +3216,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5226"
+    * linkId = "ExtremitaetenbewegungArmRechts2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5226"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungArmRechts2 "Kraft Arm rechts"
     * text = "Kraft Arm rechts"
     * type = #choice
@@ -3000,7 +3229,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5227"
+    * linkId = "ExtremitaetenbewegungArmLinks2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5227"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungArmLinks2 "Kraft Arm links"
     * text = "Kraft Arm links"
     * type = #choice
@@ -3012,7 +3242,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5228"
+    * linkId = "ExtremitaetenbewegungBeinRechts2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5228"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungBeinRechts2 "Kraft Bein rechts"
     * text = "Kraft Bein rechts"
     * type = #choice
@@ -3024,7 +3255,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5229"
+    * linkId = "ExtremitaetenbewegungBeinLinks2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5229"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungBeinLinks2 "Kraft Bein links"
     * text = "Kraft Bein links"
     * type = #choice
@@ -3036,7 +3268,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5230"
+    * linkId = "PupillenweiteRechts2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5230"
     * code = $aktin-cs-feldnamen#PupillenweiteRechts2 "Pupillenweite rechts"
     * text = "Pupillenweite rechts"
     * type = #choice
@@ -3048,7 +3281,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5231"
+    * linkId = "PupillenweiteLinks2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5231"
     * code = $aktin-cs-feldnamen#PupillenweiteLinks2 "Pupillenweite links"
     * text = "Pupillenweite links"
     * type = #choice
@@ -3060,7 +3294,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5232"
+    * linkId = "LichtreaktionRechts2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5232"
     * code = $aktin-cs-feldnamen#LichtreaktionRechts2 "Lichtreaktion rechts"
     * text = "Lichtreaktion rechts"
     * type = #choice
@@ -3072,7 +3307,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5233"
+    * linkId = "LichtreaktionLinks2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5233"
     * code = $aktin-cs-feldnamen#LichtreaktionLinks2 "Lichtreaktion links"
     * text = "Lichtreaktion links"
     * type = #choice
@@ -3088,7 +3324,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5234"
+    * linkId = "DiastolischerBlutdruck2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5234"
     * code = $aktin-cs-feldnamen#DiastolischerBlutdruck2 "Blutdruck diastolisch"
     * text = "Blutdruck diastolisch"
     * type = #quantity
@@ -3099,14 +3336,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5234-help"
+      * linkId = "DiastolischerBlutdruck2-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5235"
+    * linkId = "SauerstoffsaettigungRaumluft2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5235"
     * code = $aktin-cs-feldnamen#SauerstoffsaettigungRaumluft2 "SpO₂ bei Raumluft gemessen"
     * text = "SpO₂ bei Raumluft gemessen"
     * type = #choice
@@ -3118,7 +3356,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5236"
+    * linkId = "HerzfrequenzRhythmisch2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5236"
     * code = $aktin-cs-feldnamen#HerzfrequenzRhythmisch2 "Herzaktion rhythmisch"
     * text = "Herzaktion rhythmisch"
     * type = #choice
@@ -3130,7 +3369,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5237"
+    * linkId = "OrtPatUebergSonstige"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5237"
     * code = $aktin-cs-feldnamen#OrtPatUebergSonstige "Übergabeort, sonstiger"
     * text = "Übergabeort, sonstiger"
     * type = #string
@@ -3142,7 +3382,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5238"
+    * linkId = "UebergVerzoegert"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5238"
     * code = $aktin-cs-feldnamen#UebergVerzoegert "Übergabe verzögert"
     * text = "Übergabe verzögert"
     * type = #choice
@@ -3154,7 +3395,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5239"
+    * linkId = "UebergName"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5239"
     * code = $aktin-cs-feldnamen#UebergName "Übernehmende Person"
     * text = "Übernehmende Person"
     * type = #string
@@ -3166,7 +3408,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5240"
+    * linkId = "Bemerkungen"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5240"
     * code = $aktin-cs-feldnamen#Bemerkungen "Bemerkungen"
     * text = "Bemerkungen"
     * type = #text
@@ -3177,7 +3420,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5241"
+  * linkId = "AbschlussBefundeBTAV"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5241"
   * code = $aktin-cs-feldnamen#AbschlussBefundeBTAV "Abschlussbefunde bei Transport und ambulanter Versorgung"
   * text = "Abschlussbefunde bei Transport und ambulanter Versorgung"
   * type = #group
@@ -3198,7 +3442,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5242"
+    * linkId = "Blutzuckerwert2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5242"
     * code = $aktin-cs-feldnamen#Blutzuckerwert2 "Blutzucker (letzter Wert)"
     * text = "Blutzucker (letzter Wert)"
     * type = #quantity
@@ -3209,7 +3454,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5242-help"
+      * linkId = "Blutzuckerwert2-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 997 = low; 998 = high; 999 = nicht messbar"
       * type = #display
   * item[+]
@@ -3220,7 +3465,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[+]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5243"
+    * linkId = "EtCO2Wert2"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5243"
     * code = $aktin-cs-feldnamen#EtCO2Wert2 "etCO₂ (letzter Wert)"
     * text = "etCO₂ (letzter Wert)"
     * type = #quantity
@@ -3231,14 +3477,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5243-help"
+      * linkId = "EtCO2Wert2-help"
       * text = "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar"
       * type = #display
 * item[+]
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5244"
+  * linkId = "Zielklinik"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5244"
   * code = $aktin-cs-feldnamen#Zielklinik "Zielklinik"
   * text = "Zielklinik"
   * type = #group
@@ -3250,7 +3497,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5245"
+    * linkId = "NummerZK"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5245"
     * code = $aktin-cs-feldnamen#NummerZK "Kennung Zielklinik"
     * text = "Kennung Zielklinik"
     * type = #string
@@ -3261,14 +3509,15 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * extension[0]
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
         * valueCodeableConcept = http://hl7.org/fhir/questionnaire-item-control#help "Help-Button"
-      * linkId = "2.16.840.1.113883.2.6.60.9.2.5245-help"
+      * linkId = "NummerZK-help"
       * text = "Sonderwerte: 000009998 = sonstige Zielklinik; 000009999 = anderes Transportziel (z.B. Arztpraxis)"
       * type = #display
   * item[+]
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5246"
+    * linkId = "AnmeldungPatient"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5246"
     * code = $aktin-cs-feldnamen#AnmeldungPatient "Voranmeldung erfolgt"
     * text = "Voranmeldung erfolgt"
     * type = #choice
@@ -3280,7 +3529,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5247"
+    * linkId = "AnmeldungWo"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5247"
     * code = $aktin-cs-feldnamen#AnmeldungWo "Voranmeldung bei Ressource"
     * text = "Voranmeldung bei Ressource"
     * type = #choice
@@ -3292,7 +3542,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5248"
+    * linkId = "AnmeldungWoSonstige"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5248"
     * code = $aktin-cs-feldnamen#AnmeldungWoSonstige "Voranmeldung, sonstige Ressource"
     * text = "Voranmeldung, sonstige Ressource"
     * type = #string
@@ -3304,7 +3555,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5249"
+    * linkId = "Transportziel"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5249"
     * code = $aktin-cs-feldnamen#Transportziel "Transportziel (Freitext)"
     * text = "Transportziel (Freitext)"
     * type = #string
@@ -3316,7 +3568,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5250"
+  * linkId = "EinsatzBesonderheiten"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5250"
   * code = $aktin-cs-feldnamen#EinsatzBesonderheiten "Einsatzbesonderheiten"
   * text = "Einsatzbesonderheiten"
   * type = #group
@@ -3327,7 +3580,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5251"
+    * linkId = "Einsatzbesonderheiten"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5251"
     * code = $aktin-cs-feldnamen#Einsatzbesonderheiten "Einsatzbesonderheiten"
     * text = "Einsatzbesonderheiten"
     * type = #choice
@@ -3339,7 +3593,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5252"
+    * linkId = "PreEmergencyStatus"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5252"
     * code = $aktin-cs-feldnamen#PreEmergencyStatus "Zustand vor dem Notfall"
     * text = "Zustand vor dem Notfall"
     * type = #choice
@@ -3351,7 +3606,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5253"
+  * linkId = "Reanimation"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5253"
   * code = $aktin-cs-feldnamen#Reanimation "Reanimation"
   * text = "Reanimation"
   * type = #group
@@ -3362,7 +3618,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5254"
+    * linkId = "Reanimationssituation"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5254"
     * code = $aktin-cs-feldnamen#Reanimationssituation "Reanimationssituation"
     * text = "Reanimationssituation"
     * type = #choice
@@ -3374,7 +3631,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
   * extension[0]
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
-  * linkId = "2.16.840.1.113883.2.6.60.9.2.5255"
+  * linkId = "ReanimationDetails"
+  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5255"
   * code = $aktin-cs-feldnamen#ReanimationDetails "Reanimation im Detail"
   * text = "Reanimation im Detail"
   * type = #group
@@ -3385,7 +3643,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5256"
+    * linkId = "Reanimationstechnik"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5256"
     * code = $aktin-cs-feldnamen#Reanimationstechnik "Reanimationstechnik"
     * text = "Reanimationstechnik"
     * type = #choice
@@ -3397,7 +3656,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5257"
+    * linkId = "URKRSTST"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5257"
     * code = $aktin-cs-feldnamen#URKRSTST "Vermutete Ursache Kreislaufstillstand"
     * text = "Vermutete Ursache Kreislaufstillstand"
     * type = #choice
@@ -3409,7 +3669,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5258"
+    * linkId = "SPORT"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5258"
     * code = $aktin-cs-feldnamen#SPORT "Zusammenhang mit Sport"
     * text = "Zusammenhang mit Sport"
     * type = #choice
@@ -3421,7 +3682,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5259"
+    * linkId = "ZEOFR"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5259"
     * code = $aktin-cs-feldnamen#ZEOFR "Eintreffen First Responder"
     * text = "Eintreffen First Responder"
     * type = #dateTime
@@ -3432,7 +3694,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5260"
+    * linkId = "ZCKB"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5260"
     * code = $aktin-cs-feldnamen#ZCKB "Kollaps beobachtet durch"
     * text = "Kollaps beobachtet durch"
     * type = #choice
@@ -3444,7 +3707,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5261"
+    * linkId = "ZCHDM"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5261"
     * code = $aktin-cs-feldnamen#ZCHDM "Herzdruckmassage begonnen durch"
     * text = "Herzdruckmassage begonnen durch"
     * type = #choice
@@ -3456,7 +3720,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5262"
+    * linkId = "ZCDEFI"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5262"
     * code = $aktin-cs-feldnamen#ZCDEFI "Erste Defibrillation durch"
     * text = "Erste Defibrillation durch"
     * type = #choice
@@ -3468,7 +3733,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5263"
+    * linkId = "ZHDM"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5263"
     * code = $aktin-cs-feldnamen#ZHDM "Beginn Herzdruckmassage"
     * text = "Beginn Herzdruckmassage"
     * type = #dateTime
@@ -3479,7 +3745,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5264"
+    * linkId = "ZDEFI1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5264"
     * code = $aktin-cs-feldnamen#ZDEFI1 "Zeitpunkt erste Defibrillation"
     * text = "Zeitpunkt erste Defibrillation"
     * type = #dateTime
@@ -3490,7 +3757,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5265"
+    * linkId = "ZROSC1"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5265"
     * code = $aktin-cs-feldnamen#ZROSC1 "Zeitpunkt erster ROSC"
     * text = "Zeitpunkt erster ROSC"
     * type = #dateTime
@@ -3501,7 +3769,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5266"
+    * linkId = "ROSC"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5266"
     * code = $aktin-cs-feldnamen#ROSC "ROSC erreicht"
     * text = "ROSC erreicht"
     * type = #choice
@@ -3513,7 +3782,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5267"
+    * linkId = "KHAUF"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5267"
     * code = $aktin-cs-feldnamen#KHAUF "Zustand bei Klinikaufnahme"
     * text = "Zustand bei Klinikaufnahme"
     * type = #choice
@@ -3525,7 +3795,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5268"
+    * linkId = "ZTOD"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5268"
     * code = $aktin-cs-feldnamen#ZTOD "Ende der Reanimationsmaßnahmen"
     * text = "Ende der Reanimationsmaßnahmen"
     * type = #dateTime
@@ -3536,7 +3807,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5269"
+    * linkId = "ReanimationJa"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5269"
     * code = $aktin-cs-feldnamen#ReanimationJa "Reanimationsverlauf"
     * text = "Reanimationsverlauf"
     * type = #choice
@@ -3548,7 +3820,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5270"
+    * linkId = "ReanimationFeedback"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5270"
     * code = $aktin-cs-feldnamen#ReanimationFeedback "Feedbacksystem eingesetzt"
     * text = "Feedbacksystem eingesetzt"
     * type = #choice
@@ -3560,7 +3833,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5271"
+    * linkId = "ReanimationTelefon"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5271"
     * code = $aktin-cs-feldnamen#ReanimationTelefon "Telefonreanimation"
     * text = "Telefonreanimation"
     * type = #choice
@@ -3572,7 +3846,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5272"
+    * linkId = "ReanimationNein"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5272"
     * code = $aktin-cs-feldnamen#ReanimationNein "Grund keine Reanimation"
     * text = "Grund keine Reanimation"
     * type = #choice
@@ -3584,7 +3859,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5273"
+    * linkId = "ReanimationNeinSonstige"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5273"
     * code = $aktin-cs-feldnamen#ReanimationNeinSonstige "Grund keine Reanimation, sonstiger"
     * text = "Grund keine Reanimation, sonstiger"
     * type = #string
@@ -3596,7 +3872,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5274"
+    * linkId = "UrsacheSonstige"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5274"
     * code = $aktin-cs-feldnamen#UrsacheSonstige "Ursache, sonstige"
     * text = "Ursache, sonstige"
     * type = #string
@@ -3608,7 +3885,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5275"
+    * linkId = "KollapsBeobachtetSonstige"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5275"
     * code = $aktin-cs-feldnamen#KollapsBeobachtetSonstige "Kollaps beobachtet durch, sonstige"
     * text = "Kollaps beobachtet durch, sonstige"
     * type = #string
@@ -3620,7 +3898,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5276"
+    * linkId = "BeginnHDMSonstige"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5276"
     * code = $aktin-cs-feldnamen#BeginnHDMSonstige "Herzdruckmassage begonnen durch, sonstige"
     * text = "Herzdruckmassage begonnen durch, sonstige"
     * type = #string
@@ -3632,7 +3911,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5277"
+    * linkId = "ErsteDefiSonstige"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5277"
     * code = $aktin-cs-feldnamen#ErsteDefiSonstige "Erste Defibrillation durch, sonstige"
     * text = "Erste Defibrillation durch, sonstige"
     * type = #string
@@ -3644,7 +3924,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5278"
+    * linkId = "TodInfo"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5278"
     * code = $aktin-cs-feldnamen#TodInfo "Todesumstände"
     * text = "Todesumstände"
     * type = #choice
@@ -3656,7 +3937,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5279"
+    * linkId = "TodArt"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5279"
     * code = $aktin-cs-feldnamen#TodArt "Todesart"
     * text = "Todesart"
     * type = #choice
@@ -3668,7 +3950,8 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * extension[0]
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.9.2.5280"
+    * linkId = "TodZeit"
+    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5280"
     * code = $aktin-cs-feldnamen#TodZeit "Todeszeitpunkt"
     * text = "Todeszeitpunkt"
     * type = #dateTime

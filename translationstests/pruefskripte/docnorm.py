@@ -5,21 +5,22 @@ import json, re
 
 def load(p): return json.load(open(p, encoding="utf-8"))
 
-def _menge(x):
-    """Listen von Codings und Kategorien als Mengen (IB-09), Text der Abschnitte nicht vergleichen (IB-10)."""
+def _menge(x, keys=("coding", "category"), ohne_abschnittstext=True):
+    """Listen der genannten Elemente als Mengen, Text der Abschnitte nicht vergleichen (IB-10).
+    Immer als Menge gelesen wird 'category': die Kategorien der Befund-Profile sind offene Slices ohne Reihenfolge."""
     if isinstance(x, dict):
-        o = {k: _menge(v) for k, v in x.items()}
-        if "section" in o and isinstance(o["section"], list):
+        o = {k: _menge(v, keys, ohne_abschnittstext) for k, v in x.items()}
+        if ohne_abschnittstext and "section" in o and isinstance(o["section"], list):
             o["section"] = [{k: v for k, v in sec.items() if k != "text"} if isinstance(sec, dict) else sec for sec in o["section"]]
-        for k in ("coding", "category"):
+        for k in keys:
             if isinstance(o.get(k), list):
                 o[k] = sorted(o[k], key=lambda v: json.dumps(v, sort_keys=True, ensure_ascii=False))
         return o
-    if isinstance(x, list): return [_menge(v) for v in x]
+    if isinstance(x, list): return [_menge(v, keys, ohne_abschnittstext) for v in x]
     return x
 
 def canon(b, lenient=False):
-    if lenient: b = _menge(b)
+    b = _menge(b) if lenient else _menge(b, keys=("category",), ohne_abschnittstext=False)
     names, cnt = {}, {}
     for e in b.get("entry", []):
         t = e["resource"]["resourceType"]; cnt[t] = cnt.get(t, 0) + 1

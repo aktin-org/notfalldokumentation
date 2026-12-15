@@ -50,6 +50,7 @@ group Episodenzusammenfassung(source qr : QuestionnaireResponse, target bundle :
     // Die Composition trägt dieselbe Kennung wie das Bundle.
     qr -> dokument.identifier as dokumentKennzeichen, dokumentKennzeichen.system = 'urn:ietf:rfc:3986', dokumentKennzeichen.value = append('urn:uuid:', bundleKennung) "dokumentKennung";
     qr then Dokumentkopf(qr, dokument) "dokumentkopf";
+    qr then Hinweise(qr) "hinweise";
     qr then Person(qr, person) "person";
     qr then Einsatz(qr, bundle, dokument, einsatz, patientVerweis) "einsatz";
 
@@ -71,28 +72,44 @@ group Dokumentkopf(source qr : QuestionnaireResponse, target dokument : Composit
 }
 
 // Person aus den Patientendaten (5051): Geschlecht (5054), Geburtsdatum (5058), Postleitzahl (5061)
-// und Krankenversichertennummer der GKV (5065). Name, übrige Anschrift und Kostenträger folgen.
+// Krankenversichertennummer der GKV (5065), Nachname (5055) und Vorname (5057), Pseudonym verwendet (5056). Übrige Anschrift und Kostenträger folgen.
 group Person(source qr : QuestionnaireResponse, target person : Patient) {
   qr -> person.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-patient' "profil";
-  qr.item as kapitel where (linkId = '2.16.840.1.113883.2.6.60.9.2.5051') then {
-    kapitel.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5054') then {
+  qr.item as kapitel where (linkId = 'Patientendaten') then {
+    // Name: Nachname (5055) und Vorname (5057) in einem HumanName
+    // Ist „Pseudonym verwendet“ (5056) mit Ja beantwortet, trägt der Name die Verwendung anonymous, sonst official.
+    kapitel where (item.where(linkId = 'PatName' or linkId = 'PatVorname').answer.exists()) -> person.name as name then {
+      kapitel where (item.where(linkId = 'PatPseudonym').answer.value.where(code = '01').exists()) -> name.use = 'anonymous' "pseudonym";
+      kapitel where (item.where(linkId = 'PatPseudonym').answer.value.where(code = '01').empty()) -> name.use = 'official' "klarname";
+      kapitel.item as feld where (linkId = 'PatName') then {
+        feld.answer as antwort then {
+          antwort.value as nachname -> name.family = nachname "nachname";
+        } "nachnameAntwort";
+      } "nachnameFeld";
+      kapitel.item as feld where (linkId = 'PatVorname') then {
+        feld.answer as antwort then {
+          antwort.value as vorname -> name.given = vorname "vorname";
+        } "vornameAntwort";
+      } "vornameFeld";
+    } "name";
+    kapitel.item as feld where (linkId = 'Geschlecht') then {
       feld.answer as antwort then {
         antwort.value : Coding as code -> person.gender = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-geschlecht', 'code') "geschlecht";
       } "geschlechtAntwort";
     } "geschlechtFeld";
-    kapitel.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5058') then {
+    kapitel.item as feld where (linkId = 'PatGebDat') then {
       feld.answer as antwort then {
         antwort.value as datum -> person.birthDate = datum "geburtsdatum";
       } "geburtsdatumAntwort";
     } "geburtsdatumFeld";
-    kapitel.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5061') then {
+    kapitel.item as feld where (linkId = 'Plz') then {
       feld.answer as antwort then {
         antwort.value as plz -> person.address as anschrift, anschrift.postalCode = plz "postleitzahl";
       } "postleitzahlAntwort";
     } "postleitzahlFeld";
     // Versichertennummer (5065): Nur eine Krankenversichertennummer der GKV (ein Großbuchstabe, neun Ziffern) wird zur Kennung der Person.
     // Andere Nummern gehören zum Kostenträger (Coverage, Priorität 2).
-    kapitel.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5065') then {
+    kapitel.item as feld where (linkId = 'VersNr') then {
       // Hat die Antwort nicht die Form einer Krankenversichertennummer der GKV, entsteht keine Kennung.
       // Die Laufzeitumgebung gibt dazu eine Meldung aus. Die Meldung nennt die Nummer nicht.
       feld.answer as antwort where (value.matches('^[A-Z][0-9]{9}$').not()) log ('Versichertennummer (5065): keine Krankenversichertennummer der GKV, nicht als Kennung der Person übernommen') "versichertennummerOhneGkvForm";
@@ -113,23 +130,23 @@ group Einsatz(source qr : QuestionnaireResponse, target bundle : Bundle, target 
   qr -> einsatz.subject = patient "patient";
 
   // Zeitraum des Einsatzes aus den Zeiten des Einsatzablaufs (5037): Alarmierung (5043) bis Patientenübergabe (5049)
-  qr.item as zeiten where (linkId = '2.16.840.1.113883.2.6.60.9.2.5037') then {
-    zeiten.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5043') then {
+  qr.item as zeiten where (linkId = 'ZeitenEinsatzablauf') then {
+    zeiten.item as feld where (linkId = 'ZeitAlarm') then {
       feld.answer as antwort then {
         antwort.value as beginn -> einsatz.period as zeitraum, zeitraum.start = beginn "alarmierung";
       } "alarmierungAntwort";
     } "alarmierungFeld";
-    zeiten.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5049') then {
+    zeiten.item as feld where (linkId = 'ZeitUebergabePatient') then {
       feld.answer as antwort then {
         antwort.value as ende -> einsatz.period as zeitraum, zeitraum.end = ende "uebergabe";
       } "uebergabeAntwort";
     } "uebergabeFeld";
   } "zeiten";
 
-  qr.item as kapitel where (linkId = '2.16.840.1.113883.2.6.60.9.2.5001') then {
+  qr.item as kapitel where (linkId = 'Strukturdaten') then {
 
     // Projekt-ID (5004): Standort des dokumentierenden Rettungsmittels
-    kapitel.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5004') then {
+    kapitel.item as feld where (linkId = 'ProjektID') then {
       feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Organization') as standort, standort.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung),
                                 einsatz.serviceProvider as traeger, traeger.reference = append('urn:uuid:', kennung),
                                 dokument.author as autor, autor.reference = append('urn:uuid:', kennung) then {
@@ -139,7 +156,7 @@ group Einsatz(source qr : QuestionnaireResponse, target bundle : Bundle, target 
     } "projektIdFeld";
 
     // Einsatznummer (5007): Kennung des Einsatzes und der Notfallepisode
-    kapitel.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5007') then {
+    kapitel.item as feld where (linkId = 'EinsatzNr') then {
       feld.answer as antwort then {
         antwort.value as nummer -> einsatz.identifier as k, k.value = nummer "einsatznummer";
       } "einsatznummerAntwort";
@@ -150,8 +167,8 @@ group Einsatz(source qr : QuestionnaireResponse, target bundle : Bundle, target 
         antwort -> episode.status = 'active' "status";
         antwort -> episode.patient = patient "patient";
         // Beginn der Notfallepisode ist die Alarmierung (5043)
-        qr.item as zeiten where (linkId = '2.16.840.1.113883.2.6.60.9.2.5037') then {
-          zeiten.item as zeitFeld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5043') then {
+        qr.item as zeiten where (linkId = 'ZeitenEinsatzablauf') then {
+          zeiten.item as zeitFeld where (linkId = 'ZeitAlarm') then {
             zeitFeld.answer as zeitAntwort then {
               zeitAntwort.value as beginn -> episode.period as zeitraum, zeitraum.start = beginn "beginn";
             } "beginnAntwort";
@@ -160,4 +177,15 @@ group Einsatz(source qr : QuestionnaireResponse, target bundle : Bundle, target 
       } "notfallepisode";
     } "einsatznummerFeld";
   } "strukturdaten";
+}
+
+// Hinweise der Transformation: Fehlt eine Angabe, die das Dokument braucht, gibt die Laufzeitumgebung eine Meldung aus.
+// Die Meldungen nennen keine Werte. Das Dokument entsteht trotzdem.
+group Hinweise(source qr : QuestionnaireResponse) {
+  qr where (authored.empty()) log ('authored fehlt: Dokumentdatum, Zeitstempel des Bundles und die Ersatzzeitpunkte der Befunde entfallen') "authoredFehlt";
+  qr where (item.where(linkId = 'Strukturdaten').item.where(linkId = 'EinsatzNr').answer.empty()) log ('Einsatznummer (5007) fehlt: Einsatz und Notfallepisode haben keine Kennung') "einsatznummerFehlt";
+  qr where (item.where(linkId = 'Strukturdaten').item.where(linkId = 'ProjektID').answer.empty()) log ('Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor') "projektIdFehlt";
+  qr where (item.where(linkId = 'Patientendaten').item.where(linkId = 'Geschlecht').answer.empty()) log ('Geschlecht (5054) fehlt: Patient.gender bleibt leer') "geschlechtFehlt";
+  qr where (item.where(linkId = 'ErsteMesswerteUndBefunde').exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()) log ('Zeitpunkt Erstbefund (5095) fehlt: Die Befunde des Erstbefunds tragen den Zeitpunkt der Dokumentation') "zeitpunktErstbefundFehlt";
+  qr where (item.where(linkId = 'AbschlussBefundeBT').exists() and item.where(linkId = 'AbschlussBefundeBT').item.where(linkId = 'ZeitWerte2').answer.empty()) log ('Zeitpunkt Abschlussbefund (5222) fehlt: Die Befunde des Abschlussbefunds tragen den Zeitpunkt der Dokumentation') "zeitpunktAbschlussbefundFehlt";
 }

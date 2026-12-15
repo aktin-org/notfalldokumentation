@@ -3,6 +3,7 @@ import json,copy,subprocess,os,sys,collections,argparse,tempfile
 Aufruf: python3 vitalparameter_tests.py --base <translationstests> --maps <input/maps> --conceptmaps <Ordner> --jar <fml-runtime.jar>"""
 ap=argparse.ArgumentParser(); ap.add_argument("--base",required=True); ap.add_argument("--maps",required=True)
 ap.add_argument("--conceptmaps",required=True); ap.add_argument("--jar",required=True); ap.add_argument("--work",default="")
+ap.add_argument("--eintraege",type=int,default=11,help="Eintraege des Abschnitts Vitalparameter bei Storyboard 2: 11 ohne, 16 mit der zweiten Haelfte der Welle 1")
 A=ap.parse_args()
 W=A.work or tempfile.mkdtemp(prefix="vital-"); os.makedirs(W,exist_ok=True)
 JAR=A.jar
@@ -41,8 +42,8 @@ check("V-01 Storyboard 2: Lauf ohne Meldung",rc==0 and not [i for i in iss if i[
 v=vitals(b) if b else []
 check("V-01 elf Vitalparameter (6 Erstbefund, 5 Abschlussbefund)",len(v)==11 and sum(kat(r)=="erstbefund" for r in v)==6,len(v))
 sec=[s["title"] for s in b["entry"][0]["resource"]["section"]]
-check("V-01 Abschnitte: Vitalparameter und Scores, Befunde, Medikation",sec==["Vitalparameter und Scores","Befunde","Medikation"],sec)
-check("V-01 Abschnitt Vitalparameter fuehrt 11 Eintraege",len(b["entry"][0]["resource"]["section"][0]["entry"])==11)
+check("V-01 Abschnitte: Vitalparameter und Scores, Befunde, Verdachtsdiagnosen, Medikation",sec==["Vitalparameter und Scores","Befunde","Verdachtsdiagnosen","Medikation"],sec)
+check(f"V-01 Abschnitt Vitalparameter fuehrt {A.eintraege} Eintraege",len(b["entry"][0]["resource"]["section"][0]["entry"])==A.eintraege,len(b["entry"][0]["resource"]["section"][0]["entry"]))
 urls={e["fullUrl"] for e in b["entry"]}; refs=[x["reference"] for s in b["entry"][0]["resource"]["section"] for x in s.get("entry",[])]
 check("V-01 alle Verweise der Abschnitte loesen auf",all(r in urls for r in refs))
 # Vergleich mit dem erwarteten Bundle (je Profil und Befundzeitpunkt)
@@ -107,8 +108,10 @@ check("T ohne Zeitpunkt 5095: der Abschlussbefund behaelt 5222",set(eab)=={"2024
 # ohne Vitalparameter
 def rmall(q):
     for g in (5074,5206):
-        for n in (5076,5078,5080,5081,5082,5084,5088,5111,5208,5210,5212,5213,5214,5215,5234):
+        for n in (5076,5078,5080,5081,5082,5084,5088,5111,5208,5210,5212,5213,5214,5215,5234,
+                  5083,5085,5086,5087,5094,5112,5114,5115,5235):   # zweite Haelfte der Welle 1
             rm(q,g,n)
+    q["item"]=[i for i in q["item"] if i["linkId"] not in (P+"5051",P+"5241")]   # Alter und letzter Blutzucker
 rc,bb,iss,err=variant("T-ohne-Vitalwerte",[rmall])
 check("T ohne Vitalwerte: kein Abschnitt Vitalparameter, Befunde bleiben",rc==0 and "Vitalparameter und Scores" not in [s["title"] for s in bb["entry"][0]["resource"].get("section",[])],err[:200])
 # Schmerz

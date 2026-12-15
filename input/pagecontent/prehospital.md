@@ -166,9 +166,9 @@ Die Umsetzung erfolgt in fünf Stufen. In ART-DECOR führt jedes klinisch releva
 
 | Priorität | Kriterium | Elemente |
 |---|---|---|
-| 1 | Kern der Übergabe: Person, Symptombeginn, erste Messwerte und Befunde, Vitalparameter bei Übergabe, Verdachtsdiagnose, Medikation, dazu der Standort des Rettungsmittels als Autor des Dokuments | 64 |
-| 2 | Weitere kodierte Kernangaben, für die ein Zielprofil neu entsteht: Anamnese, Verletzungsmuster, Kernmaßnahmen, Abschlussbefunde, Eckdaten der Reanimation, Adresse und Kostenträger | 42 |
-| 3 | Detailangaben zu den Stufen 1 und 2: Details zu Gefäßzugang, Beatmung und Defibrillation, Seitenbefunde bei Übergabe | 57 |
+| 1 | Kern der Übergabe: Person, Symptombeginn, erste Messwerte und Befunde, Vitalparameter bei Übergabe, Verdachtsdiagnose, Medikation, dazu der Standort des Rettungsmittels als Autor des Dokuments | 67 |
+| 2 | Weitere kodierte Kernangaben, für die ein Zielprofil neu entsteht: Anamnese, Verletzungsmuster, Kernmaßnahmen, Abschlussbefunde, Eckdaten der Reanimation, Adresse und Kostenträger | 41 |
+| 3 | Detailangaben zu den Stufen 1 und 2: Details zu Gefäßzugang, Beatmung und Defibrillation, Seitenbefunde bei Übergabe | 55 |
 | 4 | Freitext-Ergänzungen („sonstige“) und Kontextangaben | 26 |
 | 5 | Angaben nur der MIND-Sicht (Erstbefunde Verlegung) und Todesfeststellung | 12 |
 {:.grid}
@@ -187,7 +187,7 @@ Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressour
 | 5041 | Symptombeginn gesichert oder geschätzt<br/>`SymptombeginnGesichert` | Condition.onset[x] (Zusatzangabe) | [aktin-pr-prae-verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) | 1 | FHIR-Profil neu erstellt. |
 |  | **Patientendaten** |  |  |  |  |
 | 5052 | Alter<br/>`Alter` | Patient.birthDate oder Observation (Alter) | aktin-pr-patient, [aktin-pr-prae-alter](StructureDefinition-aktin-pr-prae-alter.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `424144002` Current chronological age<br/>LOINC: `30525-0` Age |
-| 5053 | Alter gesichert oder geschätzt<br/>`ValiditaetAlter` | Patient.birthDate (Zusatzangabe) | aktin-pr-patient | 3 |  |
+| 5053 | Alter gesichert oder geschätzt<br/>`ValiditaetAlter` | Observation (Extension am Alter) | [aktin-pr-prae-alter](StructureDefinition-aktin-pr-prae-alter.html) | 1 | FHIR-Profil neu erstellt.<br/>Extension [aktin-xt-prae-alter-sicherheit](StructureDefinition-aktin-xt-prae-alter-sicherheit.html) |
 | 5054 | Geschlecht<br/>`Geschlecht` | Patient.gender | aktin-pr-patient | 1 |  |
 | 5055 | Nachname<br/>`PatName` | Patient.name | aktin-pr-patient | 1 |  |
 | 5056 | Pseudonym verwendet<br/>`PatPseudonym` | Patient.name (Zusatzangabe) | aktin-pr-patient | 3 |  |
@@ -361,11 +361,11 @@ Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressour
 | 5232 | Lichtreaktion rechts<br/>`LichtreaktionRechts2` | Observation | aktin-pr-pupillenreaktion | 3 | SNOMED CT: `271733001` Pupil reaction |
 | 5233 | Lichtreaktion links<br/>`LichtreaktionLinks2` | Observation | aktin-pr-pupillenreaktion | 3 | SNOMED CT: `271733001` Pupil reaction |
 | 5234 | Blutdruck diastolisch<br/>`DiastolischerBlutdruck2` | Observation | aktin-pr-vitalsigns-blutdruck | 1 | SNOMED CT: `271650006` Diastolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
-| 5235 | SpO₂ bei Raumluft gemessen<br/>`SauerstoffsaettigungRaumluft2` | Observation | neu | 3 |  |
+| 5235 | SpO₂ bei Raumluft gemessen<br/>`SauerstoffsaettigungRaumluft2` | Observation | [aktin-pr-prae-spo2-raumluft](StructureDefinition-aktin-pr-prae-spo2-raumluft.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `722742002` Breathing room air |
 | 5236 | Herzaktion rhythmisch<br/>`HerzfrequenzRhythmisch2` | Observation | neu | 3 |  |
 | 5240 | Bemerkungen<br/>`Bemerkungen` | Composition.section (Narrativ) | neu | 4 |  |
 |  | **Abschlussbefunde bei Transport und ambulanter Versorgung** |  |  |  |  |
-| 5242 | Blutzucker (letzter Wert)<br/>`Blutzuckerwert2` | Observation | neu | 2 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
+| 5242 | Blutzucker (letzter Wert)<br/>`Blutzuckerwert2` | Observation | [aktin-pr-prae-blutzucker](StructureDefinition-aktin-pr-prae-blutzucker.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `434912009` Blood glucose concentration<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
 | 5243 | etCO₂ (letzter Wert)<br/>`EtCO2Wert2` | Observation | neu | 2 | Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
 |  | **Einsatzbesonderheiten** |  |  |  |  |
 | 5252 | Zustand vor dem Notfall<br/>`PreEmergencyStatus` | Observation | neu | 3 |  |
@@ -398,7 +398,7 @@ Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressour
 
 #### Profile der Priorität 1
 
-Für die 64 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.
+Für die 67 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.
 
 * **Wiederverwendete Profile.** Blutdruck, Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Schmerzstärke, Glasgow Coma Scale, Pupillenweite, Pupillenreaktion und die Angaben zur Person verwenden unverändert die Profile des Szenarios Notaufnahme.
 * **Neue Profile.** Für Inhalte, die es im Szenario Notaufnahme nicht gibt, kommen 20 Profile mit dem Namensbestandteil `prae` hinzu: Befunde wie [Bewusstseinslage](StructureDefinition-aktin-pr-prae-bewusstseinslage.html), [EKG-Befund](StructureDefinition-aktin-pr-prae-ekg-befund.html) und [Blutzucker](StructureDefinition-aktin-pr-prae-blutzucker.html), die [Verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) auf Basis von ISiKDiagnose, die [Medikamenten- und Infusionsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html) auf Basis von ISiKMedikationsVerabreichung und die [Vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) auf Basis von ISiKMedikationsInformation. Der [Notfalleinsatz](StructureDefinition-aktin-pr-prae-einsatz.html) ist als knappes Encounter-Profil der gemeinsame Bezugspunkt.

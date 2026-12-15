@@ -179,7 +179,7 @@ Diese Punkte stammen aus dem Austausch der Agenten (`_AGENTEN_AMAL_IGOR.md`, Ein
 | D-04.3 | Sprache der ATC-Anzeigenamen. Das System der ConceptMap ist das des BfArM, die Anzeigenamen sind die englischen der WHO. | Entschieden von Kai am 14.12.2026: immer englisch. Die Beispiele sind angepasst. | Möglich ist eine Warnung des Validators, wenn das Code System des BfArM deutsche Anzeigenamen führt. |
 | D-04.4 | Zielsystem der Verdachtsdiagnosen (5131): ICD-10-GM oder SNOMED CT | kein Ziel, die Condition trägt nur den Code der Spezifikation | Es gibt keine ConceptMap und kein Modul. |
 | D-04.5 | Reihenfolge der Einträge im Bundle | Composition an erster Stelle, der Rest folgt den Regeln des Hauptskripts | Der Vergleich in den Tests muss Einträge über Profil und Inhalt zuordnen. |
-| D-04.6 | Zeitpunkt der Medikationsgabe. Das Protokoll kennt keinen Zeitpunkt je Gabe. | Zeitpunkt der Dokumentation | Das Beispiel zu Storyboard 2 führt stattdessen einen Zeitraum. |
+| D-04.6 | Zeitpunkt der Medikationsgabe. Das Protokoll kennt keinen Zeitpunkt je Gabe. | Seit dem 15.12.2026 der Einsatzzeitraum (Alarmierung 5043 bis Patientenübergabe 5049) als `effectivePeriod`, wie es das Profil schon beschrieb. Fehlt eine der Zeiten, gilt der Zeitpunkt der Dokumentation. Dosis: Zahl mit Einheit (ml, mg, g, µg) in `dosage.dose`, sonst `dosage.dose` mit data-absent-reason, weil die R4-Invariante mad-1 eine Dosis verlangt. | Entschieden von Kai am 15.12.2026: Beides gilt, der Zeitbezug mit Kommentar im Profil. Die Invariante stammt aus FHIR R4 selbst und lässt sich durch ein eigenes Profil nicht lockern. R5 lässt an dieser Stelle auch den Text zu. |
 | D-04.7 | Was umfasst „vorbehandelt mit“: Dauermedikation, Behandlung vor Eintreffen oder beides? | MedicationStatement mit dem Status `unknown` im Abschnitt Medikation | Ein eigener Abschnitt für die Vorbehandlung hängt davon ab. |
 
 ## D-05 Versionierung von Terminologien
@@ -228,3 +228,65 @@ Ausweichmuster für den Herzrhythmus, falls das Konzept nicht erscheint: Observa
 
 **Folge, solange offen.** Die Meldung erscheint heute nur in der ausführlichen Ausgabe der Laufzeitumgebung, nicht im Prüfbericht des Laufs.
 
+## D-09 linkId im Questionnaire: OID oder Feldname der Spezifikation
+
+**Frage (Kai, 15.12.2026).** Die `linkId` der Items im Questionnaire „Erfassung Notfalleinsatzprotokoll“ ist heute die OID des Datensatzelements, zum Beispiel `2.16.840.1.113883.2.6.60.9.2.5053`. Der Feldname der Spezifikation, hier `ValiditaetAlter`, ist in ART-DECOR als Terminologie-Assoziation an das Element gebunden. Soll er die `linkId` werden?
+
+### Befund
+
+Ausgewertet am erzeugten Questionnaire (SUSHI-Ausgabe vom 15.12.2026).
+
+| Merkmal | Ergebnis |
+|---|---|
+| Items gesamt | 309 |
+| Items mit Feldname (`item.code`, System `aktin-cs-feldnamen`) | 283, das sind alle Gruppen und alle Fragen |
+| Items ohne Feldname | 26, ausschließlich Hilfetexte (`display`) mit der `linkId` „OID-help“ |
+| Eindeutigkeit der Feldnamen | 283 verschiedene Namen bei 283 Items |
+| Zeichen | nur Buchstaben und Ziffern, längster Name 38 Zeichen. FHIR erlaubt 255. |
+| `item.definition` | nicht belegt |
+| Herkunft der Namen | überwiegend Feldnamen der Spezifikation. Die Gruppen aus der Korrektur der Modellierung tragen eigene Namen, zum Beispiel `MedikamentengabeEintrag`. |
+| Notaufnahme-Questionnaires | 165 Items mit OID als `linkId`. Nur ein Teil trägt Codes, und zwar LOINC und SNOMED CT, zum Teil mehrere je Item. Einen eindeutigen Feldnamen gibt es dort nicht. |
+
+### Was dafür spricht
+
+- **Die `linkId` ist der einzige Anker der Transformation.** Eine QuestionnaireResponse trägt je Item nur `linkId`, `definition` und `text`, aber keinen Code. Die FML-Module müssen deshalb auf die `linkId` prüfen. `linkId = 'ValiditaetAlter'` ist lesbar, die OID nur mit Kommentar. Das zählt für das Peer-Review und für Hersteller.
+- **Der MIND-Export nutzt dieselben Namen.** QuestionnaireResponse und Export wären über denselben Schlüssel verbunden.
+- **Hersteller kennen die Feldnamen**, nicht die OIDs von ART-DECOR.
+- **Technisch ist es heute möglich:** Die Namen sind eindeutig und als `linkId` zulässig.
+
+### Was dagegen spricht
+
+- **Eindeutigkeit ist heute ein Befund, keine Zusage.** Die OID ist durch ihre Vergabe eindeutig, der Feldname nur, solange die Spezifikation es so hält. Die Erzeugung des Questionnaire braucht deshalb eine Prüfung, die bei einem doppelten Namen abbricht.
+- **Die Stabilität liegt dann bei DIVI und MIND.** Benennt eine künftige Version ein Feld um, ändert sich die `linkId`. Gespeicherte QuestionnaireResponses und die FML-Module passen dann nur noch zur alten Version des Questionnaire. Die OID bleibt über Versionen gleich.
+- **Der Bezug zum Datensatz geht verloren, wenn er nicht woanders steht.** Die OID muss dann in `item.definition` stehen.
+- **Abweichung von ART-DECOR.** ART-DECOR erzeugt Questionnaires mit der OID als `linkId`. Ein Questionnaire mit Feldnamen entsteht nur durch einen eigenen Schritt nach dem Export. Ob Funktionen von ART-DECOR, die QuestionnaireResponses dem Datensatz zuordnen, die OID als `linkId` voraussetzen, ist zu klären.
+- **Zwei Konventionen in einem Leitfaden.** Die Notaufnahme-Questionnaires bleiben bei OIDs, weil es dort keine Feldnamen gibt.
+- **Die Hilfetexte brauchen eine eigene Regel**, zum Beispiel „Feldname-help“.
+
+### Aufwand der Umstellung
+
+Betroffen sind rund 22 Dateien: das Questionnaire, die beiden Beispiel-QuestionnaireResponses, die fünf FML-Module, die Prüfskripte und Testfälle, die Matrix und eine Seite des Leitfadens. Die Umstellung ist mechanisch, die Zuordnung OID zu Feldname steht in `translationstests/prio1-matrix.csv` und im Questionnaire selbst. Die Laufzeitumgebung ändert sich nicht.
+
+### Bewertung
+
+Die Umstellung ist sinnvoll, wenn drei Bedingungen gelten.
+
+1. Die OID steht in `item.definition`, der Feldname bleibt zusätzlich in `item.code`.
+2. Die Erzeugung prüft die Eindeutigkeit und bricht sonst ab.
+3. Die Umstellung geschieht vor dem Kommentierungsverfahren. Danach ist die `linkId` Teil der veröffentlichten Schnittstelle, und jede Änderung bricht bestehende Umsetzungen.
+
+Der schwächste Punkt ist die Stabilität: Der Leitfaden macht sich in einem Schlüsselelement von der Namensgebung einer fremden Spezifikation abhängig. Dagegen steht, dass das Questionnaire ohnehin an eine Version der Spezifikation gebunden ist (7.1.2).
+
+### Entscheidung (Kai, 15.12.2026)
+
+Die `linkId` ist der reine Feldname der Spezifikation, ohne Nummer. Die Begründung steht im Leitfaden auf der Seite „Technischer Hintergrund“ in der Box „Warum die `linkId` der Feldname der Spezifikation ist“: Hersteller, die die Datensätze bisher umgesetzt haben, sollen mit möglichst geringem Aufwand in das FHIR-Ökosystem einsteigen können.
+
+Umgesetzt am selben Tag: Questionnaire (309 Items, OID in `item.definition`), fünf FML-Module, Beispiel-QuestionnaireResponse, Matrix. Die Zuordnung steht in `translationstests/linkid-feldnamen.json`. Die Questionnaires der Notaufnahme bleiben bei OIDs. Doppelte `linkId` weist der Validator ab (Invariante que-2).
+
+Noch offen: die Prüfskripte und Testfälle unter `translationstests/` und die Klärung mit ART-DECOR.
+
+### Fragen vor der Entscheidung
+
+- Umstellen: ja oder nein, und nur für die Präklinik oder mit einer eigenen Lösung für die Notaufnahme?
+- Reine Feldnamen (`ValiditaetAlter`) oder eine zusammengesetzte Form mit der Nummer des Elements (`5053.ValiditaetAlter`)? Die zusammengesetzte Form ist durch die Nummer eindeutig, aber länger und weiter vom MIND-Export entfernt.
+- Klärung mit ART-DECOR: Bleibt der Export bei OIDs, oder kann er Feldnamen als `linkId` ausgeben?

@@ -42,56 +42,56 @@ uses "http://hl7.org/fhir/StructureDefinition/Observation" alias Observation as 
 
 group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle, target dokument : Composition, target patient : Reference, target einsatz : Reference) {
   // Abschnitt Befunde (LOINC 29545-1). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat.
-  qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5074' or linkId = '2.16.840.1.113883.2.6.60.9.2.5206').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5075' or linkId = '2.16.840.1.113883.2.6.60.9.2.5077' or linkId = '2.16.840.1.113883.2.6.60.9.2.5079' or linkId = '2.16.840.1.113883.2.6.60.9.2.5089' or linkId = '2.16.840.1.113883.2.6.60.9.2.5090' or linkId = '2.16.840.1.113883.2.6.60.9.2.5091' or linkId = '2.16.840.1.113883.2.6.60.9.2.5102' or linkId = '2.16.840.1.113883.2.6.60.9.2.5103' or linkId = '2.16.840.1.113883.2.6.60.9.2.5104' or linkId = '2.16.840.1.113883.2.6.60.9.2.5105' or linkId = '2.16.840.1.113883.2.6.60.9.2.5106' or linkId = '2.16.840.1.113883.2.6.60.9.2.5113' or linkId = '2.16.840.1.113883.2.6.60.9.2.5207').answer.exists()) -> dokument.section as abschnitt then {
+  qr where (item.where(linkId = 'ErsteMesswerteUndBefunde' or linkId = 'AbschlussBefundeBT').item.where(linkId = 'Bewusstsein1' or linkId = 'NeurologischeAuffaelligkeiten1' or linkId = 'EKGBefund1' or linkId = 'Atmung1' or linkId = 'Hautbefunde' or linkId = 'Psyche1' or linkId = 'NeurologischeAuffaelligkeitenSonstige1' or linkId = 'ExtremitaetenbewegungArmRechts1' or linkId = 'ExtremitaetenbewegungArmLinks1' or linkId = 'ExtremitaetenbewegungBeinRechts1' or linkId = 'ExtremitaetenbewegungBeinLinks1' or linkId = 'HerzfrequenzRhythmisch1' or linkId = 'Bewusstsein2').answer.exists()) -> dokument.section as abschnitt then {
     qr -> abschnitt.title = 'Befunde' "titel";
     qr -> abschnitt.code as code, code.coding as c, c.system = 'http://loinc.org', c.code = '29545-1', c.display = 'Physical findings note', code.text = 'Befunde' "code";
     qr -> abschnitt.text as text, text.status = 'generated', text.div = '<div xmlns="http://www.w3.org/1999/xhtml">Befunde: siehe die strukturierten Einträge dieses Abschnitts.</div>' "text";
 
-    qr.item as gruppe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5074' or linkId = '2.16.840.1.113883.2.6.60.9.2.5206') then {
+    qr.item as gruppe where (linkId = 'ErsteMesswerteUndBefunde' or linkId = 'AbschlussBefundeBT') then {
       // Bewusstseinslage (5075)
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5075') then {
+      gruppe.item as feld where (linkId = 'Bewusstsein1') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort then Bewusstseinslage(antwort, obs) "befund";
         } "observation5075";
       } "feld5075";
       // Neurologische Auffälligkeit (5077)
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5077') then {
+      gruppe.item as feld where (linkId = 'NeurologischeAuffaelligkeiten1') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort then NeurologischeAuffaelligkeit(antwort, obs) "befund";
         } "observation5077";
       } "feld5077";
       // EKG-Befund (5079)
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5079') then {
+      gruppe.item as feld where (linkId = 'EKGBefund1') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort then EkgBefund(antwort, obs) "befund";
         } "observation5079";
       } "feld5079";
       // Atmung (klinisch) (5089)
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5089') then {
+      gruppe.item as feld where (linkId = 'Atmung1') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort then Atmung(antwort, obs) "befund";
         } "observation5089";
       } "feld5089";
       // Hautbefund (5090)
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5090') then {
+      gruppe.item as feld where (linkId = 'Hautbefunde') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort then Hautbefund(antwort, obs) "befund";
         } "observation5090";
       } "feld5090";
       // Psychischer Zustand (5091)
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5091') then {
+      gruppe.item as feld where (linkId = 'Psyche1') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort then PsychischerZustand(antwort, obs) "befund";
         } "observation5091";
       } "feld5091";
       // Kraft der Extremität (5103), Structure of right upper limb
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5103') then {
+      gruppe.item as feld where (linkId = 'ExtremitaetenbewegungArmRechts1') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '6921000', c.display = 'Structure of right upper limb' "extremitaet";
@@ -99,7 +99,7 @@ group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle
         } "observation5103";
       } "feld5103";
       // Kraft der Extremität (5104), Structure of left upper limb
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5104') then {
+      gruppe.item as feld where (linkId = 'ExtremitaetenbewegungArmLinks1') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '80768000', c.display = 'Structure of left upper limb' "extremitaet";
@@ -107,7 +107,7 @@ group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle
         } "observation5104";
       } "feld5104";
       // Kraft der Extremität (5105), Structure of right lower limb
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5105') then {
+      gruppe.item as feld where (linkId = 'ExtremitaetenbewegungBeinRechts1') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '62175007', c.display = 'Structure of right lower limb' "extremitaet";
@@ -115,7 +115,7 @@ group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle
         } "observation5105";
       } "feld5105";
       // Kraft der Extremität (5106), Structure of left lower limb
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5106') then {
+      gruppe.item as feld where (linkId = 'ExtremitaetenbewegungBeinLinks1') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '32153003', c.display = 'Structure of left lower limb' "extremitaet";
@@ -123,21 +123,21 @@ group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle
         } "observation5106";
       } "feld5106";
       // Herzaktion rhythmisch (5113)
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5113') then {
+      gruppe.item as feld where (linkId = 'HerzfrequenzRhythmisch1') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort then Herzrhythmus(antwort, obs) "befund";
         } "observation5113";
       } "feld5113";
       // Bewusstseinslage (5207)
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5207') then {
+      gruppe.item as feld where (linkId = 'Bewusstsein2') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort then Bewusstseinslage(antwort, obs) "befund";
         } "observation5207";
       } "feld5207";
       // Sonstige neurologische Auffälligkeiten (5102): Freitext, Code 74964007 Other
-      gruppe.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5102') then {
+      gruppe.item as feld where (linkId = 'NeurologischeAuffaelligkeitenSonstige1') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
           antwort then NeurologischeAuffaelligkeitSonstige(antwort, obs) "befund";
@@ -151,17 +151,17 @@ group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle
 group BefundKopf(source qr : QuestionnaireResponse, source gruppe, source antwort, target obs : Observation, target patient : Reference, target einsatz : Reference) {
   antwort -> obs.status = 'final' "status";
   antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'exam' "art";
-  gruppe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5074') -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'erstbefund' "erstbefund";
-  gruppe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5206') -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'abschlussbefund' "abschlussbefund";
+  gruppe where (linkId = 'ErsteMesswerteUndBefunde') -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'erstbefund' "erstbefund";
+  gruppe where (linkId = 'AbschlussBefundeBT') -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'abschlussbefund' "abschlussbefund";
   antwort -> obs.subject = patient "patient";
   antwort -> obs.encounter = einsatz "einsatz";
-  gruppe.item as zeitFeld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5095' or linkId = '2.16.840.1.113883.2.6.60.9.2.5222') then {
+  gruppe.item as zeitFeld where (linkId = 'ZeitErsteWerte' or linkId = 'ZeitWerte2') then {
     zeitFeld.answer as zeitAntwort then {
       zeitAntwort.value as zeit -> obs.effective = zeit "zeitpunkt";
     } "zeitAntwort";
   } "zeitFeld";
   // Ersatzregel (entschieden am 14.12.2026): Fehlt der Zeitpunkt der Gruppe, gilt authored
-  gruppe where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5095' or linkId = '2.16.840.1.113883.2.6.60.9.2.5222').answer.empty()) then {
+  gruppe where (item.where(linkId = 'ZeitErsteWerte' or linkId = 'ZeitWerte2').answer.empty()) then {
     qr.authored as authored -> obs.effective = authored "ersatz";
   } "zeitErsatz";
 }

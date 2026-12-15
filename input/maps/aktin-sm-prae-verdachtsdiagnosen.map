@@ -25,13 +25,13 @@ uses "http://hl7.org/fhir/StructureDefinition/Condition" alias Condition as targ
 
 group AbschnittVerdachtsdiagnosen(source qr : QuestionnaireResponse, target bundle : Bundle, target dokument : Composition, target patient : Reference, target einsatz : Reference) {
   // Abschnitt Verdachtsdiagnosen (LOINC 67666-8). Er entsteht nur, wenn das Feld 5131 eine Antwort hat.
-  qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5130').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5131').answer.exists()) -> dokument.section as abschnitt then {
+  qr where (item.where(linkId = 'Diagnosen').item.where(linkId = 'Diagnose').answer.exists()) -> dokument.section as abschnitt then {
     qr -> abschnitt.title = 'Verdachtsdiagnosen' "titel";
     qr -> abschnitt.code as code, code.coding as c, c.system = 'http://loinc.org', c.code = '67666-8', c.display = 'EMS situation Narrative NEMSIS', code.text = 'Verdachtsdiagnosen' "code";
     qr -> abschnitt.text as text, text.status = 'generated', text.div = '<div xmlns="http://www.w3.org/1999/xhtml">Verdachtsdiagnosen: siehe die strukturierten Einträge dieses Abschnitts.</div>' "text";
 
-    qr.item as diagnosen where (linkId = '2.16.840.1.113883.2.6.60.9.2.5130') then {
-      diagnosen.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5131') then {
+    qr.item as diagnosen where (linkId = 'Diagnosen') then {
+      diagnosen.item as feld where (linkId = 'Diagnose') then {
         // Die erste Verdachtsdiagnose trägt den Symptombeginn.
         feld.answer first as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Condition') as diagnose, diagnose.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then Verdachtsdiagnose(qr, antwort, diagnose, patient, einsatz) "diagnose";
@@ -54,32 +54,32 @@ group Verdachtsdiagnose(source qr : QuestionnaireResponse, source antwort, targe
   antwort -> diagnose.subject = patient "patient";
   antwort -> diagnose.encounter = einsatz "einsatz";
   // recordedDate: Zeitpunkt Erstbefund (5095), ersatzweise der Zeitpunkt der Dokumentation
-  qr.item as befunde where (linkId = '2.16.840.1.113883.2.6.60.9.2.5074') then {
-    befunde.item as zeitFeld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5095') then {
+  qr.item as befunde where (linkId = 'ErsteMesswerteUndBefunde') then {
+    befunde.item as zeitFeld where (linkId = 'ZeitErsteWerte') then {
       zeitFeld.answer as zeitAntwort then {
         zeitAntwort.value as zeit -> diagnose.recordedDate = zeit "erstbefund";
       } "zeitAntwort";
     } "zeitFeld";
   } "befunde";
-  qr where (item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5074').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5095').answer.empty()) then {
+  qr where (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()) then {
     qr.authored as authored -> diagnose.recordedDate = authored "ersatz";
   } "zeitErsatz";
 }
 
 // Symptombeginn aus den Zeiten des Einsatzablaufs (Gruppe 5037)
 group Symptombeginn(source qr : QuestionnaireResponse, target diagnose : Condition) {
-  qr.item as zeiten where (linkId = '2.16.840.1.113883.2.6.60.9.2.5037') then {
-    zeiten.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5040') then {
+  qr.item as zeiten where (linkId = 'ZeitenEinsatzablauf') then {
+    zeiten.item as feld where (linkId = 'Symptombeginn') then {
       feld.answer as antwort then {
         antwort.value as beginn -> diagnose.onset = beginn "symptombeginn";
       } "symptombeginnAntwort";
     } "symptombeginnFeld";
-    zeiten.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5041') then {
+    zeiten.item as feld where (linkId = 'SymptombeginnGesichert') then {
       feld.answer as antwort then {
         antwort.value : Coding as wertcode -> diagnose.extension as ext, ext.url = 'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit', ext.value = wertcode "sicherheit";
       } "sicherheitAntwort";
     } "sicherheitFeld";
-    zeiten.item as feld where (linkId = '2.16.840.1.113883.2.6.60.9.2.5039') then {
+    zeiten.item as feld where (linkId = 'SymptombeginnVor24h') then {
       feld.answer as antwort then {
         antwort.value : Coding as wertcode -> diagnose.extension as ext, ext.url = 'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h', ext.value = wertcode "vor24h";
       } "vor24hAntwort";
