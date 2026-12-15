@@ -14,13 +14,15 @@
 <b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/composition.html" title="Composition">http://hl7.org/fhir/StructureDefinition/Composition</a><span style="color: navy">&quot; </span><b>alias </b>Composition <b>as </b><b>target</b>
 <b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/condition.html" title="Condition">http://hl7.org/fhir/StructureDefinition/Condition</a><span style="color: navy">&quot; </span><b>alias </b>Condition <b>as </b><b>target</b>
 
+<b>imports</b><span style="color: navy"> &quot;</span><a href="StructureMap-aktin-sm-prae-bausteine.html" title="aktin-sm-prae-bausteine">http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine</a><span style="color: navy">&quot;
+</span>
 <span style="color: navy">// </span><span style="color: green">Quelle: QuestionnaireResponse zum Questionnaire</span>
 <span style="color: navy">// </span><span style="color: green">http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll</span>
 <span style="color: navy">// </span><span style="color: green">Ziel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose</span>
 <span style="color: navy">// </span><span style="color: green">Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.</span>
 <span style="color: navy">// </span><span style="color: green">Woher kommt was:</span>
 <span style="color: navy">// </span><span style="color: green">WO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar</span>
-<span style="color: navy">// </span><span style="color: green">Condition.code                Antwort als Coding der Spezifikation, der Anzeigename zusätzlich als Text.</span>
+<span style="color: navy">// </span><span style="color: green">Condition.code                Antwort als Coding der Spezifikation ohne Anzeigenamen, der Anzeigename der Antwort als Text.</span>
 <span style="color: navy">// </span><span style="color: green">Eine ConceptMap nach ICD-10-GM oder SNOMED CT gibt es noch nicht.</span>
 <span style="color: navy">// </span><span style="color: green">Condition.verificationStatus  Konstante provisional</span>
 <span style="color: navy">// </span><span style="color: green">Condition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.</span>
@@ -30,12 +32,12 @@
 <span style="color: navy">// </span><span style="color: green">subject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat</span>
 <b>group </b>AbschnittVerdachtsdiagnosen<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle, <b>target</b> <span style="color: maroon">dokument</span><span style="color: navy"> : </span>Composition, <b>target</b> <span style="color: maroon">patient</span><span style="color: navy"> : </span>Reference, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy"> : </span>Reference<span style="color: navy">)</span><span style="color: navy"> {
 </span>  <span style="color: navy">// </span><span style="color: green">Abschnitt Verdachtsdiagnosen (LOINC 67666-8). Er entsteht nur, wenn das Feld 5131 eine Antwort hat.</span>
-  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5130').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5131').answer.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
+  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Diagnosen').item.where(linkId = 'Diagnose').answer.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
 </span>    qr<span style="color: navy"><b> -&gt; </b></span>abschnitt.title = <span style="color: blue">'Verdachtsdiagnosen'</span> <i>&quot;titel&quot;</i><span style="color: navy">;</span>
     qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'67666-8'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'EMS situation Narrative NEMSIS'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Verdachtsdiagnosen'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
     qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.text<b> as </b><span style="color: maroon">text</span><span style="color: navy">, </span> text.status = <span style="color: blue">'generated'</span><span style="color: navy">, </span> text.div = <span style="color: blue">'&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Verdachtsdiagnosen: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;'</span> <i>&quot;text&quot;</i><span style="color: navy">;</span>
-    qr.item<b> as </b><span style="color: maroon">diagnosen</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5130'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
-</span>      diagnosen.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5131'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+    qr.item<b> as </b><span style="color: maroon">diagnosen</span><b> where </b><span style="color: navy">(</span>linkId = 'Diagnosen'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      diagnosen.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'Diagnose'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>        <span style="color: navy">// </span><span style="color: green">Die erste Verdachtsdiagnose trägt den Symptombeginn.</span>
         feld.answer first<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Condition'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">diagnose</span><span style="color: navy">, </span> diagnose.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>          antwort<b> then </b>Verdachtsdiagnose<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">diagnose</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;diagnose&quot;</i><span style="color: navy">;</span>
@@ -52,40 +54,41 @@
 </span><b>group </b>Verdachtsdiagnose<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">diagnose</span><span style="color: navy"> : </span>Condition, <b>target</b> <span style="color: maroon">patient</span><span style="color: navy"> : </span>Reference, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy"> : </span>Reference<span style="color: navy">)</span><span style="color: navy"> {
 </span>  antwort<span style="color: navy"><b> -&gt; </b></span> diagnose.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-verdachtsdiagnose'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
   antwort<span style="color: navy"><b> -&gt; </b></span> diagnose.verificationStatus<b> as </b><span style="color: maroon">status</span><span style="color: navy">, </span> status.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/condition-ver-status'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'provisional'</span> <i>&quot;status&quot;</i><span style="color: navy">;</span>
-  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><span style="color: navy"><b> -&gt; </b></span> diagnose.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding = <span style="color: maroon">wertcode</span><b> then</b><span style="color: navy"> {
-</span>    wertcode.display<b> as </b><span style="color: maroon">anzeige</span><span style="color: navy"><b> -&gt; </b></span>code.text = <span style="color: maroon">anzeige</span> <i>&quot;text&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><span style="color: navy"><b> -&gt; </b></span> diagnose.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><b> then</b><span style="color: navy"> {
+</span>    wertcode<b> then </b>CodingOhneAnzeige<span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: maroon">c</span><span style="color: navy">)</span> <i>&quot;codeDerSpezifikation&quot;</i><span style="color: navy">;</span>
+    wertcode.display<b> as </b><span style="color: maroon">anzeige</span><span style="color: navy"><b> -&gt; </b></span>code.text = <span style="color: maroon">anzeige</span> <i>&quot;text&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
   antwort<span style="color: navy"><b> -&gt; </b></span>diagnose.subject = <span style="color: maroon">patient</span> <i>&quot;patient&quot;</i><span style="color: navy">;</span>
   antwort<span style="color: navy"><b> -&gt; </b></span>diagnose.encounter = <span style="color: maroon">einsatz</span> <i>&quot;einsatz&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">// </span><span style="color: green">recordedDate: Zeitpunkt Erstbefund (5095), ersatzweise der Zeitpunkt der Dokumentation</span>
-  qr.item<b> as </b><span style="color: maroon">befunde</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5074'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
-</span>    befunde.item<b> as </b><span style="color: maroon">zeitFeld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5095'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+  qr.item<b> as </b><span style="color: maroon">befunde</span><b> where </b><span style="color: navy">(</span>linkId = 'ErsteMesswerteUndBefunde'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    befunde.item<b> as </b><span style="color: maroon">zeitFeld</span><b> where </b><span style="color: navy">(</span>linkId = 'ZeitErsteWerte'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>      zeitFeld.answer<b> as </b><span style="color: maroon">zeitAntwort</span><b> then</b><span style="color: navy"> {
 </span>        zeitAntwort.value<b> as </b><span style="color: maroon">zeit</span><span style="color: navy"><b> -&gt; </b></span>diagnose.recordedDate = <span style="color: maroon">zeit</span> <i>&quot;erstbefund&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;zeitAntwort&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;zeitFeld&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;befunde&quot;</i><span style="color: navy">;</span>
-  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5074').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5095').answer.empty()<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>    qr.authored<b> as </b><span style="color: maroon">authored</span><span style="color: navy"><b> -&gt; </b></span>diagnose.recordedDate = <span style="color: maroon">authored</span> <i>&quot;ersatz&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;zeitErsatz&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
 </span><span style="color: navy">// </span><span style="color: green">Symptombeginn aus den Zeiten des Einsatzablaufs (Gruppe 5037)</span>
 <b>group </b>Symptombeginn<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">diagnose</span><span style="color: navy"> : </span>Condition<span style="color: navy">)</span><span style="color: navy"> {
-</span>  qr.item<b> as </b><span style="color: maroon">zeiten</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5037'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
-</span>    zeiten.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5040'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>  qr.item<b> as </b><span style="color: maroon">zeiten</span><b> where </b><span style="color: navy">(</span>linkId = 'ZeitenEinsatzablauf'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    zeiten.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'Symptombeginn'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
 </span>        antwort.value<b> as </b><span style="color: maroon">beginn</span><span style="color: navy"><b> -&gt; </b></span>diagnose.onset = <span style="color: maroon">beginn</span> <i>&quot;symptombeginn&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;symptombeginnAntwort&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;symptombeginnFeld&quot;</i><span style="color: navy">;</span>
-    zeiten.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5041'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+    zeiten.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'SymptombeginnGesichert'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
-</span>        antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><span style="color: navy"><b> -&gt; </b></span> diagnose.extension<b> as </b><span style="color: maroon">ext</span><span style="color: navy">, </span> ext.url = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit'</span><span style="color: navy">, </span> ext.value = <span style="color: maroon">wertcode</span> <i>&quot;sicherheit&quot;</i><span style="color: navy">;</span>
+</span>        antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><span style="color: navy"><b> -&gt; </b></span> diagnose.extension<b> as </b><span style="color: maroon">ext</span><span style="color: navy">, </span> ext.url = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit'</span><span style="color: navy">, </span> ext.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Coding'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">c</span><b> then </b>CodingOhneAnzeige<span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: maroon">c</span><span style="color: navy">)</span> <i>&quot;sicherheit&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;sicherheitAntwort&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;sicherheitFeld&quot;</i><span style="color: navy">;</span>
-    zeiten.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5039'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+    zeiten.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'SymptombeginnVor24h'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
-</span>        antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><span style="color: navy"><b> -&gt; </b></span> diagnose.extension<b> as </b><span style="color: maroon">ext</span><span style="color: navy">, </span> ext.url = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h'</span><span style="color: navy">, </span> ext.value = <span style="color: maroon">wertcode</span> <i>&quot;vor24h&quot;</i><span style="color: navy">;</span>
+</span>        antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><span style="color: navy"><b> -&gt; </b></span> diagnose.extension<b> as </b><span style="color: maroon">ext</span><span style="color: navy">, </span> ext.url = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h'</span><span style="color: navy">, </span> ext.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Coding'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">c</span><b> then </b>CodingOhneAnzeige<span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: maroon">c</span><span style="color: navy">)</span> <i>&quot;vor24h&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;vor24hAntwort&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;vor24hFeld&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;zeiten&quot;</i><span style="color: navy">;</span>
@@ -97,7 +100,7 @@
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-verdachtsdiagnosen"/>
   <status value="draft"/>
-  <date value="2026-12-14T22:50:31+00:00"/>
+  <date value="2026-12-15T11:34:30+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -140,10 +143,11 @@
     <mode value="target"/>
     <alias value="Condition"/>
   </structure>
+  <import value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"/>
   <group>
     <name value="AbschnittVerdachtsdiagnosen"/>
     <typeMode value="none"/>
-    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose&#xD;&#xA;Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar&#xD;&#xA;Condition.code                Antwort als Coding der Spezifikation, der Anzeigename zusätzlich als Text.&#xD;&#xA;Eine ConceptMap nach ICD-10-GM oder SNOMED CT gibt es noch nicht.&#xD;&#xA;Condition.verificationStatus  Konstante provisional&#xD;&#xA;Condition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.&#xD;&#xA;Condition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose&#xD;&#xA;Extensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),&#xD;&#xA;ebenfalls nur an der ersten Verdachtsdiagnose&#xD;&#xA;subject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat"/>
+    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose&#xD;&#xA;Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar&#xD;&#xA;Condition.code                Antwort als Coding der Spezifikation ohne Anzeigenamen, der Anzeigename der Antwort als Text.&#xD;&#xA;Eine ConceptMap nach ICD-10-GM oder SNOMED CT gibt es noch nicht.&#xD;&#xA;Condition.verificationStatus  Konstante provisional&#xD;&#xA;Condition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.&#xD;&#xA;Condition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose&#xD;&#xA;Extensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),&#xD;&#xA;ebenfalls nur an der ersten Verdachtsdiagnose&#xD;&#xA;subject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat"/>
     <input>
       <name value="qr"/>
       <type value="QuestionnaireResponse"/>
@@ -173,7 +177,7 @@
       <name value="abschnitt"/>
       <source>
         <context value="qr"/>
-        <condition value="item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5130').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5131').answer.exists()"/>
+        <condition value="item.where(linkId = 'Diagnosen').item.where(linkId = 'Diagnose').answer.exists()"/>
       </source>
       <target>
         <context value="dokument"/>
@@ -286,7 +290,7 @@
           <context value="qr"/>
           <element value="item"/>
           <variable value="diagnosen"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5130'"/>
+          <condition value="linkId = 'Diagnosen'"/>
         </source>
         <rule>
           <name value="feld"/>
@@ -294,7 +298,7 @@
             <context value="diagnosen"/>
             <element value="item"/>
             <variable value="feld"/>
-            <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5131'"/>
+            <condition value="linkId = 'Diagnose'"/>
           </source>
           <rule>
             <name value="ersteDiagnose"/>
@@ -575,11 +579,19 @@
         <context value="code"/>
         <contextType value="variable"/>
         <element value="coding"/>
-        <transform value="copy"/>
-        <parameter>
-          <valueId value="wertcode"/>
-        </parameter>
+        <variable value="c"/>
       </target>
+      <rule>
+        <name value="codeDerSpezifikation"/>
+        <source>
+          <context value="wertcode"/>
+        </source>
+        <dependent>
+          <name value="CodingOhneAnzeige"/>
+          <variable value="wertcode"/>
+          <variable value="c"/>
+        </dependent>
+      </rule>
       <rule>
         <name value="text"/>
         <source>
@@ -634,7 +646,7 @@
         <context value="qr"/>
         <element value="item"/>
         <variable value="befunde"/>
-        <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5074'"/>
+        <condition value="linkId = 'ErsteMesswerteUndBefunde'"/>
       </source>
       <rule>
         <name value="zeitFeld"/>
@@ -642,7 +654,7 @@
           <context value="befunde"/>
           <element value="item"/>
           <variable value="zeitFeld"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5095'"/>
+          <condition value="linkId = 'ZeitErsteWerte'"/>
         </source>
         <rule>
           <name value="zeitAntwort"/>
@@ -676,7 +688,7 @@
       <name value="zeitErsatz"/>
       <source>
         <context value="qr"/>
-        <condition value="item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5074').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5095').answer.empty()"/>
+        <condition value="item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()"/>
       </source>
       <rule>
         <name value="ersatz"/>
@@ -717,7 +729,7 @@
         <context value="qr"/>
         <element value="item"/>
         <variable value="zeiten"/>
-        <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"/>
+        <condition value="linkId = 'ZeitenEinsatzablauf'"/>
       </source>
       <rule>
         <name value="symptombeginnFeld"/>
@@ -725,7 +737,7 @@
           <context value="zeiten"/>
           <element value="item"/>
           <variable value="feld"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5040'"/>
+          <condition value="linkId = 'Symptombeginn'"/>
         </source>
         <rule>
           <name value="symptombeginnAntwort"/>
@@ -759,7 +771,7 @@
           <context value="zeiten"/>
           <element value="item"/>
           <variable value="feld"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5041'"/>
+          <condition value="linkId = 'SymptombeginnGesichert'"/>
         </source>
         <rule>
           <name value="sicherheitAntwort"/>
@@ -795,11 +807,17 @@
               <context value="ext"/>
               <contextType value="variable"/>
               <element value="value"/>
-              <transform value="copy"/>
+              <variable value="c"/>
+              <transform value="create"/>
               <parameter>
-                <valueId value="wertcode"/>
+                <valueString value="Coding"/>
               </parameter>
             </target>
+            <dependent>
+              <name value="CodingOhneAnzeige"/>
+              <variable value="wertcode"/>
+              <variable value="c"/>
+            </dependent>
           </rule>
         </rule>
       </rule>
@@ -809,7 +827,7 @@
           <context value="zeiten"/>
           <element value="item"/>
           <variable value="feld"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5039'"/>
+          <condition value="linkId = 'SymptombeginnVor24h'"/>
         </source>
         <rule>
           <name value="vor24hAntwort"/>
@@ -845,11 +863,17 @@
               <context value="ext"/>
               <contextType value="variable"/>
               <element value="value"/>
-              <transform value="copy"/>
+              <variable value="c"/>
+              <transform value="create"/>
               <parameter>
-                <valueId value="wertcode"/>
+                <valueString value="Coding"/>
               </parameter>
             </target>
+            <dependent>
+              <name value="CodingOhneAnzeige"/>
+              <variable value="wertcode"/>
+              <variable value="c"/>
+            </dependent>
           </rule>
         </rule>
       </rule>

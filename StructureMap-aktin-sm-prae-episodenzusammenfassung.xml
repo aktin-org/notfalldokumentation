@@ -39,13 +39,15 @@
 </span>  qr<span style="color: navy"><b> -&gt; </b></span> bundle.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
   qr<span style="color: navy"><b> -&gt; </b></span>bundle.type = <span style="color: blue">'document'</span> <i>&quot;typ&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">// </span><span style="color: green">Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen.</span>
-  qr.authored<b> as </b><span style="color: maroon">zeit</span><span style="color: navy"><b> -&gt; </b></span> bundle.timestamp = <b>create</b><span style="color: navy">(</span><span style="color: blue">'instant'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">zeitstempel</span><span style="color: navy">, </span> zeitstempel.value = <b>cast</b><span style="color: navy">(</span><span style="color: maroon">zeit</span><span style="color: navy">, </span><span style="color: blue">'string'</span><span style="color: navy">)</span> <i>&quot;zeitstempel&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Trägt authored nur ein Datum, entsteht kein Zeitstempel: Ein instant verlangt die Uhrzeit.</span>
+  qr.authored<b> as </b><span style="color: maroon">zeit</span><b> where </b><span style="color: navy">(</span>$this.toString().length() &gt; 10<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.timestamp = <b>create</b><span style="color: navy">(</span><span style="color: blue">'instant'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">zeitstempel</span><span style="color: navy">, </span> zeitstempel.value = <b>cast</b><span style="color: navy">(</span><span style="color: maroon">zeit</span><span style="color: navy">, </span><span style="color: blue">'string'</span><span style="color: navy">)</span> <i>&quot;zeitstempel&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">// </span><span style="color: green">Kennung des Bundles, Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle</span>
   <span style="color: navy">// </span><span style="color: green">und die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung.</span>
   qr<span style="color: navy"><b> -&gt; </b></span> bundle.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">bundleKennung</span><span style="color: navy">, </span> bundle.identifier<b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> kennung.system = <span style="color: blue">'urn:ietf:rfc:3986'</span><span style="color: navy">, </span> kennung.value = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">bundleKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> bundle.entry<b> as </b><span style="color: maroon">eintragDokument</span><span style="color: navy">, </span> eintragDokument.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Composition'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">dokument</span><span style="color: navy">, </span> dokument.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">dokumentKennung</span><span style="color: navy">, </span> eintragDokument.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">dokumentKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> bundle.entry<b> as </b><span style="color: maroon">eintragPerson</span><span style="color: navy">, </span> eintragPerson.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Patient'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">person</span><span style="color: navy">, </span> person.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">personKennung</span><span style="color: navy">, </span> eintragPerson.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">personKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> bundle.entry<b> as </b><span style="color: maroon">eintragEinsatz</span><span style="color: navy">, </span> eintragEinsatz.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Encounter'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">einsatz</span><span style="color: navy">, </span> einsatz.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">einsatzKennung</span><span style="color: navy">, </span> eintragEinsatz.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">einsatzKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> dokument.subject<b> as </b><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span> patientVerweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">personKennung</span><span style="color: navy">)</span><span style="color: navy">, </span> dokument.encounter<b> as </b><span style="color: maroon">einsatzVerweis</span><span style="color: navy">, </span> einsatzVerweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">einsatzKennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>    <span style="color: navy">// </span><span style="color: green">Die Composition trägt dieselbe Kennung wie das Bundle.</span>
     qr<span style="color: navy"><b> -&gt; </b></span> dokument.identifier<b> as </b><span style="color: maroon">dokumentKennzeichen</span><span style="color: navy">, </span> dokumentKennzeichen.system = <span style="color: blue">'urn:ietf:rfc:3986'</span><span style="color: navy">, </span> dokumentKennzeichen.value = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">bundleKennung</span><span style="color: navy">)</span> <i>&quot;dokumentKennung&quot;</i><span style="color: navy">;</span>
     qr<b> then </b>Dokumentkopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">)</span> <i>&quot;dokumentkopf&quot;</i><span style="color: navy">;</span>
+    qr<b> then </b>Hinweise<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">)</span> <i>&quot;hinweise&quot;</i><span style="color: navy">;</span>
     qr<b> then </b>Person<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">person</span><span style="color: navy">)</span> <i>&quot;person&quot;</i><span style="color: navy">;</span>
     qr<b> then </b>Einsatz<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">)</span> <i>&quot;einsatz&quot;</i><span style="color: navy">;</span>
     qr<b> then </b>AbschnittVitalparameter<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;vitalparameter&quot;</i><span style="color: navy">;</span>
@@ -66,28 +68,44 @@
 <span style="color: navy">}
 
 </span><span style="color: navy">// </span><span style="color: green">Person aus den Patientendaten (5051): Geschlecht (5054), Geburtsdatum (5058), Postleitzahl (5061)</span>
-<span style="color: navy">// </span><span style="color: green">und Krankenversichertennummer der GKV (5065). Name, übrige Anschrift und Kostenträger folgen.</span>
+<span style="color: navy">// </span><span style="color: green">Krankenversichertennummer der GKV (5065), Nachname (5055) und Vorname (5057), Pseudonym verwendet (5056). Übrige Anschrift und Kostenträger folgen.</span>
 <b>group </b>Person<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">person</span><span style="color: navy"> : </span>Patient<span style="color: navy">)</span><span style="color: navy"> {
 </span>  qr<span style="color: navy"><b> -&gt; </b></span> person.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-patient'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
-  qr.item<b> as </b><span style="color: maroon">kapitel</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5051'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
-</span>    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5054'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+  qr.item<b> as </b><span style="color: maroon">kapitel</span><b> where </b><span style="color: navy">(</span>linkId = 'Patientendaten'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    <span style="color: navy">// </span><span style="color: green">Name: Nachname (5055) und Vorname (5057) in einem HumanName</span>
+    <span style="color: navy">// </span><span style="color: green">Ist „Pseudonym verwendet“ (5056) mit Ja beantwortet, trägt der Name die Verwendung anonymous, sonst official.</span>
+    kapitel<b> where </b><span style="color: navy">(</span>item.where((linkId = 'PatName') or (linkId = 'PatVorname')).answer.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>person.name<b> as </b><span style="color: maroon">name</span><b> then</b><span style="color: navy"> {
+</span>      kapitel<b> where </b><span style="color: navy">(</span>item.where(linkId = 'PatPseudonym').answer.value.where(code = '01').exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>name.use = <span style="color: blue">'anonymous'</span> <i>&quot;pseudonym&quot;</i><span style="color: navy">;</span>
+      kapitel<b> where </b><span style="color: navy">(</span>item.where(linkId = 'PatPseudonym').answer.value.where(code = '01').empty()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>name.use = <span style="color: blue">'official'</span> <i>&quot;klarname&quot;</i><span style="color: navy">;</span>
+      kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'PatName'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
+</span>          antwort.value<b> as </b><span style="color: maroon">nachname</span><span style="color: navy"><b> -&gt; </b></span>name.family = <span style="color: maroon">nachname</span> <i>&quot;nachname&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;nachnameAntwort&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;nachnameFeld&quot;</i><span style="color: navy">;</span>
+      kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'PatVorname'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
+</span>          antwort.value<b> as </b><span style="color: maroon">vorname</span><span style="color: navy"><b> -&gt; </b></span>name.given = <span style="color: maroon">vorname</span> <i>&quot;vorname&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;vornameAntwort&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;vornameFeld&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;name&quot;</i><span style="color: navy">;</span>
+    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'Geschlecht'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
 </span>        antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">code</span><span style="color: navy"><b> -&gt; </b></span>person.gender = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">code</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-geschlecht'</span><span style="color: navy">, </span><span style="color: blue">'code'</span><span style="color: navy">)</span> <i>&quot;geschlecht&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;geschlechtAntwort&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;geschlechtFeld&quot;</i><span style="color: navy">;</span>
-    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5058'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'PatGebDat'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
 </span>        antwort.value<b> as </b><span style="color: maroon">datum</span><span style="color: navy"><b> -&gt; </b></span>person.birthDate = <span style="color: maroon">datum</span> <i>&quot;geburtsdatum&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;geburtsdatumAntwort&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;geburtsdatumFeld&quot;</i><span style="color: navy">;</span>
-    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5061'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'Plz'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
 </span>        antwort.value<b> as </b><span style="color: maroon">plz</span><span style="color: navy"><b> -&gt; </b></span> person.address<b> as </b><span style="color: maroon">anschrift</span><span style="color: navy">, </span> anschrift.postalCode = <span style="color: maroon">plz</span> <i>&quot;postleitzahl&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;postleitzahlAntwort&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;postleitzahlFeld&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">// </span><span style="color: green">Versichertennummer (5065): Nur eine Krankenversichertennummer der GKV (ein Großbuchstabe, neun Ziffern) wird zur Kennung der Person.</span>
     <span style="color: navy">// </span><span style="color: green">Andere Nummern gehören zum Kostenträger (Coverage, Priorität 2).</span>
-    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5065'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'VersNr'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>      <span style="color: navy">// </span><span style="color: green">Hat die Antwort nicht die Form einer Krankenversichertennummer der GKV, entsteht keine Kennung.</span>
       <span style="color: navy">// </span><span style="color: green">Die Laufzeitumgebung gibt dazu eine Meldung aus. Die Meldung nennt die Nummer nicht.</span>
       feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.matches('^[A-Z][0-9]{9}$').not()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Versichertennummer (5065): keine Krankenversichertennummer der GKV, nicht als Kennung der Person übernommen'<span style="color: navy">)</span> <i>&quot;versichertennummerOhneGkvForm&quot;</i><span style="color: navy">;</span>
@@ -107,28 +125,28 @@
   qr<span style="color: navy"><b> -&gt; </b></span> einsatz.class<b> as </b><span style="color: maroon">klasse</span><span style="color: navy">, </span> klasse.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/v3-ActCode'</span><span style="color: navy">, </span> klasse.code = <span style="color: blue">'FLD'</span><span style="color: navy">, </span> klasse.display = <span style="color: blue">'field'</span> <i>&quot;klasse&quot;</i><span style="color: navy">;</span>
   qr<span style="color: navy"><b> -&gt; </b></span>einsatz.subject = <span style="color: maroon">patient</span> <i>&quot;patient&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">// </span><span style="color: green">Zeitraum des Einsatzes aus den Zeiten des Einsatzablaufs (5037): Alarmierung (5043) bis Patientenübergabe (5049)</span>
-  qr.item<b> as </b><span style="color: maroon">zeiten</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5037'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
-</span>    zeiten.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5043'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+  qr.item<b> as </b><span style="color: maroon">zeiten</span><b> where </b><span style="color: navy">(</span>linkId = 'ZeitenEinsatzablauf'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    zeiten.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'ZeitAlarm'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
 </span>        antwort.value<b> as </b><span style="color: maroon">beginn</span><span style="color: navy"><b> -&gt; </b></span> einsatz.period<b> as </b><span style="color: maroon">zeitraum</span><span style="color: navy">, </span> zeitraum.start = <span style="color: maroon">beginn</span> <i>&quot;alarmierung&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;alarmierungAntwort&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;alarmierungFeld&quot;</i><span style="color: navy">;</span>
-    zeiten.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5049'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+    zeiten.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'ZeitUebergabePatient'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
 </span>        antwort.value<b> as </b><span style="color: maroon">ende</span><span style="color: navy"><b> -&gt; </b></span> einsatz.period<b> as </b><span style="color: maroon">zeitraum</span><span style="color: navy">, </span> zeitraum.end = <span style="color: maroon">ende</span> <i>&quot;uebergabe&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;uebergabeAntwort&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;uebergabeFeld&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;zeiten&quot;</i><span style="color: navy">;</span>
-  qr.item<b> as </b><span style="color: maroon">kapitel</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5001'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+  qr.item<b> as </b><span style="color: maroon">kapitel</span><b> where </b><span style="color: navy">(</span>linkId = 'Strukturdaten'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>    <span style="color: navy">// </span><span style="color: green">Projekt-ID (5004): Standort des dokumentierenden Rettungsmittels</span>
-    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5004'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'ProjektID'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Organization'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">standort</span><span style="color: navy">, </span> standort.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> einsatz.serviceProvider<b> as </b><span style="color: maroon">traeger</span><span style="color: navy">, </span> traeger.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> dokument.author<b> as </b><span style="color: maroon">autor</span><span style="color: navy">, </span> autor.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>        antwort<span style="color: navy"><b> -&gt; </b></span> standort.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-standort'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
         antwort.value<b> as </b><span style="color: maroon">projektId</span><span style="color: navy"><b> -&gt; </b></span> standort.identifier<b> as </b><span style="color: maroon">k</span><span style="color: navy">, </span> k.type<b> as </b><span style="color: maroon">typ</span><span style="color: navy">, </span> typ.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'PROJEKT'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Projekt-ID'</span><span style="color: navy">, </span> k.value = <span style="color: maroon">projektId</span> <i>&quot;projektId&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;standort&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;projektIdFeld&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">// </span><span style="color: green">Einsatznummer (5007): Kennung des Einsatzes und der Notfallepisode</span>
-    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5007'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+    kapitel.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'EinsatzNr'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> then</b><span style="color: navy"> {
 </span>        antwort.value<b> as </b><span style="color: maroon">nummer</span><span style="color: navy"><b> -&gt; </b></span> einsatz.identifier<b> as </b><span style="color: maroon">k</span><span style="color: navy">, </span> k.value = <span style="color: maroon">nummer</span> <i>&quot;einsatznummer&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;einsatznummerAntwort&quot;</i><span style="color: navy">;</span>
@@ -138,8 +156,8 @@
         antwort<span style="color: navy"><b> -&gt; </b></span>episode.status = <span style="color: blue">'active'</span> <i>&quot;status&quot;</i><span style="color: navy">;</span>
         antwort<span style="color: navy"><b> -&gt; </b></span>episode.patient = <span style="color: maroon">patient</span> <i>&quot;patient&quot;</i><span style="color: navy">;</span>
         <span style="color: navy">// </span><span style="color: green">Beginn der Notfallepisode ist die Alarmierung (5043)</span>
-        qr.item<b> as </b><span style="color: maroon">zeiten</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5037'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
-</span>          zeiten.item<b> as </b><span style="color: maroon">zeitFeld</span><b> where </b><span style="color: navy">(</span>linkId = '2.16.840.1.113883.2.6.60.9.2.5043'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+        qr.item<b> as </b><span style="color: maroon">zeiten</span><b> where </b><span style="color: navy">(</span>linkId = 'ZeitenEinsatzablauf'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          zeiten.item<b> as </b><span style="color: maroon">zeitFeld</span><b> where </b><span style="color: navy">(</span>linkId = 'ZeitAlarm'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>            zeitFeld.answer<b> as </b><span style="color: maroon">zeitAntwort</span><b> then</b><span style="color: navy"> {
 </span>              zeitAntwort.value<b> as </b><span style="color: maroon">beginn</span><span style="color: navy"><b> -&gt; </b></span> episode.period<b> as </b><span style="color: maroon">zeitraum</span><span style="color: navy">, </span> zeitraum.start = <span style="color: maroon">beginn</span> <i>&quot;beginn&quot;</i><span style="color: navy">;</span>
             <span style="color: navy">}</span> <i>&quot;beginnAntwort&quot;</i><span style="color: navy">;</span>
@@ -150,13 +168,26 @@
   <span style="color: navy">}</span> <i>&quot;strukturdaten&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
+</span><span style="color: navy">// </span><span style="color: green">Hinweise der Transformation: Fehlt eine Angabe, die das Dokument braucht, gibt die Laufzeitumgebung eine Meldung aus.</span>
+<span style="color: navy">// </span><span style="color: green">Die Meldungen nennen keine Werte. Das Dokument entsteht trotzdem.</span>
+<b>group </b>Hinweise<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse<span style="color: navy">)</span><span style="color: navy"> {
+</span>  qr<b> where </b><span style="color: navy">(</span>authored.exists() and (authored.toString().length() &lt;= 10)<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'authored ohne Uhrzeit: Das Bundle bekommt keinen Zeitstempel'<span style="color: navy">)</span> <i>&quot;authoredOhneUhrzeit&quot;</i><span style="color: navy">;</span>
+  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'MedikamentoeseTherapie').item.item.answer.exists() and (item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitAlarm').answer.empty() or item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitUebergabePatient').answer.empty())<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Alarmierung (5043) oder Patientenübergabe (5049) fehlt: Die Medikationsgaben tragen den Zeitpunkt der Dokumentation statt des Einsatzzeitraums'<span style="color: navy">)</span> <i>&quot;einsatzzeitraumFehlt&quot;</i><span style="color: navy">;</span>
+  qr<b> where </b><span style="color: navy">(</span>authored.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'authored fehlt: Dokumentdatum, Zeitstempel des Bundles und die Ersatzzeitpunkte der Befunde entfallen'<span style="color: navy">)</span> <i>&quot;authoredFehlt&quot;</i><span style="color: navy">;</span>
+  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Strukturdaten').item.where(linkId = 'EinsatzNr').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Einsatznummer (5007) fehlt: Einsatz und Notfallepisode haben keine Kennung'<span style="color: navy">)</span> <i>&quot;einsatznummerFehlt&quot;</i><span style="color: navy">;</span>
+  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Strukturdaten').item.where(linkId = 'ProjektID').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor'<span style="color: navy">)</span> <i>&quot;projektIdFehlt&quot;</i><span style="color: navy">;</span>
+  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Patientendaten').item.where(linkId = 'Geschlecht').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Geschlecht (5054) fehlt: Patient.gender bleibt leer'<span style="color: navy">)</span> <i>&quot;geschlechtFehlt&quot;</i><span style="color: navy">;</span>
+  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'ErsteMesswerteUndBefunde').exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Zeitpunkt Erstbefund (5095) fehlt: Die Befunde des Erstbefunds tragen den Zeitpunkt der Dokumentation'<span style="color: navy">)</span> <i>&quot;zeitpunktErstbefundFehlt&quot;</i><span style="color: navy">;</span>
+  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'AbschlussBefundeBT').exists() and item.where(linkId = 'AbschlussBefundeBT').item.where(linkId = 'ZeitWerte2').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Zeitpunkt Abschlussbefund (5222) fehlt: Die Befunde des Abschlussbefunds tragen den Zeitpunkt der Dokumentation'<span style="color: navy">)</span> <i>&quot;zeitpunktAbschlussbefundFehlt&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
 </span></pre></div>
   </text>
   <url value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung"/>
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-episodenzusammenfassung"/>
   <status value="draft"/>
-  <date value="2026-12-14T22:50:31+00:00"/>
+  <date value="2026-12-15T11:34:30+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -264,6 +295,7 @@
         <context value="qr"/>
         <element value="authored"/>
         <variable value="zeit"/>
+        <condition value="$this.toString().length() &gt; 10"/>
       </source>
       <target>
         <context value="bundle"/>
@@ -287,7 +319,7 @@
           <valueString value="string"/>
         </parameter>
       </target>
-      <documentation value="Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen."/>
+      <documentation value="Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen.&#xD;&#xA;Trägt authored nur ein Datum, entsteht kein Zeitstempel: Ein instant verlangt die Uhrzeit."/>
     </rule>
     <rule>
       <name value="dokument"/>
@@ -512,6 +544,16 @@
           <name value="Dokumentkopf"/>
           <variable value="qr"/>
           <variable value="dokument"/>
+        </dependent>
+      </rule>
+      <rule>
+        <name value="hinweise"/>
+        <source>
+          <context value="qr"/>
+        </source>
+        <dependent>
+          <name value="Hinweise"/>
+          <variable value="qr"/>
         </dependent>
       </rule>
       <rule>
@@ -746,7 +788,7 @@
   <group>
     <name value="Person"/>
     <typeMode value="none"/>
-    <documentation value="Person aus den Patientendaten (5051): Geschlecht (5054), Geburtsdatum (5058), Postleitzahl (5061)&#xD;&#xA;und Krankenversichertennummer der GKV (5065). Name, übrige Anschrift und Kostenträger folgen."/>
+    <documentation value="Person aus den Patientendaten (5051): Geschlecht (5054), Geburtsdatum (5058), Postleitzahl (5061)&#xD;&#xA;Krankenversichertennummer der GKV (5065), Nachname (5055) und Vorname (5057), Pseudonym verwendet (5056). Übrige Anschrift und Kostenträger folgen."/>
     <input>
       <name value="qr"/>
       <type value="QuestionnaireResponse"/>
@@ -784,15 +826,129 @@
         <context value="qr"/>
         <element value="item"/>
         <variable value="kapitel"/>
-        <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5051'"/>
+        <condition value="linkId = 'Patientendaten'"/>
       </source>
+      <rule>
+        <name value="name"/>
+        <source>
+          <context value="kapitel"/>
+          <condition value="item.where((linkId = 'PatName') or (linkId = 'PatVorname')).answer.exists()"/>
+        </source>
+        <target>
+          <context value="person"/>
+          <contextType value="variable"/>
+          <element value="name"/>
+          <variable value="name"/>
+        </target>
+        <rule>
+          <name value="pseudonym"/>
+          <source>
+            <context value="kapitel"/>
+            <condition value="item.where(linkId = 'PatPseudonym').answer.value.where(code = '01').exists()"/>
+          </source>
+          <target>
+            <context value="name"/>
+            <contextType value="variable"/>
+            <element value="use"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="anonymous"/>
+            </parameter>
+          </target>
+        </rule>
+        <rule>
+          <name value="klarname"/>
+          <source>
+            <context value="kapitel"/>
+            <condition value="item.where(linkId = 'PatPseudonym').answer.value.where(code = '01').empty()"/>
+          </source>
+          <target>
+            <context value="name"/>
+            <contextType value="variable"/>
+            <element value="use"/>
+            <transform value="copy"/>
+            <parameter>
+              <valueString value="official"/>
+            </parameter>
+          </target>
+        </rule>
+        <rule>
+          <name value="nachnameFeld"/>
+          <source>
+            <context value="kapitel"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="linkId = 'PatName'"/>
+          </source>
+          <rule>
+            <name value="nachnameAntwort"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+            </source>
+            <rule>
+              <name value="nachname"/>
+              <source>
+                <context value="antwort"/>
+                <element value="value"/>
+                <variable value="nachname"/>
+              </source>
+              <target>
+                <context value="name"/>
+                <contextType value="variable"/>
+                <element value="family"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueId value="nachname"/>
+                </parameter>
+              </target>
+            </rule>
+          </rule>
+        </rule>
+        <rule>
+          <name value="vornameFeld"/>
+          <source>
+            <context value="kapitel"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="linkId = 'PatVorname'"/>
+          </source>
+          <rule>
+            <name value="vornameAntwort"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+            </source>
+            <rule>
+              <name value="vorname"/>
+              <source>
+                <context value="antwort"/>
+                <element value="value"/>
+                <variable value="vorname"/>
+              </source>
+              <target>
+                <context value="name"/>
+                <contextType value="variable"/>
+                <element value="given"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueId value="vorname"/>
+                </parameter>
+              </target>
+            </rule>
+          </rule>
+        </rule>
+        <documentation value="Name: Nachname (5055) und Vorname (5057) in einem HumanName&#xD;&#xA;Ist „Pseudonym verwendet“ (5056) mit Ja beantwortet, trägt der Name die Verwendung anonymous, sonst official."/>
+      </rule>
       <rule>
         <name value="geschlechtFeld"/>
         <source>
           <context value="kapitel"/>
           <element value="item"/>
           <variable value="feld"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5054'"/>
+          <condition value="linkId = 'Geschlecht'"/>
         </source>
         <rule>
           <name value="geschlechtAntwort"/>
@@ -833,7 +989,7 @@
           <context value="kapitel"/>
           <element value="item"/>
           <variable value="feld"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5058'"/>
+          <condition value="linkId = 'PatGebDat'"/>
         </source>
         <rule>
           <name value="geburtsdatumAntwort"/>
@@ -867,7 +1023,7 @@
           <context value="kapitel"/>
           <element value="item"/>
           <variable value="feld"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5061'"/>
+          <condition value="linkId = 'Plz'"/>
         </source>
         <rule>
           <name value="postleitzahlAntwort"/>
@@ -907,7 +1063,7 @@
           <context value="kapitel"/>
           <element value="item"/>
           <variable value="feld"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5065'"/>
+          <condition value="linkId = 'VersNr'"/>
         </source>
         <rule>
           <name value="versichertennummerOhneGkvForm"/>
@@ -1120,7 +1276,7 @@
         <context value="qr"/>
         <element value="item"/>
         <variable value="zeiten"/>
-        <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"/>
+        <condition value="linkId = 'ZeitenEinsatzablauf'"/>
       </source>
       <rule>
         <name value="alarmierungFeld"/>
@@ -1128,7 +1284,7 @@
           <context value="zeiten"/>
           <element value="item"/>
           <variable value="feld"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5043'"/>
+          <condition value="linkId = 'ZeitAlarm'"/>
         </source>
         <rule>
           <name value="alarmierungAntwort"/>
@@ -1168,7 +1324,7 @@
           <context value="zeiten"/>
           <element value="item"/>
           <variable value="feld"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5049'"/>
+          <condition value="linkId = 'ZeitUebergabePatient'"/>
         </source>
         <rule>
           <name value="uebergabeAntwort"/>
@@ -1210,7 +1366,7 @@
         <context value="qr"/>
         <element value="item"/>
         <variable value="kapitel"/>
-        <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5001'"/>
+        <condition value="linkId = 'Strukturdaten'"/>
       </source>
       <rule>
         <name value="projektIdFeld"/>
@@ -1218,7 +1374,7 @@
           <context value="kapitel"/>
           <element value="item"/>
           <variable value="feld"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5004'"/>
+          <condition value="linkId = 'ProjektID'"/>
         </source>
         <rule>
           <name value="standort"/>
@@ -1390,7 +1546,7 @@
           <context value="kapitel"/>
           <element value="item"/>
           <variable value="feld"/>
-          <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5007'"/>
+          <condition value="linkId = 'EinsatzNr'"/>
         </source>
         <rule>
           <name value="einsatznummerAntwort"/>
@@ -1602,7 +1758,7 @@
               <context value="qr"/>
               <element value="item"/>
               <variable value="zeiten"/>
-              <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"/>
+              <condition value="linkId = 'ZeitenEinsatzablauf'"/>
             </source>
             <rule>
               <name value="beginnFeld"/>
@@ -1610,7 +1766,7 @@
                 <context value="zeiten"/>
                 <element value="item"/>
                 <variable value="zeitFeld"/>
-                <condition value="linkId = '2.16.840.1.113883.2.6.60.9.2.5043'"/>
+                <condition value="linkId = 'ZeitAlarm'"/>
               </source>
               <rule>
                 <name value="beginnAntwort"/>
@@ -1649,6 +1805,80 @@
         </rule>
         <documentation value="Einsatznummer (5007): Kennung des Einsatzes und der Notfallepisode"/>
       </rule>
+    </rule>
+  </group>
+  <group>
+    <name value="Hinweise"/>
+    <typeMode value="none"/>
+    <documentation value="Hinweise der Transformation: Fehlt eine Angabe, die das Dokument braucht, gibt die Laufzeitumgebung eine Meldung aus.&#xD;&#xA;Die Meldungen nennen keine Werte. Das Dokument entsteht trotzdem."/>
+    <input>
+      <name value="qr"/>
+      <type value="QuestionnaireResponse"/>
+      <mode value="source"/>
+    </input>
+    <rule>
+      <name value="authoredOhneUhrzeit"/>
+      <source>
+        <context value="qr"/>
+        <condition value="authored.exists() and (authored.toString().length() &lt;= 10)"/>
+        <logMessage value="'authored ohne Uhrzeit: Das Bundle bekommt keinen Zeitstempel'"/>
+      </source>
+    </rule>
+    <rule>
+      <name value="einsatzzeitraumFehlt"/>
+      <source>
+        <context value="qr"/>
+        <condition value="item.where(linkId = 'MedikamentoeseTherapie').item.item.answer.exists() and (item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitAlarm').answer.empty() or item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitUebergabePatient').answer.empty())"/>
+        <logMessage value="'Alarmierung (5043) oder Patientenübergabe (5049) fehlt: Die Medikationsgaben tragen den Zeitpunkt der Dokumentation statt des Einsatzzeitraums'"/>
+      </source>
+    </rule>
+    <rule>
+      <name value="authoredFehlt"/>
+      <source>
+        <context value="qr"/>
+        <condition value="authored.empty()"/>
+        <logMessage value="'authored fehlt: Dokumentdatum, Zeitstempel des Bundles und die Ersatzzeitpunkte der Befunde entfallen'"/>
+      </source>
+    </rule>
+    <rule>
+      <name value="einsatznummerFehlt"/>
+      <source>
+        <context value="qr"/>
+        <condition value="item.where(linkId = 'Strukturdaten').item.where(linkId = 'EinsatzNr').answer.empty()"/>
+        <logMessage value="'Einsatznummer (5007) fehlt: Einsatz und Notfallepisode haben keine Kennung'"/>
+      </source>
+    </rule>
+    <rule>
+      <name value="projektIdFehlt"/>
+      <source>
+        <context value="qr"/>
+        <condition value="item.where(linkId = 'Strukturdaten').item.where(linkId = 'ProjektID').answer.empty()"/>
+        <logMessage value="'Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor'"/>
+      </source>
+    </rule>
+    <rule>
+      <name value="geschlechtFehlt"/>
+      <source>
+        <context value="qr"/>
+        <condition value="item.where(linkId = 'Patientendaten').item.where(linkId = 'Geschlecht').answer.empty()"/>
+        <logMessage value="'Geschlecht (5054) fehlt: Patient.gender bleibt leer'"/>
+      </source>
+    </rule>
+    <rule>
+      <name value="zeitpunktErstbefundFehlt"/>
+      <source>
+        <context value="qr"/>
+        <condition value="item.where(linkId = 'ErsteMesswerteUndBefunde').exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()"/>
+        <logMessage value="'Zeitpunkt Erstbefund (5095) fehlt: Die Befunde des Erstbefunds tragen den Zeitpunkt der Dokumentation'"/>
+      </source>
+    </rule>
+    <rule>
+      <name value="zeitpunktAbschlussbefundFehlt"/>
+      <source>
+        <context value="qr"/>
+        <condition value="item.where(linkId = 'AbschlussBefundeBT').exists() and item.where(linkId = 'AbschlussBefundeBT').item.where(linkId = 'ZeitWerte2').answer.empty()"/>
+        <logMessage value="'Zeitpunkt Abschlussbefund (5222) fehlt: Die Befunde des Abschlussbefunds tragen den Zeitpunkt der Dokumentation'"/>
+      </source>
     </rule>
   </group>
 </StructureMap>

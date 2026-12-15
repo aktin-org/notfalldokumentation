@@ -22,7 +22,7 @@ You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir
 
 #### Constraints
 
-Diese Struktur ist abgeleitet von [ISiKMedikationsVerabreichung](https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&amp;canonical=https://gematik.de/fhir/isik/StructureDefinition/ISiKMedikationsVerabreichung) 
+Diese Struktur ist abgeleitet von [MedicationAdministration](http://hl7.org/fhir/R4/medicationadministration.html) 
 
 #### Terminology Bindings (Differential)
 
@@ -32,7 +32,7 @@ Diese Struktur ist abgeleitet von [ISiKMedikationsVerabreichung](https://simplif
 
 #### Constraints
 
-Diese Struktur ist abgeleitet von [ISiKMedikationsVerabreichung](https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&amp;canonical=https://gematik.de/fhir/isik/StructureDefinition/ISiKMedikationsVerabreichung) 
+Diese Struktur ist abgeleitet von [MedicationAdministration](http://hl7.org/fhir/R4/medicationadministration.html) 
 
  **Schlüsselelemente-Ansicht** 
 
@@ -42,7 +42,7 @@ Diese Struktur ist abgeleitet von [ISiKMedikationsVerabreichung](https://simplif
 
  **Differential-Ansicht** 
 
-Diese Struktur ist abgeleitet von [ISiKMedikationsVerabreichung](https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&amp;canonical=https://gematik.de/fhir/isik/StructureDefinition/ISiKMedikationsVerabreichung) 
+Diese Struktur ist abgeleitet von [MedicationAdministration](http://hl7.org/fhir/R4/medicationadministration.html) 
 
 #### Terminology Bindings (Differential)
 
@@ -54,7 +54,7 @@ Diese Struktur ist abgeleitet von [ISiKMedikationsVerabreichung](https://simplif
 
 #### Constraints
 
-Diese Struktur ist abgeleitet von [ISiKMedikationsVerabreichung](https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&amp;canonical=https://gematik.de/fhir/isik/StructureDefinition/ISiKMedikationsVerabreichung) 
+Diese Struktur ist abgeleitet von [MedicationAdministration](http://hl7.org/fhir/R4/medicationadministration.html) 
 
  
 
@@ -90,14 +90,14 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pra
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Im Notfalleinsatz verabreichtes Medikament oder verabreichte Infusion auf Basis von ISiKMedikationsVerabreichung (ISiK 6.0.0)",
+  "description" : "Im Notfalleinsatz verabreichtes Medikament oder verabreichte Infusion nach dem Vorbild von ISiKMedikationsVerabreichung (ISiK 6.0.0)",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
       "code" : "DEU"
     }]
   }],
-  "purpose" : "Hinweise, bitte beachten\n\nDieses AKTIN-Profil zu 'MedicationAdministration' ist direkt abgeleitet vom Profil des bekannten Bausteins 'ISiKMedikationsVerabreichung'.\nEs gibt die formalen Erfordernisse an, welche die AKTIN-spezifischen Eigenschaften\nzum existierendes Profil zusätzlich vorhanden sein müssen und welche Constraints gelten.\nDiese sind im 'Differential View' direkt ersichtlich.\n\nEs dient dem Aufzeigen der semantischen Annotationen des zugrundeliegenden Konzepts und optional der Bindung\nder Valusets an Antwort-Auswahllisten, kodierten Zusatzinformationen und Maßeinheiten.",
+  "purpose" : "Hinweise, bitte beachten\n\nDieses AKTIN-Profil zu 'MedicationAdministration' ist ein eigenständiges Profil nach dem Vorbild von 'ISiKMedikationsVerabreichung'.\nEs leitet nicht von 'ISiKMedikationsVerabreichung' ab, weil eine Vorgabe des Vorbilds eine Aussage des Datensatzes ausschließt.\nEs übernimmt die Festlegungen des Vorbilds und lockert nur diese Vorgabe. Die Abweichung und ihre Begründung\nstehen im Kommentar des Profils. Eine Instanz, die auch die strengere Vorgabe erfüllt, ist weiterhin nach 'ISiKMedikationsVerabreichung' gültig.",
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",
@@ -127,13 +127,13 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pra
   "kind" : "resource",
   "abstract" : false,
   "type" : "MedicationAdministration",
-  "baseDefinition" : "https://gematik.de/fhir/isik/StructureDefinition/ISiKMedikationsVerabreichung",
+  "baseDefinition" : "http://hl7.org/fhir/StructureDefinition/MedicationAdministration",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{
       "id" : "MedicationAdministration",
       "path" : "MedicationAdministration",
-      "comment" : "Profil ist Übersicht über AKTIN-spezifische Gegebenheiten",
+      "comment" : "Abbildung der Datenelemente:\nMedikamente (Medikamentengabe, 5200) und Infusionen (Infusionsgabe, 5201) in medicationCodeableConcept, je Gabe eine MedicationAdministration.\nDer Code der Spezifikation verbindet Wirkstoff und Applikationsweg, zum Beispiel 1001iv = Fentanyl i.v.\nDas FML-Mapping trennt beides: Wirkstoff nach SNOMED CT über aktin-cm-medikamente-wirkstoff und nach ATC über aktin-cm-medikamente-atc, Applikationsweg nach dosage.route über aktin-cm-medikamente-applikationsweg.\nDosis (MedikamentengabeDosis, 5202) und Infusionsmenge (InfusionsgabeMenge, 5203) sind Freitext und stehen in dosage.text. Ist die Angabe eine Zahl mit einer der Einheiten ml, mg, g oder µg, steht sie zusätzlich in dosage.dose. FHIR R4 verlangt dosage.dose oder dosage.rate[x], sobald dosage vorhanden ist (Invariante mad-1), und der Applikationsweg steht in dosage. Fehlt eine lesbare Menge, trägt dosage.dose deshalb die Extension data-absent-reason mit dem Wert unknown.\nCodes mit der Endung xx (vorbehandelt mit …) sind keine Gabe im Einsatz und folgen dem Profil aktin-pr-prae-vorbehandlung.\nFHIR verlangt effective[x]. Das Notfalleinsatzprotokoll kennt keinen Zeitpunkt je Gabe, deshalb gilt der Einsatzzeitraum von der Alarmierung (5043) bis zur Patientenübergabe (5049) als effectivePeriod. Fehlt eine der beiden Zeiten, gilt der Zeitpunkt der Dokumentation als effectiveDateTime.",
       "constraint" : [{
         "key" : "aktin-prae-med-1",
         "severity" : "error",
@@ -145,31 +145,63 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pra
     {
       "id" : "MedicationAdministration.status",
       "path" : "MedicationAdministration.status",
-      "patternCode" : "completed"
+      "patternCode" : "completed",
+      "mustSupport" : true
     },
     {
-      "id" : "MedicationAdministration.medication[x]:medicationCodeableConcept",
+      "id" : "MedicationAdministration.medication[x]",
       "path" : "MedicationAdministration.medication[x]",
-      "sliceName" : "medicationCodeableConcept",
-      "min" : 1,
       "type" : [{
         "code" : "CodeableConcept"
-      }]
+      }],
+      "mustSupport" : true
     },
     {
-      "id" : "MedicationAdministration.medication[x]:medicationCodeableConcept.coding:ATC-DE",
+      "id" : "MedicationAdministration.medication[x].coding",
+      "path" : "MedicationAdministration.medication[x].coding",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "pattern",
+          "path" : "$this"
+        }],
+        "rules" : "open"
+      },
+      "mustSupport" : true
+    },
+    {
+      "id" : "MedicationAdministration.medication[x].coding:ATC-DE",
       "path" : "MedicationAdministration.medication[x].coding",
       "sliceName" : "ATC-DE",
-      "short" : "ATC-Code nach der ConceptMap aktin-cm-medikamente-atc"
+      "short" : "ATC-Code nach der ConceptMap aktin-cm-medikamente-atc",
+      "min" : 0,
+      "max" : "*",
+      "type" : [{
+        "code" : "Coding",
+        "profile" : ["https://gematik.de/fhir/isik/StructureDefinition/ISiKATCCoding"]
+      }],
+      "patternCoding" : {
+        "system" : "http://fhir.de/CodeSystem/bfarm/atc"
+      },
+      "mustSupport" : true
     },
     {
-      "id" : "MedicationAdministration.medication[x]:medicationCodeableConcept.coding:SCT",
+      "id" : "MedicationAdministration.medication[x].coding:SCT",
       "path" : "MedicationAdministration.medication[x].coding",
       "sliceName" : "SCT",
-      "short" : "Wirkstoff nach der ConceptMap aktin-cm-medikamente-wirkstoff"
+      "short" : "Wirkstoff nach der ConceptMap aktin-cm-medikamente-wirkstoff",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Coding",
+        "profile" : ["https://gematik.de/fhir/isik/StructureDefinition/ISiKSnomedCTCoding"]
+      }],
+      "patternCoding" : {
+        "system" : "http://snomed.info/sct"
+      },
+      "mustSupport" : true
     },
     {
-      "id" : "MedicationAdministration.medication[x]:medicationCodeableConcept.coding:MIND-Medikament",
+      "id" : "MedicationAdministration.medication[x].coding:MIND-Medikament",
       "path" : "MedicationAdministration.medication[x].coding",
       "sliceName" : "MIND-Medikament",
       "short" : "Code der Werteliste „Medikamente“ (5200), verbindet Wirkstoff und Applikationsweg",
@@ -185,7 +217,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pra
       }
     },
     {
-      "id" : "MedicationAdministration.medication[x]:medicationCodeableConcept.coding:MIND-Infusion",
+      "id" : "MedicationAdministration.medication[x].coding:MIND-Infusion",
       "path" : "MedicationAdministration.medication[x].coding",
       "sliceName" : "MIND-Infusion",
       "short" : "Code der Werteliste „Infusionen“ (5201), verbindet Infusion und Applikationsweg",
@@ -201,12 +233,25 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pra
       }
     },
     {
+      "id" : "MedicationAdministration.medication[x].text",
+      "path" : "MedicationAdministration.medication[x].text",
+      "short" : "Anzeigename des Codes der Spezifikation, wie ihn die Antwort trägt",
+      "mustSupport" : true
+    },
+    {
       "id" : "MedicationAdministration.subject",
       "path" : "MedicationAdministration.subject",
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-patient"]
-      }]
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "MedicationAdministration.subject.reference",
+      "path" : "MedicationAdministration.subject.reference",
+      "min" : 1,
+      "mustSupport" : true
     },
     {
       "id" : "MedicationAdministration.context",
@@ -215,28 +260,70 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pra
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-einsatz"]
-      }]
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "MedicationAdministration.effective[x]",
+      "path" : "MedicationAdministration.effective[x]",
+      "comment" : "Das Notfalleinsatzprotokoll kennt keinen Zeitpunkt je Gabe. Zeitbezug ist deshalb der Einsatzzeitraum von der Alarmierung (5043) bis zur Patientenübergabe (5049) als effectivePeriod. Der Zeitraum sagt nur, dass die Gabe im Einsatz erfolgte, nicht wann. Fehlt eine der beiden Zeiten, gilt der Zeitpunkt der Dokumentation als effectiveDateTime.",
+      "mustSupport" : true
+    },
+    {
+      "id" : "MedicationAdministration.dosage",
+      "path" : "MedicationAdministration.dosage",
+      "mustSupport" : true
     },
     {
       "id" : "MedicationAdministration.dosage.text",
       "path" : "MedicationAdministration.dosage.text",
-      "short" : "Dosis einschließlich Einheit (5202) beziehungsweise Infusionsmenge (5203) als Freitext"
+      "short" : "Dosis einschließlich Einheit (5202) beziehungsweise Infusionsmenge (5203) als Freitext",
+      "mustSupport" : true
     },
     {
       "id" : "MedicationAdministration.dosage.route",
       "path" : "MedicationAdministration.dosage.route",
-      "short" : "Applikationsweg aus dem Code der Spezifikation"
+      "short" : "Applikationsweg aus dem Code der Spezifikation",
+      "mustSupport" : true
+    },
+    {
+      "id" : "MedicationAdministration.dosage.route.coding",
+      "path" : "MedicationAdministration.dosage.route.coding",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "pattern",
+          "path" : "$this"
+        }],
+        "rules" : "open"
+      },
+      "mustSupport" : true
     },
     {
       "id" : "MedicationAdministration.dosage.route.coding:SNOMED-CT",
       "path" : "MedicationAdministration.dosage.route.coding",
       "sliceName" : "SNOMED-CT",
-      "short" : "Applikationsweg nach der ConceptMap aktin-cm-medikamente-applikationsweg"
+      "short" : "Applikationsweg nach der ConceptMap aktin-cm-medikamente-applikationsweg",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Coding",
+        "profile" : ["https://gematik.de/fhir/isik/StructureDefinition/ISiKSnomedCTCoding"]
+      }],
+      "patternCoding" : {
+        "system" : "http://snomed.info/sct"
+      },
+      "mustSupport" : true,
+      "binding" : {
+        "strength" : "required",
+        "valueSet" : "https://gematik.de/fhir/isik/ValueSet/SctRouteOfAdministration"
+      }
     },
     {
       "id" : "MedicationAdministration.dosage.dose",
       "path" : "MedicationAdministration.dosage.dose",
-      "short" : "Infusionsmenge in ml, wenn als Zahl dokumentiert"
+      "short" : "Dosis oder Infusionsmenge als Menge, wenn als Zahl mit Einheit dokumentiert. Sonst data-absent-reason.",
+      "comment" : "Abweichung vom Vorbild ISiKMedikationsVerabreichung: Das Vorbild verlangt an der Dosis Wert, System und Code (MedicationQuantityDoseForm). Dosis und Infusionsmenge sind im Notfalleinsatzprotokoll Freitext oder fehlen. FHIR R4 verlangt zugleich dosage.dose oder dosage.rate[x], sobald dosage vorhanden ist (mad-1), und der Applikationsweg steht in dosage. Ist keine Menge lesbar, trägt dosage.dose deshalb die Extension data-absent-reason. Eine Gabe mit lesbarer Menge erfüllt auch die Vorgabe des Vorbilds.",
+      "mustSupport" : true
     }]
   }
 }

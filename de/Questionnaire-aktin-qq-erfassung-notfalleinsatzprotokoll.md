@@ -60,7 +60,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5001",
+    "linkId" : "Strukturdaten",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "Strukturdaten",
@@ -76,7 +77,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5002",
+      "linkId" : "Protokolltyp",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.Protokolltyp",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Protokolltyp",
@@ -94,7 +96,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5003",
+      "linkId" : "Standortkennung",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.Standortkennung",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Standortkennung",
@@ -116,7 +119,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5003-help",
+        "linkId" : "Standortkennung-help",
         "text" : "Sonderwerte: -1 = nicht dokumentiert; 99999999 = nicht bekannt",
         "type" : "display"
       }]
@@ -126,7 +129,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5004",
+      "linkId" : "ProjektID",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.ProjektID",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ProjektID",
@@ -143,7 +147,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5005",
+      "linkId" : "Leitstelle",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.Leitstelle",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Leitstelle",
@@ -160,7 +165,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5006",
+      "linkId" : "Softwarekennung",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.Softwarekennung",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Softwarekennung",
@@ -177,7 +183,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5007",
+      "linkId" : "EinsatzNr",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.EinsatzNr",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "EinsatzNr",
@@ -194,7 +201,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5008",
+      "linkId" : "PatNr",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.PatNr",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "PatNr",
@@ -211,7 +219,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5009",
+      "linkId" : "AuftrNr",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.AuftrNr",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "AuftrNr",
@@ -229,7 +238,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5010",
+    "linkId" : "RettungstechnischeDaten",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "RettungstechnischeDaten",
@@ -245,7 +255,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5011",
+      "linkId" : "Primaerschluessel",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.Primaerschluessel",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Primaerschluessel",
@@ -262,7 +273,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5012",
+      "linkId" : "EinsatzArt",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.EinsatzArt",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "EinsatzArt",
@@ -280,7 +292,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5013",
+      "linkId" : "Gemeindeschluessel",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.Gemeindeschluessel",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Gemeindeschluessel",
@@ -302,7 +315,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5013-help",
+        "linkId" : "Gemeindeschluessel-help",
         "text" : "Sonderwerte: -1 = nicht dokumentiert; 99999998 = Einsatzort im Ausland; 99999999 = nicht bekannt",
         "type" : "display"
       }]
@@ -312,7 +325,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5014",
+      "linkId" : "Postleitzahl",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.Postleitzahl",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Postleitzahl",
@@ -334,7 +348,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5014-help",
+        "linkId" : "Postleitzahl-help",
         "text" : "Sonderwerte: -1 = nicht dokumentiert; 99999 = nicht bekannt",
         "type" : "display"
       }]
@@ -344,7 +358,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5015",
+      "linkId" : "GeoEinsatzort",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.GeoEinsatzort",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GeoEinsatzort",
@@ -361,7 +376,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5016",
+      "linkId" : "EinsatzortTyp",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.EinsatzortTyp",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "EinsatzortTyp",
@@ -379,7 +395,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5017",
+      "linkId" : "RDTransport",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.RDTransport",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "RDTransport",
@@ -397,7 +414,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5018",
+      "linkId" : "AerztlBegleit",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.AerztlBegleit",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "AerztlBegleit",
@@ -415,7 +433,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5019",
+      "linkId" : "NotarztNachgefordert",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.NotarztNachgefordert",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "NotarztNachgefordert",
@@ -433,7 +452,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5020",
+      "linkId" : "TNANachgefordert",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.TNANachgefordert",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "TNANachgefordert",
@@ -451,7 +471,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5021",
+      "linkId" : "KeinTranspMitPat",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.KeinTranspMitPat",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "KeinTranspMitPat",
@@ -469,7 +490,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5022",
+      "linkId" : "KeinTranspOhnePat",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.KeinTranspOhnePat",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "KeinTranspOhnePat",
@@ -487,7 +509,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5023",
+      "linkId" : "DokRM",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.DokRM",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DokRM",
@@ -505,7 +528,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5024",
+      "linkId" : "BeteilRM",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.BeteilRM",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "BeteilRM",
@@ -523,7 +547,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5025",
+      "linkId" : "AerztlQualifikation",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.AerztlQualifikation",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "AerztlQualifikation",
@@ -541,7 +566,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5026",
+      "linkId" : "StatusPersonal",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.StatusPersonal",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "StatusPersonal",
@@ -559,7 +585,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5027",
+      "linkId" : "EinsatzOrtName",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.EinsatzOrtName",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "EinsatzOrtName",
@@ -577,7 +604,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5028",
+      "linkId" : "EinsatzStrasseName",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.EinsatzStrasseName",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "EinsatzStrasseName",
@@ -595,7 +623,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5029",
+      "linkId" : "KollapsBeobachtet",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.KollapsBeobachtet",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "KollapsBeobachtet",
@@ -613,7 +642,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5030",
+      "linkId" : "AnkunftVorRettungsdienst",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.AnkunftVorRettungsdienst",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "AnkunftVorRettungsdienst",
@@ -631,7 +661,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5031",
+      "linkId" : "NotarztName",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.NotarztName",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "NotarztName",
@@ -649,7 +680,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5032",
+      "linkId" : "AssistenzName",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.AssistenzName",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "AssistenzName",
@@ -667,7 +699,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5033",
+      "linkId" : "TeamName",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.TeamName",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "TeamName",
@@ -685,7 +718,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5034",
+      "linkId" : "RufnameFahrzeug",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.RufnameFahrzeug",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "RufnameFahrzeug",
@@ -703,7 +737,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5035",
+      "linkId" : "FehleinsatzGrund",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.FehleinsatzGrund",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "FehleinsatzGrund",
@@ -721,7 +756,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5036",
+      "linkId" : "Dokumentierend",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.Dokumentierend",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Dokumentierend",
@@ -740,7 +776,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5037",
+    "linkId" : "ZeitenEinsatzablauf",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "ZeitenEinsatzablauf",
@@ -756,7 +793,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5038",
+      "linkId" : "Einsatzdatum",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.Einsatzdatum",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Einsatzdatum",
@@ -773,7 +811,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5039",
+      "linkId" : "SymptombeginnVor24h",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.SymptombeginnVor24h",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "SymptombeginnVor24h",
@@ -791,7 +830,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5040",
+      "linkId" : "Symptombeginn",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.Symptombeginn",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Symptombeginn",
@@ -808,7 +848,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5041",
+      "linkId" : "SymptombeginnGesichert",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.SymptombeginnGesichert",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "SymptombeginnGesichert",
@@ -826,7 +867,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5042",
+      "linkId" : "ZeitNotfallmeldung",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitNotfallmeldung",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZeitNotfallmeldung",
@@ -843,7 +885,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5043",
+      "linkId" : "ZeitAlarm",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitAlarm",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZeitAlarm",
@@ -860,7 +903,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5044",
+      "linkId" : "ZeitAusruecken",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitAusruecken",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZeitAusruecken",
@@ -877,7 +921,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5045",
+      "linkId" : "ZeitAnkunftEinsatzort",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitAnkunftEinsatzort",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZeitAnkunftEinsatzort",
@@ -894,7 +939,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5046",
+      "linkId" : "ZeitAnkunftPatientPatientenkontakt",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitAnkunftPatientPatientenkontakt",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZeitAnkunftPatientPatientenkontakt",
@@ -911,7 +957,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5047",
+      "linkId" : "ZeitTransportbeginn",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitTransportbeginn",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZeitTransportbeginn",
@@ -928,7 +975,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5048",
+      "linkId" : "ZeitEintreffenTransportziel",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitEintreffenTransportziel",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZeitEintreffenTransportziel",
@@ -945,7 +993,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5049",
+      "linkId" : "ZeitUebergabePatient",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitUebergabePatient",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZeitUebergabePatient",
@@ -962,7 +1011,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5050",
+      "linkId" : "ZeitEinsatzende",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitEinsatzende",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZeitEinsatzende",
@@ -980,7 +1030,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5051",
+    "linkId" : "Patientendaten",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "Patientendaten",
@@ -1019,7 +1070,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5052",
+      "linkId" : "Alter",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Alter",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Alter",
@@ -1036,7 +1088,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5053",
+      "linkId" : "ValiditaetAlter",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.ValiditaetAlter",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ValiditaetAlter",
@@ -1054,7 +1107,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5054",
+      "linkId" : "Geschlecht",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Geschlecht",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Geschlecht",
@@ -1072,7 +1126,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5055",
+      "linkId" : "PatName",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.PatName",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "PatName",
@@ -1090,7 +1145,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5056",
+      "linkId" : "PatPseudonym",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.PatPseudonym",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "PatPseudonym",
@@ -1108,7 +1164,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5057",
+      "linkId" : "PatVorname",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.PatVorname",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "PatVorname",
@@ -1126,7 +1183,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5058",
+      "linkId" : "PatGebDat",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.PatGebDat",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "PatGebDat",
@@ -1143,7 +1201,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5059",
+      "linkId" : "GebDatGeschaetzt",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.GebDatGeschaetzt",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GebDatGeschaetzt",
@@ -1161,7 +1220,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5060",
+      "linkId" : "Strasse",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Strasse",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Strasse",
@@ -1179,7 +1239,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5061",
+      "linkId" : "Plz",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Plz",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Plz",
@@ -1197,7 +1258,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5062",
+      "linkId" : "Ort",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Ort",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Ort",
@@ -1215,7 +1277,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5063",
+      "linkId" : "Kasse",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Kasse",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Kasse",
@@ -1233,7 +1296,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5064",
+      "linkId" : "KasseNr",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.KasseNr",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "KasseNr",
@@ -1250,7 +1314,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5065",
+      "linkId" : "VersNr",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.VersNr",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "VersNr",
@@ -1267,7 +1332,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5066",
+      "linkId" : "Notfallgeschehen",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Notfallgeschehen",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Notfallgeschehen",
@@ -1285,7 +1351,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5067",
+      "linkId" : "BMIunter40",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.BMIunter40",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "BMIunter40",
@@ -1303,7 +1370,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5068",
+      "linkId" : "Versorgungssituation",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Versorgungssituation",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Versorgungssituation",
@@ -1321,7 +1389,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5069",
+      "linkId" : "AntikoagulanzienVorEreignis",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.AntikoagulanzienVorEreignis",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "AntikoagulanzienVorEreignis",
@@ -1339,7 +1408,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5070",
+      "linkId" : "Ersthelfermassnahmen",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Ersthelfermassnahmen",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Ersthelfermassnahmen",
@@ -1357,7 +1427,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5071",
+      "linkId" : "Dialysepflichtigkeit",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Dialysepflichtigkeit",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Dialysepflichtigkeit",
@@ -1375,7 +1446,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5072",
+      "linkId" : "Infektiositaet",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Infektiositaet",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Infektiositaet",
@@ -1393,7 +1465,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5073",
+      "linkId" : "VitalProblem",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.VitalProblem",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "VitalProblem",
@@ -1412,7 +1485,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5074",
+    "linkId" : "ErsteMesswerteUndBefunde",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "ErsteMesswerteUndBefunde",
@@ -1428,7 +1502,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5075",
+      "linkId" : "Bewusstsein1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Bewusstsein1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Bewusstsein1",
@@ -1446,7 +1521,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5076",
+      "linkId" : "GlasgowComaScale1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GlasgowComaScale1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GlasgowComaScale1",
@@ -1468,7 +1544,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5076-help",
+        "linkId" : "GlasgowComaScale1-help",
         "text" : "Sonderwerte: -1 = nicht untersucht; 99 = nicht beurteilbar",
         "type" : "display"
       }]
@@ -1478,7 +1554,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5077",
+      "linkId" : "NeurologischeAuffaelligkeiten1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.NeurologischeAuffaelligkeiten1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "NeurologischeAuffaelligkeiten1",
@@ -1503,7 +1580,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5078",
+      "linkId" : "SystolischerBlutdruck1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.SystolischerBlutdruck1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "SystolischerBlutdruck1",
@@ -1525,7 +1603,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5078-help",
+        "linkId" : "SystolischerBlutdruck1-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar",
         "type" : "display"
       }]
@@ -1535,7 +1613,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5079",
+      "linkId" : "EKGBefund1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.EKGBefund1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "EKGBefund1",
@@ -1560,7 +1639,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5080",
+      "linkId" : "Herzfrequenz1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Herzfrequenz1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Herzfrequenz1",
@@ -1582,7 +1662,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5080-help",
+        "linkId" : "Herzfrequenz1-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 999 = nicht beurteilbar",
         "type" : "display"
       }]
@@ -1599,7 +1679,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5081",
+      "linkId" : "Atemfrequenz1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Atemfrequenz1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Atemfrequenz1",
@@ -1621,7 +1702,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5081-help",
+        "linkId" : "Atemfrequenz1-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 99 = nicht beurteilbar",
         "type" : "display"
       }]
@@ -1638,7 +1719,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5082",
+      "linkId" : "Sauerstoffsaettigung1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Sauerstoffsaettigung1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Sauerstoffsaettigung1",
@@ -1660,7 +1742,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5082-help",
+        "linkId" : "Sauerstoffsaettigung1-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar",
         "type" : "display"
       }]
@@ -1677,7 +1759,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5083",
+      "linkId" : "Rekapillarisierungszeit",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Rekapillarisierungszeit",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Rekapillarisierungszeit",
@@ -1699,7 +1782,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5083-help",
+        "linkId" : "Rekapillarisierungszeit-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 11 = größer 10 Sekunden",
         "type" : "display"
       }]
@@ -1709,7 +1792,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5084",
+      "linkId" : "Schmerzempfinden1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Schmerzempfinden1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Schmerzempfinden1",
@@ -1731,7 +1815,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5084-help",
+        "linkId" : "Schmerzempfinden1-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 99 = nicht beurteilbar",
         "type" : "display"
       }]
@@ -1741,7 +1825,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5085",
+      "linkId" : "Schmerzerleben",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Schmerzerleben",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Schmerzerleben",
@@ -1777,7 +1862,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5086",
+      "linkId" : "Blutzuckerwert1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Blutzuckerwert1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Blutzuckerwert1",
@@ -1799,7 +1885,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5086-help",
+        "linkId" : "Blutzuckerwert1-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 997 = low; 998 = high; 999 = nicht messbar",
         "type" : "display"
       }]
@@ -1809,7 +1895,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5087",
+      "linkId" : "BlutzuckerEinheit",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.BlutzuckerEinheit",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "BlutzuckerEinheit",
@@ -1838,7 +1925,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5088",
+      "linkId" : "Temperatur",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Temperatur",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Temperatur",
@@ -1860,7 +1948,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5088-help",
+        "linkId" : "Temperatur-help",
         "text" : "Sonderwerte: -1.0 = nicht gemessen; 99.9 = nicht messbar",
         "type" : "display"
       }]
@@ -1870,7 +1958,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5089",
+      "linkId" : "Atmung1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Atmung1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Atmung1",
@@ -1888,7 +1977,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5090",
+      "linkId" : "Hautbefunde",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Hautbefunde",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Hautbefunde",
@@ -1906,7 +1996,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5091",
+      "linkId" : "Psyche1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Psyche1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Psyche1",
@@ -1924,7 +2015,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5092",
+      "linkId" : "Pupillenweite1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Pupillenweite1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Pupillenweite1",
@@ -1942,7 +2034,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5093",
+      "linkId" : "Lichtreaktion1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Lichtreaktion1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Lichtreaktion1",
@@ -1967,7 +2060,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5094",
+      "linkId" : "EtCO2Wert1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.EtCO2Wert1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "EtCO2Wert1",
@@ -1989,7 +2083,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5094-help",
+        "linkId" : "EtCO2Wert1-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar",
         "type" : "display"
       }]
@@ -1999,7 +2093,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5095",
+      "linkId" : "ZeitErsteWerte",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.ZeitErsteWerte",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZeitErsteWerte",
@@ -2016,7 +2111,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5096",
+      "linkId" : "GCSAugenOeffnen1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GCSAugenOeffnen1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GCSAugenOeffnen1",
@@ -2034,7 +2130,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5097",
+      "linkId" : "GCSVerbaleReaktion1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GCSVerbaleReaktion1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GCSVerbaleReaktion1",
@@ -2052,7 +2149,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5098",
+      "linkId" : "GCSMotorischArmRechts1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GCSMotorischArmRechts1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GCSMotorischArmRechts1",
@@ -2070,7 +2168,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5099",
+      "linkId" : "GCSMotorischArmLinks1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GCSMotorischArmLinks1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GCSMotorischArmLinks1",
@@ -2088,7 +2187,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5100",
+      "linkId" : "GCSMotorischBeinRechts1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GCSMotorischBeinRechts1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GCSMotorischBeinRechts1",
@@ -2106,7 +2206,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5101",
+      "linkId" : "GCSMotorischBeinLinks1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GCSMotorischBeinLinks1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GCSMotorischBeinLinks1",
@@ -2124,7 +2225,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5102",
+      "linkId" : "NeurologischeAuffaelligkeitenSonstige1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.NeurologischeAuffaelligkeitenSonstige1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "NeurologischeAuffaelligkeitenSonstige1",
@@ -2142,7 +2244,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5103",
+      "linkId" : "ExtremitaetenbewegungArmRechts1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.ExtremitaetenbewegungArmRechts1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ExtremitaetenbewegungArmRechts1",
@@ -2160,7 +2263,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5104",
+      "linkId" : "ExtremitaetenbewegungArmLinks1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.ExtremitaetenbewegungArmLinks1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ExtremitaetenbewegungArmLinks1",
@@ -2178,7 +2282,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5105",
+      "linkId" : "ExtremitaetenbewegungBeinRechts1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.ExtremitaetenbewegungBeinRechts1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ExtremitaetenbewegungBeinRechts1",
@@ -2196,7 +2301,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5106",
+      "linkId" : "ExtremitaetenbewegungBeinLinks1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.ExtremitaetenbewegungBeinLinks1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ExtremitaetenbewegungBeinLinks1",
@@ -2214,7 +2320,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5107",
+      "linkId" : "PupillenweiteRechts1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.PupillenweiteRechts1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "PupillenweiteRechts1",
@@ -2232,7 +2339,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5108",
+      "linkId" : "PupillenweiteLinks1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.PupillenweiteLinks1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "PupillenweiteLinks1",
@@ -2250,7 +2358,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5109",
+      "linkId" : "LichtreaktionRechts1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.LichtreaktionRechts1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "LichtreaktionRechts1",
@@ -2268,7 +2377,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5110",
+      "linkId" : "LichtreaktionLinks1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.LichtreaktionLinks1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "LichtreaktionLinks1",
@@ -2293,7 +2403,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5111",
+      "linkId" : "DiastolischerBlutdruck1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.DiastolischerBlutdruck1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DiastolischerBlutdruck1",
@@ -2315,7 +2426,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5111-help",
+        "linkId" : "DiastolischerBlutdruck1-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar",
         "type" : "display"
       }]
@@ -2325,7 +2436,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5112",
+      "linkId" : "SauerstoffsaettigungRaumluft1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.SauerstoffsaettigungRaumluft1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "SauerstoffsaettigungRaumluft1",
@@ -2343,7 +2455,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5113",
+      "linkId" : "HerzfrequenzRhythmisch1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.HerzfrequenzRhythmisch1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "HerzfrequenzRhythmisch1",
@@ -2361,7 +2474,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5114",
+      "linkId" : "qSOFA",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.qSOFA",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "qSOFA",
@@ -2383,7 +2497,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5114-help",
+        "linkId" : "qSOFA-help",
         "text" : "Sonderwerte: 99 = nicht errechenbar",
         "type" : "display"
       }]
@@ -2393,7 +2507,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5115",
+      "linkId" : "NEWS2Score",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.NEWS2Score",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "NEWS2Score",
@@ -2415,7 +2530,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5115-help",
+        "linkId" : "NEWS2Score-help",
         "text" : "Sonderwerte: 99 = nicht errechenbar",
         "type" : "display"
       }]
@@ -2426,7 +2541,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5116",
+    "linkId" : "ErstbefundeVerlegung",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "ErstbefundeVerlegung",
@@ -2442,7 +2558,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5117",
+      "linkId" : "VBeatmung",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.VBeatmung",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "VBeatmung",
@@ -2460,7 +2577,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5118",
+      "linkId" : "VBeatmungDetail",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.VBeatmungDetail",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "VBeatmungDetail",
@@ -2478,7 +2596,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5119",
+      "linkId" : "KatecholaminPflicht",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.KatecholaminPflicht",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "KatecholaminPflicht",
@@ -2496,7 +2615,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5120",
+      "linkId" : "KatecholaminTherapie",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.KatecholaminTherapie",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "KatecholaminTherapie",
@@ -2514,7 +2634,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5121",
+      "linkId" : "FortlaufendSedierung",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.FortlaufendSedierung",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "FortlaufendSedierung",
@@ -2532,7 +2653,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5122",
+      "linkId" : "VigilanzMinderung",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.VigilanzMinderung",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "VigilanzMinderung",
@@ -2550,7 +2672,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5123",
+      "linkId" : "InvasivBlutdruck",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.InvasivBlutdruck",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "InvasivBlutdruck",
@@ -2568,7 +2691,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5124",
+      "linkId" : "SpezDevices",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.SpezDevices",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "SpezDevices",
@@ -2594,7 +2718,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5125",
+      "linkId" : "AnzahlPerfusor",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.AnzahlPerfusor",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "AnzahlPerfusor",
@@ -2612,7 +2737,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5126",
+    "linkId" : "EinschaetzungVerlegungsarzt",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinschaetzungVerlegungsarzt",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "EinschaetzungVerlegungsarzt",
@@ -2628,7 +2754,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5127",
+      "linkId" : "IndikationArztbegleitung",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinschaetzungVerlegungsarzt.IndikationArztbegleitung",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "IndikationArztbegleitung",
@@ -2646,7 +2773,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5128",
+      "linkId" : "ZDringlichkeit",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinschaetzungVerlegungsarzt.ZDringlichkeit",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZDringlichkeit",
@@ -2664,7 +2792,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5129",
+      "linkId" : "IndikationIT",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinschaetzungVerlegungsarzt.IndikationIT",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "IndikationIT",
@@ -2683,7 +2812,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5130",
+    "linkId" : "Diagnosen",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "Diagnosen",
@@ -2699,7 +2829,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5131",
+      "linkId" : "Diagnose",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.Diagnose",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Diagnose",
@@ -2717,7 +2848,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5132",
+      "linkId" : "DiagnoseSonstige_ZNS",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeZNS",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DiagnoseSonstige_ZNS",
@@ -2735,7 +2867,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5133",
+      "linkId" : "DiagnoseSonstige_HerzKreislauf",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeHerzKreislauf",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DiagnoseSonstige_HerzKreislauf",
@@ -2753,7 +2886,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5134",
+      "linkId" : "DiagnoseSonstige_Atmung",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeAtmung",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DiagnoseSonstige_Atmung",
@@ -2771,7 +2905,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5135",
+      "linkId" : "DiagnoseSonstige_Abdomen",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeAbdomen",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DiagnoseSonstige_Abdomen",
@@ -2789,7 +2924,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5136",
+      "linkId" : "DiagnoseSonstige_Psychiatrie",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigePsychiatrie",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DiagnoseSonstige_Psychiatrie",
@@ -2807,7 +2943,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5137",
+      "linkId" : "DiagnoseSonstige_Stoffwechsel",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeStoffwechsel",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DiagnoseSonstige_Stoffwechsel",
@@ -2825,7 +2962,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5138",
+      "linkId" : "DiagnoseSonstige_Paediatrie",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigePaediatrie",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DiagnoseSonstige_Paediatrie",
@@ -2843,7 +2981,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5139",
+      "linkId" : "DiagnoseSonstige_Gynaekologie",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeGynaekologie",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DiagnoseSonstige_Gynaekologie",
@@ -2861,7 +3000,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5140",
+      "linkId" : "DiagnoseSonstige_Sonstige",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeSonstige",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DiagnoseSonstige_Sonstige",
@@ -2879,7 +3019,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5141",
+      "linkId" : "Heimbeatmung",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.Heimbeatmung",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Heimbeatmung",
@@ -2897,7 +3038,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5142",
+      "linkId" : "Heimsauerstoff",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.Heimsauerstoff",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Heimsauerstoff",
@@ -2915,7 +3057,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5143",
+      "linkId" : "Erstdiagnosen",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.Erstdiagnosen",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Erstdiagnosen",
@@ -2934,7 +3077,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5144",
+    "linkId" : "VerletzungenDetails",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "VerletzungenDetails",
@@ -2950,7 +3094,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5145",
+      "linkId" : "Verletzungsmuster",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Verletzungsmuster",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Verletzungsmuster",
@@ -2968,7 +3113,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5146",
+      "linkId" : "Unfallursache",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Unfallursache",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Unfallursache",
@@ -2986,7 +3132,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5147",
+      "linkId" : "Unfallmechanismus",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Unfallmechanismus",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Unfallmechanismus",
@@ -3004,7 +3151,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5148",
+      "linkId" : "Unfallhergang",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Unfallhergang",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Unfallhergang",
@@ -3022,7 +3170,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5149",
+      "linkId" : "HelmPat",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.HelmPat",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "HelmPat",
@@ -3040,7 +3189,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5150",
+      "linkId" : "Penetrierend",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Penetrierend",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Penetrierend",
@@ -3058,7 +3208,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5151",
+      "linkId" : "Instabil",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Instabil",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Instabil",
@@ -3076,7 +3227,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5152",
+      "linkId" : "SensomotorDefizit",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.SensomotorDefizit",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "SensomotorDefizit",
@@ -3094,7 +3246,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5153",
+      "linkId" : "Amputation",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Amputation",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Amputation",
@@ -3112,7 +3265,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5154",
+      "linkId" : "Unfallhergang2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Unfallhergang2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Unfallhergang2",
@@ -3130,7 +3284,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5155",
+      "linkId" : "VerletzungenSonstige",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.VerletzungenSonstige",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "VerletzungenSonstige",
@@ -3148,7 +3303,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5156",
+      "linkId" : "GewaltSonstige",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.GewaltSonstige",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GewaltSonstige",
@@ -3167,7 +3323,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5157",
+    "linkId" : "Scores",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Scores",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "Scores",
@@ -3183,7 +3340,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5158",
+      "linkId" : "NACAScore",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Scores.NACAScore",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "NACAScore",
@@ -3201,7 +3359,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5159",
+      "linkId" : "MNACAScore",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Scores.MNACAScore",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "MNACAScore",
@@ -3220,7 +3379,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5160",
+    "linkId" : "RDMassnahmen",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "RDMassnahmen",
@@ -3236,7 +3396,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5161",
+      "linkId" : "Airway",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.Airway",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Airway",
@@ -3254,7 +3415,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5162",
+      "linkId" : "Atemunterst",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.Atemunterst",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Atemunterst",
@@ -3272,7 +3434,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5163",
+      "linkId" : "CirculationZugang",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.CirculationZugang",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "CirculationZugang",
@@ -3290,7 +3453,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5164",
+      "linkId" : "SpezMassn",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.SpezMassn",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "SpezMassn",
@@ -3308,7 +3472,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5165",
+      "linkId" : "EKG12Kanal",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.EKG12Kanal",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "EKG12Kanal",
@@ -3326,7 +3491,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5166",
+      "linkId" : "Medizintechnik",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.Medizintechnik",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Medizintechnik",
@@ -3344,7 +3510,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5167",
+      "linkId" : "LagTrans",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.LagTrans",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "LagTrans",
@@ -3362,7 +3529,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5168",
+      "linkId" : "DurchfHeilkundlMassn",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.DurchfHeilkundlMassn",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DurchfHeilkundlMassn",
@@ -3380,7 +3548,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5169",
+      "linkId" : "Behandlungspfad",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.Behandlungspfad",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Behandlungspfad",
@@ -3397,7 +3566,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5170",
+      "linkId" : "Airway2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.Airway2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Airway2",
@@ -3426,7 +3596,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5171",
+      "linkId" : "EndotrachealGroesse",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.EndotrachealGroesse",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "EndotrachealGroesse",
@@ -3454,7 +3625,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5172",
+      "linkId" : "SauerstoffgabeLiterMin",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.SauerstoffgabeLiterMin",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "SauerstoffgabeLiterMin",
@@ -3479,7 +3651,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5173",
+      "linkId" : "IntubationVersuchAnzahl",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.IntubationVersuchAnzahl",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "IntubationVersuchAnzahl",
@@ -3496,7 +3669,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5174",
+      "linkId" : "CirculationZugang2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.CirculationZugang2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "CirculationZugang2",
@@ -3514,7 +3688,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5283",
+      "linkId" : "GefaesszugangEintrag",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GefaesszugangEintrag",
@@ -3530,7 +3705,8 @@
           "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
           "valueBoolean" : false
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5175",
+        "linkId" : "ZugangArt",
+        "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangArt",
         "code" : [{
           "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
           "code" : "ZugangArt",
@@ -3548,7 +3724,8 @@
           "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
           "valueBoolean" : false
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5176",
+        "linkId" : "ZugangArtSonstige",
+        "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangArtSonstige",
         "code" : [{
           "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
           "code" : "ZugangArtSonstige",
@@ -3566,7 +3743,8 @@
           "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
           "valueBoolean" : false
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5177",
+        "linkId" : "ZugangOrt",
+        "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangOrt",
         "code" : [{
           "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
           "code" : "ZugangOrt",
@@ -3584,7 +3762,8 @@
           "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
           "valueBoolean" : false
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5178",
+        "linkId" : "ZugangOrtSonstige",
+        "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangOrtSonstige",
         "code" : [{
           "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
           "code" : "ZugangOrtSonstige",
@@ -3602,7 +3781,8 @@
           "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
           "valueBoolean" : false
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5179",
+        "linkId" : "ZugangSeite",
+        "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangSeite",
         "code" : [{
           "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
           "code" : "ZugangSeite",
@@ -3620,7 +3800,8 @@
           "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
           "valueBoolean" : false
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5180",
+        "linkId" : "ZugangGroesse",
+        "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangGroesse",
         "code" : [{
           "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
           "code" : "ZugangGroesse",
@@ -3638,7 +3819,8 @@
           "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
           "valueBoolean" : false
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5181",
+        "linkId" : "ZugangGroesseSonstige",
+        "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangGroesseSonstige",
         "code" : [{
           "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
           "code" : "ZugangGroesseSonstige",
@@ -3664,7 +3846,8 @@
           "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
           "valueBoolean" : false
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5182",
+        "linkId" : "ZugangAnzahl",
+        "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangAnzahl",
         "code" : [{
           "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
           "code" : "ZugangAnzahl",
@@ -3682,7 +3865,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5183",
+      "linkId" : "ZugangErschwert",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.ZugangErschwert",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZugangErschwert",
@@ -3700,7 +3884,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5184",
+      "linkId" : "Beatmung",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.Beatmung",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Beatmung",
@@ -3718,7 +3903,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5185",
+      "linkId" : "BeatmungFiO2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.BeatmungFiO2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "BeatmungFiO2",
@@ -3742,7 +3928,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5186",
+      "linkId" : "BeatmungAF",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.BeatmungAF",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "BeatmungAF",
@@ -3766,7 +3953,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5187",
+      "linkId" : "BeatmungAMV",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.BeatmungAMV",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "BeatmungAMV",
@@ -3790,7 +3978,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5188",
+      "linkId" : "BeatmungPEEP",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.BeatmungPEEP",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "BeatmungPEEP",
@@ -3814,7 +4003,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5189",
+      "linkId" : "BeatmungPmax",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.BeatmungPmax",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "BeatmungPmax",
@@ -3831,7 +4021,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5190",
+      "linkId" : "DefiArtGeraet",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.DefiArtGeraet",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DefiArtGeraet",
@@ -3849,7 +4040,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5191",
+      "linkId" : "DefiSchockZ1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.DefiSchockZ1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DefiSchockZ1",
@@ -3874,7 +4066,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5192",
+      "linkId" : "DefiSchockAnzahl",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.DefiSchockAnzahl",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DefiSchockAnzahl",
@@ -3914,7 +4107,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5193",
+      "linkId" : "DefiSchockEnergie",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.DefiSchockEnergie",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DefiSchockEnergie",
@@ -3931,7 +4125,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5194",
+      "linkId" : "MassnahmenWeitere",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.MassnahmenWeitere",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "MassnahmenWeitere",
@@ -3949,7 +4144,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5195",
+      "linkId" : "MassnahmenLagerungSonstige",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.MassnahmenLagerungSonstige",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "MassnahmenLagerungSonstige",
@@ -3975,7 +4171,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5196",
+      "linkId" : "MassnahmenSpritzenpumpenAnzahl",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.MassnahmenSpritzenpumpenAnzahl",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "MassnahmenSpritzenpumpenAnzahl",
@@ -3992,7 +4189,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5197",
+      "linkId" : "MassnahmenSonstige",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.MassnahmenSonstige",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "MassnahmenSonstige",
@@ -4010,7 +4208,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5198",
+      "linkId" : "DurchfHeilkundlMassnText",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.DurchfHeilkundlMassnText",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DurchfHeilkundlMassnText",
@@ -4029,7 +4228,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5199",
+    "linkId" : "MedikamentoeseTherapie",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "MedikamentoeseTherapie",
@@ -4045,7 +4245,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5281",
+      "linkId" : "MedikamentengabeEintrag",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.MedikamentengabeEintrag",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "MedikamentengabeEintrag",
@@ -4061,7 +4262,8 @@
           "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
           "valueBoolean" : false
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5200",
+        "linkId" : "Medikamentengabe",
+        "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.MedikamentengabeEintrag.Medikamentengabe",
         "code" : [{
           "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
           "code" : "Medikamentengabe",
@@ -4079,7 +4281,8 @@
           "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
           "valueBoolean" : false
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5202",
+        "linkId" : "MedikamentengabeDosis",
+        "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.MedikamentengabeEintrag.MedikamentengabeDosis",
         "code" : [{
           "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
           "code" : "MedikamentengabeDosis",
@@ -4098,7 +4301,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5282",
+      "linkId" : "InfusionsgabeEintrag",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.InfusionsgabeEintrag",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "InfusionsgabeEintrag",
@@ -4114,7 +4318,8 @@
           "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
           "valueBoolean" : false
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5201",
+        "linkId" : "Infusionsgabe",
+        "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.InfusionsgabeEintrag.Infusionsgabe",
         "code" : [{
           "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
           "code" : "Infusionsgabe",
@@ -4132,7 +4337,8 @@
           "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
           "valueBoolean" : false
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5203",
+        "linkId" : "InfusionsgabeMenge",
+        "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.InfusionsgabeEintrag.InfusionsgabeMenge",
         "code" : [{
           "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
           "code" : "InfusionsgabeMenge",
@@ -4151,7 +4357,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5204",
+      "linkId" : "Lysetherapie",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.Lysetherapie",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Lysetherapie",
@@ -4169,7 +4376,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5205",
+      "linkId" : "LysetherapieBeginn",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.LysetherapieBeginn",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "LysetherapieBeginn",
@@ -4187,7 +4395,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5206",
+    "linkId" : "AbschlussBefundeBT",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "AbschlussBefundeBT",
@@ -4203,7 +4412,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5207",
+      "linkId" : "Bewusstsein2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Bewusstsein2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Bewusstsein2",
@@ -4221,7 +4431,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5208",
+      "linkId" : "GlasgowComaScale2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.GlasgowComaScale2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GlasgowComaScale2",
@@ -4243,7 +4454,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5208-help",
+        "linkId" : "GlasgowComaScale2-help",
         "text" : "Sonderwerte: -1 = nicht untersucht; 99 = nicht beurteilbar",
         "type" : "display"
       }]
@@ -4253,7 +4464,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5209",
+      "linkId" : "NeurologischeAuffaelligkeiten2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.NeurologischeAuffaelligkeiten2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "NeurologischeAuffaelligkeiten2",
@@ -4278,7 +4490,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5210",
+      "linkId" : "SystolischerBlutdruck2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.SystolischerBlutdruck2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "SystolischerBlutdruck2",
@@ -4300,7 +4513,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5210-help",
+        "linkId" : "SystolischerBlutdruck2-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar",
         "type" : "display"
       }]
@@ -4310,7 +4523,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5211",
+      "linkId" : "EKGBefund2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.EKGBefund2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "EKGBefund2",
@@ -4335,7 +4549,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5212",
+      "linkId" : "Herzfrequenz2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Herzfrequenz2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Herzfrequenz2",
@@ -4357,7 +4572,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5212-help",
+        "linkId" : "Herzfrequenz2-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 999 = nicht beurteilbar",
         "type" : "display"
       }]
@@ -4374,7 +4589,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5213",
+      "linkId" : "Atemfrequenz2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Atemfrequenz2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Atemfrequenz2",
@@ -4396,7 +4612,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5213-help",
+        "linkId" : "Atemfrequenz2-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 99 = nicht beurteilbar",
         "type" : "display"
       }]
@@ -4413,7 +4629,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5214",
+      "linkId" : "Sauerstoffsaettigung2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Sauerstoffsaettigung2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Sauerstoffsaettigung2",
@@ -4435,7 +4652,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5214-help",
+        "linkId" : "Sauerstoffsaettigung2-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar",
         "type" : "display"
       }]
@@ -4445,7 +4662,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5215",
+      "linkId" : "Schmerzempfinden2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Schmerzempfinden2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Schmerzempfinden2",
@@ -4467,7 +4685,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5215-help",
+        "linkId" : "Schmerzempfinden2-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 99 = nicht beurteilbar",
         "type" : "display"
       }]
@@ -4477,7 +4695,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5216",
+      "linkId" : "Atmung2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Atmung2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Atmung2",
@@ -4495,7 +4714,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5217",
+      "linkId" : "Psyche2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Psyche2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Psyche2",
@@ -4513,7 +4733,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5218",
+      "linkId" : "Pupillenweite2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Pupillenweite2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Pupillenweite2",
@@ -4531,7 +4752,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5219",
+      "linkId" : "Lichtreaktion2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Lichtreaktion2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Lichtreaktion2",
@@ -4549,7 +4771,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5220",
+      "linkId" : "SoSiTransport",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.SoSiTransport",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "SoSiTransport",
@@ -4567,7 +4790,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5221",
+      "linkId" : "OrtPatUeberg",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.OrtPatUeberg",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "OrtPatUeberg",
@@ -4585,7 +4809,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5222",
+      "linkId" : "ZeitWerte2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.ZeitWerte2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZeitWerte2",
@@ -4602,7 +4827,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5223",
+      "linkId" : "NeurologieVerlauf",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.NeurologieVerlauf",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "NeurologieVerlauf",
@@ -4628,7 +4854,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5224",
+      "linkId" : "GCSWert2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.GCSWert2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "GCSWert2",
@@ -4645,7 +4872,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5225",
+      "linkId" : "NeurologischeAuffaelligkeitenSonstige2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.NeurologischeAuffaelligkeitenSonstige2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "NeurologischeAuffaelligkeitenSonstige2",
@@ -4663,7 +4891,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5226",
+      "linkId" : "ExtremitaetenbewegungArmRechts2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.ExtremitaetenbewegungArmRechts2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ExtremitaetenbewegungArmRechts2",
@@ -4681,7 +4910,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5227",
+      "linkId" : "ExtremitaetenbewegungArmLinks2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.ExtremitaetenbewegungArmLinks2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ExtremitaetenbewegungArmLinks2",
@@ -4699,7 +4929,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5228",
+      "linkId" : "ExtremitaetenbewegungBeinRechts2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.ExtremitaetenbewegungBeinRechts2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ExtremitaetenbewegungBeinRechts2",
@@ -4717,7 +4948,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5229",
+      "linkId" : "ExtremitaetenbewegungBeinLinks2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.ExtremitaetenbewegungBeinLinks2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ExtremitaetenbewegungBeinLinks2",
@@ -4735,7 +4967,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5230",
+      "linkId" : "PupillenweiteRechts2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.PupillenweiteRechts2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "PupillenweiteRechts2",
@@ -4753,7 +4986,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5231",
+      "linkId" : "PupillenweiteLinks2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.PupillenweiteLinks2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "PupillenweiteLinks2",
@@ -4771,7 +5005,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5232",
+      "linkId" : "LichtreaktionRechts2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.LichtreaktionRechts2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "LichtreaktionRechts2",
@@ -4789,7 +5024,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5233",
+      "linkId" : "LichtreaktionLinks2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.LichtreaktionLinks2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "LichtreaktionLinks2",
@@ -4814,7 +5050,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5234",
+      "linkId" : "DiastolischerBlutdruck2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.DiastolischerBlutdruck2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "DiastolischerBlutdruck2",
@@ -4836,7 +5073,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5234-help",
+        "linkId" : "DiastolischerBlutdruck2-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar",
         "type" : "display"
       }]
@@ -4846,7 +5083,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5235",
+      "linkId" : "SauerstoffsaettigungRaumluft2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.SauerstoffsaettigungRaumluft2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "SauerstoffsaettigungRaumluft2",
@@ -4864,7 +5102,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5236",
+      "linkId" : "HerzfrequenzRhythmisch2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.HerzfrequenzRhythmisch2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "HerzfrequenzRhythmisch2",
@@ -4882,7 +5121,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5237",
+      "linkId" : "OrtPatUebergSonstige",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.OrtPatUebergSonstige",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "OrtPatUebergSonstige",
@@ -4900,7 +5140,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5238",
+      "linkId" : "UebergVerzoegert",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.UebergVerzoegert",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "UebergVerzoegert",
@@ -4918,7 +5159,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5239",
+      "linkId" : "UebergName",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.UebergName",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "UebergName",
@@ -4936,7 +5178,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5240",
+      "linkId" : "Bemerkungen",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Bemerkungen",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Bemerkungen",
@@ -4954,7 +5197,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5241",
+    "linkId" : "AbschlussBefundeBTAV",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBTAV",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "AbschlussBefundeBTAV",
@@ -4988,7 +5232,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5242",
+      "linkId" : "Blutzuckerwert2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBTAV.Blutzuckerwert2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Blutzuckerwert2",
@@ -5010,7 +5255,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5242-help",
+        "linkId" : "Blutzuckerwert2-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 997 = low; 998 = high; 999 = nicht messbar",
         "type" : "display"
       }]
@@ -5027,7 +5272,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5243",
+      "linkId" : "EtCO2Wert2",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBTAV.EtCO2Wert2",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "EtCO2Wert2",
@@ -5049,7 +5295,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5243-help",
+        "linkId" : "EtCO2Wert2-help",
         "text" : "Sonderwerte: -1 = nicht gemessen; 999 = nicht messbar",
         "type" : "display"
       }]
@@ -5060,7 +5306,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5244",
+    "linkId" : "Zielklinik",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Zielklinik",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "Zielklinik",
@@ -5076,7 +5323,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5245",
+      "linkId" : "NummerZK",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Zielklinik.NummerZK",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "NummerZK",
@@ -5098,7 +5346,7 @@
             }]
           }
         }],
-        "linkId" : "2.16.840.1.113883.2.6.60.9.2.5245-help",
+        "linkId" : "NummerZK-help",
         "text" : "Sonderwerte: 000009998 = sonstige Zielklinik; 000009999 = anderes Transportziel (z.B. Arztpraxis)",
         "type" : "display"
       }]
@@ -5108,7 +5356,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5246",
+      "linkId" : "AnmeldungPatient",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Zielklinik.AnmeldungPatient",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "AnmeldungPatient",
@@ -5126,7 +5375,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5247",
+      "linkId" : "AnmeldungWo",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Zielklinik.AnmeldungWo",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "AnmeldungWo",
@@ -5144,7 +5394,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5248",
+      "linkId" : "AnmeldungWoSonstige",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Zielklinik.AnmeldungWoSonstige",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "AnmeldungWoSonstige",
@@ -5162,7 +5413,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5249",
+      "linkId" : "Transportziel",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Zielklinik.Transportziel",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Transportziel",
@@ -5181,7 +5433,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5250",
+    "linkId" : "EinsatzBesonderheiten",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinsatzBesonderheiten",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "EinsatzBesonderheiten",
@@ -5197,7 +5450,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5251",
+      "linkId" : "Einsatzbesonderheiten",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinsatzBesonderheiten.Einsatzbesonderheiten",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Einsatzbesonderheiten",
@@ -5215,7 +5469,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5252",
+      "linkId" : "PreEmergencyStatus",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinsatzBesonderheiten.PreEmergencyStatus",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "PreEmergencyStatus",
@@ -5234,7 +5489,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5253",
+    "linkId" : "Reanimation",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Reanimation",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "Reanimation",
@@ -5250,7 +5506,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5254",
+      "linkId" : "Reanimationssituation",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Reanimation.Reanimationssituation",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Reanimationssituation",
@@ -5269,7 +5526,8 @@
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
       "valueBoolean" : false
     }],
-    "linkId" : "2.16.840.1.113883.2.6.60.9.2.5255",
+    "linkId" : "ReanimationDetails",
+    "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails",
     "code" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
       "code" : "ReanimationDetails",
@@ -5285,7 +5543,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5256",
+      "linkId" : "Reanimationstechnik",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.Reanimationstechnik",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "Reanimationstechnik",
@@ -5303,7 +5562,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5257",
+      "linkId" : "URKRSTST",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.URKRSTST",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "URKRSTST",
@@ -5321,7 +5581,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5258",
+      "linkId" : "SPORT",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.SPORT",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "SPORT",
@@ -5339,7 +5600,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5259",
+      "linkId" : "ZEOFR",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZEOFR",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZEOFR",
@@ -5356,7 +5618,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5260",
+      "linkId" : "ZCKB",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZCKB",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZCKB",
@@ -5374,7 +5637,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5261",
+      "linkId" : "ZCHDM",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZCHDM",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZCHDM",
@@ -5392,7 +5656,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5262",
+      "linkId" : "ZCDEFI",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZCDEFI",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZCDEFI",
@@ -5410,7 +5675,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5263",
+      "linkId" : "ZHDM",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZHDM",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZHDM",
@@ -5427,7 +5693,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5264",
+      "linkId" : "ZDEFI1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZDEFI1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZDEFI1",
@@ -5444,7 +5711,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5265",
+      "linkId" : "ZROSC1",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZROSC1",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZROSC1",
@@ -5461,7 +5729,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5266",
+      "linkId" : "ROSC",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ROSC",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ROSC",
@@ -5479,7 +5748,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5267",
+      "linkId" : "KHAUF",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.KHAUF",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "KHAUF",
@@ -5497,7 +5767,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5268",
+      "linkId" : "ZTOD",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZTOD",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ZTOD",
@@ -5514,7 +5785,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5269",
+      "linkId" : "ReanimationJa",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ReanimationJa",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ReanimationJa",
@@ -5532,7 +5804,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5270",
+      "linkId" : "ReanimationFeedback",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ReanimationFeedback",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ReanimationFeedback",
@@ -5550,7 +5823,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5271",
+      "linkId" : "ReanimationTelefon",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ReanimationTelefon",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ReanimationTelefon",
@@ -5568,7 +5842,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5272",
+      "linkId" : "ReanimationNein",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ReanimationNein",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ReanimationNein",
@@ -5586,7 +5861,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5273",
+      "linkId" : "ReanimationNeinSonstige",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ReanimationNeinSonstige",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ReanimationNeinSonstige",
@@ -5604,7 +5880,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5274",
+      "linkId" : "UrsacheSonstige",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.UrsacheSonstige",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "UrsacheSonstige",
@@ -5622,7 +5899,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5275",
+      "linkId" : "KollapsBeobachtetSonstige",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.KollapsBeobachtetSonstige",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "KollapsBeobachtetSonstige",
@@ -5640,7 +5918,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5276",
+      "linkId" : "BeginnHDMSonstige",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.BeginnHDMSonstige",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "BeginnHDMSonstige",
@@ -5658,7 +5937,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5277",
+      "linkId" : "ErsteDefiSonstige",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ErsteDefiSonstige",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "ErsteDefiSonstige",
@@ -5676,7 +5956,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5278",
+      "linkId" : "TodInfo",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.TodInfo",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "TodInfo",
@@ -5694,7 +5975,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5279",
+      "linkId" : "TodArt",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.TodArt",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "TodArt",
@@ -5712,7 +5994,8 @@
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],
-      "linkId" : "2.16.840.1.113883.2.6.60.9.2.5280",
+      "linkId" : "TodZeit",
+      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.TodZeit",
       "code" : [{
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
         "code" : "TodZeit",

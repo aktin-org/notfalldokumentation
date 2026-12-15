@@ -129,7 +129,32 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pra
     "element" : [{
       "id" : "Observation",
       "path" : "Observation",
-      "comment" : "Abbildung: Alter (5052). Das Alter ist im Notfalleinsatzprotokoll verpflichtend, das Geburtsdatum nicht. Ist das Geburtsdatum bekannt, steht es zusätzlich in Patient.birthDate (aktin-pr-patient). Bezugspunkt des Alters ist die Eintreffzeit. Das Alter ist bewusst eine Observation und keine Extension an Patient: Es ist im Einsatz oft geschätzt, es gilt nur zu einem Zeitpunkt, und für die Beobachtung gibt es Standardcodes."
+      "comment" : "Abbildung: Alter (5052). Die Angabe, ob das Alter gesichert oder geschätzt ist (5053), steht in der Extension alterSicherheit. Das Alter ist im Notfalleinsatzprotokoll verpflichtend, das Geburtsdatum nicht. Ist das Geburtsdatum bekannt, steht es zusätzlich in Patient.birthDate (aktin-pr-patient). Bezugspunkt des Alters ist die Eintreffzeit. Das Alter ist bewusst eine Observation und keine Extension an Patient: Es ist im Einsatz oft geschätzt, es gilt nur zu einem Zeitpunkt, und für die Beobachtung gibt es Standardcodes."
+    },
+    {
+      "id" : "Observation.extension",
+      "path" : "Observation.extension",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "value",
+          "path" : "url"
+        }],
+        "ordered" : false,
+        "rules" : "open"
+      }
+    },
+    {
+      "id" : "Observation.extension:alterSicherheit",
+      "path" : "Observation.extension",
+      "sliceName" : "alterSicherheit",
+      "short" : "Alter gesichert oder geschätzt (5053)",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Extension",
+        "profile" : ["http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-alter-sicherheit"]
+      }],
+      "mustSupport" : true
     },
     {
       "id" : "Observation.status",

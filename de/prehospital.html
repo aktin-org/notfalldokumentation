@@ -574,17 +574,17 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td>1</td>
       <td>Kern der Übergabe: Person, Symptombeginn, erste Messwerte und Befunde, Vitalparameter bei Übergabe, Verdachtsdiagnose, Medikation, dazu der Standort des Rettungsmittels als Autor des Dokuments</td>
-      <td>64</td>
+      <td>67</td>
     </tr>
     <tr>
       <td>2</td>
       <td>Weitere kodierte Kernangaben, für die ein Zielprofil neu entsteht: Anamnese, Verletzungsmuster, Kernmaßnahmen, Abschlussbefunde, Eckdaten der Reanimation, Adresse und Kostenträger</td>
-      <td>42</td>
+      <td>41</td>
     </tr>
     <tr>
       <td>3</td>
       <td>Detailangaben zu den Stufen 1 und 2: Details zu Gefäßzugang, Beatmung und Defibrillation, Seitenbefunde bei Übergabe</td>
-      <td>57</td>
+      <td>55</td>
     </tr>
     <tr>
       <td>4</td>
@@ -696,10 +696,10 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td>5053</td>
       <td>Alter gesichert oder geschätzt<br /><code class="language-plaintext highlighter-rouge">ValiditaetAlter</code></td>
-      <td>Patient.birthDate (Zusatzangabe)</td>
-      <td>aktin-pr-patient</td>
-      <td>3</td>
-      <td> </td>
+      <td>Observation (Extension am Alter)</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-alter.html">aktin-pr-prae-alter</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br />Extension <a href="StructureDefinition-aktin-xt-prae-alter-sicherheit.html">aktin-xt-prae-alter-sicherheit</a></td>
     </tr>
     <tr>
       <td>5054</td>
@@ -2089,9 +2089,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>5235</td>
       <td>SpO₂ bei Raumluft gemessen<br /><code class="language-plaintext highlighter-rouge">SauerstoffsaettigungRaumluft2</code></td>
       <td>Observation</td>
-      <td>neu</td>
-      <td>3</td>
-      <td> </td>
+      <td><a href="StructureDefinition-aktin-pr-prae-spo2-raumluft.html">aktin-pr-prae-spo2-raumluft</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br />SNOMED CT: <code class="language-plaintext highlighter-rouge">722742002</code> Breathing room air</td>
     </tr>
     <tr>
       <td>5236</td>
@@ -2121,9 +2121,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>5242</td>
       <td>Blutzucker (letzter Wert)<br /><code class="language-plaintext highlighter-rouge">Blutzuckerwert2</code></td>
       <td>Observation</td>
-      <td>neu</td>
-      <td>2</td>
-      <td>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
+      <td><a href="StructureDefinition-aktin-pr-prae-blutzucker.html">aktin-pr-prae-blutzucker</a></td>
+      <td>1</td>
+      <td>FHIR-Profil neu erstellt.<br />SNOMED CT: <code class="language-plaintext highlighter-rouge">434912009</code> Blood glucose concentration<br />Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf.</td>
     </tr>
     <tr>
       <td>5243</td>
@@ -2354,7 +2354,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="profile-der-priorität-1">Profile der Priorität 1</h4>
 
-<p>Für die 64 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.</p>
+<p>Für die 67 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.</p>
 
 <ul>
   <li><strong>Wiederverwendete Profile.</strong> Blutdruck, Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Schmerzstärke, Glasgow Coma Scale, Pupillenweite, Pupillenreaktion und die Angaben zur Person verwenden unverändert die Profile des Szenarios Notaufnahme.</li>
@@ -2486,8 +2486,8 @@ Die Zuordnungen nach SNOMED CT sind fachlich vorgeprüft, und die Codes sind geg
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-14 22:50:00 +0000">
-    2026-12-14
+  <span title="2026-12-15 11:34:00 +0000">
+    2026-12-15
   </span>
 
           <br/>

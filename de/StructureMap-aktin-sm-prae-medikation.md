@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-medikation",
   "status" : "draft",
-  "date" : "2026-12-14T22:50:31+00:00",
+  "date" : "2026-12-15T11:34:30+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -62,10 +62,11 @@
     "mode" : "target",
     "alias" : "MedicationStatement"
   }],
+  "import" : ["http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"],
   "group" : [{
     "name" : "AbschnittMedikation",
     "typeMode" : "none",
-    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nGruppe \"Medikamentöse Therapie\" (5199) mit den wiederholbaren Untergruppen\r\n- \"Einzelne Medikamentengabe\" (5281): Medikamente (5200), Dosis (5202)\r\n- \"Einzelne Infusionsgabe\" (5282):    Infusionen (5201), Infusionsmenge (5203)\r\nZiel:   je Untergruppe eine Ressource:\r\n- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,\r\nzum Beispiel 1001iv = Fentanyl i.v.\r\n- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx\r\n(\"vorbehandelt mit ...\"), zum Beispiel 1097xx.\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nEs bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.\r\nEs legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.\r\nJe Ressource eine UUID als id, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt.\r\nÜbersetzung der Codes:\r\n- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)\r\n- ATC:              ConceptMap aktin-cm-medikamente-atc\r\n- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg\r\nDosis und Infusionsmenge sind Freitext und stehen in dosage.text. Die Zuordnung zum\r\nMedikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nGruppe \"Medikamentöse Therapie\" (5199) mit den wiederholbaren Untergruppen\r\n- \"Einzelne Medikamentengabe\" (5281): Medikamente (5200), Dosis (5202)\r\n- \"Einzelne Infusionsgabe\" (5282):    Infusionen (5201), Infusionsmenge (5203)\r\nZiel:   je Untergruppe eine Ressource:\r\n- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,\r\nzum Beispiel 1001iv = Fentanyl i.v.\r\n- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx\r\n(\"vorbehandelt mit ...\"), zum Beispiel 1097xx.\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nEs bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.\r\nEs legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.\r\nJe Ressource eine UUID als id, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt.\r\nÜbersetzung der Codes:\r\n- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)\r\n- ATC:              ConceptMap aktin-cm-medikamente-atc\r\n- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg\r\nDosis und Infusionsmenge sind Freitext und stehen in dosage.text. Ist die Angabe eine Zahl\r\nmit einer der Einheiten ml, mg, g oder µg, steht sie zusätzlich in dosage.dose. Zulässig sind höchstens zwei\r\nNachkommastellen. Eine Zahl mit Punkt oder Komma vor genau drei Ziffern ist mehrdeutig und gilt als nicht lesbar.\r\nDer Code der Spezifikation steht ohne Anzeigenamen im Medikament, der Anzeigename der Antwort in medication.text. Die Zuordnung zum\r\nMedikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.\r\nZeitbezug einer Gabe ist der Einsatzzeitraum (5043 bis 5049), ersatzweise der Zeitpunkt der Dokumentation.",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -95,7 +96,7 @@
       "name" : "abschnitt",
       "source" : [{
         "context" : "qr",
-        "condition" : "item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5199').item.item.answer.where(value.code != '999999').exists()"
+        "condition" : "item.where(linkId = 'MedikamentoeseTherapie').item.item.answer.where(value.code != '999999').exists()"
       }],
       "target" : [{
         "context" : "dokument",
@@ -208,7 +209,7 @@
           "context" : "qr",
           "element" : "item",
           "variable" : "kapitel",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5199'"
+          "condition" : "linkId = 'MedikamentoeseTherapie'"
         }],
         "rule" : [{
           "name" : "einzelneGabe",
@@ -216,7 +217,7 @@
             "context" : "kapitel",
             "element" : "item",
             "variable" : "eintrag",
-            "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5281') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5282')"
+            "condition" : "(linkId = 'MedikamentengabeEintrag') or (linkId = 'InfusionsgabeEintrag')"
           }],
           "rule" : [{
             "name" : "medikamentOderInfusion",
@@ -224,7 +225,7 @@
               "context" : "eintrag",
               "element" : "item",
               "variable" : "feld",
-              "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5200') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5201')"
+              "condition" : "(linkId = 'Medikamentengabe') or (linkId = 'Infusionsgabe')"
             }],
             "rule" : [{
               "name" : "gabe",
@@ -487,22 +488,124 @@
       }]
     },
     {
-      "name" : "zeitpunkt",
+      "name" : "einsatzzeitraum",
       "source" : [{
         "context" : "qr",
-        "element" : "authored",
-        "variable" : "zeit"
+        "condition" : "item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitAlarm').answer.exists() and item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitUebergabePatient').answer.exists()"
       }],
       "target" : [{
         "context" : "gabe",
         "contextType" : "variable",
         "element" : "effective",
-        "transform" : "copy",
+        "variable" : "zeitraum",
+        "transform" : "create",
         "parameter" : [{
-          "valueId" : "zeit"
+          "valueString" : "Period"
         }]
       }],
-      "documentation" : "Das Protokoll kennt keinen Zeitpunkt je Gabe. Vorläufig gilt der Zeitpunkt der Dokumentation."
+      "rule" : [{
+        "name" : "zeiten",
+        "source" : [{
+          "context" : "qr",
+          "element" : "item",
+          "variable" : "zeiten",
+          "condition" : "linkId = 'ZeitenEinsatzablauf'"
+        }],
+        "rule" : [{
+          "name" : "beginnFeld",
+          "source" : [{
+            "context" : "zeiten",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "linkId = 'ZeitAlarm'"
+          }],
+          "rule" : [{
+            "name" : "beginnAntwort",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "variable" : "zeitAntwort"
+            }],
+            "rule" : [{
+              "name" : "beginn",
+              "source" : [{
+                "context" : "zeitAntwort",
+                "element" : "value",
+                "variable" : "beginn"
+              }],
+              "target" : [{
+                "context" : "zeitraum",
+                "contextType" : "variable",
+                "element" : "start",
+                "transform" : "copy",
+                "parameter" : [{
+                  "valueId" : "beginn"
+                }]
+              }]
+            }]
+          }]
+        },
+        {
+          "name" : "endeFeld",
+          "source" : [{
+            "context" : "zeiten",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "linkId = 'ZeitUebergabePatient'"
+          }],
+          "rule" : [{
+            "name" : "endeAntwort",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "variable" : "zeitAntwort"
+            }],
+            "rule" : [{
+              "name" : "ende",
+              "source" : [{
+                "context" : "zeitAntwort",
+                "element" : "value",
+                "variable" : "ende"
+              }],
+              "target" : [{
+                "context" : "zeitraum",
+                "contextType" : "variable",
+                "element" : "end",
+                "transform" : "copy",
+                "parameter" : [{
+                  "valueId" : "ende"
+                }]
+              }]
+            }]
+          }]
+        }]
+      }],
+      "documentation" : "Das Protokoll kennt keinen Zeitpunkt je Gabe. Es gilt der Einsatzzeitraum: Alarmierung (5043) bis Patientenübergabe (5049)."
+    },
+    {
+      "name" : "zeitErsatz",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitAlarm').answer.empty() or item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitUebergabePatient').answer.empty()"
+      }],
+      "rule" : [{
+        "name" : "zeitpunkt",
+        "source" : [{
+          "context" : "qr",
+          "element" : "authored",
+          "variable" : "zeit"
+        }],
+        "target" : [{
+          "context" : "gabe",
+          "contextType" : "variable",
+          "element" : "effective",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueId" : "zeit"
+          }]
+        }]
+      }],
+      "documentation" : "Ersatzregel: Fehlt eine der beiden Zeiten, gilt der Zeitpunkt der Dokumentation."
     },
     {
       "name" : "medikament",
@@ -531,10 +634,11 @@
           "context" : "medikament",
           "contextType" : "variable",
           "element" : "coding",
-          "transform" : "copy",
-          "parameter" : [{
-            "valueId" : "code"
-          }]
+          "variable" : "c"
+        }],
+        "dependent" : [{
+          "name" : "CodingOhneAnzeige",
+          "variable" : ["code", "c"]
         }]
       },
       {
@@ -655,7 +759,7 @@
           "context" : "eintrag",
           "element" : "item",
           "variable" : "angabe",
-          "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5202') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5203')"
+          "condition" : "(linkId = 'MedikamentengabeDosis') or (linkId = 'InfusionsgabeMenge')"
         }],
         "rule" : [{
           "name" : "dosisAntwort",
@@ -680,6 +784,292 @@
                 "valueId" : "text"
               }]
             }]
+          },
+          {
+            "name" : "dosisInMl",
+            "source" : [{
+              "context" : "wert",
+              "condition" : "value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(ml|mL|ML) *$')"
+            }],
+            "target" : [{
+              "context" : "dosierung",
+              "contextType" : "variable",
+              "element" : "dose",
+              "variable" : "dosis"
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "value",
+              "transform" : "evaluate",
+              "parameter" : [{
+                "valueId" : "wert"
+              },
+              {
+                "valueString" : "value.replaceMatches('[^0-9.,]', '').replace(',', '.').toDecimal()"
+              }]
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "unit",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "ml"
+              }]
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "system",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://unitsofmeasure.org"
+              }]
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "code",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "mL"
+              }]
+            }],
+            "documentation" : "Ist die Angabe eine Zahl mit einer der Einheiten ml, mg, g oder µg, steht sie zusätzlich als Menge in dosage.dose."
+          },
+          {
+            "name" : "dosisInMg",
+            "source" : [{
+              "context" : "wert",
+              "condition" : "value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(mg|MG) *$')"
+            }],
+            "target" : [{
+              "context" : "dosierung",
+              "contextType" : "variable",
+              "element" : "dose",
+              "variable" : "dosis"
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "value",
+              "transform" : "evaluate",
+              "parameter" : [{
+                "valueId" : "wert"
+              },
+              {
+                "valueString" : "value.replaceMatches('[^0-9.,]', '').replace(',', '.').toDecimal()"
+              }]
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "unit",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "mg"
+              }]
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "system",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://unitsofmeasure.org"
+              }]
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "code",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "mg"
+              }]
+            }]
+          },
+          {
+            "name" : "dosisInG",
+            "source" : [{
+              "context" : "wert",
+              "condition" : "value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(g|G) *$')"
+            }],
+            "target" : [{
+              "context" : "dosierung",
+              "contextType" : "variable",
+              "element" : "dose",
+              "variable" : "dosis"
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "value",
+              "transform" : "evaluate",
+              "parameter" : [{
+                "valueId" : "wert"
+              },
+              {
+                "valueString" : "value.replaceMatches('[^0-9.,]', '').replace(',', '.').toDecimal()"
+              }]
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "unit",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "g"
+              }]
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "system",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://unitsofmeasure.org"
+              }]
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "code",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "g"
+              }]
+            }]
+          },
+          {
+            "name" : "dosisInMikrogramm",
+            "source" : [{
+              "context" : "wert",
+              "condition" : "value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(µg|ug|mcg) *$')"
+            }],
+            "target" : [{
+              "context" : "dosierung",
+              "contextType" : "variable",
+              "element" : "dose",
+              "variable" : "dosis"
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "value",
+              "transform" : "evaluate",
+              "parameter" : [{
+                "valueId" : "wert"
+              },
+              {
+                "valueString" : "value.replaceMatches('[^0-9.,]', '').replace(',', '.').toDecimal()"
+              }]
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "unit",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "µg"
+              }]
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "system",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://unitsofmeasure.org"
+              }]
+            },
+            {
+              "context" : "dosis",
+              "contextType" : "variable",
+              "element" : "code",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "ug"
+              }]
+            }]
+          }]
+        },
+        {
+          "name" : "dosisMehrdeutig",
+          "source" : [{
+            "context" : "angabe",
+            "element" : "answer",
+            "variable" : "wert",
+            "condition" : "value.matches('^ *[0-9]+[.,][0-9]{3}([.,][0-9]+)? *[^0-9 ].*$')",
+            "logMessage" : "'Dosis oder Infusionsmenge (5202, 5203): Zahl mit Punkt oder Komma vor genau drei Ziffern ist mehrdeutig (Tausendertrennung oder Dezimalstelle), die Angabe steht nur als Text in der Dosierung'"
+          }],
+          "documentation" : "Eine Zahl mit Punkt oder Komma vor genau drei Ziffern ist mehrdeutig: „1.000 ml“ kann einen Liter oder einen Milliliter meinen.\r\nDas Modul rät nicht. Die Angabe gilt als nicht lesbar und bekommt eine eigene Meldung."
+        },
+        {
+          "name" : "dosisNurText",
+          "source" : [{
+            "context" : "angabe",
+            "element" : "answer",
+            "variable" : "wert",
+            "condition" : "value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(ml|mL|ML|mg|MG|g|G|µg|ug|mcg) *$').not() and value.matches('^ *[0-9]+[.,][0-9]{3}([.,][0-9]+)? *[^0-9 ].*$').not()",
+            "logMessage" : "'Dosis oder Infusionsmenge (5202, 5203): nicht als Zahl mit Einheit lesbar, die Angabe steht nur als Text in der Dosierung'"
+          }]
+        }]
+      },
+      {
+        "name" : "dosisFehlt",
+        "source" : [{
+          "context" : "eintrag",
+          "condition" : "item.where((linkId = 'MedikamentengabeDosis') or (linkId = 'InfusionsgabeMenge')).answer.empty()",
+          "logMessage" : "'Dosis oder Infusionsmenge (5202, 5203) fehlt: Die Dosierung trägt den Applikationsweg und die Angabe, dass die Menge unbekannt ist'"
+        }],
+        "documentation" : "FHIR R4 verlangt dosage.dose oder dosage.rate, sobald dosage vorhanden ist (mad-1). Der Applikationsweg steht in dosage.\r\nFehlt eine lesbare Menge, trägt dosage.dose deshalb nur die Angabe, dass der Wert unbekannt ist."
+      },
+      {
+        "name" : "dosisUnbekannt",
+        "source" : [{
+          "context" : "eintrag",
+          "condition" : "item.where((linkId = 'MedikamentengabeDosis') or (linkId = 'InfusionsgabeMenge')).answer.where(value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(ml|mL|ML|mg|MG|g|G|µg|ug|mcg) *$')).empty()"
+        }],
+        "target" : [{
+          "context" : "dosierung",
+          "contextType" : "variable",
+          "element" : "dose",
+          "variable" : "dosis"
+        },
+        {
+          "context" : "dosis",
+          "contextType" : "variable",
+          "element" : "extension",
+          "variable" : "grund"
+        },
+        {
+          "context" : "grund",
+          "contextType" : "variable",
+          "element" : "url",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "http://hl7.org/fhir/StructureDefinition/data-absent-reason"
+          }]
+        },
+        {
+          "context" : "grund",
+          "contextType" : "variable",
+          "element" : "value",
+          "variable" : "unbekannt",
+          "transform" : "create",
+          "parameter" : [{
+            "valueString" : "code"
+          }]
+        },
+        {
+          "context" : "unbekannt",
+          "contextType" : "variable",
+          "element" : "value",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "unknown"
           }]
         }]
       }],
@@ -878,10 +1268,11 @@
           "context" : "medikament",
           "contextType" : "variable",
           "element" : "coding",
-          "transform" : "copy",
-          "parameter" : [{
-            "valueId" : "code"
-          }]
+          "variable" : "c"
+        }],
+        "dependent" : [{
+          "name" : "CodingOhneAnzeige",
+          "variable" : ["code", "c"]
         }]
       },
       {
@@ -951,7 +1342,7 @@
         "context" : "eintrag",
         "element" : "item",
         "variable" : "angabe",
-        "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5202') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5203')"
+        "condition" : "(linkId = 'MedikamentengabeDosis') or (linkId = 'InfusionsgabeMenge')"
       }],
       "rule" : [{
         "name" : "dosisAntwort",

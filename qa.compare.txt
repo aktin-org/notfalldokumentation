@@ -1,11 +1,11 @@
 AKTIN_Notfalldokumentation : Validation Results
 =========================================
 
-err = 149, warn = 2703, info = 2303, broken links = 5
+err = 149, warn = 2718, info = 2384, broken links = 5
 $--
 Generated $--. FHIR version $-- for org.aktin.notfalldokumentation#$-- (canonical = http://aktin.org/fhir)
  Build Errors : 114 / 20 / 1
- /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-prae-storyboard2 : 0 / 32 / 177
+ /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-prae-storyboard2 : 0 / 32 / 178
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-transitionsversion-storyboard1 : 0 / 25 / 114
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-transitionsversion-storyboard2 : 2 / 40 / 200
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/CodeSystem-aktin-cs-12-kanal-ekg : 0 / 0 / 1
@@ -256,6 +256,7 @@ Generated $--. FHIR version $-- for org.aktin.notfalldokumentation#$-- (canonica
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-zeitpunkt-patient-verlegt-entlassen-nach : 1 / 4 / 6
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-zeitpunkt-patient-verlegungs-entlassungsfahig : 1 / 4 / 6
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-zuweisung : 0 / 2 / 6
+ /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-xt-prae-alter-sicherheit : 0 / 0 / 2
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-xt-prae-symptombeginn-sicherheit : 0 / 1 / 2
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-xt-prae-symptombeginn-vor-24h : 0 / 1 / 2
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ValueSet-aktin-vs-12-kanal-ekg : 0 / 0 / 1
@@ -412,15 +413,16 @@ Generated $--. FHIR version $-- for org.aktin.notfalldokumentation#$-- (canonica
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ValueSet-aktin-vs-zugang-ort : 0 / 0 / 1
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ValueSet-aktin-vs-zugang-seite : 0 / 0 / 1
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ValueSet-aktin-vs-zustand-vor-eintritt-des-notfalls : 0 / 0 / 1
+ /home/runner/work/notfalldokumentation/notfalldokumentation/input/maps/aktin-sm-prae-bausteine : 0 / 1 / 2
  /home/runner/work/notfalldokumentation/notfalldokumentation/input/maps/aktin-sm-prae-befunde : 0 / 36 / 85
- /home/runner/work/notfalldokumentation/notfalldokumentation/input/maps/aktin-sm-prae-episodenzusammenfassung : 0 / 13 / 27
- /home/runner/work/notfalldokumentation/notfalldokumentation/input/maps/aktin-sm-prae-medikation : 0 / 18 / 26
- /home/runner/work/notfalldokumentation/notfalldokumentation/input/maps/aktin-sm-prae-verdachtsdiagnosen : 0 / 6 / 15
- /home/runner/work/notfalldokumentation/notfalldokumentation/input/maps/aktin-sm-prae-vitalparameter : 0 / 6 / 49
+ /home/runner/work/notfalldokumentation/notfalldokumentation/input/maps/aktin-sm-prae-episodenzusammenfassung : 0 / 15 / 39
+ /home/runner/work/notfalldokumentation/notfalldokumentation/input/maps/aktin-sm-prae-medikation : 0 / 21 / 34
+ /home/runner/work/notfalldokumentation/notfalldokumentation/input/maps/aktin-sm-prae-verdachtsdiagnosen : 0 / 6 / 16
+ /home/runner/work/notfalldokumentation/notfalldokumentation/input/maps/aktin-sm-prae-vitalparameter : 0 / 15 / 106
 </table>
 
 == n/a ==
-WARNING: ImplementationGuide: The IG's repository has 2 scripts or programs in sub-folders: translationstests/pruefskripte/aktin_hauptskript_tests.py, translationstests/pruefskripte/docnorm.py. The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository
+WARNING: ImplementationGuide: The IG's repository has 6 scripts or programs in sub-folders: translationstests/pruefskripte/aktin_hauptskript_tests.py, translationstests/pruefskripte/docnorm.py, translationstests/pruefskripte/medikation_tests.py, translationstests/pruefskripte/module_tests.py, translationstests/pruefskripte/person_tests.py, translationstests/pruefskripte/welle1b_tests.py. The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository
 WARNING: ImplementationGuide: The IG's repository has 8 scripts or programs in its root folder (/home/runner/work/notfalldokumentation/notfalldokumentation): _build.bat, _build.sh, _gencontinuous.bat, _gencontinuous.sh, _genonce.bat, _genonce.sh, _updatePublisher.bat, _updatePublisher.sh. These are accepted for this IG, as you said (-allow-committed-scripts): recorded in /home/runner/.fhir/fhir-settings.json, so you won't be asked again for this IG. Their content hasn't been checked. Note that in a future version of the IG Publisher, the ci-build will refuse to build an IG that has these, whatever you accept here
 WARNING: ImplementationGuide.dependency[3].url: The canonical URL for an Implementation Guide must point directly to the implementation guide resource, not to the Implementation Guide as a whole
 ERROR: ImplementationGuide/org.aktin.notfalldokumentation: This IG is version 4.0.1, while the IG 'hl7.fhir.uv.subscriptions-backport.r4' is from version 4.0.0
@@ -632,6 +634,7 @@ WARNING: Bundle/aktin-beispiel-prae-storyboard2: Bundle.entry[14].resource/*Obse
 INFORMATION: Bundle/aktin-beispiel-prae-storyboard2: Bundle.entry[14].resource/*Observation/PSB2qSOFA*/.category[1]: Keiner der angegebenen Codes ist im Valueset 'Observation Category Codes' (http://hl7.org/fhir/ValueSet/observation-category|4.0.1), und es wird empfohlen, einen Code aus dieserm Valueset zu verwenden) (Codes = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund)
 WARNING: Bundle/aktin-beispiel-prae-storyboard2: Bundle.entry[14].resource/*Observation/PSB2qSOFA*/.code.coding[0].display: Wrong Display Name 'Quick SOFA score' for http://loinc.org#96791-9. There are no valid display names found for language(s) 'de'. Default display is 'Quick SOFA score SOFA.quick'
 WARNING: Bundle/aktin-beispiel-prae-storyboard2: Bundle.entry[15].resource/*Observation/PSB2Alter*/: Alle Observations sollten einen Performer haben
+INFORMATION: Bundle/aktin-beispiel-prae-storyboard2: Bundle.entry[15].resource/*Observation/PSB2Alter*/.extension[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-gesichert-geschaetzt|2.0.0
 INFORMATION: Bundle/aktin-beispiel-prae-storyboard2: Bundle.entry[15].resource/*Observation/PSB2Alter*/.code.coding[0].display: There are no valid display names found for the code http://snomed.info/sct#424144002 for language(s) 'de'. The display is 'Current chronological age' which is a valid display for the default language
 WARNING: Bundle/aktin-beispiel-prae-storyboard2: Bundle.entry[16].resource/*Observation/PSB2BewusstseinAbschluss*/: Alle Observations sollten einen Performer haben
 INFORMATION: Bundle/aktin-beispiel-prae-storyboard2: Bundle.entry[16].resource/*Observation/PSB2BewusstseinAbschluss*/.category[1]: Keiner der angegebenen Codes ist im Valueset 'Observation Category Codes' (http://hl7.org/fhir/ValueSet/observation-category|4.0.1), und es wird empfohlen, einen Code aus dieserm Valueset zu verwenden) (Codes = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund)
@@ -3010,37 +3013,37 @@ INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: Questionn
 INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[5].item[0].item[0].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen|2.0.0
 INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6].item[0].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage|2.0.0
 INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6].item[8].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-ja-nein|2.0.0
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[0]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5002
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[0]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5005
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5010
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[1]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5050
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5077
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5079
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5083
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5084
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5089
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5090
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5091
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5092
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5093
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5116
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5126
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5144
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5157
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5160
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[5]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5281
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5209
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5211
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5215
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5216
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5217
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5218
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5219
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5221
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5244
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5250
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5253
-WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden 2.16.840.1.113883.2.6.60.9.2.5255
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[0]: Keine Antwort für das erforderliche Element gefunden Protokolltyp
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[0]: Keine Antwort für das erforderliche Element gefunden Leitstelle
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden RettungstechnischeDaten
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[1]: Keine Antwort für das erforderliche Element gefunden ZeitEinsatzende
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden NeurologischeAuffaelligkeiten1
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden EKGBefund1
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden Rekapillarisierungszeit
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden Schmerzempfinden1
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden Atmung1
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden Hautbefunde
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden Psyche1
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden Pupillenweite1
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden Lichtreaktion1
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden ErstbefundeVerlegung
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden EinschaetzungVerlegungsarzt
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden VerletzungenDetails
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden Scores
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden RDMassnahmen
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[5]: Keine Antwort für das erforderliche Element gefunden MedikamentengabeEintrag
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden NeurologischeAuffaelligkeiten2
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden EKGBefund2
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden Schmerzempfinden2
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden Atmung2
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden Psyche2
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden Pupillenweite2
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden Lichtreaktion2
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6]: Keine Antwort für das erforderliche Element gefunden OrtPatUeberg
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden Zielklinik
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden EinsatzBesonderheiten
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden Reanimation
+WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden ReanimationDetails
 
 
 == fsh-generated/resources/StructureDefinition-aktin-kostentrager.json ==
@@ -5030,14 +5033,14 @@ WARNING: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDefinit
 
 
 == fsh-generated/resources/StructureDefinition-aktin-pr-prae-alter.json ==
-INFORMATION: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.snapshot.element[18].pattern.ofType(Coding).display: There are no valid display names found for the code http://snomed.info/sct#424144002 for language(s) 'de'. The display is 'Current chronological age' which is a valid display for the default language
-WARNING: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.snapshot.element[18].pattern.ofType(Coding): There are no valid display names found for the code http://snomed.info/sct#424144002 for language(s) 'de'. The display is 'Current chronological age' which is a valid display for the default language für 'http://snomed.info/sct#424144002'
-WARNING: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.snapshot.element[19].pattern.ofType(Coding).display: Wrong Display Name 'Age' for http://loinc.org#30525-0. Valid display is 'Alter' (de-DE) (for the language(s) 'de')
-INFORMATION: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.differential.element[4].pattern.ofType(Coding).display: There are no valid display names found for the code http://snomed.info/sct#424144002 for language(s) 'de'. The display is 'Current chronological age' which is a valid display for the default language
-WARNING: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.differential.element[4].pattern.ofType(Coding): There are no valid display names found for the code http://snomed.info/sct#424144002 for language(s) 'de'. The display is 'Current chronological age' which is a valid display for the default language für 'http://snomed.info/sct#424144002'
-WARNING: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.differential.element[5].pattern.ofType(Coding).display: Wrong Display Name 'Age' for http://loinc.org#30525-0. Valid display is 'Alter' (de-DE) (for the language(s) 'de')
-INFORMATION: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.differential.element[3].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
-INFORMATION: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.snapshot.element[17].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
+INFORMATION: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.snapshot.element[19].pattern.ofType(Coding).display: There are no valid display names found for the code http://snomed.info/sct#424144002 for language(s) 'de'. The display is 'Current chronological age' which is a valid display for the default language
+WARNING: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.snapshot.element[19].pattern.ofType(Coding): There are no valid display names found for the code http://snomed.info/sct#424144002 for language(s) 'de'. The display is 'Current chronological age' which is a valid display for the default language für 'http://snomed.info/sct#424144002'
+WARNING: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.snapshot.element[20].pattern.ofType(Coding).display: Wrong Display Name 'Age' for http://loinc.org#30525-0. Valid display is 'Alter' (de-DE) (for the language(s) 'de')
+INFORMATION: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.differential.element[6].pattern.ofType(Coding).display: There are no valid display names found for the code http://snomed.info/sct#424144002 for language(s) 'de'. The display is 'Current chronological age' which is a valid display for the default language
+WARNING: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.differential.element[6].pattern.ofType(Coding): There are no valid display names found for the code http://snomed.info/sct#424144002 for language(s) 'de'. The display is 'Current chronological age' which is a valid display for the default language für 'http://snomed.info/sct#424144002'
+WARNING: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.differential.element[7].pattern.ofType(Coding).display: Wrong Display Name 'Age' for http://loinc.org#30525-0. Valid display is 'Alter' (de-DE) (for the language(s) 'de')
+INFORMATION: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.differential.element[5].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
+INFORMATION: StructureDefinition/aktin-pr-prae-alter: StructureDefinition.snapshot.element[18].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
 INFORMATION: Resource: The resource StructureDefinition/aktin-pr-prae-alter could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 INFORMATION: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-alter'): The Implementation Guide contains no explicitly linked examples for this profile
 
@@ -5188,11 +5191,11 @@ INFORMATION: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDef
 
 
 == fsh-generated/resources/StructureDefinition-aktin-pr-prae-medikationsgabe.json ==
-INFORMATION: StructureDefinition/aktin-pr-prae-medikationsgabe: StructureDefinition.snapshot.element[27].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
-INFORMATION: StructureDefinition/aktin-pr-prae-medikationsgabe: StructureDefinition.snapshot.element[28].pattern.ofType(Coding): Das sich wiederholende Element hat ein pattern. Die pattern gilt für alle Wiederholungen (dies war nicht allen Benutzern klar)
-INFORMATION: StructureDefinition/aktin-pr-prae-medikationsgabe: StructureDefinition.snapshot.element[29].pattern.ofType(Coding): Das sich wiederholende Element hat ein pattern. Die pattern gilt für alle Wiederholungen (dies war nicht allen Benutzern klar)
-INFORMATION: StructureDefinition/aktin-pr-prae-medikationsgabe: StructureDefinition.snapshot.element[99].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
-INFORMATION: StructureDefinition/aktin-pr-prae-medikationsgabe: StructureDefinition.snapshot.element[105].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
+INFORMATION: StructureDefinition/aktin-pr-prae-medikationsgabe: StructureDefinition.differential.element[3].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
+INFORMATION: StructureDefinition/aktin-pr-prae-medikationsgabe: StructureDefinition.differential.element[16].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
+INFORMATION: StructureDefinition/aktin-pr-prae-medikationsgabe: StructureDefinition.snapshot.element[18].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
+INFORMATION: StructureDefinition/aktin-pr-prae-medikationsgabe: StructureDefinition.snapshot.element[19].pattern.ofType(Coding): Das sich wiederholende Element hat ein pattern. Die pattern gilt für alle Wiederholungen (dies war nicht allen Benutzern klar)
+INFORMATION: StructureDefinition/aktin-pr-prae-medikationsgabe: StructureDefinition.snapshot.element[54].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
 INFORMATION: Resource: The resource StructureDefinition/aktin-pr-prae-medikationsgabe could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 INFORMATION: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe'): The Implementation Guide contains no explicitly linked examples for this profile
 
@@ -5799,6 +5802,10 @@ WARNING: StructureDefinition/aktin-pr-zuweisung: StructureDefinition.differentia
 INFORMATION: StructureDefinition/aktin-pr-zuweisung: StructureDefinition.snapshot.element[17].pattern.ofType(Coding): Das sich wiederholende Element hat ein pattern. Die pattern gilt für alle Wiederholungen (dies war nicht allen Benutzern klar)
 INFORMATION: Resource: The resource StructureDefinition/aktin-pr-zuweisung could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 INFORMATION: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-zuweisung'): The Implementation Guide contains no explicitly linked examples for this profile
+
+
+== fsh-generated/resources/StructureDefinition-aktin-xt-prae-alter-sicherheit.json ==
+INFORMATION: Resource: The resource StructureDefinition/aktin-xt-prae-alter-sicherheit could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/StructureDefinition-aktin-xt-prae-symptombeginn-sicherheit.json ==
@@ -6529,6 +6536,11 @@ INFORMATION: ValueSet/aktin-vs-yes-no-other-unknown-notrecorded: ValueSet.compos
 == fsh-generated/resources/ValueSet-aktin-vs-zustand-vor-eintritt-des-notfalls.json ==
 
 
+== input/maps/aktin-sm-prae-bausteine.map ==
+WARNING: StructureMap/aktin-sm-prae-bausteine: StructureMap: Regel smp-0 fehlgeschlagen
+INFORMATION: Resource: The resource StructureMap/aktin-sm-prae-bausteine could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
 == input/maps/aktin-sm-prae-befunde.map ==
 INFORMATION: StructureMap/aktin-sm-prae-befunde: StructureMap.group[0].rule[0].rule[2].target[2].parameter[0].value.ofType(string): Der String-Wert enthält Text, der wie eingebettete HTML-Tags aussieht. Wenn dieser Inhalt ohne entsprechende Nachbearbeitung in HTML gerendert wird, kann er ein Sicherheitsrisiko darstellen
 WARNING: StructureMap/aktin-sm-prae-befunde: StructureMap: Regel smp-0 fehlgeschlagen
@@ -6665,16 +6677,22 @@ INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.gr
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[0].rule[3].rule[5].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[0].rule[3].rule[6].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[0].rule[3].rule[7].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[0].rule[3].rule[8].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[1].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[1].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[1].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[1].rule[3].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[1].rule[5].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
-WARNING: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[0].rule[0].rule[0].target[0]: Die Quellvariable hat kein required binding, daher kann diese Concept Map nicht überprüft werden
-WARNING: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[1].rule[0].rule[0].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
-WARNING: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[2].rule[0].rule[0].target[1]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
-WARNING: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[3].rule[1].rule[0].target[6]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[0].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[0].rule[2].rule[0].rule[0].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+WARNING: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[0].rule[3].rule[0].rule[0].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+WARNING: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[1].rule[0].rule[0].target[0]: Die Quellvariable hat kein required binding, daher kann diese Concept Map nicht überprüft werden
+WARNING: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[2].rule[0].rule[0].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+WARNING: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[3].rule[0].rule[0].target[1]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+WARNING: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[2].rule[1].rule[4].rule[1].rule[0].target[6]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[3].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[3].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[3].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
@@ -6691,6 +6709,14 @@ INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.gr
 INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[3].rule[5].rule[1].rule[1].rule[3].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 WARNING: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[3].rule[5].rule[1].rule[1].rule[3].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
 WARNING: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[3].rule[5].rule[1].rule[1].rule[4].rule[0].rule[0].rule[0].target[1]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[4].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[4].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[4].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[4].rule[3].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[4].rule[4].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[4].rule[5].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[4].rule[6].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-episodenzusammenfassung: StructureMap.group[4].rule[7].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: Resource: The resource StructureMap/aktin-sm-prae-episodenzusammenfassung could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
@@ -6709,18 +6735,29 @@ INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[2
 WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[2].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
 INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[3].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[3].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
-INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[5].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
-INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[5].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
-WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[5].rule[1].target[0]: Die Quellvariable hat kein required binding, daher kann diese Concept Map nicht überprüft werden
-WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[5].rule[1].target[0]: Die Zielvariable hat kein required binding, daher kann diese Concept Map nicht geprüft werden
-INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[5].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
-WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[5].rule[2].target[0]: Die Quellvariable hat kein required binding, daher kann diese Concept Map nicht überprüft werden
-WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[5].rule[2].target[0]: Die Zielvariable hat kein required binding, daher kann diese Concept Map nicht geprüft werden
-INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[6].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
-INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[6].rule[0].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
-WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[6].rule[0].rule[0].target[0]: Die Quellvariable hat kein required binding, daher kann diese Concept Map nicht überprüft werden
-WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[6].rule[0].rule[0].target[0]: Die Zielvariable hat kein required binding, daher kann diese Concept Map nicht geprüft werden
-WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[6].rule[1].rule[0].rule[0].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[4].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[4].rule[0].rule[0].rule[0].rule[0].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[4].rule[0].rule[1].rule[0].rule[0].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[5].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[6].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[6].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[6].rule[1].target[0]: Die Quellvariable hat kein required binding, daher kann diese Concept Map nicht überprüft werden
+WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[6].rule[1].target[0]: Die Zielvariable hat kein required binding, daher kann diese Concept Map nicht geprüft werden
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[6].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[6].rule[2].target[0]: Die Quellvariable hat kein required binding, daher kann diese Concept Map nicht überprüft werden
+WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[6].rule[2].target[0]: Die Zielvariable hat kein required binding, daher kann diese Concept Map nicht geprüft werden
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[7].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[7].rule[0].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[7].rule[0].rule[0].target[0]: Die Quellvariable hat kein required binding, daher kann diese Concept Map nicht überprüft werden
+WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[7].rule[0].rule[0].target[0]: Die Zielvariable hat kein required binding, daher kann diese Concept Map nicht geprüft werden
+WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[7].rule[1].rule[0].rule[0].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[7].rule[1].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[7].rule[1].rule[0].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[7].rule[1].rule[0].rule[3].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[7].rule[1].rule[0].rule[4].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[7].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[7].rule[3].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-medikation: StructureMap.group[1].rule[7].rule[3].target[4].element[0]: Der Zielpfad unbekannt.value verweist auf den Pfad Extension.value[x].value, der ein Verweis auf mehrere Elemente (code.value, code.value) sein könnte. Es kann keine weitere Prüfung durchgeführt werden
 INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[2].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[2].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-medikation: StructureMap.group[2].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
@@ -6752,6 +6789,7 @@ INFORMATION: StructureMap/aktin-sm-prae-verdachtsdiagnosen: StructureMap.group[0
 INFORMATION: StructureMap/aktin-sm-prae-verdachtsdiagnosen: StructureMap.group[0].rule[0].rule[3].rule[0].rule[1].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-verdachtsdiagnosen: StructureMap.group[1].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-verdachtsdiagnosen: StructureMap.group[1].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-verdachtsdiagnosen: StructureMap.group[1].rule[2].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-verdachtsdiagnosen: StructureMap.group[1].rule[3].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 WARNING: StructureMap/aktin-sm-prae-verdachtsdiagnosen: StructureMap.group[1].rule[3].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
 INFORMATION: StructureMap/aktin-sm-prae-verdachtsdiagnosen: StructureMap.group[1].rule[4].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
@@ -6782,10 +6820,31 @@ INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].ru
 INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[4].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[5].rule[0].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[5].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
-INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[6].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
-INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[6].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
-INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[6].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
-WARNING: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[6].rule[1].dependent[0]: Die Gruppe Kopf wurde bereits mit anderen Parametern verwendet, so dass die Typprüfung falsch sein kann (other = [qr : QuestionnaireResponse (source), gruppe : http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse#QuestionnaireResponse.item (source), antwort : http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse#QuestionnaireResponse.item.answer (source), obs : Observation (target), patient : Reference (target), einsatz : Reference (target)]; this = [qr : QuestionnaireResponse (source), gruppe : http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse#QuestionnaireResponse.item (source), antwort : http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse#QuestionnaireResponse.item (source), obs : Observation (target), patient : Reference (target), einsatz : Reference (target)])
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[6].rule[0].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[6].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[7].rule[0].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[7].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[8].rule[0].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[8].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[9].rule[0].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[9].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[10].rule[0].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[10].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[11].rule[0].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[11].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[12].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[12].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[12].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[12].rule[1].dependent[0]: Die Gruppe Kopf wurde bereits mit anderen Parametern verwendet, so dass die Typprüfung falsch sein kann (other = [qr : QuestionnaireResponse (source), gruppe : http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse#QuestionnaireResponse.item (source), antwort : http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse#QuestionnaireResponse.item.answer (source), obs : Observation (target), patient : Reference (target), einsatz : Reference (target)]; this = [qr : QuestionnaireResponse (source), gruppe : http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse#QuestionnaireResponse.item (source), antwort : http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse#QuestionnaireResponse.item (source), obs : Observation (target), patient : Reference (target), einsatz : Reference (target)])
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[13].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[13].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[13].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[3].rule[13].rule[1].dependent[0]: Die Gruppe Kopf wurde bereits mit anderen Parametern verwendet, so dass die Typprüfung falsch sein kann (other = [qr : QuestionnaireResponse (source), gruppe : http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse#QuestionnaireResponse.item (source), antwort : http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse#QuestionnaireResponse.item.answer (source), obs : Observation (target), patient : Reference (target), einsatz : Reference (target)]; this = [qr : QuestionnaireResponse (source), gruppe : http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse#QuestionnaireResponse.item (source), antwort : http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse#QuestionnaireResponse.item (source), obs : Observation (target), patient : Reference (target), einsatz : Reference (target)])
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[4].rule[0].rule[0].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[4].rule[0].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[4].rule[0].rule[0].rule[3].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[5].rule[0].rule[0].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[0].rule[0].rule[5].rule[0].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[1].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[1].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 WARNING: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[1].rule[1].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
@@ -6817,6 +6876,51 @@ INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[7].ru
 INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[8].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[8].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[8].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[9].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[9].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[9].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[10].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[10].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[10].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[11].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[11].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[11].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[12].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[12].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[12].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[13].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[13].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[13].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[14].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[14].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[14].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[15].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[15].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[15].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[15].rule[3].rule[0].rule[0].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[15].rule[3].rule[0].rule[0].rule[3].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[16].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[16].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[16].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[17].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[17].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[18].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[18].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[18].rule[1].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[18].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[18].rule[2].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+WARNING: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[18].rule[3].rule[0].rule[0].rule[0].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+WARNING: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[18].rule[3].rule[0].rule[0].rule[0].target[0]: Hier sind mehrere Typen möglich (dateTime, Period, Timing, instant), so dass eine weitere Typenprüfung nicht möglich ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[18].rule[4].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[19].rule[0].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[19].rule[1].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[19].rule[1].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[19].rule[2].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[19].rule[2].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[19].rule[3].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
+WARNING: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[19].rule[4].rule[0].rule[0].rule[0].target[0]: Der Wert des Typparameters für copy konnte nicht verarbeitet werden
+WARNING: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[19].rule[4].rule[0].rule[0].rule[0].target[0]: Hier sind mehrere Typen möglich (dateTime, Period, Timing, instant), so dass eine weitere Typenprüfung nicht möglich ist
+INFORMATION: StructureMap/aktin-sm-prae-vitalparameter: StructureMap.group[19].rule[5].source[0]: Die Source-Anweisung weist der Source keine Variable zu - überprüfen Sie, ob dies beabsichtigt ist
 INFORMATION: Resource: The resource StructureMap/aktin-sm-prae-vitalparameter could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 

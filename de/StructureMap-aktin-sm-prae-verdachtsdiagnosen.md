@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-verdachtsdiagnosen",
   "status" : "draft",
-  "date" : "2026-12-14T22:50:31+00:00",
+  "date" : "2026-12-15T11:34:30+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -57,10 +57,11 @@
     "mode" : "target",
     "alias" : "Condition"
   }],
+  "import" : ["http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"],
   "group" : [{
     "name" : "AbschnittVerdachtsdiagnosen",
     "typeMode" : "none",
-    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nWoher kommt was:\r\nWO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar\r\nCondition.code                Antwort als Coding der Spezifikation, der Anzeigename zusätzlich als Text.\r\nEine ConceptMap nach ICD-10-GM oder SNOMED CT gibt es noch nicht.\r\nCondition.verificationStatus  Konstante provisional\r\nCondition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.\r\nCondition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose\r\nExtensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),\r\nebenfalls nur an der ersten Verdachtsdiagnose\r\nsubject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nWoher kommt was:\r\nWO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar\r\nCondition.code                Antwort als Coding der Spezifikation ohne Anzeigenamen, der Anzeigename der Antwort als Text.\r\nEine ConceptMap nach ICD-10-GM oder SNOMED CT gibt es noch nicht.\r\nCondition.verificationStatus  Konstante provisional\r\nCondition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.\r\nCondition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose\r\nExtensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),\r\nebenfalls nur an der ersten Verdachtsdiagnose\r\nsubject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -90,7 +91,7 @@
       "name" : "abschnitt",
       "source" : [{
         "context" : "qr",
-        "condition" : "item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5130').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5131').answer.exists()"
+        "condition" : "item.where(linkId = 'Diagnosen').item.where(linkId = 'Diagnose').answer.exists()"
       }],
       "target" : [{
         "context" : "dokument",
@@ -203,7 +204,7 @@
           "context" : "qr",
           "element" : "item",
           "variable" : "diagnosen",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5130'"
+          "condition" : "linkId = 'Diagnosen'"
         }],
         "rule" : [{
           "name" : "feld",
@@ -211,7 +212,7 @@
             "context" : "diagnosen",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5131'"
+            "condition" : "linkId = 'Diagnose'"
           }],
           "rule" : [{
             "name" : "ersteDiagnose",
@@ -483,12 +484,19 @@
         "context" : "code",
         "contextType" : "variable",
         "element" : "coding",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueId" : "wertcode"
-        }]
+        "variable" : "c"
       }],
       "rule" : [{
+        "name" : "codeDerSpezifikation",
+        "source" : [{
+          "context" : "wertcode"
+        }],
+        "dependent" : [{
+          "name" : "CodingOhneAnzeige",
+          "variable" : ["wertcode", "c"]
+        }]
+      },
+      {
         "name" : "text",
         "source" : [{
           "context" : "wertcode",
@@ -542,7 +550,7 @@
         "context" : "qr",
         "element" : "item",
         "variable" : "befunde",
-        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5074'"
+        "condition" : "linkId = 'ErsteMesswerteUndBefunde'"
       }],
       "rule" : [{
         "name" : "zeitFeld",
@@ -550,7 +558,7 @@
           "context" : "befunde",
           "element" : "item",
           "variable" : "zeitFeld",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5095'"
+          "condition" : "linkId = 'ZeitErsteWerte'"
         }],
         "rule" : [{
           "name" : "zeitAntwort",
@@ -584,7 +592,7 @@
       "name" : "zeitErsatz",
       "source" : [{
         "context" : "qr",
-        "condition" : "item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5074').item.where(linkId = '2.16.840.1.113883.2.6.60.9.2.5095').answer.empty()"
+        "condition" : "item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()"
       }],
       "rule" : [{
         "name" : "ersatz",
@@ -625,7 +633,7 @@
         "context" : "qr",
         "element" : "item",
         "variable" : "zeiten",
-        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"
+        "condition" : "linkId = 'ZeitenEinsatzablauf'"
       }],
       "rule" : [{
         "name" : "symptombeginnFeld",
@@ -633,7 +641,7 @@
           "context" : "zeiten",
           "element" : "item",
           "variable" : "feld",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5040'"
+          "condition" : "linkId = 'Symptombeginn'"
         }],
         "rule" : [{
           "name" : "symptombeginnAntwort",
@@ -667,7 +675,7 @@
           "context" : "zeiten",
           "element" : "item",
           "variable" : "feld",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5041'"
+          "condition" : "linkId = 'SymptombeginnGesichert'"
         }],
         "rule" : [{
           "name" : "sicherheitAntwort",
@@ -703,10 +711,15 @@
               "context" : "ext",
               "contextType" : "variable",
               "element" : "value",
-              "transform" : "copy",
+              "variable" : "c",
+              "transform" : "create",
               "parameter" : [{
-                "valueId" : "wertcode"
+                "valueString" : "Coding"
               }]
+            }],
+            "dependent" : [{
+              "name" : "CodingOhneAnzeige",
+              "variable" : ["wertcode", "c"]
             }]
           }]
         }]
@@ -717,7 +730,7 @@
           "context" : "zeiten",
           "element" : "item",
           "variable" : "feld",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5039'"
+          "condition" : "linkId = 'SymptombeginnVor24h'"
         }],
         "rule" : [{
           "name" : "vor24hAntwort",
@@ -753,10 +766,15 @@
               "context" : "ext",
               "contextType" : "variable",
               "element" : "value",
-              "transform" : "copy",
+              "variable" : "c",
+              "transform" : "create",
               "parameter" : [{
-                "valueId" : "wertcode"
+                "valueString" : "Coding"
               }]
+            }],
+            "dependent" : [{
+              "name" : "CodingOhneAnzeige",
+              "variable" : ["wertcode", "c"]
             }]
           }]
         }]

@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-episodenzusammenfassung",
   "status" : "draft",
-  "date" : "2026-12-14T22:50:31+00:00",
+  "date" : "2026-12-15T11:34:30+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -121,7 +121,8 @@
       "source" : [{
         "context" : "qr",
         "element" : "authored",
-        "variable" : "zeit"
+        "variable" : "zeit",
+        "condition" : "$this.toString().length() > 10"
       }],
       "target" : [{
         "context" : "bundle",
@@ -145,7 +146,7 @@
           "valueString" : "string"
         }]
       }],
-      "documentation" : "Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen."
+      "documentation" : "Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen.\r\nTrägt authored nur ein Datum, entsteht kein Zeitstempel: Ein instant verlangt die Uhrzeit."
     },
     {
       "name" : "dokument",
@@ -372,6 +373,16 @@
         }]
       },
       {
+        "name" : "hinweise",
+        "source" : [{
+          "context" : "qr"
+        }],
+        "dependent" : [{
+          "name" : "Hinweise",
+          "variable" : ["qr"]
+        }]
+      },
+      {
         "name" : "person",
         "source" : [{
           "context" : "qr"
@@ -582,7 +593,7 @@
   {
     "name" : "Person",
     "typeMode" : "none",
-    "documentation" : "Person aus den Patientendaten (5051): Geschlecht (5054), Geburtsdatum (5058), Postleitzahl (5061)\r\nund Krankenversichertennummer der GKV (5065). Name, übrige Anschrift und Kostenträger folgen.",
+    "documentation" : "Person aus den Patientendaten (5051): Geschlecht (5054), Geburtsdatum (5058), Postleitzahl (5061)\r\nKrankenversichertennummer der GKV (5065), Nachname (5055) und Vorname (5057), Pseudonym verwendet (5056). Übrige Anschrift und Kostenträger folgen.",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -620,15 +631,129 @@
         "context" : "qr",
         "element" : "item",
         "variable" : "kapitel",
-        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5051'"
+        "condition" : "linkId = 'Patientendaten'"
       }],
       "rule" : [{
+        "name" : "name",
+        "source" : [{
+          "context" : "kapitel",
+          "condition" : "item.where((linkId = 'PatName') or (linkId = 'PatVorname')).answer.exists()"
+        }],
+        "target" : [{
+          "context" : "person",
+          "contextType" : "variable",
+          "element" : "name",
+          "variable" : "name"
+        }],
+        "rule" : [{
+          "name" : "pseudonym",
+          "source" : [{
+            "context" : "kapitel",
+            "condition" : "item.where(linkId = 'PatPseudonym').answer.value.where(code = '01').exists()"
+          }],
+          "target" : [{
+            "context" : "name",
+            "contextType" : "variable",
+            "element" : "use",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "anonymous"
+            }]
+          }]
+        },
+        {
+          "name" : "klarname",
+          "source" : [{
+            "context" : "kapitel",
+            "condition" : "item.where(linkId = 'PatPseudonym').answer.value.where(code = '01').empty()"
+          }],
+          "target" : [{
+            "context" : "name",
+            "contextType" : "variable",
+            "element" : "use",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "official"
+            }]
+          }]
+        },
+        {
+          "name" : "nachnameFeld",
+          "source" : [{
+            "context" : "kapitel",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "linkId = 'PatName'"
+          }],
+          "rule" : [{
+            "name" : "nachnameAntwort",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "variable" : "antwort"
+            }],
+            "rule" : [{
+              "name" : "nachname",
+              "source" : [{
+                "context" : "antwort",
+                "element" : "value",
+                "variable" : "nachname"
+              }],
+              "target" : [{
+                "context" : "name",
+                "contextType" : "variable",
+                "element" : "family",
+                "transform" : "copy",
+                "parameter" : [{
+                  "valueId" : "nachname"
+                }]
+              }]
+            }]
+          }]
+        },
+        {
+          "name" : "vornameFeld",
+          "source" : [{
+            "context" : "kapitel",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "linkId = 'PatVorname'"
+          }],
+          "rule" : [{
+            "name" : "vornameAntwort",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "variable" : "antwort"
+            }],
+            "rule" : [{
+              "name" : "vorname",
+              "source" : [{
+                "context" : "antwort",
+                "element" : "value",
+                "variable" : "vorname"
+              }],
+              "target" : [{
+                "context" : "name",
+                "contextType" : "variable",
+                "element" : "given",
+                "transform" : "copy",
+                "parameter" : [{
+                  "valueId" : "vorname"
+                }]
+              }]
+            }]
+          }]
+        }],
+        "documentation" : "Name: Nachname (5055) und Vorname (5057) in einem HumanName\r\nIst „Pseudonym verwendet“ (5056) mit Ja beantwortet, trägt der Name die Verwendung anonymous, sonst official."
+      },
+      {
         "name" : "geschlechtFeld",
         "source" : [{
           "context" : "kapitel",
           "element" : "item",
           "variable" : "feld",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5054'"
+          "condition" : "linkId = 'Geschlecht'"
         }],
         "rule" : [{
           "name" : "geschlechtAntwort",
@@ -669,7 +794,7 @@
           "context" : "kapitel",
           "element" : "item",
           "variable" : "feld",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5058'"
+          "condition" : "linkId = 'PatGebDat'"
         }],
         "rule" : [{
           "name" : "geburtsdatumAntwort",
@@ -703,7 +828,7 @@
           "context" : "kapitel",
           "element" : "item",
           "variable" : "feld",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5061'"
+          "condition" : "linkId = 'Plz'"
         }],
         "rule" : [{
           "name" : "postleitzahlAntwort",
@@ -743,7 +868,7 @@
           "context" : "kapitel",
           "element" : "item",
           "variable" : "feld",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5065'"
+          "condition" : "linkId = 'VersNr'"
         }],
         "rule" : [{
           "name" : "versichertennummerOhneGkvForm",
@@ -956,7 +1081,7 @@
         "context" : "qr",
         "element" : "item",
         "variable" : "zeiten",
-        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"
+        "condition" : "linkId = 'ZeitenEinsatzablauf'"
       }],
       "rule" : [{
         "name" : "alarmierungFeld",
@@ -964,7 +1089,7 @@
           "context" : "zeiten",
           "element" : "item",
           "variable" : "feld",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5043'"
+          "condition" : "linkId = 'ZeitAlarm'"
         }],
         "rule" : [{
           "name" : "alarmierungAntwort",
@@ -1004,7 +1129,7 @@
           "context" : "zeiten",
           "element" : "item",
           "variable" : "feld",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5049'"
+          "condition" : "linkId = 'ZeitUebergabePatient'"
         }],
         "rule" : [{
           "name" : "uebergabeAntwort",
@@ -1046,7 +1171,7 @@
         "context" : "qr",
         "element" : "item",
         "variable" : "kapitel",
-        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5001'"
+        "condition" : "linkId = 'Strukturdaten'"
       }],
       "rule" : [{
         "name" : "projektIdFeld",
@@ -1054,7 +1179,7 @@
           "context" : "kapitel",
           "element" : "item",
           "variable" : "feld",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5004'"
+          "condition" : "linkId = 'ProjektID'"
         }],
         "rule" : [{
           "name" : "standort",
@@ -1226,7 +1351,7 @@
           "context" : "kapitel",
           "element" : "item",
           "variable" : "feld",
-          "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5007'"
+          "condition" : "linkId = 'EinsatzNr'"
         }],
         "rule" : [{
           "name" : "einsatznummerAntwort",
@@ -1438,7 +1563,7 @@
               "context" : "qr",
               "element" : "item",
               "variable" : "zeiten",
-              "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5037'"
+              "condition" : "linkId = 'ZeitenEinsatzablauf'"
             }],
             "rule" : [{
               "name" : "beginnFeld",
@@ -1446,7 +1571,7 @@
                 "context" : "zeiten",
                 "element" : "item",
                 "variable" : "zeitFeld",
-                "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5043'"
+                "condition" : "linkId = 'ZeitAlarm'"
               }],
               "rule" : [{
                 "name" : "beginnAntwort",
@@ -1484,6 +1609,80 @@
           }]
         }],
         "documentation" : "Einsatznummer (5007): Kennung des Einsatzes und der Notfallepisode"
+      }]
+    }]
+  },
+  {
+    "name" : "Hinweise",
+    "typeMode" : "none",
+    "documentation" : "Hinweise der Transformation: Fehlt eine Angabe, die das Dokument braucht, gibt die Laufzeitumgebung eine Meldung aus.\r\nDie Meldungen nennen keine Werte. Das Dokument entsteht trotzdem.",
+    "input" : [{
+      "name" : "qr",
+      "type" : "QuestionnaireResponse",
+      "mode" : "source"
+    }],
+    "rule" : [{
+      "name" : "authoredOhneUhrzeit",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "authored.exists() and (authored.toString().length() <= 10)",
+        "logMessage" : "'authored ohne Uhrzeit: Das Bundle bekommt keinen Zeitstempel'"
+      }]
+    },
+    {
+      "name" : "einsatzzeitraumFehlt",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "item.where(linkId = 'MedikamentoeseTherapie').item.item.answer.exists() and (item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitAlarm').answer.empty() or item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitUebergabePatient').answer.empty())",
+        "logMessage" : "'Alarmierung (5043) oder Patientenübergabe (5049) fehlt: Die Medikationsgaben tragen den Zeitpunkt der Dokumentation statt des Einsatzzeitraums'"
+      }]
+    },
+    {
+      "name" : "authoredFehlt",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "authored.empty()",
+        "logMessage" : "'authored fehlt: Dokumentdatum, Zeitstempel des Bundles und die Ersatzzeitpunkte der Befunde entfallen'"
+      }]
+    },
+    {
+      "name" : "einsatznummerFehlt",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "item.where(linkId = 'Strukturdaten').item.where(linkId = 'EinsatzNr').answer.empty()",
+        "logMessage" : "'Einsatznummer (5007) fehlt: Einsatz und Notfallepisode haben keine Kennung'"
+      }]
+    },
+    {
+      "name" : "projektIdFehlt",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "item.where(linkId = 'Strukturdaten').item.where(linkId = 'ProjektID').answer.empty()",
+        "logMessage" : "'Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor'"
+      }]
+    },
+    {
+      "name" : "geschlechtFehlt",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "item.where(linkId = 'Patientendaten').item.where(linkId = 'Geschlecht').answer.empty()",
+        "logMessage" : "'Geschlecht (5054) fehlt: Patient.gender bleibt leer'"
+      }]
+    },
+    {
+      "name" : "zeitpunktErstbefundFehlt",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "item.where(linkId = 'ErsteMesswerteUndBefunde').exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()",
+        "logMessage" : "'Zeitpunkt Erstbefund (5095) fehlt: Die Befunde des Erstbefunds tragen den Zeitpunkt der Dokumentation'"
+      }]
+    },
+    {
+      "name" : "zeitpunktAbschlussbefundFehlt",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "item.where(linkId = 'AbschlussBefundeBT').exists() and item.where(linkId = 'AbschlussBefundeBT').item.where(linkId = 'ZeitWerte2').answer.empty()",
+        "logMessage" : "'Zeitpunkt Abschlussbefund (5222) fehlt: Die Befunde des Abschlussbefunds tragen den Zeitpunkt der Dokumentation'"
       }]
     }]
   }]

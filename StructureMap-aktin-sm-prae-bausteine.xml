@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<StructureMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-sm-prae-bausteine"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: StructureMap aktin-sm-prae-bausteine</b></p><a name="aktin-sm-prae-bausteine"> </a><a name="hcaktin-sm-prae-bausteine"> </a><pre class="fml">
+<b>map</b><span style="color: navy"> &quot;</span>http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine<span style="color: navy">&quot; = &quot;</span>aktin-sm-prae-bausteine<span style="color: navy">&quot;
+
+</span><span style="color: navy">// </span><span style="color: green">Bausteine: Gruppen, die mehrere Module der präklinischen Episodenzusammenfassung gemeinsam nutzen</span>
+<span style="color: navy">// </span><span style="color: green">Aufruf: aus den Modulen, die diese Datei mit imports einbinden. Die Datei hat keinen eigenen Einstieg.</span>
+<span style="color: navy">// </span><span style="color: green">Übernimmt ein Coding aus einer Antwort ohne den Anzeigenamen.</span>
+<span style="color: navy">// </span><span style="color: green">Der Anzeigename einer Antwort stammt vom erfassenden System. Weicht er vom Anzeigenamen des Code Systems ab,</span>
+<span style="color: navy">// </span><span style="color: green">wäre das Coding ungültig. Das Modul übernimmt deshalb System, Version und Code. Den Anzeigenamen der Antwort</span>
+<span style="color: navy">// </span><span style="color: green">schreibt das aufrufende Modul in das Textelement daneben (CodeableConcept.text), wo es eines gibt.</span>
+
+<b>group </b>CodingOhneAnzeige<span style="color: navy">(</span><b>source</b> <span style="color: maroon">quelle</span><span style="color: navy"> : </span>Coding, <b>target</b> <span style="color: maroon">ziel</span><span style="color: navy"> : </span>Coding<span style="color: navy">)</span><span style="color: navy"> {
+</span>  quelle.system<b> as </b><span style="color: maroon">system</span><span style="color: navy"><b> -&gt; </b></span>ziel.system = <span style="color: maroon">system</span><span style="color: navy">;</span>
+  quelle.version<b> as </b><span style="color: maroon">version</span><span style="color: navy"><b> -&gt; </b></span>ziel.version = <span style="color: maroon">version</span><span style="color: navy">;</span>
+  quelle.code<b> as </b><span style="color: maroon">code</span><span style="color: navy"><b> -&gt; </b></span>ziel.code = <span style="color: maroon">code</span><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span></pre></div>
+  </text>
+  <url value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"/>
+  <version value="2.0.0"/>
+  <name value="aktin-sm-prae-bausteine"/>
+  <status value="draft"/>
+  <date value="2026-12-15T11:34:30+00:00"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Bausteine: Gruppen, die mehrere Module der präklinischen Episodenzusammenfassung gemeinsam nutzen&#xD;&#xA;Aufruf: aus den Modulen, die diese Datei mit imports einbinden. Die Datei hat keinen eigenen Einstieg.&#xD;&#xA;Übernimmt ein Coding aus einer Antwort ohne den Anzeigenamen.&#xD;&#xA;Der Anzeigename einer Antwort stammt vom erfassenden System. Weicht er vom Anzeigenamen des Code Systems ab,&#xD;&#xA;wäre das Coding ungültig. Das Modul übernimmt deshalb System, Version und Code. Den Anzeigenamen der Antwort&#xD;&#xA;schreibt das aufrufende Modul in das Textelement daneben (CodeableConcept.text), wo es eines gibt."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <group>
+    <name value="CodingOhneAnzeige"/>
+    <typeMode value="none"/>
+    <input>
+      <name value="quelle"/>
+      <type value="Coding"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="ziel"/>
+      <type value="Coding"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="system"/>
+      <source>
+        <context value="quelle"/>
+        <element value="system"/>
+        <variable value="system"/>
+      </source>
+      <target>
+        <context value="ziel"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="system"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="version"/>
+      <source>
+        <context value="quelle"/>
+        <element value="version"/>
+        <variable value="version"/>
+      </source>
+      <target>
+        <context value="ziel"/>
+        <contextType value="variable"/>
+        <element value="version"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="version"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="code"/>
+      <source>
+        <context value="quelle"/>
+        <element value="code"/>
+        <variable value="code"/>
+      </source>
+      <target>
+        <context value="ziel"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueId value="code"/>
+        </parameter>
+      </target>
+    </rule>
+  </group>
+</StructureMap>

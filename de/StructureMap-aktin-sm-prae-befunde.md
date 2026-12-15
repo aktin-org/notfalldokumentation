@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-befunde",
   "status" : "draft",
-  "date" : "2026-12-14T22:50:31+00:00",
+  "date" : "2026-12-15T11:34:30+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -57,10 +57,11 @@
     "mode" : "target",
     "alias" : "Observation"
   }],
+  "import" : ["http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"],
   "group" : [{
     "name" : "AbschnittBefunde",
     "typeMode" : "none",
-    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Observation nach dem Profil des Befunds\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nEs bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.\r\nEs legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.\r\nBefunde dieses Moduls (Feld im Erstbefund, Gruppe 5074):\r\nBewusstseinslage (5075, im Abschlussbefund 5207)   aktin-pr-prae-bewusstseinslage\r\nNeurologische Auffälligkeiten (5077, Freitext 5102) aktin-pr-prae-neurologische-auffaelligkeit\r\nEKG-Befund (5079)                                   aktin-pr-prae-ekg-befund\r\nAtmung (5089)                                       aktin-pr-prae-atmung\r\nHautbefund (5090)                                   aktin-pr-prae-hautbefund\r\nPsychischer Zustand (5091)                          aktin-pr-prae-psychischer-zustand\r\nKraft je Extremität (5103 bis 5106)                 aktin-pr-prae-extremitaetenbewegung\r\nHerzaktion rhythmisch (5113)                        aktin-pr-prae-herzrhythmus\r\nDie Pupillenbefunde (5092, 5093, 5107 bis 5110) folgen, sobald ihr Modell entschieden ist.\r\nWoher kommt was:\r\nWO (Anker ist die linkId)   Erstbefund: Gruppe 5074, Zeitpunkt 5095. Abschlussbefund: Gruppe 5206, Zeitpunkt 5222\r\nObservation.code            Konstante des Moduls je Befund (SNOMED CT). Das Profil legt denselben Code fest.\r\nObservation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe\r\nObservation.value[x]        Antwort, übersetzt mit der ConceptMap des Befunds (SNOMED CT).\r\nDer Code der Spezifikation bleibt als weiteres Coding erhalten.\r\nHat ein Code in der ConceptMap kein Ziel, steht nur der Code der Spezifikation im Wert.\r\nObservation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,\r\nüber die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].\r\nObservation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.\r\nObservation.bodySite        nur Kraft je Extremität: Konstante je Feld\r\nsubject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat\r\nid, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt\r\nMehrfach belegbare Felder   je Antwort eine eigene Observation",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Observation nach dem Profil des Befunds\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nEs bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.\r\nEs legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.\r\nBefunde dieses Moduls (Feld im Erstbefund, Gruppe 5074):\r\nBewusstseinslage (5075, im Abschlussbefund 5207)   aktin-pr-prae-bewusstseinslage\r\nNeurologische Auffälligkeiten (5077, Freitext 5102) aktin-pr-prae-neurologische-auffaelligkeit\r\nEKG-Befund (5079)                                   aktin-pr-prae-ekg-befund\r\nAtmung (5089)                                       aktin-pr-prae-atmung\r\nHautbefund (5090)                                   aktin-pr-prae-hautbefund\r\nPsychischer Zustand (5091)                          aktin-pr-prae-psychischer-zustand\r\nKraft je Extremität (5103 bis 5106)                 aktin-pr-prae-extremitaetenbewegung\r\nHerzaktion rhythmisch (5113)                        aktin-pr-prae-herzrhythmus\r\nDie Pupillenbefunde (5092, 5093, 5107 bis 5110) folgen, sobald ihr Modell entschieden ist.\r\nWoher kommt was:\r\nWO (Anker ist die linkId)   Erstbefund: Gruppe 5074, Zeitpunkt 5095. Abschlussbefund: Gruppe 5206, Zeitpunkt 5222\r\nObservation.code            Konstante des Moduls je Befund (SNOMED CT). Das Profil legt denselben Code fest.\r\nObservation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe\r\nObservation.value[x]        Antwort, übersetzt mit der ConceptMap des Befunds (SNOMED CT).\r\nDer Code der Spezifikation bleibt als weiteres Coding erhalten, ohne Anzeigenamen.\r\nDer Anzeigename der Antwort steht in value.text.\r\nHat ein Code in der ConceptMap kein Ziel, steht nur der Code der Spezifikation im Wert.\r\nObservation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,\r\nüber die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].\r\nObservation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.\r\nObservation.bodySite        nur Kraft je Extremität: Konstante je Feld\r\nsubject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat\r\nid, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt\r\nMehrfach belegbare Felder   je Antwort eine eigene Observation",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -90,7 +91,7 @@
       "name" : "abschnitt",
       "source" : [{
         "context" : "qr",
-        "condition" : "item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')).item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5075') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5077') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5079') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5089') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5090') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5091') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5102') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5103') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5104') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5105') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5106') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5113') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5207')).answer.exists()"
+        "condition" : "item.where((linkId = 'ErsteMesswerteUndBefunde') or (linkId = 'AbschlussBefundeBT')).item.where((linkId = 'Bewusstsein1') or (linkId = 'NeurologischeAuffaelligkeiten1') or (linkId = 'EKGBefund1') or (linkId = 'Atmung1') or (linkId = 'Hautbefunde') or (linkId = 'Psyche1') or (linkId = 'NeurologischeAuffaelligkeitenSonstige1') or (linkId = 'ExtremitaetenbewegungArmRechts1') or (linkId = 'ExtremitaetenbewegungArmLinks1') or (linkId = 'ExtremitaetenbewegungBeinRechts1') or (linkId = 'ExtremitaetenbewegungBeinLinks1') or (linkId = 'HerzfrequenzRhythmisch1') or (linkId = 'Bewusstsein2')).answer.exists()"
       }],
       "target" : [{
         "context" : "dokument",
@@ -203,7 +204,7 @@
           "context" : "qr",
           "element" : "item",
           "variable" : "gruppe",
-          "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')"
+          "condition" : "(linkId = 'ErsteMesswerteUndBefunde') or (linkId = 'AbschlussBefundeBT')"
         }],
         "rule" : [{
           "name" : "feld5075",
@@ -211,7 +212,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5075'"
+            "condition" : "linkId = 'Bewusstsein1'"
           }],
           "rule" : [{
             "name" : "observation5075",
@@ -306,7 +307,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5077'"
+            "condition" : "linkId = 'NeurologischeAuffaelligkeiten1'"
           }],
           "rule" : [{
             "name" : "observation5077",
@@ -401,7 +402,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5079'"
+            "condition" : "linkId = 'EKGBefund1'"
           }],
           "rule" : [{
             "name" : "observation5079",
@@ -496,7 +497,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5089'"
+            "condition" : "linkId = 'Atmung1'"
           }],
           "rule" : [{
             "name" : "observation5089",
@@ -591,7 +592,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5090'"
+            "condition" : "linkId = 'Hautbefunde'"
           }],
           "rule" : [{
             "name" : "observation5090",
@@ -686,7 +687,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5091'"
+            "condition" : "linkId = 'Psyche1'"
           }],
           "rule" : [{
             "name" : "observation5091",
@@ -781,7 +782,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5103'"
+            "condition" : "linkId = 'ExtremitaetenbewegungArmRechts1'"
           }],
           "rule" : [{
             "name" : "observation5103",
@@ -921,7 +922,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5104'"
+            "condition" : "linkId = 'ExtremitaetenbewegungArmLinks1'"
           }],
           "rule" : [{
             "name" : "observation5104",
@@ -1061,7 +1062,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5105'"
+            "condition" : "linkId = 'ExtremitaetenbewegungBeinRechts1'"
           }],
           "rule" : [{
             "name" : "observation5105",
@@ -1201,7 +1202,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5106'"
+            "condition" : "linkId = 'ExtremitaetenbewegungBeinLinks1'"
           }],
           "rule" : [{
             "name" : "observation5106",
@@ -1341,7 +1342,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5113'"
+            "condition" : "linkId = 'HerzfrequenzRhythmisch1'"
           }],
           "rule" : [{
             "name" : "observation5113",
@@ -1436,7 +1437,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5207'"
+            "condition" : "linkId = 'Bewusstsein2'"
           }],
           "rule" : [{
             "name" : "observation5207",
@@ -1531,7 +1532,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5102'"
+            "condition" : "linkId = 'NeurologischeAuffaelligkeitenSonstige1'"
           }],
           "rule" : [{
             "name" : "observation5102",
@@ -1711,7 +1712,7 @@
       "name" : "erstbefund",
       "source" : [{
         "context" : "gruppe",
-        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5074'"
+        "condition" : "linkId = 'ErsteMesswerteUndBefunde'"
       }],
       "target" : [{
         "context" : "obs",
@@ -1748,7 +1749,7 @@
       "name" : "abschlussbefund",
       "source" : [{
         "context" : "gruppe",
-        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5206'"
+        "condition" : "linkId = 'AbschlussBefundeBT'"
       }],
       "target" : [{
         "context" : "obs",
@@ -1817,7 +1818,7 @@
         "context" : "gruppe",
         "element" : "item",
         "variable" : "zeitFeld",
-        "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5095') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5222')"
+        "condition" : "(linkId = 'ZeitErsteWerte') or (linkId = 'ZeitWerte2')"
       }],
       "rule" : [{
         "name" : "zeitAntwort",
@@ -1849,7 +1850,7 @@
       "name" : "zeitErsatz",
       "source" : [{
         "context" : "gruppe",
-        "condition" : "item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5095') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5222')).answer.empty()"
+        "condition" : "item.where((linkId = 'ZeitErsteWerte') or (linkId = 'ZeitWerte2')).answer.empty()"
       }],
       "rule" : [{
         "name" : "ersatz",
@@ -2008,9 +2009,27 @@
           "context" : "wert",
           "contextType" : "variable",
           "element" : "coding",
+          "variable" : "c"
+        }],
+        "dependent" : [{
+          "name" : "CodingOhneAnzeige",
+          "variable" : ["wertcode", "c"]
+        }]
+      },
+      {
+        "name" : "anzeigename",
+        "source" : [{
+          "context" : "wertcode",
+          "element" : "display",
+          "variable" : "anzeige"
+        }],
+        "target" : [{
+          "context" : "wert",
+          "contextType" : "variable",
+          "element" : "text",
           "transform" : "copy",
           "parameter" : [{
-            "valueId" : "wertcode"
+            "valueId" : "anzeige"
           }]
         }]
       }]
@@ -2196,9 +2215,27 @@
           "context" : "wert",
           "contextType" : "variable",
           "element" : "coding",
+          "variable" : "c"
+        }],
+        "dependent" : [{
+          "name" : "CodingOhneAnzeige",
+          "variable" : ["wertcode", "c"]
+        }]
+      },
+      {
+        "name" : "anzeigename",
+        "source" : [{
+          "context" : "wertcode",
+          "element" : "display",
+          "variable" : "anzeige"
+        }],
+        "target" : [{
+          "context" : "wert",
+          "contextType" : "variable",
+          "element" : "text",
           "transform" : "copy",
           "parameter" : [{
-            "valueId" : "wertcode"
+            "valueId" : "anzeige"
           }]
         }]
       }]
@@ -2382,9 +2419,27 @@
           "context" : "wert",
           "contextType" : "variable",
           "element" : "coding",
+          "variable" : "c"
+        }],
+        "dependent" : [{
+          "name" : "CodingOhneAnzeige",
+          "variable" : ["wertcode", "c"]
+        }]
+      },
+      {
+        "name" : "anzeigename",
+        "source" : [{
+          "context" : "wertcode",
+          "element" : "display",
+          "variable" : "anzeige"
+        }],
+        "target" : [{
+          "context" : "wert",
+          "contextType" : "variable",
+          "element" : "text",
           "transform" : "copy",
           "parameter" : [{
-            "valueId" : "wertcode"
+            "valueId" : "anzeige"
           }]
         }]
       }]
@@ -2568,9 +2623,27 @@
           "context" : "wert",
           "contextType" : "variable",
           "element" : "coding",
+          "variable" : "c"
+        }],
+        "dependent" : [{
+          "name" : "CodingOhneAnzeige",
+          "variable" : ["wertcode", "c"]
+        }]
+      },
+      {
+        "name" : "anzeigename",
+        "source" : [{
+          "context" : "wertcode",
+          "element" : "display",
+          "variable" : "anzeige"
+        }],
+        "target" : [{
+          "context" : "wert",
+          "contextType" : "variable",
+          "element" : "text",
           "transform" : "copy",
           "parameter" : [{
-            "valueId" : "wertcode"
+            "valueId" : "anzeige"
           }]
         }]
       }]
@@ -2754,9 +2827,27 @@
           "context" : "wert",
           "contextType" : "variable",
           "element" : "coding",
+          "variable" : "c"
+        }],
+        "dependent" : [{
+          "name" : "CodingOhneAnzeige",
+          "variable" : ["wertcode", "c"]
+        }]
+      },
+      {
+        "name" : "anzeigename",
+        "source" : [{
+          "context" : "wertcode",
+          "element" : "display",
+          "variable" : "anzeige"
+        }],
+        "target" : [{
+          "context" : "wert",
+          "contextType" : "variable",
+          "element" : "text",
           "transform" : "copy",
           "parameter" : [{
-            "valueId" : "wertcode"
+            "valueId" : "anzeige"
           }]
         }]
       }]
@@ -2940,9 +3031,27 @@
           "context" : "wert",
           "contextType" : "variable",
           "element" : "coding",
+          "variable" : "c"
+        }],
+        "dependent" : [{
+          "name" : "CodingOhneAnzeige",
+          "variable" : ["wertcode", "c"]
+        }]
+      },
+      {
+        "name" : "anzeigename",
+        "source" : [{
+          "context" : "wertcode",
+          "element" : "display",
+          "variable" : "anzeige"
+        }],
+        "target" : [{
+          "context" : "wert",
+          "contextType" : "variable",
+          "element" : "text",
           "transform" : "copy",
           "parameter" : [{
-            "valueId" : "wertcode"
+            "valueId" : "anzeige"
           }]
         }]
       }]
@@ -3126,9 +3235,27 @@
           "context" : "wert",
           "contextType" : "variable",
           "element" : "coding",
+          "variable" : "c"
+        }],
+        "dependent" : [{
+          "name" : "CodingOhneAnzeige",
+          "variable" : ["wertcode", "c"]
+        }]
+      },
+      {
+        "name" : "anzeigename",
+        "source" : [{
+          "context" : "wertcode",
+          "element" : "display",
+          "variable" : "anzeige"
+        }],
+        "target" : [{
+          "context" : "wert",
+          "contextType" : "variable",
+          "element" : "text",
           "transform" : "copy",
           "parameter" : [{
-            "valueId" : "wertcode"
+            "valueId" : "anzeige"
           }]
         }]
       }]
@@ -3311,9 +3438,27 @@
           "context" : "wert",
           "contextType" : "variable",
           "element" : "coding",
+          "variable" : "c"
+        }],
+        "dependent" : [{
+          "name" : "CodingOhneAnzeige",
+          "variable" : ["wertcode", "c"]
+        }]
+      },
+      {
+        "name" : "anzeigename",
+        "source" : [{
+          "context" : "wertcode",
+          "element" : "display",
+          "variable" : "anzeige"
+        }],
+        "target" : [{
+          "context" : "wert",
+          "contextType" : "variable",
+          "element" : "text",
           "transform" : "copy",
           "parameter" : [{
-            "valueId" : "wertcode"
+            "valueId" : "anzeige"
           }]
         }]
       }]

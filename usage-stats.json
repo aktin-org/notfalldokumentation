@@ -5,6 +5,13 @@
   "jurisdiction": "DEU",
   "extensions": [
     {
+      "url": "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-alter-sicherheit",
+      "title": "Alter gesichert oder geschätzt",
+      "types": [
+        "Coding"
+      ]
+    },
+    {
       "url": "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit",
       "title": "Symptombeginn gesichert oder geschätzt",
       "types": [
@@ -150,6 +157,10 @@
     ]
   },
   "usage": {
+    "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-alter-sicherheit": [
+      "Bundle.entry.resource",
+      "Observation"
+    ],
     "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit": [
       "Condition"
     ],

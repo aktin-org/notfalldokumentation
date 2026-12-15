@@ -217,6 +217,16 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </thead>
 <tbody>
 <tr>
+  <td><a href="StructureMap-aktin-sm-prae-bausteine.html">aktin-sm-prae-bausteine</a></td>
+  <td>Bausteine: Gruppen, die mehrere Module der präklinischen Episodenzusammenfassung gemeinsam nutzen
+Aufruf: aus den Modulen, die diese Datei mit imports einbinden. Die Datei hat keinen eigenen Einstieg.
+Übernimmt ein Coding aus einer Antwort ohne den Anzeigenamen.
+Der Anzeigename einer Antwort stammt vom erfassenden System. Weicht er vom Anzeigenamen des Code Systems ab,
+wäre das Coding ungültig. Das Modul übernimmt deshalb System, Version und Code. Den Anzeigenamen der Antwort
+schreibt das aufrufende Modul in das Textelement daneben (CodeableConcept.text), wo es eines gibt.</td>
+  <td><code>input/maps/aktin-sm-prae-bausteine.map</code></td>
+  <td>2.0.0</td>
+</tr><tr>
   <td><a href="StructureMap-aktin-sm-prae-befunde.html">aktin-sm-prae-befunde</a></td>
   <td>Modul Befunde: kodierte Befunde des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Befunde</td>
   <td><code>input/maps/aktin-sm-prae-befunde.map</code></td>
@@ -238,8 +248,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <td>2.0.0</td>
 </tr><tr>
   <td><a href="StructureMap-aktin-sm-prae-vitalparameter.html">aktin-sm-prae-vitalparameter</a></td>
-  <td>Modul Vitalparameter (Welle 1): Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Blutdruck,
-Glasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und Scores</td>
+  <td>Modul Vitalparameter: Messwerte, Scores und Alter des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Vitalparameter und Scores</td>
   <td><code>input/maps/aktin-sm-prae-vitalparameter.map</code></td>
   <td>2.0.0</td>
 </tr></tbody>
@@ -257,7 +266,7 @@ Glasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und S
   <li>Ein Modul behandelt einen Abschnitt der Composition, zum Beispiel die Medikation. Es erzeugt je dokumentierter Angabe eine Ressource.</li>
   <li>Ein Modul hat keinen eigenen Einstieg. Das Hauptskript ruft es auf und übergibt das Bundle, die Composition und die Verweise auf Person und Einsatz. Den Abschnitt legt das Modul selbst an.</li>
   <li>Jede Ressource bekommt eine UUID als <code class="language-plaintext highlighter-rouge">id</code>. Ihre <code class="language-plaintext highlighter-rouge">fullUrl</code> lautet <code class="language-plaintext highlighter-rouge">urn:uuid:&lt;id&gt;</code>, und derselbe Verweis steht im Abschnitt der Composition.</li>
-  <li>Der Kommentar vor der ersten Gruppe nennt in einer kleinen Tabelle, woher jedes Element der Zielressource stammt: die <code class="language-plaintext highlighter-rouge">linkId</code> der Quelle, die Konstanten des Moduls und die ConceptMaps.</li>
+  <li>Der Kommentar vor der ersten Gruppe nennt in einer kleinen Tabelle, woher jedes Element der Zielressource stammt: die <code class="language-plaintext highlighter-rouge">linkId</code> der Quelle, die Konstanten des Moduls und die ConceptMaps. Die <code class="language-plaintext highlighter-rouge">linkId</code> ist der Feldname der Spezifikation. Die Kommentare nennen daneben die Nummer des Datenelements.</li>
   <li>Sonderwerte haben in jedem Modul eine eigene Regel, die <code class="language-plaintext highlighter-rouge">dataAbsentReason</code> füllt.</li>
   <li>Der Code der Spezifikation bleibt in der Ressource als Coding erhalten. ConceptMaps ergänzen die Codes der Standardterminologien.</li>
   <li>Die Zielprofile stehen in <code class="language-plaintext highlighter-rouge">meta.profile</code> der erzeugten Ressourcen. Gegen sie wird das Ergebnis validiert.</li>
@@ -333,7 +342,7 @@ Glasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und S
     <tr>
       <td>Vitalparameter und Scores</td>
       <td><a href="StructureMap-aktin-sm-prae-vitalparameter.html">aktin-sm-prae-vitalparameter</a></td>
-      <td>Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körperkerntemperatur, Blutdruck, Glasgow Coma Scale und Schmerz</td>
+      <td>Herzfrequenz, Atemfrequenz, Sauerstoffsättigung mit der Angabe zur Raumluft, Körperkerntemperatur, Blutdruck, Glasgow Coma Scale, Schmerz mit der Angabe „tolerabel“, Blutzucker, etCO₂, Rekapillarisierungszeit, qSOFA, NEWS2 und Alter</td>
     </tr>
     <tr>
       <td>Befunde</td>
@@ -357,7 +366,15 @@ Glasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und S
 
 <p><strong>Ein Abschnitt entsteht nur mit Inhalt.</strong> Ein Modul legt seinen Abschnitt nur an, wenn die QuestionnaireResponse Angaben für eines seiner Felder enthält. Die Bedingung steht im Modul und wächst mit jedem weiteren Feld. Der Text eines Abschnitts ist ein fester Hinweis auf die strukturierten Einträge.</p>
 
-<p><strong>Umfang.</strong> Das Hauptskript ruft die Module für die Abschnitte Vitalparameter und Scores, Befunde, Verdachtsdiagnosen und Medikation auf. Für 40 der 64 Elemente der Priorität 1 gibt es damit eine Regel. Es fehlen Alter, Blutzucker, etCO₂, Rekapillarisierungszeit, die Angabe zur Raumluft, Schmerz tolerabel, qSOFA und NEWS2, die Komponenten der Glasgow Coma Scale, die Pupillenbefunde und der Name der Person. Von der Person übernimmt es Geschlecht, Geburtsdatum, Postleitzahl und Versichertennummer. Die Versichertennummer wird nur dann zur Kennung der Person, wenn sie die Form einer Krankenversichertennummer der gesetzlichen Krankenversicherung hat, also ein Großbuchstabe und neun Ziffern. Andere Nummern gehören zum Kostenträger. Das Skript gibt für sie eine Meldung aus, die Nummer selbst steht nicht in der Meldung. Vom Einsatz übernimmt es Einsatznummer und Zeitraum. Das Protokoll kennt keine Namensräume für Einsatznummer und Projekt-ID und keinen Namen des Standorts. Diese Angaben trägt das Dokument deshalb nicht. Name und übrige Anschrift und der Kostenträger folgen. Der Verweis vom Questionnaire auf das Hauptskript mit der Extension <code class="language-plaintext highlighter-rouge">sdc-questionnaire-targetStructureMap</code> ist vorgesehen.</p>
+<p><strong>Umfang.</strong> Das Hauptskript ruft die Module für die Abschnitte Vitalparameter und Scores, Befunde, Verdachtsdiagnosen und Medikation auf. Für 54 der 67 Elemente der Priorität 1 gibt es damit eine Regel. Es fehlen die Komponenten und die Summe der Glasgow Coma Scale und die Pupillenbefunde. Beide hängen an offenen Fragen zum Datensatz. Von der Person übernimmt es Nachname, Vorname, Geschlecht, Geburtsdatum, Postleitzahl und Versichertennummer. Ist „Pseudonym verwendet“ mit Ja beantwortet, trägt der Name die Verwendung <code class="language-plaintext highlighter-rouge">anonymous</code>, sonst <code class="language-plaintext highlighter-rouge">official</code>. Die Versichertennummer wird nur dann zur Kennung der Person, wenn sie die Form einer Krankenversichertennummer der gesetzlichen Krankenversicherung hat, also ein Großbuchstabe und neun Ziffern. Andere Nummern gehören zum Kostenträger. Das Skript gibt für sie eine Meldung aus, die Nummer selbst steht nicht in der Meldung. Vom Einsatz übernimmt es Einsatznummer und Zeitraum. Das Protokoll kennt keine Namensräume für Einsatznummer und Projekt-ID und keinen Namen des Standorts. Diese Angaben trägt das Dokument deshalb nicht. Die übrige Anschrift und der Kostenträger folgen.</p>
+
+<p><strong>Meldungen der Skripte.</strong> Fehlt eine Angabe, die das Dokument braucht, gibt die Transformation eine Meldung aus und läuft weiter. Das gilt für den Zeitpunkt der Dokumentation, die Einsatznummer, die Projekt-ID, das Geschlecht und die Zeitpunkte von Erstbefund und Abschlussbefund. Gemeldet werden auch eine fehlende Dosis, ein fehlender Einsatzzeitraum bei vorhandener Medikation und Antworten, die sich nicht lesen lassen, zum Beispiel eine Dosis ohne Zahl und Einheit oder ein unbekannter Antwortcode. Ein unbekannter Antwortcode wird nicht in das Dokument übernommen. Die Meldungen nennen keine Werte der Patientin oder des Patienten.</p>
+
+<p><strong>Dosis und Zeitbezug der Medikation.</strong> Dosis und Infusionsmenge sind im Protokoll Freitext. Der Text steht immer in <code class="language-plaintext highlighter-rouge">dosage.text</code>. Ist er eine Zahl mit einer der Einheiten ml, mg, g oder µg und höchstens zwei Nachkommastellen, steht die Menge zusätzlich in <code class="language-plaintext highlighter-rouge">dosage.dose</code>. FHIR R4 verlangt <code class="language-plaintext highlighter-rouge">dosage.dose</code> oder <code class="language-plaintext highlighter-rouge">dosage.rate[x]</code>, sobald <code class="language-plaintext highlighter-rouge">dosage</code> vorhanden ist, und der Applikationsweg steht in <code class="language-plaintext highlighter-rouge">dosage</code>. Fehlt eine lesbare Menge, trägt <code class="language-plaintext highlighter-rouge">dosage.dose</code> deshalb die Angabe, dass der Wert unbekannt ist. Zeitbezug einer Gabe ist der Einsatzzeitraum von der Alarmierung bis zur Patientenübergabe, weil das Protokoll keinen Zeitpunkt je Gabe kennt.</p>
+
+<p><strong>Mehrdeutige Zahlen werden nicht gedeutet.</strong> Eine Zahl mit Punkt oder Komma vor genau drei Ziffern kann eine Tausendertrennung oder eine Dezimalstelle sein: „1.000 ml“ kann einen Liter oder einen Milliliter meinen. Das Modul rät nicht. Die Angabe gilt als nicht lesbar, steht als Text in der Dosierung und löst eine eigene Meldung aus.</p>
+
+<p><strong>Anzeigenamen aus der Antwort.</strong> Den Anzeigenamen eines Codes liefert das erfassende System mit der Antwort. Weicht er vom Anzeigenamen des Code Systems ab, wäre ein Coding mit diesem Namen ungültig. Die Module übernehmen den Code der Spezifikation deshalb ohne Anzeigenamen in das Coding. Der Anzeigename der Antwort geht nicht verloren: Er steht im Textelement daneben, also in <code class="language-plaintext highlighter-rouge">value.text</code>, <code class="language-plaintext highlighter-rouge">code.text</code> oder <code class="language-plaintext highlighter-rouge">medication.text</code>. Die Codes aus den ConceptMaps tragen den Anzeigenamen der ConceptMap. Die gemeinsame Regel dafür steht in <a href="StructureMap-aktin-sm-prae-bausteine.html">aktin-sm-prae-bausteine</a>, die Module binden sie mit <code class="language-plaintext highlighter-rouge">imports</code> ein.</p>
 
 <h4 id="testfälle">Testfälle</h4>
 
@@ -391,8 +408,8 @@ Glasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und S
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-14 22:50:00 +0000">
-    2026-12-14
+  <span title="2026-12-15 11:34:00 +0000">
+    2026-12-15
   </span>
 
           <br/>

@@ -132,10 +132,18 @@ Dieser Leitfaden wählt das Verfahren mit StructureMaps, weil die Transformation
 
 1. **Ein Hauptskript je Questionnaire.**Das Questionnaire verweist mit`targetStructureMap`auf ein Hauptskript. Dieses legt das Ergebnis an: ein FHIR-Dokument mit Composition, die[präklinische Episodenzusammenfassung](StructureDefinition-aktin-pr-prae-episodenzusammenfassung.md). Es erzeugt außerdem die Person und den Einsatz aus den Angaben des Protokolls.
 1. **Module als Bausteine.**Je Abschnitt der Composition gibt es ein Modul, zum Beispiel für die Medikation oder die Befunde. Das Hauptskript bindet die Module ein. Jedes Modul legt seinen Abschnitt an, schreibt seine Ressourcen in das gemeinsame Dokument und trägt sie in den Abschnitt ein.
-1. **Die `linkId` ist der Anker.**Wo eine Angabe in der QuestionnaireResponse steht, erkennt das Modul allein an der`linkId`. Sie ist die Kennung des Datenelements in ART-DECOR und ändert sich nicht. Der Feldname der Spezifikation steht nur im Questionnaire und nicht in der QuestionnaireResponse.
+1. **Die `linkId` ist der Anker.**Wo eine Angabe in der QuestionnaireResponse steht, erkennt das Modul allein an der`linkId`. Sie ist der Feldname der Spezifikation, zum Beispiel`ValiditaetAlter`. Eine QuestionnaireResponse trägt je Item keinen Code, die`linkId`ist deshalb der einzige Schlüssel. Den Bezug zum Datensatz hält`item.definition`: Es verweist auf das Element im[logischen Modell der Transaktion](StructureDefinition-aktin-lm-erfassung-notfalleinsatzprotokoll.md), das die Kennung des Datenelements in ART-DECOR nennt.
 1. **Feste Angaben kommen aus dem Modul.**Die QuestionnaireResponse liefert den Wert. Was die Ressource darüber hinaus braucht, setzt das Modul als Konstante: das Profil, den Status und den Code der Beobachtung. Das Zielprofil legt dieselben Angaben fest. Die Validierung des Ergebnisses gegen das Profil deckt eine Abweichung auf.
 1. **Werte laufen über ConceptMaps.**Das Modul übersetzt den Code der Spezifikation mit`translate()`. Der ursprüngliche Code bleibt als weiteres Coding erhalten. Für Sonderwerte hat jedes Modul eine eigene Regel, die`dataAbsentReason`füllt.
 1. **Verweise entstehen im selben Lauf.**`subject`und`encounter`zeigen auf die Person und den Einsatz, die das Hauptskript angelegt hat. Den Abgleich mit einer im Krankenhaus schon bekannten Person leistet das empfangende System.
+
+**Warum die `linkId` der Feldname der Spezifikation ist**
+
+Das Konzept dieses Leitfadens für die präklinische Notfallversorgung hat ein Ziel: Hersteller, die die Datensätze bisher umgesetzt haben, sollen mit möglichst geringem Aufwand in das FHIR-Ökosystem einsteigen können.
+
+Deshalb nutzt der Leitfaden FHIR-Questionnaires. Sie lassen sich ohne großen Aufwand aus den bereits umgesetzten Datensätzen befüllen. Zugleich sind sie in FHIR ausgedrückt und können innerhalb des FHIR-Ökosystems übertragen werden. Aus ihnen entstehen mit der FHIR Mapping Language FHIR-Ressourcen, die die Patientin oder den Patienten in der weiteren Versorgung begleiten.
+
+Aus demselben Grund weicht das Questionnaire „Erfassung Notfalleinsatzprotokoll“ von der Konvention ab, die bei Questionnaires aus ART-DECOR üblich ist. Dort ist die `linkId` die OID des zugrunde liegenden Datenelements (Konzepts). Hier tritt der ursprüngliche Feldname des DIVI/MIND-Datensatzes an die Stelle der OID. Der Bezug zum Datenelement bleibt erhalten: `item.definition` verweist auf das Element im logischen Modell der Transaktion, und dieses nennt die OID. Die Questionnaires der Notaufnahme führen weiter die OID als `linkId`.
 
 Die Module setzen eine Laufzeitumgebung voraus, der die StructureMaps und alle benötigten ConceptMaps vorliegen. Beides liefert das Paket dieses Leitfadens.
 
@@ -188,7 +196,7 @@ antwort -> gabe.dosage as dosierung then {
   antwort.value : Coding as code -> dosierung.route = create('CodeableConcept') as weg then {
     code -> weg.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-applikationsweg', 'Coding') "applikationsweg";
   } "weg";
-  eintrag.item as angabe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5202' or linkId = '2.16.840.1.113883.2.6.60.9.2.5203') then {
+  eintrag.item as angabe where (linkId = 'MedikamentengabeDosis' or linkId = 'InfusionsgabeMenge') then {
     angabe.answer as wert then {
       wert.value as text -> dosierung.text = text "dosisText";
     } "dosisAntwort";

@@ -6200,7 +6200,7 @@ Terminologie-Assoziationen
 * 
 
 Alter gesichert oder geschätzt
-1..1 Rerforderlicheinmalklinisch · Priorität 3Kode5053
+1..1 Rerforderlicheinmalklinisch · Priorität 1Kode5053
 
 Ist das Alter gesichert oder geschätzt?
 
@@ -15822,7 +15822,7 @@ Terminologie-Assoziationen
 * 
 
 SpO₂ bei Raumluft gemessen
-0..1 Roptionaleinmalklinisch · Priorität 3Kode5235
+0..1 Roptionaleinmalklinisch · Priorität 1Kode5235
 
 Abschließende Werte: wurde die Sättigung unter Raumluft gemessen?
 
@@ -16110,7 +16110,7 @@ Terminologie-Assoziationen
 * 
 
 Blutzucker (letzter Wert)
-0..1 Roptionaleinmalklinisch · Priorität 2Quantität5242
+0..1 Roptionaleinmalklinisch · Priorität 1Quantität5242
 
 Blutzucker; Messwert in mg/dl bzw. mmol/l
 

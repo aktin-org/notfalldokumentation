@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-vitalparameter",
   "status" : "draft",
-  "date" : "2026-12-14T22:50:31+00:00",
+  "date" : "2026-12-15T11:34:30+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -30,7 +30,7 @@
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Modul Vitalparameter (Welle 1): Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Blutdruck,\r\nGlasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und Scores",
+  "description" : "Modul Vitalparameter: Messwerte, Scores und Alter des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Vitalparameter und Scores",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -57,6 +57,7 @@
     "mode" : "target",
     "alias" : "Observation"
   }],
+  "import" : ["http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"],
   "group" : [{
     "name" : "AbschnittVitalparameter",
     "typeMode" : "none",
@@ -90,7 +91,7 @@
       "name" : "abschnitt",
       "source" : [{
         "context" : "qr",
-        "condition" : "item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')).item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5076') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5208') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5078') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5210') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5111') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5234') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5080') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5212') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5081') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5213') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5082') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5214') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5084') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5215') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5088')).answer.exists()"
+        "condition" : "item.where((linkId = 'ErsteMesswerteUndBefunde') or (linkId = 'AbschlussBefundeBT')).item.where((linkId = 'GlasgowComaScale1') or (linkId = 'GlasgowComaScale2') or (linkId = 'SystolischerBlutdruck1') or (linkId = 'SystolischerBlutdruck2') or (linkId = 'DiastolischerBlutdruck1') or (linkId = 'DiastolischerBlutdruck2') or (linkId = 'Herzfrequenz1') or (linkId = 'Herzfrequenz2') or (linkId = 'Atemfrequenz1') or (linkId = 'Atemfrequenz2') or (linkId = 'Sauerstoffsaettigung1') or (linkId = 'Sauerstoffsaettigung2') or (linkId = 'Schmerzempfinden1') or (linkId = 'Schmerzempfinden2') or (linkId = 'Temperatur') or (linkId = 'Rekapillarisierungszeit') or (linkId = 'Schmerzerleben') or (linkId = 'Blutzuckerwert1') or (linkId = 'BlutzuckerEinheit') or (linkId = 'EtCO2Wert1') or (linkId = 'SauerstoffsaettigungRaumluft1') or (linkId = 'SauerstoffsaettigungRaumluft2') or (linkId = 'qSOFA') or (linkId = 'NEWS2Score')).answer.exists() or item.where(linkId = 'Patientendaten').item.where(linkId = 'Alter').answer.exists() or item.where(linkId = 'AbschlussBefundeBTAV').item.where(linkId = 'Blutzuckerwert2').answer.exists()"
       }],
       "target" : [{
         "context" : "dokument",
@@ -203,7 +204,7 @@
           "context" : "qr",
           "element" : "item",
           "variable" : "gruppe",
-          "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5074') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5206')"
+          "condition" : "(linkId = 'ErsteMesswerteUndBefunde') or (linkId = 'AbschlussBefundeBT')"
         }],
         "rule" : [{
           "name" : "herzfrequenz",
@@ -211,7 +212,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5080') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5212')"
+            "condition" : "(linkId = 'Herzfrequenz1') or (linkId = 'Herzfrequenz2')"
           }],
           "rule" : [{
             "name" : "observation",
@@ -305,7 +306,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5081') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5213')"
+            "condition" : "(linkId = 'Atemfrequenz1') or (linkId = 'Atemfrequenz2')"
           }],
           "rule" : [{
             "name" : "observation",
@@ -399,7 +400,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5082') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5214')"
+            "condition" : "(linkId = 'Sauerstoffsaettigung1') or (linkId = 'Sauerstoffsaettigung2')"
           }],
           "rule" : [{
             "name" : "observation",
@@ -493,7 +494,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5088'"
+            "condition" : "linkId = 'Temperatur'"
           }],
           "rule" : [{
             "name" : "observation",
@@ -587,7 +588,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5076') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5208')"
+            "condition" : "(linkId = 'GlasgowComaScale1') or (linkId = 'GlasgowComaScale2')"
           }],
           "rule" : [{
             "name" : "observation",
@@ -681,7 +682,7 @@
             "context" : "gruppe",
             "element" : "item",
             "variable" : "feld",
-            "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5084') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5215')"
+            "condition" : "(linkId = 'Schmerzempfinden1') or (linkId = 'Schmerzempfinden2')"
           }],
           "rule" : [{
             "name" : "observation",
@@ -770,10 +771,660 @@
           }]
         },
         {
+          "name" : "etco2",
+          "source" : [{
+            "context" : "gruppe",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "linkId = 'EtCO2Wert1'"
+          }],
+          "rule" : [{
+            "name" : "observation",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "variable" : "antwort"
+            }],
+            "target" : [{
+              "context" : "bundle",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "eintrag"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "resource",
+              "variable" : "obs",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Observation"
+              }]
+            },
+            {
+              "context" : "obs",
+              "contextType" : "variable",
+              "element" : "id",
+              "variable" : "kennung",
+              "transform" : "uuid"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "fullUrl",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            },
+            {
+              "context" : "abschnitt",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "verweis",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Reference"
+              }]
+            },
+            {
+              "context" : "verweis",
+              "contextType" : "variable",
+              "element" : "reference",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            }],
+            "rule" : [{
+              "name" : "inhalt",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Etco2",
+                "variable" : ["antwort", "obs"]
+              }]
+            },
+            {
+              "name" : "kopf",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Kopf",
+                "variable" : ["qr", "gruppe", "antwort", "obs", "patient", "einsatz"]
+              }]
+            }]
+          }],
+          "documentation" : "Welle 1, zweite Hälfte: Messwerte und Scores"
+        },
+        {
+          "name" : "rekapillarisierungszeit",
+          "source" : [{
+            "context" : "gruppe",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "linkId = 'Rekapillarisierungszeit'"
+          }],
+          "rule" : [{
+            "name" : "observation",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "variable" : "antwort"
+            }],
+            "target" : [{
+              "context" : "bundle",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "eintrag"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "resource",
+              "variable" : "obs",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Observation"
+              }]
+            },
+            {
+              "context" : "obs",
+              "contextType" : "variable",
+              "element" : "id",
+              "variable" : "kennung",
+              "transform" : "uuid"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "fullUrl",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            },
+            {
+              "context" : "abschnitt",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "verweis",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Reference"
+              }]
+            },
+            {
+              "context" : "verweis",
+              "contextType" : "variable",
+              "element" : "reference",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            }],
+            "rule" : [{
+              "name" : "inhalt",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Rekapillarisierungszeit",
+                "variable" : ["antwort", "obs"]
+              }]
+            },
+            {
+              "name" : "kopf",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Kopf",
+                "variable" : ["qr", "gruppe", "antwort", "obs", "patient", "einsatz"]
+              }]
+            }]
+          }]
+        },
+        {
+          "name" : "spo2Raumluft",
+          "source" : [{
+            "context" : "gruppe",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "(linkId = 'SauerstoffsaettigungRaumluft1') or (linkId = 'SauerstoffsaettigungRaumluft2')"
+          }],
+          "rule" : [{
+            "name" : "observation",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "variable" : "antwort"
+            }],
+            "target" : [{
+              "context" : "bundle",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "eintrag"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "resource",
+              "variable" : "obs",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Observation"
+              }]
+            },
+            {
+              "context" : "obs",
+              "contextType" : "variable",
+              "element" : "id",
+              "variable" : "kennung",
+              "transform" : "uuid"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "fullUrl",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            },
+            {
+              "context" : "abschnitt",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "verweis",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Reference"
+              }]
+            },
+            {
+              "context" : "verweis",
+              "contextType" : "variable",
+              "element" : "reference",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            }],
+            "rule" : [{
+              "name" : "inhalt",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Spo2Raumluft",
+                "variable" : ["antwort", "obs"]
+              }]
+            },
+            {
+              "name" : "kopf",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Kopf",
+                "variable" : ["qr", "gruppe", "antwort", "obs", "patient", "einsatz"]
+              }]
+            }]
+          }]
+        },
+        {
+          "name" : "schmerzTolerabel",
+          "source" : [{
+            "context" : "gruppe",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "linkId = 'Schmerzerleben'"
+          }],
+          "rule" : [{
+            "name" : "observation",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "variable" : "antwort"
+            }],
+            "target" : [{
+              "context" : "bundle",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "eintrag"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "resource",
+              "variable" : "obs",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Observation"
+              }]
+            },
+            {
+              "context" : "obs",
+              "contextType" : "variable",
+              "element" : "id",
+              "variable" : "kennung",
+              "transform" : "uuid"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "fullUrl",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            },
+            {
+              "context" : "abschnitt",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "verweis",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Reference"
+              }]
+            },
+            {
+              "context" : "verweis",
+              "contextType" : "variable",
+              "element" : "reference",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            }],
+            "rule" : [{
+              "name" : "inhalt",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "SchmerzTolerabel",
+                "variable" : ["antwort", "obs"]
+              }]
+            },
+            {
+              "name" : "kopf",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Kopf",
+                "variable" : ["qr", "gruppe", "antwort", "obs", "patient", "einsatz"]
+              }]
+            }]
+          }]
+        },
+        {
+          "name" : "qsofa",
+          "source" : [{
+            "context" : "gruppe",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "linkId = 'qSOFA'"
+          }],
+          "rule" : [{
+            "name" : "observation",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "variable" : "antwort"
+            }],
+            "target" : [{
+              "context" : "bundle",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "eintrag"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "resource",
+              "variable" : "obs",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Observation"
+              }]
+            },
+            {
+              "context" : "obs",
+              "contextType" : "variable",
+              "element" : "id",
+              "variable" : "kennung",
+              "transform" : "uuid"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "fullUrl",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            },
+            {
+              "context" : "abschnitt",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "verweis",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Reference"
+              }]
+            },
+            {
+              "context" : "verweis",
+              "contextType" : "variable",
+              "element" : "reference",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            }],
+            "rule" : [{
+              "name" : "inhalt",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Qsofa",
+                "variable" : ["antwort", "obs"]
+              }]
+            },
+            {
+              "name" : "kopf",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Kopf",
+                "variable" : ["qr", "gruppe", "antwort", "obs", "patient", "einsatz"]
+              }]
+            }]
+          }]
+        },
+        {
+          "name" : "news2",
+          "source" : [{
+            "context" : "gruppe",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "linkId = 'NEWS2Score'"
+          }],
+          "rule" : [{
+            "name" : "observation",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "variable" : "antwort"
+            }],
+            "target" : [{
+              "context" : "bundle",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "eintrag"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "resource",
+              "variable" : "obs",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Observation"
+              }]
+            },
+            {
+              "context" : "obs",
+              "contextType" : "variable",
+              "element" : "id",
+              "variable" : "kennung",
+              "transform" : "uuid"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "fullUrl",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            },
+            {
+              "context" : "abschnitt",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "verweis",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Reference"
+              }]
+            },
+            {
+              "context" : "verweis",
+              "contextType" : "variable",
+              "element" : "reference",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            }],
+            "rule" : [{
+              "name" : "inhalt",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "News2",
+                "variable" : ["antwort", "obs"]
+              }]
+            },
+            {
+              "name" : "kopf",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Kopf",
+                "variable" : ["qr", "gruppe", "antwort", "obs", "patient", "einsatz"]
+              }]
+            }]
+          }]
+        },
+        {
+          "name" : "blutzucker",
+          "source" : [{
+            "context" : "gruppe",
+            "condition" : "item.where(linkId = 'Blutzuckerwert1').answer.exists()"
+          }],
+          "target" : [{
+            "context" : "bundle",
+            "contextType" : "variable",
+            "element" : "entry",
+            "variable" : "eintrag"
+          },
+          {
+            "context" : "eintrag",
+            "contextType" : "variable",
+            "element" : "resource",
+            "variable" : "obs",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "Observation"
+            }]
+          },
+          {
+            "context" : "obs",
+            "contextType" : "variable",
+            "element" : "id",
+            "variable" : "kennung",
+            "transform" : "uuid"
+          },
+          {
+            "context" : "eintrag",
+            "contextType" : "variable",
+            "element" : "fullUrl",
+            "transform" : "append",
+            "parameter" : [{
+              "valueString" : "urn:uuid:"
+            },
+            {
+              "valueId" : "kennung"
+            }]
+          },
+          {
+            "context" : "abschnitt",
+            "contextType" : "variable",
+            "element" : "entry",
+            "variable" : "verweis",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "Reference"
+            }]
+          },
+          {
+            "context" : "verweis",
+            "contextType" : "variable",
+            "element" : "reference",
+            "transform" : "append",
+            "parameter" : [{
+              "valueString" : "urn:uuid:"
+            },
+            {
+              "valueId" : "kennung"
+            }]
+          }],
+          "rule" : [{
+            "name" : "inhalt",
+            "source" : [{
+              "context" : "gruppe"
+            }],
+            "dependent" : [{
+              "name" : "Blutzucker",
+              "variable" : ["gruppe", "obs"]
+            }]
+          },
+          {
+            "name" : "kopf",
+            "source" : [{
+              "context" : "gruppe"
+            }],
+            "dependent" : [{
+              "name" : "Kopf",
+              "variable" : ["qr", "gruppe", "gruppe", "obs", "patient", "einsatz"]
+            }]
+          }],
+          "documentation" : "Blutzucker (erster Wert): Wert aus 5086, Einheit aus 5087"
+        },
+        {
           "name" : "blutdruck",
           "source" : [{
             "context" : "gruppe",
-            "condition" : "item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5078') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5210') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5111') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5234')).answer.exists()"
+            "condition" : "item.where((linkId = 'SystolischerBlutdruck1') or (linkId = 'SystolischerBlutdruck2') or (linkId = 'DiastolischerBlutdruck1') or (linkId = 'DiastolischerBlutdruck2')).answer.exists()"
           }],
           "target" : [{
             "context" : "bundle",
@@ -854,6 +1505,289 @@
           }],
           "documentation" : "Blutdruck: systolisch und diastolisch derselben Gruppe ergeben eine Observation mit zwei Komponenten"
         }]
+      },
+      {
+        "name" : "patientendaten",
+        "source" : [{
+          "context" : "qr",
+          "element" : "item",
+          "variable" : "kapitel",
+          "condition" : "linkId = 'Patientendaten'"
+        }],
+        "rule" : [{
+          "name" : "alter",
+          "source" : [{
+            "context" : "kapitel",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "linkId = 'Alter'"
+          }],
+          "rule" : [{
+            "name" : "observation",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "variable" : "antwort"
+            }],
+            "target" : [{
+              "context" : "bundle",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "eintrag"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "resource",
+              "variable" : "obs",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Observation"
+              }]
+            },
+            {
+              "context" : "obs",
+              "contextType" : "variable",
+              "element" : "id",
+              "variable" : "kennung",
+              "transform" : "uuid"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "fullUrl",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            },
+            {
+              "context" : "abschnitt",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "verweis",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Reference"
+              }]
+            },
+            {
+              "context" : "verweis",
+              "contextType" : "variable",
+              "element" : "reference",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            }],
+            "rule" : [{
+              "name" : "inhalt",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "Alter",
+                "variable" : ["antwort", "obs"]
+              }]
+            },
+            {
+              "name" : "kopf",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "KopfAlter",
+                "variable" : ["qr", "antwort", "obs", "patient", "einsatz"]
+              }]
+            },
+            {
+              "name" : "sicherheit",
+              "source" : [{
+                "context" : "kapitel",
+                "element" : "item",
+                "variable" : "sicherheit",
+                "condition" : "linkId = 'ValiditaetAlter'"
+              }],
+              "rule" : [{
+                "name" : "sicherheitAntwort",
+                "source" : [{
+                  "context" : "sicherheit",
+                  "element" : "answer",
+                  "variable" : "sicherheitAntwort"
+                }],
+                "rule" : [{
+                  "name" : "erweiterung",
+                  "source" : [{
+                    "context" : "sicherheitAntwort",
+                    "type" : "Coding",
+                    "element" : "value",
+                    "variable" : "wertcode",
+                    "condition" : "(code = '01') or (code = '02')"
+                  }],
+                  "target" : [{
+                    "context" : "obs",
+                    "contextType" : "variable",
+                    "element" : "extension",
+                    "variable" : "ext"
+                  },
+                  {
+                    "context" : "ext",
+                    "contextType" : "variable",
+                    "element" : "url",
+                    "transform" : "copy",
+                    "parameter" : [{
+                      "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-alter-sicherheit"
+                    }]
+                  },
+                  {
+                    "context" : "ext",
+                    "contextType" : "variable",
+                    "element" : "value",
+                    "variable" : "c",
+                    "transform" : "create",
+                    "parameter" : [{
+                      "valueString" : "Coding"
+                    }]
+                  }],
+                  "dependent" : [{
+                    "name" : "CodingOhneAnzeige",
+                    "variable" : ["wertcode", "c"]
+                  }]
+                },
+                {
+                  "name" : "unbekannterCode",
+                  "source" : [{
+                    "context" : "sicherheitAntwort",
+                    "type" : "Coding",
+                    "element" : "value",
+                    "variable" : "wertcode",
+                    "condition" : "(code != '01') and (code != '02')",
+                    "logMessage" : "'Alter (5053): Antwortcode weder 01 noch 02, die Angabe gesichert oder geschaetzt wird nicht uebernommen'"
+                  }]
+                }]
+              }]
+            },
+            {
+              "name" : "ohneSicherheit",
+              "source" : [{
+                "context" : "kapitel",
+                "condition" : "item.where(linkId = 'ValiditaetAlter').answer.empty()",
+                "logMessage" : "'Alter (5052) ohne Angabe gesichert oder geschaetzt (5053): die Observation traegt keine Extension'"
+              }]
+            }]
+          }]
+        }],
+        "documentation" : "Alter (Gruppe Patientendaten 5051, Feld 5052): ohne Befundzeitpunkt"
+      },
+      {
+        "name" : "abschlussbefundAmbulant",
+        "source" : [{
+          "context" : "qr",
+          "element" : "item",
+          "variable" : "kapitel",
+          "condition" : "linkId = 'AbschlussBefundeBTAV'"
+        }],
+        "rule" : [{
+          "name" : "blutzuckerLetzterWert",
+          "source" : [{
+            "context" : "kapitel",
+            "element" : "item",
+            "variable" : "feld",
+            "condition" : "linkId = 'Blutzuckerwert2'"
+          }],
+          "rule" : [{
+            "name" : "observation",
+            "source" : [{
+              "context" : "feld",
+              "element" : "answer",
+              "variable" : "antwort"
+            }],
+            "target" : [{
+              "context" : "bundle",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "eintrag"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "resource",
+              "variable" : "obs",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Observation"
+              }]
+            },
+            {
+              "context" : "obs",
+              "contextType" : "variable",
+              "element" : "id",
+              "variable" : "kennung",
+              "transform" : "uuid"
+            },
+            {
+              "context" : "eintrag",
+              "contextType" : "variable",
+              "element" : "fullUrl",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            },
+            {
+              "context" : "abschnitt",
+              "contextType" : "variable",
+              "element" : "entry",
+              "variable" : "verweis",
+              "transform" : "create",
+              "parameter" : [{
+                "valueString" : "Reference"
+              }]
+            },
+            {
+              "context" : "verweis",
+              "contextType" : "variable",
+              "element" : "reference",
+              "transform" : "append",
+              "parameter" : [{
+                "valueString" : "urn:uuid:"
+              },
+              {
+                "valueId" : "kennung"
+              }]
+            }],
+            "rule" : [{
+              "name" : "inhalt",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "BlutzuckerLetzterWert",
+                "variable" : ["antwort", "obs"]
+              }]
+            },
+            {
+              "name" : "kopf",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "KopfAbschluss",
+                "variable" : ["qr", "antwort", "obs", "patient", "einsatz"]
+              }]
+            }]
+          }]
+        }],
+        "documentation" : "Blutzucker, letzter Wert (Gruppe 5241, Feld 5242): Befundzeitpunkt abschlussbefund"
       }],
       "documentation" : "Abschnitt Vitalparameter und Scores (LOINC 8716-3). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat."
     }]
@@ -939,7 +1873,7 @@
       "name" : "erstbefund",
       "source" : [{
         "context" : "gruppe",
-        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5074'"
+        "condition" : "linkId = 'ErsteMesswerteUndBefunde'"
       }],
       "target" : [{
         "context" : "obs",
@@ -976,7 +1910,7 @@
       "name" : "abschlussbefund",
       "source" : [{
         "context" : "gruppe",
-        "condition" : "linkId = '2.16.840.1.113883.2.6.60.9.2.5206'"
+        "condition" : "linkId = 'AbschlussBefundeBT'"
       }],
       "target" : [{
         "context" : "obs",
@@ -1015,7 +1949,7 @@
         "context" : "gruppe",
         "element" : "item",
         "variable" : "zeitFeld",
-        "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5095') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5222')"
+        "condition" : "(linkId = 'ZeitErsteWerte') or (linkId = 'ZeitWerte2')"
       }],
       "rule" : [{
         "name" : "zeitAntwort",
@@ -1047,7 +1981,7 @@
       "name" : "zeitErsatz",
       "source" : [{
         "context" : "gruppe",
-        "condition" : "item.where((linkId = '2.16.840.1.113883.2.6.60.9.2.5095') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5222')).answer.empty()"
+        "condition" : "item.where((linkId = 'ZeitErsteWerte') or (linkId = 'ZeitWerte2')).answer.empty()"
       }],
       "rule" : [{
         "name" : "ersatz",
@@ -2875,7 +3809,7 @@
         "context" : "gruppe",
         "element" : "item",
         "variable" : "feld",
-        "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5078') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5210')"
+        "condition" : "(linkId = 'SystolischerBlutdruck1') or (linkId = 'SystolischerBlutdruck2')"
       }],
       "rule" : [{
         "name" : "antwort",
@@ -3218,7 +4152,7 @@
         "context" : "gruppe",
         "element" : "item",
         "variable" : "feld",
-        "condition" : "(linkId = '2.16.840.1.113883.2.6.60.9.2.5111') or (linkId = '2.16.840.1.113883.2.6.60.9.2.5234')"
+        "condition" : "(linkId = 'DiastolischerBlutdruck1') or (linkId = 'DiastolischerBlutdruck2')"
       }],
       "rule" : [{
         "name" : "antwort",
@@ -3551,6 +4485,2399 @@
             "parameter" : [{
               "valueString" : "unknown"
             }]
+          }]
+        }]
+      }]
+    }]
+  },
+  {
+    "name" : "Etco2",
+    "typeMode" : "none",
+    "documentation" : "etCO2 unter Beatmung (5094): -1 nicht gemessen, 999 nicht messbar. Das optionale LOINC-Coding 19891-1 setzt das Modul nicht.",
+    "input" : [{
+      "name" : "antwort",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "profil",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "meta",
+        "variable" : "meta"
+      },
+      {
+        "context" : "meta",
+        "contextType" : "variable",
+        "element" : "profile",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-etco2"
+        }]
+      }]
+    },
+    {
+      "name" : "art",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "category",
+        "variable" : "kategorie"
+      },
+      {
+        "context" : "kategorie",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/observation-category"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "vital-signs"
+        }]
+      }]
+    },
+    {
+      "name" : "code",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "code",
+        "variable" : "code"
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "s"
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://snomed.info/sct"
+        }]
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "250790007"
+        }]
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "End tidal carbon dioxide partial pressure"
+        }]
+      }]
+    },
+    {
+      "name" : "wert",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Quantity",
+        "element" : "value",
+        "variable" : "q",
+        "condition" : "(value.toDecimal() >= 0) and (value.toDecimal() < 999)"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "q"
+        }]
+      }]
+    },
+    {
+      "name" : "nichtGemessen",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Quantity",
+        "element" : "value",
+        "variable" : "q",
+        "condition" : "value.toDecimal() < 0"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "dataAbsentReason",
+        "variable" : "grund",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "CodeableConcept"
+        }]
+      },
+      {
+        "context" : "grund",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "d"
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+        }]
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "not-performed"
+        }]
+      }]
+    },
+    {
+      "name" : "nichtMessbar",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Quantity",
+        "element" : "value",
+        "variable" : "q",
+        "condition" : "value.toDecimal() >= 999"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "dataAbsentReason",
+        "variable" : "grund",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "CodeableConcept"
+        }]
+      },
+      {
+        "context" : "grund",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "d"
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+        }]
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "unknown"
+        }]
+      }]
+    }]
+  },
+  {
+    "name" : "Rekapillarisierungszeit",
+    "typeMode" : "none",
+    "documentation" : "Rekapillarisierungszeit (5083): -1 nicht gemessen, 11 größer 10 Sekunden (Wert 10 mit comparator >)",
+    "input" : [{
+      "name" : "antwort",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "profil",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "meta",
+        "variable" : "meta"
+      },
+      {
+        "context" : "meta",
+        "contextType" : "variable",
+        "element" : "profile",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-rekapillarisierungszeit"
+        }]
+      }]
+    },
+    {
+      "name" : "art",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "category",
+        "variable" : "kategorie"
+      },
+      {
+        "context" : "kategorie",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/observation-category"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "exam"
+        }]
+      }]
+    },
+    {
+      "name" : "code",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "code",
+        "variable" : "code"
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "s"
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://snomed.info/sct"
+        }]
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "15527001"
+        }]
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "Capillary filling"
+        }]
+      }]
+    },
+    {
+      "name" : "wert",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Quantity",
+        "element" : "value",
+        "variable" : "q",
+        "condition" : "(value.toDecimal() >= 0) and (value.toDecimal() < 11)"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "q"
+        }]
+      }]
+    },
+    {
+      "name" : "groesserZehn",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Quantity",
+        "element" : "value",
+        "variable" : "q",
+        "condition" : "value.toDecimal() >= 11"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "value",
+        "variable" : "menge",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "Quantity"
+        }]
+      },
+      {
+        "context" : "menge",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueInteger" : 10
+        }]
+      },
+      {
+        "context" : "menge",
+        "contextType" : "variable",
+        "element" : "comparator",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : ">"
+        }]
+      },
+      {
+        "context" : "menge",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://unitsofmeasure.org"
+        }]
+      },
+      {
+        "context" : "menge",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "s"
+        }]
+      },
+      {
+        "context" : "menge",
+        "contextType" : "variable",
+        "element" : "unit",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "s"
+        }]
+      }]
+    },
+    {
+      "name" : "nichtGemessen",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Quantity",
+        "element" : "value",
+        "variable" : "q",
+        "condition" : "value.toDecimal() < 0"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "dataAbsentReason",
+        "variable" : "grund",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "CodeableConcept"
+        }]
+      },
+      {
+        "context" : "grund",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "d"
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+        }]
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "not-performed"
+        }]
+      }]
+    }]
+  },
+  {
+    "name" : "Spo2Raumluft",
+    "typeMode" : "none",
+    "documentation" : "SpO₂ bei Raumluft gemessen (5112, 5235): aktin-cs-ja-nein, 01 Ja ergibt true, 02 Nein ergibt false",
+    "input" : [{
+      "name" : "antwort",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "profil",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "meta",
+        "variable" : "meta"
+      },
+      {
+        "context" : "meta",
+        "contextType" : "variable",
+        "element" : "profile",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-spo2-raumluft"
+        }]
+      }]
+    },
+    {
+      "name" : "art",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "category",
+        "variable" : "kategorie"
+      },
+      {
+        "context" : "kategorie",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/observation-category"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "exam"
+        }]
+      }]
+    },
+    {
+      "name" : "code",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "code",
+        "variable" : "code"
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "s"
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://snomed.info/sct"
+        }]
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "722742002"
+        }]
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "Breathing room air"
+        }]
+      }]
+    },
+    {
+      "name" : "ja",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Coding",
+        "element" : "value",
+        "variable" : "wertcode",
+        "condition" : "code = '01'"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueBoolean" : true
+        }]
+      }]
+    },
+    {
+      "name" : "nein",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Coding",
+        "element" : "value",
+        "variable" : "wertcode",
+        "condition" : "code = '02'"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueBoolean" : false
+        }]
+      }]
+    },
+    {
+      "name" : "unbekannterCode",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Coding",
+        "element" : "value",
+        "variable" : "wertcode",
+        "condition" : "(code != '01') and (code != '02')",
+        "logMessage" : "'SpO2 bei Raumluft (5112, 5235): Antwortcode weder 01 noch 02, die Observation hat keinen Wert'"
+      }]
+    }]
+  },
+  {
+    "name" : "SchmerzTolerabel",
+    "typeMode" : "none",
+    "documentation" : "Schmerz tolerabel (5085): aktin-cs-tolerabel-nicht-tolerabel, 00 tolerabel ergibt true, 01 nicht tolerabel ergibt false",
+    "input" : [{
+      "name" : "antwort",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "profil",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "meta",
+        "variable" : "meta"
+      },
+      {
+        "context" : "meta",
+        "contextType" : "variable",
+        "element" : "profile",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-schmerz-tolerabel"
+        }]
+      }]
+    },
+    {
+      "name" : "art",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "category",
+        "variable" : "kategorie"
+      },
+      {
+        "context" : "kategorie",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/observation-category"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "survey"
+        }]
+      }]
+    },
+    {
+      "name" : "code",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "code",
+        "variable" : "code"
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "a"
+      },
+      {
+        "context" : "a",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen"
+        }]
+      },
+      {
+        "context" : "a",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "schmerz-tolerabel"
+        }]
+      },
+      {
+        "context" : "a",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "Schmerz tolerabel"
+        }]
+      }]
+    },
+    {
+      "name" : "ja",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Coding",
+        "element" : "value",
+        "variable" : "wertcode",
+        "condition" : "code = '00'"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueBoolean" : true
+        }]
+      }]
+    },
+    {
+      "name" : "nein",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Coding",
+        "element" : "value",
+        "variable" : "wertcode",
+        "condition" : "code = '01'"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueBoolean" : false
+        }]
+      }]
+    },
+    {
+      "name" : "unbekannterCode",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Coding",
+        "element" : "value",
+        "variable" : "wertcode",
+        "condition" : "(code != '00') and (code != '01')",
+        "logMessage" : "'Schmerz tolerabel (5085): Antwortcode weder 00 noch 01, die Observation hat keinen Wert'"
+      }]
+    }]
+  },
+  {
+    "name" : "Qsofa",
+    "typeMode" : "none",
+    "documentation" : "qSOFA-Score (5114): 99 nicht errechenbar",
+    "input" : [{
+      "name" : "antwort",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "profil",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "meta",
+        "variable" : "meta"
+      },
+      {
+        "context" : "meta",
+        "contextType" : "variable",
+        "element" : "profile",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-qsofa"
+        }]
+      }]
+    },
+    {
+      "name" : "art",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "category",
+        "variable" : "kategorie"
+      },
+      {
+        "context" : "kategorie",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/observation-category"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "survey"
+        }]
+      }]
+    },
+    {
+      "name" : "code",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "code",
+        "variable" : "code"
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "l"
+      },
+      {
+        "context" : "l",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://loinc.org"
+        }]
+      },
+      {
+        "context" : "l",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "96791-9"
+        }]
+      },
+      {
+        "context" : "l",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "Quick SOFA score"
+        }]
+      }]
+    },
+    {
+      "name" : "wert",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "integer",
+        "element" : "value",
+        "variable" : "zahl",
+        "condition" : "(value.toDecimal() >= 0) and (value.toDecimal() < 99)"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "zahl"
+        }]
+      }]
+    },
+    {
+      "name" : "nichtErrechenbar",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "integer",
+        "element" : "value",
+        "variable" : "zahl",
+        "condition" : "value.toDecimal() >= 99"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "dataAbsentReason",
+        "variable" : "grund",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "CodeableConcept"
+        }]
+      },
+      {
+        "context" : "grund",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "d"
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+        }]
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "unknown"
+        }]
+      }]
+    }]
+  },
+  {
+    "name" : "News2",
+    "typeMode" : "none",
+    "documentation" : "NEWS2-Score (5115): 99 nicht errechenbar",
+    "input" : [{
+      "name" : "antwort",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "profil",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "meta",
+        "variable" : "meta"
+      },
+      {
+        "context" : "meta",
+        "contextType" : "variable",
+        "element" : "profile",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-news2"
+        }]
+      }]
+    },
+    {
+      "name" : "art",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "category",
+        "variable" : "kategorie"
+      },
+      {
+        "context" : "kategorie",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/observation-category"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "survey"
+        }]
+      }]
+    },
+    {
+      "name" : "code",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "code",
+        "variable" : "code"
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "a"
+      },
+      {
+        "context" : "a",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen"
+        }]
+      },
+      {
+        "context" : "a",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "news2"
+        }]
+      },
+      {
+        "context" : "a",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "NEWS2-Score"
+        }]
+      }]
+    },
+    {
+      "name" : "wert",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "integer",
+        "element" : "value",
+        "variable" : "zahl",
+        "condition" : "(value.toDecimal() >= 0) and (value.toDecimal() < 99)"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "zahl"
+        }]
+      }]
+    },
+    {
+      "name" : "nichtErrechenbar",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "integer",
+        "element" : "value",
+        "variable" : "zahl",
+        "condition" : "value.toDecimal() >= 99"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "dataAbsentReason",
+        "variable" : "grund",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "CodeableConcept"
+        }]
+      },
+      {
+        "context" : "grund",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "d"
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+        }]
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "unknown"
+        }]
+      }]
+    }]
+  },
+  {
+    "name" : "Blutzucker",
+    "typeMode" : "none",
+    "documentation" : "Blutzucker, erster Wert (5086) mit der Einheit aus 5087 (01 mg/dL, 02 mmol/L). Fehlt 5087, gilt die Einheit der Antwort.\r\nSonderwerte: -1 nicht gemessen, 997 niedrig (interpretation L), 998 hoch (interpretation H), 999 nicht messbar.\r\nOffen (Entscheidung Igor): Für 997 und 998 gibt es keinen Wert, nur die Interpretation.",
+    "input" : [{
+      "name" : "gruppe",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "profil",
+      "source" : [{
+        "context" : "gruppe"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "meta",
+        "variable" : "meta"
+      },
+      {
+        "context" : "meta",
+        "contextType" : "variable",
+        "element" : "profile",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-blutzucker"
+        }]
+      }]
+    },
+    {
+      "name" : "art",
+      "source" : [{
+        "context" : "gruppe"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "category",
+        "variable" : "kategorie"
+      },
+      {
+        "context" : "kategorie",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/observation-category"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "laboratory"
+        }]
+      }]
+    },
+    {
+      "name" : "code",
+      "source" : [{
+        "context" : "gruppe"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "code",
+        "variable" : "code"
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "s"
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://snomed.info/sct"
+        }]
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "434912009"
+        }]
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "Blood glucose concentration"
+        }]
+      }]
+    },
+    {
+      "name" : "feld5086",
+      "source" : [{
+        "context" : "gruppe",
+        "element" : "item",
+        "variable" : "feld",
+        "condition" : "linkId = 'Blutzuckerwert1'"
+      }],
+      "rule" : [{
+        "name" : "antwort",
+        "source" : [{
+          "context" : "feld",
+          "element" : "answer",
+          "variable" : "antwort"
+        }],
+        "rule" : [{
+          "name" : "wert",
+          "source" : [{
+            "context" : "antwort",
+            "type" : "Quantity",
+            "element" : "value",
+            "variable" : "q",
+            "condition" : "(value.toDecimal() >= 0) and (value.toDecimal() < 997)"
+          }],
+          "target" : [{
+            "context" : "obs",
+            "contextType" : "variable",
+            "element" : "value",
+            "variable" : "menge",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "Quantity"
+            }]
+          }],
+          "rule" : [{
+            "name" : "zahl",
+            "source" : [{
+              "context" : "q",
+              "element" : "value",
+              "variable" : "zahl"
+            }],
+            "target" : [{
+              "context" : "menge",
+              "contextType" : "variable",
+              "element" : "value",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "zahl"
+              }]
+            }]
+          },
+          {
+            "name" : "system",
+            "source" : [{
+              "context" : "q"
+            }],
+            "target" : [{
+              "context" : "menge",
+              "contextType" : "variable",
+              "element" : "system",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueString" : "http://unitsofmeasure.org"
+              }]
+            }]
+          },
+          {
+            "name" : "einheit",
+            "source" : [{
+              "context" : "gruppe",
+              "element" : "item",
+              "variable" : "einheitFeld",
+              "condition" : "linkId = 'BlutzuckerEinheit'"
+            }],
+            "rule" : [{
+              "name" : "einheitAntwort",
+              "source" : [{
+                "context" : "einheitFeld",
+                "element" : "answer",
+                "variable" : "einheitAntwort"
+              }],
+              "rule" : [{
+                "name" : "mgdl",
+                "source" : [{
+                  "context" : "einheitAntwort",
+                  "type" : "Coding",
+                  "element" : "value",
+                  "variable" : "einheit",
+                  "condition" : "code = '01'"
+                }],
+                "target" : [{
+                  "context" : "menge",
+                  "contextType" : "variable",
+                  "element" : "code",
+                  "transform" : "copy",
+                  "parameter" : [{
+                    "valueString" : "mg/dL"
+                  }]
+                },
+                {
+                  "context" : "menge",
+                  "contextType" : "variable",
+                  "element" : "unit",
+                  "transform" : "copy",
+                  "parameter" : [{
+                    "valueString" : "mg/dl"
+                  }]
+                }]
+              },
+              {
+                "name" : "mmoll",
+                "source" : [{
+                  "context" : "einheitAntwort",
+                  "type" : "Coding",
+                  "element" : "value",
+                  "variable" : "einheit",
+                  "condition" : "code = '02'"
+                }],
+                "target" : [{
+                  "context" : "menge",
+                  "contextType" : "variable",
+                  "element" : "code",
+                  "transform" : "copy",
+                  "parameter" : [{
+                    "valueString" : "mmol/L"
+                  }]
+                },
+                {
+                  "context" : "menge",
+                  "contextType" : "variable",
+                  "element" : "unit",
+                  "transform" : "copy",
+                  "parameter" : [{
+                    "valueString" : "mmol/l"
+                  }]
+                }]
+              }]
+            }]
+          },
+          {
+            "name" : "einheitOhneAuswahl",
+            "source" : [{
+              "context" : "gruppe",
+              "condition" : "item.where(linkId = 'BlutzuckerEinheit').answer.empty()"
+            }],
+            "rule" : [{
+              "name" : "codeAusAntwort",
+              "source" : [{
+                "context" : "q",
+                "element" : "code",
+                "variable" : "einheitCode"
+              }],
+              "target" : [{
+                "context" : "menge",
+                "contextType" : "variable",
+                "element" : "code",
+                "transform" : "copy",
+                "parameter" : [{
+                  "valueId" : "einheitCode"
+                }]
+              }]
+            },
+            {
+              "name" : "unitAusAntwort",
+              "source" : [{
+                "context" : "q",
+                "element" : "unit",
+                "variable" : "einheitText"
+              }],
+              "target" : [{
+                "context" : "menge",
+                "contextType" : "variable",
+                "element" : "unit",
+                "transform" : "copy",
+                "parameter" : [{
+                  "valueId" : "einheitText"
+                }]
+              }]
+            }]
+          }]
+        },
+        {
+          "name" : "nichtGemessen",
+          "source" : [{
+            "context" : "antwort",
+            "type" : "Quantity",
+            "element" : "value",
+            "variable" : "q",
+            "condition" : "value.toDecimal() < 0"
+          }],
+          "target" : [{
+            "context" : "obs",
+            "contextType" : "variable",
+            "element" : "dataAbsentReason",
+            "variable" : "grund",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "CodeableConcept"
+            }]
+          },
+          {
+            "context" : "grund",
+            "contextType" : "variable",
+            "element" : "coding",
+            "variable" : "d"
+          },
+          {
+            "context" : "d",
+            "contextType" : "variable",
+            "element" : "system",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+            }]
+          },
+          {
+            "context" : "d",
+            "contextType" : "variable",
+            "element" : "code",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "not-performed"
+            }]
+          }]
+        },
+        {
+          "name" : "niedrig",
+          "source" : [{
+            "context" : "antwort",
+            "type" : "Quantity",
+            "element" : "value",
+            "variable" : "q",
+            "condition" : "(value.toDecimal() >= 997) and (value.toDecimal() < 998)"
+          }],
+          "target" : [{
+            "context" : "obs",
+            "contextType" : "variable",
+            "element" : "interpretation",
+            "variable" : "ip",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "CodeableConcept"
+            }]
+          },
+          {
+            "context" : "ip",
+            "contextType" : "variable",
+            "element" : "coding",
+            "variable" : "c"
+          },
+          {
+            "context" : "c",
+            "contextType" : "variable",
+            "element" : "system",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+            }]
+          },
+          {
+            "context" : "c",
+            "contextType" : "variable",
+            "element" : "code",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "L"
+            }]
+          },
+          {
+            "context" : "c",
+            "contextType" : "variable",
+            "element" : "display",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "Low"
+            }]
+          }]
+        },
+        {
+          "name" : "hoch",
+          "source" : [{
+            "context" : "antwort",
+            "type" : "Quantity",
+            "element" : "value",
+            "variable" : "q",
+            "condition" : "(value.toDecimal() >= 998) and (value.toDecimal() < 999)"
+          }],
+          "target" : [{
+            "context" : "obs",
+            "contextType" : "variable",
+            "element" : "interpretation",
+            "variable" : "ip",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "CodeableConcept"
+            }]
+          },
+          {
+            "context" : "ip",
+            "contextType" : "variable",
+            "element" : "coding",
+            "variable" : "c"
+          },
+          {
+            "context" : "c",
+            "contextType" : "variable",
+            "element" : "system",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+            }]
+          },
+          {
+            "context" : "c",
+            "contextType" : "variable",
+            "element" : "code",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "H"
+            }]
+          },
+          {
+            "context" : "c",
+            "contextType" : "variable",
+            "element" : "display",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "High"
+            }]
+          }]
+        },
+        {
+          "name" : "nichtMessbar",
+          "source" : [{
+            "context" : "antwort",
+            "type" : "Quantity",
+            "element" : "value",
+            "variable" : "q",
+            "condition" : "value.toDecimal() >= 999"
+          }],
+          "target" : [{
+            "context" : "obs",
+            "contextType" : "variable",
+            "element" : "dataAbsentReason",
+            "variable" : "grund",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "CodeableConcept"
+            }]
+          },
+          {
+            "context" : "grund",
+            "contextType" : "variable",
+            "element" : "coding",
+            "variable" : "d"
+          },
+          {
+            "context" : "d",
+            "contextType" : "variable",
+            "element" : "system",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+            }]
+          },
+          {
+            "context" : "d",
+            "contextType" : "variable",
+            "element" : "code",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "unknown"
+            }]
+          }]
+        }]
+      }]
+    }]
+  },
+  {
+    "name" : "BlutzuckerLetzterWert",
+    "typeMode" : "none",
+    "documentation" : "Blutzucker, letzter Wert (5242): Einheit aus der Antwort. Sonderwerte wie beim ersten Wert.",
+    "input" : [{
+      "name" : "antwort",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "profil",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "meta",
+        "variable" : "meta"
+      },
+      {
+        "context" : "meta",
+        "contextType" : "variable",
+        "element" : "profile",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-blutzucker"
+        }]
+      }]
+    },
+    {
+      "name" : "art",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "category",
+        "variable" : "kategorie"
+      },
+      {
+        "context" : "kategorie",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/observation-category"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "laboratory"
+        }]
+      }]
+    },
+    {
+      "name" : "code",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "code",
+        "variable" : "code"
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "s"
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://snomed.info/sct"
+        }]
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "434912009"
+        }]
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "Blood glucose concentration"
+        }]
+      }]
+    },
+    {
+      "name" : "wert",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Quantity",
+        "element" : "value",
+        "variable" : "q",
+        "condition" : "(value.toDecimal() >= 0) and (value.toDecimal() < 997)"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "q"
+        }]
+      }]
+    },
+    {
+      "name" : "nichtGemessen",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Quantity",
+        "element" : "value",
+        "variable" : "q",
+        "condition" : "value.toDecimal() < 0"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "dataAbsentReason",
+        "variable" : "grund",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "CodeableConcept"
+        }]
+      },
+      {
+        "context" : "grund",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "d"
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+        }]
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "not-performed"
+        }]
+      }]
+    },
+    {
+      "name" : "niedrig",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Quantity",
+        "element" : "value",
+        "variable" : "q",
+        "condition" : "(value.toDecimal() >= 997) and (value.toDecimal() < 998)"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "interpretation",
+        "variable" : "ip",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "CodeableConcept"
+        }]
+      },
+      {
+        "context" : "ip",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "L"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "Low"
+        }]
+      }]
+    },
+    {
+      "name" : "hoch",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Quantity",
+        "element" : "value",
+        "variable" : "q",
+        "condition" : "(value.toDecimal() >= 998) and (value.toDecimal() < 999)"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "interpretation",
+        "variable" : "ip",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "CodeableConcept"
+        }]
+      },
+      {
+        "context" : "ip",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "H"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "High"
+        }]
+      }]
+    },
+    {
+      "name" : "nichtMessbar",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Quantity",
+        "element" : "value",
+        "variable" : "q",
+        "condition" : "value.toDecimal() >= 999"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "dataAbsentReason",
+        "variable" : "grund",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "CodeableConcept"
+        }]
+      },
+      {
+        "context" : "grund",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "d"
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+        }]
+      },
+      {
+        "context" : "d",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "unknown"
+        }]
+      }]
+    }]
+  },
+  {
+    "name" : "Alter",
+    "typeMode" : "none",
+    "documentation" : "Alter (5052): Wert und Einheit wie in der Antwort. Das Profil kennt keinen Befundzeitpunkt. Die Angabe 5053 (gesichert oder geschätzt) steht als Extension aktin-xt-prae-alter-sicherheit an der Observation; die Extension ist im Leitfaden noch anzulegen (VI-25).",
+    "input" : [{
+      "name" : "antwort",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "profil",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "meta",
+        "variable" : "meta"
+      },
+      {
+        "context" : "meta",
+        "contextType" : "variable",
+        "element" : "profile",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-alter"
+        }]
+      }]
+    },
+    {
+      "name" : "code",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "code",
+        "variable" : "code"
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "s"
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://snomed.info/sct"
+        }]
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "424144002"
+        }]
+      },
+      {
+        "context" : "s",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "Current chronological age"
+        }]
+      }]
+    },
+    {
+      "name" : "wert",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Quantity",
+        "element" : "value",
+        "variable" : "q"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "q"
+        }]
+      }]
+    }]
+  },
+  {
+    "name" : "KopfAlter",
+    "typeMode" : "none",
+    "documentation" : "Kopf der Observation Alter: Zeitbezug ist der Zeitpunkt des Erstbefunds (5095), ersatzweise authored",
+    "input" : [{
+      "name" : "qr",
+      "type" : "QuestionnaireResponse",
+      "mode" : "source"
+    },
+    {
+      "name" : "antwort",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    },
+    {
+      "name" : "patient",
+      "type" : "Reference",
+      "mode" : "target"
+    },
+    {
+      "name" : "einsatz",
+      "type" : "Reference",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "status",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "status",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "final"
+        }]
+      }]
+    },
+    {
+      "name" : "patient",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "subject",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "patient"
+        }]
+      }]
+    },
+    {
+      "name" : "einsatz",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "encounter",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "einsatz"
+        }]
+      }]
+    },
+    {
+      "name" : "befunde",
+      "source" : [{
+        "context" : "qr",
+        "element" : "item",
+        "variable" : "befunde",
+        "condition" : "linkId = 'ErsteMesswerteUndBefunde'"
+      }],
+      "rule" : [{
+        "name" : "zeitFeld",
+        "source" : [{
+          "context" : "befunde",
+          "element" : "item",
+          "variable" : "zeitFeld",
+          "condition" : "linkId = 'ZeitErsteWerte'"
+        }],
+        "rule" : [{
+          "name" : "zeitAntwort",
+          "source" : [{
+            "context" : "zeitFeld",
+            "element" : "answer",
+            "variable" : "zeitAntwort"
+          }],
+          "rule" : [{
+            "name" : "zeitpunkt",
+            "source" : [{
+              "context" : "zeitAntwort",
+              "element" : "value",
+              "variable" : "zeit"
+            }],
+            "target" : [{
+              "context" : "obs",
+              "contextType" : "variable",
+              "element" : "effective",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "zeit"
+              }]
+            }]
+          }]
+        }]
+      }]
+    },
+    {
+      "name" : "zeitErsatz",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()"
+      }],
+      "rule" : [{
+        "name" : "ersatz",
+        "source" : [{
+          "context" : "qr",
+          "element" : "authored",
+          "variable" : "authored"
+        }],
+        "target" : [{
+          "context" : "obs",
+          "contextType" : "variable",
+          "element" : "effective",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueId" : "authored"
+          }]
+        }]
+      }]
+    }]
+  },
+  {
+    "name" : "KopfAbschluss",
+    "typeMode" : "none",
+    "documentation" : "Kopf der Observation Blutzucker (letzter Wert): Befundzeitpunkt abschlussbefund, Zeitbezug 5222 aus Gruppe 5206, ersatzweise authored",
+    "input" : [{
+      "name" : "qr",
+      "type" : "QuestionnaireResponse",
+      "mode" : "source"
+    },
+    {
+      "name" : "antwort",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    },
+    {
+      "name" : "patient",
+      "type" : "Reference",
+      "mode" : "target"
+    },
+    {
+      "name" : "einsatz",
+      "type" : "Reference",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "status",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "status",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "final"
+        }]
+      }]
+    },
+    {
+      "name" : "patient",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "subject",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "patient"
+        }]
+      }]
+    },
+    {
+      "name" : "einsatz",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "encounter",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "einsatz"
+        }]
+      }]
+    },
+    {
+      "name" : "abschlussbefund",
+      "source" : [{
+        "context" : "antwort"
+      }],
+      "target" : [{
+        "context" : "obs",
+        "contextType" : "variable",
+        "element" : "category",
+        "variable" : "kategorie"
+      },
+      {
+        "context" : "kategorie",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "c"
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+        }]
+      },
+      {
+        "context" : "c",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "abschlussbefund"
+        }]
+      }]
+    },
+    {
+      "name" : "befunde",
+      "source" : [{
+        "context" : "qr",
+        "element" : "item",
+        "variable" : "befunde",
+        "condition" : "linkId = 'AbschlussBefundeBT'"
+      }],
+      "rule" : [{
+        "name" : "zeitFeld",
+        "source" : [{
+          "context" : "befunde",
+          "element" : "item",
+          "variable" : "zeitFeld",
+          "condition" : "linkId = 'ZeitWerte2'"
+        }],
+        "rule" : [{
+          "name" : "zeitAntwort",
+          "source" : [{
+            "context" : "zeitFeld",
+            "element" : "answer",
+            "variable" : "zeitAntwort"
+          }],
+          "rule" : [{
+            "name" : "zeitpunkt",
+            "source" : [{
+              "context" : "zeitAntwort",
+              "element" : "value",
+              "variable" : "zeit"
+            }],
+            "target" : [{
+              "context" : "obs",
+              "contextType" : "variable",
+              "element" : "effective",
+              "transform" : "copy",
+              "parameter" : [{
+                "valueId" : "zeit"
+              }]
+            }]
+          }]
+        }]
+      }]
+    },
+    {
+      "name" : "zeitErsatz",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "item.where(linkId = 'AbschlussBefundeBT').item.where(linkId = 'ZeitWerte2').answer.empty()"
+      }],
+      "rule" : [{
+        "name" : "ersatz",
+        "source" : [{
+          "context" : "qr",
+          "element" : "authored",
+          "variable" : "authored"
+        }],
+        "target" : [{
+          "context" : "obs",
+          "contextType" : "variable",
+          "element" : "effective",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueId" : "authored"
           }]
         }]
       }]

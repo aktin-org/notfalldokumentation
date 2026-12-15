@@ -791,6 +791,22 @@
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:extension"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-aktin-xt-prae-alter-sicherheit.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/aktin-xt-prae-alter-sicherheit"
+      },
+      "name" : "Alter gesichert oder geschätzt",
+      "description" : "Gibt an, ob das Alter der Patientin oder des Patienten gesichert oder geschätzt ist (ValiditaetAlter, 5053).",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "ValueSet"
       },
       {
@@ -3713,7 +3729,7 @@
         "reference" : "StructureDefinition/aktin-pr-prae-medikationsgabe"
       },
       "name" : "Medikamenten- und Infusionsgabe (Präklinik)",
-      "description" : "Im Notfalleinsatz verabreichtes Medikament oder verabreichte Infusion auf Basis von ISiKMedikationsVerabreichung (ISiK 6.0.0)",
+      "description" : "Im Notfalleinsatz verabreichtes Medikament oder verabreichte Infusion nach dem Vorbild von ISiKMedikationsVerabreichung (ISiK 6.0.0)",
       "exampleBoolean" : false
     },
     {
@@ -7003,6 +7019,21 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureMap-aktin-sm-prae-bausteine.html"
+      }],
+      "reference" : {
+        "reference" : "StructureMap/aktin-sm-prae-bausteine"
+      },
+      "name" : "aktin-sm-prae-bausteine",
+      "description" : "Bausteine: Gruppen, die mehrere Module der präklinischen Episodenzusammenfassung gemeinsam nutzen\r\nAufruf: aus den Modulen, die diese Datei mit imports einbinden. Die Datei hat keinen eigenen Einstieg.\r\nÜbernimmt ein Coding aus einer Antwort ohne den Anzeigenamen.\r\nDer Anzeigename einer Antwort stammt vom erfassenden System. Weicht er vom Anzeigenamen des Code Systems ab,\r\nwäre das Coding ungültig. Das Modul übernimmt deshalb System, Version und Code. Den Anzeigenamen der Antwort\r\nschreibt das aufrufende Modul in das Textelement daneben (CodeableConcept.text), wo es eines gibt."
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "StructureMap-aktin-sm-prae-befunde.html"
       }],
       "reference" : {
@@ -7069,7 +7100,7 @@
         "reference" : "StructureMap/aktin-sm-prae-vitalparameter"
       },
       "name" : "aktin-sm-prae-vitalparameter",
-      "description" : "Modul Vitalparameter (Welle 1): Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Blutdruck,\r\nGlasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und Scores"
+      "description" : "Modul Vitalparameter: Messwerte, Scores und Alter des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Vitalparameter und Scores"
     }],
     "page" : {
       "nameUrl" : "toc.html",

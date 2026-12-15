@@ -407,11 +407,21 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <ol>
   <li><strong>Ein Hauptskript je Questionnaire.</strong> Das Questionnaire verweist mit <code class="language-plaintext highlighter-rouge">targetStructureMap</code> auf ein Hauptskript. Dieses legt das Ergebnis an: ein FHIR-Dokument mit Composition, die <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">präklinische Episodenzusammenfassung</a>. Es erzeugt außerdem die Person und den Einsatz aus den Angaben des Protokolls.</li>
   <li><strong>Module als Bausteine.</strong> Je Abschnitt der Composition gibt es ein Modul, zum Beispiel für die Medikation oder die Befunde. Das Hauptskript bindet die Module ein. Jedes Modul legt seinen Abschnitt an, schreibt seine Ressourcen in das gemeinsame Dokument und trägt sie in den Abschnitt ein.</li>
-  <li><strong>Die <code class="language-plaintext highlighter-rouge">linkId</code> ist der Anker.</strong> Wo eine Angabe in der QuestionnaireResponse steht, erkennt das Modul allein an der <code class="language-plaintext highlighter-rouge">linkId</code>. Sie ist die Kennung des Datenelements in ART-DECOR und ändert sich nicht. Der Feldname der Spezifikation steht nur im Questionnaire und nicht in der QuestionnaireResponse.</li>
+  <li><strong>Die <code class="language-plaintext highlighter-rouge">linkId</code> ist der Anker.</strong> Wo eine Angabe in der QuestionnaireResponse steht, erkennt das Modul allein an der <code class="language-plaintext highlighter-rouge">linkId</code>. Sie ist der Feldname der Spezifikation, zum Beispiel <code class="language-plaintext highlighter-rouge">ValiditaetAlter</code>. Eine QuestionnaireResponse trägt je Item keinen Code, die <code class="language-plaintext highlighter-rouge">linkId</code> ist deshalb der einzige Schlüssel. Den Bezug zum Datensatz hält <code class="language-plaintext highlighter-rouge">item.definition</code>: Es verweist auf das Element im <a href="StructureDefinition-aktin-lm-erfassung-notfalleinsatzprotokoll.html">logischen Modell der Transaktion</a>, das die Kennung des Datenelements in ART-DECOR nennt.</li>
   <li><strong>Feste Angaben kommen aus dem Modul.</strong> Die QuestionnaireResponse liefert den Wert. Was die Ressource darüber hinaus braucht, setzt das Modul als Konstante: das Profil, den Status und den Code der Beobachtung. Das Zielprofil legt dieselben Angaben fest. Die Validierung des Ergebnisses gegen das Profil deckt eine Abweichung auf.</li>
   <li><strong>Werte laufen über ConceptMaps.</strong> Das Modul übersetzt den Code der Spezifikation mit <code class="language-plaintext highlighter-rouge">translate()</code>. Der ursprüngliche Code bleibt als weiteres Coding erhalten. Für Sonderwerte hat jedes Modul eine eigene Regel, die <code class="language-plaintext highlighter-rouge">dataAbsentReason</code> füllt.</li>
   <li><strong>Verweise entstehen im selben Lauf.</strong> <code class="language-plaintext highlighter-rouge">subject</code> und <code class="language-plaintext highlighter-rouge">encounter</code> zeigen auf die Person und den Einsatz, die das Hauptskript angelegt hat. Den Abgleich mit einer im Krankenhaus schon bekannten Person leistet das empfangende System.</li>
 </ol>
+
+<div class="alert alert-success" role="alert">
+  <p><strong>Warum die <code class="language-plaintext highlighter-rouge">linkId</code> der Feldname der Spezifikation ist</strong></p>
+
+  <p>Das Konzept dieses Leitfadens für die präklinische Notfallversorgung hat ein Ziel: Hersteller, die die Datensätze bisher umgesetzt haben, sollen mit möglichst geringem Aufwand in das FHIR-Ökosystem einsteigen können.</p>
+
+  <p>Deshalb nutzt der Leitfaden FHIR-Questionnaires. Sie lassen sich ohne großen Aufwand aus den bereits umgesetzten Datensätzen befüllen. Zugleich sind sie in FHIR ausgedrückt und können innerhalb des FHIR-Ökosystems übertragen werden. Aus ihnen entstehen mit der FHIR Mapping Language FHIR-Ressourcen, die die Patientin oder den Patienten in der weiteren Versorgung begleiten.</p>
+
+  <p>Aus demselben Grund weicht das Questionnaire „Erfassung Notfalleinsatzprotokoll“ von der Konvention ab, die bei Questionnaires aus ART-DECOR üblich ist. Dort ist die <code class="language-plaintext highlighter-rouge">linkId</code> die OID des zugrunde liegenden Datenelements (Konzepts). Hier tritt der ursprüngliche Feldname des DIVI/MIND-Datensatzes an die Stelle der OID. Der Bezug zum Datenelement bleibt erhalten: <code class="language-plaintext highlighter-rouge">item.definition</code> verweist auf das Element im logischen Modell der Transaktion, und dieses nennt die OID. Die Questionnaires der Notaufnahme führen weiter die OID als <code class="language-plaintext highlighter-rouge">linkId</code>.</p>
+</div>
 
 <p>Die Module setzen eine Laufzeitumgebung voraus, der die StructureMaps und alle benötigten ConceptMaps vorliegen. Beides liefert das Paket dieses Leitfadens.</p>
 
@@ -491,7 +501,7 @@ antwort -&gt; gabe.dosage as dosierung then {
   antwort.value : Coding as code -&gt; dosierung.route = create('CodeableConcept') as weg then {
     code -&gt; weg.coding = translate(code, 'http://aktin.org/fhir/ConceptMap/aktin-cm-medikamente-applikationsweg', 'Coding') "applikationsweg";
   } "weg";
-  eintrag.item as angabe where (linkId = '2.16.840.1.113883.2.6.60.9.2.5202' or linkId = '2.16.840.1.113883.2.6.60.9.2.5203') then {
+  eintrag.item as angabe where (linkId = 'MedikamentengabeDosis' or linkId = 'InfusionsgabeMenge') then {
     angabe.answer as wert then {
       wert.value as text -&gt; dosierung.text = text "dosisText";
     } "dosisAntwort";
@@ -574,8 +584,8 @@ antwort -&gt; gabe.dosage as dosierung then {
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-14 22:50:00 +0000">
-    2026-12-14
+  <span title="2026-12-15 11:34:00 +0000">
+    2026-12-15
   </span>
 
           <br/>

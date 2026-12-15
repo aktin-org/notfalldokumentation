@@ -582,6 +582,17 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:extension"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/aktin-xt-prae-alter-sicherheit"/>
+      </reference>
+      <name value="Alter gesichert oder geschätzt"/>
+      <description value="Gibt an, ob das Alter der Patientin oder des Patienten gesichert oder geschätzt ist (ValiditaetAlter, 5053)."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="ValueSet"/>
       </extension>
       <reference>
@@ -2590,7 +2601,7 @@
         <reference value="StructureDefinition/aktin-pr-prae-medikationsgabe"/>
       </reference>
       <name value="Medikamenten- und Infusionsgabe (Präklinik)"/>
-      <description value="Im Notfalleinsatz verabreichtes Medikament oder verabreichte Infusion auf Basis von ISiKMedikationsVerabreichung (ISiK 6.0.0)"/>
+      <description value="Im Notfalleinsatz verabreichtes Medikament oder verabreichte Infusion nach dem Vorbild von ISiKMedikationsVerabreichung (ISiK 6.0.0)"/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -4853,6 +4864,16 @@
         <valueString value="StructureMap"/>
       </extension>
       <reference>
+        <reference value="StructureMap/aktin-sm-prae-bausteine"/>
+      </reference>
+      <name value="aktin-sm-prae-bausteine"/>
+      <description value="Bausteine: Gruppen, die mehrere Module der präklinischen Episodenzusammenfassung gemeinsam nutzen&#xD;&#xA;Aufruf: aus den Modulen, die diese Datei mit imports einbinden. Die Datei hat keinen eigenen Einstieg.&#xD;&#xA;Übernimmt ein Coding aus einer Antwort ohne den Anzeigenamen.&#xD;&#xA;Der Anzeigename einer Antwort stammt vom erfassenden System. Weicht er vom Anzeigenamen des Code Systems ab,&#xD;&#xA;wäre das Coding ungültig. Das Modul übernimmt deshalb System, Version und Code. Den Anzeigenamen der Antwort&#xD;&#xA;schreibt das aufrufende Modul in das Textelement daneben (CodeableConcept.text), wo es eines gibt."/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureMap"/>
+      </extension>
+      <reference>
         <reference value="StructureMap/aktin-sm-prae-befunde"/>
       </reference>
       <name value="aktin-sm-prae-befunde"/>
@@ -4896,7 +4917,7 @@
         <reference value="StructureMap/aktin-sm-prae-vitalparameter"/>
       </reference>
       <name value="aktin-sm-prae-vitalparameter"/>
-      <description value="Modul Vitalparameter (Welle 1): Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Blutdruck,&#xD;&#xA;Glasgow Coma Scale und Schmerz als Observation im Abschnitt Vitalparameter und Scores"/>
+      <description value="Modul Vitalparameter: Messwerte, Scores und Alter des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Vitalparameter und Scores"/>
     </resource>
     <page>
       <nameUrl value="toc.html"/>
