@@ -20,13 +20,13 @@
           <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-episodenzusammenfassung"/>
         </meta>
         <text>
-          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Composition_PSB2Composition"> </a><p class="res-header-id"><b>Generated Narrative: Composition PSB2Composition</b></p><a name="PSB2Composition"> </a><a name="hcPSB2Composition"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profil: <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">Composition (Präklinische Episodenzusammenfassung)</a></p></div><p><b>identifier</b>: <a href="http://terminology.hl7.org/5.0.0/NamingSystem-uri.html" title="As defined by RFC 3986 (http://www.ietf.org/rfc/rfc3986.txt)(with many schemes defined in many RFCs). For OIDs and UUIDs, use the URN form (urn:oid:(note: lowercase) and urn:uuid:). See http://www.ietf.org/rfc/rfc3001.txt and http://www.ietf.org/rfc/rfc4122.txt 
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Composition_PSB2Composition"> </a><p class="res-header-id"><b>Generated Narrative: Composition PSB2Composition</b></p><a name="PSB2Composition"> </a><a name="hcPSB2Composition"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profil: <a href="StructureDefinition-aktin-pr-prae-episodenzusammenfassung.html">Composition (Präklinische Episodenzusammenfassung)</a></p></div><p><b>identifier</b>: <a href="http://terminology.hl7.org/7.5.0/NamingSystem-uri.html" title="As defined by RFC 3986 (http://www.ietf.org/rfc/rfc3986.txt)(with many schemes defined in many RFCs). For OIDs and UUIDs, use the URN form (urn:oid:(note: lowercase) and urn:uuid:). See http://www.ietf.org/rfc/rfc3001.txt and http://www.ietf.org/rfc/rfc4122.txt 
 
 This oid is used as an identifier II.root to indicate the the extension is an absolute URI (technically, an IRI). Typically, this is used for OIDs and GUIDs. Note that when this OID is used with OIDs and GUIDs, the II.extension should start with urn:oid or urn:uuid: 
 
 Note that this OID is created to aid with interconversion between CDA and FHIR - FHIR uses urn:ietf:rfc:3986 as equivalent to this OID. URIs as identifiers appear more commonly in FHIR.
 
-This OID may also be used in CD.codeSystem.">URI</a>/urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407</p><p><b>status</b>: Preliminary</p><p><b>type</b>: <span title="Codes:{http://loinc.org 67796-3}">EMS patient care report - version 3 Document NEMSIS</span></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = 2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>date</b>: 2024-01-16 19:18:00+0100</p><p><b>author</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-bec29895-8bed-57b9-af9a-cf0f839ac877">Unnamed Organization (Projekt-ID: RW-0815-03)</a></p><p><b>title</b>: Präklinische Episodenzusammenfassung</p></div>
+This OID may also be used in CD.codeSystem.">Uniform Resource Identifier (URI)</a>/urn:uuid:2c620f72-5611-4bb8-8e7b-de7124c98407</p><p><b>status</b>: Preliminary</p><p><b>type</b>: <span title="Codes:{http://loinc.org 67796-3}">EMS patient care report - version 3 Document NEMSIS</span></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = 2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>date</b>: 2024-01-16 19:18:00+0100</p><p><b>author</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-bec29895-8bed-57b9-af9a-cf0f839ac877">Unnamed Organization (Projekt-ID: RW-0815-03)</a></p><p><b>title</b>: Präklinische Episodenzusammenfassung</p></div>
         </text>
         <identifier>
           <system value="urn:ietf:rfc:3986"/>
@@ -124,13 +124,25 @@ This OID may also be used in CD.codeSystem.">URI</a>/urn:uuid:2c620f72-5611-4bb8
             <text value="Befunde"/>
           </code>
           <text>
-            <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml">Bewusstseinslage im Erstbefund und im Abschlussbefund: reagiert auf Ansprache</div>
+            <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml">Bewusstseinslage im Erstbefund und im Abschlussbefund: reagiert auf Ansprache. Pupillen im Erstbefund beidseits mittelweit, Lichtreaktion beidseits prompt</div>
           </text>
           <entry>
             <reference value="urn:uuid:cbd5a4d2-af69-5f5b-b5d6-de96c711e957"/>
           </entry>
           <entry>
             <reference value="urn:uuid:7a6b213e-b1f6-5fb8-9f92-ef0302e18cb9"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:0d6f3a52-5c0e-4b7e-9a41-2f8f1c3e7a10"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:8b1e6c74-93a2-4d5f-b0c6-71e2a4d95f33"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:c47a9e15-2b68-4f03-8d7a-5e916b0c2d48"/>
+          </entry>
+          <entry>
+            <reference value="urn:uuid:f2905b83-6e1d-4c97-a35b-0d48c7e61a92"/>
           </entry>
         </section>
         <section>
@@ -976,7 +988,7 @@ This OID may also be used in CD.codeSystem.">URI</a>/urn:uuid:2c620f72-5611-4bb8
           <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-glasgow-coma-scale"/>
         </meta>
         <text>
-          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2GCSAbschluss"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2GCSAbschluss</b></p><a name="PSB2GCSAbschluss"> </a><a name="hcPSB2GCSAbschluss"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profil: <a href="StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html">Glasgow Coma Scale (GCS)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}">Survey</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt abschlussbefund}">Abschlussbefund bei Übergabe</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9269-2}, {http://snomed.info/sct 248241002}">Glasgow Coma Scale (GCS)</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Erna Meier (official) Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = 2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 19:16:00+0100</p><p><b>value</b>: 12 Punkte<span style="background: LightGoldenRodYellow"> (Details: UCUM  code1 = '1')</span></p><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9267-6}">Glasgow coma score eye opening</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6555-2}">Eye opening to verbal command</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9270-0}">Glasgow coma score verbal</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6560-2}">Confused</span></p></blockquote><blockquote><p><b>component</b></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9268-4}">Glasgow coma score motor</span></p><p><b>value</b>: <span title="Codes:{http://loinc.org LA6566-9}">Localizing pain</span></p></blockquote></div>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2GCSAbschluss"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2GCSAbschluss</b></p><a name="PSB2GCSAbschluss"> </a><a name="hcPSB2GCSAbschluss"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profil: <a href="StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html">Glasgow Coma Scale (GCS)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}">Survey</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt abschlussbefund}">Abschlussbefund bei Übergabe</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 9269-2}, {http://snomed.info/sct 248241002}">Glasgow Coma Scale (GCS)</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Erna Meier (official) Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = 2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 19:16:00+0100</p><p><b>value</b>: 12 Punkte<span style="background: LightGoldenRodYellow"> (Details: UCUM  code1 = '1')</span></p></div>
         </text>
         <status value="final"/>
         <category>
@@ -1016,51 +1028,6 @@ This OID may also be used in CD.codeSystem.">URI</a>/urn:uuid:2c620f72-5611-4bb8
           <system value="http://unitsofmeasure.org"/>
           <code value="1"/>
         </valueQuantity>
-        <component>
-          <code>
-            <coding>
-              <system value="http://loinc.org"/>
-              <code value="9267-6"/>
-            </coding>
-          </code>
-          <valueCodeableConcept>
-            <coding>
-              <system value="http://loinc.org"/>
-              <code value="LA6555-2"/>
-              <display value="Eye opening to verbal command"/>
-            </coding>
-          </valueCodeableConcept>
-        </component>
-        <component>
-          <code>
-            <coding>
-              <system value="http://loinc.org"/>
-              <code value="9270-0"/>
-            </coding>
-          </code>
-          <valueCodeableConcept>
-            <coding>
-              <system value="http://loinc.org"/>
-              <code value="LA6560-2"/>
-              <display value="Confused"/>
-            </coding>
-          </valueCodeableConcept>
-        </component>
-        <component>
-          <code>
-            <coding>
-              <system value="http://loinc.org"/>
-              <code value="9268-4"/>
-            </coding>
-          </code>
-          <valueCodeableConcept>
-            <coding>
-              <system value="http://loinc.org"/>
-              <code value="LA6566-9"/>
-              <display value="Localizing pain"/>
-            </coding>
-          </valueCodeableConcept>
-        </component>
       </Observation>
     </resource>
   </entry>
@@ -1436,6 +1403,250 @@ This OID may also be used in CD.codeSystem.">URI</a>/urn:uuid:2c620f72-5611-4bb8
           </dose>
         </dosage>
       </MedicationAdministration>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:0d6f3a52-5c0e-4b7e-9a41-2f8f1c3e7a10"/>
+    <resource>
+      <Observation>
+        <id value="PSB2PupilleRechts"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenweite"/>
+        </meta>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2PupilleRechts"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2PupilleRechts</b></p><a name="PSB2PupilleRechts"> </a><a name="hcPSB2PupilleRechts"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profil: <a href="StructureDefinition-aktin-pr-pupillenweite.html">Pupillenweite (AKTIN)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category exam}">Exam</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 363953003}">Pupillenweite</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Erna Meier (official) Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = 2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: <span title="Codes:{http://snomed.info/sct 420335002}, {http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite 02}">beidseits mittelweit</span></p><p><b>bodySite</b>: <span title="Codes:{http://snomed.info/sct 52378001}">Structure of pupil of right eye</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="exam"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="363953003"/>
+            <display value="Size of pupil (observable entity)"/>
+          </coding>
+          <text value="Pupillenweite"/>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueCodeableConcept>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="420335002"/>
+            <display value="Medium size pupil"/>
+          </coding>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite"/>
+            <code value="02"/>
+          </coding>
+          <text value="beidseits mittelweit"/>
+        </valueCodeableConcept>
+        <bodySite>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="52378001"/>
+            <display value="Structure of pupil of right eye"/>
+          </coding>
+        </bodySite>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:8b1e6c74-93a2-4d5f-b0c6-71e2a4d95f33"/>
+    <resource>
+      <Observation>
+        <id value="PSB2PupilleLinks"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenweite"/>
+        </meta>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2PupilleLinks"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2PupilleLinks</b></p><a name="PSB2PupilleLinks"> </a><a name="hcPSB2PupilleLinks"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profil: <a href="StructureDefinition-aktin-pr-pupillenweite.html">Pupillenweite (AKTIN)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category exam}">Exam</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 363953003}">Pupillenweite</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Erna Meier (official) Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = 2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: <span title="Codes:{http://snomed.info/sct 420335002}, {http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite 02}">beidseits mittelweit</span></p><p><b>bodySite</b>: <span title="Codes:{http://snomed.info/sct 16089004}">Structure of pupil of left eye</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="exam"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="363953003"/>
+            <display value="Size of pupil (observable entity)"/>
+          </coding>
+          <text value="Pupillenweite"/>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueCodeableConcept>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="420335002"/>
+            <display value="Medium size pupil"/>
+          </coding>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite"/>
+            <code value="02"/>
+          </coding>
+          <text value="beidseits mittelweit"/>
+        </valueCodeableConcept>
+        <bodySite>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="16089004"/>
+            <display value="Structure of pupil of left eye"/>
+          </coding>
+        </bodySite>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:c47a9e15-2b68-4f03-8d7a-5e916b0c2d48"/>
+    <resource>
+      <Observation>
+        <id value="PSB2LichtreaktionRechts"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenreaktion"/>
+        </meta>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2LichtreaktionRechts"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2LichtreaktionRechts</b></p><a name="PSB2LichtreaktionRechts"> </a><a name="hcPSB2LichtreaktionRechts"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profil: <a href="StructureDefinition-aktin-pr-pupillenreaktion.html">Pupillenreaktion (AKTIN)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category exam}">Exam</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 45832002}">Pupillenreaktion</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Erna Meier (official) Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = 2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: <span title="Codes:{http://loinc.org LA25441-9}, {http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion 00}">beidseits prompt</span></p><p><b>bodySite</b>: <span title="Codes:{http://snomed.info/sct 52378001}">Structure of pupil of right eye</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="exam"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="45832002"/>
+            <display value="Pupil afferent light reaction"/>
+          </coding>
+          <text value="Pupillenreaktion"/>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueCodeableConcept>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="LA25441-9"/>
+            <display value="Reactive to light"/>
+          </coding>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion"/>
+            <code value="00"/>
+          </coding>
+          <text value="beidseits prompt"/>
+        </valueCodeableConcept>
+        <bodySite>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="52378001"/>
+            <display value="Structure of pupil of right eye"/>
+          </coding>
+        </bodySite>
+      </Observation>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:f2905b83-6e1d-4c97-a35b-0d48c7e61a92"/>
+    <resource>
+      <Observation>
+        <id value="PSB2LichtreaktionLinks"/>
+        <meta>
+          <profile value="http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenreaktion"/>
+        </meta>
+        <text>
+          <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><a name="Observation_PSB2LichtreaktionLinks"> </a><p class="res-header-id"><b>Generated Narrative: Observation PSB2LichtreaktionLinks</b></p><a name="PSB2LichtreaktionLinks"> </a><a name="hcPSB2LichtreaktionLinks"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Profil: <a href="StructureDefinition-aktin-pr-pupillenreaktion.html">Pupillenreaktion (AKTIN)</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category exam}">Exam</span>, <span title="Codes:{http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt erstbefund}">Erstbefund</span></p><p><b>code</b>: <span title="Codes:{http://snomed.info/sct 45832002}">Pupillenreaktion</span></p><p><b>subject</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-34b56269-8b29-5e05-8d08-ab6a56412912">Erna Meier (official) Female, DoB: 1943-09-12 ( Krankenversichertennummer: NamingSystemKVID#E123456789)</a></p><p><b>encounter</b>: <a href="Bundle-aktin-beispiel-prae-storyboard2.html#urn-uuid-6cb841bd-fc56-5569-b634-46c49f6818a5">Encounter: identifier = 2024-0116-R-0457; status = finished; class = field (ActCode#FLD); period = 2024-01-16 18:38:00+0100 --&gt; 2024-01-16 19:16:00+0100</a></p><p><b>effective</b>: 2024-01-16 18:49:00+0100</p><p><b>value</b>: <span title="Codes:{http://loinc.org LA25441-9}, {http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion 00}">beidseits prompt</span></p><p><b>bodySite</b>: <span title="Codes:{http://snomed.info/sct 16089004}">Structure of pupil of left eye</span></p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="exam"/>
+          </coding>
+        </category>
+        <category>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
+            <code value="erstbefund"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="45832002"/>
+            <display value="Pupil afferent light reaction"/>
+          </coding>
+          <text value="Pupillenreaktion"/>
+        </code>
+        <subject>
+          <reference value="urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"/>
+        </subject>
+        <encounter>
+          <reference value="urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"/>
+        </encounter>
+        <effectiveDateTime value="2024-01-16T18:49:00+01:00"/>
+        <valueCodeableConcept>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="LA25441-9"/>
+            <display value="Reactive to light"/>
+          </coding>
+          <coding>
+            <system value="http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion"/>
+            <code value="00"/>
+          </coding>
+          <text value="beidseits prompt"/>
+        </valueCodeableConcept>
+        <bodySite>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="16089004"/>
+            <display value="Structure of pupil of left eye"/>
+          </coding>
+        </bodySite>
+      </Observation>
     </resource>
   </entry>
 </Bundle>

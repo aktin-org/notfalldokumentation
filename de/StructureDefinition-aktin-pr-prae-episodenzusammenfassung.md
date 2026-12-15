@@ -344,6 +344,8 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pra
         "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-neurologische-auffaelligkeit",
         "http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenweite",
         "http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenreaktion",
+        "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-pupillensymmetrie",
+        "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-pupillenform",
         "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-extremitaetenbewegung",
         "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-ekg-befund",
         "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-herzrhythmus",

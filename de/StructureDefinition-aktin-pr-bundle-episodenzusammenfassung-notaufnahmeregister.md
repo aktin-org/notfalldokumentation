@@ -65,7 +65,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-bun
   "name" : "AKTIN_PR_bundle_episodenzusammenfassung_notaufnahmeregister",
   "title" : "Bundle (Episodenzusammenfassung Notaufnahmeregister)",
   "status" : "draft",
-  "date" : "2026-12-15T11:34:30+00:00",
+  "date" : "2026-12-15T21:48:51+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

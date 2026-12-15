@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-episodenzusammenfassung",
   "status" : "draft",
-  "date" : "2026-12-15T11:34:30+00:00",
+  "date" : "2026-12-15T21:48:51+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -1667,6 +1667,14 @@
         "context" : "qr",
         "condition" : "item.where(linkId = 'Patientendaten').item.where(linkId = 'Geschlecht').answer.empty()",
         "logMessage" : "'Geschlecht (5054) fehlt: Patient.gender bleibt leer'"
+      }]
+    },
+    {
+      "name" : "gcsOhneSumme",
+      "source" : [{
+        "context" : "qr",
+        "condition" : "item.where(linkId = 'ErsteMesswerteUndBefunde').item.where((linkId = 'GCSAugenOeffnen1') or (linkId = 'GCSVerbaleReaktion1') or (linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'GlasgowComaScale1').answer.empty()",
+        "logMessage" : "'GCS (5076) fehlt, Komponenten der GCS (5096 bis 5101) sind angegeben: Ohne die Summe entsteht keine Observation, die Komponenten werden nicht übernommen'"
       }]
     },
     {

@@ -1872,7 +1872,7 @@
       "reference" : {
         "reference" : "ConceptMap/aktin-cm-prae-lichtreaktion-seite"
       },
-      "name" : "ConceptMap Präklinik: Lichtreaktion je Seite (DIVI/MIND 7.1) nach SNOMED CT",
+      "name" : "ConceptMap Präklinik: Lichtreaktion je Seite (DIVI/MIND 7.1) nach LOINC",
       "description" : "Ordnet die Codes der Werteliste „Lichtreaktion je Seite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
@@ -1888,7 +1888,7 @@
       "reference" : {
         "reference" : "ConceptMap/aktin-cm-prae-lichtreaktion"
       },
-      "name" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT",
+      "name" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach LOINC",
       "description" : "Ordnet die Codes der Werteliste „Lichtreaktion“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Die Werteliste beschreibt beide Augen in einer Angabe. Das Zielprofil führt je Auge eine Observation, das Modul legt deshalb aus einer Angabe zwei Observations mit demselben Wert an. Angaben, die einen Unterschied zwischen den Augen ausdrücken, haben kein Ziel. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet.",
       "exampleBoolean" : false
     },
@@ -1920,7 +1920,7 @@
       "reference" : {
         "reference" : "ConceptMap/aktin-cm-prae-pupillenweite-seite"
       },
-      "name" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT",
+      "name" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC",
       "description" : "Ordnet die Codes der Werteliste „Pupillenweite je Seite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review.",
       "exampleBoolean" : false
     },
@@ -4871,6 +4871,22 @@
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:resource"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-aktin-pr-prae-pupillenform.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/aktin-pr-prae-pupillenform"
+      },
+      "name" : "Pupillenform (Präklinik)",
+      "description" : "Form der Pupille rechts oder links im Erstbefund des Notfalleinsatzes: entrundet",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "ValueSet"
       },
       {
@@ -4881,7 +4897,7 @@
         "reference" : "ValueSet/aktin-vs-pupillenreaktion"
       },
       "name" : "Pupillenreaktion",
-      "description" : "Pupillenreaktion nach der Konzeptliste der Datenelemente 19 und 20019",
+      "description" : "Direkte Lichtreaktion der Pupille nach der Konzeptliste der Datenelemente 19 und 20019, mit den LOINC-Antwortcodes der MII",
       "exampleBoolean" : false
     },
     {
@@ -4897,7 +4913,7 @@
         "reference" : "StructureDefinition/aktin-pr-pupillenreaktion"
       },
       "name" : "Pupillenreaktion (AKTIN)",
-      "description" : "Pupillenreaktion rechts oder links (Datenelemente 19 und 20019)",
+      "description" : "Direkte Lichtreaktion der Pupille rechts oder links (Datenelemente 19 und 20019)",
       "exampleBoolean" : false
     },
     {
@@ -4914,6 +4930,22 @@
       },
       "name" : "Pupillenreaktion (AKTIN)",
       "description" : "Lokale Codes für die Pupillenreaktion im Datensatz Notfalldokumentation",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:resource"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-aktin-pr-prae-pupillensymmetrie.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/aktin-pr-prae-pupillensymmetrie"
+      },
+      "name" : "Pupillensymmetrie (Präklinik)",
+      "description" : "Seitenvergleich der Pupillen im Erstbefund des Notfalleinsatzes: Anisokorie",
       "exampleBoolean" : false
     },
     {

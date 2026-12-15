@@ -30,7 +30,13 @@
 <span style="color: navy">// </span><span style="color: green">Psychischer Zustand (5091)                          aktin-pr-prae-psychischer-zustand</span>
 <span style="color: navy">// </span><span style="color: green">Kraft je Extremität (5103 bis 5106)                 aktin-pr-prae-extremitaetenbewegung</span>
 <span style="color: navy">// </span><span style="color: green">Herzaktion rhythmisch (5113)                        aktin-pr-prae-herzrhythmus</span>
-<span style="color: navy">// </span><span style="color: green">Die Pupillenbefunde (5092, 5093, 5107 bis 5110) folgen, sobald ihr Modell entschieden ist.</span>
+<span style="color: navy">// </span><span style="color: green">Pupillenweite (5107, 5108, ersatzweise 5092)        aktin-pr-pupillenweite</span>
+<span style="color: navy">// </span><span style="color: green">Lichtreaktion (5109, 5110, ersatzweise 5093)        aktin-pr-pupillenreaktion</span>
+<span style="color: navy">// </span><span style="color: green">Anisokorie (Wert von 5092)                          aktin-pr-prae-pupillensymmetrie</span>
+<span style="color: navy">// </span><span style="color: green">Entrundung (Wert von 5107, 5108)                    aktin-pr-prae-pupillenform</span>
+<span style="color: navy">// </span><span style="color: green">Pupillen: Die Felder je Seite führen. Die Angabe für beide Augen (5092, 5093) gilt für ein Auge nur, wenn sein Feld</span>
+<span style="color: navy">// </span><span style="color: green">je Seite leer ist. Die Werte „entrundet“ ohne Seite, „Seitendifferenz“, „Sonstige“ und „keine“ als Weite haben keine</span>
+<span style="color: navy">// </span><span style="color: green">Abbildung. Die Transformation meldet sie und läuft weiter. Die Lichtreaktion trägt LOINC-Antwortcodes wie bei der MII.</span>
 <span style="color: navy">// </span><span style="color: green">Woher kommt was:</span>
 <span style="color: navy">// </span><span style="color: green">WO (Anker ist die linkId)   Erstbefund: Gruppe 5074, Zeitpunkt 5095. Abschlussbefund: Gruppe 5206, Zeitpunkt 5222</span>
 <span style="color: navy">// </span><span style="color: green">Observation.code            Konstante des Moduls je Befund (SNOMED CT). Das Profil legt denselben Code fest.</span>
@@ -42,13 +48,13 @@
 <span style="color: navy">// </span><span style="color: green">Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,</span>
 <span style="color: navy">// </span><span style="color: green">über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].</span>
 <span style="color: navy">// </span><span style="color: green">Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.</span>
-<span style="color: navy">// </span><span style="color: green">Observation.bodySite        nur Kraft je Extremität: Konstante je Feld</span>
+<span style="color: navy">// </span><span style="color: green">Observation.bodySite        Kraft je Extremität und Pupillen: Konstante je Feld</span>
 <span style="color: navy">// </span><span style="color: green">subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat</span>
 <span style="color: navy">// </span><span style="color: green">id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&lt;id&gt;, derselbe Verweis im Abschnitt</span>
 <span style="color: navy">// </span><span style="color: green">Mehrfach belegbare Felder   je Antwort eine eigene Observation</span>
 <b>group </b>AbschnittBefunde<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle, <b>target</b> <span style="color: maroon">dokument</span><span style="color: navy"> : </span>Composition, <b>target</b> <span style="color: maroon">patient</span><span style="color: navy"> : </span>Reference, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy"> : </span>Reference<span style="color: navy">)</span><span style="color: navy"> {
 </span>  <span style="color: navy">// </span><span style="color: green">Abschnitt Befunde (LOINC 29545-1). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat.</span>
-  qr<b> where </b><span style="color: navy">(</span>item.where((linkId = 'ErsteMesswerteUndBefunde') or (linkId = 'AbschlussBefundeBT')).item.where((linkId = 'Bewusstsein1') or (linkId = 'NeurologischeAuffaelligkeiten1') or (linkId = 'EKGBefund1') or (linkId = 'Atmung1') or (linkId = 'Hautbefunde') or (linkId = 'Psyche1') or (linkId = 'NeurologischeAuffaelligkeitenSonstige1') or (linkId = 'ExtremitaetenbewegungArmRechts1') or (linkId = 'ExtremitaetenbewegungArmLinks1') or (linkId = 'ExtremitaetenbewegungBeinRechts1') or (linkId = 'ExtremitaetenbewegungBeinLinks1') or (linkId = 'HerzfrequenzRhythmisch1') or (linkId = 'Bewusstsein2')).answer.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
+  qr<b> where </b><span style="color: navy">(</span>item.where((linkId = 'ErsteMesswerteUndBefunde') or (linkId = 'AbschlussBefundeBT')).item.where((linkId = 'Bewusstsein1') or (linkId = 'NeurologischeAuffaelligkeiten1') or (linkId = 'EKGBefund1') or (linkId = 'Atmung1') or (linkId = 'Hautbefunde') or (linkId = 'Psyche1') or (linkId = 'NeurologischeAuffaelligkeitenSonstige1') or (linkId = 'ExtremitaetenbewegungArmRechts1') or (linkId = 'ExtremitaetenbewegungArmLinks1') or (linkId = 'ExtremitaetenbewegungBeinRechts1') or (linkId = 'ExtremitaetenbewegungBeinLinks1') or (linkId = 'HerzfrequenzRhythmisch1') or (linkId = 'Bewusstsein2') or (linkId = 'Pupillenweite1') or (linkId = 'Lichtreaktion1') or (linkId = 'PupillenweiteRechts1') or (linkId = 'PupillenweiteLinks1') or (linkId = 'LichtreaktionRechts1') or (linkId = 'LichtreaktionLinks1')).answer.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
 </span>    qr<span style="color: navy"><b> -&gt; </b></span>abschnitt.title = <span style="color: blue">'Befunde'</span> <i>&quot;titel&quot;</i><span style="color: navy">;</span>
     qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'29545-1'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Physical findings note'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Befunde'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
     qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.text<b> as </b><span style="color: maroon">text</span><span style="color: navy">, </span> text.status = <span style="color: blue">'generated'</span><span style="color: navy">, </span> text.div = <span style="color: blue">'&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Befunde: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;'</span> <i>&quot;text&quot;</i><span style="color: navy">;</span>
@@ -141,6 +147,87 @@
           antwort<b> then </b>Bewusstseinslage<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
         <span style="color: navy">}</span> <i>&quot;observation5207&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;feld5207&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">// </span><span style="color: green">Pupillen (5092, 5093, 5107 bis 5110). Die Felder je Seite führen. Die Angabe für beide Augen gilt für ein Auge nur,</span>
+      <span style="color: navy">// </span><span style="color: green">wenn sein Feld je Seite leer ist. Vorbild der Zielprofile sind die Pupillenprofile der MII.</span>
+      <span style="color: navy">// </span><span style="color: green">Pupillenweite rechts (5107)</span>
+      gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'PupillenweiteRechts1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>(value.code = '01') or (value.code = '02') or (value.code = '03') or (value.code = '-1') or (value.code = '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>BefundKopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+          antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'52378001'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of right eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Pupillenweite<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;weite5107&quot;</i><span style="color: navy">;</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '04'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>BefundKopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+          antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'52378001'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of right eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Pupillenform<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;form5107&quot;</i><span style="color: navy">;</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '00'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite je Seite (5107): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;keine5107&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;feld5107&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">// </span><span style="color: green">Pupillenweite links (5108)</span>
+      gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'PupillenweiteLinks1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>(value.code = '01') or (value.code = '02') or (value.code = '03') or (value.code = '-1') or (value.code = '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>BefundKopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+          antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'16089004'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of left eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Pupillenweite<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;weite5108&quot;</i><span style="color: navy">;</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '04'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>BefundKopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+          antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'16089004'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of left eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Pupillenform<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;form5108&quot;</i><span style="color: navy">;</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '00'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite je Seite (5108): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;keine5108&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;feld5108&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">// </span><span style="color: green">Lichtreaktion rechts (5109)</span>
+      gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'LichtreaktionRechts1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>(value.code = '00') or (value.code = '01') or (value.code = '02') or (value.code = '-1') or (value.code = '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>BefundKopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+          antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'52378001'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of right eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Lichtreaktion<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;reaktion5109&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;feld5109&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">// </span><span style="color: green">Lichtreaktion links (5110)</span>
+      gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'LichtreaktionLinks1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>(value.code = '00') or (value.code = '01') or (value.code = '02') or (value.code = '-1') or (value.code = '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>BefundKopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+          antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'16089004'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of left eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Lichtreaktion<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;reaktion5110&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;feld5110&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">// </span><span style="color: green">Pupillenweite ohne Seitenangabe (5092)</span>
+      gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'Pupillenweite1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>((value.code = '01') or (value.code = '02') or (value.code = '03') or (value.code = '-1') or (value.code = '99')) and %gruppe.item.where(linkId = 'PupillenweiteRechts1').answer.empty()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>BefundKopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+          antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'52378001'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of right eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Pupillenweite<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;weite5092rechts&quot;</i><span style="color: navy">;</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>((value.code = '01') or (value.code = '02') or (value.code = '03') or (value.code = '-1') or (value.code = '99')) and %gruppe.item.where(linkId = 'PupillenweiteLinks1').answer.empty()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>BefundKopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+          antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'16089004'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of left eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Pupillenweite<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;weite5092links&quot;</i><span style="color: navy">;</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '04'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>BefundKopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+          antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'67019001'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of both eyes'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Pupillensymmetrie<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;symmetrie5092&quot;</i><span style="color: navy">;</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '05'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite (5092): Der Wert 05 (entrundet) nennt keine Seite und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;entrundet5092&quot;</i><span style="color: navy">;</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '98'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite (5092): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;sonstige5092&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;feld5092&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">// </span><span style="color: green">Lichtreaktion ohne Seitenangabe (5093)</span>
+      gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'Lichtreaktion1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>((value.code = '00') or (value.code = '01') or (value.code = '02') or (value.code = '-1') or (value.code = '99')) and %gruppe.item.where(linkId = 'LichtreaktionRechts1').answer.empty()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>BefundKopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+          antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'52378001'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of right eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Lichtreaktion<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;reaktion5093rechts&quot;</i><span style="color: navy">;</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>((value.code = '00') or (value.code = '01') or (value.code = '02') or (value.code = '-1') or (value.code = '99')) and %gruppe.item.where(linkId = 'LichtreaktionLinks1').answer.empty()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>          antwort<b> then </b>BefundKopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
+          antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'16089004'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of left eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>Lichtreaktion<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
+        <span style="color: navy">}</span> <i>&quot;reaktion5093links&quot;</i><span style="color: navy">;</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '03'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Lichtreaktion (5093): Der Wert 03 (Seitendifferenz) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;seitendifferenz5093&quot;</i><span style="color: navy">;</span>
+        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '98'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Lichtreaktion (5093): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;sonstige5093&quot;</i><span style="color: navy">;</span>
+      <span style="color: navy">}</span> <i>&quot;feld5093&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">// </span><span style="color: green">Sonstige neurologische Auffälligkeiten (5102): Freitext, Code 74964007 Other</span>
       gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'NeurologischeAuffaelligkeitenSonstige1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintragImBundle</span><span style="color: navy">, </span> eintragImBundle.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintragImBundle.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
@@ -288,13 +375,77 @@
   antwort.value<b> as </b><span style="color: maroon">freitext</span><span style="color: navy"><b> -&gt; </b></span> obs.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">wert</span><span style="color: navy">, </span> wert.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'74964007'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Other'</span><span style="color: navy">, </span> wert.text = <span style="color: maroon">freitext</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
+</span><span style="color: navy">// </span><span style="color: green">Pupillenweite: ConceptMaps aktin-cm-prae-pupillenweite-seite (Felder je Seite) und aktin-cm-prae-pupillenweite (beide Augen)</span>
+<b>group </b>Pupillenweite<span style="color: navy">(</span><b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> obs.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenweite'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'363953003'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Size of pupil (observable entity)'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Pupillenweite'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code != '-1') and (code != '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">wert</span><b> then</b><span style="color: navy"> {
+</span>    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>wert.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;snomedSeite&quot;</i><span style="color: navy">;</span>
+    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>wert.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;snomedBeide&quot;</i><span style="color: navy">;</span>
+    wertcode<span style="color: navy"><b> -&gt; </b></span>wert.coding<b> as </b><span style="color: maroon">c</span><b> then </b>CodingOhneAnzeige<span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: maroon">c</span><span style="color: navy">)</span> <i>&quot;codeDerSpezifikation&quot;</i><span style="color: navy">;</span>
+    wertcode.display<b> as </b><span style="color: maroon">anzeige</span><span style="color: navy"><b> -&gt; </b></span>wert.text = <span style="color: maroon">anzeige</span> <i>&quot;anzeigename&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code = '-1') or (code = '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><b> then</b><span style="color: navy"> {
+</span>    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>grund.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;grundSeite&quot;</i><span style="color: navy">;</span>
+    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>grund.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;grundBeide&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;sonderwert&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Lichtreaktion: ConceptMaps aktin-cm-prae-lichtreaktion-seite und aktin-cm-prae-lichtreaktion, Ziel sind LOINC-Antwortcodes</span>
+<b>group </b>Lichtreaktion<span style="color: navy">(</span><b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> obs.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenreaktion'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'45832002'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Pupil afferent light reaction'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Pupillenreaktion'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code != '-1') and (code != '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">wert</span><b> then</b><span style="color: navy"> {
+</span>    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion-rechts'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>wert.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion-seite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;loincSeite&quot;</i><span style="color: navy">;</span>
+    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>wert.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;loincBeide&quot;</i><span style="color: navy">;</span>
+    wertcode<span style="color: navy"><b> -&gt; </b></span>wert.coding<b> as </b><span style="color: maroon">c</span><b> then </b>CodingOhneAnzeige<span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: maroon">c</span><span style="color: navy">)</span> <i>&quot;codeDerSpezifikation&quot;</i><span style="color: navy">;</span>
+    wertcode.display<b> as </b><span style="color: maroon">anzeige</span><span style="color: navy"><b> -&gt; </b></span>wert.text = <span style="color: maroon">anzeige</span> <i>&quot;anzeigename&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code = '-1') or (code = '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><b> then</b><span style="color: navy"> {
+</span>    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion-rechts'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>grund.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion-seite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;grundSeite&quot;</i><span style="color: navy">;</span>
+    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>grund.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;grundBeide&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;sonderwert&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Pupillensymmetrie: Wert „Anisokorie“ der Angabe für beide Augen, über aktin-cm-prae-pupillenweite</span>
+<b>group </b>Pupillensymmetrie<span style="color: navy">(</span><b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> obs.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-pupillensymmetrie'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'301942005'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Finding of proportion of pupil (finding)'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Pupillensymmetrie'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code != '-1') and (code != '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">wert</span><b> then</b><span style="color: navy"> {
+</span>    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>wert.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;snomedSeite&quot;</i><span style="color: navy">;</span>
+    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>wert.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;snomedBeide&quot;</i><span style="color: navy">;</span>
+    wertcode<span style="color: navy"><b> -&gt; </b></span>wert.coding<b> as </b><span style="color: maroon">c</span><b> then </b>CodingOhneAnzeige<span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: maroon">c</span><span style="color: navy">)</span> <i>&quot;codeDerSpezifikation&quot;</i><span style="color: navy">;</span>
+    wertcode.display<b> as </b><span style="color: maroon">anzeige</span><span style="color: navy"><b> -&gt; </b></span>wert.text = <span style="color: maroon">anzeige</span> <i>&quot;anzeigename&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code = '-1') or (code = '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><b> then</b><span style="color: navy"> {
+</span>    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>grund.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;grundSeite&quot;</i><span style="color: navy">;</span>
+    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>grund.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;grundBeide&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;sonderwert&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Pupillenform: Wert „entrundet“ der Felder je Seite, über aktin-cm-prae-pupillenweite-seite (LOINC-Antwortcode)</span>
+<b>group </b>Pupillenform<span style="color: navy">(</span><b>source</b> <span style="color: maroon">antwort</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation<span style="color: navy">)</span><span style="color: navy"> {
+</span>  antwort<span style="color: navy"><b> -&gt; </b></span> obs.meta<b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-pupillenform'</span> <i>&quot;profil&quot;</i><span style="color: navy">;</span>
+  antwort<span style="color: navy"><b> -&gt; </b></span> obs.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'363954009'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Pupil shape'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Pupillenform'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code != '-1') and (code != '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">wert</span><b> then</b><span style="color: navy"> {
+</span>    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>wert.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;snomedSeite&quot;</i><span style="color: navy">;</span>
+    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>wert.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;snomedBeide&quot;</i><span style="color: navy">;</span>
+    wertcode<span style="color: navy"><b> -&gt; </b></span>wert.coding<b> as </b><span style="color: maroon">c</span><b> then </b>CodingOhneAnzeige<span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: maroon">c</span><span style="color: navy">)</span> <i>&quot;codeDerSpezifikation&quot;</i><span style="color: navy">;</span>
+    wertcode.display<b> as </b><span style="color: maroon">anzeige</span><span style="color: navy"><b> -&gt; </b></span>wert.text = <span style="color: maroon">anzeige</span> <i>&quot;anzeigename&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code = '-1') or (code = '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><b> then</b><span style="color: navy"> {
+</span>    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>grund.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;grundSeite&quot;</i><span style="color: navy">;</span>
+    wertcode<b> where </b><span style="color: navy">(</span>system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>grund.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;grundBeide&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;sonderwert&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
 </span></pre></div>
   </text>
   <url value="http://aktin.org/fhir/StructureMap/aktin-sm-prae-befunde"/>
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-befunde"/>
   <status value="draft"/>
-  <date value="2026-12-15T11:34:30+00:00"/>
+  <date value="2026-12-15T21:48:51+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -341,7 +492,7 @@
   <group>
     <name value="AbschnittBefunde"/>
     <typeMode value="none"/>
-    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Observation nach dem Profil des Befunds&#xD;&#xA;Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.&#xD;&#xA;Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.&#xD;&#xA;Es legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.&#xD;&#xA;Befunde dieses Moduls (Feld im Erstbefund, Gruppe 5074):&#xD;&#xA;Bewusstseinslage (5075, im Abschlussbefund 5207)   aktin-pr-prae-bewusstseinslage&#xD;&#xA;Neurologische Auffälligkeiten (5077, Freitext 5102) aktin-pr-prae-neurologische-auffaelligkeit&#xD;&#xA;EKG-Befund (5079)                                   aktin-pr-prae-ekg-befund&#xD;&#xA;Atmung (5089)                                       aktin-pr-prae-atmung&#xD;&#xA;Hautbefund (5090)                                   aktin-pr-prae-hautbefund&#xD;&#xA;Psychischer Zustand (5091)                          aktin-pr-prae-psychischer-zustand&#xD;&#xA;Kraft je Extremität (5103 bis 5106)                 aktin-pr-prae-extremitaetenbewegung&#xD;&#xA;Herzaktion rhythmisch (5113)                        aktin-pr-prae-herzrhythmus&#xD;&#xA;Die Pupillenbefunde (5092, 5093, 5107 bis 5110) folgen, sobald ihr Modell entschieden ist.&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)   Erstbefund: Gruppe 5074, Zeitpunkt 5095. Abschlussbefund: Gruppe 5206, Zeitpunkt 5222&#xD;&#xA;Observation.code            Konstante des Moduls je Befund (SNOMED CT). Das Profil legt denselben Code fest.&#xD;&#xA;Observation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe&#xD;&#xA;Observation.value[x]        Antwort, übersetzt mit der ConceptMap des Befunds (SNOMED CT).&#xD;&#xA;Der Code der Spezifikation bleibt als weiteres Coding erhalten, ohne Anzeigenamen.&#xD;&#xA;Der Anzeigename der Antwort steht in value.text.&#xD;&#xA;Hat ein Code in der ConceptMap kein Ziel, steht nur der Code der Spezifikation im Wert.&#xD;&#xA;Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,&#xD;&#xA;über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].&#xD;&#xA;Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.&#xD;&#xA;Observation.bodySite        nur Kraft je Extremität: Konstante je Feld&#xD;&#xA;subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat&#xD;&#xA;id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&lt;id&gt;, derselbe Verweis im Abschnitt&#xD;&#xA;Mehrfach belegbare Felder   je Antwort eine eigene Observation"/>
+    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Observation nach dem Profil des Befunds&#xD;&#xA;Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.&#xD;&#xA;Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.&#xD;&#xA;Es legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.&#xD;&#xA;Befunde dieses Moduls (Feld im Erstbefund, Gruppe 5074):&#xD;&#xA;Bewusstseinslage (5075, im Abschlussbefund 5207)   aktin-pr-prae-bewusstseinslage&#xD;&#xA;Neurologische Auffälligkeiten (5077, Freitext 5102) aktin-pr-prae-neurologische-auffaelligkeit&#xD;&#xA;EKG-Befund (5079)                                   aktin-pr-prae-ekg-befund&#xD;&#xA;Atmung (5089)                                       aktin-pr-prae-atmung&#xD;&#xA;Hautbefund (5090)                                   aktin-pr-prae-hautbefund&#xD;&#xA;Psychischer Zustand (5091)                          aktin-pr-prae-psychischer-zustand&#xD;&#xA;Kraft je Extremität (5103 bis 5106)                 aktin-pr-prae-extremitaetenbewegung&#xD;&#xA;Herzaktion rhythmisch (5113)                        aktin-pr-prae-herzrhythmus&#xD;&#xA;Pupillenweite (5107, 5108, ersatzweise 5092)        aktin-pr-pupillenweite&#xD;&#xA;Lichtreaktion (5109, 5110, ersatzweise 5093)        aktin-pr-pupillenreaktion&#xD;&#xA;Anisokorie (Wert von 5092)                          aktin-pr-prae-pupillensymmetrie&#xD;&#xA;Entrundung (Wert von 5107, 5108)                    aktin-pr-prae-pupillenform&#xD;&#xA;Pupillen: Die Felder je Seite führen. Die Angabe für beide Augen (5092, 5093) gilt für ein Auge nur, wenn sein Feld&#xD;&#xA;je Seite leer ist. Die Werte „entrundet“ ohne Seite, „Seitendifferenz“, „Sonstige“ und „keine“ als Weite haben keine&#xD;&#xA;Abbildung. Die Transformation meldet sie und läuft weiter. Die Lichtreaktion trägt LOINC-Antwortcodes wie bei der MII.&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)   Erstbefund: Gruppe 5074, Zeitpunkt 5095. Abschlussbefund: Gruppe 5206, Zeitpunkt 5222&#xD;&#xA;Observation.code            Konstante des Moduls je Befund (SNOMED CT). Das Profil legt denselben Code fest.&#xD;&#xA;Observation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe&#xD;&#xA;Observation.value[x]        Antwort, übersetzt mit der ConceptMap des Befunds (SNOMED CT).&#xD;&#xA;Der Code der Spezifikation bleibt als weiteres Coding erhalten, ohne Anzeigenamen.&#xD;&#xA;Der Anzeigename der Antwort steht in value.text.&#xD;&#xA;Hat ein Code in der ConceptMap kein Ziel, steht nur der Code der Spezifikation im Wert.&#xD;&#xA;Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,&#xD;&#xA;über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].&#xD;&#xA;Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.&#xD;&#xA;Observation.bodySite        Kraft je Extremität und Pupillen: Konstante je Feld&#xD;&#xA;subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat&#xD;&#xA;id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&lt;id&gt;, derselbe Verweis im Abschnitt&#xD;&#xA;Mehrfach belegbare Felder   je Antwort eine eigene Observation"/>
     <input>
       <name value="qr"/>
       <type value="QuestionnaireResponse"/>
@@ -371,7 +522,7 @@
       <name value="abschnitt"/>
       <source>
         <context value="qr"/>
-        <condition value="item.where((linkId = 'ErsteMesswerteUndBefunde') or (linkId = 'AbschlussBefundeBT')).item.where((linkId = 'Bewusstsein1') or (linkId = 'NeurologischeAuffaelligkeiten1') or (linkId = 'EKGBefund1') or (linkId = 'Atmung1') or (linkId = 'Hautbefunde') or (linkId = 'Psyche1') or (linkId = 'NeurologischeAuffaelligkeitenSonstige1') or (linkId = 'ExtremitaetenbewegungArmRechts1') or (linkId = 'ExtremitaetenbewegungArmLinks1') or (linkId = 'ExtremitaetenbewegungBeinRechts1') or (linkId = 'ExtremitaetenbewegungBeinLinks1') or (linkId = 'HerzfrequenzRhythmisch1') or (linkId = 'Bewusstsein2')).answer.exists()"/>
+        <condition value="item.where((linkId = 'ErsteMesswerteUndBefunde') or (linkId = 'AbschlussBefundeBT')).item.where((linkId = 'Bewusstsein1') or (linkId = 'NeurologischeAuffaelligkeiten1') or (linkId = 'EKGBefund1') or (linkId = 'Atmung1') or (linkId = 'Hautbefunde') or (linkId = 'Psyche1') or (linkId = 'NeurologischeAuffaelligkeitenSonstige1') or (linkId = 'ExtremitaetenbewegungArmRechts1') or (linkId = 'ExtremitaetenbewegungArmLinks1') or (linkId = 'ExtremitaetenbewegungBeinRechts1') or (linkId = 'ExtremitaetenbewegungBeinLinks1') or (linkId = 'HerzfrequenzRhythmisch1') or (linkId = 'Bewusstsein2') or (linkId = 'Pupillenweite1') or (linkId = 'Lichtreaktion1') or (linkId = 'PupillenweiteRechts1') or (linkId = 'PupillenweiteLinks1') or (linkId = 'LichtreaktionRechts1') or (linkId = 'LichtreaktionLinks1')).answer.exists()"/>
       </source>
       <target>
         <context value="dokument"/>
@@ -1877,6 +2028,1633 @@
             </rule>
           </rule>
           <documentation value="Bewusstseinslage (5207)"/>
+        </rule>
+        <rule>
+          <name value="feld5107"/>
+          <source>
+            <context value="gruppe"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="linkId = 'PupillenweiteRechts1'"/>
+          </source>
+          <rule>
+            <name value="weite5107"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="(value.code = '01') or (value.code = '02') or (value.code = '03') or (value.code = '-1') or (value.code = '99')"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="BefundKopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="auge"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <target>
+                <context value="obs"/>
+                <contextType value="variable"/>
+                <element value="bodySite"/>
+                <variable value="ort"/>
+              </target>
+              <target>
+                <context value="ort"/>
+                <contextType value="variable"/>
+                <element value="coding"/>
+                <variable value="c"/>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="system"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="http://snomed.info/sct"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="code"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="52378001"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="display"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="Structure of pupil of right eye"/>
+                </parameter>
+              </target>
+            </rule>
+            <rule>
+              <name value="befund"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Pupillenweite"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+          </rule>
+          <rule>
+            <name value="form5107"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="value.code = '04'"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="BefundKopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="auge"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <target>
+                <context value="obs"/>
+                <contextType value="variable"/>
+                <element value="bodySite"/>
+                <variable value="ort"/>
+              </target>
+              <target>
+                <context value="ort"/>
+                <contextType value="variable"/>
+                <element value="coding"/>
+                <variable value="c"/>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="system"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="http://snomed.info/sct"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="code"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="52378001"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="display"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="Structure of pupil of right eye"/>
+                </parameter>
+              </target>
+            </rule>
+            <rule>
+              <name value="befund"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Pupillenform"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+          </rule>
+          <rule>
+            <name value="keine5107"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="value.code = '00'"/>
+              <logMessage value="'Pupillenweite je Seite (5107): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.'"/>
+            </source>
+          </rule>
+          <documentation value="Pupillen (5092, 5093, 5107 bis 5110). Die Felder je Seite führen. Die Angabe für beide Augen gilt für ein Auge nur,&#xD;&#xA;wenn sein Feld je Seite leer ist. Vorbild der Zielprofile sind die Pupillenprofile der MII.&#xD;&#xA;Pupillenweite rechts (5107)"/>
+        </rule>
+        <rule>
+          <name value="feld5108"/>
+          <source>
+            <context value="gruppe"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="linkId = 'PupillenweiteLinks1'"/>
+          </source>
+          <rule>
+            <name value="weite5108"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="(value.code = '01') or (value.code = '02') or (value.code = '03') or (value.code = '-1') or (value.code = '99')"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="BefundKopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="auge"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <target>
+                <context value="obs"/>
+                <contextType value="variable"/>
+                <element value="bodySite"/>
+                <variable value="ort"/>
+              </target>
+              <target>
+                <context value="ort"/>
+                <contextType value="variable"/>
+                <element value="coding"/>
+                <variable value="c"/>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="system"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="http://snomed.info/sct"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="code"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="16089004"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="display"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="Structure of pupil of left eye"/>
+                </parameter>
+              </target>
+            </rule>
+            <rule>
+              <name value="befund"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Pupillenweite"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+          </rule>
+          <rule>
+            <name value="form5108"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="value.code = '04'"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="BefundKopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="auge"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <target>
+                <context value="obs"/>
+                <contextType value="variable"/>
+                <element value="bodySite"/>
+                <variable value="ort"/>
+              </target>
+              <target>
+                <context value="ort"/>
+                <contextType value="variable"/>
+                <element value="coding"/>
+                <variable value="c"/>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="system"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="http://snomed.info/sct"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="code"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="16089004"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="display"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="Structure of pupil of left eye"/>
+                </parameter>
+              </target>
+            </rule>
+            <rule>
+              <name value="befund"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Pupillenform"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+          </rule>
+          <rule>
+            <name value="keine5108"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="value.code = '00'"/>
+              <logMessage value="'Pupillenweite je Seite (5108): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.'"/>
+            </source>
+          </rule>
+          <documentation value="Pupillenweite links (5108)"/>
+        </rule>
+        <rule>
+          <name value="feld5109"/>
+          <source>
+            <context value="gruppe"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="linkId = 'LichtreaktionRechts1'"/>
+          </source>
+          <rule>
+            <name value="reaktion5109"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="(value.code = '00') or (value.code = '01') or (value.code = '02') or (value.code = '-1') or (value.code = '99')"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="BefundKopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="auge"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <target>
+                <context value="obs"/>
+                <contextType value="variable"/>
+                <element value="bodySite"/>
+                <variable value="ort"/>
+              </target>
+              <target>
+                <context value="ort"/>
+                <contextType value="variable"/>
+                <element value="coding"/>
+                <variable value="c"/>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="system"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="http://snomed.info/sct"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="code"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="52378001"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="display"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="Structure of pupil of right eye"/>
+                </parameter>
+              </target>
+            </rule>
+            <rule>
+              <name value="befund"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Lichtreaktion"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+          </rule>
+          <documentation value="Lichtreaktion rechts (5109)"/>
+        </rule>
+        <rule>
+          <name value="feld5110"/>
+          <source>
+            <context value="gruppe"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="linkId = 'LichtreaktionLinks1'"/>
+          </source>
+          <rule>
+            <name value="reaktion5110"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="(value.code = '00') or (value.code = '01') or (value.code = '02') or (value.code = '-1') or (value.code = '99')"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="BefundKopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="auge"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <target>
+                <context value="obs"/>
+                <contextType value="variable"/>
+                <element value="bodySite"/>
+                <variable value="ort"/>
+              </target>
+              <target>
+                <context value="ort"/>
+                <contextType value="variable"/>
+                <element value="coding"/>
+                <variable value="c"/>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="system"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="http://snomed.info/sct"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="code"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="16089004"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="display"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="Structure of pupil of left eye"/>
+                </parameter>
+              </target>
+            </rule>
+            <rule>
+              <name value="befund"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Lichtreaktion"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+          </rule>
+          <documentation value="Lichtreaktion links (5110)"/>
+        </rule>
+        <rule>
+          <name value="feld5092"/>
+          <source>
+            <context value="gruppe"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="linkId = 'Pupillenweite1'"/>
+          </source>
+          <rule>
+            <name value="weite5092rechts"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="((value.code = '01') or (value.code = '02') or (value.code = '03') or (value.code = '-1') or (value.code = '99')) and %gruppe.item.where(linkId = 'PupillenweiteRechts1').answer.empty()"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="BefundKopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="auge"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <target>
+                <context value="obs"/>
+                <contextType value="variable"/>
+                <element value="bodySite"/>
+                <variable value="ort"/>
+              </target>
+              <target>
+                <context value="ort"/>
+                <contextType value="variable"/>
+                <element value="coding"/>
+                <variable value="c"/>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="system"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="http://snomed.info/sct"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="code"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="52378001"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="display"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="Structure of pupil of right eye"/>
+                </parameter>
+              </target>
+            </rule>
+            <rule>
+              <name value="befund"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Pupillenweite"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+          </rule>
+          <rule>
+            <name value="weite5092links"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="((value.code = '01') or (value.code = '02') or (value.code = '03') or (value.code = '-1') or (value.code = '99')) and %gruppe.item.where(linkId = 'PupillenweiteLinks1').answer.empty()"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="BefundKopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="auge"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <target>
+                <context value="obs"/>
+                <contextType value="variable"/>
+                <element value="bodySite"/>
+                <variable value="ort"/>
+              </target>
+              <target>
+                <context value="ort"/>
+                <contextType value="variable"/>
+                <element value="coding"/>
+                <variable value="c"/>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="system"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="http://snomed.info/sct"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="code"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="16089004"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="display"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="Structure of pupil of left eye"/>
+                </parameter>
+              </target>
+            </rule>
+            <rule>
+              <name value="befund"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Pupillenweite"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+          </rule>
+          <rule>
+            <name value="symmetrie5092"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="value.code = '04'"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="BefundKopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="auge"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <target>
+                <context value="obs"/>
+                <contextType value="variable"/>
+                <element value="bodySite"/>
+                <variable value="ort"/>
+              </target>
+              <target>
+                <context value="ort"/>
+                <contextType value="variable"/>
+                <element value="coding"/>
+                <variable value="c"/>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="system"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="http://snomed.info/sct"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="code"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="67019001"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="display"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="Structure of pupil of both eyes"/>
+                </parameter>
+              </target>
+            </rule>
+            <rule>
+              <name value="befund"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Pupillensymmetrie"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+          </rule>
+          <rule>
+            <name value="entrundet5092"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="value.code = '05'"/>
+              <logMessage value="'Pupillenweite (5092): Der Wert 05 (entrundet) nennt keine Seite und wird nicht übernommen.'"/>
+            </source>
+          </rule>
+          <rule>
+            <name value="sonstige5092"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="value.code = '98'"/>
+              <logMessage value="'Pupillenweite (5092): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.'"/>
+            </source>
+          </rule>
+          <documentation value="Pupillenweite ohne Seitenangabe (5092)"/>
+        </rule>
+        <rule>
+          <name value="feld5093"/>
+          <source>
+            <context value="gruppe"/>
+            <element value="item"/>
+            <variable value="feld"/>
+            <condition value="linkId = 'Lichtreaktion1'"/>
+          </source>
+          <rule>
+            <name value="reaktion5093rechts"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="((value.code = '00') or (value.code = '01') or (value.code = '02') or (value.code = '-1') or (value.code = '99')) and %gruppe.item.where(linkId = 'LichtreaktionRechts1').answer.empty()"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="BefundKopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="auge"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <target>
+                <context value="obs"/>
+                <contextType value="variable"/>
+                <element value="bodySite"/>
+                <variable value="ort"/>
+              </target>
+              <target>
+                <context value="ort"/>
+                <contextType value="variable"/>
+                <element value="coding"/>
+                <variable value="c"/>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="system"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="http://snomed.info/sct"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="code"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="52378001"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="display"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="Structure of pupil of right eye"/>
+                </parameter>
+              </target>
+            </rule>
+            <rule>
+              <name value="befund"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Lichtreaktion"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+          </rule>
+          <rule>
+            <name value="reaktion5093links"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="((value.code = '00') or (value.code = '01') or (value.code = '02') or (value.code = '-1') or (value.code = '99')) and %gruppe.item.where(linkId = 'LichtreaktionLinks1').answer.empty()"/>
+            </source>
+            <target>
+              <context value="bundle"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="eintragImBundle"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="resource"/>
+              <variable value="obs"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Observation"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="obs"/>
+              <contextType value="variable"/>
+              <element value="id"/>
+              <variable value="kennung"/>
+              <transform value="uuid"/>
+            </target>
+            <target>
+              <context value="eintragImBundle"/>
+              <contextType value="variable"/>
+              <element value="fullUrl"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="abschnitt"/>
+              <contextType value="variable"/>
+              <element value="entry"/>
+              <variable value="verweis"/>
+              <transform value="create"/>
+              <parameter>
+                <valueString value="Reference"/>
+              </parameter>
+            </target>
+            <target>
+              <context value="verweis"/>
+              <contextType value="variable"/>
+              <element value="reference"/>
+              <transform value="append"/>
+              <parameter>
+                <valueString value="urn:uuid:"/>
+              </parameter>
+              <parameter>
+                <valueId value="kennung"/>
+              </parameter>
+            </target>
+            <rule>
+              <name value="kopf"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="BefundKopf"/>
+                <variable value="qr"/>
+                <variable value="gruppe"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+                <variable value="patient"/>
+                <variable value="einsatz"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="auge"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <target>
+                <context value="obs"/>
+                <contextType value="variable"/>
+                <element value="bodySite"/>
+                <variable value="ort"/>
+              </target>
+              <target>
+                <context value="ort"/>
+                <contextType value="variable"/>
+                <element value="coding"/>
+                <variable value="c"/>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="system"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="http://snomed.info/sct"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="code"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="16089004"/>
+                </parameter>
+              </target>
+              <target>
+                <context value="c"/>
+                <contextType value="variable"/>
+                <element value="display"/>
+                <transform value="copy"/>
+                <parameter>
+                  <valueString value="Structure of pupil of left eye"/>
+                </parameter>
+              </target>
+            </rule>
+            <rule>
+              <name value="befund"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="Lichtreaktion"/>
+                <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+          </rule>
+          <rule>
+            <name value="seitendifferenz5093"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="value.code = '03'"/>
+              <logMessage value="'Lichtreaktion (5093): Der Wert 03 (Seitendifferenz) hat keine Abbildung und wird nicht übernommen.'"/>
+            </source>
+          </rule>
+          <rule>
+            <name value="sonstige5093"/>
+            <source>
+              <context value="feld"/>
+              <element value="answer"/>
+              <variable value="antwort"/>
+              <condition value="value.code = '98'"/>
+              <logMessage value="'Lichtreaktion (5093): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.'"/>
+            </source>
+          </rule>
+          <documentation value="Lichtreaktion ohne Seitenangabe (5093)"/>
         </rule>
         <rule>
           <name value="feld5102"/>
@@ -3977,6 +5755,1010 @@
           <valueId value="freitext"/>
         </parameter>
       </target>
+    </rule>
+  </group>
+  <group>
+    <name value="Pupillenweite"/>
+    <typeMode value="none"/>
+    <documentation value="Pupillenweite: ConceptMaps aktin-cm-prae-pupillenweite-seite (Felder je Seite) und aktin-cm-prae-pupillenweite (beide Augen)"/>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenweite"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="code"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <variable value="code"/>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://snomed.info/sct"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="363953003"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="display"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Size of pupil (observable entity)"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="text"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Pupillenweite"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="wert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Coding"/>
+        <element value="value"/>
+        <variable value="wertcode"/>
+        <condition value="(code != '-1') and (code != '99')"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <variable value="wert"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <rule>
+        <name value="snomedSeite"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts'"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="snomedBeide"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite'"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="codeDerSpezifikation"/>
+        <source>
+          <context value="wertcode"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <variable value="c"/>
+        </target>
+        <dependent>
+          <name value="CodingOhneAnzeige"/>
+          <variable value="wertcode"/>
+          <variable value="c"/>
+        </dependent>
+      </rule>
+      <rule>
+        <name value="anzeigename"/>
+        <source>
+          <context value="wertcode"/>
+          <element value="display"/>
+          <variable value="anzeige"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="text"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueId value="anzeige"/>
+          </parameter>
+        </target>
+      </rule>
+    </rule>
+    <rule>
+      <name value="sonderwert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Coding"/>
+        <element value="value"/>
+        <variable value="wertcode"/>
+        <condition value="(code = '-1') or (code = '99')"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <rule>
+        <name value="grundSeite"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts'"/>
+        </source>
+        <target>
+          <context value="grund"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="grundBeide"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite'"/>
+        </source>
+        <target>
+          <context value="grund"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+    </rule>
+  </group>
+  <group>
+    <name value="Lichtreaktion"/>
+    <typeMode value="none"/>
+    <documentation value="Lichtreaktion: ConceptMaps aktin-cm-prae-lichtreaktion-seite und aktin-cm-prae-lichtreaktion, Ziel sind LOINC-Antwortcodes"/>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenreaktion"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="code"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <variable value="code"/>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://snomed.info/sct"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="45832002"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="display"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Pupil afferent light reaction"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="text"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Pupillenreaktion"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="wert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Coding"/>
+        <element value="value"/>
+        <variable value="wertcode"/>
+        <condition value="(code != '-1') and (code != '99')"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <variable value="wert"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <rule>
+        <name value="loincSeite"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion-rechts'"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion-seite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="loincBeide"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion'"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="codeDerSpezifikation"/>
+        <source>
+          <context value="wertcode"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <variable value="c"/>
+        </target>
+        <dependent>
+          <name value="CodingOhneAnzeige"/>
+          <variable value="wertcode"/>
+          <variable value="c"/>
+        </dependent>
+      </rule>
+      <rule>
+        <name value="anzeigename"/>
+        <source>
+          <context value="wertcode"/>
+          <element value="display"/>
+          <variable value="anzeige"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="text"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueId value="anzeige"/>
+          </parameter>
+        </target>
+      </rule>
+    </rule>
+    <rule>
+      <name value="sonderwert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Coding"/>
+        <element value="value"/>
+        <variable value="wertcode"/>
+        <condition value="(code = '-1') or (code = '99')"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <rule>
+        <name value="grundSeite"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion-rechts'"/>
+        </source>
+        <target>
+          <context value="grund"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion-seite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="grundBeide"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion'"/>
+        </source>
+        <target>
+          <context value="grund"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+    </rule>
+  </group>
+  <group>
+    <name value="Pupillensymmetrie"/>
+    <typeMode value="none"/>
+    <documentation value="Pupillensymmetrie: Wert „Anisokorie“ der Angabe für beide Augen, über aktin-cm-prae-pupillenweite"/>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-pupillensymmetrie"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="code"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <variable value="code"/>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://snomed.info/sct"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="301942005"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="display"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Finding of proportion of pupil (finding)"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="text"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Pupillensymmetrie"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="wert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Coding"/>
+        <element value="value"/>
+        <variable value="wertcode"/>
+        <condition value="(code != '-1') and (code != '99')"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <variable value="wert"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <rule>
+        <name value="snomedSeite"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts'"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="snomedBeide"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite'"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="codeDerSpezifikation"/>
+        <source>
+          <context value="wertcode"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <variable value="c"/>
+        </target>
+        <dependent>
+          <name value="CodingOhneAnzeige"/>
+          <variable value="wertcode"/>
+          <variable value="c"/>
+        </dependent>
+      </rule>
+      <rule>
+        <name value="anzeigename"/>
+        <source>
+          <context value="wertcode"/>
+          <element value="display"/>
+          <variable value="anzeige"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="text"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueId value="anzeige"/>
+          </parameter>
+        </target>
+      </rule>
+    </rule>
+    <rule>
+      <name value="sonderwert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Coding"/>
+        <element value="value"/>
+        <variable value="wertcode"/>
+        <condition value="(code = '-1') or (code = '99')"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <rule>
+        <name value="grundSeite"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts'"/>
+        </source>
+        <target>
+          <context value="grund"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="grundBeide"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite'"/>
+        </source>
+        <target>
+          <context value="grund"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+    </rule>
+  </group>
+  <group>
+    <name value="Pupillenform"/>
+    <typeMode value="none"/>
+    <documentation value="Pupillenform: Wert „entrundet“ der Felder je Seite, über aktin-cm-prae-pupillenweite-seite (LOINC-Antwortcode)"/>
+    <input>
+      <name value="antwort"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="profil"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-pupillenform"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="code"/>
+      <source>
+        <context value="antwort"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <variable value="code"/>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="coding"/>
+        <variable value="c"/>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://snomed.info/sct"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="363954009"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="c"/>
+        <contextType value="variable"/>
+        <element value="display"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Pupil shape"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="code"/>
+        <contextType value="variable"/>
+        <element value="text"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="Pupillenform"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="wert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Coding"/>
+        <element value="value"/>
+        <variable value="wertcode"/>
+        <condition value="(code != '-1') and (code != '99')"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <variable value="wert"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <rule>
+        <name value="snomedSeite"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts'"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="snomedBeide"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite'"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="codeDerSpezifikation"/>
+        <source>
+          <context value="wertcode"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <variable value="c"/>
+        </target>
+        <dependent>
+          <name value="CodingOhneAnzeige"/>
+          <variable value="wertcode"/>
+          <variable value="c"/>
+        </dependent>
+      </rule>
+      <rule>
+        <name value="anzeigename"/>
+        <source>
+          <context value="wertcode"/>
+          <element value="display"/>
+          <variable value="anzeige"/>
+        </source>
+        <target>
+          <context value="wert"/>
+          <contextType value="variable"/>
+          <element value="text"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueId value="anzeige"/>
+          </parameter>
+        </target>
+      </rule>
+    </rule>
+    <rule>
+      <name value="sonderwert"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Coding"/>
+        <element value="value"/>
+        <variable value="wertcode"/>
+        <condition value="(code = '-1') or (code = '99')"/>
+      </source>
+      <target>
+        <context value="obs"/>
+        <contextType value="variable"/>
+        <element value="dataAbsentReason"/>
+        <variable value="grund"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="CodeableConcept"/>
+        </parameter>
+      </target>
+      <rule>
+        <name value="grundSeite"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts'"/>
+        </source>
+        <target>
+          <context value="grund"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <rule>
+        <name value="grundBeide"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite'"/>
+        </source>
+        <target>
+          <context value="grund"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
     </rule>
   </group>
 </StructureMap>

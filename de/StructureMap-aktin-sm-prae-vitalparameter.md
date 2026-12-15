@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-vitalparameter",
   "status" : "draft",
-  "date" : "2026-12-15T11:34:30+00:00",
+  "date" : "2026-12-15T21:48:51+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -61,7 +61,7 @@
   "group" : [{
     "name" : "AbschnittVitalparameter",
     "typeMode" : "none",
-    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Observation nach dem Profil aus translationstests/prio1-konstanten-welle1.md\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nEs bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.\r\nEs legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.\r\nWoher kommt was:\r\nWO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Zeitpunkt 5095\r\nAbschlussbefund: Gruppe 5206, Zeitpunkt 5222\r\nFelder je Gruppe            Herzfrequenz 5080 | 5212, Atemfrequenz 5081 | 5213, Sauerstoffsättigung 5082 | 5214,\r\nKörpertemperatur 5088 (nur Erstbefund), Blutdruck 5078 und 5111 | 5210 und 5234,\r\nGCS 5076 | 5208, Schmerz 5084 | 5215\r\nObservation.code            Konstanten des Profils (LOINC, SNOMED CT)\r\nObservation.category        zuerst die Kategorie des Profils, danach erstbefund oder abschlussbefund je nach Gruppe\r\nObservation.value[x]        Quantity der Antwort. GCS und Schmerz kommen als Zahl und werden zur Quantity.\r\nObservation.dataAbsentReason  Sonderwerte der Felder (-1 nicht gemessen, 99 oder 999 nicht beurteilbar oder nicht messbar,\r\n99.9 bei der Temperatur). Dann entfällt value[x]. Verglichen wird mit < und >=, nicht mit = und !=:\r\nDie R4-Engine wertet 'value != -1' für -1 als wahr, und 'value = -1' für -1.0 als falsch.\r\nObservation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.\r\nsubject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat\r\nid, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Observation nach dem Profil aus translationstests/prio1-konstanten-welle1.md\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nEs bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.\r\nEs legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.\r\nWoher kommt was:\r\nWO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Zeitpunkt 5095\r\nAbschlussbefund: Gruppe 5206, Zeitpunkt 5222\r\nFelder je Gruppe            Herzfrequenz 5080 | 5212, Atemfrequenz 5081 | 5213, Sauerstoffsättigung 5082 | 5214,\r\nKörpertemperatur 5088 (nur Erstbefund), Blutdruck 5078 und 5111 | 5210 und 5234,\r\nGCS 5076 | 5208 mit den Komponenten 5096 bis 5101 (nur Erstbefund), Schmerz 5084 | 5215\r\nObservation.code            Konstanten des Profils (LOINC, SNOMED CT)\r\nObservation.category        zuerst die Kategorie des Profils, danach erstbefund oder abschlussbefund je nach Gruppe\r\nObservation.value[x]        Quantity der Antwort. GCS und Schmerz kommen als Zahl und werden zur Quantity.\r\nObservation.dataAbsentReason  Sonderwerte der Felder (-1 nicht gemessen, 99 oder 999 nicht beurteilbar oder nicht messbar,\r\n99.9 bei der Temperatur). Dann entfällt value[x]. Verglichen wird mit < und >=, nicht mit = und !=:\r\nDie R4-Engine wertet 'value != -1' für -1 als wahr, und 'value = -1' für -1.0 als falsch.\r\nObservation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.\r\nsubject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat\r\nid, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -662,6 +662,16 @@
               "dependent" : [{
                 "name" : "Gcs",
                 "variable" : ["antwort", "obs"]
+              }]
+            },
+            {
+              "name" : "komponenten",
+              "source" : [{
+                "context" : "antwort"
+              }],
+              "dependent" : [{
+                "name" : "GcsKomponenten",
+                "variable" : ["gruppe", "obs"]
               }]
             },
             {
@@ -3342,6 +3352,444 @@
           "valueString" : "unknown"
         }]
       }]
+    }]
+  },
+  {
+    "name" : "GcsKomponenten",
+    "typeMode" : "none",
+    "documentation" : "Komponenten der GCS. Nur der Erstbefund kennt sie: Augenöffnen (5096), verbale Reaktion (5097) und die Motorik je Extremität (5098 bis 5101).\r\nDie Observation hat eine Komponente für die Motorik. Sie trägt die beste der vier Angaben, wie es die GCS vorsieht\r\n(„Beste motorische Reaktion“, bei Seitendifferenz die bessere Seite). Die Werteliste ist aufsteigend geordnet: 00 keine bis 05 folgt Aufforderung.\r\nSonderwerte (-1 nicht untersucht, 99 nicht beurteilbar) ergeben eine Komponente mit dataAbsentReason. Bei der Motorik nur, wenn keine reguläre Angabe vorliegt.",
+    "input" : [{
+      "name" : "gruppe",
+      "mode" : "source"
+    },
+    {
+      "name" : "obs",
+      "type" : "Observation",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "augenFeld",
+      "source" : [{
+        "context" : "gruppe",
+        "element" : "item",
+        "variable" : "feld",
+        "condition" : "linkId = 'GCSAugenOeffnen1'"
+      }],
+      "rule" : [{
+        "name" : "augen",
+        "source" : [{
+          "context" : "feld",
+          "element" : "answer",
+          "variable" : "antwort"
+        }],
+        "target" : [{
+          "context" : "obs",
+          "contextType" : "variable",
+          "element" : "component",
+          "variable" : "komponente"
+        },
+        {
+          "context" : "komponente",
+          "contextType" : "variable",
+          "element" : "code",
+          "variable" : "code"
+        },
+        {
+          "context" : "code",
+          "contextType" : "variable",
+          "element" : "coding",
+          "variable" : "l"
+        },
+        {
+          "context" : "l",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "http://loinc.org"
+          }]
+        },
+        {
+          "context" : "l",
+          "contextType" : "variable",
+          "element" : "code",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "9267-6"
+          }]
+        }],
+        "rule" : [{
+          "name" : "wert",
+          "source" : [{
+            "context" : "antwort",
+            "type" : "Coding",
+            "element" : "value",
+            "variable" : "wertcode",
+            "condition" : "(code != '-1') and (code != '99')"
+          }],
+          "target" : [{
+            "context" : "komponente",
+            "contextType" : "variable",
+            "element" : "value",
+            "variable" : "wert",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "CodeableConcept"
+            }]
+          },
+          {
+            "context" : "wert",
+            "contextType" : "variable",
+            "element" : "coding",
+            "transform" : "translate",
+            "parameter" : [{
+              "valueId" : "wertcode"
+            },
+            {
+              "valueString" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-augen"
+            },
+            {
+              "valueString" : "Coding"
+            }]
+          }]
+        },
+        {
+          "name" : "sonderwert",
+          "source" : [{
+            "context" : "antwort",
+            "type" : "Coding",
+            "element" : "value",
+            "variable" : "wertcode",
+            "condition" : "(code = '-1') or (code = '99')"
+          }],
+          "target" : [{
+            "context" : "komponente",
+            "contextType" : "variable",
+            "element" : "dataAbsentReason",
+            "variable" : "grund",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "CodeableConcept"
+            }]
+          },
+          {
+            "context" : "grund",
+            "contextType" : "variable",
+            "element" : "coding",
+            "transform" : "translate",
+            "parameter" : [{
+              "valueId" : "wertcode"
+            },
+            {
+              "valueString" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-augen"
+            },
+            {
+              "valueString" : "Coding"
+            }]
+          }]
+        }]
+      }]
+    },
+    {
+      "name" : "verbalFeld",
+      "source" : [{
+        "context" : "gruppe",
+        "element" : "item",
+        "variable" : "feld",
+        "condition" : "linkId = 'GCSVerbaleReaktion1'"
+      }],
+      "rule" : [{
+        "name" : "verbal",
+        "source" : [{
+          "context" : "feld",
+          "element" : "answer",
+          "variable" : "antwort"
+        }],
+        "target" : [{
+          "context" : "obs",
+          "contextType" : "variable",
+          "element" : "component",
+          "variable" : "komponente"
+        },
+        {
+          "context" : "komponente",
+          "contextType" : "variable",
+          "element" : "code",
+          "variable" : "code"
+        },
+        {
+          "context" : "code",
+          "contextType" : "variable",
+          "element" : "coding",
+          "variable" : "l"
+        },
+        {
+          "context" : "l",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "http://loinc.org"
+          }]
+        },
+        {
+          "context" : "l",
+          "contextType" : "variable",
+          "element" : "code",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "9270-0"
+          }]
+        }],
+        "rule" : [{
+          "name" : "wert",
+          "source" : [{
+            "context" : "antwort",
+            "type" : "Coding",
+            "element" : "value",
+            "variable" : "wertcode",
+            "condition" : "(code != '-1') and (code != '99')"
+          }],
+          "target" : [{
+            "context" : "komponente",
+            "contextType" : "variable",
+            "element" : "value",
+            "variable" : "wert",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "CodeableConcept"
+            }]
+          },
+          {
+            "context" : "wert",
+            "contextType" : "variable",
+            "element" : "coding",
+            "transform" : "translate",
+            "parameter" : [{
+              "valueId" : "wertcode"
+            },
+            {
+              "valueString" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-verbal"
+            },
+            {
+              "valueString" : "Coding"
+            }]
+          }]
+        },
+        {
+          "name" : "sonderwert",
+          "source" : [{
+            "context" : "antwort",
+            "type" : "Coding",
+            "element" : "value",
+            "variable" : "wertcode",
+            "condition" : "(code = '-1') or (code = '99')"
+          }],
+          "target" : [{
+            "context" : "komponente",
+            "contextType" : "variable",
+            "element" : "dataAbsentReason",
+            "variable" : "grund",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "CodeableConcept"
+            }]
+          },
+          {
+            "context" : "grund",
+            "contextType" : "variable",
+            "element" : "coding",
+            "transform" : "translate",
+            "parameter" : [{
+              "valueId" : "wertcode"
+            },
+            {
+              "valueString" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-verbal"
+            },
+            {
+              "valueString" : "Coding"
+            }]
+          }]
+        }]
+      }]
+    },
+    {
+      "name" : "motorikFeld",
+      "source" : [{
+        "context" : "gruppe",
+        "element" : "item",
+        "listMode" : "first",
+        "variable" : "feld",
+        "condition" : "((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')) and (answer.value.code = iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '05').exists(), '05', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '04').exists(), '04', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '03').exists(), '03', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '02').exists(), '02', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '01').exists(), '01', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '00').exists(), '00', '-')))))))"
+      }],
+      "rule" : [{
+        "name" : "motorik",
+        "source" : [{
+          "context" : "feld",
+          "element" : "answer",
+          "variable" : "antwort"
+        }],
+        "target" : [{
+          "context" : "obs",
+          "contextType" : "variable",
+          "element" : "component",
+          "variable" : "komponente"
+        },
+        {
+          "context" : "komponente",
+          "contextType" : "variable",
+          "element" : "code",
+          "variable" : "code"
+        },
+        {
+          "context" : "code",
+          "contextType" : "variable",
+          "element" : "coding",
+          "variable" : "l"
+        },
+        {
+          "context" : "l",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "http://loinc.org"
+          }]
+        },
+        {
+          "context" : "l",
+          "contextType" : "variable",
+          "element" : "code",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "9268-4"
+          }]
+        }],
+        "rule" : [{
+          "name" : "wert",
+          "source" : [{
+            "context" : "antwort",
+            "type" : "Coding",
+            "element" : "value",
+            "variable" : "wertcode"
+          }],
+          "target" : [{
+            "context" : "komponente",
+            "contextType" : "variable",
+            "element" : "value",
+            "variable" : "wert",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "CodeableConcept"
+            }]
+          },
+          {
+            "context" : "wert",
+            "contextType" : "variable",
+            "element" : "coding",
+            "transform" : "translate",
+            "parameter" : [{
+              "valueId" : "wertcode"
+            },
+            {
+              "valueString" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-motorik"
+            },
+            {
+              "valueString" : "Coding"
+            }]
+          }]
+        }]
+      }],
+      "documentation" : "Motorik: das erste der vier Felder, das die beste Angabe trägt"
+    },
+    {
+      "name" : "motorikSonderwertFeld",
+      "source" : [{
+        "context" : "gruppe",
+        "element" : "item",
+        "listMode" : "first",
+        "variable" : "feld",
+        "condition" : "((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')) and (answer.value.code = iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where((code != '-1') and (code != '99')).exists(), '-', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '99').exists(), '99', '-1')))"
+      }],
+      "rule" : [{
+        "name" : "motorikSonderwert",
+        "source" : [{
+          "context" : "feld",
+          "element" : "answer",
+          "variable" : "antwort"
+        }],
+        "target" : [{
+          "context" : "obs",
+          "contextType" : "variable",
+          "element" : "component",
+          "variable" : "komponente"
+        },
+        {
+          "context" : "komponente",
+          "contextType" : "variable",
+          "element" : "code",
+          "variable" : "code"
+        },
+        {
+          "context" : "code",
+          "contextType" : "variable",
+          "element" : "coding",
+          "variable" : "l"
+        },
+        {
+          "context" : "l",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "http://loinc.org"
+          }]
+        },
+        {
+          "context" : "l",
+          "contextType" : "variable",
+          "element" : "code",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "9268-4"
+          }]
+        }],
+        "rule" : [{
+          "name" : "sonderwert",
+          "source" : [{
+            "context" : "antwort",
+            "type" : "Coding",
+            "element" : "value",
+            "variable" : "wertcode"
+          }],
+          "target" : [{
+            "context" : "komponente",
+            "contextType" : "variable",
+            "element" : "dataAbsentReason",
+            "variable" : "grund",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "CodeableConcept"
+            }]
+          },
+          {
+            "context" : "grund",
+            "contextType" : "variable",
+            "element" : "coding",
+            "transform" : "translate",
+            "parameter" : [{
+              "valueId" : "wertcode"
+            },
+            {
+              "valueString" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-motorik"
+            },
+            {
+              "valueString" : "Coding"
+            }]
+          }]
+        }]
+      }],
+      "documentation" : "Motorik ohne reguläre Angabe: nicht beurteilbar (99) geht vor nicht untersucht (-1)"
     }]
   },
   {

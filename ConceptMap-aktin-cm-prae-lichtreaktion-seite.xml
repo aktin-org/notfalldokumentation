@@ -3,15 +3,15 @@
 <ConceptMap xmlns="http://hl7.org/fhir">
   <id value="aktin-cm-prae-lichtreaktion-seite"/>
   <text>
-    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-prae-lichtreaktion-seite</b></p><a name="aktin-cm-prae-lichtreaktion-seite"> </a><a name="hcaktin-cm-prae-lichtreaktion-seite"> </a><p>Mapping from <a href="ValueSet-aktin-vs-lichtreaktion-rechts.html">Lichtreaktion rechts</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href="CodeSystem-aktin-cs-lichtreaktion-rechts.html">Lichtreaktion rechts</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>00 (keine)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>13353005 (Absent pupil reaction)</td><td/></tr><tr><td>01 (träge)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>301948009 (Delayed pupil near reaction)</td><td>Übernommen aus aktin-vs-pupillenreaktion. Der Zielcode bezeichnet die Naheinstellungsreaktion, gemeint ist die Lichtreaktion.</td></tr><tr><td>02 (prompt)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>301949001 (Brisk pupil near reaction)</td><td>Übernommen aus aktin-vs-pupillenreaktion. Der Zielcode bezeichnet die Naheinstellungsreaktion, gemeint ist die Lichtreaktion.</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="CodeSystem-aktin-cs-lichtreaktion-rechts.html">Lichtreaktion rechts</a> to<a href="http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td></tr></table></div>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-prae-lichtreaktion-seite</b></p><a name="aktin-cm-prae-lichtreaktion-seite"> </a><a name="hcaktin-cm-prae-lichtreaktion-seite"> </a><p>Mapping from <a href="ValueSet-aktin-vs-lichtreaktion-rechts.html">Lichtreaktion rechts</a> to (not specified)</p><br/><p><b>Group 1 </b>Mapping from <a href="CodeSystem-aktin-cs-lichtreaktion-rechts.html">Lichtreaktion rechts</a> to<a href="http://terminology.hl7.org/6.5.0/CodeSystem-v3-loinc.html">Logical Observation Identifiers, Names and Codes (LOINC)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>00 (keine)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>LA25442-7 (Not reactive to light)</td></tr><tr><td>01 (träge)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>LA24899-9 (Sluggishly reactive to light)</td></tr><tr><td>02 (prompt)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>LA25441-9 (Reactive to light)</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="CodeSystem-aktin-cs-lichtreaktion-rechts.html">Lichtreaktion rechts</a> to<a href="http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>-1 (nicht untersucht)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>not-performed</td></tr><tr><td>99 (nicht beurteilbar)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td></tr></table></div>
   </text>
   <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion-seite"/>
   <version value="2.0.0"/>
   <name value="AKTIN_CM_prae_lichtreaktion_seite"/>
-  <title value="ConceptMap Präklinik: Lichtreaktion je Seite (DIVI/MIND 7.1) nach SNOMED CT"/>
+  <title value="ConceptMap Präklinik: Lichtreaktion je Seite (DIVI/MIND 7.1) nach LOINC"/>
   <status value="draft"/>
   <experimental value="false"/>
-  <date value="2026-12-14"/>
+  <date value="2026-12-15"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -37,13 +37,13 @@
   <sourceUri value="http://aktin.org/fhir/ValueSet/aktin-vs-lichtreaktion-rechts"/>
   <group>
     <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion-rechts"/>
-    <target value="http://snomed.info/sct"/>
+    <target value="http://loinc.org"/>
     <element>
       <code value="00"/>
       <display value="keine"/>
       <target>
-        <code value="13353005"/>
-        <display value="Absent pupil reaction"/>
+        <code value="LA25442-7"/>
+        <display value="Not reactive to light"/>
         <equivalence value="equivalent"/>
       </target>
     </element>
@@ -51,20 +51,18 @@
       <code value="01"/>
       <display value="träge"/>
       <target>
-        <code value="301948009"/>
-        <display value="Delayed pupil near reaction"/>
-        <equivalence value="inexact"/>
-        <comment value="Übernommen aus aktin-vs-pupillenreaktion. Der Zielcode bezeichnet die Naheinstellungsreaktion, gemeint ist die Lichtreaktion."/>
+        <code value="LA24899-9"/>
+        <display value="Sluggishly reactive to light"/>
+        <equivalence value="equivalent"/>
       </target>
     </element>
     <element>
       <code value="02"/>
       <display value="prompt"/>
       <target>
-        <code value="301949001"/>
-        <display value="Brisk pupil near reaction"/>
-        <equivalence value="inexact"/>
-        <comment value="Übernommen aus aktin-vs-pupillenreaktion. Der Zielcode bezeichnet die Naheinstellungsreaktion, gemeint ist die Lichtreaktion."/>
+        <code value="LA25441-9"/>
+        <display value="Reactive to light"/>
+        <equivalence value="equivalent"/>
       </target>
     </element>
   </group>

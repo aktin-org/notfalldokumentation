@@ -2578,17 +2578,6 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-lm-erf
       }]
     },
     {
-      "id" : "aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.GCSWert2",
-      "path" : "aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.GCSWert2",
-      "short" : "GCS-Summe (5224)",
-      "definition" : "Zahl\nAbschließende Werte: GCS-Summe\n\nID: 2.16.840.1.113883.2.6.60.9.2.5224--20260921000000",
-      "min" : 0,
-      "max" : "1",
-      "type" : [{
-        "code" : "Count"
-      }]
-    },
-    {
       "id" : "aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.NeurologischeAuffaelligkeitenSonstige2",
       "path" : "aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.NeurologischeAuffaelligkeitenSonstige2",
       "short" : "Sonstige neurologische Auffälligkeiten (5225)",

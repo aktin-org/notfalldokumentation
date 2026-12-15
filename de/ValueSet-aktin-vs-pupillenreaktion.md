@@ -54,14 +54,14 @@
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Pupillenreaktion nach der Konzeptliste der Datenelemente 19 und 20019",
+  "description" : "Direkte Lichtreaktion der Pupille nach der Konzeptliste der Datenelemente 19 und 20019, mit den LOINC-Antwortcodes der MII",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
       "code" : "DEU"
     }]
   }],
-  "copyright" : "This value set includes content from SNOMED CT, which is copyright © 2002+ International Health Terminology Standards Development Organisation (IHTSDO), and distributed by agreement between IHTSDO and HL7. Implementer use of SNOMED CT is not covered by this agreement.",
+  "copyright" : "This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.",
   "compose" : {
     "include" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenreaktion",
@@ -79,18 +79,18 @@
       }]
     },
     {
-      "system" : "http://snomed.info/sct",
+      "system" : "http://loinc.org",
       "concept" : [{
-        "code" : "301949001",
-        "display" : "Brisk pupil near reaction (finding)"
+        "code" : "LA25441-9",
+        "display" : "Reactive to light"
       },
       {
-        "code" : "301948009",
-        "display" : "Delayed pupil near reaction (finding)"
+        "code" : "LA24899-9",
+        "display" : "Sluggishly reactive to light"
       },
       {
-        "code" : "13353005",
-        "display" : "Absent pupil reaction (finding)"
+        "code" : "LA25442-7",
+        "display" : "Not reactive to light"
       }]
     }]
   }

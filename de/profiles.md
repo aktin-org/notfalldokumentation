@@ -111,6 +111,8 @@ Diese ist die Liste der AKTIN-spezifischen FHIR-Profile, die nicht oder nicht vo
 | [AKTIN_PR_prae_neurologische_auffaelligkeit](StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.md) | **Neurologische Auffälligkeit (Präklinik)**Akute neurologische Auffälligkeit (sNIHSS-EMS, BEFAST) im Erstbefund oder Abschlussbefund |
 | [AKTIN_PR_prae_news2](StructureDefinition-aktin-pr-prae-news2.md) | **NEWS2-Score (Präklinik)**NEWS2-Score zu Beginn des Einsatzes |
 | [AKTIN_PR_prae_psychischer_zustand](StructureDefinition-aktin-pr-prae-psychischer-zustand.md) | **Psychischer Zustand (Präklinik)**Psychischer Zustand im Erstbefund oder Abschlussbefund |
+| [AKTIN_PR_prae_pupillenform](StructureDefinition-aktin-pr-prae-pupillenform.md) | **Pupillenform (Präklinik)**Form der Pupille rechts oder links im Erstbefund des Notfalleinsatzes: entrundet |
+| [AKTIN_PR_prae_pupillensymmetrie](StructureDefinition-aktin-pr-prae-pupillensymmetrie.md) | **Pupillensymmetrie (Präklinik)**Seitenvergleich der Pupillen im Erstbefund des Notfalleinsatzes: Anisokorie |
 | [AKTIN_PR_prae_qsofa](StructureDefinition-aktin-pr-prae-qsofa.md) | **qSOFA-Score (Präklinik)**qSOFA-Score zu Beginn des Einsatzes |
 | [AKTIN_PR_prae_rekapillarisierungszeit](StructureDefinition-aktin-pr-prae-rekapillarisierungszeit.md) | **Rekapillarisierungszeit (Präklinik)**Rekapillarisierungszeit in Sekunden im Erstbefund |
 | [AKTIN_PR_prae_schmerz_tolerabel](StructureDefinition-aktin-pr-prae-schmerz-tolerabel.md) | **Schmerz tolerabel (Präklinik)**Subjektiver Bedarf nach einer Schmerztherapie: Schmerz tolerabel oder nicht tolerabel |
@@ -118,7 +120,7 @@ Diese ist die Liste der AKTIN-spezifischen FHIR-Profile, die nicht oder nicht vo
 | [AKTIN_PR_prae_standort](StructureDefinition-aktin-pr-prae-standort.md) | **Standort des Rettungsmittels (Präklinik)**Standort, dem das dokumentierende Rettungsmittel zugeordnet ist, zum Beispiel eine Rettungswache oder ein Notarztstandort. Der Standort ist Autor der präklinischen Episodenzusammenfassung, wenn keine dokumentierende Person genannt ist. |
 | [AKTIN_PR_prae_verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.md) | **Verdachtsdiagnose (Präklinik)**Einsatzrelevante Verdachtsdiagnose des Notfalleinsatzes auf Basis von ISiKDiagnose (ISiK 6.0.0) |
 | [AKTIN_PR_prae_vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.md) | **Vorbehandlung mit Medikament oder Infusion (Präklinik)**Medikament oder Infusion, mit dem die Patientin oder der Patient vor dem Einsatz behandelt wurde (Dauermedikation, Gabe durch Dritte), auf Basis von ISiKMedikationsInformation (ISiK 6.0.0) |
-| [AKTIN_PR_pupillenreaktion](StructureDefinition-aktin-pr-pupillenreaktion.md) | **Pupillenreaktion (AKTIN)**Pupillenreaktion rechts oder links (Datenelemente 19 und 20019) |
+| [AKTIN_PR_pupillenreaktion](StructureDefinition-aktin-pr-pupillenreaktion.md) | **Pupillenreaktion (AKTIN)**Direkte Lichtreaktion der Pupille rechts oder links (Datenelemente 19 und 20019) |
 | [AKTIN_PR_pupillenweite](StructureDefinition-aktin-pr-pupillenweite.md) | **Pupillenweite (AKTIN)**Pupillenweite rechts oder links (Datenelemente 18 und 20018) |
 | [AKTIN_PR_roentgen](StructureDefinition-aktin-pr-roentgen.md) | **Röntgen (AKTIN)**Durchgeführte Röntgenuntersuchung mit Untersuchungsregion (Datenelemente 20728 und 20729) |
 | [AKTIN_PR_rontgenbecken_durchgefuhrt](StructureDefinition-aktin-pr-rontgenbecken-durchgefuhrt.md) | **Röntgen-Becken durchgeführt (AKTIN)**Wurde ein Röntgen-Becken durchgeführt? |
@@ -154,7 +156,7 @@ Diese ist die Liste der AKTIN-spezifischen FHIR-Profile, die nicht oder nicht vo
 
 Die folgenden Entscheidungen betreffen die Profile des Szenarios [Notaufnahme](emergencydepartment.md).
 
-#### Ableitung von ISiK und eigene Profile nach dem Vorbild von ISiK
+#### Ableitung von ISiK und eigene Profile nach dem Vorbild von ISiK und MII
 
 **Abgeleitet wird, wo die Ableitung nichts ausschließt.** Wo die Informationssysteme im Krankenhaus (ISiK) ein passendes Profil bereitstellen und keine seiner Vorgaben eine Aussage des Datensatzes ausschließt, sind die AKTIN-Profile ab Version 2.0.0 davon abgeleitet. Eine Instanz, die einem solchen AKTIN-Profil entspricht, ist damit zugleich eine gültige ISiK-Instanz. Das betrifft:
 
@@ -170,15 +172,30 @@ Die folgenden Entscheidungen betreffen die Profile des Szenarios [Notaufnahme](e
 | Prozeduren der Diagnostik (CT Kopf, CT HWS, CT Thorax, CT Abdomen, CT- bzw. MR- bzw. DS-Angiographie, Röntgen-Thorax, Röntgen-Becken, Röntgen-Wirbelsäule, MRT und Röntgen allgemein) und die Isolation | ISiKProzedur | `performed[x]`ist 0..1 statt 1..1 und nur bei`completed`Pflicht | Der Datensatz kennt die Antworten „nein“ und „unbekannt“. Für sie gibt es keinen Durchführungszeitpunkt. |
 | [Glasgow Coma Scale](StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.md) | ISiKGCS und ScoreDE_GCS der Deutschen Basisprofile | `value[x]`ist 0..1 statt 1..1, ohne Wert ist`dataAbsentReason`Pflicht | Das Notfalleinsatzprotokoll kennt die Angaben „nicht untersucht“ und „nicht beurteilbar“. |
 | [Medikamenten- und Infusionsgabe (Präklinik)](StructureDefinition-aktin-pr-prae-medikationsgabe.md) | ISiKMedikationsVerabreichung | `dosage.dose`ohne das Typprofil MedicationQuantityDoseForm, das Wert, System und Code verlangt | Dosis und Infusionsmenge sind im Notfalleinsatzprotokoll Freitext oder fehlen. FHIR R4 verlangt eine Dosis, sobald der Applikationsweg angegeben ist. Ist keine Menge lesbar, trägt die Dosis deshalb die Angabe, dass der Wert unbekannt ist. |
+| [Pupillenweite](StructureDefinition-aktin-pr-pupillenweite.md),[Pupillenreaktion](StructureDefinition-aktin-pr-pupillenreaktion.md),[Pupillensymmetrie (Präklinik)](StructureDefinition-aktin-pr-prae-pupillensymmetrie.md)und[Pupillenform (Präklinik)](StructureDefinition-aktin-pr-prae-pupillenform.md) | Pupillenprofile der MII, Modul Intensivmedizin: Pupillengröße, direkte Lichtreaktion, Pupillensymmetrie und Pupillenform | Der Wert darf neben dem Code der MII den Code des Datensatzes als weiteres Coding führen.`category`darf neben der Art der Beobachtung den Befundzeitpunkt tragen. | Der Code des Datensatzes soll nachvollziehbar bleiben. Die Präklinik unterscheidet Erstbefund und Abschlussbefund. Die Profile der MII schließen beides aus. Die Klammer aus neun Observations, die das MII-Profil „Pupillenbefund“ verlangt, ist nicht übernommen. |
 
 Eine Instanz, die auch die strengere Vorgabe erfüllt, ist weiterhin nach dem Vorbild gültig: eine Prozedur mit Durchführungszeitpunkt, eine GCS mit Wert. Die Zusage gilt für diese Profile aber nicht mehr allgemein. Die Abweichungen sind auch als Rückmeldung für die Weiterentwicklung der deutschen Basisprofile und der kommenden Kernprofile gedacht.
 
 Eigene Profile bleiben außerdem dort bestehen, wo ISiK kein Gegenstück bietet. Das gilt unter anderem für die Anforderungen (ServiceRequest), die Beschwerden bei Vorstellung nach CEDIS, die Allergie als Freitext, den Patienten sowie für Bundle und Composition.
 
+#### Übernommene Vorgaben im Überblick
+
+Wo eine Vorgabe bereits vorliegt, übernimmt dieser Leitfaden sie. Die Tabelle nennt, was aus welcher Vorgabe stammt.
+
+| | | |
+| :--- | :--- | :--- |
+| ISiK der gematik, Paket`de.gematik.isik`6.0.0 | Vitalparameter, Diagnose, Allergie und Unverträglichkeit, Schwangerschaftsstatus, Aufenthalt, Versicherungsverhältnis, Medikationsgabe, Medikationsinformation, Rolle im Krankenhaus | Ableitung. Für Prozeduren, Glasgow Coma Scale und die Medikamentengabe der Präklinik eigenes Profil nach Vorbild, siehe oben. |
+| Medizininformatik-Initiative (MII), Modul Intensivmedizin, Pupillenprofile im Paket`de.gematik.isik`6.0.0 | Codes der Beobachtungen für Pupillengröße (363953003), direkte Lichtreaktion (45832002), Pupillensymmetrie (301942005) und Pupillenform (363954009). Werte der Pupillengröße in SNOMED CT (eng, mittel, weit), der Lichtreaktion und der Form als LOINC-Antwortcodes, der Symmetrie in SNOMED CT. Wertelisten für die Seitenangabe, die Symmetrie und die Form. | Eigenes Profil nach Vorbild. Die Wertelisten für Seitenangabe, Symmetrie und Form sind unverändert gebunden. |
+| Deutsche Basisprofile, Paket`de.basisprofil.r4`1.6.0 | ScoreDE_GCS als Vorbild der Glasgow Coma Scale. Namensräume und Code Systeme, zum Beispiel für den ATC-Index. | Eigenes Profil nach Vorbild, Verwendung der Namensräume |
+| Hospital Discharge Report von HL7 Europe | Abschnittscodes der Episodenzusammenfassung, soweit sie passen | Übernahme der Codes, kein abgeleitetes Profil. Siehe[Verhältnis zum Hospital Discharge Report](emergencydepartment.md#hdr). |
+| LOINC-Panel 88677-0 der DIVI für das MIND-Protokoll | LOINC-Codes als zusätzliches, optionales Coding an den Beobachtungen der Präklinik | Übernahme der Codes |
+| LOINC-Codes aus NEMSIS | Dokumenttyp und Abschnittscodes der präklinischen Episodenzusammenfassung, wo der Inhalt nur im Rettungsdienst vorkommt | Übernahme der Codes |
+
 Quellen der ISiK-Festlegungen, auf die sich die Profile dieses Leitfadens stützen:
 
 * gematik: ISiK, Paket `de.gematik.isik` in der Version 6.0.0, von dem die Profile abgeleitet sind
 * [gematik: ISiK ICU, Stufe 5, Version 5.2.0, Festlegungen](https://simplifier.net/guide/isik-icu-stufe-5/Einfuehrung/Festlegungen?version=5.2.0)
+* [gematik: ISiK ICU 6.0.0, Artefakte](https://gemspec.gematik.de/ig/fhir/isik/icu/6.0.0/artifacts-isik.html), darunter die Pupillenprofile der MII
 
 #### Ja, nein und unbekannt bei durchgeführten Prozeduren
 

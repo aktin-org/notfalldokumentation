@@ -22,11 +22,11 @@ Seinerzeit wurden schließlich **Leitfäden auf der Basis der HL7 Clinical Docum
 
 #### Heutige Implementierungen und Infrastrukturen
 
-Die Spezifikationen sind mittlerweile in 102 universitären und nicht-universitären Notaufnahmen implementiert, die an die AKTIN-Infrastruktur angeschlossen sind. 75 von ihnen stellen Daten für Forschungszwecke zur Verfügung. Mit Ausnahme von Brandenburg, Hamburg und Bremen sind Kliniken aus allen Bundesländern im AKTIN-Notaufnahmeregister vertreten. Der Anschluss weiterer Kliniken ist geplant ([Netzwerk Universitätsmedizin: Wer ist schon dabei?](https://www.netzwerk-universitaetsmedizin.de/forschung/aktin/notaufnahmen/wer-ist-schon-dabei), abgerufen am 11.12.2026).
+Die Spezifikationen sind mittlerweile in 102 universitären und nicht-universitären Notaufnahmen implementiert, die an die AKTIN-Infrastruktur angeschlossen sind. 75 von ihnen stellen Daten für Forschungszwecke zur Verfügung. Der Anschluss weiterer Kliniken ist geplant ([Netzwerk Universitätsmedizin: Wer ist schon dabei?](https://www.netzwerk-universitaetsmedizin.de/forschung/aktin/notaufnahmen/wer-ist-schon-dabei), abgerufen am 11.12.2026).
 
 ![](Aktinkarte.png)
 
-***Abbildung: **Übersicht über die an AKTIN angeschlossenen universitären und nicht-universitären Notaufnahmen im gesamten Bundesgebiet*
+***Abbildung: **Übersicht über die an AKTIN angeschlossenen universitären und nicht-universitären Notaufnahmen, Kinder-Notaufnahmen und die Standorte von AKTIN-Office und IT (Karte: AKTIN)*
 
 **Auszug aus "Betrieb einer AKTIN-Infrastruktur und des Notaufnahmeregisters" AKTIN@NUM**
 

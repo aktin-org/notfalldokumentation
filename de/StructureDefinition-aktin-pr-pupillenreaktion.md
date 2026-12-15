@@ -69,6 +69,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pup
   "name" : "AKTIN_PR_pupillenreaktion",
   "title" : "Pupillenreaktion (AKTIN)",
   "status" : "active",
+  "experimental" : false,
   "date" : "2026-12-14",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
@@ -85,13 +86,14 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pup
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Pupillenreaktion rechts oder links (Datenelemente 19 und 20019)",
+  "description" : "Direkte Lichtreaktion der Pupille rechts oder links (Datenelemente 19 und 20019)",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
       "code" : "DEU"
     }]
   }],
+  "purpose" : "Hinweise, bitte beachten\n\nDieses AKTIN-Profil zu 'Observation' ist ein eigenständiges Profil nach dem Vorbild von 'mii-pr-icu-untersuchung-pupillenlichtreaktion-direkt'.\nEs leitet nicht von 'mii-pr-icu-untersuchung-pupillenlichtreaktion-direkt' ab, weil eine Vorgabe des Vorbilds eine Aussage des Datensatzes ausschließt.\nEs übernimmt die Festlegungen des Vorbilds und lockert nur diese Vorgabe. Die Abweichung und ihre Begründung\nstehen im Kommentar des Profils. Eine Instanz, die auch die strengere Vorgabe erfüllt, ist weiterhin nach 'mii-pr-icu-untersuchung-pupillenlichtreaktion-direkt' gültig.",
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",
@@ -133,7 +135,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pup
       "id" : "Observation",
       "path" : "Observation",
       "definition" : "Pupillenreaktion rechts (Datenelement 19) oder links (Datenelement 20019)",
-      "comment" : "Die SNOMED-CT-Codes der Konzeptliste in ART-DECOR bezeichnen die Naheinstellungsreaktion (near reaction). Gemeint ist im Notfallkontext in der Regel die Lichtreaktion. Die Zuordnung ist in ART-DECOR zu prüfen."
+      "comment" : "Eigenständiges Profil nach dem Vorbild des MII-Profils zur direkten Lichtreaktion der Pupille. Der Wert trägt seit dem 15.12.2026 die LOINC-Antwortcodes der MII. SNOMED CT führt für die Lichtreaktion keine Abstufung prompt und träge, die zuvor genutzten Codes bezeichneten die Naheinstellungsreaktion. Abweichung vom Vorbild: Der Wert DARF neben dem LOINC-Code den Code des Datensatzes als weiteres Coding führen, und category DARF den Befundzeitpunkt der präklinischen Notfalldokumentation tragen. Eine Instanz ohne diese beiden Zusätze erfüllt auch das Profil der MII. Präklinik: LichtreaktionRechts1 (5109), LichtreaktionLinks1 (5110), ersatzweise Lichtreaktion1 (5093)."
     },
     {
       "id" : "Observation.status",
@@ -156,16 +158,61 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pup
       "id" : "Observation.category:art",
       "path" : "Observation.category",
       "sliceName" : "art",
+      "short" : "Art der Beobachtung: Exam",
       "min" : 0,
       "max" : "1",
-      "patternCodeableConcept" : {
-        "coding" : [{
-          "system" : "http://terminology.hl7.org/CodeSystem/observation-category",
-          "code" : "exam",
-          "display" : "Exam"
-        }]
-      },
       "mustSupport" : true
+    },
+    {
+      "id" : "Observation.category:art.coding",
+      "path" : "Observation.category.coding",
+      "min" : 1,
+      "max" : "1",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.category:art.coding.system",
+      "path" : "Observation.category.coding.system",
+      "min" : 1,
+      "patternUri" : "http://terminology.hl7.org/CodeSystem/observation-category"
+    },
+    {
+      "id" : "Observation.category:art.coding.code",
+      "path" : "Observation.category.coding.code",
+      "min" : 1,
+      "patternCode" : "exam"
+    },
+    {
+      "id" : "Observation.category:befundzeitpunkt",
+      "path" : "Observation.category",
+      "sliceName" : "befundzeitpunkt",
+      "short" : "Befundzeitpunkt der präklinischen Notfalldokumentation: Erstbefund oder Abschlussbefund bei Übergabe",
+      "comment" : "Nur in der präklinischen Notfalldokumentation belegt. In der Notaufnahme entfällt die Angabe.",
+      "min" : 0,
+      "max" : "1",
+      "mustSupport" : true,
+      "binding" : {
+        "strength" : "required",
+        "valueSet" : "http://aktin.org/fhir/ValueSet/aktin-vs-prae-befundzeitpunkt"
+      }
+    },
+    {
+      "id" : "Observation.category:befundzeitpunkt.coding",
+      "path" : "Observation.category.coding",
+      "min" : 1,
+      "max" : "1",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.category:befundzeitpunkt.coding.system",
+      "path" : "Observation.category.coding.system",
+      "min" : 1,
+      "patternUri" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+    },
+    {
+      "id" : "Observation.category:befundzeitpunkt.coding.code",
+      "path" : "Observation.category.coding.code",
+      "min" : 1
     },
     {
       "id" : "Observation.code",
@@ -193,8 +240,8 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pup
       "max" : "1",
       "patternCoding" : {
         "system" : "http://snomed.info/sct",
-        "code" : "271733001",
-        "display" : "Pupil reaction (observable entity)"
+        "code" : "45832002",
+        "display" : "Pupil afferent light reaction"
       },
       "mustSupport" : true
     },

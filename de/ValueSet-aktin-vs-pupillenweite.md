@@ -81,8 +81,8 @@
     {
       "system" : "http://snomed.info/sct",
       "concept" : [{
-        "code" : "37125009",
-        "display" : "Dilated pupil (finding)"
+        "code" : "188557000",
+        "display" : "Large pupil (finding)"
       },
       {
         "code" : "420335002",

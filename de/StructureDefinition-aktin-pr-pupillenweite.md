@@ -69,6 +69,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pup
   "name" : "AKTIN_PR_pupillenweite",
   "title" : "Pupillenweite (AKTIN)",
   "status" : "active",
+  "experimental" : false,
   "date" : "2026-12-14",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
@@ -92,6 +93,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pup
       "code" : "DEU"
     }]
   }],
+  "purpose" : "Hinweise, bitte beachten\n\nDieses AKTIN-Profil zu 'Observation' ist ein eigenständiges Profil nach dem Vorbild von 'mii-pr-icu-untersuchung-pupillengroesse'.\nEs leitet nicht von 'mii-pr-icu-untersuchung-pupillengroesse' ab, weil eine Vorgabe des Vorbilds eine Aussage des Datensatzes ausschließt.\nEs übernimmt die Festlegungen des Vorbilds und lockert nur diese Vorgabe. Die Abweichung und ihre Begründung\nstehen im Kommentar des Profils. Eine Instanz, die auch die strengere Vorgabe erfüllt, ist weiterhin nach 'mii-pr-icu-untersuchung-pupillengroesse' gültig.",
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",
@@ -132,7 +134,8 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pup
     "element" : [{
       "id" : "Observation",
       "path" : "Observation",
-      "definition" : "Pupillenweite rechts (Datenelement 18) oder links (Datenelement 20018)"
+      "definition" : "Pupillenweite rechts (Datenelement 18) oder links (Datenelement 20018)",
+      "comment" : "Eigenständiges Profil nach dem Vorbild des MII-Profils zur Pupillengröße. Abweichung: Der Wert DARF neben dem SNOMED-CT-Code den Code des Datensatzes als weiteres Coding führen, und category DARF den Befundzeitpunkt der präklinischen Notfalldokumentation tragen. Eine Instanz ohne diese beiden Zusätze erfüllt auch das Profil der MII. Präklinik: PupillenweiteRechts1 (5107), PupillenweiteLinks1 (5108), ersatzweise Pupillenweite1 (5092)."
     },
     {
       "id" : "Observation.status",
@@ -155,16 +158,61 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pup
       "id" : "Observation.category:art",
       "path" : "Observation.category",
       "sliceName" : "art",
+      "short" : "Art der Beobachtung: Exam",
       "min" : 0,
       "max" : "1",
-      "patternCodeableConcept" : {
-        "coding" : [{
-          "system" : "http://terminology.hl7.org/CodeSystem/observation-category",
-          "code" : "exam",
-          "display" : "Exam"
-        }]
-      },
       "mustSupport" : true
+    },
+    {
+      "id" : "Observation.category:art.coding",
+      "path" : "Observation.category.coding",
+      "min" : 1,
+      "max" : "1",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.category:art.coding.system",
+      "path" : "Observation.category.coding.system",
+      "min" : 1,
+      "patternUri" : "http://terminology.hl7.org/CodeSystem/observation-category"
+    },
+    {
+      "id" : "Observation.category:art.coding.code",
+      "path" : "Observation.category.coding.code",
+      "min" : 1,
+      "patternCode" : "exam"
+    },
+    {
+      "id" : "Observation.category:befundzeitpunkt",
+      "path" : "Observation.category",
+      "sliceName" : "befundzeitpunkt",
+      "short" : "Befundzeitpunkt der präklinischen Notfalldokumentation: Erstbefund oder Abschlussbefund bei Übergabe",
+      "comment" : "Nur in der präklinischen Notfalldokumentation belegt. In der Notaufnahme entfällt die Angabe.",
+      "min" : 0,
+      "max" : "1",
+      "mustSupport" : true,
+      "binding" : {
+        "strength" : "required",
+        "valueSet" : "http://aktin.org/fhir/ValueSet/aktin-vs-prae-befundzeitpunkt"
+      }
+    },
+    {
+      "id" : "Observation.category:befundzeitpunkt.coding",
+      "path" : "Observation.category.coding",
+      "min" : 1,
+      "max" : "1",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.category:befundzeitpunkt.coding.system",
+      "path" : "Observation.category.coding.system",
+      "min" : 1,
+      "patternUri" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"
+    },
+    {
+      "id" : "Observation.category:befundzeitpunkt.coding.code",
+      "path" : "Observation.category.coding.code",
+      "min" : 1
     },
     {
       "id" : "Observation.code",

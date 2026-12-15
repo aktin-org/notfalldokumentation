@@ -359,7 +359,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <p><a name="korrektur"></a></p>
 <h4 id="korrektur-der-modellierung-im-originalen-divimind-datensatz">Korrektur der Modellierung im originalen DIVI/MIND-Datensatz</h4>
 
-<p class="alert alert-danger">Dieser Leitfaden übernimmt den Datensatz der Spezifikation an drei Stellen nicht unverändert. Die fachliche Absicht der Spezifikation ist dort eindeutig, das Datenmodell setzt sie aber handwerklich falsch um: Für wiederholbare Sätze zusammengehöriger Felder fehlen die Gruppen. Dieser Modellierungsfehler betrifft insbesondere die Patientensicherheit.</p>
+<p class="alert alert-danger">Dieser Leitfaden übernimmt den Datensatz der Spezifikation an vier Stellen nicht unverändert: An drei Stellen sind Gruppen ergänzt, an einer Stelle ist ein doppeltes Feld gestrichen. Die fachliche Absicht der Spezifikation ist dort eindeutig, das Datenmodell setzt sie aber handwerklich falsch um: Für wiederholbare Sätze zusammengehöriger Felder fehlen die Gruppen. Dieser Modellierungsfehler betrifft insbesondere die Patientensicherheit.</p>
 
 <p><strong>Die fachliche Absicht ist richtig, ihre Umsetzung im Modell ist es nicht.</strong> Fachlich ist gemeint, was im Einsatz geschieht: Jede Medikamentengabe hat ihr Medikament und ihre Dosis, jede Infusion ihre Menge, jeder Gefäßzugang seine Art, seinen Ort und seine Größe. An dieser Absicht ist nichts zu korrigieren. Falsch ist das Handwerk der Modellierung: Das Datenmodell kennt für solche wiederholbaren Sätze zusammengehöriger Felder keine Gruppen.</p>
 
@@ -487,6 +487,10 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>Erst mit dieser Korrektur lässt sich eine Medikamentengabe als eigene Ressource mit Wirkstoff, Applikationsweg und Dosis in die AKTIN Akte überführen, wie es der Abschnitt <a href="technicalbackground.html#fml">Transformation mit der FHIR Mapping Language</a> zeigt.</p>
 
+<p><strong>Ein doppeltes Feld ist nicht übernommen.</strong> Die Gruppe „Abschlussbefunde bei Transport“ (5206) führt die Glasgow Coma Scale zweimal: als Pflichtfeld „GCS“ (5208, <code class="language-plaintext highlighter-rouge">GlasgowComaScale2</code>) mit dem Wertebereich 3 bis 15 und als optionales Feld „GCS-Summe“ (5224, <code class="language-plaintext highlighter-rouge">GCSWert2</code>). Beide meinen die Summe der Glasgow Coma Scale im Abschlussbefund. Die Zugehörigkeit der Felder stützt das: Das Feld 5208 gehört zu beiden Sichten, das Feld 5224 nur zum DIVI-Notfalleinsatzprotokoll. Der MIND führt für den Abschlussbefund also einen einzigen Wert der Glasgow Coma Scale, nur das DIVI-Notfalleinsatzprotokoll führt zwei. Zwei Felder für denselben Wert können sich widersprechen, und kein Empfänger kann dann entscheiden, welcher gilt. Die Transaktion <a href="scenarios.html#notfalleinsatz">Erfassung Notfalleinsatzprotokoll</a> enthält deshalb nur das Feld 5208. Das Feld 5224 ist nicht Teil der Transaktion und damit weder im Questionnaire noch in der Lesesicht enthalten. Im ART-DECOR-Datensatz bleibt es sichtbar und trägt den Status „deprecated“, also abgekündigt. Die Transaktion umfasst so 261 der 262 Datenelemente.</p>
+
+<p>Die Dopplung hat eine erkennbare Ursache. In den Gruppen „Erste Messwerte und Befunde“ und „Abschlussbefunde bei Transport“ stehen zuerst die Felder, die beide Sichten oder der MIND verwenden, danach die Felder, die nur das DIVI-Notfalleinsatzprotokoll kennt. Deren Beschreibung beginnt in der Regel mit „Erste Werte:“ beziehungsweise „Abschließende Werte:“. Der Zusatz kennzeichnet also die Herkunft eines Feldes und keine eigene fachliche Einheit. Die Felder beider Teile ergänzen einander, zum Beispiel der systolische und der diastolische Blutdruck. Eine eigene Untergruppe gibt es dafür nicht. Nur bei der Glasgow Coma Scale im Abschlussbefund steht derselbe Wert in beiden Teilen.</p>
+
 <p><strong>Weitere Kandidaten.</strong> Zwei mildere Formen desselben handwerklichen Fehlers sind noch nicht korrigiert. Freitextfelder wie „Sonstige Diagnose“ oder „Sonstige neurologische Auffälligkeiten“ hängen an einem Code „Sonstige“ in einem anderen Mehrfachfeld. Bei den beteiligten Rettungsmitteln und den Funkrufnamen der Fahrzeuge ist der Zusammenhang zu prüfen. Die Korrekturen sind als Vorschlag für die nächste Fassung der Spezifikation gedacht.</p>
 
 <h4 id="vorhaben-von-der-erfassung-in-die-aktin-akte">Vorhaben: von der Erfassung in die AKTIN Akte</h4>
@@ -558,7 +562,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="klinisch-relevante-elemente-und-prioritäten">Klinisch relevante Elemente und Prioritäten</h4>
 
-<p>Von den 262 Elementen der Transaktion <a href="scenarios.html#notfalleinsatz">Erfassung Notfalleinsatzprotokoll</a> sind 201 als klinisch relevant gekennzeichnet. Sie tragen Angaben, die für die weitere Behandlung von Bedeutung sind und in die Akte gehören. Dazu zählen auch die Angaben zur Person und zum Kostenträger sowie die Zeitpunkte der Reanimation. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs.</p>
+<p>Von den 261 Elementen der Transaktion <a href="scenarios.html#notfalleinsatz">Erfassung Notfalleinsatzprotokoll</a> sind 200 als klinisch relevant gekennzeichnet. Sie tragen Angaben, die für die weitere Behandlung von Bedeutung sind und in die Akte gehören. Dazu zählen auch die Angaben zur Person und zum Kostenträger sowie die Zeitpunkte der Reanimation. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs.</p>
 
 <p>Die Umsetzung erfolgt in fünf Stufen. In ART-DECOR führt jedes klinisch relevante Element die Eigenschaft <code class="language-plaintext highlighter-rouge">clinical</code> mit der Stufe als Wert, zum Beispiel <code class="language-plaintext highlighter-rouge">priority-1</code>.</p>
 
@@ -574,7 +578,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td>1</td>
       <td>Kern der Übergabe: Person, Symptombeginn, erste Messwerte und Befunde, Vitalparameter bei Übergabe, Verdachtsdiagnose, Medikation, dazu der Standort des Rettungsmittels als Autor des Dokuments</td>
-      <td>67</td>
+      <td>66</td>
     </tr>
     <tr>
       <td>2</td>
@@ -599,7 +603,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </tbody>
 </table>
 
-<p>Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressource, das Zielprofil in der AKTIN Akte, die Priorität und Bemerkungen zur Umsetzung. „neu“ bedeutet, dass ein Zielprofil noch zu erstellen ist. Die Zuordnung ist ein Planungsstand und wird mit der Umsetzung fortgeschrieben.</p>
+<p>Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressource, das Zielprofil in der AKTIN Akte, die Priorität und Bemerkungen zur Umsetzung. „neu“ bedeutet, dass ein Zielprofil noch zu erstellen ist. Die Zuordnung ist ein Planungsstand und wird mit der Umsetzung fortgeschrieben.</p>
 
 <table class="grid">
   <thead>
@@ -1011,7 +1015,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Observation</td>
       <td>aktin-pr-pupillenweite</td>
       <td>1</td>
-      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">363953003</code> Size of pupil</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">363953003</code> Size of pupil<br />Gilt je Auge nur, wenn das Feld je Seite leer ist. „Anisokorie“ wird zur Pupillensymmetrie: aktin-pr-prae-pupillensymmetrie, FHIR Profile neu erstellt, SNOMED CT: <code class="language-plaintext highlighter-rouge">301942005</code> Finding of proportion of pupil</td>
     </tr>
     <tr>
       <td>5093</td>
@@ -1019,7 +1023,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Observation</td>
       <td>aktin-pr-pupillenreaktion</td>
       <td>1</td>
-      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271733001</code> Pupil reaction</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">45832002</code> Pupil afferent light reaction<br />Werte als LOINC-Antwortcodes. Gilt je Auge nur, wenn das Feld je Seite leer ist.</td>
     </tr>
     <tr>
       <td>5094</td>
@@ -1131,7 +1135,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Observation</td>
       <td>aktin-pr-pupillenweite</td>
       <td>1</td>
-      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">363953003</code> Size of pupil</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">363953003</code> Size of pupil<br />„entrundet“ wird zur Pupillenform: aktin-pr-prae-pupillenform, FHIR Profile neu erstellt, SNOMED CT: <code class="language-plaintext highlighter-rouge">363954009</code> Pupil shape</td>
     </tr>
     <tr>
       <td>5108</td>
@@ -1139,7 +1143,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Observation</td>
       <td>aktin-pr-pupillenweite</td>
       <td>1</td>
-      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">363953003</code> Size of pupil</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">363953003</code> Size of pupil<br />„entrundet“ wird zur Pupillenform: aktin-pr-prae-pupillenform, FHIR Profile neu erstellt, SNOMED CT: <code class="language-plaintext highlighter-rouge">363954009</code> Pupil shape</td>
     </tr>
     <tr>
       <td>5109</td>
@@ -1147,7 +1151,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Observation</td>
       <td>aktin-pr-pupillenreaktion</td>
       <td>1</td>
-      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271733001</code> Pupil reaction</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">45832002</code> Pupil afferent light reaction<br />Werte als LOINC-Antwortcodes</td>
     </tr>
     <tr>
       <td>5110</td>
@@ -1155,7 +1159,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Observation</td>
       <td>aktin-pr-pupillenreaktion</td>
       <td>1</td>
-      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271733001</code> Pupil reaction</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">45832002</code> Pupil afferent light reaction<br />Werte als LOINC-Antwortcodes</td>
     </tr>
     <tr>
       <td>5111</td>
@@ -1979,7 +1983,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Observation</td>
       <td>aktin-pr-pupillenreaktion</td>
       <td>2</td>
-      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271733001</code> Pupil reaction</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">45832002</code> Pupil afferent light reaction</td>
     </tr>
     <tr>
       <td>5222</td>
@@ -1996,14 +2000,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>neu</td>
       <td>3</td>
       <td> </td>
-    </tr>
-    <tr>
-      <td>5224</td>
-      <td>GCS-Summe<br /><code class="language-plaintext highlighter-rouge">GCSWert2</code></td>
-      <td>Observation</td>
-      <td>aktin-pr-vitalsigns-glasgow-coma-scale</td>
-      <td>1</td>
-      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">248241002</code> Glasgow coma score</td>
     </tr>
     <tr>
       <td>5225</td>
@@ -2067,7 +2063,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Observation</td>
       <td>aktin-pr-pupillenreaktion</td>
       <td>3</td>
-      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271733001</code> Pupil reaction</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">45832002</code> Pupil afferent light reaction</td>
     </tr>
     <tr>
       <td>5233</td>
@@ -2075,7 +2071,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>Observation</td>
       <td>aktin-pr-pupillenreaktion</td>
       <td>3</td>
-      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">271733001</code> Pupil reaction</td>
+      <td>SNOMED CT: <code class="language-plaintext highlighter-rouge">45832002</code> Pupil afferent light reaction</td>
     </tr>
     <tr>
       <td>5234</td>
@@ -2354,7 +2350,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="profile-der-priorität-1">Profile der Priorität 1</h4>
 
-<p>Für die 67 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.</p>
+<p>Für die 66 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.</p>
 
 <ul>
   <li><strong>Wiederverwendete Profile.</strong> Blutdruck, Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Schmerzstärke, Glasgow Coma Scale, Pupillenweite, Pupillenreaktion und die Angaben zur Person verwenden unverändert die Profile des Szenarios Notaufnahme.</li>
@@ -2486,7 +2482,7 @@ Die Zuordnungen nach SNOMED CT sind fachlich vorgeprüft, und die Codes sind geg
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-15 11:34:00 +0000">
+  <span title="2026-12-15 21:48:00 +0000">
     2026-12-15
   </span>
 

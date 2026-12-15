@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-medikation",
   "status" : "draft",
-  "date" : "2026-12-15T11:34:30+00:00",
+  "date" : "2026-12-15T21:48:51+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -66,7 +66,7 @@
   "group" : [{
     "name" : "AbschnittMedikation",
     "typeMode" : "none",
-    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nGruppe \"Medikamentöse Therapie\" (5199) mit den wiederholbaren Untergruppen\r\n- \"Einzelne Medikamentengabe\" (5281): Medikamente (5200), Dosis (5202)\r\n- \"Einzelne Infusionsgabe\" (5282):    Infusionen (5201), Infusionsmenge (5203)\r\nZiel:   je Untergruppe eine Ressource:\r\n- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,\r\nzum Beispiel 1001iv = Fentanyl i.v.\r\n- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx\r\n(\"vorbehandelt mit ...\"), zum Beispiel 1097xx.\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nEs bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.\r\nEs legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.\r\nJe Ressource eine UUID als id, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt.\r\nÜbersetzung der Codes:\r\n- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)\r\n- ATC:              ConceptMap aktin-cm-medikamente-atc\r\n- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg\r\nDosis und Infusionsmenge sind Freitext und stehen in dosage.text. Ist die Angabe eine Zahl\r\nmit einer der Einheiten ml, mg, g oder µg, steht sie zusätzlich in dosage.dose. Zulässig sind höchstens zwei\r\nNachkommastellen. Eine Zahl mit Punkt oder Komma vor genau drei Ziffern ist mehrdeutig und gilt als nicht lesbar.\r\nDer Code der Spezifikation steht ohne Anzeigenamen im Medikament, der Anzeigename der Antwort in medication.text. Die Zuordnung zum\r\nMedikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.\r\nZeitbezug einer Gabe ist der Einsatzzeitraum (5043 bis 5049), ersatzweise der Zeitpunkt der Dokumentation.",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nGruppe \"Medikamentöse Therapie\" (5199) mit den wiederholbaren Untergruppen\r\n- \"Einzelne Medikamentengabe\" (5281): Medikamente (5200), Dosis (5202)\r\n- \"Einzelne Infusionsgabe\" (5282):    Infusionen (5201), Infusionsmenge (5203)\r\nZiel:   je Untergruppe eine Ressource:\r\n- MedicationAdministration (aktin-pr-prae-medikationsgabe) für Gaben im Einsatz,\r\nzum Beispiel 1001iv = Fentanyl i.v.\r\n- MedicationStatement (aktin-pr-prae-vorbehandlung) für Codes mit der Endung xx\r\n(\"vorbehandelt mit ...\"), zum Beispiel 1097xx.\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nEs bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.\r\nEs legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.\r\nJe Ressource eine UUID als id, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt.\r\nÜbersetzung der Codes:\r\n- Wirkstoff:        ConceptMap aktin-cm-medikamente-wirkstoff (SNOMED CT)\r\n- ATC:              ConceptMap aktin-cm-medikamente-atc\r\n- Applikationsweg:  ConceptMap aktin-cm-medikamente-applikationsweg\r\nDosis und Infusionsmenge sind Freitext und stehen in dosage.text. Ist die Angabe eine Zahl\r\nmit einer der Einheiten ml, mg, g oder µg, steht sie zusätzlich in dosage.dose. Zulässig sind höchstens zwei\r\nNachkommastellen. Eine Zahl mit Punkt oder Komma vor genau drei Ziffern ist mehrdeutig und gilt als nicht lesbar.\r\nAusnahme: Steht vor dem Trenner nur eine Null (0,125 mg), ist die Zahl eindeutig, denn eine Tausendergruppe folgt nie auf eine Null.\r\nDer Code der Spezifikation steht ohne Anzeigenamen im Medikament, der Anzeigename der Antwort in medication.text. Die Zuordnung zum\r\nMedikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.\r\nZeitbezug einer Gabe ist der Einsatzzeitraum (5043 bis 5049), ersatzweise der Zeitpunkt der Dokumentation.",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -789,7 +789,7 @@
             "name" : "dosisInMl",
             "source" : [{
               "context" : "wert",
-              "condition" : "value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(ml|mL|ML) *$')"
+              "condition" : "value.matches('^ *([0-9]+([.,][0-9]{1,2})?|0[.,][0-9]{3}) *(ml|mL|ML) *$')"
             }],
             "target" : [{
               "context" : "dosierung",
@@ -842,7 +842,7 @@
             "name" : "dosisInMg",
             "source" : [{
               "context" : "wert",
-              "condition" : "value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(mg|MG) *$')"
+              "condition" : "value.matches('^ *([0-9]+([.,][0-9]{1,2})?|0[.,][0-9]{3}) *(mg|MG) *$')"
             }],
             "target" : [{
               "context" : "dosierung",
@@ -894,7 +894,7 @@
             "name" : "dosisInG",
             "source" : [{
               "context" : "wert",
-              "condition" : "value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(g|G) *$')"
+              "condition" : "value.matches('^ *([0-9]+([.,][0-9]{1,2})?|0[.,][0-9]{3}) *(g|G) *$')"
             }],
             "target" : [{
               "context" : "dosierung",
@@ -946,7 +946,7 @@
             "name" : "dosisInMikrogramm",
             "source" : [{
               "context" : "wert",
-              "condition" : "value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(µg|ug|mcg) *$')"
+              "condition" : "value.matches('^ *([0-9]+([.,][0-9]{1,2})?|0[.,][0-9]{3}) *(µg|ug|mcg) *$')"
             }],
             "target" : [{
               "context" : "dosierung",
@@ -1001,7 +1001,7 @@
             "context" : "angabe",
             "element" : "answer",
             "variable" : "wert",
-            "condition" : "value.matches('^ *[0-9]+[.,][0-9]{3}([.,][0-9]+)? *[^0-9 ].*$')",
+            "condition" : "value.matches('^ *([1-9][0-9]*|0[0-9]+)[.,][0-9]{3}([.,][0-9]+)? *[^0-9 ].*$')",
             "logMessage" : "'Dosis oder Infusionsmenge (5202, 5203): Zahl mit Punkt oder Komma vor genau drei Ziffern ist mehrdeutig (Tausendertrennung oder Dezimalstelle), die Angabe steht nur als Text in der Dosierung'"
           }],
           "documentation" : "Eine Zahl mit Punkt oder Komma vor genau drei Ziffern ist mehrdeutig: „1.000 ml“ kann einen Liter oder einen Milliliter meinen.\r\nDas Modul rät nicht. Die Angabe gilt als nicht lesbar und bekommt eine eigene Meldung."
@@ -1012,7 +1012,7 @@
             "context" : "angabe",
             "element" : "answer",
             "variable" : "wert",
-            "condition" : "value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(ml|mL|ML|mg|MG|g|G|µg|ug|mcg) *$').not() and value.matches('^ *[0-9]+[.,][0-9]{3}([.,][0-9]+)? *[^0-9 ].*$').not()",
+            "condition" : "value.matches('^ *([0-9]+([.,][0-9]{1,2})?|0[.,][0-9]{3}) *(ml|mL|ML|mg|MG|g|G|µg|ug|mcg) *$').not() and value.matches('^ *([1-9][0-9]*|0[0-9]+)[.,][0-9]{3}([.,][0-9]+)? *[^0-9 ].*$').not()",
             "logMessage" : "'Dosis oder Infusionsmenge (5202, 5203): nicht als Zahl mit Einheit lesbar, die Angabe steht nur als Text in der Dosierung'"
           }]
         }]
@@ -1030,7 +1030,7 @@
         "name" : "dosisUnbekannt",
         "source" : [{
           "context" : "eintrag",
-          "condition" : "item.where((linkId = 'MedikamentengabeDosis') or (linkId = 'InfusionsgabeMenge')).answer.where(value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(ml|mL|ML|mg|MG|g|G|µg|ug|mcg) *$')).empty()"
+          "condition" : "item.where((linkId = 'MedikamentengabeDosis') or (linkId = 'InfusionsgabeMenge')).answer.where(value.matches('^ *([0-9]+([.,][0-9]{1,2})?|0[.,][0-9]{3}) *(ml|mL|ML|mg|MG|g|G|µg|ug|mcg) *$')).empty()"
         }],
         "target" : [{
           "context" : "dosierung",

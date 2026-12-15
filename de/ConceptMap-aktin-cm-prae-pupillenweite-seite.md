@@ -1,6 +1,6 @@
-# ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT - AKTIN Notfalldokumentation v2.0.0
+# ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC - AKTIN Notfalldokumentation v2.0.0
 
-## ConceptMap: ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT 
+## ConceptMap: ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC 
 
 
 
@@ -13,10 +13,10 @@
   "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite",
   "version" : "2.0.0",
   "name" : "AKTIN_CM_prae_pupillenweite_seite",
-  "title" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT",
+  "title" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-14",
+  "date" : "2026-12-15",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -48,7 +48,7 @@
       "display" : "keine",
       "target" : [{
         "equivalence" : "unmatched",
-        "comment" : "Kein passender Code im Zielsystem gefunden. Der Quellcode bleibt als zusätzliches Coding erhalten."
+        "comment" : "Die Bedeutung von „keine“ als Pupillenweite ist ungeklärt. Kein Ziel. Die Transformation meldet den Wert."
       }]
     },
     {
@@ -73,19 +73,9 @@
       "code" : "03",
       "display" : "weit",
       "target" : [{
-        "code" : "37125009",
-        "display" : "Dilated pupil",
+        "code" : "188557000",
+        "display" : "Large pupil",
         "equivalence" : "equivalent"
-      }]
-    },
-    {
-      "code" : "04",
-      "display" : "entrundet",
-      "target" : [{
-        "code" : "271732006",
-        "display" : "Pupil irregular",
-        "equivalence" : "relatedto",
-        "comment" : "Die Entrundung ist keine Weite. Der Zielcode ist im Value Set aktin-vs-pupillenweite nicht enthalten."
       }]
     }]
   },
@@ -108,6 +98,20 @@
         "code" : "unknown",
         "display" : "Unknown",
         "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts",
+    "target" : "http://loinc.org",
+    "element" : [{
+      "code" : "04",
+      "display" : "entrundet",
+      "target" : [{
+        "code" : "LA19583-6",
+        "display" : "Irregular",
+        "equivalence" : "equivalent",
+        "comment" : "Die Entrundung ist keine Weite. Die Transformation legt dafür eine Observation zur Pupillenform an (aktin-pr-prae-pupillenform), mit dem LOINC-Antwortcode der MII."
       }]
     }]
   }]

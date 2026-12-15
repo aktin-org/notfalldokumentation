@@ -4843,32 +4843,6 @@
     },
     {
       "extension" : [{
-        "url" : "http://hl7.org/fhir/StructureDefinition/minValue",
-        "valueInteger" : 3
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/maxValue",
-        "valueInteger" : 15
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
-        "valueBoolean" : false
-      }],
-      "linkId" : "GCSWert2",
-      "definition" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.GCSWert2",
-      "code" : [{
-        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-feldnamen",
-        "code" : "GCSWert2",
-        "display" : "GCS-Summe"
-      }],
-      "text" : "GCS-Summe",
-      "type" : "integer",
-      "required" : false,
-      "repeats" : false,
-      "readOnly" : false
-    },
-    {
-      "extension" : [{
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false
       }],

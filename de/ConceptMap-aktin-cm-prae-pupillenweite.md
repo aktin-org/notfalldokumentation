@@ -16,7 +16,7 @@
   "title" : "ConceptMap Präklinik: Pupillenweite ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-14",
+  "date" : "2026-12-15",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -67,8 +67,8 @@
       "code" : "03",
       "display" : "beidseits weit",
       "target" : [{
-        "code" : "37125009",
-        "display" : "Dilated pupil",
+        "code" : "188557000",
+        "display" : "Large pupil",
         "equivalence" : "wider",
         "comment" : "Die Angabe „beidseits“ geht in zwei Observations auf, je Auge eine."
       }]
@@ -77,8 +77,10 @@
       "code" : "04",
       "display" : "Anisokorie",
       "target" : [{
-        "equivalence" : "unmatched",
-        "comment" : "Die Angabe lässt sich nicht je Auge mit einem Wert ausdrücken. Kein Ziel, Entscheidung offen."
+        "code" : "13045009",
+        "display" : "Anisocoria",
+        "equivalence" : "equivalent",
+        "comment" : "Kein Wert der Pupillenweite. Die Transformation legt dafür eine Observation zur Pupillensymmetrie für beide Augen an (aktin-pr-prae-pupillensymmetrie)."
       }]
     },
     {
@@ -86,7 +88,7 @@
       "display" : "entrundet",
       "target" : [{
         "equivalence" : "unmatched",
-        "comment" : "Die Angabe nennt keine Seite. Kein Ziel, Entscheidung offen."
+        "comment" : "Die Angabe nennt keine Seite, die Pupillenform wird je Auge geführt. Kein Ziel. Die Transformation meldet den Wert."
       }]
     },
     {
@@ -94,7 +96,7 @@
       "display" : "Sonstige",
       "target" : [{
         "equivalence" : "unmatched",
-        "comment" : "Kein Ziel, Entscheidung offen."
+        "comment" : "Kein Ziel. Die Transformation meldet den Wert."
       }]
     }]
   },

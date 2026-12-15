@@ -26,7 +26,7 @@
 <span style="color: navy">// </span><span style="color: green">Abschlussbefund: Gruppe 5206, Zeitpunkt 5222</span>
 <span style="color: navy">// </span><span style="color: green">Felder je Gruppe            Herzfrequenz 5080 | 5212, Atemfrequenz 5081 | 5213, Sauerstoffsättigung 5082 | 5214,</span>
 <span style="color: navy">// </span><span style="color: green">Körpertemperatur 5088 (nur Erstbefund), Blutdruck 5078 und 5111 | 5210 und 5234,</span>
-<span style="color: navy">// </span><span style="color: green">GCS 5076 | 5208, Schmerz 5084 | 5215</span>
+<span style="color: navy">// </span><span style="color: green">GCS 5076 | 5208 mit den Komponenten 5096 bis 5101 (nur Erstbefund), Schmerz 5084 | 5215</span>
 <span style="color: navy">// </span><span style="color: green">Observation.code            Konstanten des Profils (LOINC, SNOMED CT)</span>
 <span style="color: navy">// </span><span style="color: green">Observation.category        zuerst die Kategorie des Profils, danach erstbefund oder abschlussbefund je nach Gruppe</span>
 <span style="color: navy">// </span><span style="color: green">Observation.value[x]        Quantity der Antwort. GCS und Schmerz kommen als Zahl und werden zur Quantity.</span>
@@ -70,6 +70,7 @@
       gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>(linkId = 'GlasgowComaScale1') or (linkId = 'GlasgowComaScale2')<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>        feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> bundle.entry<b> as </b><span style="color: maroon">eintrag</span><span style="color: navy">, </span> eintrag.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">obs</span><span style="color: navy">, </span> obs.id = <b>uuid</b><span style="color: navy">(</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">kennung</span><span style="color: navy">, </span> eintrag.fullUrl = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><span style="color: navy">, </span> abschnitt.entry = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">verweis</span><span style="color: navy">, </span> verweis.reference = <b>append</b><span style="color: navy">(</span><span style="color: blue">'urn:uuid:'</span><span style="color: navy">, </span><span style="color: maroon">kennung</span><span style="color: navy">)</span><b> then</b><span style="color: navy"> {
 </span>          antwort<b> then </b>Gcs<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;inhalt&quot;</i><span style="color: navy">;</span>
+          antwort<b> then </b>GcsKomponenten<span style="color: navy">(</span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;komponenten&quot;</i><span style="color: navy">;</span>
           antwort<b> then </b>Kopf<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">gruppe</span><span style="color: navy">, </span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">, </span><span style="color: maroon">patient</span><span style="color: navy">, </span><span style="color: maroon">einsatz</span><span style="color: navy">)</span> <i>&quot;kopf&quot;</i><span style="color: navy">;</span>
         <span style="color: navy">}</span> <i>&quot;observation&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;gcs&quot;</i><span style="color: navy">;</span>
@@ -221,6 +222,37 @@
   antwort.value<span style="color: navy"> : </span>integer<b> as </b><span style="color: maroon">zahl</span><b> where </b><span style="color: navy">(</span>(value.toDecimal() &gt;= 0) and (value.toDecimal() &lt; 99)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">menge</span><span style="color: navy">, </span> menge.value = <span style="color: maroon">zahl</span><span style="color: navy">, </span> menge.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> menge.code = <span style="color: blue">'1'</span><span style="color: navy">, </span> menge.unit = <span style="color: blue">'Punkte'</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
   antwort.value<span style="color: navy"> : </span>integer<b> as </b><span style="color: maroon">zahl</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &lt; 0<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'not-performed'</span> <i>&quot;nichtGemessen&quot;</i><span style="color: navy">;</span>
   antwort.value<span style="color: navy"> : </span>integer<b> as </b><span style="color: maroon">zahl</span><b> where </b><span style="color: navy">(</span>value.toDecimal() &gt;= 99<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> obs.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding<b> as </b><span style="color: maroon">d</span><span style="color: navy">, </span> d.system = <span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span> d.code = <span style="color: blue">'unknown'</span> <i>&quot;nichtBeurteilbar&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Komponenten der GCS. Nur der Erstbefund kennt sie: Augenöffnen (5096), verbale Reaktion (5097) und die Motorik je Extremität (5098 bis 5101).</span>
+<span style="color: navy">// </span><span style="color: green">Die Observation hat eine Komponente für die Motorik. Sie trägt die beste der vier Angaben, wie es die GCS vorsieht</span>
+<span style="color: navy">// </span><span style="color: green">(„Beste motorische Reaktion“, bei Seitendifferenz die bessere Seite). Die Werteliste ist aufsteigend geordnet: 00 keine bis 05 folgt Aufforderung.</span>
+<span style="color: navy">// </span><span style="color: green">Sonderwerte (-1 nicht untersucht, 99 nicht beurteilbar) ergeben eine Komponente mit dataAbsentReason. Bei der Motorik nur, wenn keine reguläre Angabe vorliegt.</span>
+<b>group </b>GcsKomponenten<span style="color: navy">(</span><b>source</b> <span style="color: maroon">gruppe</span>, <b>target</b> <span style="color: maroon">obs</span><span style="color: navy"> : </span>Observation<span style="color: navy">)</span><span style="color: navy"> {
+</span>  gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'GCSAugenOeffnen1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> obs.component<b> as </b><span style="color: maroon">komponente</span><span style="color: navy">, </span> komponente.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'9267-6'</span><b> then</b><span style="color: navy"> {
+</span>      antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code != '-1') and (code != '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> komponente.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">wert</span><span style="color: navy">, </span> wert.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-augen'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+      antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code = '-1') or (code = '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> komponente.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-augen'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;sonderwert&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;augen&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;augenFeld&quot;</i><span style="color: navy">;</span>
+  gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'GCSVerbaleReaktion1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> obs.component<b> as </b><span style="color: maroon">komponente</span><span style="color: navy">, </span> komponente.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'9270-0'</span><b> then</b><span style="color: navy"> {
+</span>      antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code != '-1') and (code != '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> komponente.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">wert</span><span style="color: navy">, </span> wert.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-verbal'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+      antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> where </b><span style="color: navy">(</span>(code = '-1') or (code = '99')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> komponente.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-verbal'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;sonderwert&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;verbal&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;verbalFeld&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Motorik: das erste der vier Felder, das die beste Angabe trägt</span>
+  gruppe.item first<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')) and (answer.value.code = iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '05').exists(), '05', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '04').exists(), '04', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '03').exists(), '03', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '02').exists(), '02', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '01').exists(), '01', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '00').exists(), '00', '-')))))))<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> obs.component<b> as </b><span style="color: maroon">komponente</span><span style="color: navy">, </span> komponente.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'9268-4'</span><b> then</b><span style="color: navy"> {
+</span>      antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><span style="color: navy"><b> -&gt; </b></span> komponente.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">wert</span><span style="color: navy">, </span> wert.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-motorik'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;wert&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;motorik&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;motorikFeld&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Motorik ohne reguläre Angabe: nicht beurteilbar (99) geht vor nicht untersucht (-1)</span>
+  gruppe.item first<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')) and (answer.value.code = iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where((code != '-1') and (code != '99')).exists(), '-', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '99').exists(), '99', '-1')))<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    feld.answer<b> as </b><span style="color: maroon">antwort</span><span style="color: navy"><b> -&gt; </b></span> obs.component<b> as </b><span style="color: maroon">komponente</span><span style="color: navy">, </span> komponente.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">l</span><span style="color: navy">, </span> l.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> l.code = <span style="color: blue">'9268-4'</span><b> then</b><span style="color: navy"> {
+</span>      antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><span style="color: navy"><b> -&gt; </b></span> komponente.dataAbsentReason = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">grund</span><span style="color: navy">, </span> grund.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-motorik'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;sonderwert&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;motorikSonderwert&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;motorikSonderwertFeld&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
 </span><span style="color: navy">// </span><span style="color: green">Schmerz (NRS): -1 nicht gemessen, 99 nicht beurteilbar. Das Profil verlangt beide Codings samt display.</span>
@@ -404,7 +436,7 @@
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-vitalparameter"/>
   <status value="draft"/>
-  <date value="2026-12-15T11:34:30+00:00"/>
+  <date value="2026-12-15T21:48:51+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -451,7 +483,7 @@
   <group>
     <name value="AbschnittVitalparameter"/>
     <typeMode value="none"/>
-    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Observation nach dem Profil aus translationstests/prio1-konstanten-welle1.md&#xD;&#xA;Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.&#xD;&#xA;Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.&#xD;&#xA;Es legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Zeitpunkt 5095&#xD;&#xA;Abschlussbefund: Gruppe 5206, Zeitpunkt 5222&#xD;&#xA;Felder je Gruppe            Herzfrequenz 5080 | 5212, Atemfrequenz 5081 | 5213, Sauerstoffsättigung 5082 | 5214,&#xD;&#xA;Körpertemperatur 5088 (nur Erstbefund), Blutdruck 5078 und 5111 | 5210 und 5234,&#xD;&#xA;GCS 5076 | 5208, Schmerz 5084 | 5215&#xD;&#xA;Observation.code            Konstanten des Profils (LOINC, SNOMED CT)&#xD;&#xA;Observation.category        zuerst die Kategorie des Profils, danach erstbefund oder abschlussbefund je nach Gruppe&#xD;&#xA;Observation.value[x]        Quantity der Antwort. GCS und Schmerz kommen als Zahl und werden zur Quantity.&#xD;&#xA;Observation.dataAbsentReason  Sonderwerte der Felder (-1 nicht gemessen, 99 oder 999 nicht beurteilbar oder nicht messbar,&#xD;&#xA;99.9 bei der Temperatur). Dann entfällt value[x]. Verglichen wird mit &lt; und &gt;=, nicht mit = und !=:&#xD;&#xA;Die R4-Engine wertet 'value != -1' für -1 als wahr, und 'value = -1' für -1.0 als falsch.&#xD;&#xA;Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.&#xD;&#xA;subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat&#xD;&#xA;id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&lt;id&gt;, derselbe Verweis im Abschnitt"/>
+    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Observation nach dem Profil aus translationstests/prio1-konstanten-welle1.md&#xD;&#xA;Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.&#xD;&#xA;Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.&#xD;&#xA;Es legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Zeitpunkt 5095&#xD;&#xA;Abschlussbefund: Gruppe 5206, Zeitpunkt 5222&#xD;&#xA;Felder je Gruppe            Herzfrequenz 5080 | 5212, Atemfrequenz 5081 | 5213, Sauerstoffsättigung 5082 | 5214,&#xD;&#xA;Körpertemperatur 5088 (nur Erstbefund), Blutdruck 5078 und 5111 | 5210 und 5234,&#xD;&#xA;GCS 5076 | 5208 mit den Komponenten 5096 bis 5101 (nur Erstbefund), Schmerz 5084 | 5215&#xD;&#xA;Observation.code            Konstanten des Profils (LOINC, SNOMED CT)&#xD;&#xA;Observation.category        zuerst die Kategorie des Profils, danach erstbefund oder abschlussbefund je nach Gruppe&#xD;&#xA;Observation.value[x]        Quantity der Antwort. GCS und Schmerz kommen als Zahl und werden zur Quantity.&#xD;&#xA;Observation.dataAbsentReason  Sonderwerte der Felder (-1 nicht gemessen, 99 oder 999 nicht beurteilbar oder nicht messbar,&#xD;&#xA;99.9 bei der Temperatur). Dann entfällt value[x]. Verglichen wird mit &lt; und &gt;=, nicht mit = und !=:&#xD;&#xA;Die R4-Engine wertet 'value != -1' für -1 als wahr, und 'value = -1' für -1.0 als falsch.&#xD;&#xA;Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.&#xD;&#xA;subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat&#xD;&#xA;id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&lt;id&gt;, derselbe Verweis im Abschnitt"/>
     <input>
       <name value="qr"/>
       <type value="QuestionnaireResponse"/>
@@ -1076,6 +1108,17 @@
               <dependent>
                 <name value="Gcs"/>
                 <variable value="antwort"/>
+                <variable value="obs"/>
+              </dependent>
+            </rule>
+            <rule>
+              <name value="komponenten"/>
+              <source>
+                <context value="antwort"/>
+              </source>
+              <dependent>
+                <name value="GcsKomponenten"/>
+                <variable value="gruppe"/>
                 <variable value="obs"/>
               </dependent>
             </rule>
@@ -3827,6 +3870,444 @@
           <valueString value="unknown"/>
         </parameter>
       </target>
+    </rule>
+  </group>
+  <group>
+    <name value="GcsKomponenten"/>
+    <typeMode value="none"/>
+    <documentation value="Komponenten der GCS. Nur der Erstbefund kennt sie: Augenöffnen (5096), verbale Reaktion (5097) und die Motorik je Extremität (5098 bis 5101).&#xD;&#xA;Die Observation hat eine Komponente für die Motorik. Sie trägt die beste der vier Angaben, wie es die GCS vorsieht&#xD;&#xA;(„Beste motorische Reaktion“, bei Seitendifferenz die bessere Seite). Die Werteliste ist aufsteigend geordnet: 00 keine bis 05 folgt Aufforderung.&#xD;&#xA;Sonderwerte (-1 nicht untersucht, 99 nicht beurteilbar) ergeben eine Komponente mit dataAbsentReason. Bei der Motorik nur, wenn keine reguläre Angabe vorliegt."/>
+    <input>
+      <name value="gruppe"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="obs"/>
+      <type value="Observation"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="augenFeld"/>
+      <source>
+        <context value="gruppe"/>
+        <element value="item"/>
+        <variable value="feld"/>
+        <condition value="linkId = 'GCSAugenOeffnen1'"/>
+      </source>
+      <rule>
+        <name value="augen"/>
+        <source>
+          <context value="feld"/>
+          <element value="answer"/>
+          <variable value="antwort"/>
+        </source>
+        <target>
+          <context value="obs"/>
+          <contextType value="variable"/>
+          <element value="component"/>
+          <variable value="komponente"/>
+        </target>
+        <target>
+          <context value="komponente"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <variable value="code"/>
+        </target>
+        <target>
+          <context value="code"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <variable value="l"/>
+        </target>
+        <target>
+          <context value="l"/>
+          <contextType value="variable"/>
+          <element value="system"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="http://loinc.org"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="l"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="9267-6"/>
+          </parameter>
+        </target>
+        <rule>
+          <name value="wert"/>
+          <source>
+            <context value="antwort"/>
+            <type value="Coding"/>
+            <element value="value"/>
+            <variable value="wertcode"/>
+            <condition value="(code != '-1') and (code != '99')"/>
+          </source>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="value"/>
+            <variable value="wert"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="wert"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <transform value="translate"/>
+            <parameter>
+              <valueId value="wertcode"/>
+            </parameter>
+            <parameter>
+              <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-augen"/>
+            </parameter>
+            <parameter>
+              <valueString value="Coding"/>
+            </parameter>
+          </target>
+        </rule>
+        <rule>
+          <name value="sonderwert"/>
+          <source>
+            <context value="antwort"/>
+            <type value="Coding"/>
+            <element value="value"/>
+            <variable value="wertcode"/>
+            <condition value="(code = '-1') or (code = '99')"/>
+          </source>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="dataAbsentReason"/>
+            <variable value="grund"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="grund"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <transform value="translate"/>
+            <parameter>
+              <valueId value="wertcode"/>
+            </parameter>
+            <parameter>
+              <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-augen"/>
+            </parameter>
+            <parameter>
+              <valueString value="Coding"/>
+            </parameter>
+          </target>
+        </rule>
+      </rule>
+    </rule>
+    <rule>
+      <name value="verbalFeld"/>
+      <source>
+        <context value="gruppe"/>
+        <element value="item"/>
+        <variable value="feld"/>
+        <condition value="linkId = 'GCSVerbaleReaktion1'"/>
+      </source>
+      <rule>
+        <name value="verbal"/>
+        <source>
+          <context value="feld"/>
+          <element value="answer"/>
+          <variable value="antwort"/>
+        </source>
+        <target>
+          <context value="obs"/>
+          <contextType value="variable"/>
+          <element value="component"/>
+          <variable value="komponente"/>
+        </target>
+        <target>
+          <context value="komponente"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <variable value="code"/>
+        </target>
+        <target>
+          <context value="code"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <variable value="l"/>
+        </target>
+        <target>
+          <context value="l"/>
+          <contextType value="variable"/>
+          <element value="system"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="http://loinc.org"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="l"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="9270-0"/>
+          </parameter>
+        </target>
+        <rule>
+          <name value="wert"/>
+          <source>
+            <context value="antwort"/>
+            <type value="Coding"/>
+            <element value="value"/>
+            <variable value="wertcode"/>
+            <condition value="(code != '-1') and (code != '99')"/>
+          </source>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="value"/>
+            <variable value="wert"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="wert"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <transform value="translate"/>
+            <parameter>
+              <valueId value="wertcode"/>
+            </parameter>
+            <parameter>
+              <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-verbal"/>
+            </parameter>
+            <parameter>
+              <valueString value="Coding"/>
+            </parameter>
+          </target>
+        </rule>
+        <rule>
+          <name value="sonderwert"/>
+          <source>
+            <context value="antwort"/>
+            <type value="Coding"/>
+            <element value="value"/>
+            <variable value="wertcode"/>
+            <condition value="(code = '-1') or (code = '99')"/>
+          </source>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="dataAbsentReason"/>
+            <variable value="grund"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="grund"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <transform value="translate"/>
+            <parameter>
+              <valueId value="wertcode"/>
+            </parameter>
+            <parameter>
+              <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-verbal"/>
+            </parameter>
+            <parameter>
+              <valueString value="Coding"/>
+            </parameter>
+          </target>
+        </rule>
+      </rule>
+    </rule>
+    <rule>
+      <name value="motorikFeld"/>
+      <source>
+        <context value="gruppe"/>
+        <element value="item"/>
+        <listMode value="first"/>
+        <variable value="feld"/>
+        <condition value="((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')) and (answer.value.code = iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '05').exists(), '05', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '04').exists(), '04', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '03').exists(), '03', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '02').exists(), '02', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '01').exists(), '01', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '00').exists(), '00', '-')))))))"/>
+      </source>
+      <rule>
+        <name value="motorik"/>
+        <source>
+          <context value="feld"/>
+          <element value="answer"/>
+          <variable value="antwort"/>
+        </source>
+        <target>
+          <context value="obs"/>
+          <contextType value="variable"/>
+          <element value="component"/>
+          <variable value="komponente"/>
+        </target>
+        <target>
+          <context value="komponente"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <variable value="code"/>
+        </target>
+        <target>
+          <context value="code"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <variable value="l"/>
+        </target>
+        <target>
+          <context value="l"/>
+          <contextType value="variable"/>
+          <element value="system"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="http://loinc.org"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="l"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="9268-4"/>
+          </parameter>
+        </target>
+        <rule>
+          <name value="wert"/>
+          <source>
+            <context value="antwort"/>
+            <type value="Coding"/>
+            <element value="value"/>
+            <variable value="wertcode"/>
+          </source>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="value"/>
+            <variable value="wert"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="wert"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <transform value="translate"/>
+            <parameter>
+              <valueId value="wertcode"/>
+            </parameter>
+            <parameter>
+              <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-motorik"/>
+            </parameter>
+            <parameter>
+              <valueString value="Coding"/>
+            </parameter>
+          </target>
+        </rule>
+      </rule>
+      <documentation value="Motorik: das erste der vier Felder, das die beste Angabe trägt"/>
+    </rule>
+    <rule>
+      <name value="motorikSonderwertFeld"/>
+      <source>
+        <context value="gruppe"/>
+        <element value="item"/>
+        <listMode value="first"/>
+        <variable value="feld"/>
+        <condition value="((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')) and (answer.value.code = iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where((code != '-1') and (code != '99')).exists(), '-', iif(%gruppe.item.where((linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.value.where(code = '99').exists(), '99', '-1')))"/>
+      </source>
+      <rule>
+        <name value="motorikSonderwert"/>
+        <source>
+          <context value="feld"/>
+          <element value="answer"/>
+          <variable value="antwort"/>
+        </source>
+        <target>
+          <context value="obs"/>
+          <contextType value="variable"/>
+          <element value="component"/>
+          <variable value="komponente"/>
+        </target>
+        <target>
+          <context value="komponente"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <variable value="code"/>
+        </target>
+        <target>
+          <context value="code"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <variable value="l"/>
+        </target>
+        <target>
+          <context value="l"/>
+          <contextType value="variable"/>
+          <element value="system"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="http://loinc.org"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="l"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="9268-4"/>
+          </parameter>
+        </target>
+        <rule>
+          <name value="sonderwert"/>
+          <source>
+            <context value="antwort"/>
+            <type value="Coding"/>
+            <element value="value"/>
+            <variable value="wertcode"/>
+          </source>
+          <target>
+            <context value="komponente"/>
+            <contextType value="variable"/>
+            <element value="dataAbsentReason"/>
+            <variable value="grund"/>
+            <transform value="create"/>
+            <parameter>
+              <valueString value="CodeableConcept"/>
+            </parameter>
+          </target>
+          <target>
+            <context value="grund"/>
+            <contextType value="variable"/>
+            <element value="coding"/>
+            <transform value="translate"/>
+            <parameter>
+              <valueId value="wertcode"/>
+            </parameter>
+            <parameter>
+              <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-motorik"/>
+            </parameter>
+            <parameter>
+              <valueString value="Coding"/>
+            </parameter>
+          </target>
+        </rule>
+      </rule>
+      <documentation value="Motorik ohne reguläre Angabe: nicht beurteilbar (99) geht vor nicht untersucht (-1)"/>
     </rule>
   </group>
   <group>

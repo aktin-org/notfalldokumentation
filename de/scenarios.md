@@ -1978,7 +1978,7 @@ Konzeptliste
 | :--- | :--- | :--- | :--- |
 | nicht ausgefüllt | UNK | Unbekannt | Null Flavor |
 | weit | D | weit | divi-codesystem-49 |
-| 37125009 | Dilated pupil (finding) | SNOMED Clinical Terms | |
+| 188557000 | Large pupil (finding) | SNOMED Clinical Terms | |
 | mittel | M | mittel | divi-codesystem-49 |
 | 420335002 | Medium size pupil (finding) | SNOMED Clinical Terms | |
 | eng | C | eng | divi-codesystem-49 |
@@ -2015,7 +2015,7 @@ Konzeptliste
 | :--- | :--- | :--- | :--- |
 | nicht ausgefüllt | UNK | Unbekannt | Null Flavor |
 | weit | D | weit | divi-codesystem-49 |
-| 37125009 | Dilated pupil (finding) | SNOMED Clinical Terms | |
+| 188557000 | Large pupil (finding) | SNOMED Clinical Terms | |
 | mittel | M | mittel | divi-codesystem-49 |
 | 420335002 | Medium size pupil (finding) | SNOMED Clinical Terms | |
 | eng | C | eng | divi-codesystem-49 |
@@ -2061,11 +2061,11 @@ Konzeptliste
 | :--- | :--- | :--- | :--- |
 | nicht ausgefüllt | UNK | Unbekannt | Null Flavor |
 | prompt | B | prompt | divi-codesystem-50 |
-| 301949001 | Brisk pupil near reaction (finding) | SNOMED Clinical Terms | |
+| LA25441-9 | Reactive to light | LOINC | |
 | träge | D | träge | divi-codesystem-50 |
-| 301948009 | Delayed pupil near reaction (finding) | SNOMED Clinical Terms | |
+| LA24899-9 | Sluggishly reactive to light | LOINC | |
 | keine | A | keine | divi-codesystem-50 |
-| 13353005 | Absent pupil reaction (finding) | SNOMED Clinical Terms | |
+| LA25442-7 | Not reactive to light | LOINC | |
 
 
 * 
@@ -2098,11 +2098,11 @@ Konzeptliste
 | :--- | :--- | :--- | :--- |
 | nicht ausgefüllt | UNK | Unbekannt | Null Flavor |
 | prompt | B | prompt | divi-codesystem-50 |
-| 301949001 | Brisk pupil near reaction (finding) | SNOMED Clinical Terms | |
+| LA25441-9 | Reactive to light | LOINC | |
 | träge | D | träge | divi-codesystem-50 |
-| 301948009 | Delayed pupil near reaction (finding) | SNOMED Clinical Terms | |
+| LA24899-9 | Sluggishly reactive to light | LOINC | |
 | keine | A | keine | divi-codesystem-50 |
-| 13353005 | Absent pupil reaction (finding) | SNOMED Clinical Terms | |
+| LA25442-7 | Not reactive to light | LOINC | |
 
 
 
@@ -3656,12 +3656,12 @@ Das ART-DECOR-Szenario **DIVI-Notfalleinsatzprotokoll und MIND** (2.16.840.1.113
 
 ##### Erfassung Notfalleinsatzprotokoll
 
-Die Transaktion **Erfassung Notfalleinsatzprotokoll** (2.16.840.1.113883.2.6.60.9.4.13) beschreibt die Erfassung aller 262 Datenelemente im Primärsystem des Einsatzteams. Sie ist die Grundlage für das Notfalleinsatzprotokoll und für die Übergabe an die weiterbehandelnde Einrichtung.
+Die Transaktion **Erfassung Notfalleinsatzprotokoll** (2.16.840.1.113883.2.6.60.9.4.13) beschreibt die Erfassung von 261 der 262 Datenelemente im Primärsystem des Einsatzteams. Nicht enthalten ist das Feld „GCS-Summe“ (5224), das den Wert des Feldes „GCS“ (5208) doppelt führt und im ART-DECOR-Datensatz als abgekündigt gekennzeichnet ist, siehe [Korrektur der Modellierung](prehospital.md#korrektur). Sie ist die Grundlage für das Notfalleinsatzprotokoll und für die Übergabe an die weiterbehandelnde Einrichtung.
 
 * Akteure: Notärztin oder Notarzt, Rettungsfachpersonal
 * Kardinalitäten: Pflichtfelder laut Spezifikation haben die Mindestkardinalität 1, Mehrfachfelder die Höchstkardinalität *. Daraus ergeben sich 77 erforderliche und 185 optionale Elemente, 51 Elemente sind wiederholbar. Zwölf Mehrfachfelder der Spezifikation stehen in den drei wiederholbaren Untergruppen und kommen dort je Gruppe höchstens einmal vor.
 * Bedingte Pflichtfelder: Bei 28 Elementen hängt die Pflicht laut Spezifikation von anderen Angaben ab, zum Beispiel vom Protokolltyp oder von der Einsatzart. Diese Elemente sind in der Transaktion optional, die Bedingung steht im Kommentar des Elements.
-* Klinisch relevante Elemente: 201 der 262 Elemente sind in der Lesesicht als „klinisch“ markiert und tragen eine Priorität von 1 bis 5. Sie enthalten Angaben, die für die weitere Behandlung relevant sind, zum Beispiel Befunde, Diagnosen, Maßnahmen und Medikation. Diese Elemente werden schrittweise aus der QuestionnaireResponse in FHIR-Ressourcen der AKTIN Akte „Notfalldokumentation“ überführt. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs. In ART-DECOR führen die markierten Elemente die Eigenschaft `clinical` mit der Priorität als Wert, zum Beispiel `priority-1`. Kriterien, Zielressourcen und Planung stehen auf der Seite [Präklinische Notfalldokumentation](prehospital.md).
+* Klinisch relevante Elemente: 200 der 261 Elemente sind in der Lesesicht als „klinisch“ markiert und tragen eine Priorität von 1 bis 5. Sie enthalten Angaben, die für die weitere Behandlung relevant sind, zum Beispiel Befunde, Diagnosen, Maßnahmen und Medikation. Diese Elemente werden schrittweise aus der QuestionnaireResponse in FHIR-Ressourcen der AKTIN Akte „Notfalldokumentation“ überführt. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs. In ART-DECOR führen die markierten Elemente die Eigenschaft `clinical` mit der Priorität als Wert, zum Beispiel `priority-1`. Kriterien, Zielressourcen und Planung stehen auf der Seite [Präklinische Notfalldokumentation](prehospital.md).
 * Logisches Modell: [Erfassung Notfalleinsatzprotokoll 7.1](StructureDefinition-aktin-lm-erfassung-notfalleinsatzprotokoll.md)
 * Darstellung in FHIR: Questionnaire [Erfassung Notfalleinsatzprotokoll](Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.md), abgeleitet aus dieser Transaktion
 
@@ -3674,9 +3674,9 @@ Erfassung Notfalleinsatzprotokoll
 | Akteure | Notarzt/Notärztin (stationär), Rettungsfachpersonal (stationär) | | |
 | Quelle | ART-DECOR-Projekt „DIVI-Notfalleinsatzprotokoll und MIND“ (notap-), Datensatz „DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1“ (2.16.840.1.113883.2.6.60.9.1.3), 2026 / Version 7.1.2 | | |
 
-Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das Einsatzteam. Pflichtfelder laut Spezifikation haben die Mindestkardinalität 1, Mehrfachfelder die Höchstkardinalität *.
+Erfassung von 261 der 262 Datenelemente des Gesamtdatensatzes durch das Einsatzteam. Pflichtfelder laut Spezifikation haben die Mindestkardinalität 1, Mehrfachfelder die Höchstkardinalität *.
 
-Informative Lesesicht, erzeugt aus dem ART-DECOR-Projekt. Maßgeblich ist die Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Kardinalität und Konformanz gelten für diese Transaktion. 201 der 262 Elemente sind als klinisch markiert: Sie sind für die weitere Behandlung relevant und Kandidaten für die Extraktion in FHIR-Ressourcen der AKTIN Akte „Notfalldokumentation“. Die Priorität 1 bis 5 gibt die Reihenfolge der Umsetzung an.
+Informative Lesesicht, erzeugt aus dem ART-DECOR-Projekt. Maßgeblich ist die Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026. Kardinalität und Konformanz gelten für diese Transaktion. 200 der 261 Elemente sind als klinisch markiert: Sie sind für die weitere Behandlung relevant und Kandidaten für die Extraktion in FHIR-Ressourcen der AKTIN Akte „Notfalldokumentation“. Die Priorität 1 bis 5 gibt die Reihenfolge der Umsetzung an.
 
 Datenelemente
 
@@ -15294,48 +15294,6 @@ Terminologie-Assoziationen
 
 * 
 
-GCS-Summe
-0..1 Roptionaleinmalklinisch · Priorität 1Zähler5224
-
-Zahl
-
-Abschließende Werte: GCS-Summe
-
-Kommentar
-
-Für MIND-Datensatz: Feld nicht übermitteln. Abweichungen führen zu Abweisung von Datenlieferungen.
-
-Datentyp:
-Zähler
-
-Eigenschaften:
-
-| | |
-| :--- | :--- |
-| 3 | 15 |
-
-Angaben der Spezifikation
-
-| | |
-| :--- | :--- |
-| Feldname | GCSWert2 |
-| Zugehörigkeit DIVI-MIND | D |
-| DIVI-Kapitel | Uebergabe |
-| Einfach- oder Mehrfachfeld | E |
-| Pflichtfeld laut Spezifikation | Nein |
-
-Quelle:
-Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Release 2 vom 21.09.2026, Kapitel 5
-
-Terminologie-Assoziationen
-
-| | | |
-| :--- | :--- | :--- |
-| GCSWert2 | GCS-Summe | [Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1](CodeSystem-aktin-cs-feldnamen.md) |
-
-
-* 
-
 Sonstige neurologische Auffälligkeiten
 0..1 Roptionaleinmalklinisch · Priorität 4Zeichenkette5225
 
@@ -18053,7 +18011,7 @@ Terminologie-Assoziationen
 
 
 ART-DECOR-Projekt „DIVI-Notfalleinsatzprotokoll und MIND“ (notap-), Datensatz „DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1“ (2.16.840.1.113883.2.6.60.9.1.3), 2026 / Version 7.1.2
-18 Gruppen, 3 Untergruppen, 262 Elemente. Erzeugt 2026-12-10.
+18 Gruppen, 3 Untergruppen, 261 Elemente. Erzeugt 2026-12-10.
 
 ##### MIND-Export
 

@@ -51,8 +51,8 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"13.384"}
-    h3,h4,h5,h6{--heading-prefix:"13.384"}</style>
+    <style type="text/css">h2{--heading-prefix:"13.386"}
+    h3,h4,h5,h6{--heading-prefix:"13.386"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -461,6 +461,7 @@
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Strukturdaten').item.where(linkId = 'EinsatzNr').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Einsatznummer (5007) fehlt: Einsatz und Notfallepisode haben keine Kennung'<span style="color: navy">)</span> <i>&quot;einsatznummerFehlt&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Strukturdaten').item.where(linkId = 'ProjektID').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor'<span style="color: navy">)</span> <i>&quot;projektIdFehlt&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Patientendaten').item.where(linkId = 'Geschlecht').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Geschlecht (5054) fehlt: Patient.gender bleibt leer'<span style="color: navy">)</span> <i>&quot;geschlechtFehlt&quot;</i><span style="color: navy">;</span>
+  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'ErsteMesswerteUndBefunde').item.where((linkId = 'GCSAugenOeffnen1') or (linkId = 'GCSVerbaleReaktion1') or (linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'GlasgowComaScale1').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'GCS (5076) fehlt, Komponenten der GCS (5096 bis 5101) sind angegeben: Ohne die Summe entsteht keine Observation, die Komponenten werden nicht übernommen'<span style="color: navy">)</span> <i>&quot;gcsOhneSumme&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'ErsteMesswerteUndBefunde').exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Zeitpunkt Erstbefund (5095) fehlt: Die Befunde des Erstbefunds tragen den Zeitpunkt der Dokumentation'<span style="color: navy">)</span> <i>&quot;zeitpunktErstbefundFehlt&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'AbschlussBefundeBT').exists() and item.where(linkId = 'AbschlussBefundeBT').item.where(linkId = 'ZeitWerte2').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Zeitpunkt Abschlussbefund (5222) fehlt: Die Befunde des Abschlussbefunds tragen den Zeitpunkt der Dokumentation'<span style="color: navy">)</span> <i>&quot;zeitpunktAbschlussbefundFehlt&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
@@ -499,7 +500,7 @@
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-15 11:34:00 +0000">
+  <span title="2026-12-15 21:48:00 +0000">
     2026-12-15
   </span>
 

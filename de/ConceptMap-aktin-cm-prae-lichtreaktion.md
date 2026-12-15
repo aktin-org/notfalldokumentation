@@ -1,6 +1,6 @@
-# ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT - AKTIN Notfalldokumentation v2.0.0
+# ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach LOINC - AKTIN Notfalldokumentation v2.0.0
 
-## ConceptMap: ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT 
+## ConceptMap: ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach LOINC 
 
 
 
@@ -13,10 +13,10 @@
   "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion",
   "version" : "2.0.0",
   "name" : "AKTIN_CM_prae_lichtreaktion",
-  "title" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT",
+  "title" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach LOINC",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-14",
+  "date" : "2026-12-15",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -42,14 +42,14 @@
   "sourceUri" : "http://aktin.org/fhir/ValueSet/aktin-vs-lichtreaktion",
   "group" : [{
     "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion",
-    "target" : "http://snomed.info/sct",
+    "target" : "http://loinc.org",
     "element" : [{
       "code" : "00",
       "display" : "beidseits prompt",
       "target" : [{
-        "code" : "301949001",
-        "display" : "Brisk pupil near reaction",
-        "equivalence" : "inexact",
+        "code" : "LA25441-9",
+        "display" : "Reactive to light",
+        "equivalence" : "wider",
         "comment" : "Die Angabe „beidseits“ geht in zwei Observations auf, je Auge eine. Ziel wie in aktin-cm-prae-lichtreaktion-seite."
       }]
     },
@@ -57,9 +57,9 @@
       "code" : "01",
       "display" : "beidseits träge",
       "target" : [{
-        "code" : "301948009",
-        "display" : "Delayed pupil near reaction",
-        "equivalence" : "inexact",
+        "code" : "LA24899-9",
+        "display" : "Sluggishly reactive to light",
+        "equivalence" : "wider",
         "comment" : "Die Angabe „beidseits“ geht in zwei Observations auf, je Auge eine. Ziel wie in aktin-cm-prae-lichtreaktion-seite."
       }]
     },
@@ -67,8 +67,8 @@
       "code" : "02",
       "display" : "beidseits keine",
       "target" : [{
-        "code" : "13353005",
-        "display" : "Absent pupil reaction",
+        "code" : "LA25442-7",
+        "display" : "Not reactive to light",
         "equivalence" : "wider",
         "comment" : "Die Angabe „beidseits“ geht in zwei Observations auf, je Auge eine."
       }]
@@ -78,7 +78,7 @@
       "display" : "Seitendifferenz",
       "target" : [{
         "equivalence" : "unmatched",
-        "comment" : "Die Angabe lässt sich nicht je Auge mit einem Wert ausdrücken. Kein Ziel, Entscheidung offen."
+        "comment" : "Die Angabe lässt sich nicht je Auge mit einem Wert ausdrücken, und die MII führt dafür kein Profil. Kein Ziel. Die Transformation meldet den Wert."
       }]
     },
     {
@@ -86,7 +86,7 @@
       "display" : "Sonstige",
       "target" : [{
         "equivalence" : "unmatched",
-        "comment" : "Kein Ziel, Entscheidung offen."
+        "comment" : "Kein Ziel. Die Transformation meldet den Wert."
       }]
     }]
   },

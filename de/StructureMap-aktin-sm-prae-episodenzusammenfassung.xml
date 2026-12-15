@@ -178,6 +178,7 @@
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Strukturdaten').item.where(linkId = 'EinsatzNr').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Einsatznummer (5007) fehlt: Einsatz und Notfallepisode haben keine Kennung'<span style="color: navy">)</span> <i>&quot;einsatznummerFehlt&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Strukturdaten').item.where(linkId = 'ProjektID').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor'<span style="color: navy">)</span> <i>&quot;projektIdFehlt&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Patientendaten').item.where(linkId = 'Geschlecht').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Geschlecht (5054) fehlt: Patient.gender bleibt leer'<span style="color: navy">)</span> <i>&quot;geschlechtFehlt&quot;</i><span style="color: navy">;</span>
+  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'ErsteMesswerteUndBefunde').item.where((linkId = 'GCSAugenOeffnen1') or (linkId = 'GCSVerbaleReaktion1') or (linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'GlasgowComaScale1').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'GCS (5076) fehlt, Komponenten der GCS (5096 bis 5101) sind angegeben: Ohne die Summe entsteht keine Observation, die Komponenten werden nicht übernommen'<span style="color: navy">)</span> <i>&quot;gcsOhneSumme&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'ErsteMesswerteUndBefunde').exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Zeitpunkt Erstbefund (5095) fehlt: Die Befunde des Erstbefunds tragen den Zeitpunkt der Dokumentation'<span style="color: navy">)</span> <i>&quot;zeitpunktErstbefundFehlt&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'AbschlussBefundeBT').exists() and item.where(linkId = 'AbschlussBefundeBT').item.where(linkId = 'ZeitWerte2').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Zeitpunkt Abschlussbefund (5222) fehlt: Die Befunde des Abschlussbefunds tragen den Zeitpunkt der Dokumentation'<span style="color: navy">)</span> <i>&quot;zeitpunktAbschlussbefundFehlt&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
@@ -188,7 +189,7 @@
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-episodenzusammenfassung"/>
   <status value="draft"/>
-  <date value="2026-12-15T11:34:30+00:00"/>
+  <date value="2026-12-15T21:48:51+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -1863,6 +1864,14 @@
         <context value="qr"/>
         <condition value="item.where(linkId = 'Patientendaten').item.where(linkId = 'Geschlecht').answer.empty()"/>
         <logMessage value="'Geschlecht (5054) fehlt: Patient.gender bleibt leer'"/>
+      </source>
+    </rule>
+    <rule>
+      <name value="gcsOhneSumme"/>
+      <source>
+        <context value="qr"/>
+        <condition value="item.where(linkId = 'ErsteMesswerteUndBefunde').item.where((linkId = 'GCSAugenOeffnen1') or (linkId = 'GCSVerbaleReaktion1') or (linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'GlasgowComaScale1').answer.empty()"/>
+        <logMessage value="'GCS (5076) fehlt, Komponenten der GCS (5096 bis 5101) sind angegeben: Ohne die Summe entsteht keine Observation, die Komponenten werden nicht übernommen'"/>
       </source>
     </rule>
     <rule>
