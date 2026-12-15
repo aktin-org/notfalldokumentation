@@ -21,7 +21,7 @@ imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"
 //                               Abschlussbefund: Gruppe 5206, Zeitpunkt 5222
 //   Felder je Gruppe            Herzfrequenz 5080 | 5212, Atemfrequenz 5081 | 5213, Sauerstoffsättigung 5082 | 5214,
 //                               Körpertemperatur 5088 (nur Erstbefund), Blutdruck 5078 und 5111 | 5210 und 5234,
-//                               GCS 5076 | 5208, Schmerz 5084 | 5215
+//                               GCS 5076 | 5208 mit den Komponenten 5096 bis 5101 (nur Erstbefund), Schmerz 5084 | 5215
 //   Observation.code            Konstanten des Profils (LOINC, SNOMED CT)
 //   Observation.category        zuerst die Kategorie des Profils, danach erstbefund oder abschlussbefund je nach Gruppe
 //   Observation.value[x]        Quantity der Antwort. GCS und Schmerz kommen als Zahl und werden zur Quantity.
@@ -67,6 +67,7 @@ group AbschnittVitalparameter(source qr : QuestionnaireResponse, target bundle :
       gruppe.item as feld where (linkId = 'GlasgowComaScale1' or linkId = 'GlasgowComaScale2') then {
         feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
           antwort then Gcs(antwort, obs) "inhalt";
+          antwort then GcsKomponenten(gruppe, obs) "komponenten";
           antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
         } "observation";
       } "gcs";
@@ -222,6 +223,37 @@ group Gcs(source antwort, target obs : Observation) {
   antwort.value : integer as zahl where (value.toDecimal() >= 0 and value.toDecimal() < 99) -> obs.value = create('Quantity') as menge, menge.value = zahl, menge.system = 'http://unitsofmeasure.org', menge.code = '1', menge.unit = 'Punkte' "wert";
   antwort.value : integer as zahl where (value.toDecimal() < 0) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
   antwort.value : integer as zahl where (value.toDecimal() >= 99) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtBeurteilbar";
+}
+
+// Komponenten der GCS. Nur der Erstbefund kennt sie: Augenöffnen (5096), verbale Reaktion (5097) und die Motorik je Extremität (5098 bis 5101).
+// Die Observation hat eine Komponente für die Motorik. Sie trägt die beste der vier Angaben, wie es die GCS vorsieht
+// („Beste motorische Reaktion“, bei Seitendifferenz die bessere Seite). Die Werteliste ist aufsteigend geordnet: 00 keine bis 05 folgt Aufforderung.
+// Sonderwerte (-1 nicht untersucht, 99 nicht beurteilbar) ergeben eine Komponente mit dataAbsentReason. Bei der Motorik nur, wenn keine reguläre Angabe vorliegt.
+group GcsKomponenten(source gruppe, target obs : Observation) {
+  gruppe.item as feld where (linkId = 'GCSAugenOeffnen1') then {
+    feld.answer as antwort -> obs.component as komponente, komponente.code as code, code.coding as l, l.system = 'http://loinc.org', l.code = '9267-6' then {
+      antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> komponente.value = create('CodeableConcept') as wert, wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-augen', 'Coding') "wert";
+      antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> komponente.dataAbsentReason = create('CodeableConcept') as grund, grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-augen', 'Coding') "sonderwert";
+    } "augen";
+  } "augenFeld";
+  gruppe.item as feld where (linkId = 'GCSVerbaleReaktion1') then {
+    feld.answer as antwort -> obs.component as komponente, komponente.code as code, code.coding as l, l.system = 'http://loinc.org', l.code = '9270-0' then {
+      antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> komponente.value = create('CodeableConcept') as wert, wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-verbal', 'Coding') "wert";
+      antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> komponente.dataAbsentReason = create('CodeableConcept') as grund, grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-verbal', 'Coding') "sonderwert";
+    } "verbal";
+  } "verbalFeld";
+  // Motorik: das erste der vier Felder, das die beste Angabe trägt
+  gruppe.item first as feld where ((linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1') and answer.value.code = iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '05').exists(), '05', iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '04').exists(), '04', iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '03').exists(), '03', iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '02').exists(), '02', iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '01').exists(), '01', iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '00').exists(), '00', '-'))))))) then {
+    feld.answer as antwort -> obs.component as komponente, komponente.code as code, code.coding as l, l.system = 'http://loinc.org', l.code = '9268-4' then {
+      antwort.value : Coding as wertcode -> komponente.value = create('CodeableConcept') as wert, wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-motorik', 'Coding') "wert";
+    } "motorik";
+  } "motorikFeld";
+  // Motorik ohne reguläre Angabe: nicht beurteilbar (99) geht vor nicht untersucht (-1)
+  gruppe.item first as feld where ((linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1') and answer.value.code = iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code != '-1' and code != '99').exists(), '-', iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '99').exists(), '99', '-1'))) then {
+    feld.answer as antwort -> obs.component as komponente, komponente.code as code, code.coding as l, l.system = 'http://loinc.org', l.code = '9268-4' then {
+      antwort.value : Coding as wertcode -> komponente.dataAbsentReason = create('CodeableConcept') as grund, grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-motorik', 'Coding') "sonderwert";
+    } "motorikSonderwert";
+  } "motorikSonderwertFeld";
 }
 
 // Schmerz (NRS): -1 nicht gemessen, 99 nicht beurteilbar. Das Profil verlangt beide Codings samt display.

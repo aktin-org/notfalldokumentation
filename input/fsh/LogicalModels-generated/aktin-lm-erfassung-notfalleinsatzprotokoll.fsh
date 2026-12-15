@@ -869,10 +869,6 @@ ID: 2.16.840.1.113883.2.6.60.9.2.5222--20260921000000"""
 * AbschlussBefundeBT.NeurologieVerlauf 0..* CodeableConcept "Neurologischer Verlauf (5223)" """Abschließende Werte: Werteliste zum Neurologischen Verlauf
 
 ID: 2.16.840.1.113883.2.6.60.9.2.5223--20260921000000"""
-* AbschlussBefundeBT.GCSWert2 0..1 Count "GCS-Summe (5224)" """Zahl
-Abschließende Werte: GCS-Summe
-
-ID: 2.16.840.1.113883.2.6.60.9.2.5224--20260921000000"""
 * AbschlussBefundeBT.NeurologischeAuffaelligkeitenSonstige2 0..1 string "Sonstige neurologische Auffälligkeiten (5225)" """Text, Zeichenlimit 200
 Abschließende Werte: Text für sonstige neurologische Auffälligkeiten, die im strukturierten Bereich nicht erfasst werden können.
 

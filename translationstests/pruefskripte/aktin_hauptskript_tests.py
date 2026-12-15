@@ -58,12 +58,17 @@ class Runner:
         if os.path.exists(rep):
             for i in json.load(open(rep, encoding="utf-8")).get("issue", []):
                 issues.append(((i.get("details") or {}).get("text") or i.get("code"), i["severity"], i.get("diagnostics", "")))
-        return s["key"], dict(rc=p.returncode, out=out if os.path.exists(out) else None, err=err, issues=issues)
+        # Die Beispiel-QuestionnaireResponse minimal hat Medikationsgaben, aber keine Zeiten 5043/5049: Das Modul meldet das seit I-006 (eigene Meldung je Lauf).
+        basis = [i for i in issues if i[0] == "SCRIPT_LOG" and i[2].startswith(BASIS_HINWEIS)]
+        issues = [i for i in issues if i not in basis]
+        return s["key"], dict(rc=p.returncode, out=out if os.path.exists(out) else None, err=err, issues=issues, basis=basis)
     def run_all(self, specs):
         os.makedirs(f"{self.work}/out", exist_ok=True)
         with concurrent.futures.ThreadPoolExecutor(self.jobs) as ex:
             for k, v in ex.map(self._run, specs): self.res[k] = v
     def __getitem__(self, k): return self.res[k]
+
+BASIS_HINWEIS = "Alarmierung (5043) oder Patientenübergabe (5049) fehlt"
 
 def bundle(r): return json.load(open(r["out"], encoding="utf-8")) if r["out"] else {"entry": []}
 def types(r): return [e["resource"]["resourceType"] for e in bundle(r).get("entry", [])]
@@ -141,7 +146,8 @@ def package_checks(pkg, base, mapsdir=None, cmdir=None):
     walk(q["item"])
     used = set()
     for f in glob.glob(f"{mapsdir}/*.map"):
-        used |= set(re.findall(r"2\.16\.840\.1\.113883\.2\.6\.60\.9\.2\.\d+", open(f, encoding="utf-8").read()))
+        used |= set(re.findall(r"linkId = '([A-Za-z0-9_-]+)'", open(f, encoding="utf-8").read()))
+    check("S0 die Skripte nennen linkIds (Feldnamen); ein leerer Fund hiesse, dass die Suche ins Leere laeuft", len(used) > 0, f"{len(used)} gefunden in {mapsdir}")
     check(f"S0 alle {len(used)} gelesenen linkIds stehen im Questionnaire", used <= set(items), str(sorted(used - set(items))[:3]))
     leaves = [l for l, i in items.items() if not i.get("item")]
     read = [l for l in leaves if l in used]
@@ -308,6 +314,12 @@ def main():
     print(f"BEFUND D-01c GCS (9269-2): {sum(1 for k in abw if k[:2] == GCS)} Observation(s) ohne Komponenten (D-02). Im erwarteten Bundle fehlen im Ergebnis noch {len([k for k in exo if k not in reo])} Observation-Gruppen: "
           + ", ".join(sorted(f"{k[1]}/{'+'.join(k[2])}" for k in exo if k not in reo)))
 
+    # D-01d: Composition (Abschnittstext ausgenommen, IB-10) und Medikationsgabe gegen das erwartete Bundle, Codings als Menge
+    KEEP2 = {"Composition", "MedicationAdministration"}
+    def part2(bd): return {**bd, "entry": [e for e in bd["entry"] if e["resource"]["resourceType"] in KEEP2]}
+    dpart2 = docnorm.diff(part2(ex), part2(bundle(s)), lenient=True)
+    check("D-01d Composition (ohne Abschnittstext) und Medikationsgabe gleich dem erwarteten Bundle (Codings als Menge)", not dpart2, str(dpart2)[:300])
+
     print("\n== Fehlerpfade")
     g = R["V-geschlecht-07"]
     check("D-03 unbekannter Geschlechtscode: exit 1, UNMAPPED, kein Ergebnis", g["rc"] == 1 and errs(g) == ["UNMAPPED"] and g["out"] is None, str(g["issues"])[:150])
@@ -412,8 +424,10 @@ def main():
     check("D-07 ohne authored: Bundle ohne timestamp, Composition ohne date, genau eine Meldung zu authored (information)",
           nur_hinweis(na, "authored fehlt") and "timestamp" not in b and "date" not in b["entry"][0]["resource"], str(na["issues"])[:200])
     nd = R["V-authored-datum"]
-    known("D-08 authored nur als Datum: timestamp wird als ungueltiger instant ausgegeben, keine Meldung",
-          silent(nd) and bundle(nd).get("timestamp") == "2024-01-16", "timestamp 2024-01-16")
+    check("D-08 authored nur als Datum: kein Bundle.timestamp, genau eine Meldung zu authored (information)",
+          nur_hinweis(nd, "authored ohne Uhrzeit") and "timestamp" not in bundle(nd), str(nd["issues"])[:200] + " timestamp=" + str(bundle(nd).get("timestamp")))
+    check("M-07 minimal: Medikationsgaben ohne Alarmierung und Uebergabe: genau eine Meldung zur Einsatzzeit (information), sonst keine",
+          h1["rc"] == 0 and len(h1["basis"]) == 1 and not h1["issues"], str(h1["basis"])[:200] + str(h1["issues"])[:100])
 
     if a.package: package_checks(a.package, base, mapsdir, cms)
     print(f"\nPASS {results['PASS']}, ABW {results['ABW']}, FAIL {results['FAIL']}")

@@ -2,15 +2,15 @@
 Instance: aktin-cm-prae-pupillenweite-seite
 InstanceOf: ConceptMap
 Usage: #definition
-Title: "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT"
+Title: "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC"
 Description: "Ordnet die Codes der Werteliste „Pupillenweite je Seite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review."
 * url = "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite"
 * version = "2.0.0"
 * name = "AKTIN_CM_prae_pupillenweite_seite"
-* title = "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT"
+* title = "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC"
 * status = #draft
 * experimental = false
-* date = "2026-12-14"
+* date = "2026-12-15"
 * insert AKTIN_Publisher
 * description = "Ordnet die Codes der Werteliste „Pupillenweite je Seite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet. Die Zuordnungen sind fachlich vorgeprüft und stehen im Kommentierungsverfahren zum Peer-Review."
 * sourceUri = "http://aktin.org/fhir/ValueSet/aktin-vs-pupillenweite-rechts"
@@ -22,7 +22,7 @@ Description: "Ordnet die Codes der Werteliste „Pupillenweite je Seite“ der S
     * display = "keine"
     * target[0]
       * equivalence = #unmatched
-      * comment = "Kein passender Code im Zielsystem gefunden. Der Quellcode bleibt als zusätzliches Coding erhalten."
+      * comment = "Die Bedeutung von „keine“ als Pupillenweite ist ungeklärt. Kein Ziel. Die Transformation meldet den Wert."
   * element[+]
     * code = #01
     * display = "eng"
@@ -41,17 +41,20 @@ Description: "Ordnet die Codes der Werteliste „Pupillenweite je Seite“ der S
     * code = #03
     * display = "weit"
     * target[0]
-      * code = #37125009
-      * display = "Dilated pupil"
+      * code = #188557000
+      * display = "Large pupil"
       * equivalence = #equivalent
-  * element[+]
+* group[2]
+  * source = "http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts"
+  * target = "http://loinc.org"
+  * element[0]
     * code = #04
     * display = "entrundet"
     * target[0]
-      * code = #271732006
-      * display = "Pupil irregular"
-      * equivalence = #relatedto
-      * comment = "Die Entrundung ist keine Weite. Der Zielcode ist im Value Set aktin-vs-pupillenweite nicht enthalten."
+      * code = #LA19583-6
+      * display = "Irregular"
+      * equivalence = #equivalent
+      * comment = "Die Entrundung ist keine Weite. Die Transformation legt dafür eine Observation zur Pupillenform an (aktin-pr-prae-pupillenform), mit dem LOINC-Antwortcode der MII."
 * group[1]
   * source = "http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts"
   * target = "http://terminology.hl7.org/CodeSystem/data-absent-reason"

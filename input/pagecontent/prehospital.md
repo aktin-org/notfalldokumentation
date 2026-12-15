@@ -69,7 +69,7 @@ Für die Qualitätssicherung und für Register ist diese Form eingeführt, und d
 <a name="korrektur"></a>
 #### Korrektur der Modellierung im originalen DIVI/MIND-Datensatz
 
-Dieser Leitfaden übernimmt den Datensatz der Spezifikation an drei Stellen nicht unverändert. Die fachliche Absicht der Spezifikation ist dort eindeutig, das Datenmodell setzt sie aber handwerklich falsch um: Für wiederholbare Sätze zusammengehöriger Felder fehlen die Gruppen. Dieser Modellierungsfehler betrifft insbesondere die Patientensicherheit.
+Dieser Leitfaden übernimmt den Datensatz der Spezifikation an vier Stellen nicht unverändert: An drei Stellen sind Gruppen ergänzt, an einer Stelle ist ein doppeltes Feld gestrichen. Die fachliche Absicht der Spezifikation ist dort eindeutig, das Datenmodell setzt sie aber handwerklich falsch um: Für wiederholbare Sätze zusammengehöriger Felder fehlen die Gruppen. Dieser Modellierungsfehler betrifft insbesondere die Patientensicherheit.
 {:.alert .alert-danger}
 
 **Die fachliche Absicht ist richtig, ihre Umsetzung im Modell ist es nicht.** Fachlich ist gemeint, was im Einsatz geschieht: Jede Medikamentengabe hat ihr Medikament und ihre Dosis, jede Infusion ihre Menge, jeder Gefäßzugang seine Art, seinen Ort und seine Größe. An dieser Absicht ist nichts zu korrigieren. Falsch ist das Handwerk der Modellierung: Das Datenmodell kennt für solche wiederholbaren Sätze zusammengehöriger Felder keine Gruppen.
@@ -121,6 +121,10 @@ Die Felder selbst bleiben unverändert: Nummern, Feldnamen, Wertelisten und Besc
 
 Erst mit dieser Korrektur lässt sich eine Medikamentengabe als eigene Ressource mit Wirkstoff, Applikationsweg und Dosis in die AKTIN Akte überführen, wie es der Abschnitt [Transformation mit der FHIR Mapping Language](technicalbackground.html#fml) zeigt.
 
+**Ein doppeltes Feld ist nicht übernommen.** Die Gruppe „Abschlussbefunde bei Transport“ (5206) führt die Glasgow Coma Scale zweimal: als Pflichtfeld „GCS“ (5208, `GlasgowComaScale2`) mit dem Wertebereich 3 bis 15 und als optionales Feld „GCS-Summe“ (5224, `GCSWert2`). Beide meinen die Summe der Glasgow Coma Scale im Abschlussbefund. Die Zugehörigkeit der Felder stützt das: Das Feld 5208 gehört zu beiden Sichten, das Feld 5224 nur zum DIVI-Notfalleinsatzprotokoll. Der MIND führt für den Abschlussbefund also einen einzigen Wert der Glasgow Coma Scale, nur das DIVI-Notfalleinsatzprotokoll führt zwei. Zwei Felder für denselben Wert können sich widersprechen, und kein Empfänger kann dann entscheiden, welcher gilt. Die Transaktion [Erfassung Notfalleinsatzprotokoll](scenarios.html#notfalleinsatz) enthält deshalb nur das Feld 5208. Das Feld 5224 ist nicht Teil der Transaktion und damit weder im Questionnaire noch in der Lesesicht enthalten. Im ART-DECOR-Datensatz bleibt es sichtbar und trägt den Status „deprecated“, also abgekündigt. Die Transaktion umfasst so 261 der 262 Datenelemente.
+
+Die Dopplung hat eine erkennbare Ursache. In den Gruppen „Erste Messwerte und Befunde“ und „Abschlussbefunde bei Transport“ stehen zuerst die Felder, die beide Sichten oder der MIND verwenden, danach die Felder, die nur das DIVI-Notfalleinsatzprotokoll kennt. Deren Beschreibung beginnt in der Regel mit „Erste Werte:“ beziehungsweise „Abschließende Werte:“. Der Zusatz kennzeichnet also die Herkunft eines Feldes und keine eigene fachliche Einheit. Die Felder beider Teile ergänzen einander, zum Beispiel der systolische und der diastolische Blutdruck. Eine eigene Untergruppe gibt es dafür nicht. Nur bei der Glasgow Coma Scale im Abschlussbefund steht derselbe Wert in beiden Teilen.
+
 **Weitere Kandidaten.** Zwei mildere Formen desselben handwerklichen Fehlers sind noch nicht korrigiert. Freitextfelder wie „Sonstige Diagnose“ oder „Sonstige neurologische Auffälligkeiten“ hängen an einem Code „Sonstige“ in einem anderen Mehrfachfeld. Bei den beteiligten Rettungsmitteln und den Funkrufnamen der Fahrzeuge ist der Zusammenhang zu prüfen. Die Korrekturen sind als Vorschlag für die nächste Fassung der Spezifikation gedacht.
 
 #### Vorhaben: von der Erfassung in die AKTIN Akte
@@ -160,20 +164,20 @@ Die Extraktion kann beim Hersteller oder beim Empfänger laufen. Die [FML-Module
 
 #### Klinisch relevante Elemente und Prioritäten
 
-Von den 262 Elementen der Transaktion [Erfassung Notfalleinsatzprotokoll](scenarios.html#notfalleinsatz) sind 201 als klinisch relevant gekennzeichnet. Sie tragen Angaben, die für die weitere Behandlung von Bedeutung sind und in die Akte gehören. Dazu zählen auch die Angaben zur Person und zum Kostenträger sowie die Zeitpunkte der Reanimation. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs.
+Von den 261 Elementen der Transaktion [Erfassung Notfalleinsatzprotokoll](scenarios.html#notfalleinsatz) sind 200 als klinisch relevant gekennzeichnet. Sie tragen Angaben, die für die weitere Behandlung von Bedeutung sind und in die Akte gehören. Dazu zählen auch die Angaben zur Person und zum Kostenträger sowie die Zeitpunkte der Reanimation. Die übrigen 62 Elemente dienen der Einsatzorganisation, der Statistik und der Qualitätssicherung, zum Beispiel die Zeiten des Einsatzablaufs.
 
 Die Umsetzung erfolgt in fünf Stufen. In ART-DECOR führt jedes klinisch relevante Element die Eigenschaft `clinical` mit der Stufe als Wert, zum Beispiel `priority-1`.
 
 | Priorität | Kriterium | Elemente |
 |---|---|---|
-| 1 | Kern der Übergabe: Person, Symptombeginn, erste Messwerte und Befunde, Vitalparameter bei Übergabe, Verdachtsdiagnose, Medikation, dazu der Standort des Rettungsmittels als Autor des Dokuments | 67 |
+| 1 | Kern der Übergabe: Person, Symptombeginn, erste Messwerte und Befunde, Vitalparameter bei Übergabe, Verdachtsdiagnose, Medikation, dazu der Standort des Rettungsmittels als Autor des Dokuments | 66 |
 | 2 | Weitere kodierte Kernangaben, für die ein Zielprofil neu entsteht: Anamnese, Verletzungsmuster, Kernmaßnahmen, Abschlussbefunde, Eckdaten der Reanimation, Adresse und Kostenträger | 41 |
 | 3 | Detailangaben zu den Stufen 1 und 2: Details zu Gefäßzugang, Beatmung und Defibrillation, Seitenbefunde bei Übergabe | 55 |
 | 4 | Freitext-Ergänzungen („sonstige“) und Kontextangaben | 26 |
 | 5 | Angaben nur der MIND-Sicht (Erstbefunde Verlegung) und Todesfeststellung | 12 |
 {:.grid}
 
-Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressource, das Zielprofil in der AKTIN Akte, die Priorität und Bemerkungen zur Umsetzung. „neu“ bedeutet, dass ein Zielprofil noch zu erstellen ist. Die Zuordnung ist ein Planungsstand und wird mit der Umsetzung fortgeschrieben.
+Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressource, das Zielprofil in der AKTIN Akte, die Priorität und Bemerkungen zur Umsetzung. „neu“ bedeutet, dass ein Zielprofil noch zu erstellen ist. Die Zuordnung ist ein Planungsstand und wird mit der Umsetzung fortgeschrieben.
 
 | Nr. | Element/Feldname (Code) | FHIR-Ressource (Plan) | Zielprofil AKTIN Akte | Priorität | Bemerkungen |
 |---|---|---|---|---|---|
@@ -226,8 +230,8 @@ Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressour
 | 5089 | Atmung (klinisch)<br/>`Atmung1` | Observation | [aktin-pr-prae-atmung](StructureDefinition-aktin-pr-prae-atmung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `106048009` Respiratory finding<br/>LOINC: `11443-9` Physical findings of Respiratory system |
 | 5090 | Hautbefund<br/>`Hautbefunde` | Observation | [aktin-pr-prae-hautbefund](StructureDefinition-aktin-pr-prae-hautbefund.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `106076001` Skin finding<br/>LOINC: `8709-8` Physical findings of Skin |
 | 5091 | Psychischer Zustand<br/>`Psyche1` | Observation | [aktin-pr-prae-psychischer-zustand](StructureDefinition-aktin-pr-prae-psychischer-zustand.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `363870007` Mental state, behavior / psychosocial function observable<br/>LOINC: `8693-4` Mental status |
-| 5092 | Pupillenweite<br/>`Pupillenweite1` | Observation | aktin-pr-pupillenweite | 1 | SNOMED CT: `363953003` Size of pupil |
-| 5093 | Lichtreaktion<br/>`Lichtreaktion1` | Observation | aktin-pr-pupillenreaktion | 1 | SNOMED CT: `271733001` Pupil reaction |
+| 5092 | Pupillenweite<br/>`Pupillenweite1` | Observation | aktin-pr-pupillenweite | 1 | SNOMED CT: `363953003` Size of pupil<br/>Gilt je Auge nur, wenn das Feld je Seite leer ist. „Anisokorie“ wird zur Pupillensymmetrie: aktin-pr-prae-pupillensymmetrie, FHIR Profile neu erstellt, SNOMED CT: `301942005` Finding of proportion of pupil |
+| 5093 | Lichtreaktion<br/>`Lichtreaktion1` | Observation | aktin-pr-pupillenreaktion | 1 | SNOMED CT: `45832002` Pupil afferent light reaction<br/>Werte als LOINC-Antwortcodes. Gilt je Auge nur, wenn das Feld je Seite leer ist. |
 | 5094 | etCO₂ unter Beatmung<br/>`EtCO2Wert1` | Observation | [aktin-pr-prae-etco2](StructureDefinition-aktin-pr-prae-etco2.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `250790007` End tidal carbon dioxide partial pressure<br/>LOINC: `19891-1` Carbon dioxide [Partial pressure] in Exhaled gas --at end expiration<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
 | 5095 | Zeitpunkt Erstbefund<br/>`ZeitErsteWerte` | Observation.effective[x] | alle Befundprofile | 1 |  |
 | 5096 | GCS Augenöffnen<br/>`GCSAugenOeffnen1` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
@@ -241,10 +245,10 @@ Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressour
 | 5104 | Kraft Arm links<br/>`ExtremitaetenbewegungArmLinks1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271708004` Finding of power of skeletal muscle |
 | 5105 | Kraft Bein rechts<br/>`ExtremitaetenbewegungBeinRechts1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271708004` Finding of power of skeletal muscle |
 | 5106 | Kraft Bein links<br/>`ExtremitaetenbewegungBeinLinks1` | Observation | [aktin-pr-prae-extremitaetenbewegung](StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `271708004` Finding of power of skeletal muscle |
-| 5107 | Pupillenweite rechts<br/>`PupillenweiteRechts1` | Observation | aktin-pr-pupillenweite | 1 | SNOMED CT: `363953003` Size of pupil |
-| 5108 | Pupillenweite links<br/>`PupillenweiteLinks1` | Observation | aktin-pr-pupillenweite | 1 | SNOMED CT: `363953003` Size of pupil |
-| 5109 | Lichtreaktion rechts<br/>`LichtreaktionRechts1` | Observation | aktin-pr-pupillenreaktion | 1 | SNOMED CT: `271733001` Pupil reaction |
-| 5110 | Lichtreaktion links<br/>`LichtreaktionLinks1` | Observation | aktin-pr-pupillenreaktion | 1 | SNOMED CT: `271733001` Pupil reaction |
+| 5107 | Pupillenweite rechts<br/>`PupillenweiteRechts1` | Observation | aktin-pr-pupillenweite | 1 | SNOMED CT: `363953003` Size of pupil<br/>„entrundet“ wird zur Pupillenform: aktin-pr-prae-pupillenform, FHIR Profile neu erstellt, SNOMED CT: `363954009` Pupil shape |
+| 5108 | Pupillenweite links<br/>`PupillenweiteLinks1` | Observation | aktin-pr-pupillenweite | 1 | SNOMED CT: `363953003` Size of pupil<br/>„entrundet“ wird zur Pupillenform: aktin-pr-prae-pupillenform, FHIR Profile neu erstellt, SNOMED CT: `363954009` Pupil shape |
+| 5109 | Lichtreaktion rechts<br/>`LichtreaktionRechts1` | Observation | aktin-pr-pupillenreaktion | 1 | SNOMED CT: `45832002` Pupil afferent light reaction<br/>Werte als LOINC-Antwortcodes |
+| 5110 | Lichtreaktion links<br/>`LichtreaktionLinks1` | Observation | aktin-pr-pupillenreaktion | 1 | SNOMED CT: `45832002` Pupil afferent light reaction<br/>Werte als LOINC-Antwortcodes |
 | 5111 | Blutdruck diastolisch<br/>`DiastolischerBlutdruck1` | Observation | aktin-pr-vitalsigns-blutdruck | 1 | SNOMED CT: `271650006` Diastolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
 | 5112 | SpO₂ bei Raumluft gemessen<br/>`SauerstoffsaettigungRaumluft1` | Observation | [aktin-pr-prae-spo2-raumluft](StructureDefinition-aktin-pr-prae-spo2-raumluft.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `722742002` Breathing room air |
 | 5113 | Herzaktion rhythmisch<br/>`HerzfrequenzRhythmisch1` | Observation | [aktin-pr-prae-herzrhythmus](StructureDefinition-aktin-pr-prae-herzrhythmus.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `364074009` Regularity of heart rhythm<br/>LOINC: `88104-5` Rhythmic or arrhythmic heart rate |
@@ -347,10 +351,9 @@ Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressour
 | 5216 | Atmung (klinisch)<br/>`Atmung2` | Observation | neu | 2 |  |
 | 5217 | Psychischer Zustand<br/>`Psyche2` | Observation | neu | 2 |  |
 | 5218 | Pupillenweite<br/>`Pupillenweite2` | Observation | aktin-pr-pupillenweite | 2 | SNOMED CT: `363953003` Size of pupil |
-| 5219 | Lichtreaktion<br/>`Lichtreaktion2` | Observation | aktin-pr-pupillenreaktion | 2 | SNOMED CT: `271733001` Pupil reaction |
+| 5219 | Lichtreaktion<br/>`Lichtreaktion2` | Observation | aktin-pr-pupillenreaktion | 2 | SNOMED CT: `45832002` Pupil afferent light reaction |
 | 5222 | Zeitpunkt Abschlussbefund<br/>`ZeitWerte2` | Observation.effective[x] | alle Befundprofile | 1 |  |
 | 5223 | Neurologischer Verlauf<br/>`NeurologieVerlauf` | Observation | neu | 3 |  |
-| 5224 | GCS-Summe<br/>`GCSWert2` | Observation | aktin-pr-vitalsigns-glasgow-coma-scale | 1 | SNOMED CT: `248241002` Glasgow coma score |
 | 5225 | Sonstige neurologische Auffälligkeiten<br/>`NeurologischeAuffaelligkeitenSonstige2` | Observation | neu | 4 |  |
 | 5226 | Kraft Arm rechts<br/>`ExtremitaetenbewegungArmRechts2` | Observation | neu | 3 |  |
 | 5227 | Kraft Arm links<br/>`ExtremitaetenbewegungArmLinks2` | Observation | neu | 3 |  |
@@ -358,8 +361,8 @@ Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressour
 | 5229 | Kraft Bein links<br/>`ExtremitaetenbewegungBeinLinks2` | Observation | neu | 3 |  |
 | 5230 | Pupillenweite rechts<br/>`PupillenweiteRechts2` | Observation | aktin-pr-pupillenweite | 3 | SNOMED CT: `363953003` Size of pupil |
 | 5231 | Pupillenweite links<br/>`PupillenweiteLinks2` | Observation | aktin-pr-pupillenweite | 3 | SNOMED CT: `363953003` Size of pupil |
-| 5232 | Lichtreaktion rechts<br/>`LichtreaktionRechts2` | Observation | aktin-pr-pupillenreaktion | 3 | SNOMED CT: `271733001` Pupil reaction |
-| 5233 | Lichtreaktion links<br/>`LichtreaktionLinks2` | Observation | aktin-pr-pupillenreaktion | 3 | SNOMED CT: `271733001` Pupil reaction |
+| 5232 | Lichtreaktion rechts<br/>`LichtreaktionRechts2` | Observation | aktin-pr-pupillenreaktion | 3 | SNOMED CT: `45832002` Pupil afferent light reaction |
+| 5233 | Lichtreaktion links<br/>`LichtreaktionLinks2` | Observation | aktin-pr-pupillenreaktion | 3 | SNOMED CT: `45832002` Pupil afferent light reaction |
 | 5234 | Blutdruck diastolisch<br/>`DiastolischerBlutdruck2` | Observation | aktin-pr-vitalsigns-blutdruck | 1 | SNOMED CT: `271650006` Diastolic blood pressure<br/>Feld mit Sonderwerten im Wertebereich, das FML-Mapping löst sie auf. |
 | 5235 | SpO₂ bei Raumluft gemessen<br/>`SauerstoffsaettigungRaumluft2` | Observation | [aktin-pr-prae-spo2-raumluft](StructureDefinition-aktin-pr-prae-spo2-raumluft.html) | 1 | FHIR-Profil neu erstellt.<br/>SNOMED CT: `722742002` Breathing room air |
 | 5236 | Herzaktion rhythmisch<br/>`HerzfrequenzRhythmisch2` | Observation | neu | 3 |  |
@@ -398,7 +401,7 @@ Die folgende Tabelle nennt für jedes der 201 Elemente die geplante FHIR-Ressour
 
 #### Profile der Priorität 1
 
-Für die 67 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.
+Für die 66 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.
 
 * **Wiederverwendete Profile.** Blutdruck, Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Schmerzstärke, Glasgow Coma Scale, Pupillenweite, Pupillenreaktion und die Angaben zur Person verwenden unverändert die Profile des Szenarios Notaufnahme.
 * **Neue Profile.** Für Inhalte, die es im Szenario Notaufnahme nicht gibt, kommen 20 Profile mit dem Namensbestandteil `prae` hinzu: Befunde wie [Bewusstseinslage](StructureDefinition-aktin-pr-prae-bewusstseinslage.html), [EKG-Befund](StructureDefinition-aktin-pr-prae-ekg-befund.html) und [Blutzucker](StructureDefinition-aktin-pr-prae-blutzucker.html), die [Verdachtsdiagnose](StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html) auf Basis von ISiKDiagnose, die [Medikamenten- und Infusionsgabe](StructureDefinition-aktin-pr-prae-medikationsgabe.html) auf Basis von ISiKMedikationsVerabreichung und die [Vorbehandlung](StructureDefinition-aktin-pr-prae-vorbehandlung.html) auf Basis von ISiKMedikationsInformation. Der [Notfalleinsatz](StructureDefinition-aktin-pr-prae-einsatz.html) ist als knappes Encounter-Profil der gemeinsame Bezugspunkt.

@@ -2,14 +2,20 @@
 
 Diese Datei sammelt Grundsatzfragen des Leitfadens „AKTIN Notfalldokumentation“, die eine abschließende Entscheidung brauchen. Jeder Eintrag nennt den Befund, die Analyse, die Optionen und eine vorläufige Empfehlung. Entschieden wird später. Bis dahin gilt der Stand, der unter „Vorläufig“ steht.
 
-Stand: 14.12.2026. Grundlage der Analysen sind die Pakete `de.gematik.isik` 6.0.0, `de.basisprofil.r4` 1.6.0 und `de.medizininformatikinitiative.kerndatensatz.base` 2026.0.0 sowie der Datensatz MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2).
+Stand: 15.12.2026. Grundlage der Analysen sind die Pakete `de.gematik.isik` 6.0.0, `de.basisprofil.r4` 1.6.0 und `de.medizininformatikinitiative.kerndatensatz.base` 2026.0.0 sowie der Datensatz MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2).
 
 | Nr | Gegenstand | Stand |
 |---|---|---|
 | D-01 | Ableitung der Profile von ISiK: Preis und Alternativen | entschieden am 14.12.2026, Folgefragen offen |
-| D-02 | Abschlussbefund im Datensatz 7.1: zwei Felder für die GCS, fehlende Untergruppe | offen |
-| D-03 | Pupillenbefunde: drei Modelle, die nicht zusammenpassen | offen |
-| D-04 | Offene Festlegungen aus der Arbeit an den FML-Modulen | offen |
+| D-02 | Abschlussbefund im Datensatz 7.1: zwei Felder für die GCS, fehlende Untergruppe | entschieden am 15.12.2026, Hinweise für die Sektion offen |
+| D-03 | Pupillenbefunde: drei Modelle, die nicht zusammenpassen | entschieden am 15.12.2026 (Übernahme von der MII), Festlegungen der Transformation zu bestätigen |
+| D-04 | Offene Festlegungen aus der Arbeit an den FML-Modulen | teilweise entschieden |
+| D-05 | Versionierung von Terminologien | offen |
+| D-06 | Namensräume für Einsatznummer und Projekt-ID | offen |
+| D-07 | Bekannte Fehler im QA-Bericht, die bewusst stehen bleiben | entschieden, Fehler bleiben bewusst stehen |
+| D-08 | Versichertennummer (5065): Inhalt des Feldes klären | offen |
+| D-09 | linkId im Questionnaire: OID oder Feldname der Spezifikation | entschieden am 15.12.2026 |
+| D-10 | Ungleiche Schwere der Profile zwischen Präklinik, Notaufnahme und Intensivstation | Richtung festgelegt am 15.12.2026, Umsetzung später |
 
 ## D-01 Ableitung der Profile von ISiK: Preis und Alternativen
 
@@ -123,15 +129,35 @@ Der Befund gehört in dieselbe Reihe wie die Korrektur der parallelen Mehrfachfe
 - **B:** Klärung mit der Sektion, ob 5208 und 5224 dasselbe meinen. Wenn ja, entfällt eines der beiden.
 - **C:** Der Datensatz bleibt, der Leitfaden beschreibt den Unterschied im Text.
 
-### Vorläufig
+### Entscheidung (Kai, 15.12.2026): keine Untergruppe, „GCS-Summe“ entfällt
 
-Die Transformation liest 5208 als GCS des Abschlussbefunds. 5224 bleibt unberücksichtigt.
+Die zunächst gewählte Option A (Untergruppe für die Elemente mit „Abschließende Werte“) ist am selben Tag verworfen. Gebaut war davon nichts.
 
-### Offen für die Entscheidung
+**Warum die Untergruppe falsch wäre.** Die Analyse oben hat den Zusatz „Abschließende Werte:“ als fachliche Klammer gelesen. Das war ein Irrtum. Der Vergleich mit der Gruppe „Erste Messwerte und Befunde“ (5074) zeigt denselben Aufbau:
 
-- Was unterscheidet 5208 und 5224 fachlich?
-- Welche Elemente gehören in die neue Untergruppe?
-- Wird die Kritik an der Dokumentation des Datensatzes im Leitfaden genannt, wie bei der Korrektur der Modellierung?
+| Gruppe | Felder für beide Sichten oder MIND (DM, M) | Felder nur des DIVI-Protokolls (D) |
+|---|---|---|
+| Erste Messwerte und Befunde (5074) | 5075 bis 5094 | 5095 bis 5115, Beschreibung beginnt mit „Erste Werte:“ |
+| Abschlussbefunde bei Transport (5206) | 5207 bis 5221 | 5222 bis 5240, Beschreibung beginnt mit „Abschließende Werte:“ |
+
+Der Zusatz kennzeichnet die Herkunft eines Feldes, keine fachliche Einheit. Die Felder beider Teile ergänzen einander: systolischer und diastolischer Blutdruck (5210, 5234), Sauerstoffsättigung und Angabe zur Raumluft (5214, 5235), Übergabeort und sonstiger Übergabeort (5221, 5237). Eine Untergruppe hätte diese Paare getrennt und die Herkunft zur Struktur gemacht. Die Gruppe heißt bereits „Abschlussbefunde bei Transport“.
+
+**Was doppelt ist.** Nur die Glasgow Coma Scale: 5208 „GCS“ (DM, 1..1, Wertebereich 3 bis 15) und 5224 „GCS-Summe“ (D, 0..1). Im Erstbefund gibt es kein entsprechendes zweites Feld. Der MIND kennt für den Abschlussbefund nur 5208, zwei Werte führt allein das DIVI-Protokoll (Hinweis von Kai, gedeckt durch die Zugehörigkeit DM gegen D). Die Pupillenfelder (5218, 5219 gegen 5230 bis 5233) überschneiden sich, sind aber nicht gleich: einmal beide Augen, einmal je Seite. Das ist D-03.
+
+**Entscheidung.**
+
+- Die Liste bleibt flach.
+- 5224 „GCS-Summe“ entfällt aus der Transaktion „Erfassung Notfalleinsatzprotokoll“ und damit aus Questionnaire, logischem Modell und Lesesicht. Im ART-DECOR-Datensatz bleibt das Element sichtbar, mit dem Status `deprecated` und ohne die Eigenschaft `clinical`. Die Transaktion umfasst 261 der 262 Datenelemente.
+- 5208 ist die GCS des Abschlussbefunds.
+- Der Leitfaden nennt den Fall im Abschnitt „Korrektur der Modellierung im originalen DIVI/MIND-Datensatz“.
+
+Umgesetzt am 15.12.2026. Die Priorität 1 hat damit 66 Elemente.
+
+**Offen, als Hinweis an die Sektion.**
+
+- Die Felder 5226 bis 5229 heißen „Kraft Arm rechts“ und so weiter (`ExtremitaetenbewegungArmRechts2`), ihre Beschreibung lautet aber „GCS-Stadium für Beste motorische Reaktion“. Im Erstbefund sind das zwei getrennte Feldgruppen: `GCSMotorisch…1` (5098 bis 5101) und `Extremitaetenbewegung…1` (5103 bis 5106). Vermutlich ist die Beschreibung im Abschlussbefund aus dem falschen Feld übernommen.
+- Dem Abschlussbefund fehlen die Komponenten der GCS, die der Erstbefund kennt (Augenöffnen, verbale Reaktion, Motorik). Die Transformation erzeugt die Komponenten deshalb nur im Erstbefund. Als Motorik gilt die beste der vier Angaben je Extremität.
+- Ein System, das bisher nur `GCSWert2` gefüllt hat, muss den Wert in `GlasgowComaScale2` liefern. Das Feld ist ohnehin Pflicht.
 
 ## D-03 Pupillenbefunde: drei Modelle, die nicht zusammenpassen
 
@@ -145,7 +171,7 @@ Für die Pupillen gibt es drei Modelle. Jedes ist für sich schlüssig, sie lass
 | Lichtreaktion | je Auge, Wert prompt, träge, keine | zweimal: für beide Augen (5093: beidseits prompt, träge, keine, Seitendifferenz) und je Seite (5109, 5110) | je Auge, Wert mit LOINC-Antwortcodes |
 | Seitenvergleich | nicht vorgesehen | als Wert in der Angabe für beide Augen (Anisokorie, Seitendifferenz) | eigene Observation „Pupillensymmetrie“ für beide Augen: gleich oder Anisokorie |
 | Form | nicht vorgesehen | als Wert der Weite (entrundet) | eigene Werteliste: rund, entrundet |
-| Codes | SNOMED CT, „weit“ als 37125009 | eigene Wertelisten | SNOMED CT, „weit“ als 188557000, Lichtreaktion in LOINC |
+| Codes | seit dem 15.12.2026 wie bei der MII: „weit“ als 188557000 (zuvor 37125009), Lichtreaktion in LOINC | eigene Wertelisten | SNOMED CT, „weit“ als 188557000, Lichtreaktion in LOINC |
 
 ### Analyse
 
@@ -164,15 +190,41 @@ Die Pupillen sind damit ein weiterer Fall für D-01, mit umgekehrtem Vorzeichen:
 - **C:** Die Angaben für beide Augen (5092, 5093) werden nicht transformiert, es gelten nur die Felder je Seite. Anisokorie und Seitendifferenz ergeben sich dann aus dem Vergleich der beiden Observations.
 - **D:** Wie C, aber die Doppelung wird im Datensatz bereinigt.
 
-### Vorläufig
+### Teilentscheidung (Kai, 15.12.2026): „weit“ als 188557000
 
-Aus „beidseits eng, mittelweit, weit“ und „beidseits prompt, träge, keine“ entstehen je zwei Observations. Anisokorie, entrundet, Seitendifferenz und „Sonstige“ haben in den ConceptMaps kein Ziel. Die Transformation bricht bei diesen Werten ab.
+Die Pupillenweite „weit“ trägt in beiden Szenarien den Code 188557000 „Large pupil“ und nicht mehr 37125009 „Dilated pupil“.
 
-### Offen für die Entscheidung
+**Begründung.** 301938007 „Finding of size of pupil“ hat vier direkte Kindkonzepte: 188557000 „Large pupil“, 420335002 „Medium size pupil“, 301939004 „Constricted pupil“ und 301941003 „Normal size pupil“. 37125009 „Dilated pupil“ ist ein Kindkonzept von 188557000 und liegt damit eine Ebene tiefer als „mittel“ und „eng“. Die drei Werte stammen jetzt aus derselben Ebene, und sie stimmen mit der Werteliste der MII überein. Geprüft an der internationalen Ausgabe vom 01.12.2026.
 
-- Welche Angabe gilt, wenn die Angabe für beide Augen und die Felder je Seite ausgefüllt sind?
-- Option A oder B? B hängt an D-01.
-- „Seitendifferenz“ der Lichtreaktion: Die MII hat dafür kein Profil. Reicht der Vergleich der beiden Observations?
+**Herkunft des alten Codes.** 37125009 stammt aus dem ART-DECOR-Projekt AKTIN: aus der ersten Fassung der Werteliste „Pupillenweite (quantitativ)“ (1.2.276.0.76.11.49) vom 03.03.2015 und aus der Zuordnung am Wert „weit“ des Datenelements Pupillenweite vom 20.06.2015. Die Zuordnungen im Projekt der Präklinik vom 05.03.2020 haben ihn übernommen.
+
+**Folgen.** Das CDA der Transitionsversion ist nicht betroffen. Seine Werteliste führt seit der Fassung vom 17.11.2015 nur die Codes D, M und C des Datensatzes. Geändert sind die Werteliste `aktin-vs-pupillenweite`, die beiden ConceptMaps der Präklinik zur Pupillenweite, die Lesesicht der Transitionsversion und die Zuordnungen in beiden ART-DECOR-Projekten.
+
+### Entscheidung (Kai, 15.12.2026): Lichtreaktion mit LOINC, Übernahme von der MII
+
+Die Lichtreaktion trägt die LOINC-Antwortcodes der MII: LA25441-9 „Reactive to light“, LA24899-9 „Sluggishly reactive to light“ und LA25442-7 „Not reactive to light“. Der Code der Beobachtung ist 45832002 „Pupil afferent light reaction“ wie im MII-Profil zur direkten Lichtreaktion.
+
+**Begründung.** Die zuvor genutzten Codes 301949001 und 301948009 bezeichnen die Naheinstellungsreaktion. SNOMED CT führt für die Lichtreaktion 301944006 „No pupillary reaction to light“ und Konzepte für „normal“, aber keine Abstufung „prompt“ und „träge“. Für die Abstufung gibt es nur 421352006 „Brisk pupil movement“ und 421141009 „Sluggish pupil movement“ ohne Bezug zum Licht. Die Ausnahme von der Regel „SNOMED CT ist die Referenzterminologie“ steht im Leitfaden unter „Technischer Hintergrund“.
+
+**Was von der MII übernommen ist, steht im Leitfaden.** Die Seite „Profile / Beispiele“ führt dafür die Tabelle „Übernommene Vorgaben im Überblick“.
+
+**Eigene Profile nach Vorbild, keine Ableitung (Option A, erweitert).** Die Profile der MII schließen im Wert jedes weitere Coding aus und lassen in `category` nur Codes der Art der Beobachtung zu. Der Code des Datensatzes und der Befundzeitpunkt der Präklinik hätten darin keinen Platz. Das ist ein Fall für D-01. Es gibt deshalb vier eigene Profile nach dem Vorbild der MII: Pupillenweite, Pupillenreaktion, Pupillensymmetrie (neu) und Pupillenform (neu). Die Klammer „Pupillenbefund“ mit neun Observations ist nicht übernommen, siehe D-10.
+
+### Festlegungen der Transformation (Igor, 15.12.2026, von Kai zu bestätigen)
+
+- Die Felder je Seite (5107 bis 5110) führen. Die Angabe für beide Augen (5092, 5093) gilt für ein Auge nur, wenn sein Feld je Seite leer ist.
+- „Anisokorie“ (5092) wird zur Pupillensymmetrie für beide Augen, „entrundet“ je Seite (5107, 5108) zur Pupillenform.
+- Ohne Abbildung bleiben „entrundet“ ohne Seitenangabe und „Sonstige“ (5092), „Seitendifferenz“ und „Sonstige“ (5093) und „keine“ als Pupillenweite je Seite. Die Transformation meldet diese Werte und läuft weiter.
+- Widersprechen sich die Angabe für beide Augen und die Felder je Seite, prüft die Transformation das nicht.
+- Geregelt ist der Erstbefund. Die Pupillenfelder des Abschlussbefunds haben die Prioritäten 2 und 3 und folgen später.
+
+### Offen
+
+- Was bedeutet „keine“ in der Werteliste der Pupillenweite je Seite? Frage an die Sektion.
+- „Seitendifferenz“ der Lichtreaktion: Die MII hat dafür kein Profil. Reicht der Vergleich der beiden Observations, wenn die Felder je Seite ausgefüllt sind?
+- Die Doppelung im Datensatz (Option D) bleibt eine Frage an die Sektion.
+- Soll der Code der MII im Wert Pflicht werden? Heute genügt in der Notaufnahme der Code des Datensatzes allein.
+- Das CDA der Transitionsversion führt für die Pupillenreaktion nur die Codes des Datensatzes und ist nicht betroffen. Die Zuordnungen in ART-DECOR sind nachgezogen.
 
 ## D-04 Offene Festlegungen aus der Arbeit an den FML-Modulen
 
@@ -185,7 +237,7 @@ Diese Punkte stammen aus dem Austausch der Agenten (`_AGENTEN_AMAL_IGOR.md`, Ein
 | D-04.3 | Sprache der ATC-Anzeigenamen. Das System der ConceptMap ist das des BfArM, die Anzeigenamen sind die englischen der WHO. | Entschieden von Kai am 14.12.2026: immer englisch. Die Beispiele sind angepasst. | Möglich ist eine Warnung des Validators, wenn das Code System des BfArM deutsche Anzeigenamen führt. |
 | D-04.4 | Zielsystem der Verdachtsdiagnosen (5131): ICD-10-GM oder SNOMED CT | kein Ziel, die Condition trägt nur den Code der Spezifikation | Es gibt keine ConceptMap und kein Modul. |
 | D-04.5 | Reihenfolge der Einträge im Bundle | Composition an erster Stelle, der Rest folgt den Regeln des Hauptskripts | Der Vergleich in den Tests muss Einträge über Profil und Inhalt zuordnen. |
-| D-04.6 | Zeitpunkt der Medikationsgabe. Das Protokoll kennt keinen Zeitpunkt je Gabe. | Seit dem 15.12.2026 der Einsatzzeitraum (Alarmierung 5043 bis Patientenübergabe 5049) als `effectivePeriod`, wie es das Profil schon beschrieb. Fehlt eine der Zeiten, gilt der Zeitpunkt der Dokumentation. Dosis: Zahl mit Einheit (ml, mg, g, µg) in `dosage.dose`, sonst `dosage.dose` mit data-absent-reason, weil die R4-Invariante mad-1 eine Dosis verlangt. | Entschieden von Kai am 15.12.2026: Beides gilt, der Zeitbezug mit Kommentar im Profil. Eine Zahl mit Punkt oder Komma vor genau drei Ziffern („1.000 ml“) gilt als mehrdeutig und nicht lesbar (Kai, 15.12.2026: Der Faktor 1000 ist unbedingt zu verhindern). Die Invariante stammt aus FHIR R4 selbst und lässt sich durch ein eigenes Profil nicht lockern. R5 lässt an dieser Stelle auch den Text zu. |
+| D-04.6 | Zeitpunkt der Medikationsgabe. Das Protokoll kennt keinen Zeitpunkt je Gabe. | Seit dem 15.12.2026 der Einsatzzeitraum (Alarmierung 5043 bis Patientenübergabe 5049) als `effectivePeriod`, wie es das Profil schon beschrieb. Fehlt eine der Zeiten, gilt der Zeitpunkt der Dokumentation. Dosis: Zahl mit Einheit (ml, mg, g, µg) in `dosage.dose`, sonst `dosage.dose` mit data-absent-reason, weil die R4-Invariante mad-1 eine Dosis verlangt. | Entschieden von Kai am 15.12.2026: Beides gilt, der Zeitbezug mit Kommentar im Profil. Eine Zahl mit Punkt oder Komma vor genau drei Ziffern („1.000 ml“) gilt als mehrdeutig und nicht lesbar (Kai, 15.12.2026: Der Faktor 1000 ist unbedingt zu verhindern). Ausnahme seit I-007: Steht vor dem Trenner nur eine Null („0,125 mg“), ist die Zahl eindeutig und wird gelesen. Die Invariante stammt aus FHIR R4 selbst und lässt sich durch ein eigenes Profil nicht lockern. R5 lässt an dieser Stelle auch den Text zu. |
 | D-04.7 | Was umfasst „vorbehandelt mit“: Dauermedikation, Behandlung vor Eintreffen oder beides? | MedicationStatement mit dem Status `unknown` im Abschnitt Medikation | Ein eigener Abschnitt für die Vorbehandlung hängt davon ab. |
 
 ## D-05 Versionierung von Terminologien
@@ -285,7 +337,7 @@ Der schwächste Punkt ist die Stabilität: Der Leitfaden macht sich in einem Sch
 
 ### Entscheidung (Kai, 15.12.2026)
 
-Die `linkId` ist der reine Feldname der Spezifikation, ohne Nummer. Die Begründung steht im Leitfaden auf der Seite „Technischer Hintergrund“ in der Box „Warum die `linkId` der Feldname der Spezifikation ist“: Hersteller, die die Datensätze bisher umgesetzt haben, sollen mit möglichst geringem Aufwand in das FHIR-Ökosystem einsteigen können.
+Die `linkId` ist der reine Feldname der Spezifikation, ohne Nummer. Die Begründung steht im Leitfaden auf der Seite „Technischer Hintergrund“ im Abschnitt „Flankierendes Rationale des vorliegenden Leitfadens“ und in der dritten Regel zur Transformation: Hersteller, die die Datensätze bisher umgesetzt haben, sollen mit möglichst geringem Aufwand in das FHIR-Ökosystem einsteigen können.
 
 Umgesetzt am selben Tag: Questionnaire (309 Items, `item.definition` verweist auf das Element im logischen Modell `aktin-lm-erfassung-notfalleinsatzprotokoll`, das die OID nennt), fünf FML-Module, Beispiel-QuestionnaireResponse, Matrix. Die Zuordnung steht in `translationstests/linkid-feldnamen.json`. Die Questionnaires der Notaufnahme bleiben bei OIDs. Doppelte `linkId` weist der Validator ab (Invariante que-2).
 
@@ -296,3 +348,21 @@ Noch offen: die Prüfskripte und Testfälle unter `translationstests/` und die K
 - Umstellen: ja oder nein, und nur für die Präklinik oder mit einer eigenen Lösung für die Notaufnahme?
 - Reine Feldnamen (`ValiditaetAlter`) oder eine zusammengesetzte Form mit der Nummer des Elements (`5053.ValiditaetAlter`)? Die zusammengesetzte Form ist durch die Nummer eindeutig, aber länger und weiter vom MIND-Export entfernt.
 - Klärung mit ART-DECOR: Bleibt der Export bei OIDs, oder kann er Feldnamen als `linkId` ausgeben?
+
+## D-10 Ungleiche Schwere der Profile zwischen Präklinik, Notaufnahme und Intensivstation
+
+### Befund
+
+Dieselbe Beobachtung wird in den drei Versorgungsstufen unterschiedlich tief erhoben, und die vorhandenen Profile bilden jeweils eine Stufe ab.
+
+- **Pupillen.** Das Modell der MII für die Intensivmedizin verlangt eine Klammer aus neun Observations, darunter die indirekte Lichtreaktion und die Form. Das Notfalleinsatzprotokoll kennt beides nicht als eigenes Feld.
+- **Blutdruck.** Im Einsatz lässt sich oft nur der systolische Wert messen. Die Notaufnahme misst systolisch und diastolisch, häufig auch den Mitteldruck. Die Intensivstation misst weitere Drücke mit anderen Verfahren.
+
+### Festlegung (Kai, 15.12.2026)
+
+Die ungleiche Schwere wird auf der Ebene der Datenmodellierung aufgelöst und nicht durch Ausnahmen in einzelnen Profilen. Das geschieht später. Bis dahin gilt D-01: ein eigenes Profil dort, wo eine Vorgabe eine Aussage des Datensatzes ausschließt.
+
+### Offen
+
+- Wie die Stufen im Datenmodell benannt und voneinander abgeleitet werden.
+- Ob daraus eine Rückmeldung an die MII und an die gematik zu den Kernprofilen entsteht.

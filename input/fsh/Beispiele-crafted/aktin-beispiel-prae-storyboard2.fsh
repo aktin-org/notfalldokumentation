@@ -35,9 +35,13 @@ Usage: #inline
 * section[sectionVitalparameter].entry[+].reference = "urn:uuid:16661405-8969-5d5b-a3f9-be13e9d34776"
 * section[sectionBefunde].code.text = "Befunde"
 * section[sectionBefunde].text.status = #generated
-* section[sectionBefunde].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Bewusstseinslage im Erstbefund und im Abschlussbefund: reagiert auf Ansprache</div>"
+* section[sectionBefunde].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Bewusstseinslage im Erstbefund und im Abschlussbefund: reagiert auf Ansprache. Pupillen im Erstbefund beidseits mittelweit, Lichtreaktion beidseits prompt</div>"
 * section[sectionBefunde].entry[+].reference = "urn:uuid:cbd5a4d2-af69-5f5b-b5d6-de96c711e957"
 * section[sectionBefunde].entry[+].reference = "urn:uuid:7a6b213e-b1f6-5fb8-9f92-ef0302e18cb9"
+* section[sectionBefunde].entry[+].reference = "urn:uuid:0d6f3a52-5c0e-4b7e-9a41-2f8f1c3e7a10"
+* section[sectionBefunde].entry[+].reference = "urn:uuid:8b1e6c74-93a2-4d5f-b0c6-71e2a4d95f33"
+* section[sectionBefunde].entry[+].reference = "urn:uuid:c47a9e15-2b68-4f03-8d7a-5e916b0c2d48"
+* section[sectionBefunde].entry[+].reference = "urn:uuid:f2905b83-6e1d-4c97-a35b-0d48c7e61a92"
 * section[sectionVerdachtsdiagnosen].code.text = "Verdachtsdiagnosen"
 * section[sectionVerdachtsdiagnosen].text.status = #generated
 * section[sectionVerdachtsdiagnosen].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Verdachtsdiagnose: Sepsis / septischer Schock</div>"
@@ -98,6 +102,66 @@ Usage: #inline
 * valueCodeableConcept.coding[0] = $SCT#300202002 "Responds to voice"
 * valueCodeableConcept.coding[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage#03
 * valueCodeableConcept.text = "reagiert auf Ansprache"
+
+Instance: PSB2PupilleRechts
+InstanceOf: AKTIN_PR_pupillenweite
+Usage: #inline
+* code.text = "Pupillenweite"
+* status = #final
+* subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
+* encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
+* effectiveDateTime = "2024-01-16T18:49:00+01:00"
+* category[art].coding = http://terminology.hl7.org/CodeSystem/observation-category#exam
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
+* bodySite = $SCT#52378001 "Structure of pupil of right eye"
+* valueCodeableConcept.coding[0] = $SCT#420335002 "Medium size pupil"
+* valueCodeableConcept.coding[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite#02
+* valueCodeableConcept.text = "beidseits mittelweit"
+
+Instance: PSB2PupilleLinks
+InstanceOf: AKTIN_PR_pupillenweite
+Usage: #inline
+* code.text = "Pupillenweite"
+* status = #final
+* subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
+* encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
+* effectiveDateTime = "2024-01-16T18:49:00+01:00"
+* category[art].coding = http://terminology.hl7.org/CodeSystem/observation-category#exam
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
+* bodySite = $SCT#16089004 "Structure of pupil of left eye"
+* valueCodeableConcept.coding[0] = $SCT#420335002 "Medium size pupil"
+* valueCodeableConcept.coding[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite#02
+* valueCodeableConcept.text = "beidseits mittelweit"
+
+Instance: PSB2LichtreaktionRechts
+InstanceOf: AKTIN_PR_pupillenreaktion
+Usage: #inline
+* code.text = "Pupillenreaktion"
+* status = #final
+* subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
+* encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
+* effectiveDateTime = "2024-01-16T18:49:00+01:00"
+* category[art].coding = http://terminology.hl7.org/CodeSystem/observation-category#exam
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
+* bodySite = $SCT#52378001 "Structure of pupil of right eye"
+* valueCodeableConcept.coding[0] = $LOINC#LA25441-9 "Reactive to light"
+* valueCodeableConcept.coding[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion#00
+* valueCodeableConcept.text = "beidseits prompt"
+
+Instance: PSB2LichtreaktionLinks
+InstanceOf: AKTIN_PR_pupillenreaktion
+Usage: #inline
+* code.text = "Pupillenreaktion"
+* status = #final
+* subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
+* encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
+* effectiveDateTime = "2024-01-16T18:49:00+01:00"
+* category[art].coding = http://terminology.hl7.org/CodeSystem/observation-category#exam
+* category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
+* bodySite = $SCT#16089004 "Structure of pupil of left eye"
+* valueCodeableConcept.coding[0] = $LOINC#LA25441-9 "Reactive to light"
+* valueCodeableConcept.coding[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion#00
+* valueCodeableConcept.text = "beidseits prompt"
 
 Instance: PSB2GCSErst
 InstanceOf: AKTIN_PR_vitalsigns_glasgow_coma_scale
@@ -248,9 +312,6 @@ Usage: #inline
 * category[survey] = http://terminology.hl7.org/CodeSystem/observation-category#survey
 * category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
 * valueQuantity = 12 '1' "Punkte"
-* component[Eye].valueCodeableConcept = $LOINC#LA6555-2 "Eye opening to verbal command"
-* component[Verbal].valueCodeableConcept = $LOINC#LA6560-2 "Confused"
-* component[Motor].valueCodeableConcept = $LOINC#LA6566-9 "Localizing pain"
 
 Instance: PSB2AtemfrequenzAbschluss
 InstanceOf: AKTIN_PR_vitalsigns_atemfrequenz
@@ -402,6 +463,14 @@ Description: "Dokument-Bundle des Rettungsdienstes zum Storyboard 2 mit angenomm
 * entry[23].resource = PSB2Verdachtsdiagnose
 * entry[24].fullUrl = "urn:uuid:b7213706-7401-5096-b7ce-2d536b53820b"
 * entry[24].resource = PSB2Infusion
+* entry[25].fullUrl = "urn:uuid:0d6f3a52-5c0e-4b7e-9a41-2f8f1c3e7a10"
+* entry[25].resource = PSB2PupilleRechts
+* entry[26].fullUrl = "urn:uuid:8b1e6c74-93a2-4d5f-b0c6-71e2a4d95f33"
+* entry[26].resource = PSB2PupilleLinks
+* entry[27].fullUrl = "urn:uuid:c47a9e15-2b68-4f03-8d7a-5e916b0c2d48"
+* entry[27].resource = PSB2LichtreaktionRechts
+* entry[28].fullUrl = "urn:uuid:f2905b83-6e1d-4c97-a35b-0d48c7e61a92"
+* entry[28].resource = PSB2LichtreaktionLinks
 
 Instance: aktin-beispiel-prae-storyboard2-qr
 InstanceOf: QuestionnaireResponse
@@ -512,6 +581,12 @@ Description: "Auszug einer QuestionnaireResponse zum Questionnaire Erfassung Not
 * item[3].item[15].linkId = "GCSMotorischBeinLinks1"
 * item[3].item[15].text = "GCS Motorik Bein links"
 * item[3].item[15].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion#04 "lokalisiert"
+* item[3].item[19].linkId = "Pupillenweite1"
+* item[3].item[19].text = "Pupillenweite"
+* item[3].item[19].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite#02 "beidseits mittelweit"
+* item[3].item[20].linkId = "Lichtreaktion1"
+* item[3].item[20].text = "Lichtreaktion"
+* item[3].item[20].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion#00 "beidseits prompt"
 * item[3].item[18].linkId = "qSOFA"
 * item[3].item[18].text = "qSOFA-Score"
 * item[3].item[18].answer.valueInteger = 3

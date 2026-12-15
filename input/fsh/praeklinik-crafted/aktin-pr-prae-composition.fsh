@@ -57,7 +57,7 @@ Description: "Klinisch relevante Angaben aus einem Notfalleinsatz des Rettungsdi
       http://loinc.org#29545-1 "Physical findings note"
     )
   * entry MS
-  * entry only Reference(AKTIN_PR_prae_bewusstseinslage or AKTIN_PR_prae_neurologische_auffaelligkeit or AKTIN_PR_pupillenweite or AKTIN_PR_pupillenreaktion or AKTIN_PR_prae_extremitaetenbewegung or AKTIN_PR_prae_ekg_befund or AKTIN_PR_prae_herzrhythmus or AKTIN_PR_prae_atmung or AKTIN_PR_prae_hautbefund or AKTIN_PR_prae_psychischer_zustand)
+  * entry only Reference(AKTIN_PR_prae_bewusstseinslage or AKTIN_PR_prae_neurologische_auffaelligkeit or AKTIN_PR_pupillenweite or AKTIN_PR_pupillenreaktion or AKTIN_PR_prae_pupillensymmetrie or AKTIN_PR_prae_pupillenform or AKTIN_PR_prae_extremitaetenbewegung or AKTIN_PR_prae_ekg_befund or AKTIN_PR_prae_herzrhythmus or AKTIN_PR_prae_atmung or AKTIN_PR_prae_hautbefund or AKTIN_PR_prae_psychischer_zustand)
 
 // Verdachtsdiagnosen
 * section contains sectionVerdachtsdiagnosen ..1

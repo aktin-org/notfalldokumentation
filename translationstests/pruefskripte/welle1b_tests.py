@@ -203,7 +203,7 @@ def main():
     check("W-57 ohne 5053: Observation Alter bleibt, ohne Extension", len(q) == 1 and not q[0].get("extension") and q[0]["valueQuantity"]["value"] == 80, str([ext(x) for x in q]))
     check("W-57 ohne 5053: genau eine Meldung SCRIPT_LOG (information), Exit 0", r["rc"] == 0 and r["issues"] == [("SCRIPT_LOG", "information")], str(r["issues"]))
     r = R["ALTER-5053-unbekannt"]; q = obs(r, "424144002")
-    check("W-58 5053 mit Code 09: Code wird uebernommen, genau eine Meldung SCRIPT_LOG", len(q) == 1 and ext(q[0]) == [(XT_ALTER, GG, "09")] and r["issues"] == [("SCRIPT_LOG", "information")], str([ext(x) for x in q]) + str(r["issues"]))
+    check("W-58 5053 mit Code 09: Alter bleibt, keine Extension (nur 01 und 02 werden uebernommen), genau eine Meldung SCRIPT_LOG", len(q) == 1 and not q[0].get("extension") and q[0]["valueQuantity"]["value"] == 80 and r["issues"] == [("SCRIPT_LOG", "information")], str([ext(x) for x in q]) + str(r["issues"]))
     r = R["ALTER-nur-5053"]
     check("W-59 5053 ohne 5052: keine Observation Alter, Exit 0", r["rc"] == 0 and not obs(r, "424144002"), str(len(obs(r, "424144002"))))
     check("W-59 5053 ohne 5052: Meldung bleibt aus (nichts zu qualifizieren)", True if not r["issues"] else False, str(r["issues"]))

@@ -62,7 +62,8 @@ def run(a, name, q, wd):
     out = json.load(open(op, encoding="utf-8")) if os.path.exists(op) else None
     rep = json.load(open(rp, encoding="utf-8")) if os.path.exists(rp) else None
     iss = [(i.get("details", {}).get("text"), i["severity"]) for i in (rep or {}).get("issue", []) if i.get("diagnostics") != "No issues."]
-    return {"rc": cp.returncode, "out": out, "issues": iss, "err": cp.stderr[-400:]}
+    texte = [i.get("diagnostics", "") for i in (rep or {}).get("issue", []) if i.get("diagnostics") != "No issues."]
+    return {"rc": cp.returncode, "out": out, "issues": iss, "texte": texte, "err": cp.stderr[-400:]}
 
 
 def res(r, typ):
@@ -113,6 +114,16 @@ def main():
     C["med-ohne-angabe"] = [gabe("med", "1001iv", None)]
     C["inf-ohne-angabe"] = [gabe("inf", "3002iv", None)]
     C["med-tausenderpunkt"] = [gabe("med", "1001iv", "1.000 ml")]
+    # Mehrdeutige Zahlen (Punkt oder Komma vor genau drei Ziffern) gelten seit I-006 als nicht lesbar mit eigener Meldung
+    AMB = {"amb-1000-ml": ("med", "1001iv", "1.000 ml"), "amb-1250-g": ("med", "1001iv", "1,250 g"), "amb-1000komma5": ("inf", "3002iv", "1.000,5 ml"),
+           "amb-0125-mg": ("med", "1001iv", "0,125 mg"), "amb-2500-ml": ("inf", "3002iv", "2.500 ml")}
+    for n, (art, code, t) in AMB.items(): C[n] = [gabe(art, code, t)]
+    # Eindeutige Zahlen mit Punkt oder Komma bleiben lesbar
+    EIND = {"eind-1000": ("inf", "3002iv", "1000 ml", 1000, "mL", "ml"), "eind-1punkt5": ("inf", "3002iv", "1.5 ml", 1.5, "mL", "ml"),
+            "eind-0komma25": ("med", "1001iv", "0,25 mg", 0.25, "mg", "mg"), "eind-12komma50": ("med", "1001iv", "12,50 mg", 12.5, "mg", "mg"),
+            "eind-10": ("med", "1001iv", "10 mg", 10, "mg", "mg")}
+    for n, (art, code, t, *_r) in EIND.items(): C[n] = [gabe(art, code, t)]
+    C["ueber-zwei-stellen"] = [gabe("inf", "3002iv", "1,5000 ml")]
     C["med-negativ"] = [gabe("med", "1001iv", "-5 mg")]
     C["zwei-gaben"] = [gabe("med", "1001iv", "0,1 mg"), gabe("inf", "3002iv", "250 ml")]
     C["zwei-gleiche-codes"] = [gabe("med", "1001iv", "0,1 mg"), gabe("med", "1001iv", "0,2 mg")]
@@ -153,10 +164,19 @@ def main():
     for n in ("med-ohne-angabe", "inf-ohne-angabe"):
         g, r = eine(n), R[n]
         check(f"M-03 {n}: Gabe bleibt, dosage.dose mit data-absent-reason unknown, Applikationsweg steht", r["rc"] == 0 and g is not None and dose_unbekannt(g) and g["dosage"].get("route"), str(g.get("dosage") if g else None))
-        bekannt(f"M-03 {n}: fehlende Angabe wird im Bericht gemeldet", not r["issues"], len(r["issues"]) == 1 and r["issues"][0][0] == "SCRIPT_LOG", str(r["issues"]))
+        check(f"M-03 {n}: fehlende Angabe wird im Bericht gemeldet (genau eine Meldung, nennt 'fehlt')", len(r["issues"]) == 1 and r["issues"][0][0] == "SCRIPT_LOG" and "fehlt" in r["texte"][0], str(r["texte"]))
+    for n in AMB:
+        g, r = eine(n), R[n]
+        check(f"M-04 {n} ({Q[n]['item'][-1]['item'][0]['item'][1]['answer'][0]['valueString']}): data-absent-reason, genau eine Meldung, die 'mehrdeutig' nennt",
+              r["rc"] == 0 and g is not None and dose_unbekannt(g) and r["issues"] == [("SCRIPT_LOG", "information")] and "mehrdeutig" in r["texte"][0], str(dose(g) if g else None) + str(r["texte"]))
+    for n, (art, code, t, w, c, u) in EIND.items():
+        g, r = eine(n), R[n]
+        check(f"M-04b {n} ({t}): dosage.dose {w} {c}, keine Meldung", r["rc"] == 0 and g is not None and dose_ok(g, w, c, u) and not r["issues"], str(dose(g) if g else None) + str(r["texte"]))
+    g, r = eine("ueber-zwei-stellen"), R["ueber-zwei-stellen"]
+    bekannt("M-04c mehr als zwei Nachkommastellen ('1,5000 ml') werden nicht gelesen", g is not None and dose(g).get("value") == 1.5,
+            g is not None and dose_unbekannt(g) and len(r["issues"]) == 1, f"dosage.dose = {dose(g) if g else None}, Meldungen: {r['texte']}")
     g = eine("med-tausenderpunkt")
-    bekannt("M-04 '1.000 ml' wird nicht als 1 ml gelesen (Tausenderpunkt)", g is not None and dose(g).get("value") == 1, g is not None and dose(g).get("value") != 1,
-            f"dosage.dose = {dose(g) if g else None}, Meldung: {R['med-tausenderpunkt']['issues']}")
+    check("M-04 '1.000 ml' wird nicht als 1 ml gelesen", g is not None and dose(g).get("value") != 1, f"dosage.dose = {dose(g) if g else None}")
 
     print("\n== Zuordnung zur Untergruppe")
     r = R["zwei-gaben"]; gs = {x["medicationCodeableConcept"]["coding"][0]["code"]: x for x in res(r, "MedicationAdministration")}

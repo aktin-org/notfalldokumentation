@@ -81,6 +81,14 @@ Als Beispiele für Pre-Population aus der AKTIN Akte für die summarischen, spez
 
 <p> </p>
 
+<a name="rationale"></a>
+#### Flankierendes Rationale des vorliegenden Leitfadens
+
+<div class="alert alert-success" role="alert" markdown="1">Das Konzept dieses Leitfadens – vor allem der Teil für die präklinische Notfallversorgung – hat ein Ziel: Hersteller, die die Datensätze bisher umgesetzt haben, sollen mit möglichst geringem Aufwand in das FHIR-Ökosystem einsteigen können.
+
+Deshalb nutzt der Leitfaden FHIR-Questionnaires. Sie lassen sich ohne großen Aufwand aus den bereits umgesetzten Datensätzen befüllen. Dabei wird auch Gebrauch gemacht von den „Feldnamen“ in den bisherigen Implementierungen. Zugleich sind die Datensätze in FHIR ausgedrückt und können innerhalb des FHIR-Ökosystems übertragen werden. Aus ihnen entstehen mit der FHIR Mapping Language vor allem klinisch relevante FHIR-Ressourcen, so dass die Daten in diesem Format die Patientin oder den Patienten in der weiteren Versorgung begleiten.
+</div>
+
 <a name="fml"></a>
 #### Transformation mit der FHIR Mapping Language
 
@@ -127,16 +135,6 @@ Dieser Leitfaden wählt das Verfahren mit StructureMaps, weil die Transformation
 4. **Feste Angaben kommen aus dem Modul.** Die QuestionnaireResponse liefert den Wert. Was die Ressource darüber hinaus braucht, setzt das Modul als Konstante: das Profil, den Status und den Code der Beobachtung. Das Zielprofil legt dieselben Angaben fest. Die Validierung des Ergebnisses gegen das Profil deckt eine Abweichung auf.
 5. **Werte laufen über ConceptMaps.** Das Modul übersetzt den Code der Spezifikation mit `translate()`. Der ursprüngliche Code bleibt als weiteres Coding erhalten. Für Sonderwerte hat jedes Modul eine eigene Regel, die `dataAbsentReason` füllt.
 6. **Verweise entstehen im selben Lauf.** `subject` und `encounter` zeigen auf die Person und den Einsatz, die das Hauptskript angelegt hat. Den Abgleich mit einer im Krankenhaus schon bekannten Person leistet das empfangende System.
-
-<div class="alert alert-success" role="alert" markdown="1">
-**Warum die `linkId` der Feldname der Spezifikation ist**
-
-Das Konzept dieses Leitfadens für die präklinische Notfallversorgung hat ein Ziel: Hersteller, die die Datensätze bisher umgesetzt haben, sollen mit möglichst geringem Aufwand in das FHIR-Ökosystem einsteigen können.
-
-Deshalb nutzt der Leitfaden FHIR-Questionnaires. Sie lassen sich ohne großen Aufwand aus den bereits umgesetzten Datensätzen befüllen. Zugleich sind sie in FHIR ausgedrückt und können innerhalb des FHIR-Ökosystems übertragen werden. Aus ihnen entstehen mit der FHIR Mapping Language FHIR-Ressourcen, die die Patientin oder den Patienten in der weiteren Versorgung begleiten.
-
-Aus demselben Grund weicht das Questionnaire „Erfassung Notfalleinsatzprotokoll“ von der Konvention ab, die bei Questionnaires aus ART-DECOR üblich ist. Dort ist die `linkId` die OID des zugrunde liegenden Datenelements (Konzepts). Hier tritt der ursprüngliche Feldname des DIVI/MIND-Datensatzes an die Stelle der OID. Der Bezug zum Datenelement bleibt erhalten: `item.definition` verweist auf das Element im logischen Modell der Transaktion, und dieses nennt die OID. Die Questionnaires der Notaufnahme führen weiter die OID als `linkId`.
-</div>
 
 Die Module setzen eine Laufzeitumgebung voraus, der die StructureMaps und alle benötigten ConceptMaps vorliegen. Beides liefert das Paket dieses Leitfadens.
 
@@ -219,6 +217,6 @@ Die weiteren Elemente der Priorität 1 folgen demselben Muster. Alle Module steh
 
 Bei vielen Beobachtungen sind LOINC-Codes vorgesehen, vor allem in den bekannten Bausteinen. So wird Atemfrequenz mit LOINC 9279-1 "Respiratory rate" annotiert. Im Zuge der Förderung der Nutzung von SNOMED-CT wird in den AKTIN-Profilen vielerorts ebenfalls fixe SNOMED-CT Codes zur Annotation genutzt, die sich regelhaft auch in den fachinhaltlichen ART-DECOR Definitionen als Terminologie-Assoziationen wiederfinden.
 
-**SNOMED CT als Referenzterminologie.** SNOMED CT ist die Referenzterminologie der AKTIN Akte „Notfalldokumentation“. Neue Profile legen den Code einer Beobachtung und ihre kodierten Werte in SNOMED CT fest. Eine Ausnahme gilt für abgeleitete Profile: Gibt das Profil, von dem abgeleitet wird, LOINC als primären Code vor und sieht es SNOMED CT als weiteren Code vor oder lässt es ihn zu, dann bleibt LOINC der primäre Code. Das gilt zum Beispiel für die Vitalparameter nach ISiK, bei denen LOINC der Pflichtcode ist. In den neuen Profilen der Präklinik steht ein LOINC-Code als zusätzliches, optionales Coding neben dem SNOMED-CT-Code, wo ein passender Code vorliegt. Die Codes stammen aus dem LOINC-Panel 88677-0, das die DIVI für das MIND-Protokoll eingerichtet hat. Gibt es weder in SNOMED CT noch in LOINC einen passenden Code, führt das Code System [AKTIN-Codes für Beobachtungen ohne Standardcode](CodeSystem-aktin-cs-beobachtungen.html) einen eigenen Code.
+**SNOMED CT als Referenzterminologie.** SNOMED CT ist die Referenzterminologie der AKTIN Akte „Notfalldokumentation“. Neue Profile legen den Code einer Beobachtung und ihre kodierten Werte in SNOMED CT fest. Eine Ausnahme gilt für abgeleitete Profile: Gibt das Profil, von dem abgeleitet wird, LOINC als primären Code vor und sieht es SNOMED CT als weiteren Code vor oder lässt es ihn zu, dann bleibt LOINC der primäre Code. Das gilt zum Beispiel für die Vitalparameter nach ISiK, bei denen LOINC der Pflichtcode ist. In den neuen Profilen der Präklinik steht ein LOINC-Code als zusätzliches, optionales Coding neben dem SNOMED-CT-Code, wo ein passender Code vorliegt. Die Codes stammen aus dem LOINC-Panel 88677-0, das die DIVI für das MIND-Protokoll eingerichtet hat. Eine zweite Ausnahme gilt für kodierte Werte, für die SNOMED CT kein passendes Konzept führt und eine übernommene Vorgabe LOINC nutzt: Die Lichtreaktion der Pupille und die Pupillenform tragen die LOINC-Antwortcodes aus den Pupillenprofilen der Medizininformatik-Initiative (MII). SNOMED CT kennt für die Lichtreaktion keine Abstufung „prompt“ und „träge“. Gibt es weder in SNOMED CT noch in LOINC einen passenden Code, führt das Code System [AKTIN-Codes für Beobachtungen ohne Standardcode](CodeSystem-aktin-cs-beobachtungen.html) einen eigenen Code.
 
 {% include img.html img="TermAssocBeispiel.png" caption="Mehrere Terminologie-Assoziationen am Beispiel der Atemfrequenz" width="70%" %}

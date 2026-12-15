@@ -32,6 +32,7 @@ imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"
 // Dosis und Infusionsmenge sind Freitext und stehen in dosage.text. Ist die Angabe eine Zahl
 // mit einer der Einheiten ml, mg, g oder µg, steht sie zusätzlich in dosage.dose. Zulässig sind höchstens zwei
 // Nachkommastellen. Eine Zahl mit Punkt oder Komma vor genau drei Ziffern ist mehrdeutig und gilt als nicht lesbar.
+// Ausnahme: Steht vor dem Trenner nur eine Null (0,125 mg), ist die Zahl eindeutig, denn eine Tausendergruppe folgt nie auf eine Null.
 // Der Code der Spezifikation steht ohne Anzeigenamen im Medikament, der Anzeigename der Antwort in medication.text. Die Zuordnung zum
 // Medikament ergibt sich aus der Untergruppe, nicht mehr aus der Reihenfolge der Antworten.
 // Zeitbezug einer Gabe ist der Einsatzzeitraum (5043 bis 5049), ersatzweise der Zeitpunkt der Dokumentation.
@@ -111,20 +112,20 @@ group Medikationsgabe(source qr : QuestionnaireResponse, source eintrag, source 
       angabe.answer as wert then {
         wert.value as text -> dosierung.text = text "dosisText";
         // Ist die Angabe eine Zahl mit einer der Einheiten ml, mg, g oder µg, steht sie zusätzlich als Menge in dosage.dose.
-        wert where (value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(ml|mL|ML) *$')) -> dosierung.dose as dosis, dosis.value = evaluate(wert, value.replaceMatches('[^0-9.,]', '').replace(',', '.').toDecimal()), dosis.unit = 'ml', dosis.system = 'http://unitsofmeasure.org', dosis.code = 'mL' "dosisInMl";
-        wert where (value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(mg|MG) *$')) -> dosierung.dose as dosis, dosis.value = evaluate(wert, value.replaceMatches('[^0-9.,]', '').replace(',', '.').toDecimal()), dosis.unit = 'mg', dosis.system = 'http://unitsofmeasure.org', dosis.code = 'mg' "dosisInMg";
-        wert where (value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(g|G) *$')) -> dosierung.dose as dosis, dosis.value = evaluate(wert, value.replaceMatches('[^0-9.,]', '').replace(',', '.').toDecimal()), dosis.unit = 'g', dosis.system = 'http://unitsofmeasure.org', dosis.code = 'g' "dosisInG";
-        wert where (value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(µg|ug|mcg) *$')) -> dosierung.dose as dosis, dosis.value = evaluate(wert, value.replaceMatches('[^0-9.,]', '').replace(',', '.').toDecimal()), dosis.unit = 'µg', dosis.system = 'http://unitsofmeasure.org', dosis.code = 'ug' "dosisInMikrogramm";
+        wert where (value.matches('^ *([0-9]+([.,][0-9]{1,2})?|0[.,][0-9]{3}) *(ml|mL|ML) *$')) -> dosierung.dose as dosis, dosis.value = evaluate(wert, value.replaceMatches('[^0-9.,]', '').replace(',', '.').toDecimal()), dosis.unit = 'ml', dosis.system = 'http://unitsofmeasure.org', dosis.code = 'mL' "dosisInMl";
+        wert where (value.matches('^ *([0-9]+([.,][0-9]{1,2})?|0[.,][0-9]{3}) *(mg|MG) *$')) -> dosierung.dose as dosis, dosis.value = evaluate(wert, value.replaceMatches('[^0-9.,]', '').replace(',', '.').toDecimal()), dosis.unit = 'mg', dosis.system = 'http://unitsofmeasure.org', dosis.code = 'mg' "dosisInMg";
+        wert where (value.matches('^ *([0-9]+([.,][0-9]{1,2})?|0[.,][0-9]{3}) *(g|G) *$')) -> dosierung.dose as dosis, dosis.value = evaluate(wert, value.replaceMatches('[^0-9.,]', '').replace(',', '.').toDecimal()), dosis.unit = 'g', dosis.system = 'http://unitsofmeasure.org', dosis.code = 'g' "dosisInG";
+        wert where (value.matches('^ *([0-9]+([.,][0-9]{1,2})?|0[.,][0-9]{3}) *(µg|ug|mcg) *$')) -> dosierung.dose as dosis, dosis.value = evaluate(wert, value.replaceMatches('[^0-9.,]', '').replace(',', '.').toDecimal()), dosis.unit = 'µg', dosis.system = 'http://unitsofmeasure.org', dosis.code = 'ug' "dosisInMikrogramm";
       } "dosisAntwort";
       // Eine Zahl mit Punkt oder Komma vor genau drei Ziffern ist mehrdeutig: „1.000 ml“ kann einen Liter oder einen Milliliter meinen.
       // Das Modul rät nicht. Die Angabe gilt als nicht lesbar und bekommt eine eigene Meldung.
-      angabe.answer as wert where (value.matches('^ *[0-9]+[.,][0-9]{3}([.,][0-9]+)? *[^0-9 ].*$')) log ('Dosis oder Infusionsmenge (5202, 5203): Zahl mit Punkt oder Komma vor genau drei Ziffern ist mehrdeutig (Tausendertrennung oder Dezimalstelle), die Angabe steht nur als Text in der Dosierung') "dosisMehrdeutig";
-      angabe.answer as wert where (value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(ml|mL|ML|mg|MG|g|G|µg|ug|mcg) *$').not() and value.matches('^ *[0-9]+[.,][0-9]{3}([.,][0-9]+)? *[^0-9 ].*$').not()) log ('Dosis oder Infusionsmenge (5202, 5203): nicht als Zahl mit Einheit lesbar, die Angabe steht nur als Text in der Dosierung') "dosisNurText";
+      angabe.answer as wert where (value.matches('^ *([1-9][0-9]*|0[0-9]+)[.,][0-9]{3}([.,][0-9]+)? *[^0-9 ].*$')) log ('Dosis oder Infusionsmenge (5202, 5203): Zahl mit Punkt oder Komma vor genau drei Ziffern ist mehrdeutig (Tausendertrennung oder Dezimalstelle), die Angabe steht nur als Text in der Dosierung') "dosisMehrdeutig";
+      angabe.answer as wert where (value.matches('^ *([0-9]+([.,][0-9]{1,2})?|0[.,][0-9]{3}) *(ml|mL|ML|mg|MG|g|G|µg|ug|mcg) *$').not() and value.matches('^ *([1-9][0-9]*|0[0-9]+)[.,][0-9]{3}([.,][0-9]+)? *[^0-9 ].*$').not()) log ('Dosis oder Infusionsmenge (5202, 5203): nicht als Zahl mit Einheit lesbar, die Angabe steht nur als Text in der Dosierung') "dosisNurText";
     } "dosisOderMenge";
     // FHIR R4 verlangt dosage.dose oder dosage.rate, sobald dosage vorhanden ist (mad-1). Der Applikationsweg steht in dosage.
     // Fehlt eine lesbare Menge, trägt dosage.dose deshalb nur die Angabe, dass der Wert unbekannt ist.
     eintrag where (item.where(linkId = 'MedikamentengabeDosis' or linkId = 'InfusionsgabeMenge').answer.empty()) log ('Dosis oder Infusionsmenge (5202, 5203) fehlt: Die Dosierung trägt den Applikationsweg und die Angabe, dass die Menge unbekannt ist') "dosisFehlt";
-    eintrag where (item.where(linkId = 'MedikamentengabeDosis' or linkId = 'InfusionsgabeMenge').answer.where(value.matches('^ *[0-9]+([.,][0-9]{1,2})? *(ml|mL|ML|mg|MG|g|G|µg|ug|mcg) *$')).empty()) -> dosierung.dose as dosis, dosis.extension as grund, grund.url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason', grund.value = create('code') as unbekannt, unbekannt.value = 'unknown' "dosisUnbekannt";
+    eintrag where (item.where(linkId = 'MedikamentengabeDosis' or linkId = 'InfusionsgabeMenge').answer.where(value.matches('^ *([0-9]+([.,][0-9]{1,2})?|0[.,][0-9]{3}) *(ml|mL|ML|mg|MG|g|G|µg|ug|mcg) *$')).empty()) -> dosierung.dose as dosis, dosis.extension as grund, grund.url = 'http://hl7.org/fhir/StructureDefinition/data-absent-reason', grund.value = create('code') as unbekannt, unbekannt.value = 'unknown' "dosisUnbekannt";
   } "dosierung";
 }
 

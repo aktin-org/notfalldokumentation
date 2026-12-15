@@ -6,3 +6,5 @@ Alias: $aktin-cs-identifier-type = http://aktin.org/fhir/CodeSystem/aktin-cs-ide
 Alias: $ATC = http://fhir.de/CodeSystem/bfarm/atc
 Alias: $ISiKDiagnose = https://gematik.de/fhir/isik/StructureDefinition/ISiKDiagnose
 Alias: $mii-vs-pupillen-bodysite = https://gematik.de/fhir/isik/ValueSet/mii-vs-icu-bodysite-observation-pupillenbefund
+Alias: $mii-vs-pupillensymmetrie = https://gematik.de/fhir/isik/ValueSet/mii-vs-icu-code-observation-pupillensymmetrie
+Alias: $mii-vs-pupillenform = https://gematik.de/fhir/isik/ValueSet/mii-vs-icu-code-oservation-pupillenform-loinc

@@ -56,8 +56,13 @@ python3 translationstests/pruefskripte/kvnr_tests.py --base translationstests --
 
 Die Prüfung der Meldungen im Bericht (`SCRIPT_LOG`) setzt die Runtime nach VA-36 voraus (Jar ab 15.12.2026). Mit einem älteren Jar bestehen die Prüfungen zu den Meldungen nicht. Mit `--extra-cp <Ordner>` lässt sich ein Ordner geänderter Klassen vor das Jar stellen.
 
-Stand der Läufe am 15.12.2026 (Java 21, Jar vom 15.12., Paket vom 15.12. 08:40 Uhr): Hauptskript 87 bestanden, 0 Fehler, 3 bekannte Abweichungen; Module (Befunde) 82/0; Vitalparameter 44/0; zweite Hälfte der Welle 1 50/0; Medikation 32/0 mit 4 bekannten Abweichungen; Name der Person 12/12; Versichertennummer 12/12.
+Stand der Läufe am 15.12.2026 nach I-006 (Java 21, Jar vom 15.12., Paket vom 15.12. 11:31 Uhr, Maps aus `input/maps` vom 10:38 Uhr): Hauptskript 91 bestanden, 0 Fehler, 2 bekannte Abweichungen (D-02, R-01); Module (Befunde) 82/0; Vitalparameter 44/0; zweite Hälfte der Welle 1 50/0; Medikation 47/0, keine Abweichung mehr; Name der Person 12/12; Versichertennummer 12/12. `kvnr_tests.py` und `vitalparameter_tests.py` kennen die Option `--work` nicht.
 
 ## Ergebnis
 
 `PASS` ist bestanden, `FAIL` ein Fehler, `ABW` eine bekannte Abweichung, die ausdrücklich geprüft wird (das Verhalten ist heute so, aber nicht gewollt). `BEFUND` ist eine Feststellung ohne Prüfung. `docnorm.py` vergleicht Dokumente ohne Kennungen und mit strukturellem Vergleich der Verweise. Mit `lenient=True` gelten Codings und Kategorien als Mengen, und der Text der Abschnitte bleibt außer Betracht. Die Kategorien eines Befund-Profils sind offene Slices ohne Reihenfolge und werden immer als Menge verglichen.
+
+**Profilvalidierung.** `validate_bundles.sh` ruft den HL7-Validator (7.0.10) mit `-tx n/a` gegen `output/package.tgz` auf und meldet je Bundle die Zahl der Fehler und Warnungen (Exit 0 nur ohne Fehler). Codes sind dabei nicht geprüft. Die Pakete des Validators liegen im Ordner `<fhir-home>/.fhir/packages` (entpackte `packages.zip` im Wurzelverzeichnis des Repos):
+```bash
+bash translationstests/pruefskripte/validate_bundles.sh <validator_cli.jar> <fhir-home> output/package.tgz <ausgabeordner> bundle1.json bundle2.json
+```

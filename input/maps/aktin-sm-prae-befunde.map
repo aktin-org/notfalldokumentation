@@ -25,7 +25,13 @@ imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"
 //   Psychischer Zustand (5091)                          aktin-pr-prae-psychischer-zustand
 //   Kraft je Extremität (5103 bis 5106)                 aktin-pr-prae-extremitaetenbewegung
 //   Herzaktion rhythmisch (5113)                        aktin-pr-prae-herzrhythmus
-// Die Pupillenbefunde (5092, 5093, 5107 bis 5110) folgen, sobald ihr Modell entschieden ist.
+//   Pupillenweite (5107, 5108, ersatzweise 5092)        aktin-pr-pupillenweite
+//   Lichtreaktion (5109, 5110, ersatzweise 5093)        aktin-pr-pupillenreaktion
+//   Anisokorie (Wert von 5092)                          aktin-pr-prae-pupillensymmetrie
+//   Entrundung (Wert von 5107, 5108)                    aktin-pr-prae-pupillenform
+// Pupillen: Die Felder je Seite führen. Die Angabe für beide Augen (5092, 5093) gilt für ein Auge nur, wenn sein Feld
+// je Seite leer ist. Die Werte „entrundet“ ohne Seite, „Seitendifferenz“, „Sonstige“ und „keine“ als Weite haben keine
+// Abbildung. Die Transformation meldet sie und läuft weiter. Die Lichtreaktion trägt LOINC-Antwortcodes wie bei der MII.
 //
 // Woher kommt was:
 //   WO (Anker ist die linkId)   Erstbefund: Gruppe 5074, Zeitpunkt 5095. Abschlussbefund: Gruppe 5206, Zeitpunkt 5222
@@ -38,14 +44,14 @@ imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"
 //   Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,
 //                               über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].
 //   Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.
-//   Observation.bodySite        nur Kraft je Extremität: Konstante je Feld
+//   Observation.bodySite        Kraft je Extremität und Pupillen: Konstante je Feld
 //   subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat
 //   id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt
 //   Mehrfach belegbare Felder   je Antwort eine eigene Observation
 
 group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle, target dokument : Composition, target patient : Reference, target einsatz : Reference) {
   // Abschnitt Befunde (LOINC 29545-1). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat.
-  qr where (item.where(linkId = 'ErsteMesswerteUndBefunde' or linkId = 'AbschlussBefundeBT').item.where(linkId = 'Bewusstsein1' or linkId = 'NeurologischeAuffaelligkeiten1' or linkId = 'EKGBefund1' or linkId = 'Atmung1' or linkId = 'Hautbefunde' or linkId = 'Psyche1' or linkId = 'NeurologischeAuffaelligkeitenSonstige1' or linkId = 'ExtremitaetenbewegungArmRechts1' or linkId = 'ExtremitaetenbewegungArmLinks1' or linkId = 'ExtremitaetenbewegungBeinRechts1' or linkId = 'ExtremitaetenbewegungBeinLinks1' or linkId = 'HerzfrequenzRhythmisch1' or linkId = 'Bewusstsein2').answer.exists()) -> dokument.section as abschnitt then {
+  qr where (item.where(linkId = 'ErsteMesswerteUndBefunde' or linkId = 'AbschlussBefundeBT').item.where(linkId = 'Bewusstsein1' or linkId = 'NeurologischeAuffaelligkeiten1' or linkId = 'EKGBefund1' or linkId = 'Atmung1' or linkId = 'Hautbefunde' or linkId = 'Psyche1' or linkId = 'NeurologischeAuffaelligkeitenSonstige1' or linkId = 'ExtremitaetenbewegungArmRechts1' or linkId = 'ExtremitaetenbewegungArmLinks1' or linkId = 'ExtremitaetenbewegungBeinRechts1' or linkId = 'ExtremitaetenbewegungBeinLinks1' or linkId = 'HerzfrequenzRhythmisch1' or linkId = 'Bewusstsein2' or linkId = 'Pupillenweite1' or linkId = 'Lichtreaktion1' or linkId = 'PupillenweiteRechts1' or linkId = 'PupillenweiteLinks1' or linkId = 'LichtreaktionRechts1' or linkId = 'LichtreaktionLinks1').answer.exists()) -> dokument.section as abschnitt then {
     qr -> abschnitt.title = 'Befunde' "titel";
     qr -> abschnitt.code as code, code.coding as c, c.system = 'http://loinc.org', c.code = '29545-1', c.display = 'Physical findings note', code.text = 'Befunde' "code";
     qr -> abschnitt.text as text, text.status = 'generated', text.div = '<div xmlns="http://www.w3.org/1999/xhtml">Befunde: siehe die strukturierten Einträge dieses Abschnitts.</div>' "text";
@@ -139,6 +145,87 @@ group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle
           antwort then Bewusstseinslage(antwort, obs) "befund";
         } "observation5207";
       } "feld5207";
+      // Pupillen (5092, 5093, 5107 bis 5110). Die Felder je Seite führen. Die Angabe für beide Augen gilt für ein Auge nur,
+      // wenn sein Feld je Seite leer ist. Vorbild der Zielprofile sind die Pupillenprofile der MII.
+      // Pupillenweite rechts (5107)
+      gruppe.item as feld where (linkId = 'PupillenweiteRechts1') then {
+        feld.answer as antwort where (value.code = '01' or value.code = '02' or value.code = '03' or value.code = '-1' or value.code = '99') -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '52378001', c.display = 'Structure of pupil of right eye' "auge";
+          antwort then Pupillenweite(antwort, obs) "befund";
+        } "weite5107";
+        feld.answer as antwort where (value.code = '04') -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '52378001', c.display = 'Structure of pupil of right eye' "auge";
+          antwort then Pupillenform(antwort, obs) "befund";
+        } "form5107";
+        feld.answer as antwort where (value.code = '00') log ('Pupillenweite je Seite (5107): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.') "keine5107";
+      } "feld5107";
+      // Pupillenweite links (5108)
+      gruppe.item as feld where (linkId = 'PupillenweiteLinks1') then {
+        feld.answer as antwort where (value.code = '01' or value.code = '02' or value.code = '03' or value.code = '-1' or value.code = '99') -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '16089004', c.display = 'Structure of pupil of left eye' "auge";
+          antwort then Pupillenweite(antwort, obs) "befund";
+        } "weite5108";
+        feld.answer as antwort where (value.code = '04') -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '16089004', c.display = 'Structure of pupil of left eye' "auge";
+          antwort then Pupillenform(antwort, obs) "befund";
+        } "form5108";
+        feld.answer as antwort where (value.code = '00') log ('Pupillenweite je Seite (5108): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.') "keine5108";
+      } "feld5108";
+      // Lichtreaktion rechts (5109)
+      gruppe.item as feld where (linkId = 'LichtreaktionRechts1') then {
+        feld.answer as antwort where (value.code = '00' or value.code = '01' or value.code = '02' or value.code = '-1' or value.code = '99') -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '52378001', c.display = 'Structure of pupil of right eye' "auge";
+          antwort then Lichtreaktion(antwort, obs) "befund";
+        } "reaktion5109";
+      } "feld5109";
+      // Lichtreaktion links (5110)
+      gruppe.item as feld where (linkId = 'LichtreaktionLinks1') then {
+        feld.answer as antwort where (value.code = '00' or value.code = '01' or value.code = '02' or value.code = '-1' or value.code = '99') -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '16089004', c.display = 'Structure of pupil of left eye' "auge";
+          antwort then Lichtreaktion(antwort, obs) "befund";
+        } "reaktion5110";
+      } "feld5110";
+      // Pupillenweite ohne Seitenangabe (5092)
+      gruppe.item as feld where (linkId = 'Pupillenweite1') then {
+        feld.answer as antwort where ((value.code = '01' or value.code = '02' or value.code = '03' or value.code = '-1' or value.code = '99') and %gruppe.item.where(linkId = 'PupillenweiteRechts1').answer.empty()) -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '52378001', c.display = 'Structure of pupil of right eye' "auge";
+          antwort then Pupillenweite(antwort, obs) "befund";
+        } "weite5092rechts";
+        feld.answer as antwort where ((value.code = '01' or value.code = '02' or value.code = '03' or value.code = '-1' or value.code = '99') and %gruppe.item.where(linkId = 'PupillenweiteLinks1').answer.empty()) -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '16089004', c.display = 'Structure of pupil of left eye' "auge";
+          antwort then Pupillenweite(antwort, obs) "befund";
+        } "weite5092links";
+        feld.answer as antwort where (value.code = '04') -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '67019001', c.display = 'Structure of pupil of both eyes' "auge";
+          antwort then Pupillensymmetrie(antwort, obs) "befund";
+        } "symmetrie5092";
+        feld.answer as antwort where (value.code = '05') log ('Pupillenweite (5092): Der Wert 05 (entrundet) nennt keine Seite und wird nicht übernommen.') "entrundet5092";
+        feld.answer as antwort where (value.code = '98') log ('Pupillenweite (5092): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.') "sonstige5092";
+      } "feld5092";
+      // Lichtreaktion ohne Seitenangabe (5093)
+      gruppe.item as feld where (linkId = 'Lichtreaktion1') then {
+        feld.answer as antwort where ((value.code = '00' or value.code = '01' or value.code = '02' or value.code = '-1' or value.code = '99') and %gruppe.item.where(linkId = 'LichtreaktionRechts1').answer.empty()) -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '52378001', c.display = 'Structure of pupil of right eye' "auge";
+          antwort then Lichtreaktion(antwort, obs) "befund";
+        } "reaktion5093rechts";
+        feld.answer as antwort where ((value.code = '00' or value.code = '01' or value.code = '02' or value.code = '-1' or value.code = '99') and %gruppe.item.where(linkId = 'LichtreaktionLinks1').answer.empty()) -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BefundKopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+          antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '16089004', c.display = 'Structure of pupil of left eye' "auge";
+          antwort then Lichtreaktion(antwort, obs) "befund";
+        } "reaktion5093links";
+        feld.answer as antwort where (value.code = '03') log ('Lichtreaktion (5093): Der Wert 03 (Seitendifferenz) hat keine Abbildung und wird nicht übernommen.') "seitendifferenz5093";
+        feld.answer as antwort where (value.code = '98') log ('Lichtreaktion (5093): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.') "sonstige5093";
+      } "feld5093";
       // Sonstige neurologische Auffälligkeiten (5102): Freitext, Code 74964007 Other
       gruppe.item as feld where (linkId = 'NeurologischeAuffaelligkeitenSonstige1') then {
         feld.answer as antwort -> bundle.entry as eintragImBundle, eintragImBundle.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintragImBundle.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
@@ -284,4 +371,68 @@ group NeurologischeAuffaelligkeitSonstige(source antwort, target obs : Observati
   antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-neurologische-auffaelligkeit' "profil";
   antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '102957003', c.display = 'Neurological finding', code.text = 'Neurologische Auffälligkeit' "code";
   antwort.value as freitext -> obs.value = create('CodeableConcept') as wert, wert.coding as c, c.system = 'http://snomed.info/sct', c.code = '74964007', c.display = 'Other', wert.text = freitext "wert";
+}
+
+// Pupillenweite: ConceptMaps aktin-cm-prae-pupillenweite-seite (Felder je Seite) und aktin-cm-prae-pupillenweite (beide Augen)
+group Pupillenweite(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenweite' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '363953003', c.display = 'Size of pupil (observable entity)', code.text = 'Pupillenweite' "code";
+  antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts') -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite', 'Coding') "snomedSeite";
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite') -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite', 'Coding') "snomedBeide";
+    wertcode -> wert.coding as c then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
+    wertcode.display as anzeige -> wert.text = anzeige "anzeigename";
+  } "wert";
+  antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts') -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite', 'Coding') "grundSeite";
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite') -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite', 'Coding') "grundBeide";
+  } "sonderwert";
+}
+
+// Lichtreaktion: ConceptMaps aktin-cm-prae-lichtreaktion-seite und aktin-cm-prae-lichtreaktion, Ziel sind LOINC-Antwortcodes
+group Lichtreaktion(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenreaktion' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '45832002', c.display = 'Pupil afferent light reaction', code.text = 'Pupillenreaktion' "code";
+  antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion-rechts') -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion-seite', 'Coding') "loincSeite";
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion') -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion', 'Coding') "loincBeide";
+    wertcode -> wert.coding as c then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
+    wertcode.display as anzeige -> wert.text = anzeige "anzeigename";
+  } "wert";
+  antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion-rechts') -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion-seite', 'Coding') "grundSeite";
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion') -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-lichtreaktion', 'Coding') "grundBeide";
+  } "sonderwert";
+}
+
+// Pupillensymmetrie: Wert „Anisokorie“ der Angabe für beide Augen, über aktin-cm-prae-pupillenweite
+group Pupillensymmetrie(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-pupillensymmetrie' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '301942005', c.display = 'Finding of proportion of pupil (finding)', code.text = 'Pupillensymmetrie' "code";
+  antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts') -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite', 'Coding') "snomedSeite";
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite') -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite', 'Coding') "snomedBeide";
+    wertcode -> wert.coding as c then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
+    wertcode.display as anzeige -> wert.text = anzeige "anzeigename";
+  } "wert";
+  antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts') -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite', 'Coding') "grundSeite";
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite') -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite', 'Coding') "grundBeide";
+  } "sonderwert";
+}
+
+// Pupillenform: Wert „entrundet“ der Felder je Seite, über aktin-cm-prae-pupillenweite-seite (LOINC-Antwortcode)
+group Pupillenform(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-pupillenform' "profil";
+  antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '363954009', c.display = 'Pupil shape', code.text = 'Pupillenform' "code";
+  antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts') -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite', 'Coding') "snomedSeite";
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite') -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite', 'Coding') "snomedBeide";
+    wertcode -> wert.coding as c then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
+    wertcode.display as anzeige -> wert.text = anzeige "anzeigename";
+  } "wert";
+  antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite-rechts') -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite-seite', 'Coding') "grundSeite";
+    wertcode where (system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite') -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-pupillenweite', 'Coding') "grundBeide";
+  } "sonderwert";
 }

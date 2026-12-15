@@ -192,7 +192,8 @@ Usage: #inline
 * encounter.reference = "urn:uuid:9dfb916b-3569-4064-baeb-21f071ab69fa"
 * effectiveDateTime = "2024-01-16T19:21:00+01:00"
 * bodySite = $SCT#52378001 "Structure of pupil of right eye"
-* valueCodeableConcept = http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenreaktion#B "prompt"
+* valueCodeableConcept.coding[0] = $LOINC#LA25441-9 "Reactive to light"
+* valueCodeableConcept.coding[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenreaktion#B "prompt"
 
 Instance: SB2PupillenreaktionLinks
 InstanceOf: AKTIN_PR_pupillenreaktion
@@ -202,7 +203,8 @@ Usage: #inline
 * encounter.reference = "urn:uuid:9dfb916b-3569-4064-baeb-21f071ab69fa"
 * effectiveDateTime = "2024-01-16T19:21:00+01:00"
 * bodySite = $SCT#16089004 "Structure of pupil of left eye"
-* valueCodeableConcept = http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenreaktion#B "prompt"
+* valueCodeableConcept.coding[0] = $LOINC#LA25441-9 "Reactive to light"
+* valueCodeableConcept.coding[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenreaktion#B "prompt"
 
 Instance: SB2BGA
 InstanceOf: AKTIN_PR_bga_angefordert

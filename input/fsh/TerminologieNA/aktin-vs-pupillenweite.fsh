@@ -17,6 +17,8 @@ Description: "Pupillenweite nach der Konzeptliste der Datenelemente 18 und 20018
 * http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite#D "weit"
 * http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite#M "mittel"
 * http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenweite#C "eng"
-* $SCT#37125009 "Dilated pupil (finding)"
+// "weit" seit 15.12.2026 als 188557000 "Large pupil" (zuvor das Kindkonzept 37125009 "Dilated pupil"):
+// dieselbe Ebene unter 301938007 "Finding of size of pupil" wie "mittel" und "eng", wie in den Pupillenprofilen der MII.
+* $SCT#188557000 "Large pupil (finding)"
 * $SCT#420335002 "Medium size pupil (finding)"
 * $SCT#301939004 "Constricted pupil (finding)"

@@ -51,7 +51,7 @@ Ein Sonderwert an einer Komponente steht in `component.dataAbsentReason`.
 
 1. **GCS mit Sonderwert, entschieden am 14.12.2026.** Das Profil ist eigenständig, `value[x]` ist 0..1. Bei `-1` und `99` entsteht eine Observation ohne Wert und mit `dataAbsentReason`, wie bei den anderen Feldern.
 2. **GCS-Teilwerte (5096 bis 5101).** Sie gehören zu den Komponenten Eye, Verbal und Motor. Das Protokoll führt die Motorik je Extremität, das Profil kennt eine Komponente. Nicht Teil der Welle 1.
-3. **5208 und 5224.** Das Modul liest 5208 als GCS des Abschlussbefunds. 5224 bleibt unberücksichtigt, die Klärung steht in `DESIDERATA.md` (D-02).
+3. **5208 und 5224.** Das Modul liest 5208 als GCS des Abschlussbefunds. 5224 „GCS-Summe“ ist seit dem 15.12.2026 nicht mehr Teil der Transaktion und des Questionnaire (`DESIDERATA.md`, D-02).
 4. **Weitere Codes der Profile.** Die Profile erlauben zusätzlich Codes nach IEEE 11073. Das Modul setzt sie nicht.
 
 ## Welle 1, zweite Hälfte: Messwerte und Scores
