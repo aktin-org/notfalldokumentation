@@ -36,7 +36,8 @@ group Episodenzusammenfassung(source qr : QuestionnaireResponse, target bundle :
   qr -> bundle.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung' "profil";
   qr -> bundle.type = 'document' "typ";
   // Bundle.timestamp ist ein instant, authored ein dateTime. Der Wert wird als Zeichenkette übernommen.
-  qr.authored as zeit -> bundle.timestamp = create('instant') as zeitstempel, zeitstempel.value = cast(zeit, 'string') "zeitstempel";
+  // Trägt authored nur ein Datum, entsteht kein Zeitstempel: Ein instant verlangt die Uhrzeit.
+  qr.authored as zeit where ($this.toString().length() > 10) -> bundle.timestamp = create('instant') as zeitstempel, zeitstempel.value = cast(zeit, 'string') "zeitstempel";
 
   // Kennung des Bundles, Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle
   // und die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung.
@@ -182,6 +183,8 @@ group Einsatz(source qr : QuestionnaireResponse, target bundle : Bundle, target 
 // Hinweise der Transformation: Fehlt eine Angabe, die das Dokument braucht, gibt die Laufzeitumgebung eine Meldung aus.
 // Die Meldungen nennen keine Werte. Das Dokument entsteht trotzdem.
 group Hinweise(source qr : QuestionnaireResponse) {
+  qr where (authored.exists() and authored.toString().length() <= 10) log ('authored ohne Uhrzeit: Das Bundle bekommt keinen Zeitstempel') "authoredOhneUhrzeit";
+  qr where (item.where(linkId = 'MedikamentoeseTherapie').item.item.answer.exists() and (item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitAlarm').answer.empty() or item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitUebergabePatient').answer.empty())) log ('Alarmierung (5043) oder Patientenübergabe (5049) fehlt: Die Medikationsgaben tragen den Zeitpunkt der Dokumentation statt des Einsatzzeitraums') "einsatzzeitraumFehlt";
   qr where (authored.empty()) log ('authored fehlt: Dokumentdatum, Zeitstempel des Bundles und die Ersatzzeitpunkte der Befunde entfallen') "authoredFehlt";
   qr where (item.where(linkId = 'Strukturdaten').item.where(linkId = 'EinsatzNr').answer.empty()) log ('Einsatznummer (5007) fehlt: Einsatz und Notfallepisode haben keine Kennung') "einsatznummerFehlt";
   qr where (item.where(linkId = 'Strukturdaten').item.where(linkId = 'ProjektID').answer.empty()) log ('Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor') "projektIdFehlt";

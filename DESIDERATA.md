@@ -82,6 +82,12 @@ Zwei Vorgaben von Kai Heitmann ändern die Abwägung. Erstens: Umgehungen sind n
 
 Umgesetzt am selben Tag in den Profilen, den Beispielen und auf der Seite „Profile / Beispiele“. Die Vitalparameter, die Medikationsgabe und die übrigen abgeleiteten Profile bleiben abgeleitet. Die Version am ATC-Coding bleibt Pflicht, sie ist sachlich begründet.
 
+### Nachtrag vom 15.12.2026: Medikationsgabe der Präklinik
+
+Derselbe Grundsatz gilt jetzt für `aktin-pr-prae-medikationsgabe`. Das Profil leitete von ISiKMedikationsVerabreichung ab. Dessen Typprofil für die Dosis (MedicationQuantityDoseForm) verlangt Wert, System und Code. Die Dosis mit data-absent-reason (D-04.6) erfüllt das nicht: Der Validator meldete je Fall drei Fehler an `dosage.dose` und zwei Folgefehler in Composition und Bundle. Ein abgeleitetes Profil kann ein Typprofil nicht lockern.
+
+Das Profil ist deshalb eigenständig, nach dem Vorbild von ISiKMedikationsVerabreichung: Slices für ATC, SNOMED CT und den Applikationsweg wie im Vorbild, mit den Typprofilen von ISiK, aber `dosage.dose` als einfache Menge. Eine Gabe mit lesbarer Menge erfüllt weiterhin das Vorbild. Das Profil der Notaufnahme bleibt abgeleitet.
+
 ### Folgefragen
 
 - ATC-Version: entschieden am 14.12.2026 für das Kommentierungsverfahren, siehe D-05.
@@ -179,7 +185,7 @@ Diese Punkte stammen aus dem Austausch der Agenten (`_AGENTEN_AMAL_IGOR.md`, Ein
 | D-04.3 | Sprache der ATC-Anzeigenamen. Das System der ConceptMap ist das des BfArM, die Anzeigenamen sind die englischen der WHO. | Entschieden von Kai am 14.12.2026: immer englisch. Die Beispiele sind angepasst. | Möglich ist eine Warnung des Validators, wenn das Code System des BfArM deutsche Anzeigenamen führt. |
 | D-04.4 | Zielsystem der Verdachtsdiagnosen (5131): ICD-10-GM oder SNOMED CT | kein Ziel, die Condition trägt nur den Code der Spezifikation | Es gibt keine ConceptMap und kein Modul. |
 | D-04.5 | Reihenfolge der Einträge im Bundle | Composition an erster Stelle, der Rest folgt den Regeln des Hauptskripts | Der Vergleich in den Tests muss Einträge über Profil und Inhalt zuordnen. |
-| D-04.6 | Zeitpunkt der Medikationsgabe. Das Protokoll kennt keinen Zeitpunkt je Gabe. | Seit dem 15.12.2026 der Einsatzzeitraum (Alarmierung 5043 bis Patientenübergabe 5049) als `effectivePeriod`, wie es das Profil schon beschrieb. Fehlt eine der Zeiten, gilt der Zeitpunkt der Dokumentation. Dosis: Zahl mit Einheit (ml, mg, g, µg) in `dosage.dose`, sonst `dosage.dose` mit data-absent-reason, weil die R4-Invariante mad-1 eine Dosis verlangt. | Entschieden von Kai am 15.12.2026: Beides gilt, der Zeitbezug mit Kommentar im Profil. Die Invariante stammt aus FHIR R4 selbst und lässt sich durch ein eigenes Profil nicht lockern. R5 lässt an dieser Stelle auch den Text zu. |
+| D-04.6 | Zeitpunkt der Medikationsgabe. Das Protokoll kennt keinen Zeitpunkt je Gabe. | Seit dem 15.12.2026 der Einsatzzeitraum (Alarmierung 5043 bis Patientenübergabe 5049) als `effectivePeriod`, wie es das Profil schon beschrieb. Fehlt eine der Zeiten, gilt der Zeitpunkt der Dokumentation. Dosis: Zahl mit Einheit (ml, mg, g, µg) in `dosage.dose`, sonst `dosage.dose` mit data-absent-reason, weil die R4-Invariante mad-1 eine Dosis verlangt. | Entschieden von Kai am 15.12.2026: Beides gilt, der Zeitbezug mit Kommentar im Profil. Eine Zahl mit Punkt oder Komma vor genau drei Ziffern („1.000 ml“) gilt als mehrdeutig und nicht lesbar (Kai, 15.12.2026: Der Faktor 1000 ist unbedingt zu verhindern). Die Invariante stammt aus FHIR R4 selbst und lässt sich durch ein eigenes Profil nicht lockern. R5 lässt an dieser Stelle auch den Text zu. |
 | D-04.7 | Was umfasst „vorbehandelt mit“: Dauermedikation, Behandlung vor Eintreffen oder beides? | MedicationStatement mit dem Status `unknown` im Abschnitt Medikation | Ein eigener Abschnitt für die Vorbehandlung hängt davon ab. |
 
 ## D-05 Versionierung von Terminologien
@@ -281,7 +287,7 @@ Der schwächste Punkt ist die Stabilität: Der Leitfaden macht sich in einem Sch
 
 Die `linkId` ist der reine Feldname der Spezifikation, ohne Nummer. Die Begründung steht im Leitfaden auf der Seite „Technischer Hintergrund“ in der Box „Warum die `linkId` der Feldname der Spezifikation ist“: Hersteller, die die Datensätze bisher umgesetzt haben, sollen mit möglichst geringem Aufwand in das FHIR-Ökosystem einsteigen können.
 
-Umgesetzt am selben Tag: Questionnaire (309 Items, OID in `item.definition`), fünf FML-Module, Beispiel-QuestionnaireResponse, Matrix. Die Zuordnung steht in `translationstests/linkid-feldnamen.json`. Die Questionnaires der Notaufnahme bleiben bei OIDs. Doppelte `linkId` weist der Validator ab (Invariante que-2).
+Umgesetzt am selben Tag: Questionnaire (309 Items, `item.definition` verweist auf das Element im logischen Modell `aktin-lm-erfassung-notfalleinsatzprotokoll`, das die OID nennt), fünf FML-Module, Beispiel-QuestionnaireResponse, Matrix. Die Zuordnung steht in `translationstests/linkid-feldnamen.json`. Die Questionnaires der Notaufnahme bleiben bei OIDs. Doppelte `linkId` weist der Validator ab (Invariante que-2).
 
 Noch offen: die Prüfskripte und Testfälle unter `translationstests/` und die Klärung mit ART-DECOR.
 

@@ -12,11 +12,13 @@ als Antworten desselben Felds. Die Erwartung entsteht aus der ConceptMap im Pake
 Ausgabe: PASS/FAIL je Pruefung. Exit 0, wenn keine FAIL-Zeile auftritt.
 """
 import argparse, collections, concurrent.futures, copy, json, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from linkids import lid  # noqa: E402
 
 MAIN = "http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung"
 SICH = "http://aktin.org/fhir/CodeSystem/aktin-cs-ist-der-symptombeginn-gesichert-oder-geschaetzt"
 JN = "http://aktin.org/fhir/CodeSystem/aktin-cs-unbekannt-ja-nein"
-L = lambda n: f"2.16.840.1.113883.2.6.60.9.2.{n}"
+L = lid  # linkId = Feldname der Spezifikation
 SPECIAL = ("-1", "99")
 res = collections.Counter()
 
@@ -39,8 +41,10 @@ def walk(items):
 def parse_map(text):
     """Feld -> (Gruppe, bodySite-Code oder None), Gruppe -> (Observation.code, ConceptMap-Name, Profilname)."""
     felder = {}
-    for m in re.finditer(r"gruppe\.item as feld where \(linkId = '2\.16\.840\.1\.113883\.2\.6\.60\.9\.2\.(\d+)'\) then \{(.*?)\} \"feld\1\";", text, re.S):
-        nr, seg = m.group(1), m.group(2)
+    # Das Feld steht seit I-005a mit dem Feldnamen als linkId im Skript, die Nummer steht im Namen der Regel ("feld5075").
+    for m in re.finditer(r"gruppe\.item as feld where \(linkId = '([A-Za-z0-9_-]+)'\) then \{(.*?)\} \"feld(\d+)\";", text, re.S):
+        nr, seg = m.group(3), m.group(2)
+        if lid(nr) != m.group(1): say("FAIL", f"B-{nr} Feldname im Skript stimmt mit linkid-feldnamen.json ueberein", f"Skript: {m.group(1)}, Zuordnung: {lid(nr)}")
         g = re.search(r"antwort then (\w+)\(antwort, obs\) \"befund\"", seg)
         b = re.search(r"obs\.bodySite as ort, ort\.coding as c, c\.system = '[^']+', c\.code = '(\d+)'", seg)
         felder[nr] = (g.group(1) if g else None, b.group(1) if b else None)

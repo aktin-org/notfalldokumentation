@@ -7,6 +7,8 @@ uses "http://hl7.org/fhir/StructureDefinition/Bundle" alias Bundle as target
 uses "http://hl7.org/fhir/StructureDefinition/Composition" alias Composition as target
 uses "http://hl7.org/fhir/StructureDefinition/Condition" alias Condition as target
 
+imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"
+
 // Quelle: QuestionnaireResponse zum Questionnaire
 //         http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll
 // Ziel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose
@@ -14,7 +16,7 @@ uses "http://hl7.org/fhir/StructureDefinition/Condition" alias Condition as targ
 //
 // Woher kommt was:
 //   WO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar
-//   Condition.code                Antwort als Coding der Spezifikation, der Anzeigename zusätzlich als Text.
+//   Condition.code                Antwort als Coding der Spezifikation ohne Anzeigenamen, der Anzeigename der Antwort als Text.
 //                                 Eine ConceptMap nach ICD-10-GM oder SNOMED CT gibt es noch nicht.
 //   Condition.verificationStatus  Konstante provisional
 //   Condition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.
@@ -48,7 +50,8 @@ group AbschnittVerdachtsdiagnosen(source qr : QuestionnaireResponse, target bund
 group Verdachtsdiagnose(source qr : QuestionnaireResponse, source antwort, target diagnose : Condition, target patient : Reference, target einsatz : Reference) {
   antwort -> diagnose.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-verdachtsdiagnose' "profil";
   antwort -> diagnose.verificationStatus as status, status.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/condition-ver-status', c.code = 'provisional' "status";
-  antwort.value : Coding as wertcode -> diagnose.code as code, code.coding = wertcode then {
+  antwort.value : Coding as wertcode -> diagnose.code as code, code.coding as c then {
+    wertcode then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
     wertcode.display as anzeige -> code.text = anzeige "text";
   } "code";
   antwort -> diagnose.subject = patient "patient";
@@ -76,12 +79,12 @@ group Symptombeginn(source qr : QuestionnaireResponse, target diagnose : Conditi
     } "symptombeginnFeld";
     zeiten.item as feld where (linkId = 'SymptombeginnGesichert') then {
       feld.answer as antwort then {
-        antwort.value : Coding as wertcode -> diagnose.extension as ext, ext.url = 'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit', ext.value = wertcode "sicherheit";
+        antwort.value : Coding as wertcode -> diagnose.extension as ext, ext.url = 'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-sicherheit', ext.value = create('Coding') as c then CodingOhneAnzeige(wertcode, c) "sicherheit";
       } "sicherheitAntwort";
     } "sicherheitFeld";
     zeiten.item as feld where (linkId = 'SymptombeginnVor24h') then {
       feld.answer as antwort then {
-        antwort.value : Coding as wertcode -> diagnose.extension as ext, ext.url = 'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h', ext.value = wertcode "vor24h";
+        antwort.value : Coding as wertcode -> diagnose.extension as ext, ext.url = 'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-symptombeginn-vor-24h', ext.value = create('Coding') as c then CodingOhneAnzeige(wertcode, c) "vor24h";
       } "vor24hAntwort";
     } "vor24hFeld";
   } "zeiten";

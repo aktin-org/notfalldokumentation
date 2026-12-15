@@ -1,0 +1,15 @@
+map "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine" = "aktin-sm-prae-bausteine"
+
+// Bausteine: Gruppen, die mehrere Module der präklinischen Episodenzusammenfassung gemeinsam nutzen
+
+// Aufruf: aus den Modulen, die diese Datei mit imports einbinden. Die Datei hat keinen eigenen Einstieg.
+
+// Übernimmt ein Coding aus einer Antwort ohne den Anzeigenamen.
+// Der Anzeigename einer Antwort stammt vom erfassenden System. Weicht er vom Anzeigenamen des Code Systems ab,
+// wäre das Coding ungültig. Das Modul übernimmt deshalb System, Version und Code. Den Anzeigenamen der Antwort
+// schreibt das aufrufende Modul in das Textelement daneben (CodeableConcept.text), wo es eines gibt.
+group CodingOhneAnzeige(source quelle : Coding, target ziel : Coding) {
+  quelle.system as system -> ziel.system = system "system";
+  quelle.version as version -> ziel.version = version "version";
+  quelle.code as code -> ziel.code = code "code";
+}

@@ -7,6 +7,8 @@ uses "http://hl7.org/fhir/StructureDefinition/Bundle" alias Bundle as target
 uses "http://hl7.org/fhir/StructureDefinition/Composition" alias Composition as target
 uses "http://hl7.org/fhir/StructureDefinition/Observation" alias Observation as target
 
+imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"
+
 // Quelle: QuestionnaireResponse zum Questionnaire
 //         http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll
 // Ziel:   je Antwort eine Observation nach dem Profil des Befunds
@@ -30,7 +32,8 @@ uses "http://hl7.org/fhir/StructureDefinition/Observation" alias Observation as 
 //   Observation.code            Konstante des Moduls je Befund (SNOMED CT). Das Profil legt denselben Code fest.
 //   Observation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe
 //   Observation.value[x]        Antwort, übersetzt mit der ConceptMap des Befunds (SNOMED CT).
-//                               Der Code der Spezifikation bleibt als weiteres Coding erhalten.
+//                               Der Code der Spezifikation bleibt als weiteres Coding erhalten, ohne Anzeigenamen.
+//                               Der Anzeigename der Antwort steht in value.text.
 //                               Hat ein Code in der ConceptMap kein Ziel, steht nur der Code der Spezifikation im Wert.
 //   Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,
 //                               über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].
@@ -172,7 +175,8 @@ group Bewusstseinslage(source antwort, target obs : Observation) {
   antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '6942003', c.display = 'Level of consciousness', code.text = 'Bewusstseinslage' "code";
   antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
     wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage', 'Coding') "snomed";
-    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+    wertcode -> wert.coding as c then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
+    wertcode.display as anzeige -> wert.text = anzeige "anzeigename";
   } "wert";
   antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
     wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-bewusstseinslage', 'Coding') "grund";
@@ -186,7 +190,8 @@ group NeurologischeAuffaelligkeit(source antwort, target obs : Observation) {
   antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
     // Ohne Ziel in der ConceptMap: 97. Dann steht nur der Code der Spezifikation im Wert.
     wertcode where (code != '97') -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-neurologische-auffaelligkeiten', 'Coding') "snomed";
-    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+    wertcode -> wert.coding as c then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
+    wertcode.display as anzeige -> wert.text = anzeige "anzeigename";
   } "wert";
   antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
     wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-neurologische-auffaelligkeiten', 'Coding') "grund";
@@ -199,7 +204,8 @@ group EkgBefund(source antwort, target obs : Observation) {
   antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '271921002', c.display = 'Electrocardiogram finding', code.text = 'EKG-Befund' "code";
   antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
     wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-ekg-befund', 'Coding') "snomed";
-    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+    wertcode -> wert.coding as c then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
+    wertcode.display as anzeige -> wert.text = anzeige "anzeigename";
   } "wert";
   antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
     wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-ekg-befund', 'Coding') "grund";
@@ -212,7 +218,8 @@ group Atmung(source antwort, target obs : Observation) {
   antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '106048009', c.display = 'Respiratory finding', code.text = 'Atmung (klinisch)' "code";
   antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
     wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-atmung', 'Coding') "snomed";
-    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+    wertcode -> wert.coding as c then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
+    wertcode.display as anzeige -> wert.text = anzeige "anzeigename";
   } "wert";
   antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
     wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-atmung', 'Coding') "grund";
@@ -225,7 +232,8 @@ group Hautbefund(source antwort, target obs : Observation) {
   antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '106076001', c.display = 'Skin finding', code.text = 'Hautbefund' "code";
   antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
     wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-hautbefund', 'Coding') "snomed";
-    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+    wertcode -> wert.coding as c then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
+    wertcode.display as anzeige -> wert.text = anzeige "anzeigename";
   } "wert";
   antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
     wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-hautbefund', 'Coding') "grund";
@@ -238,7 +246,8 @@ group PsychischerZustand(source antwort, target obs : Observation) {
   antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '363870007', c.display = 'Mental state, behavior / psychosocial function observable', code.text = 'Psychischer Zustand' "code";
   antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
     wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-psychischer-zustand', 'Coding') "snomed";
-    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+    wertcode -> wert.coding as c then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
+    wertcode.display as anzeige -> wert.text = anzeige "anzeigename";
   } "wert";
   antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
     wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-psychischer-zustand', 'Coding') "grund";
@@ -251,7 +260,8 @@ group Extremitaetenbewegung(source antwort, target obs : Observation) {
   antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '271708004', c.display = 'Finding of power of skeletal muscle', code.text = 'Kraft der Extremität' "code";
   antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> obs.value = create('CodeableConcept') as wert then {
     wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-extremitaetenbewegung', 'Coding') "snomed";
-    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+    wertcode -> wert.coding as c then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
+    wertcode.display as anzeige -> wert.text = anzeige "anzeigename";
   } "wert";
   antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> obs.dataAbsentReason = create('CodeableConcept') as grund then {
     wertcode -> grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-extremitaetenbewegung', 'Coding') "grund";
@@ -264,7 +274,8 @@ group Herzrhythmus(source antwort, target obs : Observation) {
   antwort -> obs.code as code, code.coding as c, c.system = 'http://snomed.info/sct', c.code = '364074009', c.display = 'Regularity of heart rhythm', code.text = 'Herzaktion rhythmisch' "code";
   antwort.value : Coding as wertcode -> obs.value = create('CodeableConcept') as wert then {
     wertcode -> wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-herzrhythmus', 'Coding') "snomed";
-    wertcode -> wert.coding = wertcode "codeDerSpezifikation";
+    wertcode -> wert.coding as c then CodingOhneAnzeige(wertcode, c) "codeDerSpezifikation";
+    wertcode.display as anzeige -> wert.text = anzeige "anzeigename";
   } "wert";
 }
 

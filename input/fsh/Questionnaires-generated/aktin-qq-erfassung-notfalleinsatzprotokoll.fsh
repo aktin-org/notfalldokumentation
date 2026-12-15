@@ -31,7 +31,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "Strukturdaten"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5001"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten"
   * code = $aktin-cs-feldnamen#Strukturdaten "Strukturdaten"
   * text = "Strukturdaten"
   * type = #group
@@ -43,7 +43,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Protokolltyp"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5002"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.Protokolltyp"
     * code = $aktin-cs-feldnamen#Protokolltyp "Protokolltyp (NA/RD)"
     * text = "Protokolltyp (NA/RD)"
     * type = #choice
@@ -57,7 +57,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Standortkennung"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5003"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.Standortkennung"
     * code = $aktin-cs-feldnamen#Standortkennung "Standort Rettungsmittel (AGS)"
     * text = "Standort Rettungsmittel (AGS)"
     * type = #string
@@ -76,7 +76,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ProjektID"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5004"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.ProjektID"
     * code = $aktin-cs-feldnamen#ProjektID "Projekt-ID"
     * text = "Projekt-ID"
     * type = #string
@@ -88,7 +88,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Leitstelle"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5005"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.Leitstelle"
     * code = $aktin-cs-feldnamen#Leitstelle "Heimatleitstelle"
     * text = "Heimatleitstelle"
     * type = #string
@@ -100,7 +100,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Softwarekennung"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5006"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.Softwarekennung"
     * code = $aktin-cs-feldnamen#Softwarekennung "Dokumentationssoftware und Version"
     * text = "Dokumentationssoftware und Version"
     * type = #string
@@ -112,7 +112,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "EinsatzNr"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5007"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.EinsatzNr"
     * code = $aktin-cs-feldnamen#EinsatzNr "Einsatznummer"
     * text = "Einsatznummer"
     * type = #string
@@ -124,7 +124,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "PatNr"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5008"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.PatNr"
     * code = $aktin-cs-feldnamen#PatNr "Patientennummer"
     * text = "Patientennummer"
     * type = #string
@@ -136,7 +136,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "AuftrNr"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5009"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Strukturdaten.AuftrNr"
     * code = $aktin-cs-feldnamen#AuftrNr "Auftragsnummer"
     * text = "Auftragsnummer"
     * type = #string
@@ -148,7 +148,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "RettungstechnischeDaten"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5010"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten"
   * code = $aktin-cs-feldnamen#RettungstechnischeDaten "Rettungstechnische Daten"
   * text = "Rettungstechnische Daten"
   * type = #group
@@ -160,7 +160,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Primaerschluessel"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5011"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.Primaerschluessel"
     * code = $aktin-cs-feldnamen#Primaerschluessel "Primärschlüssel (Auftragsnummer Leitstelle)"
     * text = "Primärschlüssel (Auftragsnummer Leitstelle)"
     * type = #string
@@ -172,7 +172,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "EinsatzArt"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5012"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.EinsatzArt"
     * code = $aktin-cs-feldnamen#EinsatzArt "Einsatzart"
     * text = "Einsatzart"
     * type = #choice
@@ -186,7 +186,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Gemeindeschluessel"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5013"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.Gemeindeschluessel"
     * code = $aktin-cs-feldnamen#Gemeindeschluessel "Gemeindeschlüssel Einsatzort"
     * text = "Gemeindeschlüssel Einsatzort"
     * type = #string
@@ -206,7 +206,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Postleitzahl"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5014"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.Postleitzahl"
     * code = $aktin-cs-feldnamen#Postleitzahl "Postleitzahl Einsatzort"
     * text = "Postleitzahl Einsatzort"
     * type = #string
@@ -225,7 +225,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GeoEinsatzort"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5015"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.GeoEinsatzort"
     * code = $aktin-cs-feldnamen#GeoEinsatzort "Geokoordinaten Einsatzort"
     * text = "Geokoordinaten Einsatzort"
     * type = #string
@@ -237,7 +237,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "EinsatzortTyp"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5016"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.EinsatzortTyp"
     * code = $aktin-cs-feldnamen#EinsatzortTyp "Art des Einsatzortes"
     * text = "Art des Einsatzortes"
     * type = #choice
@@ -250,7 +250,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "RDTransport"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5017"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.RDTransport"
     * code = $aktin-cs-feldnamen#RDTransport "Transportierendes Rettungsmittel"
     * text = "Transportierendes Rettungsmittel"
     * type = #choice
@@ -263,7 +263,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "AerztlBegleit"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5018"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.AerztlBegleit"
     * code = $aktin-cs-feldnamen#AerztlBegleit "Ärztliche Transportbegleitung"
     * text = "Ärztliche Transportbegleitung"
     * type = #choice
@@ -276,7 +276,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "NotarztNachgefordert"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5019"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.NotarztNachgefordert"
     * code = $aktin-cs-feldnamen#NotarztNachgefordert "Notarzt nachgefordert"
     * text = "Notarzt nachgefordert"
     * type = #choice
@@ -289,7 +289,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "TNANachgefordert"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5020"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.TNANachgefordert"
     * code = $aktin-cs-feldnamen#TNANachgefordert "Telenotarzt nachgefordert"
     * text = "Telenotarzt nachgefordert"
     * type = #choice
@@ -302,7 +302,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "KeinTranspMitPat"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5021"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.KeinTranspMitPat"
     * code = $aktin-cs-feldnamen#KeinTranspMitPat "Kein Transport trotz Patientenkontakt"
     * text = "Kein Transport trotz Patientenkontakt"
     * type = #choice
@@ -315,7 +315,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "KeinTranspOhnePat"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5022"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.KeinTranspOhnePat"
     * code = $aktin-cs-feldnamen#KeinTranspOhnePat "Kein Transport ohne Patientenkontakt"
     * text = "Kein Transport ohne Patientenkontakt"
     * type = #choice
@@ -328,7 +328,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DokRM"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5023"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.DokRM"
     * code = $aktin-cs-feldnamen#DokRM "Dokumentierendes Rettungsmittel"
     * text = "Dokumentierendes Rettungsmittel"
     * type = #choice
@@ -341,7 +341,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "BeteilRM"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5024"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.BeteilRM"
     * code = $aktin-cs-feldnamen#BeteilRM "Beteiligte Rettungsmittel"
     * text = "Beteiligte Rettungsmittel"
     * type = #choice
@@ -354,7 +354,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "AerztlQualifikation"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5025"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.AerztlQualifikation"
     * code = $aktin-cs-feldnamen#AerztlQualifikation "Ärztliche Qualifikation"
     * text = "Ärztliche Qualifikation"
     * type = #choice
@@ -367,7 +367,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "StatusPersonal"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5026"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.StatusPersonal"
     * code = $aktin-cs-feldnamen#StatusPersonal "Qualifikation Personal"
     * text = "Qualifikation Personal"
     * type = #choice
@@ -380,7 +380,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "EinsatzOrtName"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5027"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.EinsatzOrtName"
     * code = $aktin-cs-feldnamen#EinsatzOrtName "Einsatzort (Ort)"
     * text = "Einsatzort (Ort)"
     * type = #string
@@ -393,7 +393,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "EinsatzStrasseName"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5028"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.EinsatzStrasseName"
     * code = $aktin-cs-feldnamen#EinsatzStrasseName "Einsatzort (Straße)"
     * text = "Einsatzort (Straße)"
     * type = #string
@@ -406,7 +406,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "KollapsBeobachtet"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5029"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.KollapsBeobachtet"
     * code = $aktin-cs-feldnamen#KollapsBeobachtet "Kollaps beobachtet"
     * text = "Kollaps beobachtet"
     * type = #choice
@@ -419,7 +419,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "AnkunftVorRettungsdienst"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5030"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.AnkunftVorRettungsdienst"
     * code = $aktin-cs-feldnamen#AnkunftVorRettungsdienst "Notarzt vor Rettungsdienst eingetroffen"
     * text = "Notarzt vor Rettungsdienst eingetroffen"
     * type = #choice
@@ -432,7 +432,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "NotarztName"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5031"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.NotarztName"
     * code = $aktin-cs-feldnamen#NotarztName "Name Notärztin oder Notarzt"
     * text = "Name Notärztin oder Notarzt"
     * type = #string
@@ -445,7 +445,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "AssistenzName"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5032"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.AssistenzName"
     * code = $aktin-cs-feldnamen#AssistenzName "Name Assistenz"
     * text = "Name Assistenz"
     * type = #string
@@ -458,7 +458,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "TeamName"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5033"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.TeamName"
     * code = $aktin-cs-feldnamen#TeamName "Weitere Teammitglieder"
     * text = "Weitere Teammitglieder"
     * type = #string
@@ -471,7 +471,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "RufnameFahrzeug"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5034"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.RufnameFahrzeug"
     * code = $aktin-cs-feldnamen#RufnameFahrzeug "Funkrufname Fahrzeug"
     * text = "Funkrufname Fahrzeug"
     * type = #string
@@ -484,7 +484,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "FehleinsatzGrund"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5035"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.FehleinsatzGrund"
     * code = $aktin-cs-feldnamen#FehleinsatzGrund "Grund Fehleinsatz"
     * text = "Grund Fehleinsatz"
     * type = #choice
@@ -497,7 +497,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Dokumentierend"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5036"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RettungstechnischeDaten.Dokumentierend"
     * code = $aktin-cs-feldnamen#Dokumentierend "Dokumentierende Person"
     * text = "Dokumentierende Person"
     * type = #string
@@ -510,7 +510,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "ZeitenEinsatzablauf"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5037"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf"
   * code = $aktin-cs-feldnamen#ZeitenEinsatzablauf "Zeiten Einsatzablauf"
   * text = "Zeiten Einsatzablauf"
   * type = #group
@@ -522,7 +522,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Einsatzdatum"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5038"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.Einsatzdatum"
     * code = $aktin-cs-feldnamen#Einsatzdatum "Einsatzdatum"
     * text = "Einsatzdatum"
     * type = #date
@@ -534,7 +534,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "SymptombeginnVor24h"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5039"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.SymptombeginnVor24h"
     * code = $aktin-cs-feldnamen#SymptombeginnVor24h "Symptombeginn länger als 24 h"
     * text = "Symptombeginn länger als 24 h"
     * type = #choice
@@ -547,7 +547,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Symptombeginn"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5040"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.Symptombeginn"
     * code = $aktin-cs-feldnamen#Symptombeginn "Zeitpunkt Symptombeginn"
     * text = "Zeitpunkt Symptombeginn"
     * type = #dateTime
@@ -559,7 +559,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "SymptombeginnGesichert"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5041"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.SymptombeginnGesichert"
     * code = $aktin-cs-feldnamen#SymptombeginnGesichert "Symptombeginn gesichert oder geschätzt"
     * text = "Symptombeginn gesichert oder geschätzt"
     * type = #choice
@@ -572,7 +572,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZeitNotfallmeldung"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5042"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitNotfallmeldung"
     * code = $aktin-cs-feldnamen#ZeitNotfallmeldung "Eingang Notruf"
     * text = "Eingang Notruf"
     * type = #dateTime
@@ -584,7 +584,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZeitAlarm"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5043"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitAlarm"
     * code = $aktin-cs-feldnamen#ZeitAlarm "Alarmierung"
     * text = "Alarmierung"
     * type = #dateTime
@@ -596,7 +596,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZeitAusruecken"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5044"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitAusruecken"
     * code = $aktin-cs-feldnamen#ZeitAusruecken "Ausrücken (Status 3)"
     * text = "Ausrücken (Status 3)"
     * type = #dateTime
@@ -608,7 +608,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZeitAnkunftEinsatzort"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5045"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitAnkunftEinsatzort"
     * code = $aktin-cs-feldnamen#ZeitAnkunftEinsatzort "Ankunft Einsatzort (Status 4)"
     * text = "Ankunft Einsatzort (Status 4)"
     * type = #dateTime
@@ -620,7 +620,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZeitAnkunftPatientPatientenkontakt"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5046"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitAnkunftPatientPatientenkontakt"
     * code = $aktin-cs-feldnamen#ZeitAnkunftPatientPatientenkontakt "Ankunft beim Patienten"
     * text = "Ankunft beim Patienten"
     * type = #dateTime
@@ -632,7 +632,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZeitTransportbeginn"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5047"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitTransportbeginn"
     * code = $aktin-cs-feldnamen#ZeitTransportbeginn "Transportbeginn (Status 7)"
     * text = "Transportbeginn (Status 7)"
     * type = #dateTime
@@ -644,7 +644,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZeitEintreffenTransportziel"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5048"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitEintreffenTransportziel"
     * code = $aktin-cs-feldnamen#ZeitEintreffenTransportziel "Ankunft Transportziel (Status 8)"
     * text = "Ankunft Transportziel (Status 8)"
     * type = #dateTime
@@ -656,7 +656,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZeitUebergabePatient"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5049"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitUebergabePatient"
     * code = $aktin-cs-feldnamen#ZeitUebergabePatient "Patientenübergabe"
     * text = "Patientenübergabe"
     * type = #dateTime
@@ -668,7 +668,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZeitEinsatzende"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5050"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ZeitenEinsatzablauf.ZeitEinsatzende"
     * code = $aktin-cs-feldnamen#ZeitEinsatzende "Einsatzende"
     * text = "Einsatzende"
     * type = #dateTime
@@ -680,7 +680,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "Patientendaten"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5051"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten"
   * code = $aktin-cs-feldnamen#Patientendaten "Patientendaten"
   * text = "Patientendaten"
   * type = #group
@@ -701,7 +701,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Alter"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5052"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Alter"
     * code = $aktin-cs-feldnamen#Alter "Alter"
     * text = "Alter"
     * type = #quantity
@@ -713,7 +713,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ValiditaetAlter"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5053"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.ValiditaetAlter"
     * code = $aktin-cs-feldnamen#ValiditaetAlter "Alter gesichert oder geschätzt"
     * text = "Alter gesichert oder geschätzt"
     * type = #choice
@@ -726,7 +726,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Geschlecht"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5054"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Geschlecht"
     * code = $aktin-cs-feldnamen#Geschlecht "Geschlecht"
     * text = "Geschlecht"
     * type = #choice
@@ -739,7 +739,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "PatName"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5055"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.PatName"
     * code = $aktin-cs-feldnamen#PatName "Nachname"
     * text = "Nachname"
     * type = #string
@@ -752,7 +752,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "PatPseudonym"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5056"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.PatPseudonym"
     * code = $aktin-cs-feldnamen#PatPseudonym "Pseudonym verwendet"
     * text = "Pseudonym verwendet"
     * type = #choice
@@ -765,7 +765,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "PatVorname"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5057"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.PatVorname"
     * code = $aktin-cs-feldnamen#PatVorname "Vorname"
     * text = "Vorname"
     * type = #string
@@ -778,7 +778,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "PatGebDat"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5058"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.PatGebDat"
     * code = $aktin-cs-feldnamen#PatGebDat "Geburtsdatum"
     * text = "Geburtsdatum"
     * type = #date
@@ -790,7 +790,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GebDatGeschaetzt"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5059"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.GebDatGeschaetzt"
     * code = $aktin-cs-feldnamen#GebDatGeschaetzt "Geburtsdatum geschätzt"
     * text = "Geburtsdatum geschätzt"
     * type = #choice
@@ -803,7 +803,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Strasse"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5060"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Strasse"
     * code = $aktin-cs-feldnamen#Strasse "Wohnadresse Straße"
     * text = "Wohnadresse Straße"
     * type = #string
@@ -816,7 +816,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Plz"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5061"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Plz"
     * code = $aktin-cs-feldnamen#Plz "Wohnadresse Postleitzahl"
     * text = "Wohnadresse Postleitzahl"
     * type = #string
@@ -829,7 +829,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Ort"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5062"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Ort"
     * code = $aktin-cs-feldnamen#Ort "Wohnadresse Ort"
     * text = "Wohnadresse Ort"
     * type = #string
@@ -842,7 +842,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Kasse"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5063"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Kasse"
     * code = $aktin-cs-feldnamen#Kasse "Krankenkasse"
     * text = "Krankenkasse"
     * type = #string
@@ -855,7 +855,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "KasseNr"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5064"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.KasseNr"
     * code = $aktin-cs-feldnamen#KasseNr "Kassennummer"
     * text = "Kassennummer"
     * type = #string
@@ -867,7 +867,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "VersNr"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5065"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.VersNr"
     * code = $aktin-cs-feldnamen#VersNr "Versichertennummer"
     * text = "Versichertennummer"
     * type = #string
@@ -879,7 +879,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Notfallgeschehen"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5066"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Notfallgeschehen"
     * code = $aktin-cs-feldnamen#Notfallgeschehen "Notfallgeschehen und Anamnese"
     * text = "Notfallgeschehen und Anamnese"
     * type = #string
@@ -892,7 +892,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "BMIunter40"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5067"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.BMIunter40"
     * code = $aktin-cs-feldnamen#BMIunter40 "BMI unter 40"
     * text = "BMI unter 40"
     * type = #choice
@@ -905,7 +905,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Versorgungssituation"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5068"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Versorgungssituation"
     * code = $aktin-cs-feldnamen#Versorgungssituation "Versorgungssituation vor dem Notfall"
     * text = "Versorgungssituation vor dem Notfall"
     * type = #choice
@@ -918,7 +918,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "AntikoagulanzienVorEreignis"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5069"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.AntikoagulanzienVorEreignis"
     * code = $aktin-cs-feldnamen#AntikoagulanzienVorEreignis "Antikoagulation vor dem Notfall"
     * text = "Antikoagulation vor dem Notfall"
     * type = #choice
@@ -931,7 +931,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Ersthelfermassnahmen"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5070"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Ersthelfermassnahmen"
     * code = $aktin-cs-feldnamen#Ersthelfermassnahmen "Ersthelfermaßnahmen"
     * text = "Ersthelfermaßnahmen"
     * type = #choice
@@ -944,7 +944,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Dialysepflichtigkeit"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5071"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Dialysepflichtigkeit"
     * code = $aktin-cs-feldnamen#Dialysepflichtigkeit "Dialysepflicht"
     * text = "Dialysepflicht"
     * type = #choice
@@ -957,7 +957,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Infektiositaet"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5072"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.Infektiositaet"
     * code = $aktin-cs-feldnamen#Infektiositaet "Bekannte Infektiosität"
     * text = "Bekannte Infektiosität"
     * type = #choice
@@ -970,7 +970,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "VitalProblem"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5073"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Patientendaten.VitalProblem"
     * code = $aktin-cs-feldnamen#VitalProblem "Vitale Probleme (cABCDE)"
     * text = "Vitale Probleme (cABCDE)"
     * type = #choice
@@ -983,7 +983,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "ErsteMesswerteUndBefunde"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5074"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde"
   * code = $aktin-cs-feldnamen#ErsteMesswerteUndBefunde "Erste Messwerte und Befunde"
   * text = "Erste Messwerte und Befunde"
   * type = #group
@@ -995,7 +995,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Bewusstsein1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5075"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Bewusstsein1"
     * code = $aktin-cs-feldnamen#Bewusstsein1 "Bewusstseinslage"
     * text = "Bewusstseinslage"
     * type = #choice
@@ -1009,7 +1009,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GlasgowComaScale1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5076"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GlasgowComaScale1"
     * code = $aktin-cs-feldnamen#GlasgowComaScale1 "GCS"
     * text = "GCS"
     * type = #integer
@@ -1028,7 +1028,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "NeurologischeAuffaelligkeiten1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5077"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.NeurologischeAuffaelligkeiten1"
     * code = $aktin-cs-feldnamen#NeurologischeAuffaelligkeiten1 "Neurologische Auffälligkeiten"
     * text = "Neurologische Auffälligkeiten"
     * type = #choice
@@ -1045,7 +1045,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "SystolischerBlutdruck1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5078"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.SystolischerBlutdruck1"
     * code = $aktin-cs-feldnamen#SystolischerBlutdruck1 "Blutdruck systolisch"
     * text = "Blutdruck systolisch"
     * type = #quantity
@@ -1064,7 +1064,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "EKGBefund1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5079"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.EKGBefund1"
     * code = $aktin-cs-feldnamen#EKGBefund1 "EKG-Befund"
     * text = "EKG-Befund"
     * type = #choice
@@ -1081,7 +1081,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Herzfrequenz1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5080"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Herzfrequenz1"
     * code = $aktin-cs-feldnamen#Herzfrequenz1 "Herzfrequenz"
     * text = "Herzfrequenz"
     * type = #quantity
@@ -1104,7 +1104,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Atemfrequenz1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5081"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Atemfrequenz1"
     * code = $aktin-cs-feldnamen#Atemfrequenz1 "Atemfrequenz"
     * text = "Atemfrequenz"
     * type = #quantity
@@ -1127,7 +1127,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Sauerstoffsaettigung1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5082"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Sauerstoffsaettigung1"
     * code = $aktin-cs-feldnamen#Sauerstoffsaettigung1 "Sauerstoffsättigung (SpO₂)"
     * text = "Sauerstoffsättigung (SpO₂)"
     * type = #quantity
@@ -1150,7 +1150,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Rekapillarisierungszeit"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5083"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Rekapillarisierungszeit"
     * code = $aktin-cs-feldnamen#Rekapillarisierungszeit "Rekapillarisierungszeit"
     * text = "Rekapillarisierungszeit"
     * type = #quantity
@@ -1170,7 +1170,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Schmerzempfinden1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5084"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Schmerzempfinden1"
     * code = $aktin-cs-feldnamen#Schmerzempfinden1 "Schmerz (NRS)"
     * text = "Schmerz (NRS)"
     * type = #integer
@@ -1189,7 +1189,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Schmerzerleben"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5085"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Schmerzerleben"
     * code = $aktin-cs-feldnamen#Schmerzerleben "Schmerz tolerabel"
     * text = "Schmerz tolerabel"
     * type = #choice
@@ -1212,7 +1212,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Blutzuckerwert1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5086"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Blutzuckerwert1"
     * code = $aktin-cs-feldnamen#Blutzuckerwert1 "Blutzucker"
     * text = "Blutzucker"
     * type = #quantity
@@ -1231,7 +1231,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "BlutzuckerEinheit"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5087"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.BlutzuckerEinheit"
     * code = $aktin-cs-feldnamen#BlutzuckerEinheit "Einheit Blutzucker"
     * text = "Einheit Blutzucker"
     * type = #choice
@@ -1251,7 +1251,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Temperatur"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5088"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Temperatur"
     * code = $aktin-cs-feldnamen#Temperatur "Körpertemperatur"
     * text = "Körpertemperatur"
     * type = #quantity
@@ -1270,7 +1270,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Atmung1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5089"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Atmung1"
     * code = $aktin-cs-feldnamen#Atmung1 "Atmung (klinisch)"
     * text = "Atmung (klinisch)"
     * type = #choice
@@ -1283,7 +1283,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Hautbefunde"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5090"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Hautbefunde"
     * code = $aktin-cs-feldnamen#Hautbefunde "Hautbefund"
     * text = "Hautbefund"
     * type = #choice
@@ -1296,7 +1296,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Psyche1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5091"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Psyche1"
     * code = $aktin-cs-feldnamen#Psyche1 "Psychischer Zustand"
     * text = "Psychischer Zustand"
     * type = #choice
@@ -1309,7 +1309,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Pupillenweite1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5092"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Pupillenweite1"
     * code = $aktin-cs-feldnamen#Pupillenweite1 "Pupillenweite"
     * text = "Pupillenweite"
     * type = #choice
@@ -1322,7 +1322,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Lichtreaktion1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5093"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.Lichtreaktion1"
     * code = $aktin-cs-feldnamen#Lichtreaktion1 "Lichtreaktion"
     * text = "Lichtreaktion"
     * type = #choice
@@ -1339,7 +1339,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "EtCO2Wert1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5094"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.EtCO2Wert1"
     * code = $aktin-cs-feldnamen#EtCO2Wert1 "etCO₂ unter Beatmung"
     * text = "etCO₂ unter Beatmung"
     * type = #quantity
@@ -1358,7 +1358,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZeitErsteWerte"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5095"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.ZeitErsteWerte"
     * code = $aktin-cs-feldnamen#ZeitErsteWerte "Zeitpunkt Erstbefund"
     * text = "Zeitpunkt Erstbefund"
     * type = #dateTime
@@ -1370,7 +1370,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GCSAugenOeffnen1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5096"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GCSAugenOeffnen1"
     * code = $aktin-cs-feldnamen#GCSAugenOeffnen1 "GCS Augenöffnen"
     * text = "GCS Augenöffnen"
     * type = #choice
@@ -1383,7 +1383,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GCSVerbaleReaktion1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5097"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GCSVerbaleReaktion1"
     * code = $aktin-cs-feldnamen#GCSVerbaleReaktion1 "GCS verbale Reaktion"
     * text = "GCS verbale Reaktion"
     * type = #choice
@@ -1396,7 +1396,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GCSMotorischArmRechts1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5098"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GCSMotorischArmRechts1"
     * code = $aktin-cs-feldnamen#GCSMotorischArmRechts1 "GCS Motorik Arm rechts"
     * text = "GCS Motorik Arm rechts"
     * type = #choice
@@ -1409,7 +1409,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GCSMotorischArmLinks1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5099"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GCSMotorischArmLinks1"
     * code = $aktin-cs-feldnamen#GCSMotorischArmLinks1 "GCS Motorik Arm links"
     * text = "GCS Motorik Arm links"
     * type = #choice
@@ -1422,7 +1422,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GCSMotorischBeinRechts1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5100"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GCSMotorischBeinRechts1"
     * code = $aktin-cs-feldnamen#GCSMotorischBeinRechts1 "GCS Motorik Bein rechts"
     * text = "GCS Motorik Bein rechts"
     * type = #choice
@@ -1435,7 +1435,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GCSMotorischBeinLinks1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5101"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.GCSMotorischBeinLinks1"
     * code = $aktin-cs-feldnamen#GCSMotorischBeinLinks1 "GCS Motorik Bein links"
     * text = "GCS Motorik Bein links"
     * type = #choice
@@ -1448,7 +1448,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "NeurologischeAuffaelligkeitenSonstige1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5102"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.NeurologischeAuffaelligkeitenSonstige1"
     * code = $aktin-cs-feldnamen#NeurologischeAuffaelligkeitenSonstige1 "Sonstige neurologische Auffälligkeiten"
     * text = "Sonstige neurologische Auffälligkeiten"
     * type = #string
@@ -1461,7 +1461,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ExtremitaetenbewegungArmRechts1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5103"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.ExtremitaetenbewegungArmRechts1"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungArmRechts1 "Kraft Arm rechts"
     * text = "Kraft Arm rechts"
     * type = #choice
@@ -1474,7 +1474,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ExtremitaetenbewegungArmLinks1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5104"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.ExtremitaetenbewegungArmLinks1"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungArmLinks1 "Kraft Arm links"
     * text = "Kraft Arm links"
     * type = #choice
@@ -1487,7 +1487,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ExtremitaetenbewegungBeinRechts1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5105"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.ExtremitaetenbewegungBeinRechts1"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungBeinRechts1 "Kraft Bein rechts"
     * text = "Kraft Bein rechts"
     * type = #choice
@@ -1500,7 +1500,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ExtremitaetenbewegungBeinLinks1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5106"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.ExtremitaetenbewegungBeinLinks1"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungBeinLinks1 "Kraft Bein links"
     * text = "Kraft Bein links"
     * type = #choice
@@ -1513,7 +1513,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "PupillenweiteRechts1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5107"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.PupillenweiteRechts1"
     * code = $aktin-cs-feldnamen#PupillenweiteRechts1 "Pupillenweite rechts"
     * text = "Pupillenweite rechts"
     * type = #choice
@@ -1526,7 +1526,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "PupillenweiteLinks1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5108"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.PupillenweiteLinks1"
     * code = $aktin-cs-feldnamen#PupillenweiteLinks1 "Pupillenweite links"
     * text = "Pupillenweite links"
     * type = #choice
@@ -1539,7 +1539,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "LichtreaktionRechts1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5109"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.LichtreaktionRechts1"
     * code = $aktin-cs-feldnamen#LichtreaktionRechts1 "Lichtreaktion rechts"
     * text = "Lichtreaktion rechts"
     * type = #choice
@@ -1552,7 +1552,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "LichtreaktionLinks1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5110"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.LichtreaktionLinks1"
     * code = $aktin-cs-feldnamen#LichtreaktionLinks1 "Lichtreaktion links"
     * text = "Lichtreaktion links"
     * type = #choice
@@ -1569,7 +1569,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DiastolischerBlutdruck1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5111"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.DiastolischerBlutdruck1"
     * code = $aktin-cs-feldnamen#DiastolischerBlutdruck1 "Blutdruck diastolisch"
     * text = "Blutdruck diastolisch"
     * type = #quantity
@@ -1588,7 +1588,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "SauerstoffsaettigungRaumluft1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5112"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.SauerstoffsaettigungRaumluft1"
     * code = $aktin-cs-feldnamen#SauerstoffsaettigungRaumluft1 "SpO₂ bei Raumluft gemessen"
     * text = "SpO₂ bei Raumluft gemessen"
     * type = #choice
@@ -1601,7 +1601,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "HerzfrequenzRhythmisch1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5113"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.HerzfrequenzRhythmisch1"
     * code = $aktin-cs-feldnamen#HerzfrequenzRhythmisch1 "Herzaktion rhythmisch"
     * text = "Herzaktion rhythmisch"
     * type = #choice
@@ -1615,7 +1615,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "qSOFA"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5114"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.qSOFA"
     * code = $aktin-cs-feldnamen#qSOFA "qSOFA-Score"
     * text = "qSOFA-Score"
     * type = #integer
@@ -1635,7 +1635,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "NEWS2Score"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5115"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErsteMesswerteUndBefunde.NEWS2Score"
     * code = $aktin-cs-feldnamen#NEWS2Score "NEWS2-Score"
     * text = "NEWS2-Score"
     * type = #integer
@@ -1654,7 +1654,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "ErstbefundeVerlegung"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5116"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung"
   * code = $aktin-cs-feldnamen#ErstbefundeVerlegung "Erstbefunde Verlegung"
   * text = "Erstbefunde Verlegung"
   * type = #group
@@ -1666,7 +1666,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "VBeatmung"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5117"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.VBeatmung"
     * code = $aktin-cs-feldnamen#VBeatmung "Beatmung bei Verlegung"
     * text = "Beatmung bei Verlegung"
     * type = #choice
@@ -1679,7 +1679,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "VBeatmungDetail"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5118"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.VBeatmungDetail"
     * code = $aktin-cs-feldnamen#VBeatmungDetail "Differenzierte Beatmung (FiO₂ > 0,4)"
     * text = "Differenzierte Beatmung (FiO₂ > 0,4)"
     * type = #choice
@@ -1692,7 +1692,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "KatecholaminPflicht"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5119"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.KatecholaminPflicht"
     * code = $aktin-cs-feldnamen#KatecholaminPflicht "Katecholaminpflichtig"
     * text = "Katecholaminpflichtig"
     * type = #choice
@@ -1705,7 +1705,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "KatecholaminTherapie"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5120"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.KatecholaminTherapie"
     * code = $aktin-cs-feldnamen#KatecholaminTherapie "Mehr als ein Katecholamin"
     * text = "Mehr als ein Katecholamin"
     * type = #choice
@@ -1718,7 +1718,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "FortlaufendSedierung"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5121"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.FortlaufendSedierung"
     * code = $aktin-cs-feldnamen#FortlaufendSedierung "Laufende Sedierung oder Narkose"
     * text = "Laufende Sedierung oder Narkose"
     * type = #choice
@@ -1731,7 +1731,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "VigilanzMinderung"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5122"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.VigilanzMinderung"
     * code = $aktin-cs-feldnamen#VigilanzMinderung "Vigilanzminderung (GCS < 9)"
     * text = "Vigilanzminderung (GCS < 9)"
     * type = #choice
@@ -1744,7 +1744,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "InvasivBlutdruck"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5123"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.InvasivBlutdruck"
     * code = $aktin-cs-feldnamen#InvasivBlutdruck "Invasive Blutdruckmessung"
     * text = "Invasive Blutdruckmessung"
     * type = #choice
@@ -1757,7 +1757,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "SpezDevices"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5124"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.SpezDevices"
     * code = $aktin-cs-feldnamen#SpezDevices "Spezielle Devices"
     * text = "Spezielle Devices"
     * type = #choice
@@ -1776,7 +1776,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "AnzahlPerfusor"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5125"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ErstbefundeVerlegung.AnzahlPerfusor"
     * code = $aktin-cs-feldnamen#AnzahlPerfusor "Anzahl Perfusoren"
     * text = "Anzahl Perfusoren"
     * type = #integer
@@ -1788,7 +1788,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "EinschaetzungVerlegungsarzt"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5126"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinschaetzungVerlegungsarzt"
   * code = $aktin-cs-feldnamen#EinschaetzungVerlegungsarzt "Einschätzung ärztliche Verlegungsbegleitung"
   * text = "Einschätzung ärztliche Verlegungsbegleitung"
   * type = #group
@@ -1800,7 +1800,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "IndikationArztbegleitung"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5127"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinschaetzungVerlegungsarzt.IndikationArztbegleitung"
     * code = $aktin-cs-feldnamen#IndikationArztbegleitung "Indikation Arztbegleitung"
     * text = "Indikation Arztbegleitung"
     * type = #choice
@@ -1813,7 +1813,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZDringlichkeit"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5128"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinschaetzungVerlegungsarzt.ZDringlichkeit"
     * code = $aktin-cs-feldnamen#ZDringlichkeit "Zeitliche Dringlichkeit"
     * text = "Zeitliche Dringlichkeit"
     * type = #choice
@@ -1826,7 +1826,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "IndikationIT"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5129"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinschaetzungVerlegungsarzt.IndikationIT"
     * code = $aktin-cs-feldnamen#IndikationIT "Indikation Intensivtransport"
     * text = "Indikation Intensivtransport"
     * type = #choice
@@ -1839,7 +1839,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "Diagnosen"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5130"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen"
   * code = $aktin-cs-feldnamen#Diagnosen "Diagnosen"
   * text = "Diagnosen"
   * type = #group
@@ -1851,7 +1851,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Diagnose"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5131"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.Diagnose"
     * code = $aktin-cs-feldnamen#Diagnose "Verdachtsdiagnosen"
     * text = "Verdachtsdiagnosen"
     * type = #choice
@@ -1864,7 +1864,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DiagnoseSonstige_ZNS"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5132"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeZNS"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_ZNS "Sonstige Diagnose ZNS"
     * text = "Sonstige Diagnose ZNS"
     * type = #string
@@ -1877,7 +1877,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DiagnoseSonstige_HerzKreislauf"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5133"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeHerzKreislauf"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_HerzKreislauf "Sonstige Diagnose Herz-Kreislauf"
     * text = "Sonstige Diagnose Herz-Kreislauf"
     * type = #string
@@ -1890,7 +1890,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DiagnoseSonstige_Atmung"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5134"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeAtmung"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Atmung "Sonstige Diagnose Atmung"
     * text = "Sonstige Diagnose Atmung"
     * type = #string
@@ -1903,7 +1903,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DiagnoseSonstige_Abdomen"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5135"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeAbdomen"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Abdomen "Sonstige Diagnose Abdomen"
     * text = "Sonstige Diagnose Abdomen"
     * type = #string
@@ -1916,7 +1916,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DiagnoseSonstige_Psychiatrie"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5136"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigePsychiatrie"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Psychiatrie "Sonstige Diagnose Psychiatrie"
     * text = "Sonstige Diagnose Psychiatrie"
     * type = #string
@@ -1929,7 +1929,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DiagnoseSonstige_Stoffwechsel"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5137"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeStoffwechsel"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Stoffwechsel "Sonstige Diagnose Stoffwechsel"
     * text = "Sonstige Diagnose Stoffwechsel"
     * type = #string
@@ -1942,7 +1942,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DiagnoseSonstige_Paediatrie"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5138"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigePaediatrie"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Paediatrie "Sonstige Diagnose Pädiatrie"
     * text = "Sonstige Diagnose Pädiatrie"
     * type = #string
@@ -1955,7 +1955,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DiagnoseSonstige_Gynaekologie"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5139"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeGynaekologie"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Gynaekologie "Sonstige Diagnose Gynäkologie"
     * text = "Sonstige Diagnose Gynäkologie"
     * type = #string
@@ -1968,7 +1968,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DiagnoseSonstige_Sonstige"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5140"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.DiagnoseSonstigeSonstige"
     * code = $aktin-cs-feldnamen#DiagnoseSonstige_Sonstige "Sonstige Diagnose, übrige"
     * text = "Sonstige Diagnose, übrige"
     * type = #string
@@ -1981,7 +1981,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Heimbeatmung"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5141"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.Heimbeatmung"
     * code = $aktin-cs-feldnamen#Heimbeatmung "Heimbeatmung"
     * text = "Heimbeatmung"
     * type = #choice
@@ -1994,7 +1994,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Heimsauerstoff"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5142"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.Heimsauerstoff"
     * code = $aktin-cs-feldnamen#Heimsauerstoff "Heimsauerstoff"
     * text = "Heimsauerstoff"
     * type = #choice
@@ -2007,7 +2007,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Erstdiagnosen"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5143"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Diagnosen.Erstdiagnosen"
     * code = $aktin-cs-feldnamen#Erstdiagnosen "Erstdiagnosen (Freitext)"
     * text = "Erstdiagnosen (Freitext)"
     * type = #string
@@ -2020,7 +2020,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "VerletzungenDetails"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5144"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails"
   * code = $aktin-cs-feldnamen#VerletzungenDetails "Verletzungen im Detail"
   * text = "Verletzungen im Detail"
   * type = #group
@@ -2032,7 +2032,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Verletzungsmuster"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5145"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Verletzungsmuster"
     * code = $aktin-cs-feldnamen#Verletzungsmuster "Verletzungsmuster"
     * text = "Verletzungsmuster"
     * type = #choice
@@ -2045,7 +2045,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Unfallursache"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5146"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Unfallursache"
     * code = $aktin-cs-feldnamen#Unfallursache "Unfallursache"
     * text = "Unfallursache"
     * type = #choice
@@ -2058,7 +2058,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Unfallmechanismus"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5147"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Unfallmechanismus"
     * code = $aktin-cs-feldnamen#Unfallmechanismus "Unfallmechanismus"
     * text = "Unfallmechanismus"
     * type = #choice
@@ -2071,7 +2071,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Unfallhergang"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5148"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Unfallhergang"
     * code = $aktin-cs-feldnamen#Unfallhergang "Unfallhergang"
     * text = "Unfallhergang"
     * type = #choice
@@ -2084,7 +2084,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "HelmPat"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5149"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.HelmPat"
     * code = $aktin-cs-feldnamen#HelmPat "Helm getragen"
     * text = "Helm getragen"
     * type = #choice
@@ -2097,7 +2097,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Penetrierend"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5150"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Penetrierend"
     * code = $aktin-cs-feldnamen#Penetrierend "Penetrierende Verletzung"
     * text = "Penetrierende Verletzung"
     * type = #choice
@@ -2110,7 +2110,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Instabil"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5151"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Instabil"
     * code = $aktin-cs-feldnamen#Instabil "Instabile Verletzung"
     * text = "Instabile Verletzung"
     * type = #choice
@@ -2123,7 +2123,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "SensomotorDefizit"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5152"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.SensomotorDefizit"
     * code = $aktin-cs-feldnamen#SensomotorDefizit "Sensomotorisches Defizit"
     * text = "Sensomotorisches Defizit"
     * type = #choice
@@ -2136,7 +2136,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Amputation"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5153"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Amputation"
     * code = $aktin-cs-feldnamen#Amputation "Amputation"
     * text = "Amputation"
     * type = #choice
@@ -2149,7 +2149,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Unfallhergang2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5154"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.Unfallhergang2"
     * code = $aktin-cs-feldnamen#Unfallhergang2 "Unfallart (Zusatz)"
     * text = "Unfallart (Zusatz)"
     * type = #choice
@@ -2162,7 +2162,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "VerletzungenSonstige"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5155"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.VerletzungenSonstige"
     * code = $aktin-cs-feldnamen#VerletzungenSonstige "Sonstige Verletzung"
     * text = "Sonstige Verletzung"
     * type = #string
@@ -2175,7 +2175,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GewaltSonstige"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5156"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.VerletzungenDetails.GewaltSonstige"
     * code = $aktin-cs-feldnamen#GewaltSonstige "Sonstige Gewalteinwirkung"
     * text = "Sonstige Gewalteinwirkung"
     * type = #string
@@ -2188,7 +2188,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "Scores"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5157"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Scores"
   * code = $aktin-cs-feldnamen#Scores "Scores"
   * text = "Scores"
   * type = #group
@@ -2200,7 +2200,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "NACAScore"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5158"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Scores.NACAScore"
     * code = $aktin-cs-feldnamen#NACAScore "NACA-Score"
     * text = "NACA-Score"
     * type = #choice
@@ -2213,7 +2213,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "MNACAScore"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5159"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Scores.MNACAScore"
     * code = $aktin-cs-feldnamen#MNACAScore "M-NACA-Score (berechnet)"
     * text = "M-NACA-Score (berechnet)"
     * type = #choice
@@ -2226,7 +2226,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "RDMassnahmen"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5160"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen"
   * code = $aktin-cs-feldnamen#RDMassnahmen "Rettungsdienstliche Maßnahmen"
   * text = "Rettungsdienstliche Maßnahmen"
   * type = #group
@@ -2238,7 +2238,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Airway"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5161"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.Airway"
     * code = $aktin-cs-feldnamen#Airway "Atemwegsmaßnahmen"
     * text = "Atemwegsmaßnahmen"
     * type = #choice
@@ -2251,7 +2251,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Atemunterst"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5162"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.Atemunterst"
     * code = $aktin-cs-feldnamen#Atemunterst "Atemunterstützung und Beatmung"
     * text = "Atemunterstützung und Beatmung"
     * type = #choice
@@ -2264,7 +2264,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "CirculationZugang"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5163"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.CirculationZugang"
     * code = $aktin-cs-feldnamen#CirculationZugang "Gefäßzugang"
     * text = "Gefäßzugang"
     * type = #choice
@@ -2277,7 +2277,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "SpezMassn"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5164"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.SpezMassn"
     * code = $aktin-cs-feldnamen#SpezMassn "Spezielle Maßnahmen"
     * text = "Spezielle Maßnahmen"
     * type = #choice
@@ -2290,7 +2290,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "EKG12Kanal"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5165"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.EKG12Kanal"
     * code = $aktin-cs-feldnamen#EKG12Kanal "12-Kanal-EKG"
     * text = "12-Kanal-EKG"
     * type = #choice
@@ -2303,7 +2303,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Medizintechnik"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5166"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.Medizintechnik"
     * code = $aktin-cs-feldnamen#Medizintechnik "Medizintechnik"
     * text = "Medizintechnik"
     * type = #choice
@@ -2316,7 +2316,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "LagTrans"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5167"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.LagTrans"
     * code = $aktin-cs-feldnamen#LagTrans "Lagerung und Rettungstechnik"
     * text = "Lagerung und Rettungstechnik"
     * type = #choice
@@ -2329,7 +2329,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DurchfHeilkundlMassn"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5168"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.DurchfHeilkundlMassn"
     * code = $aktin-cs-feldnamen#DurchfHeilkundlMassn "Eigenverantwortliche heilkundliche Maßnahmen"
     * text = "Eigenverantwortliche heilkundliche Maßnahmen"
     * type = #choice
@@ -2342,7 +2342,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Behandlungspfad"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5169"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.Behandlungspfad"
     * code = $aktin-cs-feldnamen#Behandlungspfad "Behandlungspfad"
     * text = "Behandlungspfad"
     * type = #string
@@ -2354,7 +2354,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Airway2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5170"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.Airway2"
     * code = $aktin-cs-feldnamen#Airway2 "Atemwegsmaßnahmen (Detail)"
     * text = "Atemwegsmaßnahmen (Detail)"
     * type = #choice
@@ -2373,7 +2373,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "EndotrachealGroesse"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5171"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.EndotrachealGroesse"
     * code = $aktin-cs-feldnamen#EndotrachealGroesse "Tubusgröße"
     * text = "Tubusgröße"
     * type = #quantity
@@ -2391,7 +2391,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "SauerstoffgabeLiterMin"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5172"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.SauerstoffgabeLiterMin"
     * code = $aktin-cs-feldnamen#SauerstoffgabeLiterMin "Sauerstoff (l/min)"
     * text = "Sauerstoff (l/min)"
     * type = #quantity
@@ -2409,7 +2409,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "IntubationVersuchAnzahl"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5173"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.IntubationVersuchAnzahl"
     * code = $aktin-cs-feldnamen#IntubationVersuchAnzahl "Anzahl Intubationsversuche"
     * text = "Anzahl Intubationsversuche"
     * type = #integer
@@ -2421,7 +2421,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "CirculationZugang2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5174"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.CirculationZugang2"
     * code = $aktin-cs-feldnamen#CirculationZugang2 "Vorhandene Zugänge"
     * text = "Vorhandene Zugänge"
     * type = #choice
@@ -2434,7 +2434,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GefaesszugangEintrag"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5283"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag"
     * code = $aktin-cs-feldnamen#GefaesszugangEintrag "Einzelner Gefäßzugang"
     * text = "Einzelner Gefäßzugang"
     * type = #group
@@ -2446,7 +2446,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "ZugangArt"
-      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5175"
+      * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangArt"
       * code = $aktin-cs-feldnamen#ZugangArt "Art Gefäßzugang"
       * text = "Art Gefäßzugang"
       * type = #choice
@@ -2459,7 +2459,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "ZugangArtSonstige"
-      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5176"
+      * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangArtSonstige"
       * code = $aktin-cs-feldnamen#ZugangArtSonstige "Art Gefäßzugang, sonstige"
       * text = "Art Gefäßzugang, sonstige"
       * type = #string
@@ -2472,7 +2472,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "ZugangOrt"
-      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5177"
+      * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangOrt"
       * code = $aktin-cs-feldnamen#ZugangOrt "Ort Gefäßzugang"
       * text = "Ort Gefäßzugang"
       * type = #choice
@@ -2485,7 +2485,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "ZugangOrtSonstige"
-      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5178"
+      * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangOrtSonstige"
       * code = $aktin-cs-feldnamen#ZugangOrtSonstige "Ort Gefäßzugang, sonstiger"
       * text = "Ort Gefäßzugang, sonstiger"
       * type = #string
@@ -2498,7 +2498,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "ZugangSeite"
-      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5179"
+      * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangSeite"
       * code = $aktin-cs-feldnamen#ZugangSeite "Seite Gefäßzugang"
       * text = "Seite Gefäßzugang"
       * type = #choice
@@ -2511,7 +2511,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "ZugangGroesse"
-      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5180"
+      * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangGroesse"
       * code = $aktin-cs-feldnamen#ZugangGroesse "Größe Gefäßzugang"
       * text = "Größe Gefäßzugang"
       * type = #choice
@@ -2524,7 +2524,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "ZugangGroesseSonstige"
-      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5181"
+      * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangGroesseSonstige"
       * code = $aktin-cs-feldnamen#ZugangGroesseSonstige "Größe Gefäßzugang, sonstige"
       * text = "Größe Gefäßzugang, sonstige"
       * type = #string
@@ -2543,7 +2543,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "ZugangAnzahl"
-      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5182"
+      * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.GefaesszugangEintrag.ZugangAnzahl"
       * code = $aktin-cs-feldnamen#ZugangAnzahl "Anzahl Gefäßzugänge"
       * text = "Anzahl Gefäßzugänge"
       * type = #integer
@@ -2555,7 +2555,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZugangErschwert"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5183"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.ZugangErschwert"
     * code = $aktin-cs-feldnamen#ZugangErschwert "Zugang erschwert"
     * text = "Zugang erschwert"
     * type = #choice
@@ -2568,7 +2568,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Beatmung"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5184"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.Beatmung"
     * code = $aktin-cs-feldnamen#Beatmung "Beatmungsform"
     * text = "Beatmungsform"
     * type = #choice
@@ -2581,7 +2581,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "BeatmungFiO2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5185"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.BeatmungFiO2"
     * code = $aktin-cs-feldnamen#BeatmungFiO2 "FiO₂ maximal"
     * text = "FiO₂ maximal"
     * type = #decimal
@@ -2596,7 +2596,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "BeatmungAF"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5186"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.BeatmungAF"
     * code = $aktin-cs-feldnamen#BeatmungAF "Beatmungsfrequenz maximal"
     * text = "Beatmungsfrequenz maximal"
     * type = #quantity
@@ -2611,7 +2611,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "BeatmungAMV"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5187"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.BeatmungAMV"
     * code = $aktin-cs-feldnamen#BeatmungAMV "Atemminutenvolumen maximal"
     * text = "Atemminutenvolumen maximal"
     * type = #quantity
@@ -2626,7 +2626,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "BeatmungPEEP"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5188"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.BeatmungPEEP"
     * code = $aktin-cs-feldnamen#BeatmungPEEP "PEEP maximal"
     * text = "PEEP maximal"
     * type = #quantity
@@ -2641,7 +2641,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "BeatmungPmax"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5189"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.BeatmungPmax"
     * code = $aktin-cs-feldnamen#BeatmungPmax "Spitzendruck maximal"
     * text = "Spitzendruck maximal"
     * type = #quantity
@@ -2653,7 +2653,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DefiArtGeraet"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5190"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.DefiArtGeraet"
     * code = $aktin-cs-feldnamen#DefiArtGeraet "Art des Defibrillators"
     * text = "Art des Defibrillators"
     * type = #choice
@@ -2666,7 +2666,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DefiSchockZ1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5191"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.DefiSchockZ1"
     * code = $aktin-cs-feldnamen#DefiSchockZ1 "Zeitpunkt erster Schock"
     * text = "Zeitpunkt erster Schock"
     * type = #dateTime
@@ -2684,7 +2684,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DefiSchockAnzahl"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5192"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.DefiSchockAnzahl"
     * code = $aktin-cs-feldnamen#DefiSchockAnzahl "Anzahl Schocks"
     * text = "Anzahl Schocks"
     * type = #integer
@@ -2705,7 +2705,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DefiSchockEnergie"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5193"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.DefiSchockEnergie"
     * code = $aktin-cs-feldnamen#DefiSchockEnergie "Energie maximal"
     * text = "Energie maximal"
     * type = #quantity
@@ -2717,7 +2717,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "MassnahmenWeitere"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5194"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.MassnahmenWeitere"
     * code = $aktin-cs-feldnamen#MassnahmenWeitere "Weitere Maßnahmen"
     * text = "Weitere Maßnahmen"
     * type = #choice
@@ -2730,7 +2730,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "MassnahmenLagerungSonstige"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5195"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.MassnahmenLagerungSonstige"
     * code = $aktin-cs-feldnamen#MassnahmenLagerungSonstige "Lagerung, sonstige"
     * text = "Lagerung, sonstige"
     * type = #string
@@ -2749,7 +2749,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "MassnahmenSpritzenpumpenAnzahl"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5196"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.MassnahmenSpritzenpumpenAnzahl"
     * code = $aktin-cs-feldnamen#MassnahmenSpritzenpumpenAnzahl "Anzahl Spritzenpumpen"
     * text = "Anzahl Spritzenpumpen"
     * type = #integer
@@ -2761,7 +2761,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "MassnahmenSonstige"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5197"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.MassnahmenSonstige"
     * code = $aktin-cs-feldnamen#MassnahmenSonstige "Sonstige Maßnahmen"
     * text = "Sonstige Maßnahmen"
     * type = #string
@@ -2774,7 +2774,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DurchfHeilkundlMassnText"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5198"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.RDMassnahmen.DurchfHeilkundlMassnText"
     * code = $aktin-cs-feldnamen#DurchfHeilkundlMassnText "Heilkundliche Maßnahmen (Freitext)"
     * text = "Heilkundliche Maßnahmen (Freitext)"
     * type = #string
@@ -2787,7 +2787,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "MedikamentoeseTherapie"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5199"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie"
   * code = $aktin-cs-feldnamen#MedikamentoeseTherapie "Medikamentöse Therapie"
   * text = "Medikamentöse Therapie"
   * type = #group
@@ -2799,7 +2799,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "MedikamentengabeEintrag"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5281"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.MedikamentengabeEintrag"
     * code = $aktin-cs-feldnamen#MedikamentengabeEintrag "Einzelne Medikamentengabe"
     * text = "Einzelne Medikamentengabe"
     * type = #group
@@ -2811,7 +2811,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "Medikamentengabe"
-      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5200"
+      * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.MedikamentengabeEintrag.Medikamentengabe"
       * code = $aktin-cs-feldnamen#Medikamentengabe "Medikamente"
       * text = "Medikamente"
       * type = #choice
@@ -2824,7 +2824,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "MedikamentengabeDosis"
-      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5202"
+      * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.MedikamentengabeEintrag.MedikamentengabeDosis"
       * code = $aktin-cs-feldnamen#MedikamentengabeDosis "Dosis"
       * text = "Dosis"
       * type = #string
@@ -2837,7 +2837,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "InfusionsgabeEintrag"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5282"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.InfusionsgabeEintrag"
     * code = $aktin-cs-feldnamen#InfusionsgabeEintrag "Einzelne Infusionsgabe"
     * text = "Einzelne Infusionsgabe"
     * type = #group
@@ -2849,7 +2849,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "Infusionsgabe"
-      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5201"
+      * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.InfusionsgabeEintrag.Infusionsgabe"
       * code = $aktin-cs-feldnamen#Infusionsgabe "Infusionen"
       * text = "Infusionen"
       * type = #choice
@@ -2862,7 +2862,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "InfusionsgabeMenge"
-      * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5203"
+      * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.InfusionsgabeEintrag.InfusionsgabeMenge"
       * code = $aktin-cs-feldnamen#InfusionsgabeMenge "Infusionsmenge"
       * text = "Infusionsmenge"
       * type = #string
@@ -2875,7 +2875,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Lysetherapie"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5204"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.Lysetherapie"
     * code = $aktin-cs-feldnamen#Lysetherapie "Lysetherapie"
     * text = "Lysetherapie"
     * type = #choice
@@ -2888,7 +2888,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "LysetherapieBeginn"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5205"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.MedikamentoeseTherapie.LysetherapieBeginn"
     * code = $aktin-cs-feldnamen#LysetherapieBeginn "Beginn Lysetherapie"
     * text = "Beginn Lysetherapie"
     * type = #dateTime
@@ -2900,7 +2900,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "AbschlussBefundeBT"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5206"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT"
   * code = $aktin-cs-feldnamen#AbschlussBefundeBT "Abschlussbefunde bei Transport"
   * text = "Abschlussbefunde bei Transport"
   * type = #group
@@ -2912,7 +2912,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Bewusstsein2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5207"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Bewusstsein2"
     * code = $aktin-cs-feldnamen#Bewusstsein2 "Bewusstseinslage"
     * text = "Bewusstseinslage"
     * type = #choice
@@ -2926,7 +2926,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GlasgowComaScale2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5208"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.GlasgowComaScale2"
     * code = $aktin-cs-feldnamen#GlasgowComaScale2 "GCS"
     * text = "GCS"
     * type = #integer
@@ -2945,7 +2945,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "NeurologischeAuffaelligkeiten2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5209"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.NeurologischeAuffaelligkeiten2"
     * code = $aktin-cs-feldnamen#NeurologischeAuffaelligkeiten2 "Neurologische Auffälligkeiten"
     * text = "Neurologische Auffälligkeiten"
     * type = #choice
@@ -2962,7 +2962,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "SystolischerBlutdruck2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5210"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.SystolischerBlutdruck2"
     * code = $aktin-cs-feldnamen#SystolischerBlutdruck2 "Blutdruck systolisch"
     * text = "Blutdruck systolisch"
     * type = #quantity
@@ -2981,7 +2981,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "EKGBefund2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5211"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.EKGBefund2"
     * code = $aktin-cs-feldnamen#EKGBefund2 "EKG-Befund"
     * text = "EKG-Befund"
     * type = #choice
@@ -2998,7 +2998,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Herzfrequenz2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5212"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Herzfrequenz2"
     * code = $aktin-cs-feldnamen#Herzfrequenz2 "Herzfrequenz"
     * text = "Herzfrequenz"
     * type = #quantity
@@ -3021,7 +3021,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Atemfrequenz2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5213"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Atemfrequenz2"
     * code = $aktin-cs-feldnamen#Atemfrequenz2 "Atemfrequenz"
     * text = "Atemfrequenz"
     * type = #quantity
@@ -3044,7 +3044,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Sauerstoffsaettigung2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5214"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Sauerstoffsaettigung2"
     * code = $aktin-cs-feldnamen#Sauerstoffsaettigung2 "Sauerstoffsättigung (SpO₂)"
     * text = "Sauerstoffsättigung (SpO₂)"
     * type = #quantity
@@ -3064,7 +3064,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Schmerzempfinden2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5215"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Schmerzempfinden2"
     * code = $aktin-cs-feldnamen#Schmerzempfinden2 "Schmerz (NRS)"
     * text = "Schmerz (NRS)"
     * type = #integer
@@ -3083,7 +3083,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Atmung2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5216"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Atmung2"
     * code = $aktin-cs-feldnamen#Atmung2 "Atmung (klinisch)"
     * text = "Atmung (klinisch)"
     * type = #choice
@@ -3096,7 +3096,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Psyche2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5217"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Psyche2"
     * code = $aktin-cs-feldnamen#Psyche2 "Psychischer Zustand"
     * text = "Psychischer Zustand"
     * type = #choice
@@ -3109,7 +3109,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Pupillenweite2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5218"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Pupillenweite2"
     * code = $aktin-cs-feldnamen#Pupillenweite2 "Pupillenweite"
     * text = "Pupillenweite"
     * type = #choice
@@ -3122,7 +3122,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Lichtreaktion2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5219"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Lichtreaktion2"
     * code = $aktin-cs-feldnamen#Lichtreaktion2 "Lichtreaktion"
     * text = "Lichtreaktion"
     * type = #choice
@@ -3135,7 +3135,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "SoSiTransport"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5220"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.SoSiTransport"
     * code = $aktin-cs-feldnamen#SoSiTransport "Sondersignal bei Transport"
     * text = "Sondersignal bei Transport"
     * type = #choice
@@ -3148,7 +3148,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "OrtPatUeberg"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5221"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.OrtPatUeberg"
     * code = $aktin-cs-feldnamen#OrtPatUeberg "Übergabeort"
     * text = "Übergabeort"
     * type = #choice
@@ -3161,7 +3161,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZeitWerte2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5222"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.ZeitWerte2"
     * code = $aktin-cs-feldnamen#ZeitWerte2 "Zeitpunkt Abschlussbefund"
     * text = "Zeitpunkt Abschlussbefund"
     * type = #dateTime
@@ -3173,7 +3173,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "NeurologieVerlauf"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5223"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.NeurologieVerlauf"
     * code = $aktin-cs-feldnamen#NeurologieVerlauf "Neurologischer Verlauf"
     * text = "Neurologischer Verlauf"
     * type = #choice
@@ -3192,7 +3192,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "GCSWert2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5224"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.GCSWert2"
     * code = $aktin-cs-feldnamen#GCSWert2 "GCS-Summe"
     * text = "GCS-Summe"
     * type = #integer
@@ -3204,7 +3204,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "NeurologischeAuffaelligkeitenSonstige2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5225"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.NeurologischeAuffaelligkeitenSonstige2"
     * code = $aktin-cs-feldnamen#NeurologischeAuffaelligkeitenSonstige2 "Sonstige neurologische Auffälligkeiten"
     * text = "Sonstige neurologische Auffälligkeiten"
     * type = #string
@@ -3217,7 +3217,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ExtremitaetenbewegungArmRechts2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5226"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.ExtremitaetenbewegungArmRechts2"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungArmRechts2 "Kraft Arm rechts"
     * text = "Kraft Arm rechts"
     * type = #choice
@@ -3230,7 +3230,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ExtremitaetenbewegungArmLinks2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5227"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.ExtremitaetenbewegungArmLinks2"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungArmLinks2 "Kraft Arm links"
     * text = "Kraft Arm links"
     * type = #choice
@@ -3243,7 +3243,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ExtremitaetenbewegungBeinRechts2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5228"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.ExtremitaetenbewegungBeinRechts2"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungBeinRechts2 "Kraft Bein rechts"
     * text = "Kraft Bein rechts"
     * type = #choice
@@ -3256,7 +3256,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ExtremitaetenbewegungBeinLinks2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5229"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.ExtremitaetenbewegungBeinLinks2"
     * code = $aktin-cs-feldnamen#ExtremitaetenbewegungBeinLinks2 "Kraft Bein links"
     * text = "Kraft Bein links"
     * type = #choice
@@ -3269,7 +3269,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "PupillenweiteRechts2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5230"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.PupillenweiteRechts2"
     * code = $aktin-cs-feldnamen#PupillenweiteRechts2 "Pupillenweite rechts"
     * text = "Pupillenweite rechts"
     * type = #choice
@@ -3282,7 +3282,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "PupillenweiteLinks2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5231"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.PupillenweiteLinks2"
     * code = $aktin-cs-feldnamen#PupillenweiteLinks2 "Pupillenweite links"
     * text = "Pupillenweite links"
     * type = #choice
@@ -3295,7 +3295,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "LichtreaktionRechts2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5232"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.LichtreaktionRechts2"
     * code = $aktin-cs-feldnamen#LichtreaktionRechts2 "Lichtreaktion rechts"
     * text = "Lichtreaktion rechts"
     * type = #choice
@@ -3308,7 +3308,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "LichtreaktionLinks2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5233"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.LichtreaktionLinks2"
     * code = $aktin-cs-feldnamen#LichtreaktionLinks2 "Lichtreaktion links"
     * text = "Lichtreaktion links"
     * type = #choice
@@ -3325,7 +3325,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "DiastolischerBlutdruck2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5234"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.DiastolischerBlutdruck2"
     * code = $aktin-cs-feldnamen#DiastolischerBlutdruck2 "Blutdruck diastolisch"
     * text = "Blutdruck diastolisch"
     * type = #quantity
@@ -3344,7 +3344,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "SauerstoffsaettigungRaumluft2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5235"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.SauerstoffsaettigungRaumluft2"
     * code = $aktin-cs-feldnamen#SauerstoffsaettigungRaumluft2 "SpO₂ bei Raumluft gemessen"
     * text = "SpO₂ bei Raumluft gemessen"
     * type = #choice
@@ -3357,7 +3357,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "HerzfrequenzRhythmisch2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5236"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.HerzfrequenzRhythmisch2"
     * code = $aktin-cs-feldnamen#HerzfrequenzRhythmisch2 "Herzaktion rhythmisch"
     * text = "Herzaktion rhythmisch"
     * type = #choice
@@ -3370,7 +3370,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "OrtPatUebergSonstige"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5237"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.OrtPatUebergSonstige"
     * code = $aktin-cs-feldnamen#OrtPatUebergSonstige "Übergabeort, sonstiger"
     * text = "Übergabeort, sonstiger"
     * type = #string
@@ -3383,7 +3383,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "UebergVerzoegert"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5238"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.UebergVerzoegert"
     * code = $aktin-cs-feldnamen#UebergVerzoegert "Übergabe verzögert"
     * text = "Übergabe verzögert"
     * type = #choice
@@ -3396,7 +3396,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "UebergName"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5239"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.UebergName"
     * code = $aktin-cs-feldnamen#UebergName "Übernehmende Person"
     * text = "Übernehmende Person"
     * type = #string
@@ -3409,7 +3409,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Bemerkungen"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5240"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBT.Bemerkungen"
     * code = $aktin-cs-feldnamen#Bemerkungen "Bemerkungen"
     * text = "Bemerkungen"
     * type = #text
@@ -3421,7 +3421,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "AbschlussBefundeBTAV"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5241"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBTAV"
   * code = $aktin-cs-feldnamen#AbschlussBefundeBTAV "Abschlussbefunde bei Transport und ambulanter Versorgung"
   * text = "Abschlussbefunde bei Transport und ambulanter Versorgung"
   * type = #group
@@ -3443,7 +3443,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Blutzuckerwert2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5242"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBTAV.Blutzuckerwert2"
     * code = $aktin-cs-feldnamen#Blutzuckerwert2 "Blutzucker (letzter Wert)"
     * text = "Blutzucker (letzter Wert)"
     * type = #quantity
@@ -3466,7 +3466,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "EtCO2Wert2"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5243"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.AbschlussBefundeBTAV.EtCO2Wert2"
     * code = $aktin-cs-feldnamen#EtCO2Wert2 "etCO₂ (letzter Wert)"
     * text = "etCO₂ (letzter Wert)"
     * type = #quantity
@@ -3485,7 +3485,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "Zielklinik"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5244"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Zielklinik"
   * code = $aktin-cs-feldnamen#Zielklinik "Zielklinik"
   * text = "Zielklinik"
   * type = #group
@@ -3498,7 +3498,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "NummerZK"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5245"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Zielklinik.NummerZK"
     * code = $aktin-cs-feldnamen#NummerZK "Kennung Zielklinik"
     * text = "Kennung Zielklinik"
     * type = #string
@@ -3517,7 +3517,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "AnmeldungPatient"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5246"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Zielklinik.AnmeldungPatient"
     * code = $aktin-cs-feldnamen#AnmeldungPatient "Voranmeldung erfolgt"
     * text = "Voranmeldung erfolgt"
     * type = #choice
@@ -3530,7 +3530,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "AnmeldungWo"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5247"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Zielklinik.AnmeldungWo"
     * code = $aktin-cs-feldnamen#AnmeldungWo "Voranmeldung bei Ressource"
     * text = "Voranmeldung bei Ressource"
     * type = #choice
@@ -3543,7 +3543,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "AnmeldungWoSonstige"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5248"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Zielklinik.AnmeldungWoSonstige"
     * code = $aktin-cs-feldnamen#AnmeldungWoSonstige "Voranmeldung, sonstige Ressource"
     * text = "Voranmeldung, sonstige Ressource"
     * type = #string
@@ -3556,7 +3556,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Transportziel"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5249"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Zielklinik.Transportziel"
     * code = $aktin-cs-feldnamen#Transportziel "Transportziel (Freitext)"
     * text = "Transportziel (Freitext)"
     * type = #string
@@ -3569,7 +3569,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "EinsatzBesonderheiten"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5250"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinsatzBesonderheiten"
   * code = $aktin-cs-feldnamen#EinsatzBesonderheiten "Einsatzbesonderheiten"
   * text = "Einsatzbesonderheiten"
   * type = #group
@@ -3581,7 +3581,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Einsatzbesonderheiten"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5251"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinsatzBesonderheiten.Einsatzbesonderheiten"
     * code = $aktin-cs-feldnamen#Einsatzbesonderheiten "Einsatzbesonderheiten"
     * text = "Einsatzbesonderheiten"
     * type = #choice
@@ -3594,7 +3594,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "PreEmergencyStatus"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5252"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.EinsatzBesonderheiten.PreEmergencyStatus"
     * code = $aktin-cs-feldnamen#PreEmergencyStatus "Zustand vor dem Notfall"
     * text = "Zustand vor dem Notfall"
     * type = #choice
@@ -3607,7 +3607,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "Reanimation"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5253"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Reanimation"
   * code = $aktin-cs-feldnamen#Reanimation "Reanimation"
   * text = "Reanimation"
   * type = #group
@@ -3619,7 +3619,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Reanimationssituation"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5254"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.Reanimation.Reanimationssituation"
     * code = $aktin-cs-feldnamen#Reanimationssituation "Reanimationssituation"
     * text = "Reanimationssituation"
     * type = #choice
@@ -3632,7 +3632,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
     * valueBoolean = false
   * linkId = "ReanimationDetails"
-  * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5255"
+  * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails"
   * code = $aktin-cs-feldnamen#ReanimationDetails "Reanimation im Detail"
   * text = "Reanimation im Detail"
   * type = #group
@@ -3644,7 +3644,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "Reanimationstechnik"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5256"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.Reanimationstechnik"
     * code = $aktin-cs-feldnamen#Reanimationstechnik "Reanimationstechnik"
     * text = "Reanimationstechnik"
     * type = #choice
@@ -3657,7 +3657,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "URKRSTST"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5257"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.URKRSTST"
     * code = $aktin-cs-feldnamen#URKRSTST "Vermutete Ursache Kreislaufstillstand"
     * text = "Vermutete Ursache Kreislaufstillstand"
     * type = #choice
@@ -3670,7 +3670,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "SPORT"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5258"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.SPORT"
     * code = $aktin-cs-feldnamen#SPORT "Zusammenhang mit Sport"
     * text = "Zusammenhang mit Sport"
     * type = #choice
@@ -3683,7 +3683,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZEOFR"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5259"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZEOFR"
     * code = $aktin-cs-feldnamen#ZEOFR "Eintreffen First Responder"
     * text = "Eintreffen First Responder"
     * type = #dateTime
@@ -3695,7 +3695,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZCKB"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5260"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZCKB"
     * code = $aktin-cs-feldnamen#ZCKB "Kollaps beobachtet durch"
     * text = "Kollaps beobachtet durch"
     * type = #choice
@@ -3708,7 +3708,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZCHDM"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5261"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZCHDM"
     * code = $aktin-cs-feldnamen#ZCHDM "Herzdruckmassage begonnen durch"
     * text = "Herzdruckmassage begonnen durch"
     * type = #choice
@@ -3721,7 +3721,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZCDEFI"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5262"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZCDEFI"
     * code = $aktin-cs-feldnamen#ZCDEFI "Erste Defibrillation durch"
     * text = "Erste Defibrillation durch"
     * type = #choice
@@ -3734,7 +3734,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZHDM"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5263"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZHDM"
     * code = $aktin-cs-feldnamen#ZHDM "Beginn Herzdruckmassage"
     * text = "Beginn Herzdruckmassage"
     * type = #dateTime
@@ -3746,7 +3746,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZDEFI1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5264"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZDEFI1"
     * code = $aktin-cs-feldnamen#ZDEFI1 "Zeitpunkt erste Defibrillation"
     * text = "Zeitpunkt erste Defibrillation"
     * type = #dateTime
@@ -3758,7 +3758,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZROSC1"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5265"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZROSC1"
     * code = $aktin-cs-feldnamen#ZROSC1 "Zeitpunkt erster ROSC"
     * text = "Zeitpunkt erster ROSC"
     * type = #dateTime
@@ -3770,7 +3770,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ROSC"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5266"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ROSC"
     * code = $aktin-cs-feldnamen#ROSC "ROSC erreicht"
     * text = "ROSC erreicht"
     * type = #choice
@@ -3783,7 +3783,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "KHAUF"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5267"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.KHAUF"
     * code = $aktin-cs-feldnamen#KHAUF "Zustand bei Klinikaufnahme"
     * text = "Zustand bei Klinikaufnahme"
     * type = #choice
@@ -3796,7 +3796,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ZTOD"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5268"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ZTOD"
     * code = $aktin-cs-feldnamen#ZTOD "Ende der Reanimationsmaßnahmen"
     * text = "Ende der Reanimationsmaßnahmen"
     * type = #dateTime
@@ -3808,7 +3808,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ReanimationJa"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5269"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ReanimationJa"
     * code = $aktin-cs-feldnamen#ReanimationJa "Reanimationsverlauf"
     * text = "Reanimationsverlauf"
     * type = #choice
@@ -3821,7 +3821,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ReanimationFeedback"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5270"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ReanimationFeedback"
     * code = $aktin-cs-feldnamen#ReanimationFeedback "Feedbacksystem eingesetzt"
     * text = "Feedbacksystem eingesetzt"
     * type = #choice
@@ -3834,7 +3834,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ReanimationTelefon"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5271"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ReanimationTelefon"
     * code = $aktin-cs-feldnamen#ReanimationTelefon "Telefonreanimation"
     * text = "Telefonreanimation"
     * type = #choice
@@ -3847,7 +3847,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ReanimationNein"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5272"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ReanimationNein"
     * code = $aktin-cs-feldnamen#ReanimationNein "Grund keine Reanimation"
     * text = "Grund keine Reanimation"
     * type = #choice
@@ -3860,7 +3860,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ReanimationNeinSonstige"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5273"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ReanimationNeinSonstige"
     * code = $aktin-cs-feldnamen#ReanimationNeinSonstige "Grund keine Reanimation, sonstiger"
     * text = "Grund keine Reanimation, sonstiger"
     * type = #string
@@ -3873,7 +3873,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "UrsacheSonstige"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5274"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.UrsacheSonstige"
     * code = $aktin-cs-feldnamen#UrsacheSonstige "Ursache, sonstige"
     * text = "Ursache, sonstige"
     * type = #string
@@ -3886,7 +3886,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "KollapsBeobachtetSonstige"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5275"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.KollapsBeobachtetSonstige"
     * code = $aktin-cs-feldnamen#KollapsBeobachtetSonstige "Kollaps beobachtet durch, sonstige"
     * text = "Kollaps beobachtet durch, sonstige"
     * type = #string
@@ -3899,7 +3899,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "BeginnHDMSonstige"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5276"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.BeginnHDMSonstige"
     * code = $aktin-cs-feldnamen#BeginnHDMSonstige "Herzdruckmassage begonnen durch, sonstige"
     * text = "Herzdruckmassage begonnen durch, sonstige"
     * type = #string
@@ -3912,7 +3912,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "ErsteDefiSonstige"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5277"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.ErsteDefiSonstige"
     * code = $aktin-cs-feldnamen#ErsteDefiSonstige "Erste Defibrillation durch, sonstige"
     * text = "Erste Defibrillation durch, sonstige"
     * type = #string
@@ -3925,7 +3925,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "TodInfo"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5278"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.TodInfo"
     * code = $aktin-cs-feldnamen#TodInfo "Todesumstände"
     * text = "Todesumstände"
     * type = #choice
@@ -3938,7 +3938,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "TodArt"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5279"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.TodArt"
     * code = $aktin-cs-feldnamen#TodArt "Todesart"
     * text = "Todesart"
     * type = #choice
@@ -3951,7 +3951,7 @@ Description: "Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das 
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false
     * linkId = "TodZeit"
-    * definition = "urn:oid:2.16.840.1.113883.2.6.60.9.2.5280"
+    * definition = "http://aktin.org/fhir/StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll#aktin-lm-erfassung-notfalleinsatzprotokoll.ReanimationDetails.TodZeit"
     * code = $aktin-cs-feldnamen#TodZeit "Todeszeitpunkt"
     * text = "Todeszeitpunkt"
     * type = #dateTime

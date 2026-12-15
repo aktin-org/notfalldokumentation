@@ -6,8 +6,8 @@ Die Eingaben entstehen aus Storyboard 2; jede Abwandlung ist im Fallnamen beschr
 import argparse, concurrent.futures, copy, json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import docnorm
+from linkids import lid
 
-P = "2.16.840.1.113883.2.6.60.9.2."
 MAIN = "http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung"
 SNO, LOINC, UCUM = "http://snomed.info/sct", "http://loinc.org", "http://unitsofmeasure.org"
 passed, failed = [], []
@@ -28,17 +28,17 @@ XT_ALTER = "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-alter-sicher
 
 def gruppe(q, nr, anlegen=True):
     for i in q["item"]:
-        if i["linkId"] == P + str(nr): return i
+        if i["linkId"] == lid(nr): return i
     if not anlegen: return None
-    g = {"linkId": P + str(nr), "item": []}; q["item"].append(g); return g
+    g = {"linkId": lid(nr), "item": []}; q["item"].append(g); return g
 
 def setze(q, gnr, fnr, antwort):
     """antwort None entfernt das Feld."""
     g = gruppe(q, gnr)
-    g["item"] = [f for f in g["item"] if f["linkId"] != P + str(fnr)]
-    if antwort is not None: g["item"].append({"linkId": P + str(fnr), "answer": antwort})
+    g["item"] = [f for f in g["item"] if f["linkId"] != lid(fnr)]
+    if antwort is not None: g["item"].append({"linkId": lid(fnr), "answer": antwort})
 
-def entferne_gruppe(q, nr): q["item"] = [i for i in q["item"] if i["linkId"] != P + str(nr)]
+def entferne_gruppe(q, nr): q["item"] = [i for i in q["item"] if i["linkId"] != lid(nr)]
 
 def cases(sb):
     C = {}
@@ -141,10 +141,7 @@ def main():
     for o in obs(r): reo.setdefault(okey(o), []).append(o)
     neu = {(SNO, "424144002", ()), (SNO, "434912009", ("erstbefund", "laboratory")), (LOINC, "96791-9", ("erstbefund", "survey")),
            (SNO, "722742002", ("erstbefund", "exam")), (SNO, "722742002", ("abschlussbefund", "exam"))}
-    def ohne_ext(o):
-        o = copy.deepcopy(o); o.pop("extension", None); return o
     for k in sorted(neu):
-        if k == (SNO, "424144002", ()) and k in reo: reo[k] = [ohne_ext(x) for x in reo[k]]
         gleich = k in reo and k in exo and len(reo[k]) == len(exo[k]) and not docnorm.diff(one(exo[k][0]), one(reo[k][0]), True)
         check(f"W-02 {k[1]}/{'+'.join(k[2]) or 'ohne Kategorie'} gleich dem erwarteten Bundle", gleich, str(docnorm.diff(one(exo[k][0]), one(reo[k][0]), True)[:3]) if k in reo and k in exo else "fehlt")
     rest = [k for k in reo if k not in neu and k[1] != "9269-2"]

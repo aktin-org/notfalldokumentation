@@ -96,7 +96,8 @@ Usage: #inline
 * effectiveDateTime = "2024-01-16T18:49:00+01:00"
 * category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#erstbefund
 * valueCodeableConcept.coding[0] = $SCT#300202002 "Responds to voice"
-* valueCodeableConcept.coding[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage#03 "reagiert auf Ansprache"
+* valueCodeableConcept.coding[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage#03
+* valueCodeableConcept.text = "reagiert auf Ansprache"
 
 Instance: PSB2GCSErst
 InstanceOf: AKTIN_PR_vitalsigns_glasgow_coma_scale
@@ -218,7 +219,7 @@ Usage: #inline
 * status = #final
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
-* extension[alterSicherheit].valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-gesichert-geschaetzt#01 "gesichert"
+* extension[alterSicherheit].valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-gesichert-geschaetzt#01
 * effectiveDateTime = "2024-01-16T18:49:00+01:00"
 * valueQuantity = 80 'a' "Jahre"
 
@@ -232,7 +233,8 @@ Usage: #inline
 * effectiveDateTime = "2024-01-16T19:16:00+01:00"
 * category[befundzeitpunkt] = http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt#abschlussbefund
 * valueCodeableConcept.coding[0] = $SCT#300202002 "Responds to voice"
-* valueCodeableConcept.coding[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage#03 "reagiert auf Ansprache"
+* valueCodeableConcept.coding[1] = http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage#03
+* valueCodeableConcept.text = "reagiert auf Ansprache"
 
 Instance: PSB2GCSAbschluss
 InstanceOf: AKTIN_PR_vitalsigns_glasgow_coma_scale
@@ -319,7 +321,7 @@ Instance: PSB2Verdachtsdiagnose
 InstanceOf: AKTIN_PR_prae_verdachtsdiagnose
 Usage: #inline
 * verificationStatus = $condition-ver-status#provisional
-* code.coding[MIND] = http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen#1808 "Sepsis/sept. Schock"
+* code.coding[MIND] = http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen#1808
 * code.text = "Sepsis/sept. Schock"
 * subject.reference = "urn:uuid:34b56269-8b29-5e05-8d08-ab6a56412912"
 * encounter.reference = "urn:uuid:6cb841bd-fc56-5569-b634-46c49f6818a5"
@@ -329,7 +331,7 @@ Instance: PSB2Infusion
 InstanceOf: AKTIN_PR_prae_medikationsgabe
 Usage: #inline
 * status = #completed
-* medicationCodeableConcept.coding[MIND-Infusion] = http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen#3002iv "Vollelektrolytlösung i.v."
+* medicationCodeableConcept.coding[MIND-Infusion] = http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen#3002iv
 * medicationCodeableConcept.coding[SCT] = $SCT#312061002 "Electrolyte-containing product"
 * medicationCodeableConcept.coding[ATC-DE] = $ATC_DE#B05BB01 "electrolytes"
 * medicationCodeableConcept.coding[ATC-DE].version = "2026"

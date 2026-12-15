@@ -17,9 +17,10 @@ import argparse, collections, concurrent.futures, copy, glob, json, os, re, shut
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import docnorm  # noqa: E402
+from linkids import lid  # noqa: E402
 
 MAIN = "http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung"
-L = lambda n: "2.16.840.1.113883.2.6.60.9.2." + str(n)
+L = lid  # linkId = Feldname der Spezifikation (translationstests/linkid-feldnamen.json)
 GENDER_CM = "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-geschlecht"
 results = collections.Counter()
 
@@ -68,6 +69,8 @@ def bundle(r): return json.load(open(r["out"], encoding="utf-8")) if r["out"] el
 def types(r): return [e["resource"]["resourceType"] for e in bundle(r).get("entry", [])]
 def errs(r): return sorted(t for t, sev, _ in r["issues"] if sev == "error")
 def silent(r): return r["rc"] == 0 and not [1 for _, sev, _ in r["issues"] if sev in ("error", "warning")]
+def hinweise(r): return sorted(d for t, sev, d in r["issues"] if t == "SCRIPT_LOG" and sev == "information")
+def nur_hinweis(r, anfang): h = hinweise(r); return r["rc"] == 0 and silent(r) and len(h) == 1 and h[0].startswith(anfang) and len(r["issues"]) == 1
 
 def make_inputs(src_path, d):
     src = json.load(open(src_path, encoding="utf-8")); os.makedirs(d, exist_ok=True)
@@ -262,18 +265,22 @@ def main():
     e = R["V-leer"]
     check("D-02 leere QuestionnaireResponse: nur Composition, Patient, Encounter, kein Abschnitt",
           e["rc"] == 0 and types(e) == ["Composition", "Patient", "Encounter"] and "section" not in bundle(e)["entry"][0]["resource"])
-    known("D-02 leere QuestionnaireResponse: kein Hinweis, dass Autor und Inhalt fehlen", silent(e), "Lauf mit exit 0 und No issues")
+    check("D-02 leere QuestionnaireResponse: Meldungen zu Einsatznummer, Projekt-ID und Geschlecht (information)",
+          e["rc"] == 0 and silent(e) and [h.split(" fehlt")[0] for h in hinweise(e)] == ["Einsatznummer (5007)", "Geschlecht (5054)", "Projekt-ID (5004)"], str(hinweise(e)))
+    known("D-02 leere QuestionnaireResponse: kein Hinweis, dass das Dokument keinen Inhalt (keine Befunde, keine Medikation) hat",
+          not [h for h in hinweise(e) if "Befund" in h and "Abschnitt" in h or "Medikation" in h], "kein Abschnitt, keine Meldung zum Inhalt")
 
     print("\n== Storyboard 2")
     s = R["D-01"]
     check("D-01 Lauf ohne Fehler (exit 0)", s["rc"] == 0 and not errs(s), s["err"][:200])
     ts = collections.Counter(types(s))
-    check("D-01 zwanzig Ressourcen: Composition, Patient, Encounter, Organization, EpisodeOfCare, 13 Observation, 1 Condition, 1 MedicationAdministration",
-          ts == collections.Counter({"Composition": 1, "Patient": 1, "Encounter": 1, "Organization": 1, "EpisodeOfCare": 1, "Observation": 13, "Condition": 1, "MedicationAdministration": 1}), str(dict(ts)))
+    check("D-01 fuenfundzwanzig Ressourcen wie im erwarteten Bundle: Composition, Patient, Encounter, Organization, EpisodeOfCare, 18 Observation, 1 Condition, 1 MedicationAdministration",
+          ts == collections.Counter({"Composition": 1, "Patient": 1, "Encounter": 1, "Organization": 1, "EpisodeOfCare": 1, "Observation": 18, "Condition": 1, "MedicationAdministration": 1}), str(dict(ts)))
+    check("D-01 Storyboard 2 ohne jede Meldung (vollstaendige Angaben)", not [i for i in s["issues"] if i[0] != "informational"], str(s["issues"])[:200])
     integrity("D-01", bundle(s))
     ex = docnorm.load(f"{sb}/expected/Bundle-storyboard2.json")
     print(f"BEFUND Storyboard 2: erwartetes Dokument {len(ex['entry'])} Ressourcen, Ergebnis {len(bundle(s)['entry'])}; "
-          f"es fehlen noch Alter, Blutzucker, qSOFA, SpO2 bei Raumluft, Verdachtsdiagnose und die GCS-Komponenten. Kein Gesamtvergleich als Test.")
+          f"es fehlen noch die GCS-Komponenten (D-02) und die Pupillen (D-03). Der Gesamtvergleich steht in D-01b und D-01c.")
     # Teilvergleich: nur die Bezugsressourcen, die das Hauptskript vollstaendig erzeugt
     KEEP = {"Patient", "Encounter", "Organization", "EpisodeOfCare", "Condition"}
     def part(bd): return {**bd, "entry": [e for e in bd["entry"] if e["resource"]["resourceType"] in KEEP]}
@@ -345,8 +352,7 @@ def main():
     o6 = obs(r6, "erstbefund")
     check("R-06 ohne Zeitpunkt des Erstbefunds: effectiveDateTime = authored der QuestionnaireResponse, exit 0",
           r6["rc"] == 0 and len(o6) == 1 and o6[0].get("effectiveDateTime") == qauth, str(o6[0].get("effectiveDateTime") if o6 else None))
-    known("R-06b ohne Zeitpunkt des Erstbefunds: der Ersatz durch authored bleibt ohne Meldung",
-          silent(r6), "exit 0, No issues")
+    check("R-06b ohne Zeitpunkt des Erstbefunds: genau eine Meldung zu 5095 (information)", nur_hinweis(r6, "Zeitpunkt Erstbefund (5095) fehlt"), str(r6["issues"])[:200])
     f5 = R["V-F-05"]
     check("F-05 Item mit unbekannter linkId: Ergebnis wie M-01, keine Meldung", silent(f5) and not docnorm.diff(bundle(h1), bundle(f5)))
     f1 = R["V-medikament-9999iv"]
@@ -393,16 +399,18 @@ def main():
 
     print("\n== Fehlende Angaben (bekannte Abweichungen)")
     n7 = R["V-ohne-5007"]; b = bundle(n7)
-    known("D-04 ohne Einsatznummer: keine EpisodeOfCare, Encounter ohne identifier, keine Meldung",
-          silent(n7) and "EpisodeOfCare" not in types(n7) and "identifier" not in b["entry"][2]["resource"], "exit 0, No issues")
+    check("D-04 ohne Einsatznummer: keine EpisodeOfCare, Encounter ohne identifier, genau eine Meldung zu 5007 (information)",
+          nur_hinweis(n7, "Einsatznummer (5007) fehlt") and "EpisodeOfCare" not in types(n7) and "identifier" not in b["entry"][2]["resource"], str(n7["issues"])[:200])
     n4 = R["V-ohne-5004"]; b = bundle(n4)
-    known("D-05 ohne Projekt-ID: keine Organization, Composition ohne author, keine Meldung",
-          silent(n4) and "Organization" not in types(n4) and "author" not in b["entry"][0]["resource"], "exit 0, No issues")
+    check("D-05 ohne Projekt-ID: keine Organization, Composition ohne author, genau eine Meldung zu 5004 (information)",
+          nur_hinweis(n4, "Projekt-ID (5004) fehlt") and "Organization" not in types(n4) and "author" not in b["entry"][0]["resource"], str(n4["issues"])[:200])
     n5 = R["V-ohne-5051"]; p = bundle(n5)["entry"][1]["resource"]
-    known("D-06 ohne Patientendaten: Patient ohne gender und birthDate, keine Meldung", silent(n5) and "gender" not in p and "birthDate" not in p, "exit 0, No issues")
+    check("D-06 ohne Patientendaten: Patient ohne gender und birthDate, genau eine Meldung zu 5054 (information)",
+          nur_hinweis(n5, "Geschlecht (5054) fehlt") and "gender" not in p and "birthDate" not in p, str(n5["issues"])[:200])
+    print("BEFUND D-06 Das fehlende Geburtsdatum (5058) wird nicht gemeldet. Das ist gewollt: Es ist im Protokoll keine Pflichtangabe (I-005).")
     na = R["V-ohne-authored"]; b = bundle(na)
-    known("D-07 ohne authored: Bundle ohne timestamp, Composition ohne date, keine Meldung",
-          silent(na) and "timestamp" not in b and "date" not in b["entry"][0]["resource"], "exit 0, No issues")
+    check("D-07 ohne authored: Bundle ohne timestamp, Composition ohne date, genau eine Meldung zu authored (information)",
+          nur_hinweis(na, "authored fehlt") and "timestamp" not in b and "date" not in b["entry"][0]["resource"], str(na["issues"])[:200])
     nd = R["V-authored-datum"]
     known("D-08 authored nur als Datum: timestamp wird als ungueltiger instant ausgegeben, keine Meldung",
           silent(nd) and bundle(nd).get("timestamp") == "2024-01-16", "timestamp 2024-01-16")

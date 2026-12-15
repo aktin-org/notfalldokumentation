@@ -1,4 +1,6 @@
 import json,copy,subprocess,os,sys,collections,argparse,tempfile
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from linkids import lid
 """Tests des Moduls aktin-sm-prae-vitalparameter (Welle 1, erste Haelfte) ueber das Hauptskript.
 Aufruf: python3 vitalparameter_tests.py --base <translationstests> --maps <input/maps> --conceptmaps <Ordner> --jar <fml-runtime.jar>"""
 ap=argparse.ArgumentParser(); ap.add_argument("--base",required=True); ap.add_argument("--maps",required=True)
@@ -8,7 +10,6 @@ A=ap.parse_args()
 W=A.work or tempfile.mkdtemp(prefix="vital-"); os.makedirs(W,exist_ok=True)
 JAR=A.jar
 MAIN="http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung"
-P="2.16.840.1.113883.2.6.60.9.2."
 src=json.load(open(A.base+"/aktin-sm-prae-episodenzusammenfassung/input/QuestionnaireResponse-storyboard2.json",encoding="utf-8"))
 exp=json.load(open(A.base+"/aktin-sm-prae-episodenzusammenfassung/expected/Bundle-storyboard2.json",encoding="utf-8"))
 maps=A.maps; cms=A.conceptmaps
@@ -22,8 +23,8 @@ def run(key,qr,extra=()):
     b=json.load(open(o)) if os.path.exists(o) else None
     err="\n".join(l for l in cp.stderr.splitlines() if not l.startswith("Picked up"))
     return cp.returncode,b,iss,err
-def grp(q,n): return [i for i in q["item"] if i["linkId"]==P+str(n)][0]
-def fld(q,g,n): return [i for i in grp(q,g)["item"] if i["linkId"]==P+str(n)][0]
+def grp(q,n): return [i for i in q["item"] if i["linkId"]==lid(n)][0]
+def fld(q,g,n): return [i for i in grp(q,g)["item"] if i["linkId"]==lid(n)][0]
 def vitals(b): return [e["resource"] for e in b["entry"] if e["resource"]["resourceType"]=="Observation" and "vitalsigns" in e["resource"]["meta"]["profile"][0]]
 def prof(r): return r["meta"]["profile"][0].rsplit("-",1)[-1]
 def kat(r): return [c["code"] for k in r["category"] for c in k["coding"] if "befundzeitpunkt" in c["system"]][0]
@@ -95,7 +96,7 @@ r=find(bb,"blutdruck","erstbefund") if bb else None
 comps=[(c["code"]["coding"][0]["code"],(c.get("dataAbsentReason") or {}).get("coding",[{}])[0].get("code"),"valueQuantity" in c) for c in (r or {}).get("component",[])]
 check("S BP systolisch -1, diastolisch 999: zwei Komponenten mit dataAbsentReason, ohne Wert",rc==0 and comps==[("8480-6","not-performed",False),("8462-4","unknown",False)],(rc,err[:150],comps))
 # nur systolisch
-def rm(q,g,n): grp(q,g)["item"]=[i for i in grp(q,g)["item"] if i["linkId"]!=P+str(n)]
+def rm(q,g,n): grp(q,g)["item"]=[i for i in grp(q,g)["item"] if i["linkId"]!=lid(n)]
 rc,bb,iss,err=variant("S-BPsys",[lambda q: rm(q,5074,5111)])
 r=find(bb,"blutdruck","erstbefund") if bb else None
 check("S BP nur systolisch: Observation mit einer Komponente",rc==0 and r is not None and len(r["component"])==1 and r["component"][0]["code"]["coding"][0]["code"]=="8480-6",(rc,err[:150]))
@@ -111,17 +112,17 @@ def rmall(q):
         for n in (5076,5078,5080,5081,5082,5084,5088,5111,5208,5210,5212,5213,5214,5215,5234,
                   5083,5085,5086,5087,5094,5112,5114,5115,5235):   # zweite Haelfte der Welle 1
             rm(q,g,n)
-    q["item"]=[i for i in q["item"] if i["linkId"] not in (P+"5051",P+"5241")]   # Alter und letzter Blutzucker
+    q["item"]=[i for i in q["item"] if i["linkId"] not in (lid(5051),lid(5241))]   # Alter und letzter Blutzucker
 rc,bb,iss,err=variant("T-ohne-Vitalwerte",[rmall])
 check("T ohne Vitalwerte: kein Abschnitt Vitalparameter, Befunde bleiben",rc==0 and "Vitalparameter und Scores" not in [s["title"] for s in bb["entry"][0]["resource"].get("section",[])],err[:200])
 # Schmerz
 def addpain(q):
     fld(q,5074,5080)  # Existenz
-    grp(q,5074)["item"].append({"linkId":P+"5084","text":"Schmerz","answer":[{"valueInteger":7}]})
+    grp(q,5074)["item"].append({"linkId":lid(5084),"text":"Schmerz","answer":[{"valueInteger":7}]})
 rc,bb,iss,err=variant("T-Schmerz",[addpain])
 r=find(bb,"schmerz","erstbefund") if bb else None
 check("T Schmerz 7: Observation mit valueQuantity 7, code {score}",rc==0 and r is not None and r["valueQuantity"]["value"]==7 and r["valueQuantity"]["code"]=="{score}" and [c["code"] for c in r["code"]["coding"]]==["225908003","72514-3"],(rc,err[:200],r))
-def addpain2(q): grp(q,5074)["item"].append({"linkId":P+"5084","text":"Schmerz","answer":[{"valueInteger":-1}]})
+def addpain2(q): grp(q,5074)["item"].append({"linkId":lid(5084),"text":"Schmerz","answer":[{"valueInteger":-1}]})
 rc,bb,iss,err=variant("S-Schmerz-1",[addpain2]); r=find(bb,"schmerz","erstbefund") if bb else None
 check("S Schmerz -1: dataAbsentReason not-performed",rc==0 and r is not None and dar(r)=="not-performed" and "valueQuantity" not in r,(rc,err[:150]))
 # Wiederholungen

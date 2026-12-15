@@ -5,17 +5,17 @@
   <status value="in-progress"/>
   <authored value="2024-01-16T19:18:00+01:00"/>
   <item>
-    <linkId value="2.16.840.1.113883.2.6.60.9.2.5001"/>
+    <linkId value="Strukturdaten"/>
     <text value="Strukturdaten"/>
     <item>
-      <linkId value="2.16.840.1.113883.2.6.60.9.2.5004"/>
+      <linkId value="ProjektID"/>
       <text value="Projekt-ID"/>
       <answer>
         <valueString value="RW-0815-03"/>
       </answer>
     </item>
     <item>
-      <linkId value="2.16.840.1.113883.2.6.60.9.2.5007"/>
+      <linkId value="EinsatzNr"/>
       <text value="Einsatznummer"/>
       <answer>
         <valueString value="2024-0116-R-0457"/>
@@ -23,10 +23,10 @@
     </item>
   </item>
   <item>
-    <linkId value="2.16.840.1.113883.2.6.60.9.2.5051"/>
+    <linkId value="Patientendaten"/>
     <text value="Patientendaten"/>
     <item>
-      <linkId value="2.16.840.1.113883.2.6.60.9.2.5054"/>
+      <linkId value="Geschlecht"/>
       <text value="Geschlecht"/>
       <answer>
         <valueCoding>
@@ -37,7 +37,7 @@
       </answer>
     </item>
     <item>
-      <linkId value="2.16.840.1.113883.2.6.60.9.2.5058"/>
+      <linkId value="PatGebDat"/>
       <text value="Geburtsdatum"/>
       <answer>
         <valueDate value="1943-09-12"/>
@@ -45,10 +45,10 @@
     </item>
   </item>
   <item>
-    <linkId value="2.16.840.1.113883.2.6.60.9.2.5074"/>
+    <linkId value="ErsteMesswerteUndBefunde"/>
     <text value="Erste Messwerte und Befunde"/>
     <item>
-      <linkId value="2.16.840.1.113883.2.6.60.9.2.5075"/>
+      <linkId value="Bewusstsein1"/>
       <text value="Bewusstseinslage"/>
       <answer>
         <valueCoding>
@@ -59,7 +59,7 @@
       </answer>
     </item>
     <item>
-      <linkId value="2.16.840.1.113883.2.6.60.9.2.5095"/>
+      <linkId value="ZeitErsteWerte"/>
       <text value="Zeitpunkt Erstbefund"/>
       <answer>
         <valueDateTime value="2024-01-16T18:49:00+01:00"/>
@@ -67,13 +67,13 @@
     </item>
   </item>
   <item>
-    <linkId value="2.16.840.1.113883.2.6.60.9.2.5199"/>
+    <linkId value="MedikamentoeseTherapie"/>
     <text value="Medikamentöse Therapie"/>
     <item>
-      <linkId value="2.16.840.1.113883.2.6.60.9.2.5281"/>
+      <linkId value="MedikamentengabeEintrag"/>
       <text value="Einzelne Medikamentengabe"/>
       <item>
-        <linkId value="2.16.840.1.113883.2.6.60.9.2.5200"/>
+        <linkId value="Medikamentengabe"/>
         <text value="Medikamente"/>
         <answer>
           <valueCoding>
@@ -84,7 +84,7 @@
         </answer>
       </item>
       <item>
-        <linkId value="2.16.840.1.113883.2.6.60.9.2.5202"/>
+        <linkId value="MedikamentengabeDosis"/>
         <text value="Dosis"/>
         <answer>
           <valueString value="0,1 mg"/>
@@ -92,10 +92,10 @@
       </item>
     </item>
     <item>
-      <linkId value="2.16.840.1.113883.2.6.60.9.2.5281"/>
+      <linkId value="MedikamentengabeEintrag"/>
       <text value="Einzelne Medikamentengabe"/>
       <item>
-        <linkId value="2.16.840.1.113883.2.6.60.9.2.5200"/>
+        <linkId value="Medikamentengabe"/>
         <text value="Medikamente"/>
         <answer>
           <valueCoding>
@@ -107,10 +107,10 @@
       </item>
     </item>
     <item>
-      <linkId value="2.16.840.1.113883.2.6.60.9.2.5282"/>
+      <linkId value="InfusionsgabeEintrag"/>
       <text value="Einzelne Infusionsgabe"/>
       <item>
-        <linkId value="2.16.840.1.113883.2.6.60.9.2.5201"/>
+        <linkId value="Infusionsgabe"/>
         <text value="Infusionen"/>
         <answer>
           <valueCoding>
@@ -121,7 +121,7 @@
         </answer>
       </item>
       <item>
-        <linkId value="2.16.840.1.113883.2.6.60.9.2.5203"/>
+        <linkId value="InfusionsgabeMenge"/>
         <text value="Infusionsmenge"/>
         <answer>
           <valueString value="500 ml"/>
@@ -130,10 +130,10 @@
     </item>
   </item>
   <item>
-    <linkId value="2.16.840.1.113883.2.6.60.9.2.5206"/>
+    <linkId value="AbschlussBefundeBT"/>
     <text value="Abschlussbefunde bei Transport"/>
     <item>
-      <linkId value="2.16.840.1.113883.2.6.60.9.2.5207"/>
+      <linkId value="Bewusstsein2"/>
       <text value="Bewusstseinslage"/>
       <answer>
         <valueCoding>
@@ -144,7 +144,7 @@
       </answer>
     </item>
     <item>
-      <linkId value="2.16.840.1.113883.2.6.60.9.2.5222"/>
+      <linkId value="ZeitWerte2"/>
       <text value="Zeitpunkt Abschlussbefund"/>
       <answer>
         <valueDateTime value="2024-01-16T19:16:00+01:00"/>

@@ -5,9 +5,11 @@ in der Meldung; mit GKV-Nummer und ohne Antwort entsteht keine Meldung.
 """
 import argparse, copy, json, os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from linkids import lid  # noqa: E402
 
 MAIN = "http://aktin.org/fhir/StructureMap/aktin-sm-prae-episodenzusammenfassung"
-LINK = "2.16.840.1.113883.2.6.60.9.2.5065"
+LINK = lid(5065)
 KVZ10 = "http://fhir.de/sid/gkv/kvid-10"
 
 def walk(items):

@@ -7,6 +7,8 @@ uses "http://hl7.org/fhir/StructureDefinition/Bundle" alias Bundle as target
 uses "http://hl7.org/fhir/StructureDefinition/Composition" alias Composition as target
 uses "http://hl7.org/fhir/StructureDefinition/Observation" alias Observation as target
 
+imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"
+
 // Quelle: QuestionnaireResponse zum Questionnaire
 //         http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll
 // Ziel:   je Antwort eine Observation nach dem Profil aus translationstests/prio1-konstanten-welle1.md
@@ -133,8 +135,8 @@ group AbschnittVitalparameter(source qr : QuestionnaireResponse, target bundle :
           antwort then KopfAlter(qr, antwort, obs, patient, einsatz) "kopf";
           kapitel.item as sicherheit where (linkId = 'ValiditaetAlter') then {
             sicherheit.answer as sicherheitAntwort then {
-              sicherheitAntwort.value : Coding as wertcode -> obs.extension as ext, ext.url = 'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-alter-sicherheit', ext.value = wertcode "erweiterung";
-              sicherheitAntwort.value : Coding as wertcode where (code != '01' and code != '02') log ('Alter (5053): Antwortcode weder 01 noch 02, die Angabe gesichert oder geschaetzt wird so uebernommen') "unbekannterCode";
+              sicherheitAntwort.value : Coding as wertcode where (code = '01' or code = '02') -> obs.extension as ext, ext.url = 'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-alter-sicherheit', ext.value = create('Coding') as c then CodingOhneAnzeige(wertcode, c) "erweiterung";
+              sicherheitAntwort.value : Coding as wertcode where (code != '01' and code != '02') log ('Alter (5053): Antwortcode weder 01 noch 02, die Angabe gesichert oder geschaetzt wird nicht uebernommen') "unbekannterCode";
             } "sicherheitAntwort";
           } "sicherheit";
           kapitel where (item.where(linkId = 'ValiditaetAlter').answer.empty()) log ('Alter (5052) ohne Angabe gesichert oder geschaetzt (5053): die Observation traegt keine Extension') "ohneSicherheit";
