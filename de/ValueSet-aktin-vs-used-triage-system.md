@@ -75,19 +75,35 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "713009001",
-        "display" : "Manchester Triage System (assessment scale)"
+        "display" : "Manchester Triage System (assessment scale)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "MTS"
+        }]
       },
       {
         "code" : "713010006",
-        "display" : "Emergency Severity Index (assessment scale)"
+        "display" : "Emergency Severity Index (assessment scale)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "ESI"
+        }]
       },
       {
         "code" : "74964007",
-        "display" : "Other (qualifier value)"
+        "display" : "Other (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "sonstige"
+        }]
       },
       {
         "code" : "260413007",
-        "display" : "None (qualifier value)"
+        "display" : "None (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "keines"
+        }]
       }]
     },
     {

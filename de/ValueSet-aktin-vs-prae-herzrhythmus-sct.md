@@ -59,11 +59,19 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "4251000202104",
-        "display" : "Regular heart rhythm"
+        "display" : "Regular heart rhythm",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Ja"
+        }]
       },
       {
         "code" : "361137007",
-        "display" : "Irregular heart beat"
+        "display" : "Irregular heart beat",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Nein"
+        }]
       }]
     }]
   }

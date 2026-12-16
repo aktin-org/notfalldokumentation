@@ -67,11 +67,19 @@
       },
       {
         "code" : "195042002",
-        "display" : "Second degree atrioventricular block"
+        "display" : "Second degree atrioventricular block",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "AV-Block II"
+        }]
       },
       {
         "code" : "27885002",
-        "display" : "Complete atrioventricular block"
+        "display" : "Complete atrioventricular block",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "AV-Block III"
+        }]
       },
       {
         "code" : "6456007",
@@ -83,31 +91,59 @@
       },
       {
         "code" : "71908006",
-        "display" : "Ventricular fibrillation"
+        "display" : "Ventricular fibrillation",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Kammerflimmern"
+        }]
       },
       {
         "code" : "234172002",
-        "display" : "Pulseless electrical activity"
+        "display" : "Pulseless electrical activity",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "pulslose elektrische Aktivität"
+        }]
       },
       {
         "code" : "397829000",
-        "display" : "Asystole"
+        "display" : "Asystole",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Asystolie"
+        }]
       },
       {
         "code" : "10370003",
-        "display" : "Rhythm from artificial pacing"
+        "display" : "Rhythm from artificial pacing",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Schrittmacherrhythmus"
+        }]
       },
       {
         "code" : "76388001",
-        "display" : "ST segment elevation"
+        "display" : "ST segment elevation",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "signifikante ST-Hebungen"
+        }]
       },
       {
         "code" : "6374002",
-        "display" : "Bundle branch block"
+        "display" : "Bundle branch block",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Schenkelblock"
+        }]
       },
       {
         "code" : "74964007",
-        "display" : "Other"
+        "display" : "Other",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige"
+        }]
       }]
     }]
   }

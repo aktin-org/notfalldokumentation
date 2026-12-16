@@ -59,15 +59,27 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "276888009",
-        "display" : "Normal spontaneous respiration"
+        "display" : "Normal spontaneous respiration",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "unauffällige Spontanatmung"
+        }]
       },
       {
         "code" : "267036007",
-        "display" : "Dyspnea"
+        "display" : "Dyspnea",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Dyspnoe"
+        }]
       },
       {
         "code" : "3415004",
-        "display" : "Cyanosis"
+        "display" : "Cyanosis",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Zyanose"
+        }]
       },
       {
         "code" : "4386001",
@@ -75,23 +87,43 @@
       },
       {
         "code" : "48409008",
-        "display" : "Respiratory crackles"
+        "display" : "Respiratory crackles",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Rasselgeräusche"
+        }]
       },
       {
         "code" : "70407001",
-        "display" : "Stridor"
+        "display" : "Stridor",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Stridor"
+        }]
       },
       {
         "code" : "79688008",
-        "display" : "Respiratory obstruction"
+        "display" : "Respiratory obstruction",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Atemwegsverlegung"
+        }]
       },
       {
         "code" : "430546009",
-        "display" : "Agonal respiration"
+        "display" : "Agonal respiration",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Schnappatmung"
+        }]
       },
       {
         "code" : "1023001",
-        "display" : "Apnea"
+        "display" : "Apnea",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Apnoe"
+        }]
       },
       {
         "code" : "40617009",
@@ -99,11 +131,19 @@
       },
       {
         "code" : "68978004",
-        "display" : "Hyperventilation"
+        "display" : "Hyperventilation",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Hyperventilation"
+        }]
       },
       {
         "code" : "74964007",
-        "display" : "Other"
+        "display" : "Other",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige"
+        }]
       }]
     }]
   }

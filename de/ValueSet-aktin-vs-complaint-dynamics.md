@@ -44,7 +44,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   "title" : "Beschwerdedynamik",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -74,27 +74,51 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "263730007",
-        "display" : "Continual (qualifier value)"
+        "display" : "Continual (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "unverändert"
+        }]
       },
       {
         "code" : "255314001",
-        "display" : "Progressive (qualifier value)"
+        "display" : "Progressive (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "progredient"
+        }]
       },
       {
         "code" : "37865006",
-        "display" : "Regressive (qualifier value)"
+        "display" : "Regressive (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "regredient"
+        }]
       },
       {
         "code" : "103338009",
-        "display" : "In full remission (qualifier value)"
+        "display" : "In full remission (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "remittiert"
+        }]
       },
       {
         "code" : "255341006",
-        "display" : "Fluctuating (qualifier value)"
+        "display" : "Fluctuating (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "fluktuierend"
+        }]
       },
       {
         "code" : "7087005",
-        "display" : "Intermittent (qualifier value)"
+        "display" : "Intermittent (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "intermittierend"
+        }]
       }]
     }]
   }

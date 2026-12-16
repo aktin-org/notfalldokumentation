@@ -4,7 +4,7 @@
   <id value="aktin-vs-prae-ekg-befund-sct"/>
   <language value="de"/>
   <text>
-    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-prae-ekg-befund-sct</b></p><a name="aktin-vs-prae-ekg-befund-sct"> </a><a name="hcaktin-vs-prae-ekg-befund-sct"> </a><ul><li>Include these codes as defined in <a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href="http://snomed.info/id/64730000">64730000</a></td><td>Normal sinus rhythm</td></tr><tr><td><a href="http://snomed.info/id/49436004">49436004</a></td><td>Atrial fibrillation</td></tr><tr><td><a href="http://snomed.info/id/195042002">195042002</a></td><td>Second degree atrioventricular block</td></tr><tr><td><a href="http://snomed.info/id/27885002">27885002</a></td><td>Complete atrioventricular block</td></tr><tr><td><a href="http://snomed.info/id/6456007">6456007</a></td><td>Supraventricular tachycardia</td></tr><tr><td><a href="http://snomed.info/id/1220643007">1220643007</a></td><td>Regular wide QRS complex tachycardia</td></tr><tr><td><a href="http://snomed.info/id/71908006">71908006</a></td><td>Ventricular fibrillation</td></tr><tr><td><a href="http://snomed.info/id/234172002">234172002</a></td><td>Pulseless electrical activity</td></tr><tr><td><a href="http://snomed.info/id/397829000">397829000</a></td><td>Asystole</td></tr><tr><td><a href="http://snomed.info/id/10370003">10370003</a></td><td>Rhythm from artificial pacing</td></tr><tr><td><a href="http://snomed.info/id/76388001">76388001</a></td><td>ST segment elevation</td></tr><tr><td><a href="http://snomed.info/id/6374002">6374002</a></td><td>Bundle branch block</td></tr><tr><td><a href="http://snomed.info/id/74964007">74964007</a></td><td>Other</td></tr></table></li></ul></div>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ValueSet aktin-vs-prae-ekg-befund-sct</b></p><a name="aktin-vs-prae-ekg-befund-sct"> </a><a name="hcaktin-vs-prae-ekg-befund-sct"> </a><ul><li>Include these codes as defined in <a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href="http://snomed.info/id/64730000">64730000</a></td><td>Normal sinus rhythm</td><td/></tr><tr><td><a href="http://snomed.info/id/49436004">49436004</a></td><td>Atrial fibrillation</td><td/></tr><tr><td><a href="http://snomed.info/id/195042002">195042002</a></td><td>Second degree atrioventricular block</td><td>AV-Block II</td></tr><tr><td><a href="http://snomed.info/id/27885002">27885002</a></td><td>Complete atrioventricular block</td><td>AV-Block III</td></tr><tr><td><a href="http://snomed.info/id/6456007">6456007</a></td><td>Supraventricular tachycardia</td><td/></tr><tr><td><a href="http://snomed.info/id/1220643007">1220643007</a></td><td>Regular wide QRS complex tachycardia</td><td/></tr><tr><td><a href="http://snomed.info/id/71908006">71908006</a></td><td>Ventricular fibrillation</td><td>Kammerflimmern</td></tr><tr><td><a href="http://snomed.info/id/234172002">234172002</a></td><td>Pulseless electrical activity</td><td>pulslose elektrische Aktivität</td></tr><tr><td><a href="http://snomed.info/id/397829000">397829000</a></td><td>Asystole</td><td>Asystolie</td></tr><tr><td><a href="http://snomed.info/id/10370003">10370003</a></td><td>Rhythm from artificial pacing</td><td>Schrittmacherrhythmus</td></tr><tr><td><a href="http://snomed.info/id/76388001">76388001</a></td><td>ST segment elevation</td><td>signifikante ST-Hebungen</td></tr><tr><td><a href="http://snomed.info/id/6374002">6374002</a></td><td>Bundle branch block</td><td>Schenkelblock</td></tr><tr><td><a href="http://snomed.info/id/74964007">74964007</a></td><td>Other</td><td>Sonstige</td></tr></table></li></ul></div>
   </text>
   <url value="http://aktin.org/fhir/ValueSet/aktin-vs-prae-ekg-befund-sct"/>
   <version value="2.0.0"/>
@@ -50,10 +50,18 @@
       <concept>
         <code value="195042002"/>
         <display value="Second degree atrioventricular block"/>
+        <designation>
+          <language value="de-DE"/>
+          <value value="AV-Block II"/>
+        </designation>
       </concept>
       <concept>
         <code value="27885002"/>
         <display value="Complete atrioventricular block"/>
+        <designation>
+          <language value="de-DE"/>
+          <value value="AV-Block III"/>
+        </designation>
       </concept>
       <concept>
         <code value="6456007"/>
@@ -66,30 +74,58 @@
       <concept>
         <code value="71908006"/>
         <display value="Ventricular fibrillation"/>
+        <designation>
+          <language value="de-DE"/>
+          <value value="Kammerflimmern"/>
+        </designation>
       </concept>
       <concept>
         <code value="234172002"/>
         <display value="Pulseless electrical activity"/>
+        <designation>
+          <language value="de-DE"/>
+          <value value="pulslose elektrische Aktivität"/>
+        </designation>
       </concept>
       <concept>
         <code value="397829000"/>
         <display value="Asystole"/>
+        <designation>
+          <language value="de-DE"/>
+          <value value="Asystolie"/>
+        </designation>
       </concept>
       <concept>
         <code value="10370003"/>
         <display value="Rhythm from artificial pacing"/>
+        <designation>
+          <language value="de-DE"/>
+          <value value="Schrittmacherrhythmus"/>
+        </designation>
       </concept>
       <concept>
         <code value="76388001"/>
         <display value="ST segment elevation"/>
+        <designation>
+          <language value="de-DE"/>
+          <value value="signifikante ST-Hebungen"/>
+        </designation>
       </concept>
       <concept>
         <code value="6374002"/>
         <display value="Bundle branch block"/>
+        <designation>
+          <language value="de-DE"/>
+          <value value="Schenkelblock"/>
+        </designation>
       </concept>
       <concept>
         <code value="74964007"/>
         <display value="Other"/>
+        <designation>
+          <language value="de-DE"/>
+          <value value="Sonstige"/>
+        </designation>
       </concept>
     </include>
   </compose>

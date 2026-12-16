@@ -3,7 +3,7 @@
   "id" : "aktin-vs-prae-extremitaetenbewegung-sct",
   "text" : {
     "status" : "generated",
-    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-prae-extremitaetenbewegung-sct</b></p><a name=\"aktin-vs-prae-extremitaetenbewegung-sct\"> </a><a name=\"hcaktin-vs-prae-extremitaetenbewegung-sct\"> </a><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"http://snomed.info/id/249949001\">249949001</a></td><td>No active muscle contraction</td></tr><tr><td><a href=\"http://snomed.info/id/26544005\">26544005</a></td><td>Muscle weakness</td></tr><tr><td><a href=\"http://snomed.info/id/428334004\">428334004</a></td><td>Pronator drift</td></tr></table></li></ul></div>"
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-prae-extremitaetenbewegung-sct</b></p><a name=\"aktin-vs-prae-extremitaetenbewegung-sct\"> </a><a name=\"hcaktin-vs-prae-extremitaetenbewegung-sct\"> </a><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"http://snomed.info/id/249949001\">249949001</a></td><td>No active muscle contraction</td><td></td></tr><tr><td><a href=\"http://snomed.info/id/26544005\">26544005</a></td><td>Muscle weakness</td><td>kein Anheben</td></tr><tr><td><a href=\"http://snomed.info/id/428334004\">428334004</a></td><td>Pronator drift</td><td></td></tr></table></li></ul></div>"
   },
   "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-prae-extremitaetenbewegung-sct",
   "version" : "2.0.0",
@@ -44,7 +44,11 @@
       },
       {
         "code" : "26544005",
-        "display" : "Muscle weakness"
+        "display" : "Muscle weakness",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "kein Anheben"
+        }]
       },
       {
         "code" : "428334004",

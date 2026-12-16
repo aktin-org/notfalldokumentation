@@ -63,23 +63,43 @@
       },
       {
         "code" : "248234008",
-        "display" : "Mentally alert"
+        "display" : "Mentally alert",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "wach"
+        }]
       },
       {
         "code" : "300202002",
-        "display" : "Responds to voice"
+        "display" : "Responds to voice",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "reagiert auf Ansprache"
+        }]
       },
       {
         "code" : "450847001",
-        "display" : "Responds to pain"
+        "display" : "Responds to pain",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "reagiert auf Schmerzreiz"
+        }]
       },
       {
         "code" : "418107008",
-        "display" : "Unconscious"
+        "display" : "Unconscious",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "bewusstlos"
+        }]
       },
       {
         "code" : "74964007",
-        "display" : "Other"
+        "display" : "Other",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige"
+        }]
       }]
     }]
   }

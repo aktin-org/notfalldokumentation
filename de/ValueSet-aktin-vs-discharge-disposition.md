@@ -45,7 +45,7 @@
   "title" : "Typ Entlassung",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -90,19 +90,35 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "371828006",
-        "display" : "Patient deceased during stay (discharge status = dead) (finding)"
+        "display" : "Patient deceased during stay (discharge status = dead) (finding)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Tod"
+        }]
       },
       {
         "code" : "225928004",
-        "display" : "Patient self-discharge against medical advice (procedure)"
+        "display" : "Patient self-discharge against medical advice (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Entlassung gegen ärztlichen Rat"
+        }]
       },
       {
         "code" : "34596002",
-        "display" : "Patient discharge, elopement (procedure)"
+        "display" : "Patient discharge, elopement (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Behandlung durch Pat. abgebrochen"
+        }]
       },
       {
         "code" : "306689006",
-        "display" : "Discharge to home (procedure)"
+        "display" : "Discharge to home (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Entlassung nach Hause"
+        }]
       },
       {
         "code" : "306205009",
@@ -118,7 +134,11 @@
       },
       {
         "code" : "183515008",
-        "display" : "Referral to physician (procedure)"
+        "display" : "Referral to physician (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Entlassung zu weiterbehandelnden Arzt"
+        }]
       }]
     }]
   }

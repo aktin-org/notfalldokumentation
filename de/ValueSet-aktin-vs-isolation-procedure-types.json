@@ -7,7 +7,7 @@
   "language" : "de",
   "text" : {
     "status" : "generated",
-    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-isolation-procedure-types</b></p><a name=\"aktin-vs-isolation-procedure-types\"> </a><a name=\"hcaktin-vs-isolation-procedure-types\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"http://hl7.org/fhir/R4/shareablevalueset.html\">Shareable ValueSet</a></p></div><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"http://snomed.info/id/170497006\">170497006</a></td><td>Isolation because of infection (procedure)</td></tr><tr><td><a href=\"http://snomed.info/id/275829005\">275829005</a></td><td>Reverse isolation (procedure)</td></tr></table></li></ul></div>"
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-isolation-procedure-types</b></p><a name=\"aktin-vs-isolation-procedure-types\"> </a><a name=\"hcaktin-vs-isolation-procedure-types\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"http://hl7.org/fhir/R4/shareablevalueset.html\">Shareable ValueSet</a></p></div><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"http://snomed.info/id/170497006\">170497006</a></td><td>Isolation because of infection (procedure)</td><td>Isolation</td></tr><tr><td><a href=\"http://snomed.info/id/275829005\">275829005</a></td><td>Reverse isolation (procedure)</td><td>Umkehrisolation</td></tr></table></li></ul></div>"
   },
   "extension" : [{
     "url" : "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod",
@@ -26,7 +26,7 @@
   "title" : "Isolationstypen",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -56,11 +56,19 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "170497006",
-        "display" : "Isolation because of infection (procedure)"
+        "display" : "Isolation because of infection (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Isolation"
+        }]
       },
       {
         "code" : "275829005",
-        "display" : "Reverse isolation (procedure)"
+        "display" : "Reverse isolation (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Umkehrisolation"
+        }]
       }]
     }]
   }

@@ -78,11 +78,19 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "77386006",
-        "display" : "Pregnancy (finding)"
+        "display" : "Pregnancy (finding)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Patient ist schwanger"
+        }]
       },
       {
         "code" : "60001007",
-        "display" : "Not pregnant (finding)"
+        "display" : "Not pregnant (finding)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Patient ist nicht schwanger"
+        }]
       }]
     }]
   }

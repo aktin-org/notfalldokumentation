@@ -44,7 +44,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   "title" : "Unfallmechanismus (SNOMED)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -74,11 +74,19 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "425359009",
-        "display" : "Blunt injury (disorder)"
+        "display" : "Blunt injury (disorder)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "stumpf"
+        }]
       },
       {
         "code" : "262560006",
-        "display" : "Penetrating wound (disorder)"
+        "display" : "Penetrating wound (disorder)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "penetrierend"
+        }]
       }]
     }]
   }

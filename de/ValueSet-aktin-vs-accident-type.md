@@ -45,7 +45,7 @@
   "title" : "Unfallkinetik",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -83,54 +83,102 @@
       "system" : "http://loinc.org",
       "concept" : [{
         "code" : "LA28131-3",
-        "display" : "Height range of fall - Less than 3 meters"
+        "display" : "Height range of fall - Less than 3 meters",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sturz mit Fallhöhe < 3 m"
+        }]
       },
       {
         "code" : "LA28130-5",
-        "display" : "Height range of fall - Greater than 3 meters"
+        "display" : "Height range of fall - Greater than 3 meters",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sturz mit Fallhöhe >= 3 m"
+        }]
       }]
     },
     {
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "33036003",
-        "display" : "Fall on same level (event)"
+        "display" : "Fall on same level (event)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Ebenerdiger Sturz"
+        }]
       },
       {
         "code" : "269796009",
-        "display" : "Shotgun accident (event)"
+        "display" : "Shotgun accident (event)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Schuss"
+        }]
       },
       {
         "code" : "274923000",
-        "display" : "Accident caused by edge tool (event)"
+        "display" : "Accident caused by edge tool (event)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Stich"
+        }]
       },
       {
         "code" : "429061003",
-        "display" : "Injury due to impact of moving subject with the stationary object (disorder)"
+        "display" : "Injury due to impact of moving subject with the stationary object (disorder)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Fahrzeug gegen (fest)stehendes Objekt"
+        }]
       },
       {
         "code" : "39826003",
-        "display" : "Struck by explosion (event)"
+        "display" : "Struck by explosion (event)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Explosion"
+        }]
       },
       {
         "code" : "33980000",
-        "display" : "Deflagration (physical force)"
+        "display" : "Deflagration (physical force)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verpuffung"
+        }]
       },
       {
         "code" : "219236005",
-        "display" : "Assault by striking with blunt object (event)"
+        "display" : "Assault by striking with blunt object (event)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Schlag"
+        }]
       },
       {
         "code" : "242984003",
-        "display" : "Injury of unknown intent due to impact with moving vehicle (disorder)"
+        "display" : "Injury of unknown intent due to impact with moving vehicle (disorder)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Fahrzeug gegen sich bewegendes Objekt"
+        }]
       },
       {
         "code" : "242023009",
-        "display" : "Asphyxia by burial under powder or solid matter (event)"
+        "display" : "Asphyxia by burial under powder or solid matter (event)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verschüttung"
+        }]
       },
       {
         "code" : "242559006",
-        "display" : "Accident caused by surface earth or water movement (event)"
+        "display" : "Accident caused by surface earth or water movement (event)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Lawine"
+        }]
       }]
     }]
   }

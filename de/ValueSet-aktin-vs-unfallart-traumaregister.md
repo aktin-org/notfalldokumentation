@@ -45,7 +45,7 @@
   "title" : "Unfallart Traumaregister",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2024-08-08T20:46:21+02:00",
+  "date" : "2026-12-16",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -75,81 +75,153 @@
       "system" : "http://hl7.org/fhir/sid/icd-10",
       "concept" : [{
         "code" : "V49",
-        "display" : "Car occupant injured in other and unspecified transport accidents"
+        "display" : "Car occupant injured in other and unspecified transport accidents",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verkehr - PKW-Insasse"
+        }]
       },
       {
         "code" : "V69",
-        "display" : "Occupant of heavy transport vehicle injured in other and unspecified transport accidents"
+        "display" : "Occupant of heavy transport vehicle injured in other and unspecified transport accidents",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verkehr - LKW-Insasse"
+        }]
       },
       {
         "code" : "V79",
-        "display" : "Bus occupant injured in other and unspecified transport accidents"
+        "display" : "Bus occupant injured in other and unspecified transport accidents",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verkehr - Bus-Insasse"
+        }]
       },
       {
         "code" : "X59.9",
-        "display" : "Exposure to unspecified factor causing other and unspecified injury"
+        "display" : "Exposure to unspecified factor causing other and unspecified injury",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige - andere Unfallarten"
+        }]
       },
       {
         "code" : "W20",
-        "display" : "Struck by thrown, projected or falling object"
+        "display" : "Struck by thrown, projected or falling object",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige - Verschüttung"
+        }]
       },
       {
         "code" : "Y00",
-        "display" : "Assault by blunt object"
+        "display" : "Assault by blunt object",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige - Schlagverletzung"
+        }]
       },
       {
         "code" : "X96",
-        "display" : "Assault by explosive material"
+        "display" : "Assault by explosive material",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige - Explosion/Verpuffung"
+        }]
       },
       {
         "code" : "X99",
-        "display" : "Assault by sharp object"
+        "display" : "Assault by sharp object",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige - Stichverletzung"
+        }]
       },
       {
         "code" : "X93",
-        "display" : "Assault by handgun discharge"
+        "display" : "Assault by handgun discharge",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige - Schussverletzung"
+        }]
       },
       {
         "code" : "V99",
-        "display" : "Unspecified transport accident"
+        "display" : "Unspecified transport accident",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verkehr - Sonstiger Verkehrsunfall"
+        }]
       },
       {
         "code" : "V09",
-        "display" : "Pedestrian injured in other and unspecified transport accidents"
-      },
-      {
-        "code" : "V29.91",
-        "display" : "Electric (assisted) bicycle rider (driver) (passenger) injured in unspecified traffic accident"
+        "display" : "Pedestrian injured in other and unspecified transport accidents",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verkehr - Fußgänger angefahren"
+        }]
       },
       {
         "code" : "V19",
-        "display" : "Pedal cycle rider injured in other and unspecified transport accidents"
-      },
-      {
-        "code" : "V29.99",
-        "display" : "Rider (driver) (passenger) of other motorcycle injured in unspecified traffic accident"
+        "display" : "Pedal cycle rider injured in other and unspecified transport accidents",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verkehr – Fahrrad"
+        }]
       }]
     },
     {
       "system" : "http://loinc.org",
       "concept" : [{
         "code" : "LA28130-5",
-        "display" : "Height range of fall - Greater than 3 meters"
+        "display" : "Height range of fall - Greater than 3 meters",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sturz - Sturz mit Fallhöhe >= 3m"
+        }]
       },
       {
         "code" : "LA28131-3",
-        "display" : "Height range of fall - Less than 3 meters"
+        "display" : "Height range of fall - Less than 3 meters",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sturz - Sturz mit Fallhöhe < 3m"
+        }]
       }]
     },
     {
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "33036003",
-        "display" : "Fall on same level (event)"
+        "display" : "Fall on same level (event)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sturz - ebenerdiger Sturz"
+        }]
       },
       {
         "code" : "1264045009",
-        "display" : "Electric scooter accident (event)"
+        "display" : "Electric scooter accident (event)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verkehr - E-Scooter"
+        }]
+      },
+      {
+        "code" : "1395876000",
+        "display" : "Electric bicycle accident (event)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verkehr – unterstütztes Fahrrad"
+        }]
+      },
+      {
+        "code" : "297186008",
+        "display" : "Motorcycle accident (event)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verkehr – Motorradfahrer/-sozius"
+        }]
       }]
     }]
   }

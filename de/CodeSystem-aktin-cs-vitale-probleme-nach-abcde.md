@@ -21,6 +21,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "meta" : {
     "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
   },
+  "language" : "de-DE",
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-vitale-probleme-nach-abcde",
   "identifier" : [{
     "system" : "urn:ietf:rfc:3986",

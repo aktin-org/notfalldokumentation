@@ -74,19 +74,35 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "224884006",
-        "display" : "Location within hospital premises (environment)"
+        "display" : "Location within hospital premises (environment)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Krankenhausanteil"
+        }]
       },
       {
         "code" : "224890005",
-        "display" : "Hospital reception area (environment)"
+        "display" : "Hospital reception area (environment)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Tresen"
+        }]
       },
       {
         "code" : "225741006",
-        "display" : "Resuscitation room (environment)"
+        "display" : "Resuscitation room (environment)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Schockraum"
+        }]
       },
       {
         "code" : "224886008",
-        "display" : "Treatment room (environment)"
+        "display" : "Treatment room (environment)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Behandlungsplatz mit Monitoring"
+        }]
       },
       {
         "code" : "224886008:116682006=706643005",
@@ -94,23 +110,43 @@
       },
       {
         "code" : "224887004",
-        "display" : "Hospital waiting room (environment)"
+        "display" : "Hospital waiting room (environment)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Wartefläche"
+        }]
       },
       {
         "code" : "225746001",
-        "display" : "Ward (environment)"
+        "display" : "Ward (environment)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Aufnahmestation"
+        }]
       },
       {
         "code" : "224880002",
-        "display" : "Location within general practice premises (environment)"
+        "display" : "Location within general practice premises (environment)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Vertragsärztlicher Anteil"
+        }]
       },
       {
         "code" : "288569007",
-        "display" : "General practice reception area (environment)"
+        "display" : "General practice reception area (environment)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Tresen (Praxis)"
+        }]
       },
       {
         "code" : "288570008",
-        "display" : "General practice waiting room (environment)"
+        "display" : "General practice waiting room (environment)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Wartefläche"
+        }]
       },
       {
         "code" : "288567009",

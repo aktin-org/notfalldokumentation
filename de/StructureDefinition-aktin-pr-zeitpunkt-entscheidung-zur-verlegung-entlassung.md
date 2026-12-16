@@ -167,7 +167,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-zei
       "patternCoding" : {
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
         "code" : "FLN-124",
-        "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Der Zeitpunkt, zu dem die Entscheidung zur stationären Verlegung oder ambulanten Entlassung festgelegt wurden. "
+        "display" : "Zeitpunkt Entscheidung zur Verlegung / Entlassung"
       },
       "mustSupport" : true
     },

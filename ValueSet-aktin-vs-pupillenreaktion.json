@@ -6,7 +6,7 @@
   },
   "text" : {
     "status" : "generated",
-    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-pupillenreaktion</b></p><a name=\"aktin-vs-pupillenreaktion\"> </a><a name=\"hcaktin-vs-pupillenreaktion\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"http://hl7.org/fhir/R4/shareablevalueset.html\">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p><ul><li>Include these codes as defined in <a href=\"CodeSystem-aktin-cs-pupillenreaktion.html\"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenreaktion</code></a><span title=\"Version is not explicitly stated, which means it is fixed to the version provided in this specification\"> version &#x1F4E6;2.0.0</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"CodeSystem-aktin-cs-pupillenreaktion.html#aktin-cs-pupillenreaktion-B\">B</a></td><td>prompt</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-pupillenreaktion.html#aktin-cs-pupillenreaktion-D\">D</a></td><td>träge</td></tr><tr><td><a href=\"CodeSystem-aktin-cs-pupillenreaktion.html#aktin-cs-pupillenreaktion-A\">A</a></td><td>keine</td></tr></table></li><li>Include these codes as defined in <a href=\"http://loinc.org\"><code>http://loinc.org</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"https://loinc.org/LA25441-9/\">LA25441-9</a></td><td>Reactive to light</td></tr><tr><td><a href=\"https://loinc.org/LA24899-9/\">LA24899-9</a></td><td>Sluggishly reactive to light</td></tr><tr><td><a href=\"https://loinc.org/LA25442-7/\">LA25442-7</a></td><td>Not reactive to light</td></tr></table></li></ul></div>"
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-pupillenreaktion</b></p><a name=\"aktin-vs-pupillenreaktion\"> </a><a name=\"hcaktin-vs-pupillenreaktion\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"http://hl7.org/fhir/R4/shareablevalueset.html\">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p><ul><li>Include these codes as defined in <a href=\"CodeSystem-aktin-cs-pupillenreaktion.html\"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenreaktion</code></a><span title=\"Version is not explicitly stated, which means it is fixed to the version provided in this specification\"> version &#x1F4E6;2.0.0</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"CodeSystem-aktin-cs-pupillenreaktion.html#aktin-cs-pupillenreaktion-B\">B</a></td><td>prompt</td><td></td></tr><tr><td><a href=\"CodeSystem-aktin-cs-pupillenreaktion.html#aktin-cs-pupillenreaktion-D\">D</a></td><td>träge</td><td></td></tr><tr><td><a href=\"CodeSystem-aktin-cs-pupillenreaktion.html#aktin-cs-pupillenreaktion-A\">A</a></td><td>keine</td><td></td></tr></table></li><li>Include these codes as defined in <a href=\"http://loinc.org\"><code>http://loinc.org</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"https://loinc.org/LA25441-9/\">LA25441-9</a></td><td>Reactive to light</td><td>prompt</td></tr><tr><td><a href=\"https://loinc.org/LA24899-9/\">LA24899-9</a></td><td>Sluggishly reactive to light</td><td>träge</td></tr><tr><td><a href=\"https://loinc.org/LA25442-7/\">LA25442-7</a></td><td>Not reactive to light</td><td>keine</td></tr></table></li></ul></div>"
   },
   "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-pupillenreaktion",
   "identifier" : [{
@@ -63,15 +63,27 @@
       "system" : "http://loinc.org",
       "concept" : [{
         "code" : "LA25441-9",
-        "display" : "Reactive to light"
+        "display" : "Reactive to light",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "prompt"
+        }]
       },
       {
         "code" : "LA24899-9",
-        "display" : "Sluggishly reactive to light"
+        "display" : "Sluggishly reactive to light",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "träge"
+        }]
       },
       {
         "code" : "LA25442-7",
-        "display" : "Not reactive to light"
+        "display" : "Not reactive to light",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "keine"
+        }]
       }]
     }]
   }

@@ -63,7 +63,11 @@
       },
       {
         "code" : "280816001",
-        "display" : "Facial palsy"
+        "display" : "Facial palsy",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Gesichtslähmung (kein Lächeln/hängender Mundwinkel) F"
+        }]
       },
       {
         "code" : "713512009",
@@ -75,15 +79,27 @@
       },
       {
         "code" : "63102001",
-        "display" : "Visual disturbance"
+        "display" : "Visual disturbance",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sehstörung/Doppelbilder"
+        }]
       },
       {
         "code" : "29164008",
-        "display" : "Disturbance in speech"
+        "display" : "Disturbance in speech",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sprachstörung (Aphasie)/Sprechstörung (Dysarthrie) S"
+        }]
       },
       {
         "code" : "40739000",
-        "display" : "Dysphagia"
+        "display" : "Dysphagia",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Schluckstörung"
+        }]
       },
       {
         "code" : "85972008",
@@ -99,19 +115,35 @@
       },
       {
         "code" : "16932000",
-        "display" : "Nausea and vomiting"
+        "display" : "Nausea and vomiting",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Übelkeit/Erbrechen"
+        }]
       },
       {
         "code" : "25064002",
-        "display" : "Headache"
+        "display" : "Headache",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Kopfschmerzen"
+        }]
       },
       {
         "code" : "437986008",
-        "display" : "Meningism"
+        "display" : "Meningism",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Meningismus"
+        }]
       },
       {
         "code" : "246586009",
-        "display" : "Extensor plantar response"
+        "display" : "Extensor plantar response",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Babinski Zeichen"
+        }]
       },
       {
         "code" : "60389000",
@@ -119,7 +151,11 @@
       },
       {
         "code" : "74964007",
-        "display" : "Other"
+        "display" : "Other",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige"
+        }]
       }]
     }]
   }

@@ -6,7 +6,7 @@
   },
   "text" : {
     "status" : "generated",
-    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-transportmethod</b></p><a name=\"aktin-vs-transportmethod\"> </a><a name=\"hcaktin-vs-transportmethod\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"http://hl7.org/fhir/R4/shareablevalueset.html\">Shareable ValueSet</a></p></div><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"http://snomed.info/id/73957001\">73957001</a></td><td>Air transport ambulance, device (physical object)</td></tr><tr><td><a href=\"http://snomed.info/id/44613004\">44613004</a></td><td>Ground transport ambulance (physical object)</td></tr><tr><td><a href=\"http://snomed.info/id/260413007\">260413007</a></td><td>None (qualifier value)</td></tr><tr><td><a href=\"http://snomed.info/id/74964007\">74964007</a></td><td>Other (qualifier value)</td></tr></table></li></ul></div>"
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-transportmethod</b></p><a name=\"aktin-vs-transportmethod\"> </a><a name=\"hcaktin-vs-transportmethod\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"http://hl7.org/fhir/R4/shareablevalueset.html\">Shareable ValueSet</a></p></div><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"http://snomed.info/id/73957001\">73957001</a></td><td>Air transport ambulance, device (physical object)</td><td></td></tr><tr><td><a href=\"http://snomed.info/id/44613004\">44613004</a></td><td>Ground transport ambulance (physical object)</td><td></td></tr><tr><td><a href=\"http://snomed.info/id/260413007\">260413007</a></td><td>None (qualifier value)</td><td>keines</td></tr><tr><td><a href=\"http://snomed.info/id/74964007\">74964007</a></td><td>Other (qualifier value)</td><td>sonstige</td></tr></table></li></ul></div>"
   },
   "extension" : [{
     "url" : "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod",
@@ -25,7 +25,7 @@
   "title" : "Transportmethode",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -63,11 +63,19 @@
       },
       {
         "code" : "260413007",
-        "display" : "None (qualifier value)"
+        "display" : "None (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "keines"
+        }]
       },
       {
         "code" : "74964007",
-        "display" : "Other (qualifier value)"
+        "display" : "Other (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "sonstige"
+        }]
       }]
     }]
   }

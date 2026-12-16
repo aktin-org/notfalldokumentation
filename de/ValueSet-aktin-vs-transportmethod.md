@@ -44,7 +44,7 @@
   "title" : "Transportmethode",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -82,11 +82,19 @@
       },
       {
         "code" : "260413007",
-        "display" : "None (qualifier value)"
+        "display" : "None (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "keines"
+        }]
       },
       {
         "code" : "74964007",
-        "display" : "Other (qualifier value)"
+        "display" : "Other (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "sonstige"
+        }]
       }]
     }]
   }

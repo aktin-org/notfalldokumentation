@@ -82,15 +82,27 @@
       "system" : "http://loinc.org",
       "concept" : [{
         "code" : "LA25441-9",
-        "display" : "Reactive to light"
+        "display" : "Reactive to light",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "prompt"
+        }]
       },
       {
         "code" : "LA24899-9",
-        "display" : "Sluggishly reactive to light"
+        "display" : "Sluggishly reactive to light",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "träge"
+        }]
       },
       {
         "code" : "LA25442-7",
-        "display" : "Not reactive to light"
+        "display" : "Not reactive to light",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "keine"
+        }]
       }]
     }]
   }

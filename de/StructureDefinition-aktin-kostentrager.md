@@ -110,6 +110,11 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-kosten
       "short" : "Versichertennummer (Datenelement 21582, Identifikation des Versicherungsverhältnisses)"
     },
     {
+      "id" : "Coverage.subscriber.identifier.value",
+      "path" : "Coverage.subscriber.identifier.value",
+      "short" : "Versichertennummer"
+    },
+    {
       "id" : "Coverage.beneficiary",
       "path" : "Coverage.beneficiary",
       "type" : [{

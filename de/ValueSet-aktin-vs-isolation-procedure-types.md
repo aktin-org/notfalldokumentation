@@ -44,7 +44,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   "title" : "Isolationstypen",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -74,11 +74,19 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "170497006",
-        "display" : "Isolation because of infection (procedure)"
+        "display" : "Isolation because of infection (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Isolation"
+        }]
       },
       {
         "code" : "275829005",
-        "display" : "Reverse isolation (procedure)"
+        "display" : "Reverse isolation (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Umkehrisolation"
+        }]
       }]
     }]
   }

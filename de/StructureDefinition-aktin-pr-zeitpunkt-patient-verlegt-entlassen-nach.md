@@ -167,7 +167,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-zei
       "patternCoding" : {
         "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
         "code" : "FLN-126",
-        "display" : "Abgeleitete Informationen über Diagnostik zur Weitergabe - Wann wurde der Patient verlegt oder entlassen?"
+        "display" : "Zeitpunkt Patient verlegt / entlassen nach"
       },
       "mustSupport" : true
     },

@@ -63,7 +63,11 @@
       },
       {
         "code" : "26544005",
-        "display" : "Muscle weakness"
+        "display" : "Muscle weakness",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "kein Anheben"
+        }]
       },
       {
         "code" : "428334004",

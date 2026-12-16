@@ -145,6 +145,11 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-vit
       "id" : "Observation.effective[x]",
       "path" : "Observation.effective[x]",
       "comment" : "Im Notfalleinsatzprotokoll ist der Zeitpunkt des Befunds optional (Datenelemente 5095 und 5222). Fehlt er, trägt effective[x] den Zeitpunkt der Dokumentation (QuestionnaireResponse.authored). Der Wert ist dann eine obere Schranke für den Messzeitpunkt und kein gemessener Zeitpunkt."
+    },
+    {
+      "id" : "Observation.value[x]",
+      "path" : "Observation.value[x]",
+      "short" : "Herzfrequenz in Schlägen pro Minute"
     }]
   }
 }

@@ -63,19 +63,35 @@
       },
       {
         "code" : "61372001",
-        "display" : "Aggressive behavior"
+        "display" : "Aggressive behavior",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "aggressiv"
+        }]
       },
       {
         "code" : "366979004",
-        "display" : "Depressed mood"
+        "display" : "Depressed mood",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "depressiv"
+        }]
       },
       {
         "code" : "2073000",
-        "display" : "Delusion"
+        "display" : "Delusion",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "wahnhaft"
+        }]
       },
       {
         "code" : "286933003",
-        "display" : "Confusional state"
+        "display" : "Confusional state",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "verwirrt"
+        }]
       },
       {
         "code" : "398991009",
@@ -83,15 +99,27 @@
       },
       {
         "code" : "231494001",
-        "display" : "Mania"
+        "display" : "Mania",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "manisch"
+        }]
       },
       {
         "code" : "24199005",
-        "display" : "Feeling agitated"
+        "display" : "Feeling agitated",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "erregt"
+        }]
       },
       {
         "code" : "48694002",
-        "display" : "Anxiety"
+        "display" : "Anxiety",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "ängstlich"
+        }]
       },
       {
         "code" : "6471006",
@@ -99,11 +127,19 @@
       },
       {
         "code" : "47295007",
-        "display" : "Psychomotor agitation"
+        "display" : "Psychomotor agitation",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "motorisch unruhig"
+        }]
       },
       {
         "code" : "74964007",
-        "display" : "Other"
+        "display" : "Other",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige"
+        }]
       }]
     }]
   }

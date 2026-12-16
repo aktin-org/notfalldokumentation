@@ -59,7 +59,11 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "225544001",
-        "display" : "Skin appearance normal"
+        "display" : "Skin appearance normal",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "unauffällig"
+        }]
       },
       {
         "code" : "102598000",
@@ -67,19 +71,35 @@
       },
       {
         "code" : "425244000",
-        "display" : "Decreased skin turgor"
+        "display" : "Decreased skin turgor",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Stehende Hautfalten"
+        }]
       },
       {
         "code" : "267038008",
-        "display" : "Edema"
+        "display" : "Edema",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Ödeme"
+        }]
       },
       {
         "code" : "398979000",
-        "display" : "Pale complexion"
+        "display" : "Pale complexion",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "blass/fahl"
+        }]
       },
       {
         "code" : "1163215007",
-        "display" : "Pressure injury"
+        "display" : "Pressure injury",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Dekubitus"
+        }]
       },
       {
         "code" : "271807003",
@@ -87,15 +107,27 @@
       },
       {
         "code" : "406128001",
-        "display" : "Mottling of skin"
+        "display" : "Mottling of skin",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Marmorierung"
+        }]
       },
       {
         "code" : "18165001",
-        "display" : "Jaundice"
+        "display" : "Jaundice",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Ikterus"
+        }]
       },
       {
         "code" : "74964007",
-        "display" : "Other"
+        "display" : "Other",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige"
+        }]
       }]
     }]
   }

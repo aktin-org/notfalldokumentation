@@ -1433,9 +1433,9 @@ Konzeptliste
 | Verkehr - PKW-Insasse |  | V49 | Car occupant injured in other and unspecified transport accidents | ICD10 |
 | Verkehr - LKW-Insasse |  | V69 | Occupant of heavy transport vehicle injured in other and unspecified transport accidents | ICD10 |
 | Verkehr - Bus-Insasse |  | V79 | Bus occupant injured in other and unspecified transport accidents | ICD10 |
-| Verkehr – Motorradfahrer/-sozius |  | V29.99 | Rider (driver) (passenger) of other motorcycle injured in unspecified traffic accident | ICD10 |
+| Verkehr – Motorradfahrer/-sozius |  | 297186008 | Motorcycle accident (event) | SNOMED Clinical Terms |
 | Verkehr – Fahrrad |  | V19 | Pedal cycle rider injured in other and unspecified transport accidents | ICD10 |
-| Verkehr – unterstütztes Fahrrad |  | V29.91 | Electric (assisted) bicycle rider (driver) (passenger) injured in unspecified traffic accident | ICD10 |
+| Verkehr – unterstütztes Fahrrad |  | 1395876000 | Electric bicycle accident (event) | SNOMED Clinical Terms |
 | Verkehr - E-Scooter | E-Bike/Pedelec | 1264045009 | Electric scooter accident (event) | SNOMED Clinical Terms |
 | Verkehr - Fußgänger angefahren |  | V09 | Pedestrian injured in other and unspecified transport accidents | ICD10 |
 | Verkehr - Sonstiger Verkehrsunfall |  | V99 | Unspecified transport accident | ICD10 |

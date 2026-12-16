@@ -21,13 +21,14 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "meta" : {
     "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
   },
+  "language" : "de-DE",
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-cedis30",
   "version" : "2.0.0",
   "name" : "AKTIN_CS_cedis30",
   "title" : "CEDIS Presenting Complaint List 3.0 (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

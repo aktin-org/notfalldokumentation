@@ -4,7 +4,7 @@
   "language" : "de",
   "text" : {
     "status" : "generated",
-    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-prae-bewusstseinslage-sct</b></p><a name=\"aktin-vs-prae-bewusstseinslage-sct\"> </a><a name=\"hcaktin-vs-prae-bewusstseinslage-sct\"> </a><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"http://snomed.info/id/17971005\">17971005</a></td><td>Sedated</td></tr><tr><td><a href=\"http://snomed.info/id/248234008\">248234008</a></td><td>Mentally alert</td></tr><tr><td><a href=\"http://snomed.info/id/300202002\">300202002</a></td><td>Responds to voice</td></tr><tr><td><a href=\"http://snomed.info/id/450847001\">450847001</a></td><td>Responds to pain</td></tr><tr><td><a href=\"http://snomed.info/id/418107008\">418107008</a></td><td>Unconscious</td></tr><tr><td><a href=\"http://snomed.info/id/74964007\">74964007</a></td><td>Other</td></tr></table></li></ul></div>"
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-prae-bewusstseinslage-sct</b></p><a name=\"aktin-vs-prae-bewusstseinslage-sct\"> </a><a name=\"hcaktin-vs-prae-bewusstseinslage-sct\"> </a><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"http://snomed.info/id/17971005\">17971005</a></td><td>Sedated</td><td/></tr><tr><td><a href=\"http://snomed.info/id/248234008\">248234008</a></td><td>Mentally alert</td><td>wach</td></tr><tr><td><a href=\"http://snomed.info/id/300202002\">300202002</a></td><td>Responds to voice</td><td>reagiert auf Ansprache</td></tr><tr><td><a href=\"http://snomed.info/id/450847001\">450847001</a></td><td>Responds to pain</td><td>reagiert auf Schmerzreiz</td></tr><tr><td><a href=\"http://snomed.info/id/418107008\">418107008</a></td><td>Unconscious</td><td>bewusstlos</td></tr><tr><td><a href=\"http://snomed.info/id/74964007\">74964007</a></td><td>Other</td><td>Sonstige</td></tr></table></li></ul></div>"
   },
   "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-prae-bewusstseinslage-sct",
   "version" : "2.0.0",
@@ -45,23 +45,43 @@
       },
       {
         "code" : "248234008",
-        "display" : "Mentally alert"
+        "display" : "Mentally alert",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "wach"
+        }]
       },
       {
         "code" : "300202002",
-        "display" : "Responds to voice"
+        "display" : "Responds to voice",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "reagiert auf Ansprache"
+        }]
       },
       {
         "code" : "450847001",
-        "display" : "Responds to pain"
+        "display" : "Responds to pain",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "reagiert auf Schmerzreiz"
+        }]
       },
       {
         "code" : "418107008",
-        "display" : "Unconscious"
+        "display" : "Unconscious",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "bewusstlos"
+        }]
       },
       {
         "code" : "74964007",
-        "display" : "Other"
+        "display" : "Other",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige"
+        }]
       }]
     }]
   }

@@ -39,7 +39,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "title" : "Referral actions (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -67,7 +67,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "count" : 7,
   "property" : [{
     "code" : "status",
-    "uri" : "http://hl7.org/fhir/concept-properties",
+    "uri" : "http://hl7.org/fhir/concept-properties#status",
     "description" : "A code that indicates the status of the concept. Values found in this version of the code system are: draft",
     "type" : "code"
   }],

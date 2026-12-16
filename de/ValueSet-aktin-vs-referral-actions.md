@@ -44,7 +44,7 @@
   "title" : "Typ Verlegung",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -97,11 +97,19 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "37729005",
-        "display" : "Patient transfer, in-hospital (procedure)"
+        "display" : "Patient transfer, in-hospital (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verlegung intern"
+        }]
       },
       {
         "code" : "429202003",
-        "display" : "Transfer of care to hospital (procedure)"
+        "display" : "Transfer of care to hospital (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verlegung in ein anderes Krankenhaus"
+        }]
       }]
     }]
   }

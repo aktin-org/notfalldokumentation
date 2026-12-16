@@ -82,15 +82,27 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "188557000",
-        "display" : "Large pupil (finding)"
+        "display" : "Large pupil (finding)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "weit"
+        }]
       },
       {
         "code" : "420335002",
-        "display" : "Medium size pupil (finding)"
+        "display" : "Medium size pupil (finding)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "mittel"
+        }]
       },
       {
         "code" : "301939004",
-        "display" : "Constricted pupil (finding)"
+        "display" : "Constricted pupil (finding)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "eng"
+        }]
       }]
     }]
   }

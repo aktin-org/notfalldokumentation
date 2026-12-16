@@ -21,6 +21,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "meta" : {
     "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablecodesystem"]
   },
+  "language" : "de-DE",
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-modified-rankin-scale",
   "version" : "2.0.0",
   "name" : "AKTIN_CS_modified_rankin_scale",

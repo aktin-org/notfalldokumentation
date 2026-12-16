@@ -45,7 +45,7 @@
   "title" : "Patientenbegleitung",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -75,11 +75,19 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "715933006",
-        "display" : "Provision of medical patient escort (procedure)"
+        "display" : "Provision of medical patient escort (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "ärztlich begleitet"
+        }]
       },
       {
         "code" : "1156336002",
-        "display" : "Escorting subject of care (procedure)"
+        "display" : "Escorting subject of care (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "nicht-ärztlich begleitet"
+        }]
       }]
     }]
   }

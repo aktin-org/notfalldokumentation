@@ -45,7 +45,7 @@
   "title" : "Zuweiser",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -86,27 +86,51 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "305931005",
-        "display" : "Referral by general practitioner (procedure)"
+        "display" : "Referral by general practitioner (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Vertragsarzt/Praxis"
+        }]
       },
       {
         "code" : "397721007",
-        "display" : "Referral by Accident and Emergency (procedure)"
+        "display" : "Referral by Accident and Emergency (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Rettungsdienst"
+        }]
       },
       {
         "code" : "305925007",
-        "display" : "Referral by Accident and Emergency doctor (procedure)"
+        "display" : "Referral by Accident and Emergency doctor (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Notarzt"
+        }]
       },
       {
         "code" : "107724000",
-        "display" : "Patient transfer (procedure)"
+        "display" : "Patient transfer (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Klinik/Verlegung"
+        }]
       },
       {
         "code" : "183877003",
-        "display" : "Private referral (procedure)"
+        "display" : "Private referral (procedure)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "ohne"
+        }]
       },
       {
         "code" : "74964007",
-        "display" : "Other (qualifier value)"
+        "display" : "Other (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Andere"
+        }]
       }]
     }]
   }

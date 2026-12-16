@@ -303,29 +303,38 @@
   <h3>Logical Definition (CLD)</h3>
 <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated"><p class="res-header-id"></p><a name="aktin-vs-discharge-disposition"> </a><a name="hcaktin-vs-discharge-disposition"> </a>
 <div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"></p><p style="margin-bottom: 0px">Profil: <a href="http://hl7.org/fhir/R4/shareablevalueset.html">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p>
-<ul><li>Include these codes as defined in <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html"><code>http://terminology.hl7.org/CodeSystem/v3-NullFlavor</code></a><span title="Version is explicitly stated to be 4.0.0"> version &#x1F4CD;4.0.0</span><table class="none" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html#v3-NullFlavor-OTH">OTH</a></td><td>Sonstiges</td><td>**Description:**The actual value is not a member of the set of permitted data values in the constrained value domain of a variable. (e.g., concept not provided by required code system).<br/><br/>**Usage Notes**: This flavor and its specializations are most commonly used with the CD datatype and its flavors. However, it may apply to \*any\* datatype where the constraints of the type are tighter than can be conveyed. For example, a PQ that is for a true measured amount whose units are not supported in UCUM, a need to convey a REAL when the type has been constrained to INT, etc.<br/><br/>With coded datatypes, this null flavor may only be used if the vocabulary binding has a coding strength of CNE. By definition, all local codes and original text are part of the value set if the coding strength is CWE.</td></tr></table></li>
+<ul><li>Include these codes as defined in <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html"><code>http://terminology.hl7.org/CodeSystem/v3-NullFlavor</code></a><span title="Version is explicitly stated to be 4.0.0"> version &#x1F4CD;4.0.0</span><table class="none" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html#v3-NullFlavor-OTH">OTH</a></td><td>Sonstiges</td><td>**Description:**The actual value is not a member of the set of permitted data values in the constrained value domain of a variable. (e.g., concept not provided by required code system).<br/><br/>**Usage Notes**: This flavor and its specializations are most commonly used with the CD datatype and its flavors. However, it may apply to \*any\* datatype where the constraints of the type are tighter than can be conveyed. For example, a PQ that is for a true measured amount whose units are not supported in UCUM, a need to convey a REAL when the type has been constrained to INT, etc.<br/><br/>With coded datatypes, this null flavor may only be used if the vocabulary binding has a coding strength of CNE. By definition, all local codes and original text are part of the value set if the coding strength is CWE.</td><td></td></tr></table></li>
 <li>Include these codes as defined in <a href="CodeSystem-aktin-cs-andere-entlassungsarten.html"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2.0.0</span>
-<table class="none" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr>
+<table class="none" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr>
 <tr><td><a href="CodeSystem-aktin-cs-andere-entlassungsarten.html#aktin-cs-andere-entlassungsarten-6">6</a></td>
-<td>Kein Arztkontakt</td></tr></table></li>
+<td>Kein Arztkontakt</td>
+<td></td></tr></table></li>
 <li>Include these codes as defined in <a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span>
-<table class="none" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr>
+<table class="none" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr>
 <tr><td><a href="http://snomed.info/id/371828006">371828006</a></td>
-<td>Patient deceased during stay (discharge status = dead) (finding)</td></tr>
+<td>Patient deceased during stay (discharge status = dead) (finding)</td>
+<td>Tod</td></tr>
 <tr><td><a href="http://snomed.info/id/225928004">225928004</a></td>
-<td>Patient self-discharge against medical advice (procedure)</td></tr>
+<td>Patient self-discharge against medical advice (procedure)</td>
+<td>Entlassung gegen ärztlichen Rat</td></tr>
 <tr><td><a href="http://snomed.info/id/34596002">34596002</a></td>
-<td>Patient discharge, elopement (procedure)</td></tr>
+<td>Patient discharge, elopement (procedure)</td>
+<td>Behandlung durch Pat. abgebrochen</td></tr>
 <tr><td><a href="http://snomed.info/id/306689006">306689006</a></td>
-<td>Discharge to home (procedure)</td></tr>
+<td>Discharge to home (procedure)</td>
+<td>Entlassung nach Hause</td></tr>
 <tr><td><a href="http://snomed.info/id/306205009">306205009</a></td>
-<td>Referral to hospice (procedure)</td></tr>
+<td>Referral to hospice (procedure)</td>
+<td></td></tr>
 <tr><td><a href="http://snomed.info/id/307374004">307374004</a></td>
-<td>Referral to rehabilitation service (procedure)</td></tr>
+<td>Referral to rehabilitation service (procedure)</td>
+<td></td></tr>
 <tr><td><a href="http://snomed.info/id/25675004">25675004</a></td>
-<td>Patient transfer to skilled nursing facility (procedure)</td></tr>
+<td>Patient transfer to skilled nursing facility (procedure)</td>
+<td></td></tr>
 <tr><td><a href="http://snomed.info/id/183515008">183515008</a></td>
-<td>Referral to physician (procedure)</td></tr></table></li></ul></div>
+<td>Referral to physician (procedure)</td>
+<td>Entlassung zu weiterbehandelnden Arzt</td></tr></table></li></ul></div>
 
   <p>&#160;</p>
   <a name="expansion"> </a>
@@ -375,7 +384,7 @@
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-16 10:06:00 +0000">
+  <span title="2026-12-16 11:33:00 +0000">
     2026-12-16
   </span>
 

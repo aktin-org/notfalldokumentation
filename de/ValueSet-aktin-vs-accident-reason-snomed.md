@@ -90,7 +90,11 @@
       },
       {
         "code" : "74964007",
-        "display" : "Other (qualifier value)"
+        "display" : "Other (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "andere"
+        }]
       }]
     }]
   }

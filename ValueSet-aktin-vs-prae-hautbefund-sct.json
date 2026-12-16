@@ -3,7 +3,7 @@
   "id" : "aktin-vs-prae-hautbefund-sct",
   "text" : {
     "status" : "generated",
-    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-prae-hautbefund-sct</b></p><a name=\"aktin-vs-prae-hautbefund-sct\"> </a><a name=\"hcaktin-vs-prae-hautbefund-sct\"> </a><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"http://snomed.info/id/225544001\">225544001</a></td><td>Skin appearance normal</td></tr><tr><td><a href=\"http://snomed.info/id/102598000\">102598000</a></td><td>Clammy skin</td></tr><tr><td><a href=\"http://snomed.info/id/425244000\">425244000</a></td><td>Decreased skin turgor</td></tr><tr><td><a href=\"http://snomed.info/id/267038008\">267038008</a></td><td>Edema</td></tr><tr><td><a href=\"http://snomed.info/id/398979000\">398979000</a></td><td>Pale complexion</td></tr><tr><td><a href=\"http://snomed.info/id/1163215007\">1163215007</a></td><td>Pressure injury</td></tr><tr><td><a href=\"http://snomed.info/id/271807003\">271807003</a></td><td>Eruption</td></tr><tr><td><a href=\"http://snomed.info/id/406128001\">406128001</a></td><td>Mottling of skin</td></tr><tr><td><a href=\"http://snomed.info/id/18165001\">18165001</a></td><td>Jaundice</td></tr><tr><td><a href=\"http://snomed.info/id/74964007\">74964007</a></td><td>Other</td></tr></table></li></ul></div>"
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-prae-hautbefund-sct</b></p><a name=\"aktin-vs-prae-hautbefund-sct\"> </a><a name=\"hcaktin-vs-prae-hautbefund-sct\"> </a><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"http://snomed.info/id/225544001\">225544001</a></td><td>Skin appearance normal</td><td>unauffällig</td></tr><tr><td><a href=\"http://snomed.info/id/102598000\">102598000</a></td><td>Clammy skin</td><td></td></tr><tr><td><a href=\"http://snomed.info/id/425244000\">425244000</a></td><td>Decreased skin turgor</td><td>Stehende Hautfalten</td></tr><tr><td><a href=\"http://snomed.info/id/267038008\">267038008</a></td><td>Edema</td><td>Ödeme</td></tr><tr><td><a href=\"http://snomed.info/id/398979000\">398979000</a></td><td>Pale complexion</td><td>blass/fahl</td></tr><tr><td><a href=\"http://snomed.info/id/1163215007\">1163215007</a></td><td>Pressure injury</td><td>Dekubitus</td></tr><tr><td><a href=\"http://snomed.info/id/271807003\">271807003</a></td><td>Eruption</td><td></td></tr><tr><td><a href=\"http://snomed.info/id/406128001\">406128001</a></td><td>Mottling of skin</td><td>Marmorierung</td></tr><tr><td><a href=\"http://snomed.info/id/18165001\">18165001</a></td><td>Jaundice</td><td>Ikterus</td></tr><tr><td><a href=\"http://snomed.info/id/74964007\">74964007</a></td><td>Other</td><td>Sonstige</td></tr></table></li></ul></div>"
   },
   "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-prae-hautbefund-sct",
   "version" : "2.0.0",
@@ -40,7 +40,11 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "225544001",
-        "display" : "Skin appearance normal"
+        "display" : "Skin appearance normal",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "unauffällig"
+        }]
       },
       {
         "code" : "102598000",
@@ -48,19 +52,35 @@
       },
       {
         "code" : "425244000",
-        "display" : "Decreased skin turgor"
+        "display" : "Decreased skin turgor",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Stehende Hautfalten"
+        }]
       },
       {
         "code" : "267038008",
-        "display" : "Edema"
+        "display" : "Edema",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Ödeme"
+        }]
       },
       {
         "code" : "398979000",
-        "display" : "Pale complexion"
+        "display" : "Pale complexion",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "blass/fahl"
+        }]
       },
       {
         "code" : "1163215007",
-        "display" : "Pressure injury"
+        "display" : "Pressure injury",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Dekubitus"
+        }]
       },
       {
         "code" : "271807003",
@@ -68,15 +88,27 @@
       },
       {
         "code" : "406128001",
-        "display" : "Mottling of skin"
+        "display" : "Mottling of skin",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Marmorierung"
+        }]
       },
       {
         "code" : "18165001",
-        "display" : "Jaundice"
+        "display" : "Jaundice",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Ikterus"
+        }]
       },
       {
         "code" : "74964007",
-        "display" : "Other"
+        "display" : "Other",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstige"
+        }]
       }]
     }]
   }

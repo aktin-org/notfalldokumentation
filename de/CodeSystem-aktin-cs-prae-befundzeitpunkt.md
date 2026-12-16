@@ -18,6 +18,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 {
   "resourceType" : "CodeSystem",
   "id" : "aktin-cs-prae-befundzeitpunkt",
+  "language" : "de-DE",
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
   "version" : "2.0.0",
   "name" : "AKTIN_CS_prae_befundzeitpunkt",

@@ -45,7 +45,7 @@
   "title" : "Fahrzeug des Verunfallten",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T10:06:07+00:00",
+  "date" : "2026-12-16T11:33:40+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -75,7 +75,11 @@
       "system" : "http://hl7.org/fhir/sid/icd-10",
       "concept" : [{
         "code" : "V09.3",
-        "display" : "Pedestrian injured in unspecified traffic accident"
+        "display" : "Pedestrian injured in unspecified traffic accident",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "kein Fahrzeug - als Fußgänger angefahren"
+        }]
       }]
     },
     {
@@ -90,51 +94,99 @@
       "system" : "http://snomed.info/sct",
       "concept" : [{
         "code" : "71783008",
-        "display" : "Automobile, device (physical object)"
+        "display" : "Automobile, device (physical object)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "PKW"
+        }]
       },
       {
         "code" : "12247004",
-        "display" : "Truck, device (physical object)"
+        "display" : "Truck, device (physical object)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "LKW"
+        }]
       },
       {
         "code" : "22674006",
-        "display" : "Motor bus, device (physical object)"
+        "display" : "Motor bus, device (physical object)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Bus"
+        }]
       },
       {
         "code" : "90748009",
-        "display" : "Motorcycle, device (physical object)"
+        "display" : "Motorcycle, device (physical object)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Motorrad"
+        }]
       },
       {
         "code" : "303973000",
-        "display" : "Agricultural vehicle (physical object)"
+        "display" : "Agricultural vehicle (physical object)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Traktor"
+        }]
       },
       {
         "code" : "31493009",
-        "display" : "Pedal cycle, device (physical object)"
+        "display" : "Pedal cycle, device (physical object)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Fahrrad"
+        }]
       },
       {
         "code" : "705415002",
-        "display" : "Assistive cycle (physical object)"
+        "display" : "Assistive cycle (physical object)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "unterstütztes Fahrrad"
+        }]
       },
       {
         "code" : "465073007",
-        "display" : "Assistive scooter, electric-motor-driven (physical object)"
+        "display" : "Assistive scooter, electric-motor-driven (physical object)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "E-Scooter"
+        }]
       },
       {
         "code" : "38548008",
-        "display" : "Streetcar, device (physical object)"
+        "display" : "Streetcar, device (physical object)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Straßenbahn"
+        }]
       },
       {
         "code" : "62193008",
-        "display" : "Railway train, device (physical object)"
+        "display" : "Railway train, device (physical object)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Zug"
+        }]
       },
       {
         "code" : "21753002",
-        "display" : "Aircraft, device (physical object)"
+        "display" : "Aircraft, device (physical object)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Flugzeug"
+        }]
       },
       {
         "code" : "12561005",
-        "display" : "Watercraft, device (physical object)"
+        "display" : "Watercraft, device (physical object)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Schiff"
+        }]
       }]
     }]
   }

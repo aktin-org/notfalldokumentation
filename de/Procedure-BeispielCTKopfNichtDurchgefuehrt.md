@@ -10,7 +10,7 @@ Profil: [CT Kopf durchgeführt (AKTIN)](StructureDefinition-aktin-pr-ct-kopf-dur
 
 **code**: Computed tomography of head (procedure)
 
-**subject**: [Patient/BeispielPatient](https://simplifier.net/resolve?scope=de.ihe-d.terminology@3.0.1&canonical=http://fhir.de/packages/de.ihe-d.terminology/Patient/BeispielPatient)
+**subject**: Beispielpatientin
 
 
 
@@ -39,7 +39,7 @@ Profil: [CT Kopf durchgeführt (AKTIN)](StructureDefinition-aktin-pr-ct-kopf-dur
     }]
   },
   "subject" : {
-    "reference" : "Patient/BeispielPatient"
+    "display" : "Beispielpatientin"
   }
 }
 
