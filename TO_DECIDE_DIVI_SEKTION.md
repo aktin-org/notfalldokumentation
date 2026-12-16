@@ -1,8 +1,10 @@
-# Zur Entscheidung durch die Sektion: Befunde am Datensatz DIVI-Notfalleinsatzprotokoll / MIND 7.1
+# Zur Entscheidung durch die Sektion: Befunde am Datensatz DIVI-Notfalleinsatzprotokoll / MIND 7.1 und an der Notaufnahme (Transitionsversion)
 
 Stand: 16.12.2026. Grundlage ist die Spezifikation in der Version 7.1.2 (7.1 R2) vom 21.09.2026, wie sie im ART-DECOR-Projekt der präklinischen Notfalldokumentation abgebildet ist.
 
 Diese Sammlung nennt, was bei der Umsetzung des Datensatzes in den FHIR-Leitfaden „AKTIN Notfalldokumentation“ aufgefallen ist. Die fachliche Absicht der Spezifikation steht dabei nicht in Frage. Es geht um Stellen, an denen das Datenmodell, eine Werteliste oder eine Beschreibung diese Absicht nicht eindeutig wiedergibt. Jeder Eintrag nennt den Befund, den heutigen Umgang im Leitfaden und die Frage an die Sektion.
+
+Abschnitt E enthält Einträge zum Datensatz der Notaufnahme, Transaktion Notaufnahmeregister Transitionsversion.
 
 Bei zwei Arten von Einträgen ist vorab zu prüfen, ob der Befund aus der Spezifikation stammt oder aus ihrer Übertragung nach ART-DECOR. Sie sind mit „Herkunft prüfen“ gekennzeichnet.
 
@@ -35,6 +37,8 @@ Bei zwei Arten von Einträgen ist vorab zu prüfen, ob der Befund aus der Spezif
 | S-23 | Zielterminologie der Verdachtsdiagnosen | nur Code der Spezifikation | Abstimmung |
 | S-24 | Sonderwerte in Zahlen- und Textfeldern | in der Transformation aufgelöst | Richtung für künftige Fassungen |
 | S-25 | Verletzungsschwere in den Verdachtsdiagnosen ohne Körperregion im Anzeigenamen (Herkunft prüfen) | keine Zuordnung nach SNOMED CT | Anzeigenamen mit Körperregion |
+| S-26 | Notaufnahme: Anforderung und Durchführung bei Diagnostik (NOTD-49) | wie im Datensatz, nur eines von beiden bei einigen Untersuchungen | beides für jede Diagnostik |
+| S-27 | Notaufnahme: Abgrenzung Unfallkinetik und Unfallart Traumaregister (NOTD-26) | zwei Elemente mit überschneidenden Werten | zusammenlegen oder schärfen |
 
 ## A. Struktur des Datenmodells
 
@@ -262,3 +266,61 @@ Herkunft prüfen.
 **Im Leitfaden.** Die Erfassung nimmt die Sonderwerte unverändert an, damit bestehende Systeme ohne Umbau liefern können. Die Transformation löst sie auf: Aus „nicht gemessen“ wird eine Beobachtung ohne Wert mit der Angabe, warum der Wert fehlt.
 
 **Frage.** Ist es Ziel der Sektion, den fehlenden Wert in einer künftigen Fassung als eigene Angabe neben dem Messwert zu führen?
+
+## E. Notaufnahme (Transitionsversion)
+
+Diese Einträge betreffen den Datensatz der Notaufnahme, Transaktion Notaufnahmeregister Transitionsversion. Sie stammen aus Issues im Jira von HL7 Deutschland.
+
+### S-26 Anforderung und Durchführung bei Diagnostik
+
+**Befund.** Für einige Untersuchungen führt der Datensatz nur die Anforderung (BGA, EKG, Mikrobiologie, Sonographie), für andere nur die Durchführung (CT, Röntgen von Becken und Wirbelsäule, MRT). Nur das Röntgen des Thorax hat beides. Eine Rückmeldung zur Transitionsversion vom 06.02.2026 wünscht beides für jede Diagnostik (NOTD-49).
+
+**Im Leitfaden.** Abgebildet ist, was der Datensatz enthält: die Anforderung als ServiceRequest, die Durchführung als Procedure.
+
+**Frage.** Soll der Datensatz für jede Diagnostik Anforderung und Durchführung führen? In FHIR wäre das eine ServiceRequest und eine Procedure, die über `basedOn` auf die Anforderung verweist.
+
+### S-27 Abgrenzung von Unfallkinetik und Unfallart Traumaregister
+
+**Befund.** Unfallkinetik (20280) und Unfallart Traumaregister (21748) beschreiben beide den Mechanismus der Verletzung. Ihre Wertelisten überschneiden sich: Sturzhöhe unter und über 3 Metern und Sturz auf gleicher Ebene kommen in beiden vor. Die Unfallart Traumaregister nutzt überwiegend ICD-10-Codes für äußere Ursachen, die Unfallkinetik eine eigene Zusammenstellung (NOTD-26). Nach der Beschreibung des Elements ist die Überschneidung gewollt: Die Unfallart Traumaregister entsteht entweder durch automatische Zuordnung aus Unfallkinetik und Fahrzeug des Verunfallten, oder sie wird allein dokumentiert. Eine Zuordnungsvorschrift für den ersten Weg gibt es im Datensatz nicht.
+
+**Im Leitfaden.** Beide Elemente sind eigene Observations. Für die Unfallart Traumaregister ist LOINC 11373-8 „Injury cause“ vorgeschlagen. Derselbe Code würde inhaltlich auch zur Unfallkinetik passen, dann ließen sich die beiden Observations aber nicht mehr am Code unterscheiden.
+
+**Vorschlag für die Zuordnungsvorschrift.** Die Regeln gelten in dieser Reihenfolge, die erste zutreffende entscheidet.
+
+1. **Fußgänger.** Fahrzeug „kein Fahrzeug – als Fußgänger angefahren“ (ICD-10 V09.3) ergibt „Verkehr – Fußgänger angefahren“ (V09), unabhängig von der Unfallkinetik.
+2. **Straßenfahrzeug.** Ist ein Straßenfahrzeug dokumentiert, entscheidet das Fahrzeug, unabhängig von der Unfallkinetik:
+
+| Fahrzeug des Verunfallten | Unfallart Traumaregister |
+|---|---|
+| PKW (71783008) | Verkehr – PKW-Insasse (V49) |
+| LKW (12247004) | Verkehr – LKW-Insasse (V69) |
+| Bus (22674006) | Verkehr – Bus-Insasse (V79) |
+| Motorrad (90748009) | Verkehr – Motorradfahrer/-sozius (297186008) |
+| Fahrrad (31493009) | Verkehr – Fahrrad (V19) |
+| unterstütztes Fahrrad (705415002) | Verkehr – unterstütztes Fahrrad (1395876000) |
+| E-Scooter (465073007) | Verkehr – E-Scooter (1264045009) |
+| Traktor, Straßenbahn, Zug, Flugzeug, Schiff, Andere | Verkehr – Sonstiger Verkehrsunfall (V99) |
+
+3. **Kein Fahrzeug dokumentiert.** Dann entscheidet die Unfallkinetik:
+
+| Unfallkinetik | Unfallart Traumaregister |
+|---|---|
+| Sturz mit Fallhöhe < 3 m (LA28131-3) | Sturz – Fallhöhe < 3 m (LA28131-3) |
+| Sturz mit Fallhöhe >= 3 m (LA28130-5) | Sturz – Fallhöhe >= 3 m (LA28130-5) |
+| Ebenerdiger Sturz (33036003) | Sturz – ebenerdiger Sturz (33036003) |
+| Schuss (269796009) | Sonstige – Schussverletzung (X93) |
+| Stich (274923000) | Sonstige – Stichverletzung (X99) |
+| Schlag (219236005) | Sonstige – Schlagverletzung (Y00) |
+| Explosion (39826003), Verpuffung (33980000) | Sonstige – Explosion/Verpuffung (X96) |
+| Verschüttung (242023009), Lawine (242559006) | Sonstige – Verschüttung (W20) |
+| Fahrzeug gegen (fest)stehendes Objekt (429061003), Fahrzeug gegen sich bewegendes Objekt (242984003) | Verkehr – Sonstiger Verkehrsunfall (V99) |
+| Andere | Sonstige – andere Unfallarten (X59.9) |
+
+4. **Keine der beiden Angaben.** Keine Unfallart Traumaregister ableiten.
+
+**Annahmen in diesem Vorschlag.** Erstens geht das Fahrzeug der Unfallkinetik vor. Ein Sturz vom Fahrrad wird damit „Verkehr – Fahrrad“, nicht „Sturz“. Das folgt der Gliederung des TraumaRegisters, in der die Verkehrsbeteiligung an erster Stelle steht, ist aber nicht belegt. Zweitens werden Traktor, Straßenbahn, Zug, Flugzeug und Schiff als sonstiger Verkehrsunfall gezählt.
+
+**Nebenbefund.** Die ICD-10-Codes X93, X96, X99 und Y00 bedeuten „Assault by …“, also Gewalteinwirkung durch Dritte. Die Unfallart Traumaregister nutzt sie für den Mechanismus allein. Ein Schuss bei einem Jagdunfall trägt damit einen Code für einen Angriff. Das widerspricht der Unfallursache „Unfall“ im selben Dokument.
+
+**Frage.** Soll es bei den zwei Wegen bleiben? Wenn ja: Bestätigt die Sektion die vorgeschlagene Zuordnungsvorschrift, insbesondere den Vorrang des Fahrzeugs vor der Unfallkinetik? Wenn nein: Welches der Elemente entfällt?
+

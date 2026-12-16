@@ -613,7 +613,7 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
         * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
         * valueBoolean = false
       * linkId = "2.16.840.1.113883.2.6.60.3.2.9.20156"
-      * code = $loinc#69543-7 "Cause of injury NEMSIS"
+      * code = $loinc#11375-3 "Injury intent"
       * text = "Unfallursache"
       * type = #choice
       * required = false

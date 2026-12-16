@@ -147,6 +147,11 @@ Description: "AKTIN-Codes für Beobachtungen, für die es keinen passenden Code 
 * #FLN-139 ^property[0].valueCode = #deprecated
 * #FLN-139 ^property[1].code = #effectiveDate
 * #FLN-139 ^property[1].valueDateTime = "2024-04-30"
+* #FLN-140 "Fahrzeug des Verunfallten" "Welches Fahrzeug hat die verunfallte Person genutzt, oder war sie als Fußgängerin oder Fußgänger beteiligt"
+* #FLN-140 ^property[0].code = #status
+* #FLN-140 ^property[0].valueCode = #draft
+* #FLN-140 ^property[1].code = #effectiveDate
+* #FLN-140 ^property[1].valueDateTime = "2026-12-16"
 * #schmerz-tolerabel "Schmerz tolerabel" "Subjektiver Bedarf nach einer Schmerztherapie: Schmerz tolerabel oder nicht tolerabel"
 * #schmerz-tolerabel ^property[0].code = #status
 * #schmerz-tolerabel ^property[0].valueCode = #draft

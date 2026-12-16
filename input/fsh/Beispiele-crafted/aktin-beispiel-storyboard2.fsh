@@ -85,6 +85,7 @@ Usage: #inline
 * effectiveDateTime = "2024-01-16T19:21:00+01:00"
 * valueCodeableConcept = $LOINC#LA19759-2 "Emergent"
 * method = $SCT#713009001 "Manchester Triage System (assessment scale)"
+* hasMember.reference = "urn:uuid:a6fe30df-2cd7-42e5-b3c4-85e66558a3bd"
 
 Instance: SB2Manchester
 InstanceOf: AKTIN_PR_manchester_triage_system

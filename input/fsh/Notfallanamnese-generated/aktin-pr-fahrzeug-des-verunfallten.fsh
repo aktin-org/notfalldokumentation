@@ -20,6 +20,14 @@ Description: "Welches Fahrzeug hat die verunfallte Person gefahren"
 
 * code MS
 * code.coding MS
+* code.coding ^slicing.discriminator.type = #pattern
+* code.coding ^slicing.discriminator.path = "$this"
+* code.coding ^slicing.rules = #open
+* code.coding contains
+    AKTIN 1..1 MS
+* code.coding[AKTIN] = $AKTINBEOB#FLN-140 "Fahrzeug des Verunfallten"
+* code.coding[AKTIN] ^comment = "Seit Version 2.0.0, vorher ohne festen Code. LOINC und SNOMED CT haben keine beobachtbare Größe für das Fahrzeug der verunfallten Person. Im CDA ist das Fahrzeug ein participant (typeCode DEV) am Unfallereignis, der Code des Fahrzeugs steht dort in participantRole/code."
+* code.text = "Fahrzeug des Verunfallten"
 
 * value[x] MS
 * value[x] only CodeableConcept

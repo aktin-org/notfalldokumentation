@@ -24,10 +24,9 @@ Description: "Ursache des Unfalles"
 * code.coding ^slicing.discriminator.path = "$this"
 * code.coding ^slicing.rules = #open
 * code.coding contains
-    SNOMED 1..1 MS and
     LOINC 1..1 MS
-* code.coding[SNOMED] = $SCT#213769004 "Causes of injury and poisoning"
-* code.coding[LOINC] = $LOINC#69543-7 "Cause of injury NEMSIS"
+* code.coding[LOINC] = $LOINC#11375-3 "Injury intent"
+* code.coding[LOINC] ^comment = "Seit Version 2.0.0. Bis 1.0.0 trug das Profil SNOMED CT 213769004 (inzwischen inaktiv, ein Navigationskonzept) und LOINC 69543-7 „Cause of injury NEMSIS“. Die Werte beschreiben die Absicht (Unfall, Verdacht auf Selbstverletzung, Verdacht auf Gewalteinwirkung), dazu passt 11375-3 aus den DEEDS-Datenelementen. Das CDA-Template Unfallursache/-kinetik (1.2.276.0.76.3.1.195.10.29) zieht mit."
 * code.text =  "Unfallursache"
 
 * value[x] MS

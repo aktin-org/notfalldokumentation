@@ -47,3 +47,8 @@ Description: "Ergebnis der Ersteinschätzung in einem standardisierten 5-stufige
 * method from aktin-vs-used-triage-system (required)
 * method.coding.version 0..1 MS
   * ^short = "Version Ersteinschätzungssystem"
+
+* hasMember 0..1 MS
+* hasMember only Reference(AKTIN_PR_manchester_triage_system or AKTIN_PR_esitriage)
+  * ^short = "Detailangaben des verwendeten Ersteinschätzungssystems (MTS oder ESI)"
+  * ^comment = "Das Ergebnis der Ersteinschätzung ist systemübergreifend kodiert. Die Detailangaben des verwendeten Systems (Präsentationsdiagramm und Indikatoren beim MTS, Triagefaktoren beim ESI) stehen in einer eigenen Observation nach dem Profil des Systems. hasMember verweist auf sie. Seit Version 2.0.0 (NOTD-9)."

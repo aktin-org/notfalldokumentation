@@ -10,6 +10,7 @@ Description: "Fahrzeug des Verunfallten"
 * ^identifier[0].use = #official
 * ^identifier[0].system = "urn:ietf:rfc:3986"
 * ^identifier[0].value = "urn:oid:1.2.276.0.76.3.1.195.11.8"
+// 16.12.2026: NullFlavor OTH durch SNOMED CT 74964007 ersetzt, wie im ValueSet in ART-DECOR schon geführt (NOTD-13). Die Version bleibt deshalb unverändert.
 * ^version = "2024-06-26T13:29:30"
 * ^status = #draft
 * ^experimental = false
@@ -25,7 +26,9 @@ Description: "Fahrzeug des Verunfallten"
 * http://hl7.org/fhir/sid/icd-10#V09.3 "Pedestrian injured in unspecified traffic accident"
 * http://hl7.org/fhir/sid/icd-10#V09.3 ^designation[0].language = #de-DE
 * http://hl7.org/fhir/sid/icd-10#V09.3 ^designation[0].value = "kein Fahrzeug - als Fußgänger angefahren"
-* http://terminology.hl7.org/CodeSystem/v3-NullFlavor#OTH "Andere"
+* http://snomed.info/sct#74964007 "Other (qualifier value)"
+* http://snomed.info/sct#74964007 ^designation[0].language = #de-DE
+* http://snomed.info/sct#74964007 ^designation[0].value = "Andere"
 * http://snomed.info/sct#71783008 "Automobile, device (physical object)"
 * http://snomed.info/sct#71783008 ^designation[0].language = #de-DE
 * http://snomed.info/sct#71783008 ^designation[0].value = "PKW"

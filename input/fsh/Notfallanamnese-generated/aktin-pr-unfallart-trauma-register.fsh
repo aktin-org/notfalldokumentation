@@ -20,6 +20,14 @@ Description: "Unfallart kategorisiert wie TraumaRegister. Entweder Dokumentation
 
 * code MS
 * code.coding MS
+* code.coding ^slicing.discriminator.type = #pattern
+* code.coding ^slicing.discriminator.path = "$this"
+* code.coding ^slicing.rules = #open
+* code.coding contains
+    LOINC 1..1 MS
+* code.coding[LOINC] = $LOINC#11373-8 "Injury cause"
+* code.coding[LOINC] ^comment = "Derselbe Code wie im CDA-Template Unfallart Traumaregister (1.2.276.0.76.3.1.195.10.30). Seit Version 2.0.0, vorher ohne festen Code."
+* code.text = "Unfallart TraumaRegister"
 
 * value[x] MS
 * value[x] only CodeableConcept

@@ -10,6 +10,7 @@ Description: "Unfallkinetik"
 * ^identifier[0].use = #official
 * ^identifier[0].system = "urn:ietf:rfc:3986"
 * ^identifier[0].value = "urn:oid:1.2.276.0.76.3.1.195.11.5"
+// 16.12.2026: NullFlavor OTH durch SNOMED CT 74964007 ersetzt, wie im ValueSet in ART-DECOR schon geführt (NOTD-13). Die Version bleibt deshalb unverändert.
 * ^version = "2024-02-14T12:41:43"
 * ^status = #draft
 * ^experimental = false
@@ -22,7 +23,9 @@ Description: "Unfallkinetik"
 * ^immutable = false
 * ^copyright = "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org."
 
-* http://terminology.hl7.org/CodeSystem/v3-NullFlavor#OTH "Andere"
+* http://snomed.info/sct#74964007 "Other (qualifier value)"
+* http://snomed.info/sct#74964007 ^designation[0].language = #de-DE
+* http://snomed.info/sct#74964007 ^designation[0].value = "Andere"
 * http://loinc.org#LA28131-3 "Height range of fall - Less than 3 meters"
 * http://loinc.org#LA28131-3 ^designation[0].language = #de-DE
 * http://loinc.org#LA28131-3 ^designation[0].value = "Sturz mit Fallhöhe < 3 m"
