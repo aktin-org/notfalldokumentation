@@ -82,7 +82,12 @@ python3 translationstests/pruefskripte/fml_variablen_pruefung.py input/maps
 
 Die Prüfung der Meldungen im Bericht (`SCRIPT_LOG`) setzt die Runtime nach VA-36 voraus (Jar ab 15.12.2026). Mit einem älteren Jar bestehen die Prüfungen zu den Meldungen nicht. Mit `--extra-cp <Ordner>` lässt sich ein Ordner geänderter Klassen vor das Jar stellen.
 
-Stand der Läufe am 16.12.2026 nach I-008b (Java 21, Jar vom 15.12. mit `DisplayCheck`, Paket vom 16.12. 11:10 Uhr, Maps aus `input/maps`): Hauptskript 94 bestanden, 0 Fehler, 1 bekannte Abweichung (L-01, leere Antwort; R-01 ist von Kai als gewollt bestätigt); Module (Befunde) 82/0; Vitalparameter 44/0; zweite Hälfte der Welle 1 50/0; Glasgow Coma Scale und Pupillen 59/0 ohne Abweichung; Medikation 49/0; Anzeigenamen 13/0 (am gebauten Jar); Name der Person 12/12; Versichertennummer 12/12. Der Validator meldet für sechs erzeugte Bundles 0 Fehler (ohne Terminologieserver). Außer `anzeigename_tests.py` laden die Skripte keine CodeSystems, die Prüfung der Anzeigenamen ist in ihnen aus. `kvnr_tests.py` und `vitalparameter_tests.py` kennen die Option `--work` nicht.
+Stand der Läufe am 16.12.2026 nach I-009a (Java 21, Klassen aus dem Neubau vom 16.12.2026 vor dem Jar vom 15.12., Paket vom 16.12. 14:03 Uhr, Maps aus `input/maps`): Hauptskript 95 bestanden, 0 Fehler, 0 Abweichungen; Module 82; Vitalparameter 44 (`--eintraege 16`); Welle 1b 50; Welle 1c 59; Medikation 49; Person 12; KVNR alle; Anzeigenamen 13; Meldungsstufe (`log_warnung_tests.py`) 6; Beispiel Trauma 12; Variablenprüfung 0 Treffer.
+
+Testpaar zum Beispiel Trauma (VI-45): `QuestionnaireResponse-aktin-beispiel-prae-trauma-qr` wird aus dem Paket gelesen (`examples/`), das Hauptskript setzt sie in ein Bundle mit 30 Ressourcen um. F-01 vergleicht mit `translationstests/trauma/expected/Bundle-trauma-runtime.json` und zeigt Änderungen an. Das gespeicherte Ergebnis stammt von der Runtime, es ist kein unabhängig erstelltes Bundle. F-02 bis F-09 prüfen Werte, die aus der Antwort folgen (Schmerz, Atmung, Hautbefund, psychischer Zustand, Herzaktion, Dosis „7,5 mg“). Nach einer Änderung am Beispiel schreibt `--update` das Ergebnis neu.
+```bash
+python3 translationstests/pruefskripte/trauma_tests.py --base translationstests --maps input/maps --conceptmaps cms --package output/package.tgz --jar tools/fml-runtime/fml-runtime-0.1.0.jar
+```
 
 ## Ergebnis
 

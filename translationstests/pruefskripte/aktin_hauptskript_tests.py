@@ -157,6 +157,9 @@ def package_checks(pkg, base, mapsdir=None, cmdir=None):
     read = [l for l in leaves if l in used]
     print(f"BEFUND Das Questionnaire hat {len(leaves)} Antwort-Items, die Skripte lesen {len(read)}; "
           f"{len(leaves) - len(read)} Items gehen heute ohne Meldung verloren.")
+    angewendet = set()
+    for f in glob.glob(f"{mapsdir}/*.map"):
+        angewendet |= set(re.findall(r"http://aktin\.org/fhir/ConceptMap/[A-Za-z0-9_.-]+", open(f, encoding="utf-8").read()))
     for cmf in sorted(glob.glob(f"{cmdir}/ConceptMap-*.json")):
         cm = json.load(open(cmf, encoding="utf-8")); nm = os.path.basename(cmf)[11:-5]
         by_src = collections.defaultdict(set)
@@ -176,7 +179,10 @@ def package_checks(pkg, base, mapsdir=None, cmdir=None):
             check(f"S0 {nm} <- {cs}: jeder Code des CodeSystems hat einen Eintrag ({len(codes)} Codes)", not miss and not extra,
                   f"ohne Eintrag {miss[:3]}, nicht im CodeSystem {extra[:3]}")
         multi = [(g["source"].rsplit("/", 1)[-1], e["code"]) for g in cm["group"] for e in g["element"] if len({t_.get("code") for t_ in e.get("target", [])}) > 1]
-        check(f"S0 {nm}: kein Quellcode mit mehreren Zielen", not multi, f"{len(multi)} Quellcodes, zum Beispiel {multi[:3]}")
+        if cm.get("url") in angewendet:
+            check(f"S0 {nm}: kein Quellcode mit mehreren Zielen", not multi, f"{len(multi)} Quellcodes, zum Beispiel {multi[:3]}")
+        elif multi:
+            print(f"BEFUND {nm}: wird von keinem Modul angewendet; {len(multi)} Quellcodes mit mehreren Zielen ergaeben bei Anwendung AMBIGUOUS, zum Beispiel {multi[:3]} (I-009, Frage 2)")
         unm = sorted({e["code"] for g in cm["group"] for e in g["element"] if all((t_.get("equivalence") or t_.get("relationship")) in ("unmatched", "disjoint") for t_ in e.get("target", [{"equivalence": "unmatched"}]))})
         if unm: print(f"BEFUND {nm}: {len(unm)} Elemente ohne Ziel ({', '.join(unm[:4])}{', ...' if len(unm) > 4 else ''})")
         eq = collections.Counter((t_.get("equivalence") or t_.get("relationship")) for g in cm["group"] for e in g["element"] for t_ in e.get("target", []))
