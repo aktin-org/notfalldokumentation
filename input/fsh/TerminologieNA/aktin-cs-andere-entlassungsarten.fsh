@@ -2,6 +2,7 @@ CodeSystem: Andere_entlassungsarten
 Id: aktin-cs-andere-entlassungsarten
 Title: "Andere Entlassungsarten (Code System)"
 Description: "Entlassungsart (discharge disposition code) für \"kein Arztkontakt\" - AKTIN Notfalldokumentation"
+* ^language = #de-DE
 * insert Meta
 * insert Version
 * insert Publisher

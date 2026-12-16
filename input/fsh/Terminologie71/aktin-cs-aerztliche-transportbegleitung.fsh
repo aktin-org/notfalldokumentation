@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_aerztliche_transportbegleitung
 Id: aktin-cs-aerztliche-transportbegleitung
 Title: "Ärztliche Transportbegleitung (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Ärztliche Transportbegleitung“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: AerztlBegleit."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

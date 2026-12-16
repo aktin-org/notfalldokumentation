@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_prae_befundzeitpunkt
 Id: aktin-cs-prae-befundzeitpunkt
 Title: "Befundzeitpunkt Präklinik (Code System)"
 Description: "Kennzeichnet, ob ein Befund des Notfalleinsatzes zum Erstbefund oder zum Abschlussbefund bei Übergabe gehört. Die Kennzeichnung steht als zusätzliche Kategorie in Observation.category."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^url = "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"

@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_nicht_gemessen_nicht_messbar_2
 Id: aktin-cs-nicht-gemessen-nicht-messbar-2
 Title: "nicht gemessen / nicht messbar (Variante 2) (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „nicht gemessen / nicht messbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Temperatur."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

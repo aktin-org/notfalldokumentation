@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_tod_info
 Id: aktin-cs-tod-info
 Title: "Tod Info (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Tod Info“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: TodInfo."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

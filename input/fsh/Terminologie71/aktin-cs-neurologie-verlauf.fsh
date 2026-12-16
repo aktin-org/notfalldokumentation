@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_neurologie_verlauf
 Id: aktin-cs-neurologie-verlauf
 Title: "nicht untersucht / unverändert / neu erhoben (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „nicht untersucht / unverändert / neu erhoben“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NeurologieVerlauf."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

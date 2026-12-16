@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_vitale_probleme_nach_abcde
 Id: aktin-cs-vitale-probleme-nach-abcde
 Title: "Vitale Probleme nach ABCDE (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Vitale Probleme nach ABCDE“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: VitalProblem."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

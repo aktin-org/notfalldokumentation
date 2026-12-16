@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_weitere_massnahmen
 Id: aktin-cs-weitere-massnahmen
 Title: "weitere Massnahmen (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „weitere Massnahmen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: MassnahmenWeitere."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

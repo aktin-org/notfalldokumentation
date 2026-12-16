@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_pupillenweite
 Id: aktin-cs-pupillenweite
 Title: "Pupillenweite (AKTIN) (Code System)"
 Description: "Lokale Codes für die Pupillenweite im Datensatz Notfalldokumentation"
+* ^language = #de-DE
 * insert Meta
 * insert AKTIN_CS_VS_Version
 * insert Publisher

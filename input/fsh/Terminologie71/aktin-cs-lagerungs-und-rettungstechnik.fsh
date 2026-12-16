@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_lagerungs_und_rettungstechnik
 Id: aktin-cs-lagerungs-und-rettungstechnik
 Title: "Lagerungs- und Rettungstechnik (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Lagerungs- und Rettungstechnik“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: LagTrans."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

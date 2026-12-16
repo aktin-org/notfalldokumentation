@@ -80,6 +80,12 @@ def cases(sb):
     neu("P-b", *pup("05", "98", "00", None, None, None))
     neu("P-c", *pup("99", "-1", "01", None, None, None))
     neu("P-widerspruch", *pup("02", "00", "03", None, None, None))
+    # seit I-008 (VI-40): Meldungen bei Widerspruch. Die Codes der Lichtreaktion laufen gegenlaeufig:
+    # beide Augen 00 = prompt, 02 = keine; je Seite 00 = keine, 02 = prompt.
+    neu("P-widerspruch-licht", *pup("02", "00", None, None, "00", None))
+    neu("P-widerspruch-beides", *pup("02", "00", "03", None, "00", None))
+    neu("P-kein-widerspruch", *pup("02", "00", "02", None, None, "02"))
+    neu("P-kein-widerspruch-eng", *pup("01", "02", "01", "01", "00", "00"))
     neu("P-nur-seiten", *pup(None, None, "02", "03", "02", "01"))
     neu("P-beide-eng", *pup("01", "02", None, None, None, None))
     neu("P-anisokorie-ohne-seiten", *pup("04", "00", None, None, None, None))
@@ -87,6 +93,8 @@ def cases(sb):
     neu("P-entrundet-links", *pup(None, None, "02", "04", None, None))
     # VA-55: Abschnitt Befunde nur mit nicht abbildbaren Pupillenwerten, ohne Bewusstseinslage
     neu("P-abschnitt-nur-unmapped", *pup("05", "98", "00", None, None, None), S(5074, 5075, None), S(5206, 5207, None))
+    # der Fall aus I-008: nur 5092 = 05 und 5093 = 98, ohne Feld je Seite
+    neu("P-abschnitt-nur-beide-augen", *pup("05", "98", None, None, None, None), S(5074, 5075, None), S(5206, 5207, None))
     return C
 
 def run(a, name, q, wd):
@@ -230,14 +238,27 @@ def main():
     r = R["P-entrundet-links"]
     check("P-09 Weite rechts 02, links 04 (entrundet): Weite rechts mittel, Pupillenform links LA19583-6, keine Weite links", je_seite(r, "363953003") == [("rechts", "420335002")] and je_seite(r, "363954009") == [("links", "LA19583-6")], str(je_seite(r, "363953003")) + str(je_seite(r, "363954009")))
     r = R["P-widerspruch"]
-    bekannt("P-10 Widerspruch zwischen beiden Augen (02 mittelweit) und Feld je Seite (rechts 03 weit): der Lauf meldet den Widerspruch", True, bool(r["issues"]), "keine Meldung, das Ergebnis folgt still dem Feld je Seite")
+    check("P-10 Widerspruch zwischen beiden Augen (02 mittelweit) und Feld je Seite (rechts 03 weit): genau eine Meldung (SCRIPT_LOG, information)", r["issues"] == [("SCRIPT_LOG", "information")], str(r["issues"]) + str(r["texte"])[:300])
     check("P-10 Widerspruch: je Seite fuehrt das Feld je Seite (rechts weit 188557000, links mittelweit 420335002)", je_seite(r, "363953003") == [("links", "420335002"), ("rechts", "188557000")] and r["rc"] == 0, str(je_seite(r, "363953003")))
 
-    print("\n== Abschnitt Befunde (VA-55)")
+    r = R["P-widerspruch-licht"]
+    check("P-11 Lichtreaktion: beide Augen 00 (prompt) gegen rechts 00 (keine): genau eine Meldung, das Feld je Seite fuehrt (rechts LA25442-7)", r["issues"] == [("SCRIPT_LOG", "information")] and ("rechts", "LA25442-7") in je_seite(r, "45832002"), str(r["issues"]) + str(je_seite(r, "45832002")))
+    r = R["P-widerspruch-beides"]
+    check("P-12 Widerspruch bei Weite und bei Lichtreaktion: zwei Meldungen", r["issues"] == [("SCRIPT_LOG", "information")] * 2, str(r["issues"]))
+    r = R["P-kein-widerspruch"]
+    check("P-13 beide Augen 02 (mittelweit) und rechts 02 (mittelweit), beide Augen 00 (prompt) und links 02 (prompt): keine Meldung", not r["issues"] and r["rc"] == 0, str(r["issues"]) + str(r["texte"])[:300])
+    r = R["P-kein-widerspruch-eng"]
+    check("P-14 beidseits eng (01) und je Seite eng (01), Licht beide Augen 02 (keine) und je Seite 00 (keine): keine Meldung", not r["issues"] and r["rc"] == 0, str(r["issues"]) + str(r["texte"])[:300])
+
+    print("\n== Abschnitt Befunde (VA-55, seit I-008 und Kais Entscheidung: ohne Eintraege entfaellt der Abschnitt)")
     r = R["P-abschnitt-nur-unmapped"]; s = sections(r)
     print(f"BEFUND VA-55 Abschnitte im Ergebnis: {s}")
     check("A-01 nur nicht abbildbare Pupillenwerte, keine Bewusstseinslage: Exit 0", r["rc"] == 0, r["err"] + str(r["issues"]))
-    print(f"BEFUND A-01 Abschnitt Befunde im Ergebnis: {s.get('Befunde')} Eintraege (None = Abschnitt fehlt); Profilpruefung mit validate_bundles.sh, Ausgabe {os.path.join(wd, 'P-abschnitt-nur-unmapped.out.json')}")
+    check("A-01 der Abschnitt Befunde fehlt im Ergebnis (kein Abschnitt ohne Eintraege)", "Befunde" not in s and not any(n == 0 for n in s.values()), str(s))
+    check("A-01 je nicht abbildbarem Pupillenwert eine Meldung im Bericht (5092 = 05, 5093 = 98, 5107 = 00: drei SCRIPT_LOG, information)", r["issues"] == [("SCRIPT_LOG", "information")] * 3, str(r["issues"]))
+    r = R["P-abschnitt-nur-beide-augen"]; s = sections(r)
+    check("A-02 nur 5092 = 05 und 5093 = 98: Exit 0, kein Abschnitt Befunde, zwei Meldungen (SCRIPT_LOG, information)", r["rc"] == 0 and "Befunde" not in s and r["issues"] == [("SCRIPT_LOG", "information")] * 2, str(s) + str(r["issues"]))
+    print(f"Profilpruefung mit validate_bundles.sh, Ausgabe {os.path.join(wd, 'P-abschnitt-nur-unmapped.out.json')}")
 
     print("\n== Ergebnis"); allr = [n for n, r_ in R.items() if r_["rc"] not in (0, 1)]
     check("C-90 kein Lauf mit Exit 2 oder 3", not allr, str(allr))

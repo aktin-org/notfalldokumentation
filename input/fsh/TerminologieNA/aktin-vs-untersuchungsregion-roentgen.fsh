@@ -24,3 +24,5 @@ Description: "Untersuchungsregion des Röntgens nach der Konzeptliste des Datene
 * http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion#hals "Hals"
 * http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion#becken "Becken"
 * $SCT#74964007 "Other (qualifier value)"
+* $SCT#74964007 ^designation[0].language = #de-DE
+* $SCT#74964007 ^designation[0].value = "Sonstige Entlassung"

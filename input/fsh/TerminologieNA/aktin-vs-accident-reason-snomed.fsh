@@ -27,3 +27,5 @@ Description: "Unfallursache (SNOMED)"
 * http://snomed.info/sct#418019003 "Accidental event (event)"
 * http://snomed.info/sct#68023007 "Undetermined manner of death, suicide suspected (event)	\n"
 * http://snomed.info/sct#74964007 "Other (qualifier value)"
+* http://snomed.info/sct#74964007 ^designation[0].language = #de-DE
+* http://snomed.info/sct#74964007 ^designation[0].value = "andere"

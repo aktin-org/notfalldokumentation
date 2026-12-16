@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_airway_massnahmen
 Id: aktin-cs-airway-massnahmen
 Title: "Airway Maßnahmen (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Airway Maßnahmen“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Airway."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

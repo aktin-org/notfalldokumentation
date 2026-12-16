@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_penetrierende_verletzung
 Id: aktin-cs-penetrierende-verletzung
 Title: "Penetrierende Verletzung (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Penetrierende Verletzung“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Penetrierend."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_notaerztl_transportaerztl_fachgebiet_qualifikati
 Id: aktin-cs-notaerztl-transportaerztl-fachgebiet-qualifikati
 Title: "Notärztl./Transportärztl.Fachgebiet/Qualifikation (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Notärztl./Transportärztl.Fachgebiet/Qualifikation“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: AerztlQualifikation."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

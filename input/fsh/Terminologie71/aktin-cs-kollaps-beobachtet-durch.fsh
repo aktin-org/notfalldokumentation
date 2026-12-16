@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_kollaps_beobachtet_durch
 Id: aktin-cs-kollaps-beobachtet-durch
 Title: "Kollaps beobachtet durch (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Kollaps beobachtet durch“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZCKB."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

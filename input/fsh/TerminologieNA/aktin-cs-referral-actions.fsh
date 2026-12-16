@@ -23,7 +23,7 @@ Description: "Referral actions"
 * ^caseSensitive = false
 * ^content = #complete
 * ^property[0].code = #status
-* ^property[0].uri = "http://hl7.org/fhir/concept-properties"
+* ^property[0].uri = "http://hl7.org/fhir/concept-properties#status"
 * ^property[0].description = "A code that indicates the status of the concept. Values found in this version of the code system are: draft"
 * ^property[0].type = #code
 

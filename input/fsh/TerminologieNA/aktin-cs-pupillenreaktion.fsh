@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_pupillenreaktion
 Id: aktin-cs-pupillenreaktion
 Title: "Pupillenreaktion (AKTIN) (Code System)"
 Description: "Lokale Codes für die Pupillenreaktion im Datensatz Notfalldokumentation"
+* ^language = #de-DE
 * insert Meta
 * insert AKTIN_CS_VS_Version
 * insert Publisher

@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_pupillenweite_rechts
 Id: aktin-cs-pupillenweite-rechts
 Title: "Pupillenweite rechts (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Pupillenweite rechts“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: PupillenweiteRechts1, PupillenweiteLinks1, PupillenweiteRechts2, PupillenweiteLinks2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

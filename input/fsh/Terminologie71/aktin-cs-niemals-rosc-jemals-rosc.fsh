@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_niemals_rosc_jemals_rosc
 Id: aktin-cs-niemals-rosc-jemals-rosc
 Title: "niemals ROSC / jemals ROSC (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „niemals ROSC / jemals ROSC“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ROSC."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

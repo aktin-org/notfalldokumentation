@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_akute_neurologische_auffaelligkeiten_zns_pns_2
 Id: aktin-cs-akute-neurologische-auffaelligkeiten-zns-pns-2
 Title: "Akute neurologische Auffälligkeiten (ZNS, PNS) (Variante 2) (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Akute neurologische Auffälligkeiten (ZNS, PNS)“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NeurologischeAuffaelligkeiten2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

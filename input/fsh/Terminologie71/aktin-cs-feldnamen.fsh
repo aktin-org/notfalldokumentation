@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_feldnamen
 Id: aktin-cs-feldnamen
 Title: "Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 (Code System)"
 Description: "Kodesystem mit den Kapitel- und Feldnamen (Spalte „Kapitel-/Feldname“) des Datensatzes DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 als Kodes."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

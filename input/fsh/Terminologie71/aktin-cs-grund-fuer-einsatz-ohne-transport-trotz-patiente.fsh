@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_grund_fuer_einsatz_ohne_transport_trotz_patiente
 Id: aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente
 Title: "Grund für Einsatz ohne Transport trotz Patientenkontakt (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Grund für Einsatz ohne Transport trotz Patientenkontakt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: KeinTranspMitPat."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

@@ -25,4 +25,8 @@ Description: "Transportmethode"
 * http://snomed.info/sct#73957001 "Air transport ambulance, device (physical object)"
 * http://snomed.info/sct#44613004 "Ground transport ambulance (physical object)"
 * http://snomed.info/sct#260413007 "None (qualifier value)"
+* http://snomed.info/sct#260413007 ^designation[0].language = #de-DE
+* http://snomed.info/sct#260413007 ^designation[0].value = "keines"
 * http://snomed.info/sct#74964007 "Other (qualifier value)"
+* http://snomed.info/sct#74964007 ^designation[0].language = #de-DE
+* http://snomed.info/sct#74964007 ^designation[0].value = "sonstige"

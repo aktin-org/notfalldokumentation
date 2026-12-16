@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_ist_der_symptombeginn_gesichert_oder_geschaetzt
 Id: aktin-cs-ist-der-symptombeginn-gesichert-oder-geschaetzt
 Title: "Symptombeginn gesichert / Symptombeginn geschätzt (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Symptombeginn gesichert / Symptombeginn geschätzt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SymptombeginnGesichert."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

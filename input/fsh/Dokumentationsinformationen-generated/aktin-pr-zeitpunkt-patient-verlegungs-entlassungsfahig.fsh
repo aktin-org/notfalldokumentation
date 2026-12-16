@@ -25,7 +25,7 @@ Description: "Zeitpunkt, zu dem die Behandlung in der Notaufnahme beendet ist un
 * code.coding ^slicing.rules = #open
 * code.coding contains
     CS-1 1..1 MS
-* code.coding[CS-1] = http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen#FLN-125 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt, zu dem die Behandlung in der Notaufnahme beendet ist und die Befundung/Therapie/deren Dokumentation abgeschlossen wurde."
+* code.coding[CS-1] = http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen#FLN-125 "Zeitpunkt Patient verlegungs- / entlassungsfähig"
 * code.text =  "Zeitpunkt Patient verlegungs- / entlassungsfähig"
 
 * subject 1..1 MS

@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_lichtreaktion_rechts
 Id: aktin-cs-lichtreaktion-rechts
 Title: "Lichtreaktion rechts (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Lichtreaktion rechts“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: LichtreaktionRechts1, LichtreaktionLinks1, LichtreaktionRechts2, LichtreaktionLinks2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

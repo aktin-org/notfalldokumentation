@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_12_kanal_ekg
 Id: aktin-cs-12-kanal-ekg
 Title: "12-Kanal-EKG (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „12-Kanal-EKG“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: EKG12Kanal."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

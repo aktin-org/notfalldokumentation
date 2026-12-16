@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_m_naca_score
 Id: aktin-cs-m-naca-score
 Title: "M-NACA Score (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „M-NACA Score“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: MNACAScore."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

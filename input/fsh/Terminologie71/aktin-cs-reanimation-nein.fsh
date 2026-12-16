@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_reanimation_nein
 Id: aktin-cs-reanimation-nein
 Title: "Reanimation Nein (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Reanimation Nein“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ReanimationNein."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

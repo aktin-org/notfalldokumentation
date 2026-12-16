@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_schwangerschaft
 Id: aktin-cs-schwangerschaft
 Title: "Schwangerschaft (AKTIN) (Code System)"
 Description: "Lokale Codes für den Schwangerschaftsstatus im Datensatz Notfalldokumentation"
+* ^language = #de-DE
 * insert Meta
 * insert AKTIN_CS_VS_Version
 * insert Publisher

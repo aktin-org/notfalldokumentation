@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_eigenstaendig_oder_eigenverantwortlich_durchgefu
 Id: aktin-cs-eigenstaendig-oder-eigenverantwortlich-durchgefu
 Title: "ja, Medikamentengabe / ja, Maßnahmen / nein (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „ja, Medikamentengabe / ja, Maßnahmen / nein“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: DurchfHeilkundlMassn."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

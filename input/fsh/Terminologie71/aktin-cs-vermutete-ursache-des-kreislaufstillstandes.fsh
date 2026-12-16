@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_vermutete_ursache_des_kreislaufstillstandes
 Id: aktin-cs-vermutete-ursache-des-kreislaufstillstandes
 Title: "Vermutete Ursache des Kreislaufstillstandes (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Vermutete Ursache des Kreislaufstillstandes“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: URKRSTST."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

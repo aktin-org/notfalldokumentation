@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_nicht_gemessen_nicht_beurteilbar
 Id: aktin-cs-nicht-gemessen-nicht-beurteilbar
 Title: "nicht gemessen / nicht beurteilbar (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „nicht gemessen / nicht beurteilbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Herzfrequenz1, Herzfrequenz2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

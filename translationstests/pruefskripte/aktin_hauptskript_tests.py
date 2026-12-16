@@ -261,19 +261,19 @@ def main():
 
     print("\n== Abschnitte und Bezugsressourcen")
     t = types(R["V-ohne-medikation"])
-    check("D-02 ohne Medikation: kein Abschnitt Medikation, keine Medication-Ressourcen",
+    check("L-01 ohne Medikation: kein Abschnitt Medikation, keine Medication-Ressourcen",
           R["V-ohne-medikation"]["rc"] == 0 and not [x for x in t if x.startswith("Medication")] and
           [s["title"] for s in bundle(R["V-ohne-medikation"])["entry"][0]["resource"]["section"]] == ["Befunde"])
     t = types(R["V-ohne-befunde"])
-    check("D-02 ohne Befunde: kein Abschnitt Befunde, keine Observation",
+    check("L-01 ohne Befunde: kein Abschnitt Befunde, keine Observation",
           R["V-ohne-befunde"]["rc"] == 0 and "Observation" not in t and
           [s["title"] for s in bundle(R["V-ohne-befunde"])["entry"][0]["resource"]["section"]] == ["Medikation"])
     e = R["V-leer"]
-    check("D-02 leere QuestionnaireResponse: nur Composition, Patient, Encounter, kein Abschnitt",
+    check("L-01 leere QuestionnaireResponse: nur Composition, Patient, Encounter, kein Abschnitt",
           e["rc"] == 0 and types(e) == ["Composition", "Patient", "Encounter"] and "section" not in bundle(e)["entry"][0]["resource"])
-    check("D-02 leere QuestionnaireResponse: Meldungen zu Einsatznummer, Projekt-ID und Geschlecht (information)",
+    check("L-01 leere QuestionnaireResponse: Meldungen zu Einsatznummer, Projekt-ID und Geschlecht (information)",
           e["rc"] == 0 and silent(e) and [h.split(" fehlt")[0] for h in hinweise(e)] == ["Einsatznummer (5007)", "Geschlecht (5054)", "Projekt-ID (5004)"], str(hinweise(e)))
-    known("D-02 leere QuestionnaireResponse: kein Hinweis, dass das Dokument keinen Inhalt (keine Befunde, keine Medikation) hat",
+    known("L-01 leere QuestionnaireResponse: kein Hinweis, dass das Dokument keinen Inhalt (keine Befunde, keine Medikation) hat",
           not [h for h in hinweise(e) if "Befund" in h and "Abschnitt" in h or "Medikation" in h], "kein Abschnitt, keine Meldung zum Inhalt")
 
     print("\n== Storyboard 2")
@@ -336,7 +336,7 @@ def main():
                 and kat in [c_["code"] for k_ in x["category"] for c_ in k_["coding"]]]
     r1 = R["V-R-01"]
     check("R-01 Infusionsgruppe vor der Medikamentengruppe: dieselben Ressourcen", r1["rc"] == 0 and docnorm.same_resources(bundle(h1), bundle(r1)))
-    known("R-01 Reihenfolge der Eintraege folgt der Reihenfolge in der QuestionnaireResponse, nicht der Reihenfolge der Module",
+    check("R-01 Reihenfolge der Eintraege folgt der Reihenfolge in der QuestionnaireResponse (von Kai am 16.12.2026 als gewollt bestaetigt)",
           r1["rc"] == 0 and types(r1) != types(h1), "Infusion steht vor der Fentanyl-Gabe und der Vorbehandlung")
     r2 = R["V-R-02"]
     check("R-02 zwei Gaben 1001iv mit eigener Dosis, Infusion bleibt bei 500 ml",

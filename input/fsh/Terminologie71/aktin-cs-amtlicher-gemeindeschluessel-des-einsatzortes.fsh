@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_amtlicher_gemeindeschluessel_des_einsatzortes
 Id: aktin-cs-amtlicher-gemeindeschluessel-des-einsatzortes
 Title: "nicht dokumentiert / Einsatzort im Ausland / nicht bekannt (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „nicht dokumentiert / Einsatzort im Ausland / nicht bekannt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Gemeindeschluessel."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

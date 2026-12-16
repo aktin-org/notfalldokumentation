@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_typen_der_am_einsatz_beteiligten_rettungsmittel
 Id: aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel
 Title: "Typen der am Einsatz beteiligten Rettungsmittel (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Typen der am Einsatz beteiligten Rettungsmittel“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: BeteilRM."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

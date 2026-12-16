@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_beste_verbale_reaktion
 Id: aktin-cs-beste-verbale-reaktion
 Title: "Beste verbale Reaktion (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Beste verbale Reaktion“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: GCSVerbaleReaktion1."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

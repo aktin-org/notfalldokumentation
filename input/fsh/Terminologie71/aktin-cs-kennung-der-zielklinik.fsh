@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_kennung_der_zielklinik
 Id: aktin-cs-kennung-der-zielklinik
 Title: "Kennung der Zielklinik (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Kennung der Zielklinik“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NummerZK."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

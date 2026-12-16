@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_hautbefunde
 Id: aktin-cs-hautbefunde
 Title: "Hautbefunde (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Hautbefunde“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Hautbefunde."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

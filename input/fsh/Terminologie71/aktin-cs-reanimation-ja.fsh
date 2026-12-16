@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_reanimation_ja
 Id: aktin-cs-reanimation-ja
 Title: "Reanimation Ja (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Reanimation Ja“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ReanimationJa."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

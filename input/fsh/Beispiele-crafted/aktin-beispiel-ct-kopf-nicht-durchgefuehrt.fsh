@@ -7,4 +7,5 @@ Usage: #example
 * status = #not-done
 * category = $SCT#363679005 "Imaging (procedure)"
 * code = $SCT#303653007 "Computed tomography of head (procedure)"
-* subject.reference = "Patient/BeispielPatient"
+// Einzelbeispiel ohne eigene Patientenressource: Der Verweis nennt die Person nur als Text.
+* subject.display = "Beispielpatientin"

@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_einsatzbesonderheiten
 Id: aktin-cs-einsatzbesonderheiten
 Title: "Einsatzbesonderheiten (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Einsatzbesonderheiten“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Einsatzbesonderheiten."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

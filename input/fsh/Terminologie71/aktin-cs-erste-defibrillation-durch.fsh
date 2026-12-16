@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_erste_defibrillation_durch
 Id: aktin-cs-erste-defibrillation-durch
 Title: "Erste Defibrillation durch (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Erste Defibrillation durch“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZCDEFI."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

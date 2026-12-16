@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_unfallmechanismus
 Id: aktin-cs-unfallmechanismus
 Title: "Unfallmechanismus (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Unfallmechanismus“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Unfallmechanismus."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

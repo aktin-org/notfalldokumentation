@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_zustand_vor_eintritt_des_notfalls
 Id: aktin-cs-zustand-vor-eintritt-des-notfalls
 Title: "Zustand vor Eintritt des Notfalls (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Zustand vor Eintritt des Notfalls“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: PreEmergencyStatus."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

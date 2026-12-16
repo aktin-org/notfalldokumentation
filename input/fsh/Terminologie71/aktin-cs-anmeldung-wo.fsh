@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_anmeldung_wo
 Id: aktin-cs-anmeldung-wo
 Title: "Anmeldung wo (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Anmeldung wo“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: AnmeldungWo."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

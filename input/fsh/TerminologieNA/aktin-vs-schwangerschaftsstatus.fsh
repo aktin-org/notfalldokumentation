@@ -18,4 +18,8 @@ Description: "Schwangerschaftsstatus nach der Konzeptliste des Datenelements 5. 
 * http://aktin.org/fhir/CodeSystem/aktin-cs-schwangerschaft#1 "Patient ist schwanger"
 * http://aktin.org/fhir/CodeSystem/aktin-cs-schwangerschaft#0 "Patient ist nicht schwanger"
 * $SCT#77386006 "Pregnancy (finding)"
+* $SCT#77386006 ^designation[0].language = #de-DE
+* $SCT#77386006 ^designation[0].value = "Patient ist schwanger"
 * $SCT#60001007 "Not pregnant (finding)"
+* $SCT#60001007 ^designation[0].language = #de-DE
+* $SCT#60001007 ^designation[0].value = "Patient ist nicht schwanger"

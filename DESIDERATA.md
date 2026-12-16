@@ -12,7 +12,7 @@ Stand: 15.12.2026. Grundlage der Analysen sind die Pakete `de.gematik.isik` 6.0.
 | D-02 | Abschlussbefund im Datensatz 7.1: zwei Felder für die GCS, fehlende Untergruppe | entschieden am 15.12.2026, Hinweise für die Sektion offen |
 | D-03 | Pupillenbefunde: drei Modelle, die nicht zusammenpassen | entschieden am 15.12.2026 (Übernahme von der MII), Festlegungen der Transformation zu bestätigen |
 | D-04 | Offene Festlegungen aus der Arbeit an den FML-Modulen | teilweise entschieden |
-| D-05 | Versionierung von Terminologien | offen |
+| D-05 | Versionierung von Terminologien | offen, Befund zu den eigenen Terminologien ergänzt am 16.12.2026 |
 | D-06 | Namensräume für Einsatznummer und Projekt-ID | offen |
 | D-07 | Bekannte Fehler im QA-Bericht, die bewusst stehen bleiben | entschieden, Fehler bleiben bewusst stehen |
 | D-08 | Versichertennummer (5065): Inhalt des Feldes klären | offen |
@@ -255,6 +255,37 @@ Diese Punkte stammen aus dem Austausch der Agenten (`_AGENTEN_AMAL_IGOR.md`, Ein
 - Wie wird ein Versionswechsel in den ConceptMaps nachgezogen: neue Fassung der ConceptMap je ATC-Jahrgang, oder eine Gruppe je Version?
 - Dieselbe Frage stellt sich für SNOMED CT (Ausgabe und Stand) und für LOINC. Der Leitfaden nennt dort bisher keine Version.
 
+### Versionen der eigenen Code Systems, Value Sets und ConceptMaps (Befund vom 16.12.2026)
+
+**Zwei Muster nebeneinander.** Gezählt an der SUSHI-Ausgabe vom 16.12.2026:
+
+| Artefakte | Version | Anzahl |
+|---|---|---|
+| Code Systems | `2.0.0`, die Version des Leitfadens | 114 von 125 |
+| | Datum aus ART-DECOR als Version, zum Beispiel `2015-11-17T00:00:00` | 10 |
+| | eigene Version (`3.0.0`, CEDIS) | 1 |
+| Value Sets | `2.0.0` | 133 von 154 |
+| | Datum aus ART-DECOR als Version | 19 |
+| | keine Version | 2 |
+| ConceptMaps | `2.0.0` | 19 von 20 |
+
+**Die Version des Leitfadens sagt nichts über den Inhalt.** `2.0.0` wechselt mit jeder Fassung des Leitfadens, auch wenn sich eine Werteliste nicht ändert. Sie bleibt gleich, wenn sich vor der Veröffentlichung Codes ändern. Im Dezember 2026 betraf das die Pupillenweite, die Lichtreaktion, die Anzeigenamen der verbalen Reaktion und der anderen Entlassungsarten.
+
+**Keine Bindung nennt eine Version.** Alle 80 Bindungen der Profile an eigene Value Sets sind dynamisch. In FHIR gilt damit immer die neueste Fassung eines Value Sets.
+
+**ART-DECOR versioniert über das Datum.** Dort trägt jede Fassung ihr `effectiveDate`, und eine Bindung kann statisch auf eine Fassung zeigen. Das CDA der Transitionsversion braucht das: Codes, die FHIR ersetzt, müssen im CDA zunächst gültig bleiben.
+
+**Erster Anwendungsfall (Kai, 16.12.2026): Unfallart Traumaregister.** Das Value Set hat in ART-DECOR zwei Fassungen. Die Fassung vom 08.08.2024 führt V29.91 und V29.99 und ist vom CDA-Template statisch gebunden. Die Fassung vom 16.12.2026 führt stattdessen SNOMED CT 1395876000 und 297186008 und gilt für FHIR. Im Leitfaden trägt das Value Set die Version `2026-12-16T00:00:00`.
+
+**Daraus als Regel, zu bestätigen.** Ändert sich der Inhalt eines Value Sets oder Code Systems, das auch das CDA nutzt, entsteht in ART-DECOR eine neue Fassung. Die alte bleibt bestehen, und das CDA-Template bindet sie statisch.
+
+**Zu entscheiden.**
+
+- Ein Muster für alle eigenen Terminologien: die Version des Leitfadens, das Datum der Fassung aus ART-DECOR oder eine eigene Version je Artefakt.
+- Ob Bindungen in den Profilen eine Version nennen sollen, mindestens dort, wo CDA und FHIR verschiedene Fassungen nutzen.
+- Wie die Fassung im Leitfaden und die Fassung in ART-DECOR zusammengehalten werden, wenn ART-DECOR die Quelle ist.
+- Welche weiteren Value Sets die Regel schon jetzt betrifft. Zu prüfen sind die Artefakte, deren Inhalt sich im Dezember 2026 geändert hat.
+
 **Über den Leitfaden hinaus.** Deutschland braucht für Terminologien eine robuste Versionierungsstrategie, die mindestens für die Patientenversorgung offiziell verbindlich ist. Der Leitfaden hält das auf der Seite „Technischer Hintergrund“ fest (Absatz „Version des ATC-Index“).
 
 ## D-06 Namensräume für Einsatznummer und Projekt-ID
@@ -275,6 +306,20 @@ Entschieden von Kai am 14.12.2026. Beide Fehler stammen aus der Terminologieprü
 | Medientyp `application/fhir+json` ist nicht in der Werteliste MimeType (Dokumentverweis auf das Einsatzprotokoll im Notaufnahme-Beispiel zu Storyboard 2, zwei Meldungen) | Der Terminologieserver kennt den Medientyp nicht. Er ist der zutreffende Medientyp für ein FHIR-Dokument in JSON. | So lassen. | der Terminologieserver den Medientyp kennt |
 
 Ausweichmuster für den Herzrhythmus, falls das Konzept nicht erscheint: Observation mit dem Code 364074009 „Regularity of heart rhythm“ und den Werten 17854005 „Regular“ und einem Qualifier für „unregelmäßig“.
+
+### Stand nach dem Publisher-Lauf vom 16.12.2026 (41 Fehler)
+
+Am 16.12.2026 korrigiert, vom Publisher noch nicht gelesen: die Property-URIs an zehn Code Systems (25 Fehler), vier Anzeigenamen an Profilen der Dokumentationsinformationen, fünf nicht auflösbare Verweise auf der Mapping-Seite, der Verweis auf eine fehlende Patientenressource im Einzelbeispiel zur CT und die direkte Abhängigkeit vom Subscriptions-Backport.
+
+Offen, weil eine fachliche oder äußere Klärung nötig ist:
+
+| Fehler | Befund | Zu klären |
+|---|---|---|
+| `aktin-vs-unfallart-traumaregister`: V29.91 und V29.99 nicht gültig | Die Codes stammen aus der US-Fassung ICD-10-CM. | Entschieden von Kai am 16.12.2026: ersetzt durch SNOMED CT 1395876000 „Electric bicycle accident“ und 297186008 „Motorcycle accident“. Offen: Nutzt das CDA der Transitionsversion dieses Value Set? |
+| `aktin-vs-aufenthaltsorte`: Ausdruck `224886008:116682006=706643005` nicht gültig | Ein postkoordinierter Ausdruck steht als Code in einem Value Set. | Ersatz durch einen Code aus `aktin-cs-snomed-postcoordinations` oder durch ein vorhandenes Konzept. |
+| `aktin-vs-discharge-disposition` und `aktin-vs-fahrzeug-des-verunfallten`: OTH im NullFlavor „Version 4.0.0“ nicht gültig | OTH gehört zum NullFlavor. Die Meldung nennt eine Version, die der Leitfaden nicht angibt. | Vermutlich ein Befund des Terminologieservers. Nach einem weiteren Lauf erneut ansehen. |
+| `aktin-qq-nokeda`: Regel que-1 an der Gruppe „Blutungskontrolle“ | Die Gruppe hat keine Unterelemente. | Fehlende Elemente aus dem Datensatz ergänzen oder die Gruppe entfernen. |
+| ImplementationGuide, `dependsOn[3]` | Die Adresse der Abhängigkeit `de.gematik.terminology` zeigt nicht auf eine ImplementationGuide-Ressource. | Liegt am Paket, nicht an diesem Leitfaden. |
 
 ## D-08 Versichertennummer (5065): Inhalt des Feldes klären
 

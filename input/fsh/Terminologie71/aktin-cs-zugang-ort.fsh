@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_zugang_ort
 Id: aktin-cs-zugang-ort
 Title: "Zugang Ort (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Zugang Ort“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZugangOrt."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

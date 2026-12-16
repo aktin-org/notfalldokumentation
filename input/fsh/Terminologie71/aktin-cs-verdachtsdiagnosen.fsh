@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_verdachtsdiagnosen
 Id: aktin-cs-verdachtsdiagnosen
 Title: "Verdachtsdiagnosen (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Verdachtsdiagnosen“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Diagnose."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

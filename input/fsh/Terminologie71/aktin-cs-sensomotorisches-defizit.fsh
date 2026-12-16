@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_sensomotorisches_defizit
 Id: aktin-cs-sensomotorisches-defizit
 Title: "Sensomotorisches Defizit (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Sensomotorisches Defizit“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SensomotorDefizit."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

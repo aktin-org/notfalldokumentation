@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_fehleinsatz
 Id: aktin-cs-fehleinsatz
 Title: "Fehleinsatz (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Fehleinsatz“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: FehleinsatzGrund."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

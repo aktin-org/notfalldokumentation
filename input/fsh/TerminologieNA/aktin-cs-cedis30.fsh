@@ -12,6 +12,7 @@ Legenda
 * UTI = urinary tract infection;
 * CVA = congenital ventricular aneurysm.
 """
+* ^language = #de-DE
 * insert Meta
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

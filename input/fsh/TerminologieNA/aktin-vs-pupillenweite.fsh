@@ -20,5 +20,11 @@ Description: "Pupillenweite nach der Konzeptliste der Datenelemente 18 und 20018
 // "weit" seit 15.12.2026 als 188557000 "Large pupil" (zuvor das Kindkonzept 37125009 "Dilated pupil"):
 // dieselbe Ebene unter 301938007 "Finding of size of pupil" wie "mittel" und "eng", wie in den Pupillenprofilen der MII.
 * $SCT#188557000 "Large pupil (finding)"
+* $SCT#188557000 ^designation[0].language = #de-DE
+* $SCT#188557000 ^designation[0].value = "weit"
 * $SCT#420335002 "Medium size pupil (finding)"
+* $SCT#420335002 ^designation[0].language = #de-DE
+* $SCT#420335002 ^designation[0].value = "mittel"
 * $SCT#301939004 "Constricted pupil (finding)"
+* $SCT#301939004 ^designation[0].language = #de-DE
+* $SCT#301939004 ^designation[0].value = "eng"

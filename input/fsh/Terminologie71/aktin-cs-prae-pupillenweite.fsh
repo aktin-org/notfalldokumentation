@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_prae_pupillenweite
 Id: aktin-cs-prae-pupillenweite
 Title: "Pupillenweite ohne Seitenangabe (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Pupillenweite“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Pupillenweite1, Pupillenweite2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

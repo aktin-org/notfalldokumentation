@@ -27,3 +27,5 @@ Description: "Untersuchungsregion der Magnetresonanztomographie nach der Konzept
 * http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion#bws "Thorakale Wirbelsäule"
 * http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion#ganzkoerper "Ganzkörper"
 * $SCT#74964007 "Other (qualifier value)"
+* $SCT#74964007 ^designation[0].language = #de-DE
+* $SCT#74964007 ^designation[0].value = "Sonstige Entlassung"

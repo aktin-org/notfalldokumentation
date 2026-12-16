@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_psychischer_zustand
 Id: aktin-cs-psychischer-zustand
 Title: "Psychischer Zustand (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Psychischer Zustand“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Psyche1, Psyche2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

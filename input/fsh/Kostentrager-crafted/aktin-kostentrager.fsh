@@ -22,4 +22,5 @@ Bei Selbstzahlern gilt ISiKVersicherungsverhaeltnisSelbstzahler, bei sonstigen K
 * payor.display ^short = "Name des Kostenträgers (Datenelement 21579)"
 * payor.identifier ^comment = "ISiK verlangt das Institutionskennzeichen des Kostenträgers. Der Datensatz der Transitionsversion enthält es nicht."
 * subscriber.identifier ^short = "Versichertennummer (Datenelement 21582, Identifikation des Versicherungsverhältnisses)"
+* subscriber.identifier.value ^short = "Versichertennummer"
 * beneficiary only Reference(AKTIN_PR_patient)

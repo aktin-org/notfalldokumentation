@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_klinische_befunde_atmung
 Id: aktin-cs-klinische-befunde-atmung
 Title: "Klinische Befunde Atmung (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Klinische Befunde Atmung“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Atmung1, Atmung2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

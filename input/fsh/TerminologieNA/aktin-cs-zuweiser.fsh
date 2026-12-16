@@ -23,11 +23,11 @@ Description: "Zuweiser"
 * ^caseSensitive = false
 * ^content = #complete
 * ^property[0].code = #status
-* ^property[0].uri = "http://hl7.org/fhir/concept-properties"
+* ^property[0].uri = "http://hl7.org/fhir/concept-properties#status"
 * ^property[0].description = "A code that indicates the status of the concept. Values found in this version of the code system are: active"
 * ^property[0].type = #code
 * ^property[1].code = #effectiveDate
-* ^property[1].uri = "http://hl7.org/fhir/concept-properties"
+* ^property[1].uri = "http://hl7.org/fhir/concept-properties#effectiveDate"
 * ^property[1].description = "The date at which the concept was status was last changed. This is calculated based on the highest of 'creation date', 'expiration date', and 'official release date'"
 * ^property[1].type = #dateTime
 

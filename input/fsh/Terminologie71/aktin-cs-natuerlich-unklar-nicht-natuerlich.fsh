@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_natuerlich_unklar_nicht_natuerlich
 Id: aktin-cs-natuerlich-unklar-nicht-natuerlich
 Title: "natürlich / unklar / nicht natürlich (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „natürlich / unklar / nicht natürlich“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: TodArt."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_zugang_seite
 Id: aktin-cs-zugang-seite
 Title: "Zugang Seite (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Zugang Seite“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZugangSeite."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

@@ -23,17 +23,43 @@ Description: "Fahrzeug des Verunfallten"
 * ^copyright = "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org."
 
 * http://hl7.org/fhir/sid/icd-10#V09.3 "Pedestrian injured in unspecified traffic accident"
+* http://hl7.org/fhir/sid/icd-10#V09.3 ^designation[0].language = #de-DE
+* http://hl7.org/fhir/sid/icd-10#V09.3 ^designation[0].value = "kein Fahrzeug - als Fußgänger angefahren"
 * http://terminology.hl7.org/CodeSystem/v3-NullFlavor#OTH "Andere"
 * http://snomed.info/sct#71783008 "Automobile, device (physical object)"
+* http://snomed.info/sct#71783008 ^designation[0].language = #de-DE
+* http://snomed.info/sct#71783008 ^designation[0].value = "PKW"
 * http://snomed.info/sct#12247004 "Truck, device (physical object)"
+* http://snomed.info/sct#12247004 ^designation[0].language = #de-DE
+* http://snomed.info/sct#12247004 ^designation[0].value = "LKW"
 * http://snomed.info/sct#22674006 "Motor bus, device (physical object)"
+* http://snomed.info/sct#22674006 ^designation[0].language = #de-DE
+* http://snomed.info/sct#22674006 ^designation[0].value = "Bus"
 * http://snomed.info/sct#90748009 "Motorcycle, device (physical object)"
+* http://snomed.info/sct#90748009 ^designation[0].language = #de-DE
+* http://snomed.info/sct#90748009 ^designation[0].value = "Motorrad"
 * http://snomed.info/sct#303973000 "Agricultural vehicle (physical object)"
+* http://snomed.info/sct#303973000 ^designation[0].language = #de-DE
+* http://snomed.info/sct#303973000 ^designation[0].value = "Traktor"
 * http://snomed.info/sct#31493009 "Pedal cycle, device (physical object)"
+* http://snomed.info/sct#31493009 ^designation[0].language = #de-DE
+* http://snomed.info/sct#31493009 ^designation[0].value = "Fahrrad"
 * http://snomed.info/sct#705415002 "Assistive cycle (physical object)"
+* http://snomed.info/sct#705415002 ^designation[0].language = #de-DE
+* http://snomed.info/sct#705415002 ^designation[0].value = "unterstütztes Fahrrad"
 * http://snomed.info/sct#465073007 "Assistive scooter, electric-motor-driven (physical object)"
+* http://snomed.info/sct#465073007 ^designation[0].language = #de-DE
+* http://snomed.info/sct#465073007 ^designation[0].value = "E-Scooter"
 * http://snomed.info/sct#38548008 "Streetcar, device (physical object)"
+* http://snomed.info/sct#38548008 ^designation[0].language = #de-DE
+* http://snomed.info/sct#38548008 ^designation[0].value = "Straßenbahn"
 * http://snomed.info/sct#62193008 "Railway train, device (physical object)"
+* http://snomed.info/sct#62193008 ^designation[0].language = #de-DE
+* http://snomed.info/sct#62193008 ^designation[0].value = "Zug"
 // Korrektur: 62193008 stand im JSON doppelt, zweiter Eintrag entfernt
 * http://snomed.info/sct#21753002 "Aircraft, device (physical object)"
+* http://snomed.info/sct#21753002 ^designation[0].language = #de-DE
+* http://snomed.info/sct#21753002 ^designation[0].value = "Flugzeug"
 * http://snomed.info/sct#12561005 "Watercraft, device (physical object)"
+* http://snomed.info/sct#12561005 ^designation[0].language = #de-DE
+* http://snomed.info/sct#12561005 ^designation[0].value = "Schiff"

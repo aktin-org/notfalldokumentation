@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_circulation_zugang2
 Id: aktin-cs-circulation-zugang2
 Title: "Circulation Zugang2 (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Circulation Zugang2“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: CirculationZugang2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

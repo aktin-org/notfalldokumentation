@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_nicht_gemessen_groesser_10_sekunden
 Id: aktin-cs-nicht-gemessen-groesser-10-sekunden
 Title: "nicht gemessen / größer 10 Sekunden (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „nicht gemessen / größer 10 Sekunden“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Rekapillarisierungszeit."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

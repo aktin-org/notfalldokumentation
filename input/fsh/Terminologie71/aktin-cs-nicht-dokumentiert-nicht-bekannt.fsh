@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_nicht_dokumentiert_nicht_bekannt
 Id: aktin-cs-nicht-dokumentiert-nicht-bekannt
 Title: "nicht dokumentiert / nicht bekannt (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „nicht dokumentiert / nicht bekannt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Standortkennung."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

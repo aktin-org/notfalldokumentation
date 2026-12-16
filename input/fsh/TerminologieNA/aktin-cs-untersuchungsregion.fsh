@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_untersuchungsregion
 Id: aktin-cs-untersuchungsregion
 Title: "Untersuchungsregion Bildgebung (AKTIN, Entwurf) (Code System)"
 Description: "Vorläufige Codes für die Untersuchungsregion der bildgebenden Diagnostik (Datenelemente 20726 und 20729). Die Konzeptlisten haben in ART-DECOR noch keine Codes."
+* ^language = #de-DE
 * insert Meta
 * insert AKTIN_CS_VS_Version
 * insert Publisher

@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_airway_massnahmen2
 Id: aktin-cs-airway-massnahmen2
 Title: "Airway Maßnahmen2 (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Airway Maßnahmen2“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Airway2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_ekg_befund
 Id: aktin-cs-ekg-befund
 Title: "EKG-Befund (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „EKG-Befund“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: EKGBefund1, EKGBefund2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

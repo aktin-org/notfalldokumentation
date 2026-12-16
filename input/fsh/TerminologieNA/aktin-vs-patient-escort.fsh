@@ -23,4 +23,8 @@ Description: "Patientenbegleitung"
 * ^copyright = "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org."
 
 * http://snomed.info/sct#715933006 "Provision of medical patient escort (procedure)"
+* http://snomed.info/sct#715933006 ^designation[0].language = #de-DE
+* http://snomed.info/sct#715933006 ^designation[0].value = "ärztlich begleitet"
 * http://snomed.info/sct#1156336002 "Escorting subject of care (procedure)"
+* http://snomed.info/sct#1156336002 ^designation[0].language = #de-DE
+* http://snomed.info/sct#1156336002 ^designation[0].value = "nicht-ärztlich begleitet"

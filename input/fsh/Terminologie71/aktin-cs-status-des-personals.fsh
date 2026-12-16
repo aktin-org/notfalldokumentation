@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_status_des_personals
 Id: aktin-cs-status-des-personals
 Title: "Status des Personals (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Status des Personals“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: StatusPersonal."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

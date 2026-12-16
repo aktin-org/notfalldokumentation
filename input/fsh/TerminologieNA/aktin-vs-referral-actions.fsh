@@ -28,6 +28,10 @@ Description: "Typ Verlegung"
 * http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#7 "intern: Beobachtungsstation der Notaufnahme/INZ"
 * http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#5 "intern: Normalstation"
 * http://snomed.info/sct#37729005 "Patient transfer, in-hospital (procedure)"
+* http://snomed.info/sct#37729005 ^designation[0].language = #de-DE
+* http://snomed.info/sct#37729005 ^designation[0].value = "Verlegung intern"
 * http://snomed.info/sct#429202003 "Transfer of care to hospital (procedure)"
+* http://snomed.info/sct#429202003 ^designation[0].language = #de-DE
+* http://snomed.info/sct#429202003 ^designation[0].value = "Verlegung in ein anderes Krankenhaus"
 * http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#7 ^extension[0].url = "http://hl7.org/fhir/StructureDefinition/valueset-concept-comments"
 * http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#7 ^extension[0].valueString = "Verlegung auf Beobachtungsstation des Integrierten Notfallzentrums bzw. der Notaufnahme Element wird auf TraumaRegister-Überwachung gemappt."

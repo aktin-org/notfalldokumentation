@@ -25,7 +25,7 @@ Description: "Zeit [in vollen Stunden] vom Beginn der Vorstellung bis zum Export
 * code.coding ^slicing.rules = #open
 * code.coding contains
     CS-1 1..1 MS
-* code.coding[CS-1] = http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen#FLN-134 "Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeit [in vollen Stunden] vom Beginn der Vorstellung bis zum Export-Zeitpunkt aus dem Primärsystem"
+* code.coding[CS-1] = http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen#FLN-134 "Zeit bis zum Export"
 * code.text =  "Zeit bis zum Export"
 
 * value[x] 1..1 MS

@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_bewusstseinslage
 Id: aktin-cs-bewusstseinslage
 Title: "Bewusstseinslage (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Bewusstseinslage“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Bewusstsein1, Bewusstsein2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

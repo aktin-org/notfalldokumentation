@@ -25,10 +25,20 @@ Description: "Typ Entlassung"
 * http://terminology.hl7.org/CodeSystem/v3-NullFlavor#OTH "Sonstiges"
 * http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten#6 "Kein Arztkontakt"
 * http://snomed.info/sct#371828006 "Patient deceased during stay (discharge status = dead) (finding)"
+* http://snomed.info/sct#371828006 ^designation[0].language = #de-DE
+* http://snomed.info/sct#371828006 ^designation[0].value = "Tod"
 * http://snomed.info/sct#225928004 "Patient self-discharge against medical advice (procedure)"
+* http://snomed.info/sct#225928004 ^designation[0].language = #de-DE
+* http://snomed.info/sct#225928004 ^designation[0].value = "Entlassung gegen ärztlichen Rat"
 * http://snomed.info/sct#34596002 "Patient discharge, elopement (procedure)"
+* http://snomed.info/sct#34596002 ^designation[0].language = #de-DE
+* http://snomed.info/sct#34596002 ^designation[0].value = "Behandlung durch Pat. abgebrochen"
 * http://snomed.info/sct#306689006 "Discharge to home (procedure)"
+* http://snomed.info/sct#306689006 ^designation[0].language = #de-DE
+* http://snomed.info/sct#306689006 ^designation[0].value = "Entlassung nach Hause"
 * http://snomed.info/sct#306205009 "Referral to hospice (procedure)"
 * http://snomed.info/sct#307374004 "Referral to rehabilitation service (procedure)"
 * http://snomed.info/sct#25675004 "Patient transfer to skilled nursing facility (procedure)"
 * http://snomed.info/sct#183515008 "Referral to physician (procedure)"
+* http://snomed.info/sct#183515008 ^designation[0].language = #de-DE
+* http://snomed.info/sct#183515008 ^designation[0].value = "Entlassung zu weiterbehandelnden Arzt"

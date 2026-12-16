@@ -25,8 +25,20 @@ Description: "Zuweiser"
 * http://aktin.org/fhir/CodeSystem/aktin-cs-zuweiser#KVNPIK "KV-Notfallpraxis am Krankenhaus"
 * http://aktin.org/fhir/CodeSystem/aktin-cs-zuweiser#KVNDAK "KV-Notdienst außerhalb des Krankenhauses"
 * http://snomed.info/sct#305931005 "Referral by general practitioner (procedure)"
+* http://snomed.info/sct#305931005 ^designation[0].language = #de-DE
+* http://snomed.info/sct#305931005 ^designation[0].value = "Vertragsarzt/Praxis"
 * http://snomed.info/sct#397721007 "Referral by Accident and Emergency (procedure)"
+* http://snomed.info/sct#397721007 ^designation[0].language = #de-DE
+* http://snomed.info/sct#397721007 ^designation[0].value = "Rettungsdienst"
 * http://snomed.info/sct#305925007 "Referral by Accident and Emergency doctor (procedure)"
+* http://snomed.info/sct#305925007 ^designation[0].language = #de-DE
+* http://snomed.info/sct#305925007 ^designation[0].value = "Notarzt"
 * http://snomed.info/sct#107724000 "Patient transfer (procedure)"
+* http://snomed.info/sct#107724000 ^designation[0].language = #de-DE
+* http://snomed.info/sct#107724000 ^designation[0].value = "Klinik/Verlegung"
 * http://snomed.info/sct#183877003 "Private referral (procedure)"
+* http://snomed.info/sct#183877003 ^designation[0].language = #de-DE
+* http://snomed.info/sct#183877003 ^designation[0].value = "ohne"
 * http://snomed.info/sct#74964007 "Other (qualifier value)"
+* http://snomed.info/sct#74964007 ^designation[0].language = #de-DE
+* http://snomed.info/sct#74964007 ^designation[0].value = "Andere"

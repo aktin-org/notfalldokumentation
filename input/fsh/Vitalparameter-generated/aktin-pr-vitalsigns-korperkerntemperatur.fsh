@@ -19,4 +19,5 @@ Description: "Gemessene Temperatur bei Aufnahme in die Notaufnahme [°C]"
 * effective[x] ^comment = "Im Notfalleinsatzprotokoll ist der Zeitpunkt des Befunds optional (Datenelemente 5095 und 5222). Fehlt er, trägt effective[x] den Zeitpunkt der Dokumentation (QuestionnaireResponse.authored). Der Wert ist dann eine obere Schranke für den Messzeitpunkt und kein gemessener Zeitpunkt."
 
 // Befundzeitpunkt der präklinischen Notfalldokumentation (Erstbefund, Abschlussbefund)
+* value[x] ^short = "Körperkerntemperatur in Grad Celsius"
 * insert BefundzeitpunktSlice

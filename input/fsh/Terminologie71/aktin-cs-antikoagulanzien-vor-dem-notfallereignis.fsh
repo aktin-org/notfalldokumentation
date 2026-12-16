@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_antikoagulanzien_vor_dem_notfallereignis
 Id: aktin-cs-antikoagulanzien-vor-dem-notfallereignis
 Title: "Antikoagulanzien vor dem Notfallereignis (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Antikoagulanzien vor dem Notfallereignis“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: AntikoagulanzienVorEreignis."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

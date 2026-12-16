@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_beste_motorische_reaktion
 Id: aktin-cs-beste-motorische-reaktion
 Title: "Beste motorische Reaktion (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Beste motorische Reaktion“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: GCSMotorischArmRechts1, GCSMotorischArmLinks1, GCSMotorischBeinRechts1, GCSMotorischBeinLinks1."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

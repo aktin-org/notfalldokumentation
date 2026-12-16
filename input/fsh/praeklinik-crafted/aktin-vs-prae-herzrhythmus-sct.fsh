@@ -9,4 +9,8 @@ Description: "SNOMED-CT-Codes für Regelmäßigkeit des Herzrhythmus in den Ziel
 * ^status = #draft
 * ^experimental = false
 * $SCT#4251000202104 "Regular heart rhythm"
+* $SCT#4251000202104 ^designation[0].language = #de-DE
+* $SCT#4251000202104 ^designation[0].value = "Ja"
 * $SCT#361137007 "Irregular heart beat"
+* $SCT#361137007 ^designation[0].language = #de-DE
+* $SCT#361137007 ^designation[0].value = "Nein"

@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_defi_geraeteart
 Id: aktin-cs-defi-geraeteart
 Title: "Defi Geräteart (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Defi Geräteart“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: DefiArtGeraet."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

@@ -10,4 +10,6 @@ Description: "SNOMED-CT-Codes für Extremitätenbewegung in den Zielprofilen der
 * ^experimental = false
 * $SCT#249949001 "No active muscle contraction"
 * $SCT#26544005 "Muscle weakness"
+* $SCT#26544005 ^designation[0].language = #de-DE
+* $SCT#26544005 ^designation[0].value = "kein Anheben"
 * $SCT#428334004 "Pronator drift"

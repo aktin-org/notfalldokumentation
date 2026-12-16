@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_tolerabel_nicht_tolerabel
 Id: aktin-cs-tolerabel-nicht-tolerabel
 Title: "tolerabel / nicht tolerabel (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „tolerabel / nicht tolerabel“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Schmerzerleben."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

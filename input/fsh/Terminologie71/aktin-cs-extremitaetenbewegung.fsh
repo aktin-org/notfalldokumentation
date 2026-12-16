@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_extremitaetenbewegung
 Id: aktin-cs-extremitaetenbewegung
 Title: "Extremitätenbewegung (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Extremitätenbewegung“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ExtremitaetenbewegungArmRechts1, ExtremitaetenbewegungArmLinks1, ExtremitaetenbewegungBeinRechts1, ExtremitaetenbewegungBeinLinks1, ExtremitaetenbewegungArmRechts2, ExtremitaetenbewegungArmLinks2, ExtremitaetenbewegungBeinRechts2, ExtremitaetenbewegungBeinLinks2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_nicht_untersucht_nicht_beurteilbar
 Id: aktin-cs-nicht-untersucht-nicht-beurteilbar
 Title: "nicht untersucht / nicht beurteilbar (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „nicht untersucht / nicht beurteilbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: GlasgowComaScale1, GlasgowComaScale2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

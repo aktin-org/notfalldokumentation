@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_geschlecht_des_patienten
 Id: aktin-cs-geschlecht-des-patienten
 Title: "Geschlecht des Patienten (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Geschlecht des Patienten“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Geschlecht."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

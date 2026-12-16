@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_spezielle_devices
 Id: aktin-cs-spezielle-devices
 Title: "Spezielle Devices (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Spezielle Devices“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SpezDevices."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

@@ -23,4 +23,8 @@ Description: "Isolationstypen"
 * ^copyright = "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org."
 
 * http://snomed.info/sct#170497006 "Isolation because of infection (procedure)"
+* http://snomed.info/sct#170497006 ^designation[0].language = #de-DE
+* http://snomed.info/sct#170497006 ^designation[0].value = "Isolation"
 * http://snomed.info/sct#275829005 "Reverse isolation (procedure)"
+* http://snomed.info/sct#275829005 ^designation[0].language = #de-DE
+* http://snomed.info/sct#275829005 ^designation[0].value = "Umkehrisolation"

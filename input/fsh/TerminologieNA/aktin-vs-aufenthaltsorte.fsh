@@ -24,13 +24,31 @@ Description: "Aufenthaltsorte"
 * ^copyright = "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org."
 
 * http://snomed.info/sct#224884006 "Location within hospital premises (environment)"
+* http://snomed.info/sct#224884006 ^designation[0].language = #de-DE
+* http://snomed.info/sct#224884006 ^designation[0].value = "Krankenhausanteil"
 * http://snomed.info/sct#224890005 "Hospital reception area (environment)"
+* http://snomed.info/sct#224890005 ^designation[0].language = #de-DE
+* http://snomed.info/sct#224890005 ^designation[0].value = "Tresen"
 * http://snomed.info/sct#225741006 "Resuscitation room (environment)"
+* http://snomed.info/sct#225741006 ^designation[0].language = #de-DE
+* http://snomed.info/sct#225741006 ^designation[0].value = "Schockraum"
 * http://snomed.info/sct#224886008 "Treatment room (environment)"
+* http://snomed.info/sct#224886008 ^designation[0].language = #de-DE
+* http://snomed.info/sct#224886008 ^designation[0].value = "Behandlungsplatz mit Monitoring"
 * http://snomed.info/sct#"224886008:116682006=706643005" "Treatment room:Uses equipment=Patient monitoring system module"
 * http://snomed.info/sct#224887004 "Hospital waiting room (environment)"
+* http://snomed.info/sct#224887004 ^designation[0].language = #de-DE
+* http://snomed.info/sct#224887004 ^designation[0].value = "Wartefläche"
 * http://snomed.info/sct#225746001 "Ward (environment)"
+* http://snomed.info/sct#225746001 ^designation[0].language = #de-DE
+* http://snomed.info/sct#225746001 ^designation[0].value = "Aufnahmestation"
 * http://snomed.info/sct#224880002 "Location within general practice premises (environment)"
+* http://snomed.info/sct#224880002 ^designation[0].language = #de-DE
+* http://snomed.info/sct#224880002 ^designation[0].value = "Vertragsärztlicher Anteil"
 * http://snomed.info/sct#288569007 "General practice reception area (environment)"
+* http://snomed.info/sct#288569007 ^designation[0].language = #de-DE
+* http://snomed.info/sct#288569007 ^designation[0].value = "Tresen (Praxis)"
 * http://snomed.info/sct#288570008 "General practice waiting room (environment)"
+* http://snomed.info/sct#288570008 ^designation[0].language = #de-DE
+* http://snomed.info/sct#288570008 ^designation[0].value = "Wartefläche"
 * http://snomed.info/sct#288567009 "General practice treatment room (environment)"

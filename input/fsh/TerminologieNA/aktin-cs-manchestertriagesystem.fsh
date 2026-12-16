@@ -14,11 +14,11 @@ Description: "Manchester-Triage-System"
 * ^experimental = false
 * ^publisher = "AKTIN e. V."
 * ^property[0].code = #status
-* ^property[=].uri = "http://hl7.org/fhir/concept-properties"
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#status"
 * ^property[=].description = "A code that indicates the status of the concept. Values found in this version of the code system are: active"
 * ^property[=].type = #code
 * ^property[+].code = #effectiveDate
-* ^property[=].uri = "http://hl7.org/fhir/concept-properties"
+* ^property[=].uri = "http://hl7.org/fhir/concept-properties#effectiveDate"
 * ^property[=].description = "The date at which the concept was status was last changed. This is calculated based on the highest of 'creation date', 'expiration date', and 'official release date'"
 * ^property[=].type = #dateTime
 * #1 "sofort - rot - 0 Minuten"

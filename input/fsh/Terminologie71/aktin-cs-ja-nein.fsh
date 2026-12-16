@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_ja_nein
 Id: aktin-cs-ja-nein
 Title: "Ja / Nein (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Ja / Nein“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NotarztNachgefordert, TNANachgefordert, KollapsBeobachtet, AnkunftVorRettungsdienst, PatPseudonym, GebDatGeschaetzt, BMIunter40, Dialysepflichtigkeit, Infektiositaet, SauerstoffsaettigungRaumluft1, HerzfrequenzRhythmisch1, VBeatmung, VBeatmungDetail, KatecholaminPflicht, KatecholaminTherapie, FortlaufendSedierung, VigilanzMinderung, InvasivBlutdruck, IndikationArztbegleitung, Heimbeatmung, Heimsauerstoff, SoSiTransport, SauerstoffsaettigungRaumluft2, HerzfrequenzRhythmisch2, UebergVerzoegert, AnmeldungPatient, SPORT, ReanimationFeedback, ReanimationTelefon."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

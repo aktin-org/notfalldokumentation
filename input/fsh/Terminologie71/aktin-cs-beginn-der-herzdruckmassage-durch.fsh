@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_beginn_der_herzdruckmassage_durch
 Id: aktin-cs-beginn-der-herzdruckmassage-durch
 Title: "Beginn der Herzdruckmassage durch (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Beginn der Herzdruckmassage durch“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZCHDM."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

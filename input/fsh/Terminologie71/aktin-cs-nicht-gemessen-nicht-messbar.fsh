@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_nicht_gemessen_nicht_messbar
 Id: aktin-cs-nicht-gemessen-nicht-messbar
 Title: "nicht gemessen / nicht messbar (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „nicht gemessen / nicht messbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SystolischerBlutdruck1, Sauerstoffsaettigung1, EtCO2Wert1, DiastolischerBlutdruck1, SystolischerBlutdruck2, Sauerstoffsaettigung2, DiastolischerBlutdruck2, EtCO2Wert2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

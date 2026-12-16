@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_identifier_type
 Id: aktin-cs-identifier-type
 Title: "Identifier-Typen (AKTIN, Entwurf) (Code System)"
 Description: "Identifier-Typen der AKTIN Notfalldokumentation, die nicht in v2-0203 oder identifier-type-de-basis enthalten sind"
+* ^language = #de-DE
 * insert Meta
 * insert AKTIN_CS_VS_Version
 * insert Publisher

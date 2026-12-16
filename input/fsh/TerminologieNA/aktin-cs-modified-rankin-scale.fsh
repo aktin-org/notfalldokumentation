@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_modified_rankin_scale
 Id: aktin-cs-modified-rankin-scale
 Title: "Modified Rankin Scale (AKTIN, Entwurf) (Code System)"
 Description: "Vorläufige Codes für die Stufen 0 bis 6 der modifizierten Rankin-Skala. Die Konzeptliste des Datenelements 114 hat in ART-DECOR noch keine Codes."
+* ^language = #de-DE
 * insert Meta
 * insert AKTIN_CS_VS_Version
 * insert Publisher

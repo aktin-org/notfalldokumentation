@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_lichtreaktion
 Id: aktin-cs-lichtreaktion
 Title: "Lichtreaktion (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Lichtreaktion“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Lichtreaktion1, Lichtreaktion2."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

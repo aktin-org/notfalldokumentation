@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_ersthelfermassnahmen_2
 Id: aktin-cs-ersthelfermassnahmen-2
 Title: "Ersthelfermaßnahmen (Variante 2) (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Ersthelfermaßnahmen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Lysetherapie."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

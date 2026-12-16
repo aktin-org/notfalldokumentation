@@ -3,6 +3,7 @@ CodeSystem: AKTIN_CS_patientenzustand_bei_krankenhausaufnahme
 Id: aktin-cs-patientenzustand-bei-krankenhausaufnahme
 Title: "Patientenzustand bei Krankenhausaufnahme (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Patientenzustand bei Krankenhausaufnahme“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: KHAUF."
+* ^language = #de-DE
 * insert AKTIN_CS_VS_Version
 * insert Publisher
 * ^meta.profile = $shareablecodesystem

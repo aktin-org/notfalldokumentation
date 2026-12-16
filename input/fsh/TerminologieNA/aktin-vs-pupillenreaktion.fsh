@@ -19,5 +19,11 @@ Description: "Direkte Lichtreaktion der Pupille nach der Konzeptliste der Datene
 * http://aktin.org/fhir/CodeSystem/aktin-cs-pupillenreaktion#A "keine"
 // LOINC-Antwortcodes seit 15.12.2026, wie im MII-Profil zur direkten Lichtreaktion (zuvor SNOMED CT 301949001, 301948009, 13353005)
 * $LOINC#LA25441-9 "Reactive to light"
+* $LOINC#LA25441-9 ^designation[0].language = #de-DE
+* $LOINC#LA25441-9 ^designation[0].value = "prompt"
 * $LOINC#LA24899-9 "Sluggishly reactive to light"
+* $LOINC#LA24899-9 ^designation[0].language = #de-DE
+* $LOINC#LA24899-9 ^designation[0].value = "träge"
 * $LOINC#LA25442-7 "Not reactive to light"
+* $LOINC#LA25442-7 ^designation[0].language = #de-DE
+* $LOINC#LA25442-7 ^designation[0].value = "keine"

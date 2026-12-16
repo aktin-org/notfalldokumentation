@@ -1,0 +1,1434 @@
+{
+  "resourceType": "Bundle",
+  "id": "8561db87-ece8-4a46-b1a5-b6d696fc78a7",
+  "meta": {
+    "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bundle-episodenzusammenfassung" ]
+  },
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:8561db87-ece8-4a46-b1a5-b6d696fc78a7"
+  },
+  "type": "document",
+  "timestamp": "2024-01-16T19:18:00+01:00",
+  "entry": [ {
+    "fullUrl": "urn:uuid:8dbe1a28-3212-4ad2-8a15-22a1b9a18d34",
+    "resource": {
+      "resourceType": "Composition",
+      "id": "8dbe1a28-3212-4ad2-8a15-22a1b9a18d34",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-episodenzusammenfassung" ]
+      },
+      "identifier": {
+        "system": "urn:ietf:rfc:3986",
+        "value": "urn:uuid:8561db87-ece8-4a46-b1a5-b6d696fc78a7"
+      },
+      "status": "preliminary",
+      "type": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "67796-3",
+          "display": "EMS patient care report - version 3 Document NEMSIS"
+        } ]
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "date": "2024-01-16T19:18:00+01:00",
+      "author": [ {
+        "reference": "urn:uuid:4e858bbe-232c-4f95-b408-f85961f24fe2"
+      } ],
+      "title": "Präklinische Episodenzusammenfassung",
+      "section": [ {
+        "title": "Vitalparameter und Scores",
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "8716-3",
+            "display": "Vital signs"
+          } ],
+          "text": "Vitalparameter und Scores"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Vitalparameter und Scores: siehe die strukturierten Einträge dieses Abschnitts.</div>"
+        },
+        "entry": [ {
+          "reference": "urn:uuid:b0a50d20-5758-4854-a22e-d9491bb5d649"
+        }, {
+          "reference": "urn:uuid:7bfed287-f160-4265-8280-587f78b1933c"
+        }, {
+          "reference": "urn:uuid:2068c7a2-2c7c-4375-80c5-8a749dcf951c"
+        }, {
+          "reference": "urn:uuid:edca3707-587c-4c86-a159-78c8fcf3b95e"
+        }, {
+          "reference": "urn:uuid:feda850f-bb18-4060-a000-11aa52a350de"
+        }, {
+          "reference": "urn:uuid:c24366b1-580c-4705-a8dc-5bc3aa8e8a6d"
+        }, {
+          "reference": "urn:uuid:89be49bf-e0ee-4aa6-97ca-7a76b1fc78da"
+        }, {
+          "reference": "urn:uuid:dfc01abd-6251-49ac-be2a-89f7fad84303"
+        }, {
+          "reference": "urn:uuid:045ae094-fbda-4c3b-965c-724290723d19"
+        }, {
+          "reference": "urn:uuid:a9958701-6d93-4297-8a10-117495991e26"
+        }, {
+          "reference": "urn:uuid:20c4d2cc-2310-41cf-8992-316fb5aade19"
+        }, {
+          "reference": "urn:uuid:9d037e2e-30a8-4d28-a8f5-43a823e455b3"
+        }, {
+          "reference": "urn:uuid:9e2b71a3-6756-4b5e-b3bf-8e5a6d6ef675"
+        }, {
+          "reference": "urn:uuid:9c4026a0-9918-44e4-aebe-c0040afe743e"
+        }, {
+          "reference": "urn:uuid:a053c563-cd72-48de-8672-7178c300207f"
+        }, {
+          "reference": "urn:uuid:61d3dbe2-de5d-46b9-8bd8-af1d32195c13"
+        } ]
+      }, {
+        "title": "Befunde",
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "29545-1",
+            "display": "Physical findings note"
+          } ],
+          "text": "Befunde"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Befunde: siehe die strukturierten Einträge dieses Abschnitts.</div>"
+        },
+        "entry": [ {
+          "reference": "urn:uuid:4c920f78-cb86-441d-bb15-ea238189d7c3"
+        }, {
+          "reference": "urn:uuid:2f474987-bce4-48d8-831e-c91dffb4d726"
+        }, {
+          "reference": "urn:uuid:645e59e9-3fec-45d6-83d4-383c1aaec3b7"
+        }, {
+          "reference": "urn:uuid:400c4058-2c32-4e7c-aedf-2ee9bd6083b7"
+        }, {
+          "reference": "urn:uuid:5bc0c9da-fb8f-41cb-b846-45c42982c9a8"
+        }, {
+          "reference": "urn:uuid:23b5d6ca-90d3-49e1-a557-c3aa998dbeae"
+        } ]
+      }, {
+        "title": "Verdachtsdiagnosen",
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "67666-8",
+            "display": "EMS situation Narrative NEMSIS"
+          } ],
+          "text": "Verdachtsdiagnosen"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Verdachtsdiagnosen: siehe die strukturierten Einträge dieses Abschnitts.</div>"
+        },
+        "entry": [ {
+          "reference": "urn:uuid:b49c9ea1-8df5-4548-9289-3d686923635e"
+        } ]
+      }, {
+        "title": "Medikation",
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "87232-5",
+            "display": "Medication administration.brief"
+          } ],
+          "text": "Medikation"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Medikation: siehe die strukturierten Einträge dieses Abschnitts.</div>"
+        },
+        "entry": [ {
+          "reference": "urn:uuid:bccb0038-e657-43c6-94be-03d289f604a1"
+        } ]
+      } ]
+    }
+  }, {
+    "fullUrl": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415",
+    "resource": {
+      "resourceType": "Patient",
+      "id": "5711b48d-624e-446b-8a5f-1ea734de9415",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-patient" ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://fhir.de/CodeSystem/identifier-type-de-basis",
+            "code": "KVZ10"
+          } ]
+        },
+        "system": "http://fhir.de/sid/gkv/kvid-10",
+        "value": "E123456789"
+      } ],
+      "name": [ {
+        "use": "official",
+        "family": "Meier",
+        "given": [ "Erna" ]
+      } ],
+      "gender": "female",
+      "birthDate": "1943-09-12",
+      "address": [ {
+        "postalCode": "01999"
+      } ]
+    }
+  }, {
+    "fullUrl": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426",
+    "resource": {
+      "resourceType": "Encounter",
+      "id": "4d49b208-c3d6-4c18-bc66-128f04d2a426",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-einsatz" ]
+      },
+      "identifier": [ {
+        "value": "2024-0116-R-0457"
+      } ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "FLD",
+        "display": "field"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "episodeOfCare": [ {
+        "reference": "urn:uuid:066dd021-26c5-4032-be60-bd2f9b42ac2f"
+      } ],
+      "period": {
+        "start": "2024-01-16T18:38:00+01:00",
+        "end": "2024-01-16T19:16:00+01:00"
+      },
+      "serviceProvider": {
+        "reference": "urn:uuid:4e858bbe-232c-4f95-b408-f85961f24fe2"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:4e858bbe-232c-4f95-b408-f85961f24fe2",
+    "resource": {
+      "resourceType": "Organization",
+      "id": "4e858bbe-232c-4f95-b408-f85961f24fe2",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-standort" ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type",
+            "code": "PROJEKT",
+            "display": "Projekt-ID"
+          } ]
+        },
+        "value": "RW-0815-03"
+      } ]
+    }
+  }, {
+    "fullUrl": "urn:uuid:066dd021-26c5-4032-be60-bd2f9b42ac2f",
+    "resource": {
+      "resourceType": "EpisodeOfCare",
+      "id": "066dd021-26c5-4032-be60-bd2f9b42ac2f",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-notfallepisode" ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type",
+            "code": "EINSATZ",
+            "display": "Einsatznummer"
+          } ]
+        },
+        "value": "2024-0116-R-0457"
+      } ],
+      "status": "active",
+      "patient": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "period": {
+        "start": "2024-01-16T18:38:00+01:00"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:b0a50d20-5758-4854-a22e-d9491bb5d649",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "b0a50d20-5758-4854-a22e-d9491bb5d649",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-herzfrequenz" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "8867-4"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "364075005",
+          "display": "Heart rate (observable entity)"
+        } ],
+        "text": "Herzfrequenz"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueQuantity": {
+        "value": 112,
+        "unit": "/min",
+        "system": "http://unitsofmeasure.org",
+        "code": "/min"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:7bfed287-f160-4265-8280-587f78b1933c",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "7bfed287-f160-4265-8280-587f78b1933c",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-atemfrequenz" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "9279-1"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "86290005",
+          "display": "Respiratory rate (observable entity)"
+        } ],
+        "text": "Atemfrequenz"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueQuantity": {
+        "value": 24,
+        "unit": "/min",
+        "system": "http://unitsofmeasure.org",
+        "code": "/min"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:2068c7a2-2c7c-4375-80c5-8a749dcf951c",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "2068c7a2-2c7c-4375-80c5-8a749dcf951c",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "2708-6"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "442476006",
+          "display": "Arterial oxygen saturation (observable entity)"
+        } ],
+        "text": "Pulsoximetrische Sauerstoffsättigung"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueQuantity": {
+        "value": 89,
+        "unit": "%",
+        "system": "http://unitsofmeasure.org",
+        "code": "%"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:edca3707-587c-4c86-a159-78c8fcf3b95e",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "edca3707-587c-4c86-a159-78c8fcf3b95e",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-korperkerntemperatur" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "8310-5"
+        }, {
+          "system": "http://loinc.org",
+          "code": "8329-5"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "276885007",
+          "display": "Core body temperature (observable entity)"
+        } ],
+        "text": "Körperkerntemperatur"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueQuantity": {
+        "value": 38.9,
+        "unit": "°C",
+        "system": "http://unitsofmeasure.org",
+        "code": "Cel"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:feda850f-bb18-4060-a000-11aa52a350de",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "feda850f-bb18-4060-a000-11aa52a350de",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-glasgow-coma-scale" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "survey"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "9269-2"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "248241002",
+          "display": "Glasgow coma score (observable entity)"
+        } ],
+        "text": "Glasgow Coma Scale (GCS)"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueQuantity": {
+        "value": 12,
+        "unit": "Punkte",
+        "system": "http://unitsofmeasure.org",
+        "code": "1"
+      },
+      "component": [ {
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "9267-6"
+          } ]
+        },
+        "dataAbsentReason": {
+          "coding": [ {
+            "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+            "code": "not-performed",
+            "display": "Not Performed"
+          } ]
+        }
+      }, {
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "9270-0"
+          } ]
+        },
+        "valueCodeableConcept": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "LA6560-2",
+            "display": "Confused"
+          } ]
+        }
+      }, {
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "9268-4"
+          } ]
+        },
+        "valueCodeableConcept": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "LA6566-9",
+            "display": "Localizing pain"
+          } ]
+        }
+      } ]
+    }
+  }, {
+    "fullUrl": "urn:uuid:c24366b1-580c-4705-a8dc-5bc3aa8e8a6d",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "c24366b1-580c-4705-a8dc-5bc3aa8e8a6d",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-spo2-raumluft" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "722742002",
+          "display": "Breathing room air"
+        } ]
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueBoolean": true
+    }
+  }, {
+    "fullUrl": "urn:uuid:89be49bf-e0ee-4aa6-97ca-7a76b1fc78da",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "89be49bf-e0ee-4aa6-97ca-7a76b1fc78da",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-qsofa" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "survey"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "96791-9",
+          "display": "Quick SOFA score"
+        } ]
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueInteger": 3
+    }
+  }, {
+    "fullUrl": "urn:uuid:dfc01abd-6251-49ac-be2a-89f7fad84303",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "dfc01abd-6251-49ac-be2a-89f7fad84303",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-blutzucker" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "434912009",
+          "display": "Blood glucose concentration"
+        } ]
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueQuantity": {
+        "value": 148,
+        "unit": "mg/dl",
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:045ae094-fbda-4c3b-965c-724290723d19",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "045ae094-fbda-4c3b-965c-724290723d19",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-blutdruck" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "85354-9"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "75367002"
+        } ],
+        "text": "Blutdruck"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "component": [ {
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          }, {
+            "system": "http://snomed.info/sct",
+            "code": "271649006",
+            "display": "Systolic blood pressure (observable entity)"
+          } ]
+        },
+        "valueQuantity": {
+          "value": 90,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        }
+      }, {
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          }, {
+            "system": "http://snomed.info/sct",
+            "code": "271650006",
+            "display": "Diastolic blood pressure (observable entity)"
+          } ]
+        },
+        "valueQuantity": {
+          "value": 55,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        }
+      } ]
+    }
+  }, {
+    "fullUrl": "urn:uuid:a9958701-6d93-4297-8a10-117495991e26",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "a9958701-6d93-4297-8a10-117495991e26",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-herzfrequenz" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "abschlussbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "8867-4"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "364075005",
+          "display": "Heart rate (observable entity)"
+        } ],
+        "text": "Herzfrequenz"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T19:16:00+01:00",
+      "valueQuantity": {
+        "value": 106,
+        "unit": "/min",
+        "system": "http://unitsofmeasure.org",
+        "code": "/min"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:20c4d2cc-2310-41cf-8992-316fb5aade19",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "20c4d2cc-2310-41cf-8992-316fb5aade19",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-atemfrequenz" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "abschlussbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "9279-1"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "86290005",
+          "display": "Respiratory rate (observable entity)"
+        } ],
+        "text": "Atemfrequenz"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T19:16:00+01:00",
+      "valueQuantity": {
+        "value": 22,
+        "unit": "/min",
+        "system": "http://unitsofmeasure.org",
+        "code": "/min"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:9d037e2e-30a8-4d28-a8f5-43a823e455b3",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "9d037e2e-30a8-4d28-a8f5-43a823e455b3",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "abschlussbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "2708-6"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "442476006",
+          "display": "Arterial oxygen saturation (observable entity)"
+        } ],
+        "text": "Pulsoximetrische Sauerstoffsättigung"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T19:16:00+01:00",
+      "valueQuantity": {
+        "value": 93,
+        "unit": "%",
+        "system": "http://unitsofmeasure.org",
+        "code": "%"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:9e2b71a3-6756-4b5e-b3bf-8e5a6d6ef675",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "9e2b71a3-6756-4b5e-b3bf-8e5a6d6ef675",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-glasgow-coma-scale" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "survey"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "abschlussbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "9269-2"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "248241002",
+          "display": "Glasgow coma score (observable entity)"
+        } ],
+        "text": "Glasgow Coma Scale (GCS)"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T19:16:00+01:00",
+      "valueQuantity": {
+        "value": 12,
+        "unit": "Punkte",
+        "system": "http://unitsofmeasure.org",
+        "code": "1"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:9c4026a0-9918-44e4-aebe-c0040afe743e",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "9c4026a0-9918-44e4-aebe-c0040afe743e",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-spo2-raumluft" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "abschlussbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "722742002",
+          "display": "Breathing room air"
+        } ]
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T19:16:00+01:00",
+      "valueBoolean": false
+    }
+  }, {
+    "fullUrl": "urn:uuid:a053c563-cd72-48de-8672-7178c300207f",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "a053c563-cd72-48de-8672-7178c300207f",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-blutdruck" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "abschlussbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "85354-9"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "75367002"
+        } ],
+        "text": "Blutdruck"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T19:16:00+01:00",
+      "component": [ {
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          }, {
+            "system": "http://snomed.info/sct",
+            "code": "271649006",
+            "display": "Systolic blood pressure (observable entity)"
+          } ]
+        },
+        "valueQuantity": {
+          "value": 95,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        }
+      }, {
+        "code": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          }, {
+            "system": "http://snomed.info/sct",
+            "code": "271650006",
+            "display": "Diastolic blood pressure (observable entity)"
+          } ]
+        },
+        "valueQuantity": {
+          "value": 58,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        }
+      } ]
+    }
+  }, {
+    "fullUrl": "urn:uuid:61d3dbe2-de5d-46b9-8bd8-af1d32195c13",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "61d3dbe2-de5d-46b9-8bd8-af1d32195c13",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-alter" ]
+      },
+      "extension": [ {
+        "url": "http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-alter-sicherheit",
+        "valueCoding": {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-gesichert-geschaetzt",
+          "code": "01"
+        }
+      } ],
+      "status": "final",
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "424144002",
+          "display": "Current chronological age"
+        } ]
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueQuantity": {
+        "value": 80,
+        "unit": "Jahre",
+        "system": "http://unitsofmeasure.org",
+        "code": "a"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:4c920f78-cb86-441d-bb15-ea238189d7c3",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "4c920f78-cb86-441d-bb15-ea238189d7c3",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "6942003",
+          "display": "Level of consciousness"
+        } ],
+        "text": "Bewusstseinslage"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueCodeableConcept": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "300202002",
+          "display": "Responds to voice"
+        }, {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage",
+          "code": "03"
+        } ],
+        "text": "reagiert auf Ansprache"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:2f474987-bce4-48d8-831e-c91dffb4d726",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "2f474987-bce4-48d8-831e-c91dffb4d726",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenweite" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "363953003",
+          "display": "Size of pupil (observable entity)"
+        } ],
+        "text": "Pupillenweite"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueCodeableConcept": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "420335002",
+          "display": "Medium size pupil"
+        }, {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite",
+          "code": "02"
+        } ],
+        "text": "beidseits mittelweit"
+      },
+      "bodySite": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "52378001",
+          "display": "Structure of pupil of right eye"
+        } ]
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:645e59e9-3fec-45d6-83d4-383c1aaec3b7",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "645e59e9-3fec-45d6-83d4-383c1aaec3b7",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenweite" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "363953003",
+          "display": "Size of pupil (observable entity)"
+        } ],
+        "text": "Pupillenweite"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueCodeableConcept": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "420335002",
+          "display": "Medium size pupil"
+        }, {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite",
+          "code": "02"
+        } ],
+        "text": "beidseits mittelweit"
+      },
+      "bodySite": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "16089004",
+          "display": "Structure of pupil of left eye"
+        } ]
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:400c4058-2c32-4e7c-aedf-2ee9bd6083b7",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "400c4058-2c32-4e7c-aedf-2ee9bd6083b7",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenreaktion" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "45832002",
+          "display": "Pupil afferent light reaction"
+        } ],
+        "text": "Pupillenreaktion"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueCodeableConcept": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "LA25441-9",
+          "display": "Reactive to light"
+        }, {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion",
+          "code": "00"
+        } ],
+        "text": "beidseits prompt"
+      },
+      "bodySite": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "52378001",
+          "display": "Structure of pupil of right eye"
+        } ]
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:5bc0c9da-fb8f-41cb-b846-45c42982c9a8",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "5bc0c9da-fb8f-41cb-b846-45c42982c9a8",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-pupillenreaktion" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "erstbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "45832002",
+          "display": "Pupil afferent light reaction"
+        } ],
+        "text": "Pupillenreaktion"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T18:49:00+01:00",
+      "valueCodeableConcept": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "LA25441-9",
+          "display": "Reactive to light"
+        }, {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion",
+          "code": "00"
+        } ],
+        "text": "beidseits prompt"
+      },
+      "bodySite": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "16089004",
+          "display": "Structure of pupil of left eye"
+        } ]
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:23b5d6ca-90d3-49e1-a557-c3aa998dbeae",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "23b5d6ca-90d3-49e1-a557-c3aa998dbeae",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-bewusstseinslage" ]
+      },
+      "status": "final",
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "exam"
+        } ]
+      }, {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
+          "code": "abschlussbefund"
+        } ]
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "6942003",
+          "display": "Level of consciousness"
+        } ],
+        "text": "Bewusstseinslage"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectiveDateTime": "2024-01-16T19:16:00+01:00",
+      "valueCodeableConcept": {
+        "coding": [ {
+          "system": "http://snomed.info/sct",
+          "code": "300202002",
+          "display": "Responds to voice"
+        }, {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage",
+          "code": "03"
+        } ],
+        "text": "reagiert auf Ansprache"
+      }
+    }
+  }, {
+    "fullUrl": "urn:uuid:b49c9ea1-8df5-4548-9289-3d686923635e",
+    "resource": {
+      "resourceType": "Condition",
+      "id": "b49c9ea1-8df5-4548-9289-3d686923635e",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-verdachtsdiagnose" ]
+      },
+      "verificationStatus": {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        } ]
+      },
+      "code": {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen",
+          "code": "1808"
+        } ],
+        "text": "Sepsis/sept. Schock"
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "encounter": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "recordedDate": "2024-01-16T18:49:00+01:00"
+    }
+  }, {
+    "fullUrl": "urn:uuid:bccb0038-e657-43c6-94be-03d289f604a1",
+    "resource": {
+      "resourceType": "MedicationAdministration",
+      "id": "bccb0038-e657-43c6-94be-03d289f604a1",
+      "meta": {
+        "profile": [ "http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-medikationsgabe" ]
+      },
+      "status": "completed",
+      "medicationCodeableConcept": {
+        "coding": [ {
+          "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen",
+          "code": "3002iv"
+        }, {
+          "system": "http://snomed.info/sct",
+          "code": "312061002",
+          "display": "Electrolyte-containing product"
+        }, {
+          "system": "http://fhir.de/CodeSystem/bfarm/atc",
+          "version": "2026",
+          "code": "B05BB01",
+          "display": "electrolytes"
+        } ],
+        "text": "Vollelektrolytlösung i.v."
+      },
+      "subject": {
+        "reference": "urn:uuid:5711b48d-624e-446b-8a5f-1ea734de9415"
+      },
+      "context": {
+        "reference": "urn:uuid:4d49b208-c3d6-4c18-bc66-128f04d2a426"
+      },
+      "effectivePeriod": {
+        "start": "2024-01-16T18:38:00+01:00",
+        "end": "2024-01-16T19:16:00+01:00"
+      },
+      "dosage": {
+        "text": "500 ml",
+        "route": {
+          "coding": [ {
+            "system": "http://snomed.info/sct",
+            "code": "47625008",
+            "display": "Intravenous route"
+          } ]
+        },
+        "dose": {
+          "value": 500,
+          "unit": "ml",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL"
+        }
+      }
+    }
+  } ]
+}

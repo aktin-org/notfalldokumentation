@@ -23,4 +23,8 @@ Description: "Unfallmechanismus (SNOMED)"
 * ^copyright = "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org."
 
 * http://snomed.info/sct#425359009 "Blunt injury (disorder)"
+* http://snomed.info/sct#425359009 ^designation[0].language = #de-DE
+* http://snomed.info/sct#425359009 ^designation[0].value = "stumpf"
 * http://snomed.info/sct#262560006 "Penetrating wound (disorder)"
+* http://snomed.info/sct#262560006 ^designation[0].language = #de-DE
+* http://snomed.info/sct#262560006 ^designation[0].value = "penetrierend"
