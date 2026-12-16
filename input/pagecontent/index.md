@@ -8,7 +8,7 @@ Der [Technische Hintergrund](technicalbackground.html) erläutert die momentane 
 
 Der Leitfaden umfasst zwei Szenarien. Die Seite [Notaufnahme](emergencydepartment.html) beschreibt Hintergrund und Umsetzung für die Notaufnahme, die Seite [Präklinische Notfalldokumentation](prehospital.html) für das DIVI-Notfalleinsatzprotokoll und den MIND. Die Datenelemente der Transaktionen beider Szenarien stehen unter [Datenmodelle und Szenarien](scenarios.html).
 
-Schließlich finden sich die technischen Artefakte, also [Profile und Beispiele](profiles.html), [Extensions](extensions.html), [Registermeldungen nebst Beispielen](registrymessages.html) und [Terminologien](terminology.html) auf weiteren zusammenfassenden Seiten.
+Schließlich finden sich die technischen Artefakte, also [Profile](profiles.html), [Beispiele](examples.html), [Extensions](extensions.html), [Registermeldungen nebst Beispielen](registrymessages.html) und [Terminologien](terminology.html) auf weiteren zusammenfassenden Seiten.
 
 <div class="alert alert-danger" role="alert" markdown="1">
 **Hinweis für Kommentierende**

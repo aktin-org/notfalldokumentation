@@ -1,0 +1,41 @@
+--- a/input/maps/aktin-sm-prae-episodenzusammenfassung.map	2026-12-16 11:17:38.506161117 +0100
++++ b/input/maps/aktin-sm-prae-episodenzusammenfassung.map	2026-12-16 13:27:08.538774956 +0100
+@@ -59,9 +59,23 @@
+     qr then AbschnittBefunde(qr, bundle, dokument, patientVerweis, einsatzVerweis) "befunde";
+     qr then AbschnittVerdachtsdiagnosen(qr, bundle, dokument, patientVerweis, einsatzVerweis) "verdachtsdiagnosen";
+     qr then AbschnittMedikation(qr, bundle, dokument, patientVerweis, einsatzVerweis) "medikation";
++    // Entsteht kein Abschnitt, bekommt das Dokument den Abschnitt Hinweise (Composition.section ist 1..*).
++    qr then HinweisLeeresDokument(qr, dokument, dokument) "hinweisLeeresDokument";
+   } "dokument";
+ }
+ 
++// Hat keines der Module einen Abschnitt angelegt, trägt das Dokument einen Abschnitt Hinweise ohne Einträge.
++// Der Text sagt, dass keine Angaben vorliegen, nicht dass nichts erhoben wurde. Die Warnung steht zuerst, denn nach der ersten Regel ist die Bedingung nicht mehr erfüllt.
++// Der Code des Abschnitts steht noch aus (VI-43), bis dahin nur code.text.
++group HinweisLeeresDokument(source qr : QuestionnaireResponse, source komposition : Composition, target dokument : Composition) {
++  komposition where (section.empty()) log ('WARNUNG: Die QuestionnaireResponse enthält keine Angaben für einen Abschnitt des Dokuments. Das Dokument bekommt nur den Abschnitt Hinweise') "warnungLeeresDokument";
++  komposition where (section.empty()) -> dokument.section as abschnitt then {
++    qr -> abschnitt.title = 'Hinweise' "titel";
++    qr -> abschnitt.code as code, code.text = 'Hinweise' "code";
++    qr -> abschnitt.text as text, text.status = 'generated', text.div = '<div xmlns="http://www.w3.org/1999/xhtml">Die Antwort enthält keine Angaben zu Vitalparametern, Befunden, Verdachtsdiagnosen und Medikation.</div>' "text";
++  } "hinweisAbschnitt";
++}
++
+ // Feste Angaben der Composition. Der Status folgt dem Status der QuestionnaireResponse.
+ group Dokumentkopf(source qr : QuestionnaireResponse, target dokument : Composition) {
+   qr -> dokument.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-episodenzusammenfassung' "profil";
+@@ -183,11 +197,11 @@
+ // Hinweise der Transformation: Fehlt eine Angabe, die das Dokument braucht, gibt die Laufzeitumgebung eine Meldung aus.
+ // Die Meldungen nennen keine Werte. Das Dokument entsteht trotzdem.
+ group Hinweise(source qr : QuestionnaireResponse) {
+-  qr where (authored.exists() and authored.toString().length() <= 10) log ('authored ohne Uhrzeit: Das Bundle bekommt keinen Zeitstempel') "authoredOhneUhrzeit";
++  qr where (authored.exists() and authored.toString().length() <= 10) log ('WARNUNG: authored ohne Uhrzeit: Das Bundle bekommt keinen Zeitstempel') "authoredOhneUhrzeit";
+   qr where (item.where(linkId = 'MedikamentoeseTherapie').item.item.answer.exists() and (item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitAlarm').answer.empty() or item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitUebergabePatient').answer.empty())) log ('Alarmierung (5043) oder Patientenübergabe (5049) fehlt: Die Medikationsgaben tragen den Zeitpunkt der Dokumentation statt des Einsatzzeitraums') "einsatzzeitraumFehlt";
+-  qr where (authored.empty()) log ('authored fehlt: Dokumentdatum, Zeitstempel des Bundles und die Ersatzzeitpunkte der Befunde entfallen') "authoredFehlt";
++  qr where (authored.empty()) log ('WARNUNG: authored fehlt: Dokumentdatum, Zeitstempel des Bundles und die Ersatzzeitpunkte der Befunde entfallen') "authoredFehlt";
+   qr where (item.where(linkId = 'Strukturdaten').item.where(linkId = 'EinsatzNr').answer.empty()) log ('Einsatznummer (5007) fehlt: Einsatz und Notfallepisode haben keine Kennung') "einsatznummerFehlt";
+-  qr where (item.where(linkId = 'Strukturdaten').item.where(linkId = 'ProjektID').answer.empty()) log ('Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor') "projektIdFehlt";
++  qr where (item.where(linkId = 'Strukturdaten').item.where(linkId = 'ProjektID').answer.empty()) log ('WARNUNG: Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor') "projektIdFehlt";
+   qr where (item.where(linkId = 'Patientendaten').item.where(linkId = 'Geschlecht').answer.empty()) log ('Geschlecht (5054) fehlt: Patient.gender bleibt leer') "geschlechtFehlt";
+   qr where (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'GCSAugenOeffnen1' or linkId = 'GCSVerbaleReaktion1' or linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'GlasgowComaScale1').answer.empty()) log ('GCS (5076) fehlt, Komponenten der GCS (5096 bis 5101) sind angegeben: Ohne die Summe entsteht keine Observation, die Komponenten werden nicht übernommen') "gcsOhneSumme";
+   qr where (item.where(linkId = 'ErsteMesswerteUndBefunde').exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()) log ('Zeitpunkt Erstbefund (5095) fehlt: Die Befunde des Erstbefunds tragen den Zeitpunkt der Dokumentation') "zeitpunktErstbefundFehlt";

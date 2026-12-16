@@ -34,6 +34,7 @@ Bei zwei Arten von Einträgen ist vorab zu prüfen, ob der Befund aus der Spezif
 | S-22 | Zeitpunkt von Erst- und Abschlussbefund optional | ersatzweise Zeitpunkt der Dokumentation | Pflicht, sobald ein Messwert vorliegt |
 | S-23 | Zielterminologie der Verdachtsdiagnosen | nur Code der Spezifikation | Abstimmung |
 | S-24 | Sonderwerte in Zahlen- und Textfeldern | in der Transformation aufgelöst | Richtung für künftige Fassungen |
+| S-25 | Verletzungsschwere in den Verdachtsdiagnosen ohne Körperregion im Anzeigenamen (Herkunft prüfen) | keine Zuordnung nach SNOMED CT | Anzeigenamen mit Körperregion |
 
 ## A. Struktur des Datenmodells
 
@@ -182,6 +183,16 @@ Bei zwei Arten von Einträgen ist vorab zu prüfen, ob der Befund aus der Spezif
 
 **Frage.** Was umfasst „vorbehandelt mit“?
 
+### S-25 Verletzungsschwere in den Verdachtsdiagnosen ohne Körperregion im Anzeigenamen
+
+Herkunft prüfen.
+
+**Befund.** Die Werteliste „Verdachtsdiagnosen“ (5131) enthält 44 Codes von 2001 bis 2914. Sie tragen in elf Vierergruppen dieselben Anzeigenamen „leicht“, „mittel“, „schwer“ und „lebensbedrohlich oder tödlich“. Welche Körperregion eine Gruppe meint, ergibt sich nur aus dem Code. Die Werteliste benennt die Region nicht. Der Vorgängerdatensatz in ART-DECOR führte je Region ein eigenes Datenelement, zum Beispiel „Verletzungsschwere Schädel-Hirn“ (20xx), „Trauma Thorax“ (23xx), „Trauma Abdomen“ (24xx), „Trauma BWS/LWS“ (25xx), „Trauma Becken“ (26xx), „Trauma obere Extremität“ (27xx), „Trauma untere Extremität“ (28xx), „Weichteile“ (290x) und „Trauma Gefäße“ (291x). Beim Zusammenführen in eine Werteliste ist die Region aus den Anzeigenamen verschwunden. Für 21xx und 22xx (Gesicht/Kopf, Hals) ist die Zuordnung im Vorgängerdatensatz nicht eindeutig. Ein Empfänger, der nur Code und Anzeigenamen erhält, kann 2003 und 2303 nicht unterscheiden.
+
+**Im Leitfaden.** Die Codes sind unverändert übernommen. Die ConceptMap der Verdachtsdiagnosen nach SNOMED CT führt für diese 44 Codes kein Ziel.
+
+**Frage.** Bestätigt die Sektion die Zuordnung der Körperregionen aus dem Vorgängerdatensatz, insbesondere für 21xx und 22xx, und kann der Anzeigename die Region künftig nennen, zum Beispiel „Schädel-Hirn-Trauma, schwer“?
+
 ## C. Beschreibung einzelner Felder
 
 ### S-17 „Kraft“ im Abschlussbefund mit der Beschreibung der GCS-Motorik
@@ -238,7 +249,7 @@ Bei zwei Arten von Einträgen ist vorab zu prüfen, ob der Befund aus der Spezif
 
 **Befund.** Die Verdachtsdiagnosen (5131) tragen Codes einer eigenen Werteliste der Spezifikation.
 
-**Im Leitfaden.** Die Diagnose trägt nur den Code der Spezifikation. Eine Zuordnung zu ICD-10-GM oder SNOMED CT gibt es noch nicht.
+**Im Leitfaden.** Die Diagnose trägt nur den Code der Spezifikation. Seit dem 16.12.2026 gibt es den Entwurf einer ConceptMap nach SNOMED CT. Sie ordnet 98 der 146 Codes zu und ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Eine Zuordnung zu ICD-10-GM gibt es nicht.
 
 **Frage.** Gibt es von der Sektion eine bevorzugte Zielterminologie oder bereits eine Zuordnung?
 

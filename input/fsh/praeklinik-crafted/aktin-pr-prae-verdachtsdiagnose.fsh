@@ -10,7 +10,7 @@ Verdachtsdiagnosen (Diagnose, 5131) in code.coding:MIND, je Diagnose eine Condit
 Zeitpunkt Symptombeginn (Symptombeginn, 5040) in onsetDateTime,
 Symptombeginn gesichert oder geschätzt (5041) und Symptombeginn länger als 24 h (5039) in den beiden Extensions.
 Der Symptombeginn ist im Notfalleinsatzprotokoll einmal je Einsatz dokumentiert. Er steht an der führenden Verdachtsdiagnose.
-Eine ConceptMap der 146 Verdachtsdiagnosen nach ICD-10-GM oder SNOMED CT gibt es noch nicht. Die ISiK-Slices für ICD-10-GM und SNOMED CT bleiben deshalb optional.
+Die ConceptMap aktin-cm-prae-verdachtsdiagnosen ordnet 98 der 146 Verdachtsdiagnosen SNOMED CT zu. Sie ist unter fachlichem Review, die Transformation wendet sie noch nicht an. Die ISiK-Slices für ICD-10-GM und SNOMED CT bleiben deshalb optional.
 ISiK verlangt recordedDate und bei kodierter Diagnose den Bezug zum Kontakt. Als recordedDate gilt der Zeitpunkt des Erstbefunds, als Kontakt der Notfalleinsatz.
 """
 * insert ProfileOnKnownProfile ( Condition, ISiKDiagnose )

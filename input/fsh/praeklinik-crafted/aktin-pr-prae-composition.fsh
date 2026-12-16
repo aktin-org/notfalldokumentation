@@ -84,3 +84,14 @@ Description: "Klinisch relevante Angaben aus einem Notfalleinsatz des Rettungsdi
   * entry MS
   * entry only Reference(AKTIN_PR_prae_medikationsgabe or AKTIN_PR_prae_vorbehandlung)
 
+// Hinweise der Transformation. Der Abschnitt entsteht nur, wenn kein anderer Abschnitt entsteht.
+* section contains sectionHinweise ..1
+* section[sectionHinweise]
+  * insert SectionCommonRules ( 
+      Hinweise Section, 
+      Hinweise,
+      "Hinweise",
+      http://loinc.org#48767-8 "Annotation comment [Interpretation] Narrative"
+    )
+  * ^comment = "Enthält die QuestionnaireResponse keine Angaben für einen der anderen Abschnitte, trägt das Dokument nur diesen Abschnitt. Sein Text sagt, dass keine Angaben vorliegen. Er hat keine Einträge."
+  * entry ..0

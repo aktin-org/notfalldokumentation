@@ -194,7 +194,7 @@ Das Szenario Notaufnahme enthält in diesem Leitfaden die Transaktion **Notaufna
 
 #### Profile, Modellierungsentscheidungen und Beispiele
 
-Die Profile des Szenarios stehen unter [Profile und Beispiele](profiles.html). Dort sind auch die [Modellierungsentscheidungen ab Version 2.0.0](profiles.html#modellierungsentscheidungen-ab-version-200) beschrieben: die Ableitung von ISiK, die Abbildung von ja, nein und unbekannt bei durchgeführten Prozeduren und die Regel für Anforderungen. Zwei Storyboards und das Beispiel zur Transitionsversion finden sich bei den [Beispiel-Instanzen](profiles.html#beispiel-instanzen).
+Die Profile des Szenarios stehen unter [Profile](profiles.html), die Storyboards mit ihren Beispiel-Instanzen unter [Beispiele](examples.html). Bei den Profilen sind auch die [Modellierungsentscheidungen ab Version 2.0.0](profiles.html#modellierungsentscheidungen-ab-version-200) beschrieben: die Ableitung von ISiK, die Abbildung von ja, nein und unbekannt bei durchgeführten Prozeduren und die Regel für Anforderungen.
 
 #### Registermeldungen
 

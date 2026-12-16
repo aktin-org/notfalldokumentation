@@ -153,7 +153,7 @@ Der Zusatz kennzeichnet die Herkunft eines Feldes, keine fachliche Einheit. Die 
 - 5208 ist die GCS des Abschlussbefunds.
 - Der Leitfaden nennt den Fall im Abschnitt „Korrekturen am originalen DIVI/MIND-Datensatz“.
 
-Umgesetzt am 15.12.2026. Die Priorität 1 hat damit 66 Elemente.
+Umgesetzt am 15.12.2026. Die Priorität 1 hat damit 66 Elemente. Seit dem 16.12.2026 sind es 67: Die Bewusstseinslage im Abschlussbefund (5207) ist auf Entscheidung von Kai in die Priorität 1 gerückt, die Transformation setzte sie bereits um.
 
 **Offen, als Hinweis an die Sektion.**
 
@@ -238,7 +238,7 @@ Diese Punkte stammen aus dem Austausch der Agenten (`_AGENTEN_AMAL_IGOR.md`, Ein
 | D-04.1 | Sammelcodes der Spezifikation: Ziel in den ConceptMaps. „Methyl-/Prednisolon“ geht auf ATC `H02AB` und SNOMED CT 419933005 „Glucocorticoid“. „Sedativa/Antiepileptika“ geht auf ATC `N`. „Antihypertensiva/Vasodilatantien“ geht auf ATC `C`. | eingetragen mit der Äquivalenz `wider` | `N` und `C` sind die erste Ebene des ATC und sagen fast nichts. Die Alternative wäre eine Regel im Modul, die zwei Codings erzeugt. |
 | D-04.2 | Codes ohne Ziel in SNOMED CT: `09` Herdblick, `97` vorbestehendes neurologisches Defizit (neurologische Auffälligkeiten), `00` keine (Pupillenweite je Seite) | `09` geht seit dem 14.12.2026 auf 1231632004 „Sustained horizontal conjugate gaze deviation“ (`narrower`). Geprüfte Alternative: 1119531008 „Visual gaze preference“, weiter gefasst. `97` und `00` bleiben `unmatched`. Für `97` ist 264552009 „Neurological deficit“ geprüft und verworfen: Der Code trägt „vorbestehend“ nicht. | Für `97` steht im Wert nur der Code der Spezifikation, die Transformation bricht nicht ab. Zu entscheiden: Gehört ein vorbestehendes Defizit überhaupt in das Profil der akuten Auffälligkeiten, oder in eine eigene Ressource zur Vorgeschichte? |
 | D-04.3 | Sprache der ATC-Anzeigenamen. Das System der ConceptMap ist das des BfArM, die Anzeigenamen sind die englischen der WHO. | Entschieden von Kai am 14.12.2026: immer englisch. Die Beispiele sind angepasst. | Möglich ist eine Warnung des Validators, wenn das Code System des BfArM deutsche Anzeigenamen führt. |
-| D-04.4 | Zielsystem der Verdachtsdiagnosen (5131): ICD-10-GM oder SNOMED CT | kein Ziel, die Condition trägt nur den Code der Spezifikation | Es gibt keine ConceptMap und kein Modul. |
+| D-04.4 | Zielsystem der Verdachtsdiagnosen (5131): ICD-10-GM oder SNOMED CT | Die Condition trägt nur den Code der Spezifikation. Seit dem 16.12.2026 liegt der Entwurf `aktin-cm-prae-verdachtsdiagnosen` nach SNOMED CT vor: 98 von 146 Codes mit Ziel, 44 Codes der Verletzungsschwere ohne Ziel, weil die Werteliste die Körperregion nicht nennt. Unter fachlichem Review. Entschieden von Kai am 16.12.2026: Das Modul wendet die ConceptMap noch nicht an, voraussichtlich auch nicht zum Kommentierungsverfahren. | Offen: ein Verfahren, das terminologische Rückmeldungen aus der Sektion und von anderen Stellen sammelt und einarbeitet. Danach Anwendung im Modul Verdachtsdiagnosen (Slice SNOMED CT von ISiKDiagnose), Umgang mit Codes mit zwei Zielen, Zuordnung nach ICD-10-GM. |
 | D-04.5 | Reihenfolge der Einträge im Bundle | Composition an erster Stelle, der Rest folgt den Regeln des Hauptskripts | Der Vergleich in den Tests muss Einträge über Profil und Inhalt zuordnen. |
 | D-04.6 | Zeitpunkt der Medikationsgabe. Das Protokoll kennt keinen Zeitpunkt je Gabe. | Seit dem 15.12.2026 der Einsatzzeitraum (Alarmierung 5043 bis Patientenübergabe 5049) als `effectivePeriod`, wie es das Profil schon beschrieb. Fehlt eine der Zeiten, gilt der Zeitpunkt der Dokumentation. Dosis: Zahl mit Einheit (ml, mg, g, µg) in `dosage.dose`, sonst `dosage.dose` mit data-absent-reason, weil die R4-Invariante mad-1 eine Dosis verlangt. | Entschieden von Kai am 15.12.2026: Beides gilt, der Zeitbezug mit Kommentar im Profil. Eine Zahl mit Punkt oder Komma vor genau drei Ziffern („1.000 ml“) gilt als mehrdeutig und nicht lesbar (Kai, 15.12.2026: Der Faktor 1000 ist unbedingt zu verhindern). Ausnahme seit I-007: Steht vor dem Trenner nur eine Null („0,125 mg“), ist die Zahl eindeutig und wird gelesen. Die Invariante stammt aus FHIR R4 selbst und lässt sich durch ein eigenes Profil nicht lockern. R5 lässt an dieser Stelle auch den Text zu. |
 | D-04.7 | Was umfasst „vorbehandelt mit“: Dauermedikation, Behandlung vor Eintreffen oder beides? | MedicationStatement mit dem Status `unknown` im Abschnitt Medikation | Ein eigener Abschnitt für die Vorbehandlung hängt davon ab. |
@@ -278,6 +278,21 @@ Diese Punkte stammen aus dem Austausch der Agenten (`_AGENTEN_AMAL_IGOR.md`, Ein
 **Erster Anwendungsfall (Kai, 16.12.2026): Unfallart Traumaregister.** Das Value Set hat in ART-DECOR zwei Fassungen. Die Fassung vom 08.08.2024 führt V29.91 und V29.99 und ist vom CDA-Template statisch gebunden. Die Fassung vom 16.12.2026 führt stattdessen SNOMED CT 1395876000 und 297186008 und gilt für FHIR. Im Leitfaden trägt das Value Set die Version `2026-12-16T00:00:00`.
 
 **Daraus als Regel, zu bestätigen.** Ändert sich der Inhalt eines Value Sets oder Code Systems, das auch das CDA nutzt, entsteht in ART-DECOR eine neue Fassung. Die alte bleibt bestehen, und das CDA-Template bindet sie statisch.
+
+**Prüfung der Änderungen vom Dezember 2026 gegen das CDA (16.12.2026, am ART-DECOR-Projekt AKTIN).**
+
+| Änderung | Bindung im CDA | Folge für das CDA |
+|---|---|---|
+| Unfallart Traumaregister: zwei Codes ersetzt | Template „Unfallart Traumaregister“, jetzt statisch an die Fassung vom 08.08.2024 | keine |
+| Pupillenweite und Pupillenreaktion: Zuordnungen nach SNOMED CT und LOINC geändert | Templates „Pupilsize“ und „Pupilreaction“ binden die Wertelisten 1.2.276.0.76.11.49 und .50 dynamisch. Deren Fassung vom 17.11.2015 führt nur die Codes des Datensatzes und ist unverändert. | keine |
+| Andere Entlassungsarten: Anzeigename von Code 6 | Die CDA-Werteliste 1.2.276.0.76.11.56 führt Code 6 bereits als „kein Arztkontakt“. Die Korrektur gleicht das Code System daran an. | keine |
+| Zuweisungen: Anzeigenamen im Value Set des Leitfadens | In ART-DECOR nichts geändert | keine |
+| Code System der Beobachtungen: umbenannt, neue Fassung, FLN-139 `deprecated` | 23 Verwendungen in Templates über die OID ohne Fassung. Alle dort genutzten Codes stehen in beiden Fassungen. FLN-139 kommt in keinem Template vor. | keine |
+
+Zwei Befunde dabei:
+
+- **148 von 155 Bindungen der CDA-Templates an Value Sets sind dynamisch.** Jede künftige Änderung eines solchen Value Sets trifft das CDA, solange das Template nicht statisch bindet.
+- **Das Code System „Andere Entlassungsarten“ ist in ART-DECOR unvollständig.** Es führt nur Code 6. Die CDA-Werteliste von 2015 nutzt daraus die Codes 1 bis 6.
 
 **Zu entscheiden.**
 

@@ -66,6 +66,14 @@ Anzeigenamen (Warnung `DISPLAY_MISMATCH`, wenn der Anzeigename einer Antwort vom
 python3 translationstests/pruefskripte/anzeigename_tests.py --base translationstests --maps input/maps --conceptmaps cms --package output/package.tgz --jar tools/fml-runtime/fml-runtime-0.1.0.jar
 ```
 
+Stufe der Meldungen aus `log` (Präfix `WARNUNG:` ergibt eine Warnung im Bericht, setzt eine Runtime mit der Änderung aus A-009b voraus):
+
+```bash
+python3 translationstests/pruefskripte/log_warnung_tests.py --jar tools/fml-runtime/fml-runtime-0.1.0.jar
+```
+
+Das Hauptskript erkennt am Gruppennamen `HinweisLeeresDokument`, ob die Maps den Abschnitt Hinweise bei leerem Dokument und die Warnung zur fehlenden Projekt-ID enthalten (VI-43, VI-44). Ohne die Gruppe steht L-01 (leere Antwort ohne Hinweis) als bekannte Abweichung da, mit der Gruppe als Prüfung.
+
 Prüfung der Skripte auf eine Eigenart der Engine: In einer `where`-Bedingung gilt ein Name zuerst als Variable des umschließenden Blocks und erst danach als Kind des Quellelements. Das Skript sucht solche Stellen und endet mit Exit 1, wenn es eine findet (B-69):
 
 ```bash

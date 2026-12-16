@@ -17,7 +17,7 @@ imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"
 // Woher kommt was:
 //   WO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar
 //   Condition.code                Antwort als Coding der Spezifikation ohne Anzeigenamen, der Anzeigename der Antwort als Text.
-//                                 Eine ConceptMap nach ICD-10-GM oder SNOMED CT gibt es noch nicht.
+//                                 Die ConceptMap aktin-cm-prae-verdachtsdiagnosen (unter fachlichem Review) wird noch nicht angewendet.
 //   Condition.verificationStatus  Konstante provisional
 //   Condition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.
 //   Condition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose

@@ -73,8 +73,12 @@ BASIS_HINWEIS = "Alarmierung (5043) oder Patientenübergabe (5049) fehlt"
 def bundle(r): return json.load(open(r["out"], encoding="utf-8")) if r["out"] else {"entry": []}
 def types(r): return [e["resource"]["resourceType"] for e in bundle(r).get("entry", [])]
 def errs(r): return sorted(t for t, sev, _ in r["issues"] if sev == "error")
+HINWEIS_LEER = False   # gesetzt in main(): das Hauptskript enthaelt die Gruppe HinweisLeeresDokument (VI-43, VI-44)
+def r_ok(r): return r["rc"] == 0 and not [1 for _, sev, _ in r["issues"] if sev == "error"]
 def silent(r): return r["rc"] == 0 and not [1 for _, sev, _ in r["issues"] if sev in ("error", "warning")]
 def hinweise(r): return sorted(d for t, sev, d in r["issues"] if t == "SCRIPT_LOG" and sev == "information")
+def warnungen(r): return sorted(d for t, sev, d in r["issues"] if t == "SCRIPT_LOG" and sev == "warning")
+def nur_warnung(r, anfang): w = warnungen(r); return r_ok(r) and len(w) == 1 and w[0].startswith(anfang) and len(r["issues"]) == 1
 def nur_hinweis(r, anfang): h = hinweise(r); return r["rc"] == 0 and silent(r) and len(h) == 1 and h[0].startswith(anfang) and len(r["issues"]) == 1
 
 def make_inputs(src_path, d):
@@ -190,6 +194,8 @@ def main():
     mini = f"{base}/minimal"; sb = f"{base}/aktin-sm-prae-episodenzusammenfassung"
     cms = os.path.abspath(a.conceptmaps) if a.conceptmaps else f"{mini}/conceptmaps"
     mapsdir = os.path.abspath(a.maps) if a.maps else f"{mini}/maps"
+    global HINWEIS_LEER
+    HINWEIS_LEER = "HinweisLeeresDokument" in open(f"{mapsdir}/aktin-sm-prae-episodenzusammenfassung.map", encoding="utf-8").read()
     # Kopien der Skripte: Original, nur Zeitstempel umgangen, beide umgangen
     maps = {k: f"{work}/maps-{k}" for k in ("orig", "p1", "p2")}
     for k, d in maps.items(): shutil.copytree(mapsdir, d)
@@ -269,12 +275,24 @@ def main():
           R["V-ohne-befunde"]["rc"] == 0 and "Observation" not in t and
           [s["title"] for s in bundle(R["V-ohne-befunde"])["entry"][0]["resource"]["section"]] == ["Medikation"])
     e = R["V-leer"]
-    check("L-01 leere QuestionnaireResponse: nur Composition, Patient, Encounter, kein Abschnitt",
-          e["rc"] == 0 and types(e) == ["Composition", "Patient", "Encounter"] and "section" not in bundle(e)["entry"][0]["resource"])
-    check("L-01 leere QuestionnaireResponse: Meldungen zu Einsatznummer, Projekt-ID und Geschlecht (information)",
-          e["rc"] == 0 and silent(e) and [h.split(" fehlt")[0] for h in hinweise(e)] == ["Einsatznummer (5007)", "Geschlecht (5054)", "Projekt-ID (5004)"], str(hinweise(e)))
-    known("L-01 leere QuestionnaireResponse: kein Hinweis, dass das Dokument keinen Inhalt (keine Befunde, keine Medikation) hat",
-          not [h for h in hinweise(e) if "Befund" in h and "Abschnitt" in h or "Medikation" in h], "kein Abschnitt, keine Meldung zum Inhalt")
+    comp = bundle(e)["entry"][0]["resource"]
+    if HINWEIS_LEER:
+        sec = comp.get("section", [])
+        check("L-01 leere QuestionnaireResponse: Composition, Patient, Encounter und genau ein Abschnitt Hinweise ohne Eintraege, mit Text",
+              e["rc"] == 0 and types(e) == ["Composition", "Patient", "Encounter"] and len(sec) == 1 and sec[0]["title"] == "Hinweise"
+              and "entry" not in sec[0] and "keine Angaben" in sec[0]["text"]["div"], str(sec)[:200])
+        check("L-01 leere QuestionnaireResponse: die Warnung zum leeren Dokument steht im Bericht (SCRIPT_LOG, warning)",
+              any(w.startswith("Die QuestionnaireResponse enthält keine Angaben") for w in warnungen(e)), str(warnungen(e)))
+        check("L-01 leere QuestionnaireResponse: Einsatznummer und Geschlecht als information, Projekt-ID als warning",
+              [h.split(" fehlt")[0] for h in hinweise(e)] == ["Einsatznummer (5007)", "Geschlecht (5054)"] and any(w.startswith("Projekt-ID (5004) fehlt") for w in warnungen(e)),
+              str(e["issues"]))
+    else:
+        check("L-01 leere QuestionnaireResponse: nur Composition, Patient, Encounter, kein Abschnitt",
+              e["rc"] == 0 and types(e) == ["Composition", "Patient", "Encounter"] and "section" not in comp)
+        check("L-01 leere QuestionnaireResponse: Meldungen zu Einsatznummer, Projekt-ID und Geschlecht (information)",
+              e["rc"] == 0 and silent(e) and [h.split(" fehlt")[0] for h in hinweise(e)] == ["Einsatznummer (5007)", "Geschlecht (5054)", "Projekt-ID (5004)"], str(hinweise(e)))
+        known("L-01 leere QuestionnaireResponse: kein Hinweis, dass das Dokument keinen Inhalt (keine Befunde, keine Medikation) hat",
+              not [h for h in hinweise(e) if "Befund" in h and "Abschnitt" in h or "Medikation" in h], "kein Abschnitt, keine Meldung zum Inhalt (VI-43, VI-44)")
 
     print("\n== Storyboard 2")
     s = R["D-01"]
@@ -411,18 +429,30 @@ def main():
     check("D-04 ohne Einsatznummer: keine EpisodeOfCare, Encounter ohne identifier, genau eine Meldung zu 5007 (information)",
           nur_hinweis(n7, "Einsatznummer (5007) fehlt") and "EpisodeOfCare" not in types(n7) and "identifier" not in b["entry"][2]["resource"], str(n7["issues"])[:200])
     n4 = R["V-ohne-5004"]; b = bundle(n4)
-    check("D-05 ohne Projekt-ID: keine Organization, Composition ohne author, genau eine Meldung zu 5004 (information)",
-          nur_hinweis(n4, "Projekt-ID (5004) fehlt") and "Organization" not in types(n4) and "author" not in b["entry"][0]["resource"], str(n4["issues"])[:200])
+    if HINWEIS_LEER:
+        check("D-05 ohne Projekt-ID: keine Organization, Composition ohne author, genau eine Meldung zu 5004 (warning)",
+              r_ok(n4) and [w for w in warnungen(n4) if w.startswith("Projekt-ID (5004) fehlt")] and len(n4["issues"]) == 1 and "Organization" not in types(n4) and "author" not in b["entry"][0]["resource"], str(n4["issues"])[:200])
+    else:
+        check("D-05 ohne Projekt-ID: keine Organization, Composition ohne author, genau eine Meldung zu 5004 (information)",
+              nur_hinweis(n4, "Projekt-ID (5004) fehlt") and "Organization" not in types(n4) and "author" not in b["entry"][0]["resource"], str(n4["issues"])[:200])
     n5 = R["V-ohne-5051"]; p = bundle(n5)["entry"][1]["resource"]
     check("D-06 ohne Patientendaten: Patient ohne gender und birthDate, genau eine Meldung zu 5054 (information)",
           nur_hinweis(n5, "Geschlecht (5054) fehlt") and "gender" not in p and "birthDate" not in p, str(n5["issues"])[:200])
     print("BEFUND D-06 Das fehlende Geburtsdatum (5058) wird nicht gemeldet. Das ist gewollt: Es ist im Protokoll keine Pflichtangabe (I-005).")
     na = R["V-ohne-authored"]; b = bundle(na)
-    check("D-07 ohne authored: Bundle ohne timestamp, Composition ohne date, genau eine Meldung zu authored (information)",
-          nur_hinweis(na, "authored fehlt") and "timestamp" not in b and "date" not in b["entry"][0]["resource"], str(na["issues"])[:200])
+    if HINWEIS_LEER:
+        check("D-07 ohne authored: Bundle ohne timestamp, Composition ohne date, genau eine Meldung zu authored (warning)",
+              nur_warnung(na, "authored fehlt") and "timestamp" not in b and "date" not in b["entry"][0]["resource"], str(na["issues"])[:200])
+    else:
+        check("D-07 ohne authored: Bundle ohne timestamp, Composition ohne date, genau eine Meldung zu authored (information)",
+              nur_hinweis(na, "authored fehlt") and "timestamp" not in b and "date" not in b["entry"][0]["resource"], str(na["issues"])[:200])
     nd = R["V-authored-datum"]
-    check("D-08 authored nur als Datum: kein Bundle.timestamp, genau eine Meldung zu authored (information)",
-          nur_hinweis(nd, "authored ohne Uhrzeit") and "timestamp" not in bundle(nd), str(nd["issues"])[:200] + " timestamp=" + str(bundle(nd).get("timestamp")))
+    if HINWEIS_LEER:
+        check("D-08 authored nur als Datum: kein Bundle.timestamp, genau eine Meldung zu authored (warning)",
+              nur_warnung(nd, "authored ohne Uhrzeit") and "timestamp" not in bundle(nd), str(nd["issues"])[:200] + " timestamp=" + str(bundle(nd).get("timestamp")))
+    else:
+        check("D-08 authored nur als Datum: kein Bundle.timestamp, genau eine Meldung zu authored (information)",
+              nur_hinweis(nd, "authored ohne Uhrzeit") and "timestamp" not in bundle(nd), str(nd["issues"])[:200] + " timestamp=" + str(bundle(nd).get("timestamp")))
     check("M-07 minimal: Medikationsgaben ohne Alarmierung und Uebergabe: genau eine Meldung zur Einsatzzeit (information), sonst keine",
           h1["rc"] == 0 and len(h1["basis"]) == 1 and not h1["issues"], str(h1["basis"])[:200] + str(h1["issues"])[:100])
 
