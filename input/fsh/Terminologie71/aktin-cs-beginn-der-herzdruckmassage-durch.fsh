@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.97, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_beginn_der_herzdruckmassage_durch
 Id: aktin-cs-beginn-der-herzdruckmassage-durch
-Title: "Beginn der Herzdruckmassage durch"
+Title: "Beginn der Herzdruckmassage durch (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Beginn der Herzdruckmassage durch“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZCHDM."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

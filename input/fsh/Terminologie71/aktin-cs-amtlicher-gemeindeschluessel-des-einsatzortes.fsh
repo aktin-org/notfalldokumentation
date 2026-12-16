@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.5, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_amtlicher_gemeindeschluessel_des_einsatzortes
 Id: aktin-cs-amtlicher-gemeindeschluessel-des-einsatzortes
-Title: "nicht dokumentiert / Einsatzort im Ausland / nicht bekannt"
+Title: "nicht dokumentiert / Einsatzort im Ausland / nicht bekannt (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „nicht dokumentiert / Einsatzort im Ausland / nicht bekannt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Gemeindeschluessel."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

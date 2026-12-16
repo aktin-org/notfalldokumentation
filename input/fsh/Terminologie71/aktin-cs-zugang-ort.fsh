@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.76, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_zugang_ort
 Id: aktin-cs-zugang-ort
-Title: "Zugang Ort"
+Title: "Zugang Ort (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Zugang Ort“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZugangOrt."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

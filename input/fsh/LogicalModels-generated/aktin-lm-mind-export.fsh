@@ -3,7 +3,7 @@
 Logical: AKTIN_LM_MIND_Export
 Parent:  Element
 Id:      aktin-lm-mind-export
-Title:       "MIND-Export 7.1"
+Title:       "MIND-Export 7.1 (Logisches Modell)"
 Description: """Szenario Präklinische Notfalldokumentation (ART-DECOR-Szenario DIVI-Notfalleinsatzprotokoll und MIND, Transaktionsgruppe 2.16.840.1.113883.2.6.60.9.4.12) mit der Transaktion **MIND-Export** (2.16.840.1.113883.2.6.60.9.4.14) und den 123 Datenelementen der MIND-Sicht aus dem Datensatz **DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1** (2.16.840.1.113883.2.6.60.9.1.3), Version 7.1.2 (7.1 R2). Die Elementnamen sind die Feldnamen der Spezifikation. Im Export ist jedes Feld befüllt, deshalb haben alle Elemente die Mindestkardinalität 1. Medikamente und Infusionen stehen in den Untergruppen Einzelne Medikamentengabe und Einzelne Infusionsgabe."""
 * insert Meta
 * insert Version

@@ -130,7 +130,7 @@ def main():
     print("== Storyboard 2")
     r = R["SB2"]
     check("W-01 Storyboard 2: exit 0, keine Meldung", r["rc"] == 0 and not r["issues"], str(r["issues"]) + r["err"])
-    check("W-01 25 Ressourcen wie im erwarteten Bundle", r["out"] and len(r["out"]["entry"]) == len(ex["entry"]) == 25, str(len(r["out"]["entry"]) if r["out"] else None))
+    check("W-01 29 Ressourcen wie im erwarteten Bundle", r["out"] and len(r["out"]["entry"]) == len(ex["entry"]) == 29, str(len(r["out"]["entry"]) if r["out"] else None))
     def okey(x):
         c = x["code"]["coding"][0]
         return (c["system"], c["code"], tuple(sorted(k["coding"][0]["code"] for k in x.get("category", []))))

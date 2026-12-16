@@ -54,9 +54,27 @@ Versichertennummer (nur eine Nummer der GKV wird zur Kennung; Meldung über `log
 python3 translationstests/pruefskripte/kvnr_tests.py --base translationstests --maps input/maps --conceptmaps cms --jar tools/fml-runtime/fml-runtime-0.1.0.jar
 ```
 
+Glasgow Coma Scale mit Komponenten und Pupillen (Erstbefund; Fälle zu Augenöffnen, verbaler Reaktion und Motorik mit Sonderwerten, die Fälle a bis c zu den Pupillen, Angabe für beide Augen gegen Feld je Seite, Abschnitt Befunde ohne Einträge):
+
+```bash
+python3 translationstests/pruefskripte/welle1c_tests.py --base translationstests --maps input/maps --conceptmaps cms --jar tools/fml-runtime/fml-runtime-0.1.0.jar
+```
+
+Anzeigenamen (Warnung `DISPLAY_MISMATCH`, wenn der Anzeigename einer Antwort vom Anzeigenamen des CodeSystems abweicht; setzt eine Runtime mit `DisplayCheck` voraus, die CodeSystems werden aus dem Paket entnommen und als `--resources` übergeben):
+
+```bash
+python3 translationstests/pruefskripte/anzeigename_tests.py --base translationstests --maps input/maps --conceptmaps cms --package output/package.tgz --jar tools/fml-runtime/fml-runtime-0.1.0.jar
+```
+
+Prüfung der Skripte auf eine Eigenart der Engine: In einer `where`-Bedingung gilt ein Name zuerst als Variable des umschließenden Blocks und erst danach als Kind des Quellelements. Das Skript sucht solche Stellen und endet mit Exit 1, wenn es eine findet (B-69):
+
+```bash
+python3 translationstests/pruefskripte/fml_variablen_pruefung.py input/maps
+```
+
 Die Prüfung der Meldungen im Bericht (`SCRIPT_LOG`) setzt die Runtime nach VA-36 voraus (Jar ab 15.12.2026). Mit einem älteren Jar bestehen die Prüfungen zu den Meldungen nicht. Mit `--extra-cp <Ordner>` lässt sich ein Ordner geänderter Klassen vor das Jar stellen.
 
-Stand der Läufe am 15.12.2026 nach I-006 (Java 21, Jar vom 15.12., Paket vom 15.12. 11:31 Uhr, Maps aus `input/maps` vom 10:38 Uhr): Hauptskript 91 bestanden, 0 Fehler, 2 bekannte Abweichungen (D-02, R-01); Module (Befunde) 82/0; Vitalparameter 44/0; zweite Hälfte der Welle 1 50/0; Medikation 47/0, keine Abweichung mehr; Name der Person 12/12; Versichertennummer 12/12. `kvnr_tests.py` und `vitalparameter_tests.py` kennen die Option `--work` nicht.
+Stand der Läufe am 15.12.2026 nach I-007b (Java 21, Jar vom 15.12., Paket vom 15.12. 22:53 Uhr, Maps aus `input/maps`): Hauptskript 93 bestanden, 0 Fehler, 2 bekannte Abweichungen (D-02, R-01); Module (Befunde) 82/0; Vitalparameter 44/0; zweite Hälfte der Welle 1 50/0; Medikation 49/0; Glasgow Coma Scale und Pupillen 47 bestanden, 1 bekannte Abweichung (P-10), 4 Fehler auf den Maps von Igor (B-69), mit dem Vorschlag aus `vorschlaege-amal/` 51 bestanden, 0 Fehler; Anzeigenamen 13/0 (mit einer Runtime, die `DisplayCheck` enthält); Name der Person 12/12; Versichertennummer 12/12. `kvnr_tests.py` und `vitalparameter_tests.py` kennen die Option `--work` nicht.
 
 ## Ergebnis
 

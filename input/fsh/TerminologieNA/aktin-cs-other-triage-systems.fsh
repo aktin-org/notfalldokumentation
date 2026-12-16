@@ -1,7 +1,7 @@
 // Aus input/resources/aktin-cs-other-triage-systems.json nach FSH übertragen
 CodeSystem: Other_triage_systems
 Id: aktin-cs-other-triage-systems
-Title: "Andere Triagesysteme"
+Title: "Andere Triagesysteme (Code System)"
 Description: "Liste und Codes nicht internationaler Triagesysteme"
 * ^meta.profile[0] = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
 * ^language = #de-DE

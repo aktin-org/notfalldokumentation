@@ -1,7 +1,7 @@
 // Aus input/resources/aktin-cs-esi-triage-factors.json nach FSH übertragen
 CodeSystem: Esi_triage_factors
 Id: aktin-cs-esi-triage-factors
-Title: "ESI-Triagefaktoren"
+Title: "ESI-Triagefaktoren (Code System)"
 Description: "ESI-Triage"
 * ^meta.profile[0] = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
 * ^language = #de-DE

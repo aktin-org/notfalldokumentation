@@ -1,6 +1,6 @@
 CodeSystem: Andere_entlassungsarten
 Id: aktin-cs-andere-entlassungsarten
-Title: "Andere Entlassungsarten"
+Title: "Andere Entlassungsarten (Code System)"
 Description: "Entlassungsart (discharge disposition code) für \"kein Arztkontakt\" - AKTIN Notfalldokumentation"
 * insert Meta
 * insert Version
@@ -27,4 +27,6 @@ Description: "Entlassungsart (discharge disposition code) für \"kein Arztkontak
 
 * ^count = 1
 
-* #6 "Entlassung gegen ärztlichen Rat"
+// Anzeigename korrigiert am 16.12.2026: Der Code steht laut Beschreibung des Code Systems für „kein Arztkontakt“.
+// „Entlassung gegen ärztlichen Rat“ trägt in der Werteliste der Entlassungsarten den SNOMED-CT-Code 225928004.
+* #6 "Kein Arztkontakt"

@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.67, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_medikamentenzugang
 Id: aktin-cs-medikamentenzugang
-Title: "Medikamentenzugang"
+Title: "Medikamentenzugang (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Medikamentenzugang“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: CirculationZugang."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

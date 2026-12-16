@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.82, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_weitere_massnahmen
 Id: aktin-cs-weitere-massnahmen
-Title: "weitere Massnahmen"
+Title: "weitere Massnahmen (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „weitere Massnahmen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: MassnahmenWeitere."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

@@ -1,7 +1,7 @@
 // Bis Version 1.0.0: aktin-cs-future-loincs („Zukünftige LOINC Terme“). Mit 2.0.0 umbenannt, um die Codes der Präklinik ergänzt.
 CodeSystem: AKTIN_CS_beobachtungen
 Id: aktin-cs-beobachtungen
-Title: "AKTIN-Codes für Beobachtungen ohne Standardcode"
+Title: "AKTIN-Codes für Beobachtungen ohne Standardcode (Code System)"
 Description: "AKTIN-Codes für Beobachtungen, für die es keinen passenden Code in LOINC oder SNOMED CT gibt.\n\n**Regel**\n\nStandardcodes haben Vorrang. Ein Code steht nur in diesem Code System, solange für die Beobachtung kein Standardcode bestimmt ist. Wird später ein Standardcode bestimmt, tritt er im Profil als weiteres Coding neben den AKTIN-Code. Der AKTIN-Code bleibt für eine Übergangszeit gültig, damit die Zuordnung jederzeit eindeutig ist.\n\n**Herkunft**\n\nDas Code System hieß bis zur Version 1.0.0 des Leitfadens „Zukünftige LOINC Terme“ (aktin-cs-future-loincs) und in ART-DECOR zuletzt „Kandidaten LOINC Terme“ (aktin-cs-candidate-loincs). Die OID und alle bisherigen Codes sind unverändert. Anträge bei LOINC sind bisher nicht gestellt. Das Präfix FLN der älteren Codes stammt aus dieser Zeit und hat keine eigene Bedeutung mehr. Das Code System gilt für die Szenarien Notaufnahme und Präklinische Notfalldokumentation."
 * ^meta.profile[0] = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
 * ^language = #de-DE

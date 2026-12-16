@@ -31,7 +31,8 @@ imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"
 //   Entrundung (Wert von 5107, 5108)                    aktin-pr-prae-pupillenform
 // Pupillen: Die Felder je Seite führen. Die Angabe für beide Augen (5092, 5093) gilt für ein Auge nur, wenn sein Feld
 // je Seite leer ist. Die Werte „entrundet“ ohne Seite, „Seitendifferenz“, „Sonstige“ und „keine“ als Weite haben keine
-// Abbildung. Die Transformation meldet sie und läuft weiter. Die Lichtreaktion trägt LOINC-Antwortcodes wie bei der MII.
+// Abbildung. Die Transformation meldet sie und läuft weiter. Sie meldet auch, wenn die Angabe für beide Augen einem Feld
+// je Seite widerspricht. Die Lichtreaktion trägt LOINC-Antwortcodes wie bei der MII.
 //
 // Woher kommt was:
 //   WO (Anker ist die linkId)   Erstbefund: Gruppe 5074, Zeitpunkt 5095. Abschlussbefund: Gruppe 5206, Zeitpunkt 5222
@@ -50,8 +51,9 @@ imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"
 //   Mehrfach belegbare Felder   je Antwort eine eigene Observation
 
 group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle, target dokument : Composition, target patient : Reference, target einsatz : Reference) {
-  // Abschnitt Befunde (LOINC 29545-1). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat.
-  qr where (item.where(linkId = 'ErsteMesswerteUndBefunde' or linkId = 'AbschlussBefundeBT').item.where(linkId = 'Bewusstsein1' or linkId = 'NeurologischeAuffaelligkeiten1' or linkId = 'EKGBefund1' or linkId = 'Atmung1' or linkId = 'Hautbefunde' or linkId = 'Psyche1' or linkId = 'NeurologischeAuffaelligkeitenSonstige1' or linkId = 'ExtremitaetenbewegungArmRechts1' or linkId = 'ExtremitaetenbewegungArmLinks1' or linkId = 'ExtremitaetenbewegungBeinRechts1' or linkId = 'ExtremitaetenbewegungBeinLinks1' or linkId = 'HerzfrequenzRhythmisch1' or linkId = 'Bewusstsein2' or linkId = 'Pupillenweite1' or linkId = 'Lichtreaktion1' or linkId = 'PupillenweiteRechts1' or linkId = 'PupillenweiteLinks1' or linkId = 'LichtreaktionRechts1' or linkId = 'LichtreaktionLinks1').answer.exists()) -> dokument.section as abschnitt then {
+  // Abschnitt Befunde (LOINC 29545-1). Er entsteht nur, wenn aus den Antworten mindestens eine Observation entsteht.
+  // Pupillenwerte ohne Abbildung allein erzeugen deshalb keinen Abschnitt.
+  qr where (item.where(linkId = 'ErsteMesswerteUndBefunde' or linkId = 'AbschlussBefundeBT').item.where(linkId = 'Bewusstsein1' or linkId = 'NeurologischeAuffaelligkeiten1' or linkId = 'EKGBefund1' or linkId = 'Atmung1' or linkId = 'Hautbefunde' or linkId = 'Psyche1' or linkId = 'NeurologischeAuffaelligkeitenSonstige1' or linkId = 'ExtremitaetenbewegungArmRechts1' or linkId = 'ExtremitaetenbewegungArmLinks1' or linkId = 'ExtremitaetenbewegungBeinRechts1' or linkId = 'ExtremitaetenbewegungBeinLinks1' or linkId = 'HerzfrequenzRhythmisch1' or linkId = 'Bewusstsein2').answer.exists() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'PupillenweiteRechts1' or linkId = 'PupillenweiteLinks1').answer.value.where(code = '01' or code = '02' or code = '03' or code = '04' or code = '-1' or code = '99').exists() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'LichtreaktionRechts1' or linkId = 'LichtreaktionLinks1').answer.value.where(code = '00' or code = '01' or code = '02' or code = '-1' or code = '99').exists() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'Pupillenweite1').answer.value.where(code = '04').exists() or (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'Pupillenweite1').answer.value.where(code = '01' or code = '02' or code = '03' or code = '-1' or code = '99').exists() and (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'PupillenweiteRechts1').answer.empty() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'PupillenweiteLinks1').answer.empty())) or (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'Lichtreaktion1').answer.value.where(code = '00' or code = '01' or code = '02' or code = '-1' or code = '99').exists() and (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'LichtreaktionRechts1').answer.empty() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'LichtreaktionLinks1').answer.empty()))) -> dokument.section as abschnitt then {
     qr -> abschnitt.title = 'Befunde' "titel";
     qr -> abschnitt.code as code, code.coding as c, c.system = 'http://loinc.org', c.code = '29545-1', c.display = 'Physical findings note', code.text = 'Befunde' "code";
     qr -> abschnitt.text as text, text.status = 'generated', text.div = '<div xmlns="http://www.w3.org/1999/xhtml">Befunde: siehe die strukturierten Einträge dieses Abschnitts.</div>' "text";
@@ -159,7 +161,6 @@ group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle
           antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '52378001', c.display = 'Structure of pupil of right eye' "auge";
           antwort then Pupillenform(antwort, obs) "befund";
         } "form5107";
-        feld.answer as antwort where (value.code = '00') log ('Pupillenweite je Seite (5107): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.') "keine5107";
       } "feld5107";
       // Pupillenweite links (5108)
       gruppe.item as feld where (linkId = 'PupillenweiteLinks1') then {
@@ -173,7 +174,6 @@ group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle
           antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '16089004', c.display = 'Structure of pupil of left eye' "auge";
           antwort then Pupillenform(antwort, obs) "befund";
         } "form5108";
-        feld.answer as antwort where (value.code = '00') log ('Pupillenweite je Seite (5108): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.') "keine5108";
       } "feld5108";
       // Lichtreaktion rechts (5109)
       gruppe.item as feld where (linkId = 'LichtreaktionRechts1') then {
@@ -208,8 +208,6 @@ group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle
           antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '67019001', c.display = 'Structure of pupil of both eyes' "auge";
           antwort then Pupillensymmetrie(antwort, obs) "befund";
         } "symmetrie5092";
-        feld.answer as antwort where (value.code = '05') log ('Pupillenweite (5092): Der Wert 05 (entrundet) nennt keine Seite und wird nicht übernommen.') "entrundet5092";
-        feld.answer as antwort where (value.code = '98') log ('Pupillenweite (5092): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.') "sonstige5092";
       } "feld5092";
       // Lichtreaktion ohne Seitenangabe (5093)
       gruppe.item as feld where (linkId = 'Lichtreaktion1') then {
@@ -223,8 +221,6 @@ group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle
           antwort -> obs.bodySite as ort, ort.coding as c, c.system = 'http://snomed.info/sct', c.code = '16089004', c.display = 'Structure of pupil of left eye' "auge";
           antwort then Lichtreaktion(antwort, obs) "befund";
         } "reaktion5093links";
-        feld.answer as antwort where (value.code = '03') log ('Lichtreaktion (5093): Der Wert 03 (Seitendifferenz) hat keine Abbildung und wird nicht übernommen.') "seitendifferenz5093";
-        feld.answer as antwort where (value.code = '98') log ('Lichtreaktion (5093): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.') "sonstige5093";
       } "feld5093";
       // Sonstige neurologische Auffälligkeiten (5102): Freitext, Code 74964007 Other
       gruppe.item as feld where (linkId = 'NeurologischeAuffaelligkeitenSonstige1') then {
@@ -235,6 +231,25 @@ group AbschnittBefunde(source qr : QuestionnaireResponse, target bundle : Bundle
       } "feld5102";
     } "gruppe";
   } "abschnitt";
+  // Meldungen zu den Pupillen. Sie stehen außerhalb des Abschnitts, damit sie auch dann erscheinen, wenn kein Abschnitt entsteht.
+  qr.item as gruppe where (linkId = 'ErsteMesswerteUndBefunde') then {
+    gruppe.item as feld where (linkId = 'PupillenweiteRechts1') then {
+      feld.answer as antwort where (value.code = '00') log ('Pupillenweite je Seite (5107): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.') "keine5107";
+    } "meldungenPupillenweiteRechts1";
+    gruppe.item as feld where (linkId = 'PupillenweiteLinks1') then {
+      feld.answer as antwort where (value.code = '00') log ('Pupillenweite je Seite (5108): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.') "keine5108";
+    } "meldungenPupillenweiteLinks1";
+    gruppe.item as feld where (linkId = 'Pupillenweite1') then {
+      feld.answer as antwort where ((value.code = '01' and %gruppe.item.where(linkId = 'PupillenweiteRechts1' or linkId = 'PupillenweiteLinks1').answer.value.where(code = '02' or code = '03').exists()) or (value.code = '02' and %gruppe.item.where(linkId = 'PupillenweiteRechts1' or linkId = 'PupillenweiteLinks1').answer.value.where(code = '01' or code = '03').exists()) or (value.code = '03' and %gruppe.item.where(linkId = 'PupillenweiteRechts1' or linkId = 'PupillenweiteLinks1').answer.value.where(code = '01' or code = '02').exists())) log ('Pupillenweite (5092, 5107, 5108): Die Angabe für beide Augen und ein Feld je Seite widersprechen sich. Es gilt das Feld je Seite.') "widerspruch5092";
+      feld.answer as antwort where (value.code = '05') log ('Pupillenweite (5092): Der Wert 05 (entrundet) nennt keine Seite und wird nicht übernommen.') "entrundet5092";
+      feld.answer as antwort where (value.code = '98') log ('Pupillenweite (5092): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.') "sonstige5092";
+    } "meldungenPupillenweite1";
+    gruppe.item as feld where (linkId = 'Lichtreaktion1') then {
+      feld.answer as antwort where ((value.code = '00' and %gruppe.item.where(linkId = 'LichtreaktionRechts1' or linkId = 'LichtreaktionLinks1').answer.value.where(code = '00' or code = '01').exists()) or (value.code = '01' and %gruppe.item.where(linkId = 'LichtreaktionRechts1' or linkId = 'LichtreaktionLinks1').answer.value.where(code = '00' or code = '02').exists()) or (value.code = '02' and %gruppe.item.where(linkId = 'LichtreaktionRechts1' or linkId = 'LichtreaktionLinks1').answer.value.where(code = '01' or code = '02').exists())) log ('Lichtreaktion (5093, 5109, 5110): Die Angabe für beide Augen und ein Feld je Seite widersprechen sich. Es gilt das Feld je Seite.') "widerspruch5093";
+      feld.answer as antwort where (value.code = '03') log ('Lichtreaktion (5093): Der Wert 03 (Seitendifferenz) hat keine Abbildung und wird nicht übernommen.') "seitendifferenz5093";
+      feld.answer as antwort where (value.code = '98') log ('Lichtreaktion (5093): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.') "sonstige5093";
+    } "meldungenLichtreaktion1";
+  } "meldungenPupillen";
 }
 
 // Angaben, die alle Observations dieses Moduls teilen

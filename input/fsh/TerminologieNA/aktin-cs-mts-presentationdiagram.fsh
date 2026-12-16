@@ -1,6 +1,6 @@
 CodeSystem: Mts_presentationdiagram
 Id: aktin-cs-mts-presentationdiagram
-Title: "MTS-Präsentationsdiagramm"
+Title: "MTS-Präsentationsdiagramm (Code System)"
 Description: "MTS-Präsentationsdiagramm"
 * ^meta.profile = $shareablecodesystem
 * ^language = #de-DE

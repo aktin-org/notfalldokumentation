@@ -87,6 +87,14 @@ Als Beispiele für Pre-Population aus der AKTIN Akte für die summarischen, spez
 <div class="alert alert-success" role="alert" markdown="1">Das Konzept dieses Leitfadens – vor allem der Teil für die präklinische Notfallversorgung – hat ein Ziel: Hersteller, die die Datensätze bisher umgesetzt haben, sollen mit möglichst geringem Aufwand in das FHIR-Ökosystem einsteigen können.
 
 Deshalb nutzt der Leitfaden FHIR-Questionnaires. Sie lassen sich ohne großen Aufwand aus den bereits umgesetzten Datensätzen befüllen. Dabei wird auch Gebrauch gemacht von den „Feldnamen“ in den bisherigen Implementierungen. Zugleich sind die Datensätze in FHIR ausgedrückt und können innerhalb des FHIR-Ökosystems übertragen werden. Aus ihnen entstehen mit der FHIR Mapping Language vor allem klinisch relevante FHIR-Ressourcen, so dass die Daten in diesem Format die Patientin oder den Patienten in der weiteren Versorgung begleiten.
+
+Drei Ziele tragen das Vorhaben:
+
+1. **Der Einstieg in FHIR wird für Hersteller einfacher.** Ein Questionnaire bildet den Datensatz mit allen Abschnitten, Wertebereichen und Bedingungen ab und kann direkt in Oberflächen eingebunden werden. Die Antworten liegen als QuestionnaireResponse vor. Die fachlichen Inhalte müssen dafür nicht neu modelliert werden.
+2. **Die Methodik der Kodierung wird modernisiert.** Sonderwerte wie `-1`, `999` oder `999999`, technische Defaults und präkoordinierte Medikamentencodes werden in eine Wiedergabe überführt, die FHIR und gängige Terminologien kennen.
+3. **Die Empfänger erhalten Daten in ihrem eigenen Format.** Krankenhäuser, die ISiK ohnehin umsetzen müssen, bekommen die QuestionnaireResponse und die daraus extrahierten Ressourcen. Dieselben Ressourcen speisen die AKTIN Akte „Notfalldokumentation“.
+
+Den fachlichen Hintergrund und den Weg von der Erfassung in die AKTIN Akte beschreibt die Seite [Präklinische Notfalldokumentation](prehospital.html).
 </div>
 
 <a name="fml"></a>

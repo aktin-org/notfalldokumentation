@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.91, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_einsatzbesonderheiten
 Id: aktin-cs-einsatzbesonderheiten
-Title: "Einsatzbesonderheiten"
+Title: "Einsatzbesonderheiten (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Einsatzbesonderheiten“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Einsatzbesonderheiten."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

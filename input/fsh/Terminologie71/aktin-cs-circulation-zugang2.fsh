@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.74, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_circulation_zugang2
 Id: aktin-cs-circulation-zugang2
-Title: "Circulation Zugang2"
+Title: "Circulation Zugang2 (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Circulation Zugang2“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: CirculationZugang2."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

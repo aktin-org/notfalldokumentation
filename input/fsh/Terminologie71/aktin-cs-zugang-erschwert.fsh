@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.79, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_zugang_erschwert
 Id: aktin-cs-zugang-erschwert
-Title: "Zugang erschwert"
+Title: "Zugang erschwert (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Zugang erschwert“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZugangErschwert."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

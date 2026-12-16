@@ -1,6 +1,6 @@
 CodeSystem: Manchestertriagesystem
 Id: aktin-cs-manchestertriagesystem
-Title: "Manchester-Triage-System"
+Title: "Manchester-Triage-System (Code System)"
 Description: "Manchester-Triage-System"
 * ^meta.profile = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
 * ^language = #de-DE

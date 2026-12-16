@@ -277,6 +277,32 @@
           ]
         },
         {
+          "linkId": "Pupillenweite1",
+          "text": "Pupillenweite",
+          "answer": [
+            {
+              "valueCoding": {
+                "code": "02",
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite",
+                "display": "beidseits mittelweit"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "Lichtreaktion1",
+          "text": "Lichtreaktion",
+          "answer": [
+            {
+              "valueCoding": {
+                "code": "00",
+                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion",
+                "display": "beidseits prompt"
+              }
+            }
+          ]
+        },
+        {
           "linkId": "ZeitErsteWerte",
           "text": "Zeitpunkt Erstbefund",
           "answer": [
@@ -306,7 +332,7 @@
               "valueCoding": {
                 "code": "03",
                 "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-beste-verbale-reaktion",
-                "display": "Koversationsfähig verwirrt"
+                "display": "Konversationsfähig verwirrt"
               }
             }
           ]
@@ -396,32 +422,6 @@
           "answer": [
             {
               "valueInteger": 3
-            }
-          ]
-        },
-        {
-          "linkId": "Pupillenweite1",
-          "text": "Pupillenweite",
-          "answer": [
-            {
-              "valueCoding": {
-                "code": "02",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite",
-                "display": "beidseits mittelweit"
-              }
-            }
-          ]
-        },
-        {
-          "linkId": "Lichtreaktion1",
-          "text": "Lichtreaktion",
-          "answer": [
-            {
-              "valueCoding": {
-                "code": "00",
-                "system": "http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion",
-                "display": "beidseits prompt"
-              }
             }
           ]
         }

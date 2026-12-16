@@ -1,7 +1,7 @@
 // Aus input/resources/aktin-cs-emergencyseverityindex.json nach FSH übertragen
 CodeSystem: Emergencyseverityindex
 Id: aktin-cs-emergencyseverityindex
-Title: "Emergency Severity Index"
+Title: "Emergency Severity Index (Code System)"
 Description: "Emergency Severity Index"
 * ^meta.profile[0] = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
 * ^language = #de-DE

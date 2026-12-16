@@ -1,7 +1,7 @@
 // Tetanusschutz (AKTIN, Entwurf) – Codes vorläufig, in ART-DECOR festzulegen
 CodeSystem: AKTIN_CS_tetanusschutz
 Id: aktin-cs-tetanusschutz
-Title: "Tetanusschutz (AKTIN, Entwurf)"
+Title: "Tetanusschutz (AKTIN, Entwurf) (Code System)"
 Description: "Vorläufige Codes für den Tetanusschutz. Die Konzeptliste des Datenelements 6 hat in ART-DECOR noch keine Codes."
 * insert Meta
 * insert AKTIN_CS_VS_Version

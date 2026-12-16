@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.11.84, Version 7.1.2, Stand 2026-09-21
 ValueSet: AKTIN_VS_ersthelfermassnahmen_2
 Id: aktin-vs-ersthelfermassnahmen-2
-Title: "Ersthelfermaßnahmen"
+Title: "Ersthelfermaßnahmen (Variante 2)"
 Description: "Value Set für die Werteliste „Ersthelfermaßnahmen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2))."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

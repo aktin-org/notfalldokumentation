@@ -114,14 +114,16 @@ def main():
     C["med-ohne-angabe"] = [gabe("med", "1001iv", None)]
     C["inf-ohne-angabe"] = [gabe("inf", "3002iv", None)]
     C["med-tausenderpunkt"] = [gabe("med", "1001iv", "1.000 ml")]
-    # Mehrdeutige Zahlen (Punkt oder Komma vor genau drei Ziffern) gelten seit I-006 als nicht lesbar mit eigener Meldung
+    # Mehrdeutige Zahlen (Punkt oder Komma vor genau drei Ziffern, nicht nach einer einzelnen Null) gelten seit I-006 als nicht lesbar mit eigener Meldung
     AMB = {"amb-1000-ml": ("med", "1001iv", "1.000 ml"), "amb-1250-g": ("med", "1001iv", "1,250 g"), "amb-1000komma5": ("inf", "3002iv", "1.000,5 ml"),
-           "amb-0125-mg": ("med", "1001iv", "0,125 mg"), "amb-2500-ml": ("inf", "3002iv", "2.500 ml")}
+           "amb-00125-mg": ("med", "1001iv", "00,125 mg"), "amb-2500-ml": ("inf", "3002iv", "2.500 ml")}
     for n, (art, code, t) in AMB.items(): C[n] = [gabe(art, code, t)]
     # Eindeutige Zahlen mit Punkt oder Komma bleiben lesbar
     EIND = {"eind-1000": ("inf", "3002iv", "1000 ml", 1000, "mL", "ml"), "eind-1punkt5": ("inf", "3002iv", "1.5 ml", 1.5, "mL", "ml"),
             "eind-0komma25": ("med", "1001iv", "0,25 mg", 0.25, "mg", "mg"), "eind-12komma50": ("med", "1001iv", "12,50 mg", 12.5, "mg", "mg"),
-            "eind-10": ("med", "1001iv", "10 mg", 10, "mg", "mg")}
+            "eind-10": ("med", "1001iv", "10 mg", 10, "mg", "mg"),
+            # seit I-007 (VI-33): eine Null vor dem Trenner macht die Zahl eindeutig
+            "eind-0125-mg": ("med", "1001iv", "0,125 mg", 0.125, "mg", "mg"), "eind-0250-ml": ("inf", "3002iv", "0.250 ml", 0.25, "mL", "ml")}
     for n, (art, code, t, *_r) in EIND.items(): C[n] = [gabe(art, code, t)]
     C["ueber-zwei-stellen"] = [gabe("inf", "3002iv", "1,5000 ml")]
     C["med-negativ"] = [gabe("med", "1001iv", "-5 mg")]

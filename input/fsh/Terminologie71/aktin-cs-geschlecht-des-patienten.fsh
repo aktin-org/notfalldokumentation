@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.21, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_geschlecht_des_patienten
 Id: aktin-cs-geschlecht-des-patienten
-Title: "Geschlecht des Patienten"
+Title: "Geschlecht des Patienten (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Geschlecht des Patienten“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Geschlecht."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

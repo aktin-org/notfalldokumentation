@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.72, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_eigenstaendig_oder_eigenverantwortlich_durchgefu
 Id: aktin-cs-eigenstaendig-oder-eigenverantwortlich-durchgefu
-Title: "ja, Medikamentengabe / ja, Maßnahmen / nein"
+Title: "ja, Medikamentengabe / ja, Maßnahmen / nein (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „ja, Medikamentengabe / ja, Maßnahmen / nein“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: DurchfHeilkundlMassn."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

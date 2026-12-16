@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.93, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_lag_eine_reanimationssituation_vor_wurde_von_der
 Id: aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der
-Title: "Lag eine Reanimationssituation vor / wurde von der Rettungsmittelbesatzung eine Reanimation begonnen?"
+Title: "Lag eine Reanimationssituation vor / wurde von der Rettungsmittelbesatzung eine Reanimation begonnen? (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Lag eine Reanimationssituation vor / wurde von der Rettungsmittelbesatzung eine Reanimation begonnen?“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Reanimationssituation."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

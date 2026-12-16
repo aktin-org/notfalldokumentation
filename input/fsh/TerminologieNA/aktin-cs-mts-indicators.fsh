@@ -1,6 +1,6 @@
 CodeSystem: Mts_indicators
 Id: aktin-cs-mts-indicators
-Title: "MTS-Indikatoren"
+Title: "MTS-Indikatoren (Code System)"
 Description: "MTS-Indikatoren"
 * ^meta.profile = $shareablecodesystem
 * ^language = #de-DE

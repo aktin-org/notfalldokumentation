@@ -1,0 +1,432 @@
+map "http://aktin.org/fhir/StructureMap/aktin-sm-prae-vitalparameter" = "aktin-sm-prae-vitalparameter"
+
+// Modul Vitalparameter: Messwerte, Scores und Alter des Erstbefunds und des Abschlussbefunds als Observation im Abschnitt Vitalparameter und Scores
+
+uses "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse" alias QuestionnaireResponse as source
+uses "http://hl7.org/fhir/StructureDefinition/Bundle" alias Bundle as target
+uses "http://hl7.org/fhir/StructureDefinition/Composition" alias Composition as target
+uses "http://hl7.org/fhir/StructureDefinition/Observation" alias Observation as target
+
+imports "http://aktin.org/fhir/StructureMap/aktin-sm-prae-bausteine"
+
+// Quelle: QuestionnaireResponse zum Questionnaire
+//         http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll
+// Ziel:   je Antwort eine Observation nach dem Profil aus translationstests/prio1-konstanten-welle1.md
+// Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.
+//         Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.
+//         Es legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.
+//
+// Woher kommt was:
+//   WO (Anker ist die linkId)   Erstbefund:      Gruppe 5074, Zeitpunkt 5095
+//                               Abschlussbefund: Gruppe 5206, Zeitpunkt 5222
+//   Felder je Gruppe            Herzfrequenz 5080 | 5212, Atemfrequenz 5081 | 5213, Sauerstoffsättigung 5082 | 5214,
+//                               Körpertemperatur 5088 (nur Erstbefund), Blutdruck 5078 und 5111 | 5210 und 5234,
+//                               GCS 5076 | 5208 mit den Komponenten 5096 bis 5101 (nur Erstbefund), Schmerz 5084 | 5215
+//   Observation.code            Konstanten des Profils (LOINC, SNOMED CT)
+//   Observation.category        zuerst die Kategorie des Profils, danach erstbefund oder abschlussbefund je nach Gruppe
+//   Observation.value[x]        Quantity der Antwort. GCS und Schmerz kommen als Zahl und werden zur Quantity.
+//   Observation.dataAbsentReason  Sonderwerte der Felder (-1 nicht gemessen, 99 oder 999 nicht beurteilbar oder nicht messbar,
+//                               99.9 bei der Temperatur). Dann entfällt value[x]. Verglichen wird mit < und >=, nicht mit = und !=:
+//                               Die R4-Engine wertet 'value != -1' für -1 als wahr, und 'value = -1' für -1.0 als falsch.
+//   Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.
+//   subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat
+//   id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:<id>, derselbe Verweis im Abschnitt
+
+group AbschnittVitalparameter(source qr : QuestionnaireResponse, target bundle : Bundle, target dokument : Composition, target patient : Reference, target einsatz : Reference) {
+  // Abschnitt Vitalparameter und Scores (LOINC 8716-3). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat.
+  qr where (item.where(linkId = 'ErsteMesswerteUndBefunde' or linkId = 'AbschlussBefundeBT').item.where(linkId = 'GlasgowComaScale1' or linkId = 'GlasgowComaScale2' or linkId = 'SystolischerBlutdruck1' or linkId = 'SystolischerBlutdruck2' or linkId = 'DiastolischerBlutdruck1' or linkId = 'DiastolischerBlutdruck2' or linkId = 'Herzfrequenz1' or linkId = 'Herzfrequenz2' or linkId = 'Atemfrequenz1' or linkId = 'Atemfrequenz2' or linkId = 'Sauerstoffsaettigung1' or linkId = 'Sauerstoffsaettigung2' or linkId = 'Schmerzempfinden1' or linkId = 'Schmerzempfinden2' or linkId = 'Temperatur' or linkId = 'Rekapillarisierungszeit' or linkId = 'Schmerzerleben' or linkId = 'Blutzuckerwert1' or linkId = 'BlutzuckerEinheit' or linkId = 'EtCO2Wert1' or linkId = 'SauerstoffsaettigungRaumluft1' or linkId = 'SauerstoffsaettigungRaumluft2' or linkId = 'qSOFA' or linkId = 'NEWS2Score').answer.exists() or item.where(linkId = 'Patientendaten').item.where(linkId = 'Alter').answer.exists() or item.where(linkId = 'AbschlussBefundeBTAV').item.where(linkId = 'Blutzuckerwert2').answer.exists()) -> dokument.section as abschnitt then {
+    qr -> abschnitt.title = 'Vitalparameter und Scores' "titel";
+    qr -> abschnitt.code as code, code.coding as c, c.system = 'http://loinc.org', c.code = '8716-3', c.display = 'Vital signs', code.text = 'Vitalparameter und Scores' "code";
+    qr -> abschnitt.text as text, text.status = 'generated', text.div = '<div xmlns="http://www.w3.org/1999/xhtml">Vitalparameter und Scores: siehe die strukturierten Einträge dieses Abschnitts.</div>' "text";
+
+    qr.item as gruppe where (linkId = 'ErsteMesswerteUndBefunde' or linkId = 'AbschlussBefundeBT') then {
+      gruppe.item as feld where (linkId = 'Herzfrequenz1' or linkId = 'Herzfrequenz2') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Herzfrequenz(antwort, obs) "inhalt";
+          antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "herzfrequenz";
+      gruppe.item as feld where (linkId = 'Atemfrequenz1' or linkId = 'Atemfrequenz2') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Atemfrequenz(antwort, obs) "inhalt";
+          antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "atemfrequenz";
+      gruppe.item as feld where (linkId = 'Sauerstoffsaettigung1' or linkId = 'Sauerstoffsaettigung2') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Sauerstoffsaettigung(antwort, obs) "inhalt";
+          antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "sauerstoffsaettigung";
+      gruppe.item as feld where (linkId = 'Temperatur') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Temperatur(antwort, obs) "inhalt";
+          antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "temperatur";
+      gruppe.item as feld where (linkId = 'GlasgowComaScale1' or linkId = 'GlasgowComaScale2') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Gcs(antwort, obs) "inhalt";
+          antwort then GcsKomponenten(gruppe, obs) "komponenten";
+          antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "gcs";
+      gruppe.item as feld where (linkId = 'Schmerzempfinden1' or linkId = 'Schmerzempfinden2') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Schmerz(antwort, obs) "inhalt";
+          antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "schmerz";
+
+      // Welle 1, zweite Hälfte: Messwerte und Scores
+      gruppe.item as feld where (linkId = 'EtCO2Wert1') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Etco2(antwort, obs) "inhalt";
+          antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "etco2";
+      gruppe.item as feld where (linkId = 'Rekapillarisierungszeit') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Rekapillarisierungszeit(antwort, obs) "inhalt";
+          antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "rekapillarisierungszeit";
+      gruppe.item as feld where (linkId = 'SauerstoffsaettigungRaumluft1' or linkId = 'SauerstoffsaettigungRaumluft2') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Spo2Raumluft(antwort, obs) "inhalt";
+          antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "spo2Raumluft";
+      gruppe.item as feld where (linkId = 'Schmerzerleben') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then SchmerzTolerabel(antwort, obs) "inhalt";
+          antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "schmerzTolerabel";
+      gruppe.item as feld where (linkId = 'qSOFA') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Qsofa(antwort, obs) "inhalt";
+          antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "qsofa";
+      gruppe.item as feld where (linkId = 'NEWS2Score') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then News2(antwort, obs) "inhalt";
+          antwort then Kopf(qr, gruppe, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "news2";
+      // Blutzucker (erster Wert): Wert aus 5086, Einheit aus 5087
+      gruppe where (item.where(linkId = 'Blutzuckerwert1').answer.exists()) -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+        gruppe then Blutzucker(gruppe, obs) "inhalt";
+        gruppe then Kopf(qr, gruppe, gruppe, obs, patient, einsatz) "kopf";
+      } "blutzucker";
+
+      // Blutdruck: systolisch und diastolisch derselben Gruppe ergeben eine Observation mit zwei Komponenten
+      gruppe where (item.where(linkId = 'SystolischerBlutdruck1' or linkId = 'SystolischerBlutdruck2' or linkId = 'DiastolischerBlutdruck1' or linkId = 'DiastolischerBlutdruck2').answer.exists()) -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+        gruppe then Blutdruck(gruppe, obs) "inhalt";
+        gruppe then Kopf(qr, gruppe, gruppe, obs, patient, einsatz) "kopf";
+      } "blutdruck";
+    } "gruppe";
+
+    // Alter (Gruppe Patientendaten 5051, Feld 5052): ohne Befundzeitpunkt
+    qr.item as kapitel where (linkId = 'Patientendaten') then {
+      kapitel.item as feld where (linkId = 'Alter') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then Alter(antwort, obs) "inhalt";
+          antwort then KopfAlter(qr, antwort, obs, patient, einsatz) "kopf";
+          kapitel.item as sicherheit where (linkId = 'ValiditaetAlter') then {
+            sicherheit.answer as sicherheitAntwort then {
+              sicherheitAntwort.value : Coding as wertcode where (code = '01' or code = '02') -> obs.extension as ext, ext.url = 'http://aktin.org/fhir/StructureDefinition/aktin-xt-prae-alter-sicherheit', ext.value = create('Coding') as c then CodingOhneAnzeige(wertcode, c) "erweiterung";
+              sicherheitAntwort.value : Coding as wertcode where (code != '01' and code != '02') log ('Alter (5053): Antwortcode weder 01 noch 02, die Angabe gesichert oder geschaetzt wird nicht uebernommen') "unbekannterCode";
+            } "sicherheitAntwort";
+          } "sicherheit";
+          kapitel where (item.where(linkId = 'ValiditaetAlter').answer.empty()) log ('Alter (5052) ohne Angabe gesichert oder geschaetzt (5053): die Observation traegt keine Extension') "ohneSicherheit";
+        } "observation";
+      } "alter";
+    } "patientendaten";
+
+    // Blutzucker, letzter Wert (Gruppe 5241, Feld 5242): Befundzeitpunkt abschlussbefund
+    qr.item as kapitel where (linkId = 'AbschlussBefundeBTAV') then {
+      kapitel.item as feld where (linkId = 'Blutzuckerwert2') then {
+        feld.answer as antwort -> bundle.entry as eintrag, eintrag.resource = create('Observation') as obs, obs.id = uuid() as kennung, eintrag.fullUrl = append('urn:uuid:', kennung), abschnitt.entry = create('Reference') as verweis, verweis.reference = append('urn:uuid:', kennung) then {
+          antwort then BlutzuckerLetzterWert(antwort, obs) "inhalt";
+          antwort then KopfAbschluss(qr, antwort, obs, patient, einsatz) "kopf";
+        } "observation";
+      } "blutzuckerLetzterWert";
+    } "abschlussbefundAmbulant";
+  } "abschnitt";
+}
+
+// Angaben, die alle Observations dieses Moduls teilen
+group Kopf(source qr : QuestionnaireResponse, source gruppe, source antwort, target obs : Observation, target patient : Reference, target einsatz : Reference) {
+  antwort -> obs.status = 'final' "status";
+  antwort -> obs.subject = patient "patient";
+  antwort -> obs.encounter = einsatz "einsatz";
+  gruppe where (linkId = 'ErsteMesswerteUndBefunde') -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'erstbefund' "erstbefund";
+  gruppe where (linkId = 'AbschlussBefundeBT') -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'abschlussbefund' "abschlussbefund";
+  gruppe.item as zeitFeld where (linkId = 'ZeitErsteWerte' or linkId = 'ZeitWerte2') then {
+    zeitFeld.answer as zeitAntwort then {
+      zeitAntwort.value as zeit -> obs.effective = zeit "zeitpunkt";
+    } "zeitAntwort";
+  } "zeitFeld";
+  // Ersatzregel (entschieden am 14.12.2026): Fehlt der Zeitpunkt der Gruppe, gilt authored
+  gruppe where (item.where(linkId = 'ZeitErsteWerte' or linkId = 'ZeitWerte2').answer.empty()) then {
+    qr.authored as authored -> obs.effective = authored "ersatz";
+  } "zeitErsatz";
+}
+
+// Herzfrequenz: -1 nicht gemessen, 999 nicht beurteilbar
+group Herzfrequenz(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-herzfrequenz' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'vital-signs' "art";
+  antwort -> obs.code as code, code.coding as l, l.system = 'http://loinc.org', l.code = '8867-4', code.coding as s, s.system = 'http://snomed.info/sct', s.code = '364075005', s.display = 'Heart rate (observable entity)', code.text = 'Herzfrequenz' "code";
+  antwort.value : Quantity as q where (value.toDecimal() >= 0 and value.toDecimal() < 999) -> obs.value = q "wert";
+  antwort.value : Quantity as q where (value.toDecimal() < 0) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
+  antwort.value : Quantity as q where (value.toDecimal() >= 999) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtBeurteilbar";
+}
+
+// Atemfrequenz: -1 nicht gemessen, 99 nicht beurteilbar
+group Atemfrequenz(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-atemfrequenz' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'vital-signs' "art";
+  antwort -> obs.code as code, code.coding as l, l.system = 'http://loinc.org', l.code = '9279-1', code.coding as s, s.system = 'http://snomed.info/sct', s.code = '86290005', s.display = 'Respiratory rate (observable entity)', code.text = 'Atemfrequenz' "code";
+  antwort.value : Quantity as q where (value.toDecimal() >= 0 and value.toDecimal() < 99) -> obs.value = q "wert";
+  antwort.value : Quantity as q where (value.toDecimal() < 0) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
+  antwort.value : Quantity as q where (value.toDecimal() >= 99) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtBeurteilbar";
+}
+
+// Sauerstoffsättigung: -1 nicht gemessen, 999 nicht messbar
+group Sauerstoffsaettigung(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'vital-signs' "art";
+  antwort -> obs.code as code, code.coding as l, l.system = 'http://loinc.org', l.code = '2708-6', code.coding as s, s.system = 'http://snomed.info/sct', s.code = '442476006', s.display = 'Arterial oxygen saturation (observable entity)', code.text = 'Pulsoximetrische Sauerstoffsättigung' "code";
+  antwort.value : Quantity as q where (value.toDecimal() >= 0 and value.toDecimal() < 999) -> obs.value = q "wert";
+  antwort.value : Quantity as q where (value.toDecimal() < 0) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
+  antwort.value : Quantity as q where (value.toDecimal() >= 999) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtBeurteilbar";
+}
+
+// Körpertemperatur: -1 nicht gemessen, 99.9 nicht messbar. Das Profil verlangt zwei LOINC-Codes.
+group Temperatur(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-korperkerntemperatur' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'vital-signs' "art";
+  antwort -> obs.code as code, code.coding as l1, l1.system = 'http://loinc.org', l1.code = '8310-5', code.coding as l2, l2.system = 'http://loinc.org', l2.code = '8329-5', code.coding as s, s.system = 'http://snomed.info/sct', s.code = '276885007', s.display = 'Core body temperature (observable entity)', code.text = 'Körperkerntemperatur' "code";
+  antwort.value : Quantity as q where (value.toDecimal() >= 0 and value.toDecimal() < 99.9) -> obs.value = q "wert";
+  antwort.value : Quantity as q where (value.toDecimal() < 0) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
+  antwort.value : Quantity as q where (value.toDecimal() >= 99.9) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtMessbar";
+}
+
+// Glasgow Coma Scale: -1 nicht untersucht, 99 nicht beurteilbar. Die Teilwerte (5096 bis 5101) gehören nicht zur Welle 1.
+group Gcs(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-glasgow-coma-scale' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'survey' "art";
+  antwort -> obs.code as code, code.coding as l, l.system = 'http://loinc.org', l.code = '9269-2', code.coding as s, s.system = 'http://snomed.info/sct', s.code = '248241002', s.display = 'Glasgow coma score (observable entity)', code.text = 'Glasgow Coma Scale (GCS)' "code";
+  antwort.value : integer as zahl where (value.toDecimal() >= 0 and value.toDecimal() < 99) -> obs.value = create('Quantity') as menge, menge.value = zahl, menge.system = 'http://unitsofmeasure.org', menge.code = '1', menge.unit = 'Punkte' "wert";
+  antwort.value : integer as zahl where (value.toDecimal() < 0) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
+  antwort.value : integer as zahl where (value.toDecimal() >= 99) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtBeurteilbar";
+}
+
+// Komponenten der GCS. Nur der Erstbefund kennt sie: Augenöffnen (5096), verbale Reaktion (5097) und die Motorik je Extremität (5098 bis 5101).
+// Die Observation hat eine Komponente für die Motorik. Sie trägt die beste der vier Angaben, wie es die GCS vorsieht
+// („Beste motorische Reaktion“, bei Seitendifferenz die bessere Seite). Die Werteliste ist aufsteigend geordnet: 00 keine bis 05 folgt Aufforderung.
+// Sonderwerte (-1 nicht untersucht, 99 nicht beurteilbar) ergeben eine Komponente mit dataAbsentReason. Bei der Motorik nur, wenn keine reguläre Angabe vorliegt.
+group GcsKomponenten(source gruppe, target obs : Observation) {
+  gruppe.item as feld where (linkId = 'GCSAugenOeffnen1') then {
+    feld.answer as antwort -> obs.component as komponente, komponente.code as kc, kc.coding as l, l.system = 'http://loinc.org', l.code = '9267-6' then {
+      antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> komponente.value = create('CodeableConcept') as wert, wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-augen', 'Coding') "wert";
+      antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> komponente.dataAbsentReason = create('CodeableConcept') as grund, grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-augen', 'Coding') "sonderwert";
+    } "augen";
+  } "augenFeld";
+  gruppe.item as feld where (linkId = 'GCSVerbaleReaktion1') then {
+    feld.answer as antwort -> obs.component as komponente, komponente.code as kc, kc.coding as l, l.system = 'http://loinc.org', l.code = '9270-0' then {
+      antwort.value : Coding as wertcode where (code != '-1' and code != '99') -> komponente.value = create('CodeableConcept') as wert, wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-verbal', 'Coding') "wert";
+      antwort.value : Coding as wertcode where (code = '-1' or code = '99') -> komponente.dataAbsentReason = create('CodeableConcept') as grund, grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-verbal', 'Coding') "sonderwert";
+    } "verbal";
+  } "verbalFeld";
+  // Motorik: das erste der vier Felder, das die beste Angabe trägt
+  gruppe.item first as feld where ((linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1') and answer.value.code = iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '05').exists(), '05', iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '04').exists(), '04', iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '03').exists(), '03', iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '02').exists(), '02', iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '01').exists(), '01', iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '00').exists(), '00', '-'))))))) then {
+    feld.answer as antwort -> obs.component as komponente, komponente.code as kc, kc.coding as l, l.system = 'http://loinc.org', l.code = '9268-4' then {
+      antwort.value : Coding as wertcode -> komponente.value = create('CodeableConcept') as wert, wert.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-motorik', 'Coding') "wert";
+    } "motorik";
+  } "motorikFeld";
+  // Motorik ohne reguläre Angabe: nicht beurteilbar (99) geht vor nicht untersucht (-1)
+  gruppe.item first as feld where ((linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1') and answer.value.code = iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code != '-1' and code != '99').exists(), '-', iif(%gruppe.item.where(linkId = 'GCSMotorischArmRechts1' or linkId = 'GCSMotorischArmLinks1' or linkId = 'GCSMotorischBeinRechts1' or linkId = 'GCSMotorischBeinLinks1').answer.value.where(code = '99').exists(), '99', '-1'))) then {
+    feld.answer as antwort -> obs.component as komponente, komponente.code as kc, kc.coding as l, l.system = 'http://loinc.org', l.code = '9268-4' then {
+      antwort.value : Coding as wertcode -> komponente.dataAbsentReason = create('CodeableConcept') as grund, grund.coding = translate(wertcode, 'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-gcs-motorik', 'Coding') "sonderwert";
+    } "motorikSonderwert";
+  } "motorikSonderwertFeld";
+}
+
+// Schmerz (NRS): -1 nicht gemessen, 99 nicht beurteilbar. Das Profil verlangt beide Codings samt display.
+group Schmerz(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-schmerz' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'vital-signs', c.display = 'Vital Signs', kategorie.text = 'Vital Signs' "art";
+  antwort -> obs.code as code, code.coding as s, s.system = 'http://snomed.info/sct', s.code = '225908003', s.display = 'Pain score (observable entity)', code.coding as l, l.system = 'http://loinc.org', l.code = '72514-3', l.display = 'Pain severity - 0-10 verbal numeric rating [Score] - Reported', code.text = 'Schmerz' "code";
+  antwort.value : integer as zahl where (value.toDecimal() >= 0 and value.toDecimal() < 99) -> obs.value = create('Quantity') as menge, menge.value = zahl, menge.system = 'http://unitsofmeasure.org', menge.code = '{score}', menge.unit = 'Punkte' "wert";
+  antwort.value : integer as zahl where (value.toDecimal() < 0) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
+  antwort.value : integer as zahl where (value.toDecimal() >= 99) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtBeurteilbar";
+}
+
+// Blutdruck: -1 nicht gemessen, 999 nicht messbar. value[x] ist am Profil verboten, die Werte stehen in den Komponenten.
+// Ein Sonderwert an einer Komponente steht in component.dataAbsentReason.
+group Blutdruck(source gruppe, target obs : Observation) {
+  gruppe -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-vitalsigns-blutdruck' "profil";
+  gruppe -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'vital-signs' "art";
+  gruppe -> obs.code as code, code.coding as l, l.system = 'http://loinc.org', l.code = '85354-9', code.coding as s, s.system = 'http://snomed.info/sct', s.code = '75367002', code.text = 'Blutdruck' "code";
+  gruppe.item as feld where (linkId = 'SystolischerBlutdruck1' or linkId = 'SystolischerBlutdruck2') then {
+    feld.answer as antwort then {
+      antwort.value : Quantity as q where (value.toDecimal() >= 0 and value.toDecimal() < 999) -> obs.component as komponente, komponente.code = create('CodeableConcept') as cc, cc.coding as l, l.system = 'http://loinc.org', l.code = '8480-6', cc.coding as s, s.system = 'http://snomed.info/sct', s.code = '271649006', s.display = 'Systolic blood pressure (observable entity)', komponente.value = q "wert";
+      antwort.value : Quantity as q where (value.toDecimal() < 0) -> obs.component as komponente, komponente.code = create('CodeableConcept') as cc, cc.coding as l, l.system = 'http://loinc.org', l.code = '8480-6', cc.coding as s, s.system = 'http://snomed.info/sct', s.code = '271649006', s.display = 'Systolic blood pressure (observable entity)', komponente.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
+      antwort.value : Quantity as q where (value.toDecimal() >= 999) -> obs.component as komponente, komponente.code = create('CodeableConcept') as cc, cc.coding as l, l.system = 'http://loinc.org', l.code = '8480-6', cc.coding as s, s.system = 'http://snomed.info/sct', s.code = '271649006', s.display = 'Systolic blood pressure (observable entity)', komponente.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtMessbar";
+    } "antwort";
+  } "systolisch";
+  gruppe.item as feld where (linkId = 'DiastolischerBlutdruck1' or linkId = 'DiastolischerBlutdruck2') then {
+    feld.answer as antwort then {
+      antwort.value : Quantity as q where (value.toDecimal() >= 0 and value.toDecimal() < 999) -> obs.component as komponente, komponente.code = create('CodeableConcept') as cc, cc.coding as l, l.system = 'http://loinc.org', l.code = '8462-4', cc.coding as s, s.system = 'http://snomed.info/sct', s.code = '271650006', s.display = 'Diastolic blood pressure (observable entity)', komponente.value = q "wert";
+      antwort.value : Quantity as q where (value.toDecimal() < 0) -> obs.component as komponente, komponente.code = create('CodeableConcept') as cc, cc.coding as l, l.system = 'http://loinc.org', l.code = '8462-4', cc.coding as s, s.system = 'http://snomed.info/sct', s.code = '271650006', s.display = 'Diastolic blood pressure (observable entity)', komponente.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
+      antwort.value : Quantity as q where (value.toDecimal() >= 999) -> obs.component as komponente, komponente.code = create('CodeableConcept') as cc, cc.coding as l, l.system = 'http://loinc.org', l.code = '8462-4', cc.coding as s, s.system = 'http://snomed.info/sct', s.code = '271650006', s.display = 'Diastolic blood pressure (observable entity)', komponente.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtMessbar";
+    } "antwort";
+  } "diastolisch";
+}
+
+// etCO2 unter Beatmung (5094): -1 nicht gemessen, 999 nicht messbar. Das optionale LOINC-Coding 19891-1 setzt das Modul nicht.
+group Etco2(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-etco2' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'vital-signs' "art";
+  antwort -> obs.code as code, code.coding as s, s.system = 'http://snomed.info/sct', s.code = '250790007', s.display = 'End tidal carbon dioxide partial pressure' "code";
+  antwort.value : Quantity as q where (value.toDecimal() >= 0 and value.toDecimal() < 999) -> obs.value = q "wert";
+  antwort.value : Quantity as q where (value.toDecimal() < 0) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
+  antwort.value : Quantity as q where (value.toDecimal() >= 999) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtMessbar";
+}
+
+// Rekapillarisierungszeit (5083): -1 nicht gemessen, 11 größer 10 Sekunden (Wert 10 mit comparator >)
+group Rekapillarisierungszeit(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-rekapillarisierungszeit' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'exam' "art";
+  antwort -> obs.code as code, code.coding as s, s.system = 'http://snomed.info/sct', s.code = '15527001', s.display = 'Capillary filling' "code";
+  antwort.value : Quantity as q where (value.toDecimal() >= 0 and value.toDecimal() < 11) -> obs.value = q "wert";
+  antwort.value : Quantity as q where (value.toDecimal() >= 11) -> obs.value = create('Quantity') as menge, menge.value = 10, menge.comparator = '>', menge.system = 'http://unitsofmeasure.org', menge.code = 's', menge.unit = 's' "groesserZehn";
+  antwort.value : Quantity as q where (value.toDecimal() < 0) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
+}
+
+// SpO₂ bei Raumluft gemessen (5112, 5235): aktin-cs-ja-nein, 01 Ja ergibt true, 02 Nein ergibt false
+group Spo2Raumluft(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-spo2-raumluft' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'exam' "art";
+  antwort -> obs.code as code, code.coding as s, s.system = 'http://snomed.info/sct', s.code = '722742002', s.display = 'Breathing room air' "code";
+  antwort.value : Coding as wertcode where (code = '01') -> obs.value = true "ja";
+  antwort.value : Coding as wertcode where (code = '02') -> obs.value = false "nein";
+  antwort.value : Coding as wertcode where (code != '01' and code != '02') log ('SpO2 bei Raumluft (5112, 5235): Antwortcode weder 01 noch 02, die Observation hat keinen Wert') "unbekannterCode";
+}
+
+// Schmerz tolerabel (5085): aktin-cs-tolerabel-nicht-tolerabel, 00 tolerabel ergibt true, 01 nicht tolerabel ergibt false
+group SchmerzTolerabel(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-schmerz-tolerabel' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'survey' "art";
+  antwort -> obs.code as code, code.coding as a, a.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen', a.code = 'schmerz-tolerabel', a.display = 'Schmerz tolerabel' "code";
+  antwort.value : Coding as wertcode where (code = '00') -> obs.value = true "ja";
+  antwort.value : Coding as wertcode where (code = '01') -> obs.value = false "nein";
+  antwort.value : Coding as wertcode where (code != '00' and code != '01') log ('Schmerz tolerabel (5085): Antwortcode weder 00 noch 01, die Observation hat keinen Wert') "unbekannterCode";
+}
+
+// qSOFA-Score (5114): 99 nicht errechenbar
+group Qsofa(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-qsofa' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'survey' "art";
+  antwort -> obs.code as code, code.coding as l, l.system = 'http://loinc.org', l.code = '96791-9', l.display = 'Quick SOFA score' "code";
+  antwort.value : integer as zahl where (value.toDecimal() >= 0 and value.toDecimal() < 99) -> obs.value = zahl "wert";
+  antwort.value : integer as zahl where (value.toDecimal() >= 99) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtErrechenbar";
+}
+
+// NEWS2-Score (5115): 99 nicht errechenbar
+group News2(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-news2' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'survey' "art";
+  antwort -> obs.code as code, code.coding as a, a.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen', a.code = 'news2', a.display = 'NEWS2-Score' "code";
+  antwort.value : integer as zahl where (value.toDecimal() >= 0 and value.toDecimal() < 99) -> obs.value = zahl "wert";
+  antwort.value : integer as zahl where (value.toDecimal() >= 99) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtErrechenbar";
+}
+
+// Blutzucker, erster Wert (5086) mit der Einheit aus 5087 (01 mg/dL, 02 mmol/L). Fehlt 5087, gilt die Einheit der Antwort.
+// Sonderwerte: -1 nicht gemessen, 997 niedrig (interpretation L), 998 hoch (interpretation H), 999 nicht messbar.
+// Offen (Entscheidung Igor): Für 997 und 998 gibt es keinen Wert, nur die Interpretation.
+group Blutzucker(source gruppe, target obs : Observation) {
+  gruppe -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-blutzucker' "profil";
+  gruppe -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'laboratory' "art";
+  gruppe -> obs.code as code, code.coding as s, s.system = 'http://snomed.info/sct', s.code = '434912009', s.display = 'Blood glucose concentration' "code";
+  gruppe.item as feld where (linkId = 'Blutzuckerwert1') then {
+    feld.answer as antwort then {
+      antwort.value : Quantity as q where (value.toDecimal() >= 0 and value.toDecimal() < 997) -> obs.value = create('Quantity') as menge then {
+        q.value as zahl -> menge.value = zahl "zahl";
+        q -> menge.system = 'http://unitsofmeasure.org' "system";
+        gruppe.item as einheitFeld where (linkId = 'BlutzuckerEinheit') then {
+          einheitFeld.answer as einheitAntwort then {
+            einheitAntwort.value : Coding as einheit where (code = '01') -> menge.code = 'mg/dL', menge.unit = 'mg/dl' "mgdl";
+            einheitAntwort.value : Coding as einheit where (code = '02') -> menge.code = 'mmol/L', menge.unit = 'mmol/l' "mmoll";
+          } "einheitAntwort";
+        } "einheit";
+        gruppe where (item.where(linkId = 'BlutzuckerEinheit').answer.empty()) then {
+          q.code as einheitCode -> menge.code = einheitCode "codeAusAntwort";
+          q.unit as einheitText -> menge.unit = einheitText "unitAusAntwort";
+        } "einheitOhneAuswahl";
+      } "wert";
+      antwort.value : Quantity as q where (value.toDecimal() < 0) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
+      antwort.value : Quantity as q where (value.toDecimal() >= 997 and value.toDecimal() < 998) -> obs.interpretation = create('CodeableConcept') as ip, ip.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation', c.code = 'L', c.display = 'Low' "niedrig";
+      antwort.value : Quantity as q where (value.toDecimal() >= 998 and value.toDecimal() < 999) -> obs.interpretation = create('CodeableConcept') as ip, ip.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation', c.code = 'H', c.display = 'High' "hoch";
+      antwort.value : Quantity as q where (value.toDecimal() >= 999) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtMessbar";
+    } "antwort";
+  } "feld5086";
+}
+
+// Blutzucker, letzter Wert (5242): Einheit aus der Antwort. Sonderwerte wie beim ersten Wert.
+group BlutzuckerLetzterWert(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-blutzucker' "profil";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/observation-category', c.code = 'laboratory' "art";
+  antwort -> obs.code as code, code.coding as s, s.system = 'http://snomed.info/sct', s.code = '434912009', s.display = 'Blood glucose concentration' "code";
+  antwort.value : Quantity as q where (value.toDecimal() >= 0 and value.toDecimal() < 997) -> obs.value = q "wert";
+  antwort.value : Quantity as q where (value.toDecimal() < 0) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'not-performed' "nichtGemessen";
+  antwort.value : Quantity as q where (value.toDecimal() >= 997 and value.toDecimal() < 998) -> obs.interpretation = create('CodeableConcept') as ip, ip.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation', c.code = 'L', c.display = 'Low' "niedrig";
+  antwort.value : Quantity as q where (value.toDecimal() >= 998 and value.toDecimal() < 999) -> obs.interpretation = create('CodeableConcept') as ip, ip.coding as c, c.system = 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation', c.code = 'H', c.display = 'High' "hoch";
+  antwort.value : Quantity as q where (value.toDecimal() >= 999) -> obs.dataAbsentReason = create('CodeableConcept') as grund, grund.coding as d, d.system = 'http://terminology.hl7.org/CodeSystem/data-absent-reason', d.code = 'unknown' "nichtMessbar";
+}
+
+// Alter (5052): Wert und Einheit wie in der Antwort. Das Profil kennt keinen Befundzeitpunkt. Die Angabe 5053 (gesichert oder geschätzt) steht als Extension aktin-xt-prae-alter-sicherheit an der Observation; die Extension ist im Leitfaden noch anzulegen (VI-25).
+group Alter(source antwort, target obs : Observation) {
+  antwort -> obs.meta as meta, meta.profile = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-prae-alter' "profil";
+  antwort -> obs.code as code, code.coding as s, s.system = 'http://snomed.info/sct', s.code = '424144002', s.display = 'Current chronological age' "code";
+  antwort.value : Quantity as q -> obs.value = q "wert";
+}
+
+// Kopf der Observation Alter: Zeitbezug ist der Zeitpunkt des Erstbefunds (5095), ersatzweise authored
+group KopfAlter(source qr : QuestionnaireResponse, source antwort, target obs : Observation, target patient : Reference, target einsatz : Reference) {
+  antwort -> obs.status = 'final' "status";
+  antwort -> obs.subject = patient "patient";
+  antwort -> obs.encounter = einsatz "einsatz";
+  qr.item as befunde where (linkId = 'ErsteMesswerteUndBefunde') then {
+    befunde.item as zeitFeld where (linkId = 'ZeitErsteWerte') then {
+      zeitFeld.answer as zeitAntwort then {
+        zeitAntwort.value as zeit -> obs.effective = zeit "zeitpunkt";
+      } "zeitAntwort";
+    } "zeitFeld";
+  } "befunde";
+  qr where (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()) then {
+    qr.authored as authored -> obs.effective = authored "ersatz";
+  } "zeitErsatz";
+}
+
+// Kopf der Observation Blutzucker (letzter Wert): Befundzeitpunkt abschlussbefund, Zeitbezug 5222 aus Gruppe 5206, ersatzweise authored
+group KopfAbschluss(source qr : QuestionnaireResponse, source antwort, target obs : Observation, target patient : Reference, target einsatz : Reference) {
+  antwort -> obs.status = 'final' "status";
+  antwort -> obs.subject = patient "patient";
+  antwort -> obs.encounter = einsatz "einsatz";
+  antwort -> obs.category as kategorie, kategorie.coding as c, c.system = 'http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt', c.code = 'abschlussbefund' "abschlussbefund";
+  qr.item as befunde where (linkId = 'AbschlussBefundeBT') then {
+    befunde.item as zeitFeld where (linkId = 'ZeitWerte2') then {
+      zeitFeld.answer as zeitAntwort then {
+        zeitAntwort.value as zeit -> obs.effective = zeit "zeitpunkt";
+      } "zeitAntwort";
+    } "zeitFeld";
+  } "befunde";
+  qr where (item.where(linkId = 'AbschlussBefundeBT').item.where(linkId = 'ZeitWerte2').answer.empty()) then {
+    qr.authored as authored -> obs.effective = authored "ersatz";
+  } "zeitErsatz";
+}

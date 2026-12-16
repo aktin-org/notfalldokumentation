@@ -40,14 +40,14 @@ Description: "Ordnet die Codes der Werteliste „GCS beste verbale Reaktion“ d
       * equivalence = #equivalent
   * element[+]
     * code = #03
-    * display = "Koversationsfähig verwirrt"
+    * display = "Konversationsfähig verwirrt"
     * target[0]
       * code = #LA6560-2
       * display = "Confused"
       * equivalence = #equivalent
   * element[+]
     * code = #04
-    * display = "Koversationsfähig orientiert"
+    * display = "Konversationsfähig orientiert"
     * target[0]
       * code = #LA6561-0
       * display = "Oriented"

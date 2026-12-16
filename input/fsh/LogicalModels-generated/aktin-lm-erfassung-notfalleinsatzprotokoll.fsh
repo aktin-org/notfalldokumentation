@@ -3,7 +3,7 @@
 Logical: AKTIN_LM_Erfassung_Notfalleinsatzprotokoll
 Parent:  Element
 Id:      aktin-lm-erfassung-notfalleinsatzprotokoll
-Title:       "Erfassung Notfalleinsatzprotokoll 7.1"
+Title:       "Erfassung Notfalleinsatzprotokoll 7.1 (Logisches Modell)"
 Description: """Szenario Präklinische Notfalldokumentation (ART-DECOR-Szenario DIVI-Notfalleinsatzprotokoll und MIND, Transaktionsgruppe 2.16.840.1.113883.2.6.60.9.4.12) mit der Transaktion **Erfassung Notfalleinsatzprotokoll** (2.16.840.1.113883.2.6.60.9.4.13) und allen 262 Datenelementen in 18 Gruppen und 3 Untergruppen aus dem Datensatz **DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1** (2.16.840.1.113883.2.6.60.9.1.3), Version 7.1.2 (7.1 R2). Die Elementnamen sind die Feldnamen der Spezifikation. Felder mit Sonderwerten im Wertebereich behalten den Datentyp des Messwerts. Die Untergruppen Einzelne Medikamentengabe, Einzelne Infusionsgabe und Einzelner Gefäßzugang sind eine Ergänzung der Modellierung: Sie halten zusammengehörige Angaben zusammen, die in der Spezifikation getrennte Mehrfachfelder sind."""
 * insert Meta
 * insert Version

@@ -1,0 +1,253 @@
+# Zur Entscheidung durch die Sektion: Befunde am Datensatz DIVI-Notfalleinsatzprotokoll / MIND 7.1
+
+Stand: 16.12.2026. Grundlage ist die Spezifikation in der Version 7.1.2 (7.1 R2) vom 21.09.2026, wie sie im ART-DECOR-Projekt der präklinischen Notfalldokumentation abgebildet ist.
+
+Diese Sammlung nennt, was bei der Umsetzung des Datensatzes in den FHIR-Leitfaden „AKTIN Notfalldokumentation“ aufgefallen ist. Die fachliche Absicht der Spezifikation steht dabei nicht in Frage. Es geht um Stellen, an denen das Datenmodell, eine Werteliste oder eine Beschreibung diese Absicht nicht eindeutig wiedergibt. Jeder Eintrag nennt den Befund, den heutigen Umgang im Leitfaden und die Frage an die Sektion.
+
+Bei zwei Arten von Einträgen ist vorab zu prüfen, ob der Befund aus der Spezifikation stammt oder aus ihrer Übertragung nach ART-DECOR. Sie sind mit „Herkunft prüfen“ gekennzeichnet.
+
+## Übersicht
+
+| Nr | Thema | Im Leitfaden heute | Erbeten |
+|---|---|---|---|
+| S-01 | Zusammengehörige Mehrfachfelder ohne Gruppe (Medikation, Infusion, Gefäßzugang) | korrigiert: drei Gruppen ergänzt | Übernahme in die Spezifikation |
+| S-02 | Freitext „Sonstige …“ ohne Bindung an seinen Code | unverändert | Entscheidung über eine Korrektur |
+| S-03 | Rettungsmittel und Funkrufnamen | unverändert | Prüfung des Zusammenhangs |
+| S-04 | Glasgow Coma Scale im Abschlussbefund doppelt | korrigiert: „GCS-Summe“ entfällt | Bestätigung |
+| S-05 | Abschlussbefund ohne Komponenten der GCS | Komponenten nur im Erstbefund | Entscheidung, ob sie fehlen sollen |
+| S-06 | Pupillen doppelt: für beide Augen und je Seite | Feld je Seite führt | Bereinigung der Doppelung |
+| S-07 | Werteliste Pupillenweite mischt Weite, Seitenvergleich und Form | auf drei Zielprofile verteilt | Trennung der Wertelisten |
+| S-08 | „keine“ als Pupillenweite je Seite | ohne Abbildung | Bedeutung |
+| S-09 | „Seitendifferenz“ und „Sonstige“ bei den Pupillen | ohne Abbildung | Bedeutung und Verbleib |
+| S-10 | Gegenläufige Codes der Lichtreaktion | in der Transformation berücksichtigt | Angleichung |
+| S-11 | Schreibfehler „Koversationsfähig“ | korrigiert | Berichtigung in der Spezifikation |
+| S-12 | Werteliste „Ersthelfermaßnahmen“ am Feld Lysetherapie | unverändert | Benennung, Herkunft prüfen |
+| S-13 | Gleichnamige Wertelisten mit verschiedenen Codes | Titel mit „(Variante 2)“ | eindeutige Namen |
+| S-14 | „vorbestehendes neurologisches Defizit“ unter den akuten Auffälligkeiten | ohne Zielcode | Einordnung |
+| S-15 | Sammelcodes der Medikamente | sehr weite Zielcodes | Aufteilung oder Bestätigung |
+| S-16 | Bedeutung von „vorbehandelt mit“ | als Vorbehandlung ohne Zeitbezug | Definition |
+| S-17 | „Kraft“ im Abschlussbefund mit der Beschreibung der GCS-Motorik | als Kraft gelesen | Klärung der Beschreibung |
+| S-18 | Inhalt des Feldes Versichertennummer | nur Nummern in der Form der GKV | Definition |
+| S-19 | Einsatznummer und Projekt-ID ohne Namensraum, Standort ohne Namen | ohne Namensraum übernommen | Festlegung |
+| S-20 | Dosis und Infusionsmenge als Freitext | Zahl mit Einheit gelesen, sonst „unbekannt“ | Wert und Einheit getrennt |
+| S-21 | Kein Zeitpunkt je Medikamentengabe | Einsatzzeitraum | Entscheidung über ein Zeitfeld |
+| S-22 | Zeitpunkt von Erst- und Abschlussbefund optional | ersatzweise Zeitpunkt der Dokumentation | Pflicht, sobald ein Messwert vorliegt |
+| S-23 | Zielterminologie der Verdachtsdiagnosen | nur Code der Spezifikation | Abstimmung |
+| S-24 | Sonderwerte in Zahlen- und Textfeldern | in der Transformation aufgelöst | Richtung für künftige Fassungen |
+
+## A. Struktur des Datenmodells
+
+### S-01 Zusammengehörige Mehrfachfelder ohne Gruppe
+
+**Befund.** Die Spezifikation führt zusammengehörige Angaben als getrennte, mehrfach belegbare Felder: „Medikamente“ (5200) neben „Dosis“ (5202), „Infusionen“ (5201) neben „Infusionsmenge“ (5203), beim Gefäßzugang Art, Ort und Größe. Welche Dosis zu welchem Medikament gehört, ergibt sich allein aus der Reihenfolge der Werte. Fehlt eine Angabe oder wird eine Liste sortiert, ist die Zuordnung nicht mehr herzustellen.
+
+**Im Leitfaden.** Drei wiederholbare Gruppen sind ergänzt: einzelne Medikamentengabe, einzelne Infusionsgabe, einzelner Gefäßzugang. Felder, Nummern, Feldnamen und Wertelisten sind unverändert. Der Leitfaden beschreibt das im Abschnitt „Korrekturen am originalen DIVI/MIND-Datensatz“.
+
+**Frage.** Übernimmt die Sektion die drei Gruppen in die nächste Fassung der Spezifikation?
+
+### S-02 Freitext „Sonstige …“ ohne Bindung an seinen Code
+
+**Befund.** Freitextfelder wie „Sonstige Diagnose“ oder „Sonstige neurologische Auffälligkeiten“ (5102) gehören fachlich zum Code „Sonstige“ in einem anderen, mehrfach belegbaren Feld. Das Modell verbindet beide nicht.
+
+**Im Leitfaden.** Unverändert. Die Transformation erzeugt aus dem Freitext eine eigene Observation.
+
+**Frage.** Soll der Freitext an seinen Code gebunden werden, zum Beispiel über eine Gruppe wie in S-01?
+
+### S-03 Rettungsmittel und Funkrufnamen
+
+**Befund.** Bei den beteiligten Rettungsmitteln und den Funkrufnamen der Fahrzeuge ist nicht geprüft, ob dieselbe Form paralleler Listen vorliegt.
+
+**Frage.** Gehören Rettungsmittel und Funkrufname je Fahrzeug zusammen, und drückt das Modell das aus?
+
+### S-04 Glasgow Coma Scale im Abschlussbefund doppelt
+
+**Befund.** Die Gruppe „Abschlussbefunde bei Transport“ (5206) führt die Summe der Glasgow Coma Scale zweimal: als Pflichtfeld „GCS“ (5208, `GlasgowComaScale2`) und als optionales Feld „GCS-Summe“ (5224, `GCSWert2`). Der MIND kennt nur 5208. Im Erstbefund gibt es kein zweites Feld.
+
+**Im Leitfaden.** 5224 ist aus der Erfassung entfernt und im ART-DECOR-Datensatz als `deprecated` gekennzeichnet. 5208 ist die GCS des Abschlussbefunds.
+
+**Frage.** Bestätigt die Sektion, dass beide Felder dasselbe meinen und 5224 entfallen kann?
+
+### S-05 Abschlussbefund ohne Komponenten der GCS
+
+**Befund.** Der Erstbefund führt Augenöffnen, verbale Reaktion und Motorik je Extremität. Der Abschlussbefund führt nur die Summe.
+
+**Im Leitfaden.** Die Observation des Abschlussbefunds trägt keine Komponenten.
+
+**Frage.** Ist das gewollt, oder sollen die Komponenten auch im Abschlussbefund erfasst werden? Siehe dazu S-17.
+
+### S-06 Pupillen doppelt: für beide Augen und je Seite
+
+**Befund.** Weite und Lichtreaktion stehen im Erstbefund als Angabe für beide Augen (5092, 5093) und je Seite (5107 bis 5110). Im Abschlussbefund gilt dasselbe (5218, 5219 und 5230 bis 5233). Sind beide ausgefüllt, können sie sich widersprechen. Welche Angabe gilt, sagt die Spezifikation nicht.
+
+**Im Leitfaden.** Das Feld je Seite führt. Die Angabe für beide Augen gilt für ein Auge nur, wenn sein Feld je Seite leer ist. Bei einem Widerspruch gibt die Transformation eine Meldung aus.
+
+**Frage.** Soll die Doppelung bereinigt werden, zum Beispiel durch die Felder je Seite allein und eine eigene Angabe zum Seitenvergleich?
+
+## B. Wertelisten und Codes
+
+### S-07 Werteliste Pupillenweite mischt drei Arten von Aussagen
+
+**Befund.** Die Werteliste von 5092 enthält die Weite beider Augen (eng, mittelweit, weit), einen Seitenvergleich (Anisokorie) und die Form (entrundet). Die Werteliste je Seite enthält neben der Weite ebenfalls „entrundet“.
+
+**Im Leitfaden.** „Anisokorie“ wird zu einer Beobachtung der Pupillensymmetrie, „entrundet“ je Seite zu einer Beobachtung der Pupillenform. „entrundet“ ohne Seitenangabe lässt sich keinem Auge zuordnen und wird nicht übernommen. Vorbild sind die Pupillenprofile der Medizininformatik-Initiative.
+
+**Frage.** Sollen Weite, Seitenvergleich und Form künftig eigene Felder mit eigenen Wertelisten sein?
+
+### S-08 „keine“ als Pupillenweite je Seite
+
+**Befund.** Die Werteliste der Pupillenweite je Seite führt den Code `00` „keine“. Als Weite hat der Wert keine erkennbare Bedeutung.
+
+**Im Leitfaden.** Ohne Abbildung. Die Transformation meldet den Wert.
+
+**Frage.** Was bedeutet „keine“ an dieser Stelle? Herkunft prüfen: Die Werteliste der Lichtreaktion je Seite führt denselben Code mit demselben Namen.
+
+### S-09 „Seitendifferenz“ und „Sonstige“ bei den Pupillen
+
+**Befund.** Die Lichtreaktion für beide Augen (5093) führt „Seitendifferenz“ und „Sonstige“, die Pupillenweite für beide Augen (5092) führt „Sonstige“. Die Werte sagen nicht, welches Auge wie reagiert.
+
+**Im Leitfaden.** Ohne Abbildung. Die Transformation meldet die Werte.
+
+**Frage.** Sollen diese Werte bestehen bleiben, wenn die Felder je Seite die Aussage genauer tragen?
+
+### S-10 Gegenläufige Codes der Lichtreaktion
+
+**Befund.** Die beiden Wertelisten der Lichtreaktion nummerieren in entgegengesetzter Richtung.
+
+| Code | Lichtreaktion für beide Augen | Lichtreaktion je Seite |
+|---|---|---|
+| `00` | beidseits prompt | keine |
+| `01` | beidseits träge | träge |
+| `02` | beidseits keine | prompt |
+
+**Folge.** Wer die Codes beider Felder gleichsetzt, liest „prompt“ als „keine“ und umgekehrt.
+
+**Im Leitfaden.** Die ConceptMaps und die Transformation berücksichtigen die Richtung.
+
+**Frage.** Sollen die Codes in einer künftigen Fassung angeglichen werden?
+
+### S-11 Schreibfehler „Koversationsfähig“
+
+**Befund.** Die Werteliste „Beste verbale Reaktion“ führt „Koversationsfähig verwirrt“ (03) und „Koversationsfähig orientiert“ (04).
+
+**Im Leitfaden.** Berichtigt zu „Konversationsfähig“. Die Codes sind unverändert.
+
+**Frage.** Berichtigung in der Spezifikation.
+
+### S-12 Werteliste „Ersthelfermaßnahmen“ am Feld Lysetherapie
+
+**Befund.** Es gibt zwei Wertelisten mit dem Namen „Ersthelfermaßnahmen“. Die erste gehört zum Feld Ersthelfermaßnahmen (nicht bekannt, suffizient, insuffizient, keine). Die zweite gehört zum Feld „Lysetherapie“ und enthält Werte zur Lyse: keine Lyse, Lyse vor Kreislaufstillstand, Lyse während Kreislaufstillstand, Lyse nach ROSC, Lysezeitpunkt nicht bekannt.
+
+**Im Leitfaden.** Unverändert. Die zweite Liste trägt im Titel den Zusatz „(Variante 2)“.
+
+**Frage.** Wie heißt die Werteliste der Lysetherapie richtig? Herkunft prüfen.
+
+### S-13 Gleichnamige Wertelisten mit verschiedenen Codes
+
+**Befund.** Vier weitere Wertelisten gibt es unter demselben Namen zweimal, mit verschiedenen Codes.
+
+| Name | Erste Liste | Zweite Liste |
+|---|---|---|
+| nicht gemessen / nicht messbar | `-1`, `999` | `-1.0`, `99.9` |
+| nicht gemessen / nicht beurteilbar | `-1`, `999` | `-1`, `99` |
+| nicht dokumentiert / nicht bekannt | `-1`, `99999999` | `-1`, `99999` |
+| Akute neurologische Auffälligkeiten (ZNS, PNS) | mit `97` „vorbestehendes neurolog. Defizit“ | mit `96` „gegenüber Erstbefund keine Änderungen“ |
+
+**Folge.** Derselbe Name bezeichnet verschiedene Inhalte. Welcher Sonderwert gilt, hängt vom Feld ab und ist aus dem Namen nicht zu erkennen.
+
+**Im Leitfaden.** Die zweite Liste trägt jeweils den Zusatz „(Variante 2)“ im Titel. Inhalt und Kennungen sind unverändert.
+
+**Frage.** Können die Listen eindeutige Namen erhalten, die den Wertebereich oder den Befundzeitpunkt nennen? Siehe auch S-24.
+
+### S-14 „vorbestehendes neurologisches Defizit“ unter den akuten Auffälligkeiten
+
+**Befund.** Die Werteliste der akuten neurologischen Auffälligkeiten führt den Code `97` „vorbestehendes neurolog. Defizit“. Ein vorbestehendes Defizit ist keine akute Auffälligkeit, und der Code nennt das Defizit nicht.
+
+**Im Leitfaden.** Der Wert wird mit dem Code der Spezifikation übernommen. Einen Zielcode in SNOMED CT gibt es nicht, weil kein Konzept „vorbestehend“ trägt.
+
+**Frage.** Gehört die Angabe in diese Werteliste, oder ist sie eine eigene Angabe zur Vorgeschichte?
+
+### S-15 Sammelcodes der Medikamente
+
+**Befund.** Einige Codes fassen mehrere Wirkstoffe oder Wirkstoffgruppen zusammen: „Methyl-/Prednisolon“, „Sedativa/Antiepileptika“, „Antihypertensiva/Vasodilatantien“.
+
+**Im Leitfaden.** Die ConceptMaps ordnen sie dem nächsthöheren gemeinsamen Begriff zu: ATC `H02AB`, `N` und `C`. `N` und `C` sind die erste Ebene des ATC und sagen wenig über das gegebene Medikament.
+
+**Frage.** Sollen die Sammelcodes aufgeteilt werden, oder ist die Zusammenfassung gewollt?
+
+### S-16 Bedeutung von „vorbehandelt mit“
+
+**Befund.** Die Medikamentencodes mit der Endung `xx` bedeuten „vorbehandelt mit …, sämtliche Applikationsformen“. Offen ist, ob damit die Dauermedikation, eine Behandlung vor dem Eintreffen des Rettungsdienstes oder beides gemeint ist.
+
+**Im Leitfaden.** Die Angabe wird als Vorbehandlung ohne Zeitbezug übernommen und nicht als Gabe im Einsatz.
+
+**Frage.** Was umfasst „vorbehandelt mit“?
+
+## C. Beschreibung einzelner Felder
+
+### S-17 „Kraft“ im Abschlussbefund mit der Beschreibung der GCS-Motorik
+
+**Befund.** Die Felder 5226 bis 5229 heißen „Kraft Arm rechts“ und entsprechend (`ExtremitaetenbewegungArmRechts2`). Ihre Beschreibung lautet „GCS-Stadium für Beste motorische Reaktion“. Im Erstbefund sind Kraft (5103 bis 5106) und GCS-Motorik (5098 bis 5101) getrennte Felder.
+
+**Im Leitfaden.** Die Felder werden nach ihrem Namen als Kraft gelesen. Sie haben die Priorität 3 und sind noch nicht umgesetzt.
+
+**Frage.** Welche Bedeutung gilt? Ist die Beschreibung aus dem falschen Feld übernommen? Herkunft prüfen.
+
+### S-18 Inhalt des Feldes Versichertennummer
+
+**Befund.** „Versichertennummer“ (5065) ist eine freie Zeichenkette. Die Spezifikation sagt nicht, welche Nummer gemeint ist: die Krankenversichertennummer der gesetzlichen Krankenversicherung, die Nummer einer privaten Versicherung, einer Berufsgenossenschaft oder eines anderen Kostenträgers.
+
+**Im Leitfaden.** Nur eine Nummer in der Form der GKV (ein Großbuchstabe, neun Ziffern) wird zur Kennung der Person. Für jede andere Nummer gibt die Transformation eine Meldung aus.
+
+**Frage.** Welche Nummern sind zulässig, und woran erkennt ein Empfänger ihre Art?
+
+### S-19 Einsatznummer und Projekt-ID ohne Namensraum, Standort ohne Namen
+
+**Befund.** Einsatznummer (5007) und Projekt-ID (5004) sind nur innerhalb einer Leitstelle beziehungsweise einer vergebenden Stelle eindeutig. Die Spezifikation kennt dafür keinen Namensraum. Der Standort hat keinen Namen.
+
+**Folge.** Die Notaufnahme ordnet das Einsatzprotokoll über die Einsatznummer zu. Ohne Namensraum ist diese Zuordnung über Leitstellen hinweg nicht sicher.
+
+**Im Leitfaden.** Beide Kennungen werden ohne Namensraum übernommen.
+
+**Frage.** Braucht die Spezifikation einen Namensraum je Leitstelle, oder wird er bei der Installation des Systems festgelegt?
+
+### S-20 Dosis und Infusionsmenge als Freitext
+
+**Befund.** Dosis (5202) und Infusionsmenge (5203) sind Freitext. Eine Angabe wie „1.000 ml“ ist mehrdeutig: Der Punkt kann eine Tausendertrennung oder ein Dezimalzeichen sein.
+
+**Im Leitfaden.** Die Transformation liest eine Zahl mit höchstens zwei Nachkommastellen und einer der Einheiten ml, mg, g oder µg. Mehrdeutige und nicht lesbare Angaben bleiben als Text erhalten, die Menge gilt als unbekannt, und die Transformation meldet das.
+
+**Frage.** Können Wert und Einheit künftig getrennte Felder sein?
+
+### S-21 Kein Zeitpunkt je Medikamentengabe
+
+**Befund.** Das Protokoll kennt keinen Zeitpunkt der einzelnen Gabe.
+
+**Im Leitfaden.** Die Gabe trägt den Einsatzzeitraum von der Alarmierung bis zur Patientenübergabe.
+
+**Frage.** Soll ein Zeitpunkt je Gabe vorgesehen werden, mindestens optional?
+
+### S-22 Zeitpunkt von Erst- und Abschlussbefund optional
+
+**Befund.** Die Zeitpunkte des Erstbefunds (5095) und des Abschlussbefunds (5222) sind optional. Messwerte ohne Zeitpunkt sind möglich.
+
+**Im Leitfaden.** Fehlt der Zeitpunkt, gilt der Zeitpunkt der Dokumentation. Er ist nur eine obere Schranke für den Zeitpunkt der Messung.
+
+**Frage.** Kann der Zeitpunkt Pflicht werden, sobald ein Messwert der Gruppe dokumentiert ist?
+
+### S-23 Zielterminologie der Verdachtsdiagnosen
+
+**Befund.** Die Verdachtsdiagnosen (5131) tragen Codes einer eigenen Werteliste der Spezifikation.
+
+**Im Leitfaden.** Die Diagnose trägt nur den Code der Spezifikation. Eine Zuordnung zu ICD-10-GM oder SNOMED CT gibt es noch nicht.
+
+**Frage.** Gibt es von der Sektion eine bevorzugte Zielterminologie oder bereits eine Zuordnung?
+
+## D. Methodik
+
+### S-24 Sonderwerte in Zahlen- und Textfeldern
+
+**Befund.** Zahlenfelder und Textfelder tragen neben dem eigentlichen Wert Sonderwerte wie `-1`, `99`, `999` oder `999999` für „nicht gemessen“, „nicht beurteilbar“ oder „nicht bekannt“. Welcher Sonderwert gilt, hängt vom Wertebereich des Feldes ab (siehe S-13). Das Verfahren ist in der Statistik seit Langem üblich. Ein Empfänger muss jeden Wert gegen die Sonderwerte des Feldes prüfen, bevor er ihn als Messwert liest.
+
+**Im Leitfaden.** Die Erfassung nimmt die Sonderwerte unverändert an, damit bestehende Systeme ohne Umbau liefern können. Die Transformation löst sie auf: Aus „nicht gemessen“ wird eine Beobachtung ohne Wert mit der Angabe, warum der Wert fehlt.
+
+**Frage.** Ist es Ziel der Sektion, den fehlenden Wert in einer künftigen Fassung als eigene Angabe neben dem Messwert zu führen?

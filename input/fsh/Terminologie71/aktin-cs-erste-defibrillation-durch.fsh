@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.98, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_erste_defibrillation_durch
 Id: aktin-cs-erste-defibrillation-durch
-Title: "Erste Defibrillation durch"
+Title: "Erste Defibrillation durch (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Erste Defibrillation durch“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZCDEFI."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

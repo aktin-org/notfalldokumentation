@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.100, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_patientenzustand_bei_krankenhausaufnahme
 Id: aktin-cs-patientenzustand-bei-krankenhausaufnahme
-Title: "Patientenzustand bei Krankenhausaufnahme"
+Title: "Patientenzustand bei Krankenhausaufnahme (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Patientenzustand bei Krankenhausaufnahme“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: KHAUF."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

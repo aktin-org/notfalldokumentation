@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.7, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_beschreibung_des_einsatzortes
 Id: aktin-cs-beschreibung-des-einsatzortes
-Title: "Beschreibung des Einsatzortes"
+Title: "Beschreibung des Einsatzortes (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Beschreibung des Einsatzortes“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: EinsatzortTyp."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.83, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_medikamente
 Id: aktin-cs-medikamente
-Title: "Medikamente"
+Title: "Medikamente (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Medikamente“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Medikamentengabe."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

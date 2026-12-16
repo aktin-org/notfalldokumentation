@@ -1,6 +1,6 @@
 CodeSystem:  AKTIN_CS_alter_in_kategorien
 Id:          aktin-cs-alter-in-kategorien
-Title:       "Alter in Kategorien"
+Title:       "Alter in Kategorien (Code System)"
 Description: "Alter in Kategorien"
 * insert Meta
 * insert Version

@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.23, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_antikoagulanzien_vor_dem_notfallereignis
 Id: aktin-cs-antikoagulanzien-vor-dem-notfallereignis
-Title: "Antikoagulanzien vor dem Notfallereignis"
+Title: "Antikoagulanzien vor dem Notfallereignis (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Antikoagulanzien vor dem Notfallereignis“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: AntikoagulanzienVorEreignis."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

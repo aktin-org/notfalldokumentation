@@ -280,13 +280,12 @@ def main():
     s = R["D-01"]
     check("D-01 Lauf ohne Fehler (exit 0)", s["rc"] == 0 and not errs(s), s["err"][:200])
     ts = collections.Counter(types(s))
-    check("D-01 fuenfundzwanzig Ressourcen wie im erwarteten Bundle: Composition, Patient, Encounter, Organization, EpisodeOfCare, 18 Observation, 1 Condition, 1 MedicationAdministration",
-          ts == collections.Counter({"Composition": 1, "Patient": 1, "Encounter": 1, "Organization": 1, "EpisodeOfCare": 1, "Observation": 18, "Condition": 1, "MedicationAdministration": 1}), str(dict(ts)))
+    check("D-01 neunundzwanzig Ressourcen wie im erwarteten Bundle: Composition, Patient, Encounter, Organization, EpisodeOfCare, 22 Observation, 1 Condition, 1 MedicationAdministration",
+          ts == collections.Counter({"Composition": 1, "Patient": 1, "Encounter": 1, "Organization": 1, "EpisodeOfCare": 1, "Observation": 22, "Condition": 1, "MedicationAdministration": 1}), str(dict(ts)))
     check("D-01 Storyboard 2 ohne jede Meldung (vollstaendige Angaben)", not [i for i in s["issues"] if i[0] != "informational"], str(s["issues"])[:200])
     integrity("D-01", bundle(s))
     ex = docnorm.load(f"{sb}/expected/Bundle-storyboard2.json")
-    print(f"BEFUND Storyboard 2: erwartetes Dokument {len(ex['entry'])} Ressourcen, Ergebnis {len(bundle(s)['entry'])}; "
-          f"es fehlen noch die GCS-Komponenten (D-02) und die Pupillen (D-03). Der Gesamtvergleich steht in D-01b und D-01c.")
+    check(f"D-01 Anzahl Ressourcen gleich dem erwarteten Bundle ({len(ex['entry'])})", len(bundle(s)["entry"]) == len(ex["entry"]), str(len(bundle(s)["entry"])))
     # Teilvergleich: nur die Bezugsressourcen, die das Hauptskript vollstaendig erzeugt
     KEEP = {"Patient", "Encounter", "Organization", "EpisodeOfCare", "Condition"}
     def part(bd): return {**bd, "entry": [e for e in bd["entry"] if e["resource"]["resourceType"] in KEEP]}
@@ -308,11 +307,9 @@ def main():
         if k not in exo or len(exo[k]) != len(lst): fehlt.append(k); continue
         for a_, b_ in zip(exo[k], lst):
             (abw if docnorm.diff(one(a_), one(b_), lenient=True) else gleich).append(k)
-    GCS = ("http://loinc.org", "9269-2")
-    echt = [k for k in abw if k[:2] != GCS]
-    check(f"D-01c {len(gleich)} der {sum(len(v) for v in reo.values())} Observations gleich dem erwarteten Bundle (ohne GCS-Komponenten)", not echt and not fehlt, f"abweichend {echt}, ohne Gegenstueck {fehlt}")
-    print(f"BEFUND D-01c GCS (9269-2): {sum(1 for k in abw if k[:2] == GCS)} Observation(s) ohne Komponenten (D-02). Im erwarteten Bundle fehlen im Ergebnis noch {len([k for k in exo if k not in reo])} Observation-Gruppen: "
-          + ", ".join(sorted(f"{k[1]}/{'+'.join(k[2])}" for k in exo if k not in reo)))
+    check(f"D-01c {len(gleich)} der {sum(len(v) for v in reo.values())} Observations gleich dem erwarteten Bundle (mit GCS-Komponenten und Pupillen)", not abw and not fehlt and not [k for k in exo if k not in reo], f"abweichend {abw}, ohne Gegenstueck {fehlt}, im Ergebnis fehlend {[k for k in exo if k not in reo]}")
+    gcs = [o for o in reo.get(("http://loinc.org", "9269-2", ("erstbefund", "survey")), [])] or [o for k, v in reo.items() if k[1] == "9269-2" for o in v if any(c.get("component") for c in [o])]
+    check("D-01c Erstbefund Glasgow Coma Scale traegt drei Komponenten (Augenoeffnen, verbal, Motorik)", len(gcs) == 1 and len(gcs[0].get("component", [])) == 3, str([len(o.get("component", [])) for o in gcs]))
 
     # D-01d: Composition (Abschnittstext ausgenommen, IB-10) und Medikationsgabe gegen das erwartete Bundle, Codings als Menge
     KEEP2 = {"Composition", "MedicationAdministration"}

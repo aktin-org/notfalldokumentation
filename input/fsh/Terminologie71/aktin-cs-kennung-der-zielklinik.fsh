@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.89, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_kennung_der_zielklinik
 Id: aktin-cs-kennung-der-zielklinik
-Title: "Kennung der Zielklinik"
+Title: "Kennung der Zielklinik (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Kennung der Zielklinik“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NummerZK."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

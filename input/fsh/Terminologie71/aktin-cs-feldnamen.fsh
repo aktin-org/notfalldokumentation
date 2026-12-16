@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.1, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_feldnamen
 Id: aktin-cs-feldnamen
-Title: "Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1"
+Title: "Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 (Code System)"
 Description: "Kodesystem mit den Kapitel- und Feldnamen (Spalte „Kapitel-/Feldname“) des Datensatzes DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 als Kodes."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

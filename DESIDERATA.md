@@ -1,5 +1,7 @@
 # Desiderata
 
+Fragen an die Sektion zum Datensatz DIVI-Notfalleinsatzprotokoll / MIND 7.1 stehen gesammelt in `TO_DECIDE_DIVI_SEKTION.md`.
+
 Diese Datei sammelt Grundsatzfragen des Leitfadens „AKTIN Notfalldokumentation“, die eine abschließende Entscheidung brauchen. Jeder Eintrag nennt den Befund, die Analyse, die Optionen und eine vorläufige Empfehlung. Entschieden wird später. Bis dahin gilt der Stand, der unter „Vorläufig“ steht.
 
 Stand: 15.12.2026. Grundlage der Analysen sind die Pakete `de.gematik.isik` 6.0.0, `de.basisprofil.r4` 1.6.0 und `de.medizininformatikinitiative.kerndatensatz.base` 2026.0.0 sowie der Datensatz MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2).
@@ -149,7 +151,7 @@ Der Zusatz kennzeichnet die Herkunft eines Feldes, keine fachliche Einheit. Die 
 - Die Liste bleibt flach.
 - 5224 „GCS-Summe“ entfällt aus der Transaktion „Erfassung Notfalleinsatzprotokoll“ und damit aus Questionnaire, logischem Modell und Lesesicht. Im ART-DECOR-Datensatz bleibt das Element sichtbar, mit dem Status `deprecated` und ohne die Eigenschaft `clinical`. Die Transaktion umfasst 261 der 262 Datenelemente.
 - 5208 ist die GCS des Abschlussbefunds.
-- Der Leitfaden nennt den Fall im Abschnitt „Korrektur der Modellierung im originalen DIVI/MIND-Datensatz“.
+- Der Leitfaden nennt den Fall im Abschnitt „Korrekturen am originalen DIVI/MIND-Datensatz“.
 
 Umgesetzt am 15.12.2026. Die Priorität 1 hat damit 66 Elemente.
 
@@ -215,7 +217,8 @@ Die Lichtreaktion trägt die LOINC-Antwortcodes der MII: LA25441-9 „Reactive t
 - Die Felder je Seite (5107 bis 5110) führen. Die Angabe für beide Augen (5092, 5093) gilt für ein Auge nur, wenn sein Feld je Seite leer ist.
 - „Anisokorie“ (5092) wird zur Pupillensymmetrie für beide Augen, „entrundet“ je Seite (5107, 5108) zur Pupillenform.
 - Ohne Abbildung bleiben „entrundet“ ohne Seitenangabe und „Sonstige“ (5092), „Seitendifferenz“ und „Sonstige“ (5093) und „keine“ als Pupillenweite je Seite. Die Transformation meldet diese Werte und läuft weiter.
-- Widersprechen sich die Angabe für beide Augen und die Felder je Seite, prüft die Transformation das nicht.
+- Widerspricht die Angabe für beide Augen einem Feld je Seite, gilt das Feld je Seite. Die Transformation meldet den Widerspruch (seit 16.12.2026).
+- Der Abschnitt Befunde entsteht nur, wenn aus den Antworten mindestens eine Observation entsteht. Pupillenwerte ohne Abbildung allein erzeugen keinen Abschnitt, ihre Meldungen erscheinen trotzdem (seit 16.12.2026, von Kai am 16.12.2026 bestätigt).
 - Geregelt ist der Erstbefund. Die Pupillenfelder des Abschlussbefunds haben die Prioritäten 2 und 3 und folgen später.
 
 ### Offen

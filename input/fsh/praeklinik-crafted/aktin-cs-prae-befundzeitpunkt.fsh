@@ -1,7 +1,7 @@
 // Entwurf Präklinik Priorität 1, erzeugt mit gen_prae.py. Zuordnungen fachlich vorgeprüft, Peer-Review im Kommentierungsverfahren.
 CodeSystem: AKTIN_CS_prae_befundzeitpunkt
 Id: aktin-cs-prae-befundzeitpunkt
-Title: "Befundzeitpunkt Präklinik"
+Title: "Befundzeitpunkt Präklinik (Code System)"
 Description: "Kennzeichnet, ob ein Befund des Notfalleinsatzes zum Erstbefund oder zum Abschlussbefund bei Übergabe gehört. Die Kennzeichnung steht als zusätzliche Kategorie in Observation.category."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

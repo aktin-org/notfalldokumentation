@@ -3,7 +3,7 @@
 Logical: AKTIN_LM_Notaufnahmeregister_Transitionsversion
 Parent:  Element
 Id:      aktin-lm-notaufnahmeregister-transitionsversion
-Title:       "Notaufnahmeregister Transitionsversion 2026"
+Title:       "Notaufnahmeregister Transitionsversion 2026 (Logisches Modell)"
 Description: """Szenario Registermeldung Transitionsversion (Transaktionsgruppe 2.16.840.1.113883.2.6.60.3.4.61) mit der Transaktion **Notaufnahmeregister Transitionsversion** (2.16.840.1.113883.2.6.60.3.4.60) und Datenelementen aus dem Datensatz **Notfalldokumentation**. Die Meldung an das Notaufnahmeregister entsteht zunächst als Dokument (CDA-Template 1.2.276.0.76.3.1.195.10.93, als FHIR-Dokument die Episodenzusammenfassung Notaufnahmeregister)."""
 * insert Meta
 * insert Version

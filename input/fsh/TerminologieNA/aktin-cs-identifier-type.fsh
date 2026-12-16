@@ -1,7 +1,7 @@
 // Identifier-Typen für AKTIN, die in den deutschen Basisprofilen und in HL7 v2-0203 fehlen
 CodeSystem: AKTIN_CS_identifier_type
 Id: aktin-cs-identifier-type
-Title: "Identifier-Typen (AKTIN, Entwurf)"
+Title: "Identifier-Typen (AKTIN, Entwurf) (Code System)"
 Description: "Identifier-Typen der AKTIN Notfalldokumentation, die nicht in v2-0203 oder identifier-type-de-basis enthalten sind"
 * insert Meta
 * insert AKTIN_CS_VS_Version

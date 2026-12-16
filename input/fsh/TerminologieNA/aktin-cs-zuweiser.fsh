@@ -1,7 +1,7 @@
 // Aus input/resources/aktin-cs-zuweiser.json nach FSH übertragen
 CodeSystem: Zuweiser
 Id: aktin-cs-zuweiser
-Title: "Zuweiser"
+Title: "Zuweiser (Code System)"
 Description: "Zuweiser"
 * ^meta.profile[0] = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
 * ^language = #de-DE

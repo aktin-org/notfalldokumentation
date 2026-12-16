@@ -1,7 +1,7 @@
 // Aus input/resources/aktin-cs-referral-actions.json nach FSH übertragen
 CodeSystem: Referral_actions
 Id: aktin-cs-referral-actions
-Title: "Referral actions"
+Title: "Referral actions (Code System)"
 Description: "Referral actions"
 * ^meta.profile[0] = "http://hl7.org/fhir/StructureDefinition/shareablecodesystem"
 * ^language = #de-DE

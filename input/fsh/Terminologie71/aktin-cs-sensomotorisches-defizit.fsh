@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.60, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_sensomotorisches_defizit
 Id: aktin-cs-sensomotorisches-defizit
-Title: "Sensomotorisches Defizit"
+Title: "Sensomotorisches Defizit (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Sensomotorisches Defizit“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SensomotorDefizit."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

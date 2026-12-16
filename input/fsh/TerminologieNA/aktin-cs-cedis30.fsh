@@ -1,6 +1,6 @@
 CodeSystem: AKTIN_CS_cedis30
 Id: aktin-cs-cedis30
-Title: "CEDIS Presenting Complaint List 3.0"
+Title: "CEDIS Presenting Complaint List 3.0 (Code System)"
 Description: """
 CEDIS Presenting Complaint List 3.0 (URI 1.2.276.0.76.11.61--20160221000000)
 Legenda

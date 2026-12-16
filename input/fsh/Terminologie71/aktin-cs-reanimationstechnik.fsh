@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.5.94, Version 7.1.2, Stand 2026-09-21
 CodeSystem: AKTIN_CS_reanimationstechnik
 Id: aktin-cs-reanimationstechnik
-Title: "Reanimationstechnik"
+Title: "Reanimationstechnik (Code System)"
 Description: "Kodesystem mit den gültigen Kodes der Werteliste „Reanimationstechnik“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Reanimationstechnik."
 * insert AKTIN_CS_VS_Version
 * insert Publisher
