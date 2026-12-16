@@ -39,7 +39,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "title" : "Andere Triagesysteme (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T13:05:20+00:00",
+  "date" : "2026-12-16T13:21:33+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
