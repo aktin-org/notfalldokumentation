@@ -473,6 +473,60 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pra
       "path" : "Composition.section.emptyReason",
       "max" : "0",
       "mustSupport" : false
+    },
+    {
+      "id" : "Composition.section:sectionHinweise",
+      "path" : "Composition.section",
+      "sliceName" : "sectionHinweise",
+      "short" : "Hinweise Section",
+      "definition" : "Hinweise",
+      "comment" : "Enthält die QuestionnaireResponse keine Angaben für einen der anderen Abschnitte, trägt das Dokument nur diesen Abschnitt. Sein Text sagt, dass keine Angaben vorliegen. Er hat keine Einträge.",
+      "min" : 0,
+      "max" : "1"
+    },
+    {
+      "id" : "Composition.section:sectionHinweise.title",
+      "path" : "Composition.section.title",
+      "min" : 1,
+      "patternString" : "Hinweise"
+    },
+    {
+      "id" : "Composition.section:sectionHinweise.code",
+      "path" : "Composition.section.code",
+      "min" : 1,
+      "patternCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://loinc.org",
+          "code" : "48767-8",
+          "display" : "Annotation comment [Interpretation] Narrative"
+        }]
+      }
+    },
+    {
+      "id" : "Composition.section:sectionHinweise.code.coding",
+      "path" : "Composition.section.code.coding",
+      "min" : 1
+    },
+    {
+      "id" : "Composition.section:sectionHinweise.code.text",
+      "path" : "Composition.section.code.text",
+      "patternString" : "Hinweise"
+    },
+    {
+      "id" : "Composition.section:sectionHinweise.text",
+      "path" : "Composition.section.text",
+      "min" : 1
+    },
+    {
+      "id" : "Composition.section:sectionHinweise.entry",
+      "path" : "Composition.section.entry",
+      "max" : "0"
+    },
+    {
+      "id" : "Composition.section:sectionHinweise.emptyReason",
+      "path" : "Composition.section.emptyReason",
+      "max" : "0",
+      "mustSupport" : false
     }]
   }
 }

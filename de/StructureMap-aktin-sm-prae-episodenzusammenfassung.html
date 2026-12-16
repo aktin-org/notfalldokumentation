@@ -51,8 +51,8 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"13.386"}
-    h3,h4,h5,h6{--heading-prefix:"13.386"}</style>
+    <style type="text/css">h2{--heading-prefix:"14.386"}
+    h3,h4,h5,h6{--heading-prefix:"14.386"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -128,7 +128,10 @@
     </a>
     <ul class="dropdown-menu">
       <li>
-        <a href="profiles.html">Profile / Beispiele</a>
+        <a href="profiles.html">Profile</a>
+      </li>
+      <li>
+        <a href="examples.html">Beispiele</a>
       </li>
       <li>
         <a href="fmlmodules.html">FHIR Mapping Language Module</a>
@@ -338,7 +341,21 @@
     qr<b> then </b>AbschnittBefunde<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;befunde&quot;</i><span style="color: navy">;</span>
     qr<b> then </b>AbschnittVerdachtsdiagnosen<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;verdachtsdiagnosen&quot;</i><span style="color: navy">;</span>
     qr<b> then </b>AbschnittMedikation<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">bundle</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">patientVerweis</span><span style="color: navy">, </span><span style="color: maroon">einsatzVerweis</span><span style="color: navy">)</span> <i>&quot;medikation&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">// </span><span style="color: green">Entsteht kein Abschnitt, bekommt das Dokument den Abschnitt Hinweise (Composition.section ist 1..*).</span>
+    qr<b> then </b>HinweisLeeresDokument<span style="color: navy">(</span><span style="color: maroon">qr</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">, </span><span style="color: maroon">dokument</span><span style="color: navy">)</span> <i>&quot;hinweisLeeresDokument&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;dokument&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><span style="color: navy">// </span><span style="color: green">Hat keines der Module einen Abschnitt angelegt, trägt das Dokument einen Abschnitt Hinweise ohne Einträge.</span>
+<span style="color: navy">// </span><span style="color: green">Der Text sagt, dass keine Angaben vorliegen, nicht dass nichts erhoben wurde. Die Warnung steht zuerst, denn nach der ersten Regel ist die Bedingung nicht mehr erfüllt.</span>
+<span style="color: navy">// </span><span style="color: green">Abschnittscode: LOINC 48767-8 (Annotation comment), wie im Profil aktin-pr-prae-episodenzusammenfassung.</span>
+<b>group </b>HinweisLeeresDokument<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>source</b> <span style="color: maroon">komposition</span><span style="color: navy"> : </span>Composition, <b>target</b> <span style="color: maroon">dokument</span><span style="color: navy"> : </span>Composition<span style="color: navy">)</span><span style="color: navy"> {
+</span>  komposition<b> where </b><span style="color: navy">(</span>section.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'WARNUNG: Die QuestionnaireResponse enthält keine Angaben für einen Abschnitt des Dokuments. Das Dokument bekommt nur den Abschnitt Hinweise'<span style="color: navy">)</span> <i>&quot;warnungLeeresDokument&quot;</i><span style="color: navy">;</span>
+  komposition<b> where </b><span style="color: navy">(</span>section.empty()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
+</span>    qr<span style="color: navy"><b> -&gt; </b></span>abschnitt.title = <span style="color: blue">'Hinweise'</span> <i>&quot;titel&quot;</i><span style="color: navy">;</span>
+    qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'48767-8'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Annotation comment [Interpretation] Narrative'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Hinweise'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+    qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.text<b> as </b><span style="color: maroon">text</span><span style="color: navy">, </span> text.status = <span style="color: blue">'generated'</span><span style="color: navy">, </span> text.div = <span style="color: blue">'&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Die Antwort enthält keine Angaben zu Vitalparametern, Befunden, Verdachtsdiagnosen und Medikation.&lt;/div&gt;'</span> <i>&quot;text&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;hinweisAbschnitt&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
 </span><span style="color: navy">// </span><span style="color: green">Feste Angaben der Composition. Der Status folgt dem Status der QuestionnaireResponse.</span>
@@ -455,11 +472,11 @@
 </span><span style="color: navy">// </span><span style="color: green">Hinweise der Transformation: Fehlt eine Angabe, die das Dokument braucht, gibt die Laufzeitumgebung eine Meldung aus.</span>
 <span style="color: navy">// </span><span style="color: green">Die Meldungen nennen keine Werte. Das Dokument entsteht trotzdem.</span>
 <b>group </b>Hinweise<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse<span style="color: navy">)</span><span style="color: navy"> {
-</span>  qr<b> where </b><span style="color: navy">(</span>authored.exists() and (authored.toString().length() &lt;= 10)<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'authored ohne Uhrzeit: Das Bundle bekommt keinen Zeitstempel'<span style="color: navy">)</span> <i>&quot;authoredOhneUhrzeit&quot;</i><span style="color: navy">;</span>
+</span>  qr<b> where </b><span style="color: navy">(</span>authored.exists() and (authored.toString().length() &lt;= 10)<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'WARNUNG: authored ohne Uhrzeit: Das Bundle bekommt keinen Zeitstempel'<span style="color: navy">)</span> <i>&quot;authoredOhneUhrzeit&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'MedikamentoeseTherapie').item.item.answer.exists() and (item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitAlarm').answer.empty() or item.where(linkId = 'ZeitenEinsatzablauf').item.where(linkId = 'ZeitUebergabePatient').answer.empty())<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Alarmierung (5043) oder Patientenübergabe (5049) fehlt: Die Medikationsgaben tragen den Zeitpunkt der Dokumentation statt des Einsatzzeitraums'<span style="color: navy">)</span> <i>&quot;einsatzzeitraumFehlt&quot;</i><span style="color: navy">;</span>
-  qr<b> where </b><span style="color: navy">(</span>authored.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'authored fehlt: Dokumentdatum, Zeitstempel des Bundles und die Ersatzzeitpunkte der Befunde entfallen'<span style="color: navy">)</span> <i>&quot;authoredFehlt&quot;</i><span style="color: navy">;</span>
+  qr<b> where </b><span style="color: navy">(</span>authored.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'WARNUNG: authored fehlt: Dokumentdatum, Zeitstempel des Bundles und die Ersatzzeitpunkte der Befunde entfallen'<span style="color: navy">)</span> <i>&quot;authoredFehlt&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Strukturdaten').item.where(linkId = 'EinsatzNr').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Einsatznummer (5007) fehlt: Einsatz und Notfallepisode haben keine Kennung'<span style="color: navy">)</span> <i>&quot;einsatznummerFehlt&quot;</i><span style="color: navy">;</span>
-  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Strukturdaten').item.where(linkId = 'ProjektID').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor'<span style="color: navy">)</span> <i>&quot;projektIdFehlt&quot;</i><span style="color: navy">;</span>
+  qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Strukturdaten').item.where(linkId = 'ProjektID').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'WARNUNG: Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor'<span style="color: navy">)</span> <i>&quot;projektIdFehlt&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'Patientendaten').item.where(linkId = 'Geschlecht').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Geschlecht (5054) fehlt: Patient.gender bleibt leer'<span style="color: navy">)</span> <i>&quot;geschlechtFehlt&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'ErsteMesswerteUndBefunde').item.where((linkId = 'GCSAugenOeffnen1') or (linkId = 'GCSVerbaleReaktion1') or (linkId = 'GCSMotorischArmRechts1') or (linkId = 'GCSMotorischArmLinks1') or (linkId = 'GCSMotorischBeinRechts1') or (linkId = 'GCSMotorischBeinLinks1')).answer.exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'GlasgowComaScale1').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'GCS (5076) fehlt, Komponenten der GCS (5096 bis 5101) sind angegeben: Ohne die Summe entsteht keine Observation, die Komponenten werden nicht übernommen'<span style="color: navy">)</span> <i>&quot;gcsOhneSumme&quot;</i><span style="color: navy">;</span>
   qr<b> where </b><span style="color: navy">(</span>item.where(linkId = 'ErsteMesswerteUndBefunde').exists() and item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'ZeitErsteWerte').answer.empty()<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Zeitpunkt Erstbefund (5095) fehlt: Die Befunde des Erstbefunds tragen den Zeitpunkt der Dokumentation'<span style="color: navy">)</span> <i>&quot;zeitpunktErstbefundFehlt&quot;</i><span style="color: navy">;</span>
@@ -500,7 +517,7 @@
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-16 11:33:00 +0000">
+  <span title="2026-12-16 13:05:00 +0000">
     2026-12-16
   </span>
 

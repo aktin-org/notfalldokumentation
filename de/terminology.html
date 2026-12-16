@@ -49,8 +49,8 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"11"}
-    h3,h4,h5,h6{--heading-prefix:"11"}</style>
+    <style type="text/css">h2{--heading-prefix:"12"}
+    h3,h4,h5,h6{--heading-prefix:"12"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -126,7 +126,10 @@
     </a>
     <ul class="dropdown-menu">
       <li>
-        <a href="profiles.html">Profile / Beispiele</a>
+        <a href="profiles.html">Profile</a>
+      </li>
+      <li>
+        <a href="examples.html">Beispiele</a>
       </li>
       <li>
         <a href="fmlmodules.html">FHIR Mapping Language Module</a>
@@ -222,6 +225,10 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </tr>
 </thead>
 <tbody>
+ 
+
+ 
+
  
 
  
@@ -3317,6 +3324,10 @@ Die Ersatz-Terme sind zusammengesetzt aus "SCT-POCC" für SNOMED-CT Postkoordini
 
  
 
+ 
+
+ 
+
 
 </tbody>
 </table>
@@ -3730,6 +3741,15 @@ Alle Elemente der Transaktion haben ein Zielprofil.</td>
   <td><a href="ConceptMap-aktin-cm-prae-pupillenweite.html">AKTIN_CM_prae_pupillenweite</a></td>
   <td><strong>ConceptMap Präklinik: Pupillenweite ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT</strong><p></p>Ordnet die Codes der Werteliste „Pupillenweite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Die Werteliste beschreibt beide Augen in einer Angabe. Das Zielprofil führt je Auge eine Observation, das Modul legt deshalb aus einer Angabe zwei Observations mit demselben Wert an. Angaben, die einen Unterschied zwischen den Augen ausdrücken, haben kein Ziel. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet.</td>
 </tr>
+
+ 
+
+<tr>
+  <td><a href="ConceptMap-aktin-cm-prae-verdachtsdiagnosen.html">AKTIN_CM_prae_verdachtsdiagnosen</a></td>
+  <td><strong>ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT</strong><p></p>Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 98 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion haben kein Ziel, weil die Werteliste die Körperregion nicht benennt.</td>
+</tr>
+
+ 
 
  
 
@@ -4301,7 +4321,7 @@ Alle Elemente der Transaktion haben ein Zielprofil.</td>
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-16 11:33:00 +0000">
+  <span title="2026-12-16 13:05:00 +0000">
     2026-12-16
   </span>
 

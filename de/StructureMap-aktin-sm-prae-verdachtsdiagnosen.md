@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-verdachtsdiagnosen",
   "status" : "draft",
-  "date" : "2026-12-16T11:33:40+00:00",
+  "date" : "2026-12-16T13:05:20+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -61,7 +61,7 @@
   "group" : [{
     "name" : "AbschnittVerdachtsdiagnosen",
     "typeMode" : "none",
-    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nWoher kommt was:\r\nWO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar\r\nCondition.code                Antwort als Coding der Spezifikation ohne Anzeigenamen, der Anzeigename der Antwort als Text.\r\nEine ConceptMap nach ICD-10-GM oder SNOMED CT gibt es noch nicht.\r\nCondition.verificationStatus  Konstante provisional\r\nCondition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.\r\nCondition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose\r\nExtensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),\r\nebenfalls nur an der ersten Verdachtsdiagnose\r\nsubject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nWoher kommt was:\r\nWO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar\r\nCondition.code                Antwort als Coding der Spezifikation ohne Anzeigenamen, der Anzeigename der Antwort als Text.\r\nDie ConceptMap aktin-cm-prae-verdachtsdiagnosen (unter fachlichem Review) wird noch nicht angewendet.\r\nCondition.verificationStatus  Konstante provisional\r\nCondition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.\r\nCondition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose\r\nExtensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),\r\nebenfalls nur an der ersten Verdachtsdiagnose\r\nsubject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",

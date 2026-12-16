@@ -14300,7 +14300,7 @@ Terminologie-Assoziationen
 * 
 
 Bewusstseinslage
-1..1 Rerforderlicheinmalklinisch · Priorität 2Kode5207
+1..1 Rerforderlicheinmalklinisch · Priorität 1Kode5207
 
 Bewusstseinslage
 

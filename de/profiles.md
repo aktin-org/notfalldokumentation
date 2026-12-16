@@ -1,6 +1,6 @@
-# Profile und Beispiele - AKTIN Notfalldokumentation v2.0.0
+# Profile - AKTIN Notfalldokumentation v2.0.0
 
-## Profile und Beispiele
+## Profile
 
 ### Logical Models
 
@@ -241,86 +241,7 @@ Sie dienen dem Aufzeigen der semantischen Annotationen des zugrundeliegenden Kon
 | [AKTIN_PR_tranexamsaure](StructureDefinition-aktin-pr-tranexamsaure.md) | **Tranexamsäure (AKTIN)**Profile for documenting a medication administration: Tranexamsäure |
 | [AKTIN_PR_vitamin_k_antagonists](StructureDefinition-aktin-pr-vitamin-k-antagonists.md) | **Vitamin K Antagonisten (AKTIN)**Profile for documenting a medication administration: Vitamin K Antagonisten |
 
-### Beispiel-Instanzen
+### Beispiele
 
-Zwei Storyboards beschreiben typische Verläufe in der Notaufnahme. Zu jedem gibt es ein Beispiel-Dokument, siehe [Beispiele Transitionsversion](#beispiele-transitionsversion).
-
-#### Storyboard 1: Einfache Distorsionsverletzung Sprunggelenk (Grad II), unfallchirurgisch
-
-Timo Kicker, geboren am 31.05.1996 in Dankbor, wohnhaft München, (demografische Angaben sind in der Episodenzu-sammenfassung teilweise maskiert) stellt sich am 17. Januar 2024 um 16:03 Uhr in der Notaufnahme des Krankenhauses selbst vor.
-
-Er hat beim Training des Fußballvereins mit dem linken Fuß ein Distorsionstrauma erlitten und wird von seinem Vereinskollegen humpelnd in die Notaufnahme gebracht. In der Notaufnahme wird MTS als Ersteinschätzungssystem eingesetzt, Timo wird als "grün" eingestuft. Als Leitsymptom wird die Verletzung der unteren Extremität mit CEDIS-Code 557 erhoben.
-
-Die vom Unfallchirurgen um 16:32 Uhr erhobene Anamnese ergibt keine weiteren Vorerkrankungen und keine regelmäßigen Medikamenteneinnahmen. Es werden in Anbetracht der Verletzungsschwere nur wenige Vitalparameter wie Atemfrequenz, Herzfrequenz oder Blutdruck erhoben. An Diagnostik wird eine CT-Untersuchung des Sprunggelenks durchgeführt um 16:50 Uhr durchgeführt. Nach erfolgtem Ausschluss einer Fraktur wird um 17:14 als Therapie eine Sprunggelenkorthese angelegt. Er erhält Diclofenac und Ibuprofen. Der Patient wird um 17:35 in die hausärztliche Versorgung entlassen.
-
-Als Entlassungsdiagnose wird die ICD-10 S93.48 „Distorsion oberes Sprunggelenk Ligamentum fibulotalare anterius inkomplett“ gestellt (SNOMED CT 52781000087103 Sprain of anterior talofibular ligament of left ankle).
-
-Für das Beispiel-Dokument sind folgende Angaben angenommen, die das Storyboard offen lässt:
-
-* Postleitzahl 80636, Patienten-ID, Versichertennummer, Fall- und Episodennummer sind fiktiv
-* Beginn der Beschwerden um 15:45 Uhr
-* Ersteinschätzung um 16:23 Uhr, MTS-Präsentationsdiagramm „Extremitätenprobleme“
-* Vitalparameter um 16:21 Uhr: Atemfrequenz 12/min, Herzfrequenz 80/min, Blutdruck 130/89 mmHg
-* Gabe von Diclofenac und Ibuprofen um 17:14 Uhr
-
-#### Storyboard 2: Urosepsis
-
-Am 16.01.2024 um 19:16 wird Frau Erna Meier, geboren am 12.09.1943, wohnhaft Gebaldwalde, (demografische Angaben sind in der Episodenzusammenfassung teilweise maskiert) durch einen RTW mit medizinisacher Begleitung in die Notaufnahme gebracht. Bei einem Hausbesuch im Pflegeheim hat der KV-Notdienst eine AZ-Verschlechterung festgestellt und den Patienten zur Versorgung in die Klinik eingewiesen. Anamnestisch schlechter seit etwa 2 Tagen.
-
-Die Ersteinschätzung wird um 19:21 nach Manchester Triage System durchgeführt und ergibt eine orange Einschätzung unter der dem Präsentationsdiagramm „Generelle Indikatoren“. Die Ersteinschätzungskraft erhebt folgende Vitalwerte:
-
-* Atemfrequenz 22/min
-* SpO2 91%
-* RRsys 93mmHg
-* HF 111/min
-* GCS von 3/4/5 = 12
-* Pupillen beidseits mittelweit, prompte Lichtreaktion
-* Körperkerntemperatur 39,2°C
-
-Als Leitsymptom wird die AZ-Verschlechterung mit dem CEDIS-Code 007 festgestellt.
-
-Um 19:30 wird die Patientin dem diensthabenden Internisten vorgestellt. Dieser erhebt folgende Anamnese. Die Patientin ist Bewohnerin eines Pflegeheims wegen eines schweren Schlaganfalles. An weiteren Vorerkrankungen ist ein Diabetes mellitus Typ 2, ein arterieller Hypertonus, eine chronische Niereninsuffizienz Stadium 2 bekannt. An Vormedikationen nimmt die Patienten Beloc zok mite, Ramipril, Furosemid, ASS und Metformin. Wegen Harnwegsinkontinenz erfolgt die Urinableitung über einen Blasendauerkatheter. Der Katheterurin ist trübe, dunkel eingefärbt und flockig. Die Patientin riecht nach Urin. Die Patientin ist somnolent und reagiert nur Verzögert auf Fragen, eine zielgerichtete Kommunikation ist nicht möglich. Allergien sind keine bekannt, eine Isolation wird nicht durchgeführt, da kein Verdacht auf einen multire-sistenten Keim besteht.
-
-Der Internist veranlasst eine Laboruntersuchung des Blutes 19:40, eine kapilläre BGA 19:45, einen Urinschnelltest 19:50, eine Urinkultur 19:50 und ein 12-Kanal-EKG 19:42. Bei der Untersuchung werden folgende Befunde erhoben:
-
-* Exsikkierter Patient, tachykard mit Fieber und Zeichen der Sepsis.
-
-Beginn der antibiotischen Therapie und Wechsel des Blasenkatheters.
-
-An Therapie erfolgt nach Urinkultur die Anlage von zwei Venenverweilkanülen,
-
-* die Infusion von Imipenem 1gr iv.,
-* weiterhin werden 2l kristalloide Vollelektrolytlösung E153 infundiert.
-
-Unter der Diagnose einer nosokomialen Urosepsis A41.58 mit septischem Schock R57.2 wird die Patientin um 21:04 auf der Intensivstation des Krankenhauses aufgenommen.
-
-Für das Beispiel-Dokument sind folgende Angaben angenommen, die das Storyboard offen lässt:
-
-* Postleitzahl 01999, Patienten-ID, Versichertennummer, Fall- und Episodennummer sind fiktiv
-* Beginn der Beschwerden am 14.01.2024
-* Der diastolische Blutdruck ist nicht erhoben
-* Gabe von Imipenem um 20:00 Uhr, Infusion der Vollelektrolytlösung von 20:00 bis 21:04 Uhr
-
-#### Beispiele Transitionsversion
-
-Zu jedem der beiden Storyboards gibt es ein vollständiges Dokument-Bundle nach der Transaktion Notaufnahmeregister Transitionsversion:
-
-* [Beispiel Storyboard 1: Distorsion Sprunggelenk](Bundle-aktin-beispiel-transitionsversion-storyboard1.md): Selbstvorstellung, Ersteinschätzung nach MTS (grün), Leitsymptom nach CEDIS, Atemfrequenz, Herzfrequenz und Blutdruck, CT des Sprunggelenks und Orthese als Wildcard „Maßnahme / Prozedur (SNOMED)“, Diclofenac und Ibuprofen, Entlassung in die hausärztliche Versorgung, Abschlussdiagnose nach ICD-10-GM.
-* [Beispiel Storyboard 2: Urosepsis](Bundle-aktin-beispiel-transitionsversion-storyboard2.md): Einweisung durch den KV-Notdienst, Rettungswagen mit medizinischer Begleitung, Ersteinschätzung nach MTS (orange), Vitalparameter mit GCS, Pupillenweite und Pupillenreaktion, Anforderung von BGA, EKG und Mikrobiologie, nicht durchgeführte Isolation mit `status = not-done`, Imipenem und Vollelektrolytlösung, Verlegung auf die Intensivstation, zwei Abschlussdiagnosen, dazu Notfallepisode mit Einsatznummer, Verweis auf das Notfalleinsatzprotokoll und Herkunftsangabe.
-* [Beispiel Präklinik zum Storyboard 2](Bundle-aktin-beispiel-prae-storyboard2.md): die präklinische Episodenzusammenfassung des Rettungsdienstes zum selben Fall, mit Einsatz, Notfallepisode, Erstbefund und Abschlussbefund, Verdachtsdiagnose und Infusion. Das Storyboard beschreibt die Notaufnahme, die präklinischen Angaben sind angenommen.
-* [QuestionnaireResponse zum Beispiel Präklinik](QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.md): Auszug der Erfassung, aus der das Dokument entstehen soll.
-
-Die Transitionsversion enthält nicht für jede Angabe der Storyboards ein Datenelement. Solche Angaben stehen im Text der Abschnitte, zum Beispiel Vorerkrankungen und Vormedikation. Diagnostik und Maßnahmen ohne eigenes Profil, im Storyboard 1 das CT des Sprunggelenks und die Orthese, sind mit dem Profil [Wildcard: Therapie](StructureDefinition-aktin-pr-wildcard-therapie.md) abgebildet. Beide nutzen die Wildcard „Maßnahme / Prozedur (SNOMED)“ aus dem Verzeichnis der Wildcards im ART-DECOR-Datensatz „Wildcard Elemente“ und tragen einen SNOMED-CT-Code der durchgeführten Prozedur. Im Storyboard 2 sind die Einsatznummer, der Verweis auf das Notfalleinsatzprotokoll und die Herkunftsangabe angenommen, siehe [Präklinische Daten in der Episodenzusammenfassung](emergencydepartment.md#praeklinik-verweis). Angaben, die die Storyboards nicht nennen, etwa einzelne Messwerte und Zeitpunkte, sind in den Beispielen angenommen.
-
-Die separate Instanz [Kopf-CT nicht durchgeführt](Procedure-BeispielCTKopfNichtDurchgefuehrt.md) zeigt eine nicht durchgeführte Prozedur mit `status = not-done`.
-
-| | | |
-| :--- | :--- | :--- |
-| **Beispiel-Instanz (Ressourcentyp-Name)** | **Beschreibung** | **Instanz von** |
-| [Questionnaire-aktin-qq-nokeda.html](Questionnaire-aktin-qq-nokeda.md) | **** |  |
-| [QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html](QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.md) | **** |  |
-| [Bundle-aktin-beispiel-prae-storyboard2.html](Bundle-aktin-beispiel-prae-storyboard2.md) | **** | Bundle (Präklinische Episodenzusammenfassung) |
-| [Bundle-aktin-beispiel-transitionsversion-storyboard1.html](Bundle-aktin-beispiel-transitionsversion-storyboard1.md) | **** | Bundle (Episodenzusammenfassung Notaufnahmeregister) |
-| [Bundle-aktin-beispiel-transitionsversion-storyboard2.html](Bundle-aktin-beispiel-transitionsversion-storyboard2.md) | **** | Bundle (Episodenzusammenfassung Notaufnahmeregister) |
-| [Procedure-BeispielCTKopfNichtDurchgefuehrt.html](Procedure-BeispielCTKopfNichtDurchgefuehrt.md) | **** | CT Kopf durchgeführt (AKTIN) |
+Storyboards und Beispiel-Instanzen stehen auf der Seite [Beispiele](examples.md).
 

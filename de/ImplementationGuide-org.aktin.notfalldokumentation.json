@@ -1025,6 +1025,18 @@
         "valueString" : "QuestionnaireResponse"
       }],
       "reference" : {
+        "reference" : "QuestionnaireResponse/aktin-beispiel-prae-trauma-qr"
+      },
+      "name" : "Beispiel Präklinik Trauma: QuestionnaireResponse (Auszug, Entwurf ohne klinische Prüfung)",
+      "description" : "Auszug einer QuestionnaireResponse zum Questionnaire Erfassung Notfalleinsatzprotokoll für einen Fahrradsturz mit Verdacht auf eine Fraktur des Unterarms. Die Antwort enthält nicht alle Pflichtfelder und trägt deshalb den Status in-progress. Der Verlauf ist für den Leitfaden entworfen und klinisch nicht geprüft.",
+      "exampleBoolean" : true
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "QuestionnaireResponse"
+      }],
+      "reference" : {
         "reference" : "QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr"
       },
       "name" : "Beispiel Präklinik zum Storyboard 2: QuestionnaireResponse (Auszug)",
@@ -1569,6 +1581,18 @@
       },
       "name" : "ConceptMap Präklinik: Pupillenweite ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT",
       "description" : "Ordnet die Codes der Werteliste „Pupillenweite“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), den Codes der Zielprofile zu. Die Werteliste beschreibt beide Augen in einer Angabe. Das Zielprofil führt je Auge eine Observation, das Modul legt deshalb aus einer Angabe zwei Observations mit demselben Wert an. Angaben, die einen Unterschied zwischen den Augen ausdrücken, haben kein Ziel. Sonderwerte wie „nicht untersucht“ und „nicht beurteilbar“ werden auf data-absent-reason abgebildet.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-prae-verdachtsdiagnosen"
+      },
+      "name" : "ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT",
+      "description" : "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 98 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion haben kein Ziel, weil die Werteliste die Körperregion nicht benennt.",
       "exampleBoolean" : false
     },
     {
@@ -5501,7 +5525,12 @@
       },
       {
         "nameUrl" : "profiles.html",
-        "title" : "Profile und Beispiele",
+        "title" : "Profile",
+        "generation" : "markdown"
+      },
+      {
+        "nameUrl" : "examples.html",
+        "title" : "Beispiele",
         "generation" : "markdown"
       },
       {

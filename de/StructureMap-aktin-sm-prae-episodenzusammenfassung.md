@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-episodenzusammenfassung",
   "status" : "draft",
-  "date" : "2026-12-16T11:33:40+00:00",
+  "date" : "2026-12-16T13:05:20+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -441,8 +441,159 @@
           "name" : "AbschnittMedikation",
           "variable" : ["qr", "bundle", "dokument", "patientVerweis", "einsatzVerweis"]
         }]
+      },
+      {
+        "name" : "hinweisLeeresDokument",
+        "source" : [{
+          "context" : "qr"
+        }],
+        "dependent" : [{
+          "name" : "HinweisLeeresDokument",
+          "variable" : ["qr", "dokument", "dokument"]
+        }],
+        "documentation" : "Entsteht kein Abschnitt, bekommt das Dokument den Abschnitt Hinweise (Composition.section ist 1..*)."
       }],
       "documentation" : "Kennung des Bundles, Composition, Person und Einsatz entstehen in einer Regel. So stehen die Composition an erster Stelle\r\nund die Verweise auf Person und Einsatz allen folgenden Regeln und Modulen zur Verfügung."
+    }]
+  },
+  {
+    "name" : "HinweisLeeresDokument",
+    "typeMode" : "none",
+    "documentation" : "Hat keines der Module einen Abschnitt angelegt, trägt das Dokument einen Abschnitt Hinweise ohne Einträge.\r\nDer Text sagt, dass keine Angaben vorliegen, nicht dass nichts erhoben wurde. Die Warnung steht zuerst, denn nach der ersten Regel ist die Bedingung nicht mehr erfüllt.\r\nAbschnittscode: LOINC 48767-8 (Annotation comment), wie im Profil aktin-pr-prae-episodenzusammenfassung.",
+    "input" : [{
+      "name" : "qr",
+      "type" : "QuestionnaireResponse",
+      "mode" : "source"
+    },
+    {
+      "name" : "komposition",
+      "type" : "Composition",
+      "mode" : "source"
+    },
+    {
+      "name" : "dokument",
+      "type" : "Composition",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "warnungLeeresDokument",
+      "source" : [{
+        "context" : "komposition",
+        "condition" : "section.empty()",
+        "logMessage" : "'WARNUNG: Die QuestionnaireResponse enthält keine Angaben für einen Abschnitt des Dokuments. Das Dokument bekommt nur den Abschnitt Hinweise'"
+      }]
+    },
+    {
+      "name" : "hinweisAbschnitt",
+      "source" : [{
+        "context" : "komposition",
+        "condition" : "section.empty()"
+      }],
+      "target" : [{
+        "context" : "dokument",
+        "contextType" : "variable",
+        "element" : "section",
+        "variable" : "abschnitt"
+      }],
+      "rule" : [{
+        "name" : "titel",
+        "source" : [{
+          "context" : "qr"
+        }],
+        "target" : [{
+          "context" : "abschnitt",
+          "contextType" : "variable",
+          "element" : "title",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Hinweise"
+          }]
+        }]
+      },
+      {
+        "name" : "code",
+        "source" : [{
+          "context" : "qr"
+        }],
+        "target" : [{
+          "context" : "abschnitt",
+          "contextType" : "variable",
+          "element" : "code",
+          "variable" : "code"
+        },
+        {
+          "context" : "code",
+          "contextType" : "variable",
+          "element" : "coding",
+          "variable" : "c"
+        },
+        {
+          "context" : "c",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "http://loinc.org"
+          }]
+        },
+        {
+          "context" : "c",
+          "contextType" : "variable",
+          "element" : "code",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "48767-8"
+          }]
+        },
+        {
+          "context" : "c",
+          "contextType" : "variable",
+          "element" : "display",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Annotation comment [Interpretation] Narrative"
+          }]
+        },
+        {
+          "context" : "code",
+          "contextType" : "variable",
+          "element" : "text",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Hinweise"
+          }]
+        }]
+      },
+      {
+        "name" : "text",
+        "source" : [{
+          "context" : "qr"
+        }],
+        "target" : [{
+          "context" : "abschnitt",
+          "contextType" : "variable",
+          "element" : "text",
+          "variable" : "text"
+        },
+        {
+          "context" : "text",
+          "contextType" : "variable",
+          "element" : "status",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "generated"
+          }]
+        },
+        {
+          "context" : "text",
+          "contextType" : "variable",
+          "element" : "div",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "<div xmlns=\"http://www.w3.org/1999/xhtml\">Die Antwort enthält keine Angaben zu Vitalparametern, Befunden, Verdachtsdiagnosen und Medikation.</div>"
+          }]
+        }]
+      }]
     }]
   },
   {
@@ -1626,7 +1777,7 @@
       "source" : [{
         "context" : "qr",
         "condition" : "authored.exists() and (authored.toString().length() <= 10)",
-        "logMessage" : "'authored ohne Uhrzeit: Das Bundle bekommt keinen Zeitstempel'"
+        "logMessage" : "'WARNUNG: authored ohne Uhrzeit: Das Bundle bekommt keinen Zeitstempel'"
       }]
     },
     {
@@ -1642,7 +1793,7 @@
       "source" : [{
         "context" : "qr",
         "condition" : "authored.empty()",
-        "logMessage" : "'authored fehlt: Dokumentdatum, Zeitstempel des Bundles und die Ersatzzeitpunkte der Befunde entfallen'"
+        "logMessage" : "'WARNUNG: authored fehlt: Dokumentdatum, Zeitstempel des Bundles und die Ersatzzeitpunkte der Befunde entfallen'"
       }]
     },
     {
@@ -1658,7 +1809,7 @@
       "source" : [{
         "context" : "qr",
         "condition" : "item.where(linkId = 'Strukturdaten').item.where(linkId = 'ProjektID').answer.empty()",
-        "logMessage" : "'Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor'"
+        "logMessage" : "'WARNUNG: Projekt-ID (5004) fehlt: Der Standort des Rettungsmittels entsteht nicht, das Dokument hat keinen Autor'"
       }]
     },
     {

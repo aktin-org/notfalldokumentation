@@ -1,0 +1,606 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Beispiele - AKTIN Notfalldokumentation v2.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+<link href="assets/css/artdecor.css" rel="stylesheet"/>
+<link href="assets/css/decor.css" rel="stylesheet"/>
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"8"}
+    h3,h4,h5,h6{--heading-prefix:"8"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+                <div id="project-nav">
+          <a id="project-logo" no-external="true" href="http://aktin.org"><img height="60" alt="AKTIN.org" src="assets/images/aktin-hl7-artdecor-logo.png"/> </a>
+        </div>
+
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="60" alt="AKTIN.org" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <!--
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+        -->      
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">AKTIN Notfalldokumentation</span>
+            <br/>
+            <span style="display:inline-block;">2.0.0 - ci-build
+
+
+
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Startseite</a>
+  </li>
+  <li>
+    <a href="introduction.html">Einführung</a>
+  </li>
+  <li>
+    <a href="technicalbackground.html">Technischer Hintergrund</a>
+  </li>
+  <li>
+    <a href="scenarios.html">Datenmodelle / Szenarien</a>
+  </li>
+  <li>
+    <a href="emergencydepartment.html">Notaufnahme</a>
+  </li>
+  <li>
+    <a href="prehospital.html">Präklinik</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Technische Artefakte
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="profiles.html">Profile</a>
+      </li>
+      <li>
+        <a href="examples.html">Beispiele</a>
+      </li>
+      <li>
+        <a href="fmlmodules.html">FHIR Mapping Language Module</a>
+      </li>
+      <li>
+        <a href="registrymessages.html">Registermeldungen</a>
+      </li>
+      <li>
+        <a href="extensions.html">Extensions</a>
+      </li>
+      <li>
+        <a href="terminology.html">Terminologien</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Beispiele</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">AKTIN Notfalldokumentation - Local Development build (v2.0.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='http://aktin.org/fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Beispiele</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#storyboard-1-einfache-distorsionsverletzung-sprunggelenk-grad-ii-unfallchirurgisch" id="markdown-toc-storyboard-1-einfache-distorsionsverletzung-sprunggelenk-grad-ii-unfallchirurgisch">Storyboard 1: Einfache Distorsionsverletzung Sprunggelenk (Grad II), unfallchirurgisch</a></li>
+  <li><a href="#storyboard-2-urosepsis" id="markdown-toc-storyboard-2-urosepsis">Storyboard 2: Urosepsis</a></li>
+  <li><a href="#storyboard-2-urosepsis-rettungsdiensteinsatz" id="markdown-toc-storyboard-2-urosepsis-rettungsdiensteinsatz">Storyboard 2, Urosepsis (Rettungsdiensteinsatz)</a></li>
+  <li><a href="#storyboard-3-fahrradsturz-mit-verdacht-auf-unterarmfraktur-rettungsdiensteinsatz" id="markdown-toc-storyboard-3-fahrradsturz-mit-verdacht-auf-unterarmfraktur-rettungsdiensteinsatz">Storyboard 3, Fahrradsturz mit Verdacht auf Unterarmfraktur (Rettungsdiensteinsatz)</a></li>
+  <li><a href="#analgesie-im-einsatz-testfall-mit-medikation-und-bewusstseinslage" id="markdown-toc-analgesie-im-einsatz-testfall-mit-medikation-und-bewusstseinslage">Analgesie im Einsatz: Testfall mit Medikation und Bewusstseinslage</a></li>
+  <li><a href="#hinweise-zu-den-beispielen" id="markdown-toc-hinweise-zu-den-beispielen">Hinweise zu den Beispielen</a></li>
+  <li><a href="#alle-beispiel-instanzen" id="markdown-toc-alle-beispiel-instanzen">Alle Beispiel-Instanzen</a></li>
+</ul>
+
+</div>
+<p>Die Beispiele dieses Leitfadens folgen Storyboards. Ein Storyboard erzählt einen Behandlungsfall von Anfang bis Ende. Zu jedem Storyboard zeigt diese Seite erstens die Erzählung, zweitens die Angaben, die für das Beispiel angenommen wurden, und drittens die Beispiel-Instanzen, die daraus entstanden sind.</p>
+
+<table class="table table-bordered table-condensed">
+  <thead>
+    <tr>
+      <th>Storyboard</th>
+      <th>Szenario</th>
+      <th>Beispiel-Instanzen</th>
+      <th>Datenelemente mit Angabe</th>
+      <th>FHIR-Ressourcen im Dokument</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="#storyboard1">Storyboard 1: Distorsion Sprunggelenk</a></td>
+      <td>Notaufnahme</td>
+      <td><a href="Bundle-aktin-beispiel-transitionsversion-storyboard1.html">Episodenzusammenfassung</a></td>
+      <td>31</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <td><a href="#storyboard2">Storyboard 2: Urosepsis</a></td>
+      <td>Notaufnahme</td>
+      <td><a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html">Episodenzusammenfassung</a></td>
+      <td>42</td>
+      <td>31</td>
+    </tr>
+    <tr>
+      <td><a href="#storyboard2-praeklinik">Storyboard 2, Urosepsis (Rettungsdiensteinsatz)</a></td>
+      <td>Präklinik</td>
+      <td><a href="QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html">QuestionnaireResponse</a>, <a href="Bundle-aktin-beispiel-prae-storyboard2.html">präklinische Episodenzusammenfassung</a></td>
+      <td>46, davon 40 Priorität 1</td>
+      <td>29</td>
+    </tr>
+    <tr>
+      <td><a href="#storyboard3-praeklinik">Storyboard 3, Fahrradsturz (Rettungsdiensteinsatz)</a>, Entwurf ohne klinische Prüfung</td>
+      <td>Präklinik</td>
+      <td><a href="QuestionnaireResponse-aktin-beispiel-prae-trauma-qr.html">QuestionnaireResponse</a></td>
+      <td>48, davon 43 Priorität 1</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <td><a href="#testfall-minimal">Analgesie im Einsatz</a></td>
+      <td>Präklinik</td>
+      <td>Testfall im Repository</td>
+      <td>13, davon 12 Priorität 1</td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Zu den Zahlen.</strong> „Datenelemente mit Angabe“ zählt die Datenelemente des jeweiligen Datensatzes, zu denen das Beispiel eine Angabe enthält. Ein mehrfach dokumentiertes Element zählt je Vorkommen, zum Beispiel jede der beiden Abschlussdiagnosen im Storyboard 2. In der Notaufnahme sind es die Datenelemente der Transaktion Notaufnahmeregister Transitionsversion, die im Dokument einen Wert tragen. Die Zuordnung folgt der <a href="ConceptMap-aktin-cm-notaufnahmeregister-transitionsversion.html">ConceptMap vom Datensatz zu den Profilen</a>. Gruppen ohne eigenen Wert zählen nicht. Die Einsatznummer und der Verweis auf das Notfalleinsatzprotokoll im Storyboard 2 gehören nicht zum Datensatz der Transitionsversion und sind nicht mitgezählt. In der Präklinik sind es die Felder der QuestionnaireResponse mit einer Antwort. Die Spalte nennt dort auch, wie viele dieser Felder zur ersten Umsetzungsstufe (Priorität 1) gehören. Die übrigen sind Angaben zum Einsatz und zur Person, die das Dokument für Einsatz, Notfallepisode und Person braucht, zum Beispiel Einsatznummer, Alarmierung, Patientenübergabe und Postleitzahl.</p>
+
+<p>„FHIR-Ressourcen im Dokument“ zählt alle Einträge des Dokument-Bundles einschließlich der Composition. Es entstehen weniger Ressourcen als Datenelemente, weil mehrere Elemente in eine Ressource eingehen: in der Präklinik Name, Geschlecht und Geburtsdatum in die Person, in beiden Szenarien systolischer und diastolischer Wert in den Blutdruck, Summe und Einzelwerte in die Glasgow Coma Scale.</p>
+
+<p>Die Storyboards 1 und 2 beschreiben typische Verläufe in der Notaufnahme. Die präklinischen Verläufe sind für diesen Leitfaden entworfen. Alle Personen und Kennungen sind fiktiv.</p>
+
+<p><a name="storyboard1"> </a></p>
+
+<h3 id="storyboard-1-einfache-distorsionsverletzung-sprunggelenk-grad-ii-unfallchirurgisch">Storyboard 1: Einfache Distorsionsverletzung Sprunggelenk (Grad II), unfallchirurgisch</h3>
+
+<p>Timo Kicker, geboren am 31.05.1996 in Dankbor, wohnhaft München, (demografische Angaben sind in der Episodenzusammenfassung teilweise maskiert) stellt sich am 17. Januar 2024 um 16:03 Uhr in der Notaufnahme des Krankenhauses selbst vor.</p>
+
+<p>Er hat beim Training des Fußballvereins mit dem linken Fuß ein Distorsionstrauma erlitten und wird von seinem Vereinskollegen humpelnd in die Notaufnahme gebracht. In der Notaufnahme wird MTS als Ersteinschätzungssystem eingesetzt, Timo wird als "grün" eingestuft. Als Leitsymptom wird die Verletzung der unteren Extremität mit CEDIS-Code 557 erhoben.</p>
+
+<p>Die vom Unfallchirurgen um 16:32 Uhr erhobene Anamnese ergibt keine weiteren Vorerkrankungen und keine regelmäßigen Medikamenteneinnahmen. Es werden in Anbetracht der Verletzungsschwere nur wenige Vitalparameter wie Atemfrequenz, Herzfrequenz oder Blutdruck erhoben. An Diagnostik wird um 16:50 Uhr eine CT-Untersuchung des Sprunggelenks durchgeführt. Nach erfolgtem Ausschluss einer Fraktur wird um 17:14 Uhr als Therapie eine Sprunggelenkorthese angelegt. Er erhält Diclofenac und Ibuprofen. Der Patient wird um 17:35 Uhr in die hausärztliche Versorgung entlassen.</p>
+
+<p>Als Entlassungsdiagnose wird die ICD-10 S93.48 „Distorsion oberes Sprunggelenk Ligamentum fibulotalare anterius inkomplett“ gestellt (SNOMED CT 52781000087103 Sprain of anterior talofibular ligament of left ankle).</p>
+
+<h4 id="für-das-beispiel-angenommene-angaben">Für das Beispiel angenommene Angaben</h4>
+
+<p>Das Storyboard lässt folgende Angaben offen:</p>
+
+<ul>
+  <li>Postleitzahl 80636, Patienten-ID, Versichertennummer, Fall- und Episodennummer sind fiktiv</li>
+  <li>Beginn der Beschwerden um 15:45 Uhr</li>
+  <li>Ersteinschätzung um 16:23 Uhr, MTS-Präsentationsdiagramm „Extremitätenprobleme“</li>
+  <li>Vitalparameter um 16:21 Uhr: Atemfrequenz 12/min, Herzfrequenz 80/min, Blutdruck 130/89 mmHg</li>
+  <li>Gabe von Diclofenac und Ibuprofen um 17:14 Uhr</li>
+</ul>
+
+<h4 id="beispiel-instanzen">Beispiel-Instanzen</h4>
+
+<ul>
+  <li><a href="Bundle-aktin-beispiel-transitionsversion-storyboard1.html">Beispiel Storyboard 1: Distorsion Sprunggelenk</a>: Dokument-Bundle nach der Transaktion Notaufnahmeregister Transitionsversion mit Selbstvorstellung, Ersteinschätzung nach MTS (grün), Leitsymptom nach CEDIS, Atemfrequenz, Herzfrequenz und Blutdruck, CT des Sprunggelenks und Orthese als Wildcard „Maßnahme / Prozedur (SNOMED)“, Diclofenac und Ibuprofen, Entlassung in die hausärztliche Versorgung und Abschlussdiagnose nach ICD-10-GM.</li>
+</ul>
+
+<p><a name="storyboard2"> </a></p>
+
+<h3 id="storyboard-2-urosepsis">Storyboard 2: Urosepsis</h3>
+
+<p>Am 16.01.2024 um 19:16 wird Frau Erna Meier, geboren am 12.09.1943, wohnhaft Gebaldwalde, (demografische Angaben sind in der Episodenzusammenfassung teilweise maskiert) durch einen RTW mit medizinischer Begleitung in die Notaufnahme gebracht. Bei einem Hausbesuch im Pflegeheim hat der KV-Notdienst eine AZ-Verschlechterung festgestellt und die Patientin zur Versorgung in die Klinik eingewiesen. Anamnestisch schlechter seit etwa 2 Tagen.</p>
+
+<p>Die Ersteinschätzung wird um 19:21 nach Manchester Triage System durchgeführt und ergibt eine orange Einschätzung unter dem Präsentationsdiagramm „Generelle Indikatoren“. Die Ersteinschätzungskraft erhebt folgende Vitalwerte:</p>
+
+<ul>
+  <li>Atemfrequenz 22/min</li>
+  <li>SpO2 91%</li>
+  <li>RRsys 93mmHg</li>
+  <li>HF 111/min</li>
+  <li>GCS von 3/4/5 = 12</li>
+  <li>Pupillen beidseits mittelweit, prompte Lichtreaktion</li>
+  <li>Körperkerntemperatur 39,2°C</li>
+</ul>
+
+<p>Als Leitsymptom wird die AZ-Verschlechterung mit dem CEDIS-Code 007 festgestellt.</p>
+
+<p>Um 19:30 wird die Patientin dem diensthabenden Internisten vorgestellt. Dieser erhebt folgende Anamnese: Die Patientin ist Bewohnerin eines Pflegeheims wegen eines schweren Schlaganfalles. An weiteren Vorerkrankungen ist ein Diabetes mellitus Typ 2, ein arterieller Hypertonus, eine chronische Niereninsuffizienz Stadium 2 bekannt. An Vormedikationen nimmt die Patientin Beloc zok mite, Ramipril, Furosemid, ASS und Metformin. Wegen Harnwegsinkontinenz erfolgt die Urinableitung über einen Blasendauerkatheter. Der Katheterurin ist trübe, dunkel eingefärbt und flockig. Die Patientin riecht nach Urin. Die Patientin ist somnolent und reagiert nur verzögert auf Fragen, eine zielgerichtete Kommunikation ist nicht möglich. Allergien sind keine bekannt, eine Isolation wird nicht durchgeführt, da kein Verdacht auf einen multiresistenten Keim besteht.</p>
+
+<p>Der Internist veranlasst eine Laboruntersuchung des Blutes 19:40, eine kapilläre BGA 19:45, einen Urinschnelltest 19:50, eine Urinkultur 19:50 und ein 12-Kanal-EKG 19:42. Bei der Untersuchung werden folgende Befunde erhoben:</p>
+
+<ul>
+  <li>Exsikkierte Patientin, tachykard mit Fieber und Zeichen der Sepsis.</li>
+</ul>
+
+<p>Beginn der antibiotischen Therapie und Wechsel des Blasenkatheters.</p>
+
+<p>An Therapie erfolgt nach Urinkultur die Anlage von zwei Venenverweilkanülen,</p>
+
+<ul>
+  <li>die Infusion von Imipenem 1gr iv.,</li>
+  <li>weiterhin werden 2l kristalloide Vollelektrolytlösung E153 infundiert.</li>
+</ul>
+
+<p>Unter der Diagnose einer nosokomialen Urosepsis A41.58 mit septischem Schock R57.2 wird die Patientin um 21:04 auf der Intensivstation des Krankenhauses aufgenommen.</p>
+
+<h4 id="für-das-beispiel-angenommene-angaben-1">Für das Beispiel angenommene Angaben</h4>
+
+<p>Das Storyboard lässt folgende Angaben offen:</p>
+
+<ul>
+  <li>Postleitzahl 01999, Patienten-ID, Versichertennummer, Fall- und Episodennummer sind fiktiv</li>
+  <li>Beginn der Beschwerden am 14.01.2024</li>
+  <li>Der diastolische Blutdruck ist nicht erhoben</li>
+  <li>Gabe von Imipenem um 20:00 Uhr, Infusion der Vollelektrolytlösung von 20:00 bis 21:04 Uhr</li>
+  <li>Einsatznummer, Verweis auf das Notfalleinsatzprotokoll und Herkunftsangabe, siehe <a href="emergencydepartment.html#praeklinik-verweis">Präklinische Daten in der Episodenzusammenfassung</a></li>
+</ul>
+
+<h4 id="beispiel-instanzen-1">Beispiel-Instanzen</h4>
+
+<ul>
+  <li><a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html">Beispiel Storyboard 2: Urosepsis</a>: Dokument-Bundle nach der Transaktion Notaufnahmeregister Transitionsversion mit Einweisung durch den KV-Notdienst, Rettungswagen mit medizinischer Begleitung, Ersteinschätzung nach MTS (orange), Vitalparametern mit GCS, Pupillenweite und Pupillenreaktion, Anforderung von BGA, EKG und Mikrobiologie, nicht durchgeführter Isolation mit <code class="language-plaintext highlighter-rouge">status = not-done</code>, Imipenem und Vollelektrolytlösung, Verlegung auf die Intensivstation und zwei Abschlussdiagnosen. Dazu kommen die Notfallepisode mit Einsatznummer, der Verweis auf das Notfalleinsatzprotokoll und die Herkunftsangabe.</li>
+</ul>
+
+<p><a name="storyboard2-praeklinik"> </a></p>
+
+<h3 id="storyboard-2-urosepsis-rettungsdiensteinsatz">Storyboard 2, Urosepsis (Rettungsdiensteinsatz)</h3>
+
+<p>Dieses Storyboard erzählt denselben Fall aus der Sicht des Rettungsdienstes. Das Storyboard 2 nennt nur die Einweisung durch den KV-Notdienst und die Ankunft mit dem Rettungswagen. Der Verlauf des Einsatzes ist für diesen Leitfaden entworfen.</p>
+
+<p>Am 16.01.2024 um 18:38 Uhr wird ein Rettungswagen in ein Pflegeheim in Gebaldwalde alarmiert. Der KV-Notdienst hat bei der Bewohnerin Erna Meier, 80 Jahre alt, eine Verschlechterung des Allgemeinzustands festgestellt und sie in die Klinik eingewiesen.</p>
+
+<p>Um 18:49 Uhr erhebt die Besatzung am Pflegebett den Erstbefund. Die Patientin reagiert auf Ansprache, sie ist verwirrt und öffnet die Augen auf Aufforderung. Die Besatzung dokumentiert:</p>
+
+<ul>
+  <li>Bewusstseinslage „reagiert auf Ansprache“, GCS 3/4/5 = 12</li>
+  <li>Pupillen beidseits mittelweit, Lichtreaktion beidseits prompt</li>
+  <li>Atemfrequenz 24/min</li>
+  <li>SpO₂ 89 % bei Raumluft</li>
+  <li>Blutdruck 90/55 mmHg</li>
+  <li>Herzfrequenz 112/min</li>
+  <li>Körperkerntemperatur 38,9 °C</li>
+  <li>Blutzucker 148 mg/dl</li>
+  <li>qSOFA 3 Punkte</li>
+</ul>
+
+<p>Als Verdachtsdiagnose hält die Besatzung „Sepsis/sept. Schock“ fest. Die Patientin erhält Sauerstoff und über einen venösen Zugang 500 ml Vollelektrolytlösung.</p>
+
+<p>Um 19:16 Uhr übergibt die Besatzung die Patientin in der Notaufnahme. Der Abschlussbefund bei Übergabe lautet:</p>
+
+<ul>
+  <li>Bewusstseinslage unverändert „reagiert auf Ansprache“, GCS 12</li>
+  <li>Atemfrequenz 22/min</li>
+  <li>SpO₂ 93 % unter Sauerstoff</li>
+  <li>Blutdruck 95/58 mmHg</li>
+  <li>Herzfrequenz 106/min</li>
+</ul>
+
+<p>Die Notaufnahme erhebt fünf Minuten später ihre eigenen Werte, siehe <a href="#storyboard2">Storyboard 2</a>.</p>
+
+<h4 id="für-das-beispiel-angenommene-angaben-2">Für das Beispiel angenommene Angaben</h4>
+
+<ul>
+  <li>Projekt-ID des Standorts und Einsatznummer sind fiktiv</li>
+  <li>Postleitzahl, Geburtsdatum und Versichertennummer entsprechen dem Beispiel der Notaufnahme</li>
+  <li>Die QuestionnaireResponse ist ein Auszug. Sie trägt den Status <code class="language-plaintext highlighter-rouge">in-progress</code>, weil sie nicht alle Pflichtfelder des Notfalleinsatzprotokolls enthält</li>
+</ul>
+
+<h4 id="beispiel-instanzen-2">Beispiel-Instanzen</h4>
+
+<ul>
+  <li><a href="QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html">QuestionnaireResponse zum Beispiel Präklinik</a>: die Erfassung im Notfalleinsatzprotokoll als Antwort auf das Questionnaire <a href="Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html">Erfassung Notfalleinsatzprotokoll</a>.</li>
+  <li><a href="Bundle-aktin-beispiel-prae-storyboard2.html">Beispiel Präklinik zum Storyboard 2</a>: die präklinische Episodenzusammenfassung als Dokument-Bundle mit Einsatz, Notfallepisode, Standort, Erstbefund und Abschlussbefund, Verdachtsdiagnose und Infusion.</li>
+</ul>
+
+<p>Beide Instanzen bilden ein Paar. Die <a href="fmlmodules.html">FHIR Mapping Language Module</a> erzeugen aus der QuestionnaireResponse das Dokument. Das Paar dient zugleich als Testfall der Transformation.</p>
+
+<p><a name="storyboard3-praeklinik"> </a></p>
+
+<h3 id="storyboard-3-fahrradsturz-mit-verdacht-auf-unterarmfraktur-rettungsdiensteinsatz">Storyboard 3, Fahrradsturz mit Verdacht auf Unterarmfraktur (Rettungsdiensteinsatz)</h3>
+
+<div class="alert alert-warning" role="alert">
+  <p><strong>Entwurf ohne klinische Prüfung.</strong> Dieser Verlauf ist für den Leitfaden entworfen. Messwerte, Medikation und Dosis sind angenommen und klinisch nicht geprüft.</p>
+</div>
+
+<p>Am 08.06.2024 um 14:12 Uhr wird ein Rettungswagen zu einem Radweg alarmiert. Paula Radtke, 35 Jahre alt, ist mit dem Fahrrad gestürzt und hat sich mit dem rechten Arm abgefangen. Das Handgelenk ist geschwollen und steht in Fehlstellung, andere Verletzungen gibt sie nicht an.</p>
+
+<p>Um 14:24 Uhr erhebt die Besatzung den Erstbefund. Die Patientin ist wach, orientiert und ängstlich. Die Besatzung dokumentiert:</p>
+
+<ul>
+  <li>Bewusstseinslage „wach“, GCS 4/5/6 = 15</li>
+  <li>Atmung unauffällig, Atemfrequenz 18/min, SpO₂ 98 % bei Raumluft</li>
+  <li>Blutdruck 138/86 mmHg, Herzfrequenz 98/min, rhythmisch</li>
+  <li>Hautbefund unauffällig</li>
+  <li>Psychischer Zustand „ängstlich“</li>
+  <li>Schmerz 7 auf der numerischen Skala, nicht tolerabel</li>
+</ul>
+
+<p>Als Verdachtsdiagnose hält die Besatzung eine mittelschwere Verletzung der oberen Extremität fest. Die Patientin erhält über einen venösen Zugang 7,5 mg Piritramid und 500 ml Vollelektrolytlösung. Der Arm wird geschient.</p>
+
+<p>Um 14:58 Uhr übergibt die Besatzung die Patientin in der Notaufnahme. Der Abschlussbefund bei Übergabe lautet:</p>
+
+<ul>
+  <li>Bewusstseinslage „wach“, GCS 15</li>
+  <li>Atemfrequenz 16/min, SpO₂ 98 % bei Raumluft</li>
+  <li>Blutdruck 128/80 mmHg, Herzfrequenz 84/min</li>
+  <li>Schmerz 3 auf der numerischen Skala</li>
+</ul>
+
+<h4 id="für-das-beispiel-angenommene-angaben-3">Für das Beispiel angenommene Angaben</h4>
+
+<ul>
+  <li>Alle Angaben zur Person, die Projekt-ID des Standorts und die Einsatznummer sind fiktiv</li>
+  <li>Eine Versichertennummer ist nicht erfasst</li>
+  <li>Die Schienung steht nur in der Erzählung. Maßnahmen gehören nicht zur ersten Umsetzungsstufe und fehlen in der QuestionnaireResponse</li>
+  <li>Die QuestionnaireResponse ist ein Auszug und trägt den Status <code class="language-plaintext highlighter-rouge">in-progress</code></li>
+</ul>
+
+<h4 id="beispiel-instanzen-3">Beispiel-Instanzen</h4>
+
+<ul>
+  <li><a href="QuestionnaireResponse-aktin-beispiel-prae-trauma-qr.html">QuestionnaireResponse zum Beispiel Präklinik Trauma</a>: die Erfassung im Notfalleinsatzprotokoll.</li>
+</ul>
+
+<p>Die Transformation erzeugt aus dieser QuestionnaireResponse ein Dokument mit 30 Ressourcen: 16 Einträge im Abschnitt Vitalparameter und Scores, sechs im Abschnitt Befunde, eine Verdachtsdiagnose und zwei Gaben im Abschnitt Medikation. Das Dokument ist noch nicht als Beispiel-Instanz veröffentlicht.</p>
+
+<p><strong>Was der Fall zeigt.</strong> Die Verdachtsdiagnose trägt den Code 2702 der Spezifikation. Sein Anzeigename lautet nur „mittel“. Dass die obere Extremität gemeint ist, ergibt sich allein aus dem Code. Im Dokument steht deshalb als Text der Diagnose „mittel“. Der Punkt ist der Sektion zur Entscheidung vorgelegt.</p>
+
+<p><a name="testfall-minimal"> </a></p>
+
+<h3 id="analgesie-im-einsatz-testfall-mit-medikation-und-bewusstseinslage">Analgesie im Einsatz: Testfall mit Medikation und Bewusstseinslage</h3>
+
+<p>Dieser Verlauf ist kein klinisch vollständiges Storyboard. Er wurde entworfen, um die Transformation an zwei Abschnitten zu prüfen, und zeigt drei Besonderheiten der Dokumentation.</p>
+
+<p>Eine Patientin, geboren am 12.09.1943, wird am 16.01.2024 vom Rettungsdienst versorgt. Im Erstbefund um 18:49 Uhr reagiert sie auf Ansprache. Sie ist mit Analgetika vorbehandelt. Die Besatzung gibt 0,1 mg Fentanyl intravenös und 500 ml Vollelektrolytlösung. Im Abschlussbefund um 19:16 Uhr ist die Bewusstseinslage nicht beurteilbar.</p>
+
+<p>Was der Fall zeigt:</p>
+
+<ul>
+  <li><strong>Vorbehandlung ohne Dosis.</strong> „Vorbehandelt mit Analgetika“ ist im Protokoll eine Medikamentengabe ohne Wirkstoff und ohne Dosis.</li>
+  <li><strong>Dosis als Freitext.</strong> „0,1 mg“ und „500 ml“ sind im Protokoll Text. Die Transformation übernimmt den Text und erzeugt daraus zusätzlich eine Menge mit Einheit.</li>
+  <li><strong>Sonderwert statt Befund.</strong> „Nicht beurteilbar“ wird zu einer Observation ohne Wert mit <code class="language-plaintext highlighter-rouge">dataAbsentReason</code>.</li>
+</ul>
+
+<p>Der Fall ist nicht als Beispiel-Instanz veröffentlicht. Die QuestionnaireResponse und das erwartete Dokument liegen im Repository im Ordner <code class="language-plaintext highlighter-rouge">translationstests/minimal</code>. Wie die Medikamentengabe im Datensatz gruppiert ist, erläutert der Abschnitt <a href="prehospital.html#korrektur">Korrekturen am originalen DIVI/MIND-Datensatz</a> an einem weiteren Beispiel mit Fentanyl, Midazolam und Adrenalin.</p>
+
+<h3 id="hinweise-zu-den-beispielen">Hinweise zu den Beispielen</h3>
+
+<p>Die Transitionsversion enthält nicht für jede Angabe der Storyboards ein Datenelement. Solche Angaben stehen im Text der Abschnitte, zum Beispiel Vorerkrankungen und Vormedikation. Diagnostik und Maßnahmen ohne eigenes Profil, im Storyboard 1 das CT des Sprunggelenks und die Orthese, sind mit dem Profil <a href="StructureDefinition-aktin-pr-wildcard-therapie.html">Wildcard: Therapie</a> abgebildet. Beide nutzen die Wildcard „Maßnahme / Prozedur (SNOMED)“ aus dem Verzeichnis der Wildcards im ART-DECOR-Datensatz „Wildcard Elemente“ und tragen einen SNOMED-CT-Code der durchgeführten Prozedur. Angaben, die die Storyboards nicht nennen, etwa einzelne Messwerte und Zeitpunkte, sind in den Beispielen angenommen.</p>
+
+<p>Die separate Instanz <a href="Procedure-BeispielCTKopfNichtDurchgefuehrt.html">Kopf-CT nicht durchgeführt</a> zeigt eine nicht durchgeführte Prozedur mit <code class="language-plaintext highlighter-rouge">status = not-done</code>.</p>
+
+<p><strong>Klinische Prüfung.</strong> Die angenommenen Werte sind auf Stimmigkeit zwischen Rettungsdienst und Notaufnahme geprüft. Eine klinische Zweitprüfung der Beispiele steht aus.</p>
+
+<h3 id="alle-beispiel-instanzen">Alle Beispiel-Instanzen</h3>
+
+<table style="border-collapse: collapse; width: 100%" border="1">
+<thead>
+<tr style="text-align: left;">
+  <td><strong>Beispiel-Instanz (Ressourcentyp-Name)</strong></td>
+  <td><strong>Beschreibung</strong></td>
+  <td><strong>Instanz von</strong></td>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="Questionnaire-aktin-qq-nokeda.html">Questionnaire-aktin-qq-nokeda.html</a></td>
+  <td><strong></strong><p></p></td>
+  <td></td>
+</tr><tr>
+  <td><a href="QuestionnaireResponse-aktin-beispiel-prae-trauma-qr.html">QuestionnaireResponse-aktin-beispiel-prae-trauma-qr.html</a></td>
+  <td><strong></strong><p></p></td>
+  <td></td>
+</tr><tr>
+  <td><a href="QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html">QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html</a></td>
+  <td><strong></strong><p></p></td>
+  <td></td>
+</tr><tr>
+  <td><a href="Bundle-aktin-beispiel-prae-storyboard2.html">Bundle-aktin-beispiel-prae-storyboard2.html</a></td>
+  <td><strong></strong><p></p></td>
+  <td>Bundle (Präklinische Episodenzusammenfassung)</td>
+</tr><tr>
+  <td><a href="Bundle-aktin-beispiel-transitionsversion-storyboard1.html">Bundle-aktin-beispiel-transitionsversion-storyboard1.html</a></td>
+  <td><strong></strong><p></p></td>
+  <td>Bundle (Episodenzusammenfassung Notaufnahmeregister)</td>
+</tr><tr>
+  <td><a href="Bundle-aktin-beispiel-transitionsversion-storyboard2.html">Bundle-aktin-beispiel-transitionsversion-storyboard2.html</a></td>
+  <td><strong></strong><p></p></td>
+  <td>Bundle (Episodenzusammenfassung Notaufnahmeregister)</td>
+</tr><tr>
+  <td><a href="Procedure-BeispielCTKopfNichtDurchgefuehrt.html">Procedure-BeispielCTKopfNichtDurchgefuehrt.html</a></td>
+  <td><strong></strong><p></p></td>
+  <td>CT Kopf durchgeführt (AKTIN)</td>
+</tr></tbody>
+</table>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
+          Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Erstellt 
+  <span title="2026-12-16 13:05:00 +0000">
+    2026-12-16
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+            <div style="color: #333333">
+
+  Links: <a style="color: #81BEF7" href="toc.html">Table of Contents</a> |
+  <a style="color: #81BEF7" href="../qa.html">QA Report</a>
+  <!--
+                 <a style="color: #81BEF7" target="_blank" href="http://aktin.org/fhir/history.html">Version History <img alt="external" style="vertical-align: baseline" src="external.png"/></a></a> |
+-->
+  <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;"
+      alt="CC0" src="cc0.png" /></a>
+  <!--<a style="color: #81BEF7" href="todo.html">Search</a> | -->
+  <a style="color: #81BEF7" target="_blank" href="https://github.com/aktin-org/notfalldokumentation">Propose a change<img alt="external"
+      style="vertical-align: baseline" src="external.png" /></a>
+  <div>
+  </div>
+
+</div>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

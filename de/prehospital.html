@@ -126,7 +126,10 @@
     </a>
     <ul class="dropdown-menu">
       <li>
-        <a href="profiles.html">Profile / Beispiele</a>
+        <a href="profiles.html">Profile</a>
+      </li>
+      <li>
+        <a href="examples.html">Beispiele</a>
       </li>
       <li>
         <a href="fmlmodules.html">FHIR Mapping Language Module</a>
@@ -580,12 +583,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td>1</td>
       <td>Kern der Übergabe: Person, Symptombeginn, erste Messwerte und Befunde, Vitalparameter bei Übergabe, Verdachtsdiagnose, Medikation, dazu der Standort des Rettungsmittels als Autor des Dokuments</td>
-      <td>66</td>
+      <td>67</td>
     </tr>
     <tr>
       <td>2</td>
       <td>Weitere kodierte Kernangaben, für die ein Zielprofil neu entsteht: Anamnese, Verletzungsmuster, Kernmaßnahmen, Abschlussbefunde, Eckdaten der Reanimation, Adresse und Kostenträger</td>
-      <td>41</td>
+      <td>40</td>
     </tr>
     <tr>
       <td>3</td>
@@ -1887,9 +1890,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>5207</td>
       <td>Bewusstseinslage<br /><code class="language-plaintext highlighter-rouge">Bewusstsein2</code></td>
       <td>Observation</td>
-      <td>neu</td>
-      <td>2</td>
-      <td> </td>
+      <td><a href="StructureDefinition-aktin-pr-prae-bewusstseinslage.html">aktin-pr-prae-bewusstseinslage</a></td>
+      <td>1</td>
+      <td>Dasselbe Profil wie im Erstbefund (5075), mit dem Befundzeitpunkt „Abschlussbefund“.<br />Seit dem 16.12.2026 in der Priorität 1</td>
     </tr>
     <tr>
       <td>5208</td>
@@ -2352,7 +2355,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="profile-der-priorität-1">Profile der Priorität 1</h4>
 
-<p>Für die 66 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.</p>
+<p>Für die 67 Elemente der Priorität 1 liegen die Zielprofile als Entwurf vor. Die Tabelle oben nennt je Element das Profil.</p>
 
 <ul>
   <li><strong>Wiederverwendete Profile.</strong> Blutdruck, Herzfrequenz, Atemfrequenz, Sauerstoffsättigung, Körpertemperatur, Schmerzstärke, Glasgow Coma Scale, Pupillenweite, Pupillenreaktion und die Angaben zur Person verwenden unverändert die Profile des Szenarios Notaufnahme.</li>
@@ -2401,10 +2404,15 @@ Die Zuordnungen nach SNOMED CT sind fachlich vorgeprüft, und die Codes sind geg
       <td>87232-5</td>
       <td>Gaben im Einsatz und Vorbehandlung</td>
     </tr>
+    <tr>
+      <td>Hinweise</td>
+      <td>48767-8</td>
+      <td>Nur wenn kein anderer Abschnitt entsteht: der Hinweis, dass keine Angaben vorliegen. Ohne Einträge</td>
+    </tr>
   </tbody>
 </table>
 
-<p>Für die Abschnittscodes gilt eine Regel: ein generischer LOINC-Code, wo der Inhalt auch in der Episodenzusammenfassung der Notaufnahme oder im Hospital Discharge Report vorkommt. Ein Code der NEMSIS-Familie in LOINC, wo der Inhalt nur im Rettungsdienst vorkommt. Erstbefund und Abschlussbefund stehen in denselben Abschnitten. Die Kategorie Befundzeitpunkt an der Observation unterscheidet sie.</p>
+<p>Für die Abschnittscodes gilt eine Regel: ein generischer LOINC-Code, wo der Inhalt auch in der Episodenzusammenfassung der Notaufnahme oder im Hospital Discharge Report vorkommt. Ein Code der NEMSIS-Familie in LOINC, wo der Inhalt nur im Rettungsdienst vorkommt. Erstbefund und Abschlussbefund stehen in denselben Abschnitten. Die Kategorie Befundzeitpunkt an der Observation unterscheidet sie. Die Anzeigenamen der Abschnittscodes bleiben englisch, wie bei allen Codes, die zur Infrastruktur des Dokuments gehören. Der Titel des Abschnitts ist deutsch.</p>
 
 <p>Die Notaufnahme verweist auf dieses Dokument, siehe <a href="emergencydepartment.html#praeklinik-verweis">Präklinische Daten in der Episodenzusammenfassung</a>. Der Einsatz und der Aufenthalt in der Notaufnahme verweisen auf dieselbe <a href="StructureDefinition-aktin-pr-notfallepisode.html">Notfallepisode</a>.</p>
 
@@ -2484,7 +2492,7 @@ Die Zuordnungen nach SNOMED CT sind fachlich vorgeprüft, und die Codes sind geg
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-16 11:33:00 +0000">
+  <span title="2026-12-16 13:05:00 +0000">
     2026-12-16
   </span>
 

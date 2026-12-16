@@ -1,0 +1,1393 @@
+{
+  "resourceType" : "ConceptMap",
+  "id" : "aktin-cm-prae-verdachtsdiagnosen",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap aktin-cm-prae-verdachtsdiagnosen</b></p><a name=\"aktin-cm-prae-verdachtsdiagnosen\"> </a><a name=\"hcaktin-cm-prae-verdachtsdiagnosen\"> </a><p>Mapping from <a href=\"ValueSet-aktin-vs-verdachtsdiagnosen.html\">Verdachtsdiagnosen</a> to (not specified)</p><br/><p>Mapping from <a href=\"CodeSystem-aktin-cs-verdachtsdiagnosen.html\">Verdachtsdiagnosen (Code System)</a> to<a href=\"http://hl7.org/fhir/R4/codesystem-snomedct.html\">SNOMED CT (all versions)</a></p><table class=\"grid\"><tr><td colspan=\"2\"><b>Source Concept Details</b></td><td><b>Relationship</b></td><td colspan=\"2\"><b>Target Concept Details</b></td><td><b>Comment</b></td></tr><tr><td colspan=\"2\"><b>Codes</b> from <a href=\"CodeSystem-aktin-cs-verdachtsdiagnosen.html\" title=\"http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen\">Verdachtsdiagnosen (Code System)</a></td><td/><td colspan=\"2\"><b>Codes</b> from <a href=\"http://hl7.org/fhir/R4/codesystem-snomedct.html\" title=\"http://snomed.info/sct\">SNOMED CT (all versions)</a></td><td/></tr><tr><td style=\"border-right-width: 0px\">1100</td><td style=\"border-left-width: 0px\">Hirninfarkt, TIA, intrakranielle Blutung (1101 bis 1104)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">62914000</td><td style=\"border-left-width: 0px\">Cerebrovascular disease</td><td>Gruppencode für 1101 bis 1104.</td></tr><tr><td style=\"border-right-width: 0px\">1101</td><td style=\"border-left-width: 0px\">TIA</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">266257000</td><td style=\"border-left-width: 0px\">Transient cerebral ischemia</td><td/></tr><tr><td style=\"border-right-width: 0px\">1102</td><td style=\"border-left-width: 0px\">Hirninfarkt</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">432504007</td><td style=\"border-left-width: 0px\">Cerebral infarction</td><td/></tr><tr><td style=\"border-right-width: 0px\">1103</td><td style=\"border-left-width: 0px\">ICB (klin. Diagn.)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">274100004</td><td style=\"border-left-width: 0px\">Cerebral hemorrhage</td><td/></tr><tr><td style=\"border-right-width: 0px\">1104</td><td style=\"border-left-width: 0px\">SAB (klin. Diagn.)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">21454007</td><td style=\"border-left-width: 0px\">Subarachnoid hemorrhage</td><td/></tr><tr><td style=\"border-right-width: 0px\">1105</td><td style=\"border-left-width: 0px\">Krampfanfall</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">91175000</td><td style=\"border-left-width: 0px\">Seizure</td><td/></tr><tr><td style=\"border-right-width: 0px\">1106</td><td style=\"border-left-width: 0px\">Fieberkrampf</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">41497008</td><td style=\"border-left-width: 0px\">Febrile convulsion</td><td/></tr><tr><td style=\"border-right-width: 0px\">1107</td><td style=\"border-left-width: 0px\">Status Epilepticus</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">230456007</td><td style=\"border-left-width: 0px\">Status epilepticus</td><td/></tr><tr><td style=\"border-right-width: 0px\">1108</td><td style=\"border-left-width: 0px\">Meningitis - Encephalitis</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">128117002</td><td style=\"border-left-width: 0px\">Infectious disease of central nervous system</td><td>Meningitis und Enzephalitis haben kein gemeinsames Konzept unterhalb der Infektionen des zentralen Nervensystems.</td></tr><tr><td style=\"border-right-width: 0px\">1198</td><td style=\"border-left-width: 0px\">sonstige Erkrankung ZNS</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">23853001</td><td style=\"border-left-width: 0px\">Disorder of the central nervous system</td><td>Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff.</td></tr><tr><td style=\"border-right-width: 0px\">1201</td><td style=\"border-left-width: 0px\">ACS</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">394659003</td><td style=\"border-left-width: 0px\">Acute coronary syndrome</td><td/></tr><tr><td style=\"border-right-width: 0px\">1202</td><td style=\"border-left-width: 0px\">STEMI VW</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">703164000</td><td style=\"border-left-width: 0px\">Acute anterior ST segment elevation myocardial infarction</td><td/></tr><tr><td style=\"border-right-width: 0px\">1203</td><td style=\"border-left-width: 0px\">STEMI HW</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td style=\"border-right-width: 0px\">703213009</td><td style=\"border-left-width: 0px\">Acute ST segment elevation myocardial infarction of inferior wall</td><td>„Hinterwand“ ist als inferiore Wand gelesen. Ob die Spezifikation die posteriore Wand einschließt, ist zu klären.</td></tr><tr><td style=\"border-right-width: 0px\">1204</td><td style=\"border-left-width: 0px\">Thoraxschmerz unklarer Genese</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">29857009</td><td style=\"border-left-width: 0px\">Chest pain</td><td>„Unklarer Genese“ ist im Ziel nicht ausgedrückt.</td></tr><tr><td style=\"border-right-width: 0px\">1205</td><td style=\"border-left-width: 0px\">Kardiogener Schock</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">89138009</td><td style=\"border-left-width: 0px\">Cardiogenic shock</td><td/></tr><tr><td style=\"border-right-width: 0px\">1206</td><td style=\"border-left-width: 0px\">tachykarde Rhythmusstörung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">6285003</td><td style=\"border-left-width: 0px\">Tachyarrhythmia</td><td/></tr><tr><td style=\"border-right-width: 0px\">1207</td><td style=\"border-left-width: 0px\">bradykarde Rhythmusstörung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">421869004</td><td style=\"border-left-width: 0px\">Bradyarrhythmia</td><td/></tr><tr><td style=\"border-right-width: 0px\">1208</td><td style=\"border-left-width: 0px\">PM-Fehlfunktion</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">432355004</td><td style=\"border-left-width: 0px\">Malfunction of cardiac pacemaker</td><td/></tr><tr><td style=\"border-right-width: 0px\">1209</td><td style=\"border-left-width: 0px\">ICD-Fehlfunktion</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">12245011000119100</td><td style=\"border-left-width: 0px\">Malfunction of automatic implantable cardioverter defibrillator</td><td/></tr><tr><td style=\"border-right-width: 0px\">1210</td><td style=\"border-left-width: 0px\">Lungenembolie</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">59282003</td><td style=\"border-left-width: 0px\">Pulmonary embolism</td><td/></tr><tr><td style=\"border-right-width: 0px\">1211</td><td style=\"border-left-width: 0px\">Herzinsuffizienz</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">84114007</td><td style=\"border-left-width: 0px\">Heart failure</td><td/></tr><tr><td style=\"border-right-width: 0px\">1212</td><td style=\"border-left-width: 0px\">Lungenödem</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">19242006</td><td style=\"border-left-width: 0px\">Pulmonary edema</td><td/></tr><tr><td style=\"border-right-width: 0px\">1213</td><td style=\"border-left-width: 0px\">hypertensive Entgleisung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td style=\"border-right-width: 0px\">443482000</td><td style=\"border-left-width: 0px\">Hypertensive urgency</td><td>„Hypertensive Entgleisung“ ist als hypertensive Krise ohne Organschaden gelesen.</td></tr><tr><td style=\"border-right-width: 0px\">1214</td><td style=\"border-left-width: 0px\">hypertensiver Notfall</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">132721000119104</td><td style=\"border-left-width: 0px\">Hypertensive emergency</td><td/></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">1215</td><td style=\"border-left-width: 0px; border-bottom-style: none\">Aortenaneurysma/-dissektion</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">67362008</td><td style=\"border-left-width: 0px\">Aortic aneurysm</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab.</td></tr><tr><td style=\"border-right-width: 0px; border-top-style: none\"/><td style=\"border-top-style: none; border-left-width: 0px\"/><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">308546005</td><td style=\"border-left-width: 0px\">Dissection of aorta</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab.</td></tr><tr><td style=\"border-right-width: 0px\">1216</td><td style=\"border-left-width: 0px\">Hypotonie</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">45007003</td><td style=\"border-left-width: 0px\">Low blood pressure</td><td/></tr><tr><td style=\"border-right-width: 0px\">1217</td><td style=\"border-left-width: 0px\">orthostatische Fehlregulation</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td style=\"border-right-width: 0px\">28651003</td><td style=\"border-left-width: 0px\">Orthostatic hypotension</td><td>Die orthostatische Fehlregulation ist als orthostatische Hypotonie gelesen.</td></tr><tr><td style=\"border-right-width: 0px\">1218</td><td style=\"border-left-width: 0px\">Synkope</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">271594007</td><td style=\"border-left-width: 0px\">Syncope</td><td/></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">1219</td><td style=\"border-left-width: 0px; border-bottom-style: none\">Thrombose/arterieller Verschluss</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">128053003</td><td style=\"border-left-width: 0px\">Deep venous thrombosis</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab. Die Thrombose ist als tiefe Venenthrombose gelesen.</td></tr><tr><td style=\"border-right-width: 0px; border-top-style: none\"/><td style=\"border-top-style: none; border-left-width: 0px\"/><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">2929001</td><td style=\"border-left-width: 0px\">Occlusion of artery</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab.</td></tr><tr><td style=\"border-right-width: 0px\">1220</td><td style=\"border-left-width: 0px\">Herz-Kreislauf-Stillstand</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">410429000</td><td style=\"border-left-width: 0px\">Cardiac arrest</td><td/></tr><tr><td style=\"border-right-width: 0px\">1221</td><td style=\"border-left-width: 0px\">hämorrhagischer Schock</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">355001</td><td style=\"border-left-width: 0px\">Hemorrhagic shock</td><td/></tr><tr><td style=\"border-right-width: 0px\">1298</td><td style=\"border-left-width: 0px\">sonstige Erkrankung Herz-Kreislauf</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">49601007</td><td style=\"border-left-width: 0px\">Disorder of cardiovascular system</td><td>Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff.</td></tr><tr><td style=\"border-right-width: 0px\">1301</td><td style=\"border-left-width: 0px\">Asthma (Anfall)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">281239006</td><td style=\"border-left-width: 0px\">Acute asthma</td><td/></tr><tr><td style=\"border-right-width: 0px\">1302</td><td style=\"border-left-width: 0px\">Status Asthmaticus</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">733858005</td><td style=\"border-left-width: 0px\">Acute severe refractory exacerbation of asthma</td><td>Synonym des Ziels: Status asthmaticus.</td></tr><tr><td style=\"border-right-width: 0px\">1303</td><td style=\"border-left-width: 0px\">exacerbierte COPD</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">195951007</td><td style=\"border-left-width: 0px\">Acute exacerbation of chronic obstructive pulmonary disease</td><td/></tr><tr><td style=\"border-right-width: 0px\">1304</td><td style=\"border-left-width: 0px\">Aspiration</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">413585005</td><td style=\"border-left-width: 0px\">Aspiration into respiratory tract</td><td/></tr><tr><td style=\"border-right-width: 0px\">1305</td><td style=\"border-left-width: 0px\">Pneumonie/Bronchitis</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">50417007</td><td style=\"border-left-width: 0px\">Lower respiratory tract infection</td><td>Pneumonie und Bronchitis sind unter der Infektion der unteren Atemwege zusammengefasst. Eine nicht infektiöse Bronchitis ist damit nicht gedeckt.</td></tr><tr><td style=\"border-right-width: 0px\">1306</td><td style=\"border-left-width: 0px\">Epiglottitis</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">80384002</td><td style=\"border-left-width: 0px\">Epiglottitis</td><td/></tr><tr><td style=\"border-right-width: 0px\">1307</td><td style=\"border-left-width: 0px\">Pseudokrupp</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">71186008</td><td style=\"border-left-width: 0px\">Croup</td><td/></tr><tr><td style=\"border-right-width: 0px\">1308</td><td style=\"border-left-width: 0px\">anderer respiratorischer Infekt</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">275498002</td><td style=\"border-left-width: 0px\">Respiratory tract infection</td><td>„Anderer“ ist im Ziel nicht ausgedrückt.</td></tr><tr><td style=\"border-right-width: 0px\">1309</td><td style=\"border-left-width: 0px\">Hyperventilationssyndrom</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">191956005</td><td style=\"border-left-width: 0px\">Psychogenic hyperventilation</td><td>Synonym des Ziels: Hyperventilation syndrome.</td></tr><tr><td style=\"border-right-width: 0px\">1310</td><td style=\"border-left-width: 0px\">Spontanpneumothorax</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">80423007</td><td style=\"border-left-width: 0px\">Spontaneous pneumothorax</td><td/></tr><tr><td style=\"border-right-width: 0px\">1311</td><td style=\"border-left-width: 0px\">Hämoptysis</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">66857006</td><td style=\"border-left-width: 0px\">Hemoptysis</td><td/></tr><tr><td style=\"border-right-width: 0px\">1312</td><td style=\"border-left-width: 0px\">Dyspnoe unklarer Ursache</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">267036007</td><td style=\"border-left-width: 0px\">Dyspnea</td><td>„Unklarer Ursache“ ist im Ziel nicht ausgedrückt.</td></tr><tr><td style=\"border-right-width: 0px\">1398</td><td style=\"border-left-width: 0px\">sonstige Erkrankung Atmung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">50043002</td><td style=\"border-left-width: 0px\">Disorder of respiratory system</td><td>Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff.</td></tr><tr><td style=\"border-right-width: 0px\">1401</td><td style=\"border-left-width: 0px\">akutes Abdomen</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">9209005</td><td style=\"border-left-width: 0px\">Acute abdomen</td><td/></tr><tr><td style=\"border-right-width: 0px\">1402</td><td style=\"border-left-width: 0px\">obere GI Blutung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">37372002</td><td style=\"border-left-width: 0px\">Upper gastrointestinal bleeding</td><td/></tr><tr><td style=\"border-right-width: 0px\">1403</td><td style=\"border-left-width: 0px\">untere GI Blutung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">87763006</td><td style=\"border-left-width: 0px\">Lower gastrointestinal hemorrhage</td><td/></tr><tr><td style=\"border-right-width: 0px\">1404</td><td style=\"border-left-width: 0px\">Kolik (Galle, Niere,...)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td style=\"border-right-width: 0px\">9991008</td><td style=\"border-left-width: 0px\">Abdominal colic</td><td>Die Nierenkolik ist streng genommen keine abdominelle Kolik.</td></tr><tr><td style=\"border-right-width: 0px\">1405</td><td style=\"border-left-width: 0px\">(Infektiöse) Gastroenteritis</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">25374005</td><td style=\"border-left-width: 0px\">Gastroenteritis</td><td>Das Ziel schließt die nicht infektiöse Gastroenteritis ein, wie die Klammer der Spezifikation.</td></tr><tr><td style=\"border-right-width: 0px\">1406</td><td style=\"border-left-width: 0px\">Mesenterialinfarkt</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">3558002</td><td style=\"border-left-width: 0px\">Mesenteric infarction</td><td/></tr><tr><td style=\"border-right-width: 0px\">1498</td><td style=\"border-left-width: 0px\">sonstige Erkrankung Abdomen</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">118948005</td><td style=\"border-left-width: 0px\">Disorder of abdomen</td><td>Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">1501</td><td style=\"border-left-width: 0px; border-bottom-style: none\">Depression, Angst</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">35489007</td><td style=\"border-left-width: 0px\">Depressive disorder</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab.</td></tr><tr><td style=\"border-right-width: 0px; border-top-style: none\"/><td style=\"border-top-style: none; border-left-width: 0px\"/><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">197480006</td><td style=\"border-left-width: 0px\">Anxiety disorder</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">1502</td><td style=\"border-left-width: 0px; border-bottom-style: none\">Manie, Psychose</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">231494001</td><td style=\"border-left-width: 0px\">Mania</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab.</td></tr><tr><td style=\"border-right-width: 0px; border-top-style: none\"/><td style=\"border-top-style: none; border-left-width: 0px\"/><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">69322001</td><td style=\"border-left-width: 0px\">Psychotic disorder</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab.</td></tr><tr><td style=\"border-right-width: 0px\">1503</td><td style=\"border-left-width: 0px\">Entzugssymptomatik, Delir</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">2776000</td><td style=\"border-left-width: 0px\">Delirium</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab. Für die Entzugssymptomatik ohne Substanzangabe ist kein Ziel gewählt.</td></tr><tr><td style=\"border-right-width: 0px\">1504</td><td style=\"border-left-width: 0px\">Suizidalität</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">267073005</td><td style=\"border-left-width: 0px\">Suicidal</td><td/></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">1505</td><td style=\"border-left-width: 0px\">psychosoziale Krise</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Für die psychosoziale Krise ist in SNOMED CT kein passendes Konzept gefunden.</td></tr><tr><td style=\"border-right-width: 0px\">1598</td><td style=\"border-left-width: 0px\">sonstige Erkrankung Psychiatrie</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">74732009</td><td style=\"border-left-width: 0px\">Mental disorder</td><td>Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff.</td></tr><tr><td style=\"border-right-width: 0px\">1601</td><td style=\"border-left-width: 0px\">Hypoglykämie</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">302866003</td><td style=\"border-left-width: 0px\">Hypoglycemia</td><td/></tr><tr><td style=\"border-right-width: 0px\">1602</td><td style=\"border-left-width: 0px\">Hyperglykämie</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">80394007</td><td style=\"border-left-width: 0px\">Hyperglycemia</td><td/></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">1603</td><td style=\"border-left-width: 0px; border-bottom-style: none\">Urämie/ANV</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">44730006</td><td style=\"border-left-width: 0px\">Uremia</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab.</td></tr><tr><td style=\"border-right-width: 0px; border-top-style: none\"/><td style=\"border-top-style: none; border-left-width: 0px\"/><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">14669001</td><td style=\"border-left-width: 0px\">Acute kidney injury</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab.</td></tr><tr><td style=\"border-right-width: 0px\">1604</td><td style=\"border-left-width: 0px\">Exsikkose</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">34095006</td><td style=\"border-left-width: 0px\">Dehydration</td><td/></tr><tr><td style=\"border-right-width: 0px\">1605</td><td style=\"border-left-width: 0px\">Elektrolytstörungen</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">237840007</td><td style=\"border-left-width: 0px\">Disorder of electrolytes</td><td/></tr><tr><td style=\"border-right-width: 0px\">1698</td><td style=\"border-left-width: 0px\">sonstige Erkrankung Stoffwechsel</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">75934005</td><td style=\"border-left-width: 0px\">Metabolic disease</td><td>Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff.</td></tr><tr><td style=\"border-right-width: 0px\">1701</td><td style=\"border-left-width: 0px\">Schwangerschaft &gt; 35. SSW (zur Entbindung in die Klinik)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">77386006</td><td style=\"border-left-width: 0px\">Pregnancy</td><td>Schwangerschaftswoche und Anlass des Transports sind im Ziel nicht ausgedrückt.</td></tr><tr><td style=\"border-right-width: 0px\">1702</td><td style=\"border-left-width: 0px\">Schwangerschaftskomplikation (z. B. Eklampsie)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">15938005</td><td style=\"border-left-width: 0px\">Eclampsia</td><td>Das Ziel ist nur das Beispiel der Spezifikation. Ein allgemeines Konzept für die Schwangerschaftskomplikation ist nicht gewählt.</td></tr><tr><td style=\"border-right-width: 0px\">1703</td><td style=\"border-left-width: 0px\">Präklinische Geburt</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td style=\"border-right-width: 0px\">169818001</td><td style=\"border-left-width: 0px\">Born before arrival</td><td>Das Ziel beschreibt die Geburt vor Ankunft in der Klinik als Situation.</td></tr><tr><td style=\"border-right-width: 0px\">1704</td><td style=\"border-left-width: 0px\">Extrauterine Gravidität</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">34801009</td><td style=\"border-left-width: 0px\">Ectopic pregnancy</td><td/></tr><tr><td style=\"border-right-width: 0px\">1705</td><td style=\"border-left-width: 0px\">vaginale Blutung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">289530006</td><td style=\"border-left-width: 0px\">Vaginal bleeding</td><td/></tr><tr><td style=\"border-right-width: 0px\">1798</td><td style=\"border-left-width: 0px\">sonstige Erkrankung Gynäkologie</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">310789003</td><td style=\"border-left-width: 0px\">Disorder of female genital system</td><td>Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff.</td></tr><tr><td style=\"border-right-width: 0px\">1801</td><td style=\"border-left-width: 0px\">Anaphylaxie Grad 1/2</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">39579001</td><td style=\"border-left-width: 0px\">Anaphylaxis</td><td>Der Schweregrad ist im Ziel nicht ausgedrückt.</td></tr><tr><td style=\"border-right-width: 0px\">1802</td><td style=\"border-left-width: 0px\">Anaphylaxie Grad 3/4</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">39579001</td><td style=\"border-left-width: 0px\">Anaphylaxis</td><td>Der Schweregrad ist im Ziel nicht ausgedrückt.</td></tr><tr><td style=\"border-right-width: 0px\">1803</td><td style=\"border-left-width: 0px\">Intoxikation Alkohol</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">25702006</td><td style=\"border-left-width: 0px\">Alcohol intoxication</td><td/></tr><tr><td style=\"border-right-width: 0px\">1804</td><td style=\"border-left-width: 0px\">Intoxikation Drogen</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td style=\"border-right-width: 0px\">772808000</td><td style=\"border-left-width: 0px\">Intoxication caused by recreational drug misuse</td><td>„Drogen“ ist als missbräuchlich verwendete Substanz gelesen.</td></tr><tr><td style=\"border-right-width: 0px\">1805</td><td style=\"border-left-width: 0px\">Intoxikation Medikamente</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">7895008</td><td style=\"border-left-width: 0px\">Poisoning by drug AND/OR medicinal substance</td><td/></tr><tr><td style=\"border-right-width: 0px\">1806</td><td style=\"border-left-width: 0px\">sonstige Intoxikation</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">75478009</td><td style=\"border-left-width: 0px\">Poisoning</td><td>„Sonstige“ ist im Ziel nicht ausgedrückt.</td></tr><tr><td style=\"border-right-width: 0px\">1807</td><td style=\"border-left-width: 0px\">akzidentelle Intoxikation</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">72431002</td><td style=\"border-left-width: 0px\">Accidental poisoning</td><td/></tr><tr><td style=\"border-right-width: 0px\">1808</td><td style=\"border-left-width: 0px\">Sepsis/sept. Schock</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">91302008</td><td style=\"border-left-width: 0px\">Sepsis</td><td>Der septische Schock (76571007) ist in SNOMED CT ein Unterbegriff der Sepsis.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">1809</td><td style=\"border-left-width: 0px\">Hochkontagiöse Erreger (SARS, HKLE,...)</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Für den Verdacht auf hochkontagiöse Erreger ohne Angabe des Erregers ist kein passendes Konzept gefunden.</td></tr><tr><td style=\"border-right-width: 0px\">1810</td><td style=\"border-left-width: 0px\">sonstige Infektionserkrankungen</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">40733004</td><td style=\"border-left-width: 0px\">Infectious disease</td><td>Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff.</td></tr><tr><td style=\"border-right-width: 0px\">1811</td><td style=\"border-left-width: 0px\">Hitzeerschöpfung, Hitzschlag</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">52072009</td><td style=\"border-left-width: 0px\">Heat stroke</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab. Für die Hitzeerschöpfung ist kein Ziel gewählt.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">1812</td><td style=\"border-left-width: 0px; border-bottom-style: none\">Unterkühlung/Erfrierung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">386689009</td><td style=\"border-left-width: 0px\">Hypothermia</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab.</td></tr><tr><td style=\"border-right-width: 0px; border-top-style: none\"/><td style=\"border-top-style: none; border-left-width: 0px\"/><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">370977006</td><td style=\"border-left-width: 0px\">Frostbite</td><td>Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab.</td></tr><tr><td style=\"border-right-width: 0px\">1813</td><td style=\"border-left-width: 0px\">SIDS</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">51178009</td><td style=\"border-left-width: 0px\">Sudden infant death syndrome</td><td/></tr><tr><td style=\"border-right-width: 0px\">1814</td><td style=\"border-left-width: 0px\">akute Lumbago</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">278862001</td><td style=\"border-left-width: 0px\">Acute low back pain</td><td/></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">1815</td><td style=\"border-left-width: 0px\">Palliative Situation</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Die palliative Situation ist keine Diagnose. Kein Ziel.</td></tr><tr><td style=\"border-right-width: 0px\">1816</td><td style=\"border-left-width: 0px\">medizinische Behandlungskomplikation</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">35688006</td><td style=\"border-left-width: 0px\">Complication of medical care</td><td/></tr><tr><td style=\"border-right-width: 0px\">1817</td><td style=\"border-left-width: 0px\">Epistaxis/HNO-Erkrankung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">232208008</td><td style=\"border-left-width: 0px\">Ear, nose and throat disorder</td><td>Die Epistaxis ist unter den Erkrankungen von Hals, Nase und Ohren eingeschlossen.</td></tr><tr><td style=\"border-right-width: 0px\">1818</td><td style=\"border-left-width: 0px\">urologische Erkrankung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td style=\"border-right-width: 0px\">128606002</td><td style=\"border-left-width: 0px\">Disorder of urinary system</td><td>Das Fachgebiet Urologie umfasst auch die männlichen Geschlechtsorgane. Das Ziel deckt nur die Harnorgane ab.</td></tr><tr><td style=\"border-right-width: 0px\">1819</td><td style=\"border-left-width: 0px\">Augenerkrankung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">371405004</td><td style=\"border-left-width: 0px\">Disorder of eye</td><td/></tr><tr><td style=\"border-right-width: 0px\">1820</td><td style=\"border-left-width: 0px\">sonstiger akuter Schmerzzustand</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">274663001</td><td style=\"border-left-width: 0px\">Acute pain</td><td>„Sonstiger“ ist im Ziel nicht ausgedrückt.</td></tr><tr><td style=\"border-right-width: 0px\">1821</td><td style=\"border-left-width: 0px\">Schock unklarer Genese</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">27942005</td><td style=\"border-left-width: 0px\">Shock</td><td>„Unklarer Genese“ ist im Ziel nicht ausgedrückt.</td></tr><tr><td style=\"border-right-width: 0px\">1822</td><td style=\"border-left-width: 0px\">Erysipel</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">44653001</td><td style=\"border-left-width: 0px\">Erysipelas</td><td/></tr><tr><td style=\"border-right-width: 0px\">1898</td><td style=\"border-left-width: 0px\">sonstige Erkrankung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td style=\"border-right-width: 0px\">64572001</td><td style=\"border-left-width: 0px\">Disease</td><td>Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff.</td></tr><tr><td style=\"border-right-width: 0px\">1899</td><td style=\"border-left-width: 0px\">führendes soziales Problem</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td style=\"border-right-width: 0px\">56098000</td><td style=\"border-left-width: 0px\">Social problem not due to a mental disorder</td><td>„Führend“ ist im Ziel nicht ausgedrückt.</td></tr><tr><td style=\"border-right-width: 0px\">9999</td><td style=\"border-left-width: 0px\">keine Erkrankung/Verletzung feststellbar</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td style=\"border-right-width: 0px\">281900007</td><td style=\"border-left-width: 0px\">No abnormality detected</td><td>Das Ziel ist ein Befund ohne Bezug auf Erkrankung oder Verletzung.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2001</td><td style=\"border-left-width: 0px\">leicht</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2002</td><td style=\"border-left-width: 0px\">mittel</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2003</td><td style=\"border-left-width: 0px\">schwer</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2004</td><td style=\"border-left-width: 0px\">lebensbedrohlich oder tödlich</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2101</td><td style=\"border-left-width: 0px\">leicht</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2102</td><td style=\"border-left-width: 0px\">mittel</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2103</td><td style=\"border-left-width: 0px\">schwer</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2104</td><td style=\"border-left-width: 0px\">lebensbedrohlich oder tödlich</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2201</td><td style=\"border-left-width: 0px\">leicht</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2202</td><td style=\"border-left-width: 0px\">mittel</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2203</td><td style=\"border-left-width: 0px\">schwer</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2204</td><td style=\"border-left-width: 0px\">lebensbedrohlich oder tödlich</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2301</td><td style=\"border-left-width: 0px\">leicht</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2302</td><td style=\"border-left-width: 0px\">mittel</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2303</td><td style=\"border-left-width: 0px\">schwer</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2304</td><td style=\"border-left-width: 0px\">lebensbedrohlich oder tödlich</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2401</td><td style=\"border-left-width: 0px\">leicht</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2402</td><td style=\"border-left-width: 0px\">mittel</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2403</td><td style=\"border-left-width: 0px\">schwer</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2404</td><td style=\"border-left-width: 0px\">lebensbedrohlich oder tödlich</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2501</td><td style=\"border-left-width: 0px\">leicht</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2502</td><td style=\"border-left-width: 0px\">mittel</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2503</td><td style=\"border-left-width: 0px\">schwer</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2504</td><td style=\"border-left-width: 0px\">lebensbedrohlich oder tödlich</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2601</td><td style=\"border-left-width: 0px\">leicht</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2602</td><td style=\"border-left-width: 0px\">mittel</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2603</td><td style=\"border-left-width: 0px\">schwer</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2604</td><td style=\"border-left-width: 0px\">lebensbedrohlich oder tödlich</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2701</td><td style=\"border-left-width: 0px\">leicht</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2702</td><td style=\"border-left-width: 0px\">mittel</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2703</td><td style=\"border-left-width: 0px\">schwer</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2704</td><td style=\"border-left-width: 0px\">lebensbedrohlich oder tödlich</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2801</td><td style=\"border-left-width: 0px\">leicht</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2802</td><td style=\"border-left-width: 0px\">mittel</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2803</td><td style=\"border-left-width: 0px\">schwer</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2804</td><td style=\"border-left-width: 0px\">lebensbedrohlich oder tödlich</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2901</td><td style=\"border-left-width: 0px\">leicht</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2902</td><td style=\"border-left-width: 0px\">mittel</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2903</td><td style=\"border-left-width: 0px\">schwer</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2904</td><td style=\"border-left-width: 0px\">lebensbedrohlich oder tödlich</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2911</td><td style=\"border-left-width: 0px\">leicht</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2912</td><td style=\"border-left-width: 0px\">mittel</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2913</td><td style=\"border-left-width: 0px\">schwer</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">2914</td><td style=\"border-left-width: 0px\">lebensbedrohlich oder tödlich</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel.</td></tr><tr><td style=\"border-right-width: 0px\">3001</td><td style=\"border-left-width: 0px\">Verbrennung/Verbrühung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">125666000</td><td style=\"border-left-width: 0px\">Burn</td><td>Die Verbrühung ist in SNOMED CT ein Unterbegriff der Verbrennung.</td></tr><tr><td style=\"border-right-width: 0px\">3002</td><td style=\"border-left-width: 0px\">Inhalationstrauma/Rauchgasinhalation</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">426936004</td><td style=\"border-left-width: 0px\">Smoke inhalation injury</td><td>Das Ziel deckt die Rauchgasinhalation ab, nicht jedes Inhalationstrauma.</td></tr><tr><td style=\"border-right-width: 0px\">3003</td><td style=\"border-left-width: 0px\">Elektrounfall</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">371708003</td><td style=\"border-left-width: 0px\">Injury caused by electrical exposure</td><td/></tr><tr><td style=\"border-right-width: 0px\">3004</td><td style=\"border-left-width: 0px\">Verätzung</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td style=\"border-right-width: 0px\">426284001</td><td style=\"border-left-width: 0px\">Chemical burn</td><td/></tr><tr><td style=\"border-right-width: 0px\">3005</td><td style=\"border-left-width: 0px\">(Beinahe-) Ertrinken</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td style=\"border-right-width: 0px\">87970004</td><td style=\"border-left-width: 0px\">Nonfatal submersion</td><td>Das Ziel deckt das Beinahe-Ertrinken ab. Das Ertrinken mit Todesfolge ist nicht gedeckt.</td></tr><tr><td style=\"border-right-width: 0px\">3006</td><td style=\"border-left-width: 0px\">Tauchunfall</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td style=\"border-right-width: 0px\">217623006</td><td style=\"border-left-width: 0px\">Accident due to pressure changes in diving</td><td>Das Ziel ist ein Ereignis, keine Erkrankung oder Verletzung.</td></tr><tr><td style=\"border-right-width: 0px; border-bottom-style: none\">3098</td><td style=\"border-left-width: 0px\">Sonstige</td><td colspan=\"3\" style=\"background-color: #efefef\">(not mapped)</td><td style=\"background-color: #efefef\">„Sonstige“ ohne Bezugsgruppe. Kein Ziel.</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-verdachtsdiagnosen",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM_prae_verdachtsdiagnosen",
+  "title" : "ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-16",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 98 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion haben kein Ziel, weil die Werteliste die Körperregion nicht benennt.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved.",
+  "sourceUri" : "http://aktin.org/fhir/ValueSet/aktin-vs-verdachtsdiagnosen",
+  "group" : [{
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen",
+    "target" : "http://snomed.info/sct",
+    "element" : [{
+      "code" : "1100",
+      "display" : "Hirninfarkt, TIA, intrakranielle Blutung (1101 bis 1104)",
+      "target" : [{
+        "code" : "62914000",
+        "display" : "Cerebrovascular disease",
+        "equivalence" : "wider",
+        "comment" : "Gruppencode für 1101 bis 1104."
+      }]
+    },
+    {
+      "code" : "1101",
+      "display" : "TIA",
+      "target" : [{
+        "code" : "266257000",
+        "display" : "Transient cerebral ischemia",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1102",
+      "display" : "Hirninfarkt",
+      "target" : [{
+        "code" : "432504007",
+        "display" : "Cerebral infarction",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1103",
+      "display" : "ICB (klin. Diagn.)",
+      "target" : [{
+        "code" : "274100004",
+        "display" : "Cerebral hemorrhage",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1104",
+      "display" : "SAB (klin. Diagn.)",
+      "target" : [{
+        "code" : "21454007",
+        "display" : "Subarachnoid hemorrhage",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1105",
+      "display" : "Krampfanfall",
+      "target" : [{
+        "code" : "91175000",
+        "display" : "Seizure",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1106",
+      "display" : "Fieberkrampf",
+      "target" : [{
+        "code" : "41497008",
+        "display" : "Febrile convulsion",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1107",
+      "display" : "Status Epilepticus",
+      "target" : [{
+        "code" : "230456007",
+        "display" : "Status epilepticus",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1108",
+      "display" : "Meningitis - Encephalitis",
+      "target" : [{
+        "code" : "128117002",
+        "display" : "Infectious disease of central nervous system",
+        "equivalence" : "wider",
+        "comment" : "Meningitis und Enzephalitis haben kein gemeinsames Konzept unterhalb der Infektionen des zentralen Nervensystems."
+      }]
+    },
+    {
+      "code" : "1198",
+      "display" : "sonstige Erkrankung ZNS",
+      "target" : [{
+        "code" : "23853001",
+        "display" : "Disorder of the central nervous system",
+        "equivalence" : "wider",
+        "comment" : "Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff."
+      }]
+    },
+    {
+      "code" : "1201",
+      "display" : "ACS",
+      "target" : [{
+        "code" : "394659003",
+        "display" : "Acute coronary syndrome",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1202",
+      "display" : "STEMI VW",
+      "target" : [{
+        "code" : "703164000",
+        "display" : "Acute anterior ST segment elevation myocardial infarction",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1203",
+      "display" : "STEMI HW",
+      "target" : [{
+        "code" : "703213009",
+        "display" : "Acute ST segment elevation myocardial infarction of inferior wall",
+        "equivalence" : "inexact",
+        "comment" : "„Hinterwand“ ist als inferiore Wand gelesen. Ob die Spezifikation die posteriore Wand einschließt, ist zu klären."
+      }]
+    },
+    {
+      "code" : "1204",
+      "display" : "Thoraxschmerz unklarer Genese",
+      "target" : [{
+        "code" : "29857009",
+        "display" : "Chest pain",
+        "equivalence" : "wider",
+        "comment" : "„Unklarer Genese“ ist im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "1205",
+      "display" : "Kardiogener Schock",
+      "target" : [{
+        "code" : "89138009",
+        "display" : "Cardiogenic shock",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1206",
+      "display" : "tachykarde Rhythmusstörung",
+      "target" : [{
+        "code" : "6285003",
+        "display" : "Tachyarrhythmia",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1207",
+      "display" : "bradykarde Rhythmusstörung",
+      "target" : [{
+        "code" : "421869004",
+        "display" : "Bradyarrhythmia",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1208",
+      "display" : "PM-Fehlfunktion",
+      "target" : [{
+        "code" : "432355004",
+        "display" : "Malfunction of cardiac pacemaker",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1209",
+      "display" : "ICD-Fehlfunktion",
+      "target" : [{
+        "code" : "12245011000119100",
+        "display" : "Malfunction of automatic implantable cardioverter defibrillator",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1210",
+      "display" : "Lungenembolie",
+      "target" : [{
+        "code" : "59282003",
+        "display" : "Pulmonary embolism",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1211",
+      "display" : "Herzinsuffizienz",
+      "target" : [{
+        "code" : "84114007",
+        "display" : "Heart failure",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1212",
+      "display" : "Lungenödem",
+      "target" : [{
+        "code" : "19242006",
+        "display" : "Pulmonary edema",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1213",
+      "display" : "hypertensive Entgleisung",
+      "target" : [{
+        "code" : "443482000",
+        "display" : "Hypertensive urgency",
+        "equivalence" : "inexact",
+        "comment" : "„Hypertensive Entgleisung“ ist als hypertensive Krise ohne Organschaden gelesen."
+      }]
+    },
+    {
+      "code" : "1214",
+      "display" : "hypertensiver Notfall",
+      "target" : [{
+        "code" : "132721000119104",
+        "display" : "Hypertensive emergency",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1215",
+      "display" : "Aortenaneurysma/-dissektion",
+      "target" : [{
+        "code" : "67362008",
+        "display" : "Aortic aneurysm",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab."
+      },
+      {
+        "code" : "308546005",
+        "display" : "Dissection of aorta",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab."
+      }]
+    },
+    {
+      "code" : "1216",
+      "display" : "Hypotonie",
+      "target" : [{
+        "code" : "45007003",
+        "display" : "Low blood pressure",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1217",
+      "display" : "orthostatische Fehlregulation",
+      "target" : [{
+        "code" : "28651003",
+        "display" : "Orthostatic hypotension",
+        "equivalence" : "inexact",
+        "comment" : "Die orthostatische Fehlregulation ist als orthostatische Hypotonie gelesen."
+      }]
+    },
+    {
+      "code" : "1218",
+      "display" : "Synkope",
+      "target" : [{
+        "code" : "271594007",
+        "display" : "Syncope",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1219",
+      "display" : "Thrombose/arterieller Verschluss",
+      "target" : [{
+        "code" : "128053003",
+        "display" : "Deep venous thrombosis",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab. Die Thrombose ist als tiefe Venenthrombose gelesen."
+      },
+      {
+        "code" : "2929001",
+        "display" : "Occlusion of artery",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab."
+      }]
+    },
+    {
+      "code" : "1220",
+      "display" : "Herz-Kreislauf-Stillstand",
+      "target" : [{
+        "code" : "410429000",
+        "display" : "Cardiac arrest",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1221",
+      "display" : "hämorrhagischer Schock",
+      "target" : [{
+        "code" : "355001",
+        "display" : "Hemorrhagic shock",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1298",
+      "display" : "sonstige Erkrankung Herz-Kreislauf",
+      "target" : [{
+        "code" : "49601007",
+        "display" : "Disorder of cardiovascular system",
+        "equivalence" : "wider",
+        "comment" : "Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff."
+      }]
+    },
+    {
+      "code" : "1301",
+      "display" : "Asthma (Anfall)",
+      "target" : [{
+        "code" : "281239006",
+        "display" : "Acute asthma",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1302",
+      "display" : "Status Asthmaticus",
+      "target" : [{
+        "code" : "733858005",
+        "display" : "Acute severe refractory exacerbation of asthma",
+        "equivalence" : "equivalent",
+        "comment" : "Synonym des Ziels: Status asthmaticus."
+      }]
+    },
+    {
+      "code" : "1303",
+      "display" : "exacerbierte COPD",
+      "target" : [{
+        "code" : "195951007",
+        "display" : "Acute exacerbation of chronic obstructive pulmonary disease",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1304",
+      "display" : "Aspiration",
+      "target" : [{
+        "code" : "413585005",
+        "display" : "Aspiration into respiratory tract",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1305",
+      "display" : "Pneumonie/Bronchitis",
+      "target" : [{
+        "code" : "50417007",
+        "display" : "Lower respiratory tract infection",
+        "equivalence" : "wider",
+        "comment" : "Pneumonie und Bronchitis sind unter der Infektion der unteren Atemwege zusammengefasst. Eine nicht infektiöse Bronchitis ist damit nicht gedeckt."
+      }]
+    },
+    {
+      "code" : "1306",
+      "display" : "Epiglottitis",
+      "target" : [{
+        "code" : "80384002",
+        "display" : "Epiglottitis",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1307",
+      "display" : "Pseudokrupp",
+      "target" : [{
+        "code" : "71186008",
+        "display" : "Croup",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1308",
+      "display" : "anderer respiratorischer Infekt",
+      "target" : [{
+        "code" : "275498002",
+        "display" : "Respiratory tract infection",
+        "equivalence" : "wider",
+        "comment" : "„Anderer“ ist im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "1309",
+      "display" : "Hyperventilationssyndrom",
+      "target" : [{
+        "code" : "191956005",
+        "display" : "Psychogenic hyperventilation",
+        "equivalence" : "equivalent",
+        "comment" : "Synonym des Ziels: Hyperventilation syndrome."
+      }]
+    },
+    {
+      "code" : "1310",
+      "display" : "Spontanpneumothorax",
+      "target" : [{
+        "code" : "80423007",
+        "display" : "Spontaneous pneumothorax",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1311",
+      "display" : "Hämoptysis",
+      "target" : [{
+        "code" : "66857006",
+        "display" : "Hemoptysis",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1312",
+      "display" : "Dyspnoe unklarer Ursache",
+      "target" : [{
+        "code" : "267036007",
+        "display" : "Dyspnea",
+        "equivalence" : "wider",
+        "comment" : "„Unklarer Ursache“ ist im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "1398",
+      "display" : "sonstige Erkrankung Atmung",
+      "target" : [{
+        "code" : "50043002",
+        "display" : "Disorder of respiratory system",
+        "equivalence" : "wider",
+        "comment" : "Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff."
+      }]
+    },
+    {
+      "code" : "1401",
+      "display" : "akutes Abdomen",
+      "target" : [{
+        "code" : "9209005",
+        "display" : "Acute abdomen",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1402",
+      "display" : "obere GI Blutung",
+      "target" : [{
+        "code" : "37372002",
+        "display" : "Upper gastrointestinal bleeding",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1403",
+      "display" : "untere GI Blutung",
+      "target" : [{
+        "code" : "87763006",
+        "display" : "Lower gastrointestinal hemorrhage",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1404",
+      "display" : "Kolik (Galle, Niere,...)",
+      "target" : [{
+        "code" : "9991008",
+        "display" : "Abdominal colic",
+        "equivalence" : "inexact",
+        "comment" : "Die Nierenkolik ist streng genommen keine abdominelle Kolik."
+      }]
+    },
+    {
+      "code" : "1405",
+      "display" : "(Infektiöse) Gastroenteritis",
+      "target" : [{
+        "code" : "25374005",
+        "display" : "Gastroenteritis",
+        "equivalence" : "equivalent",
+        "comment" : "Das Ziel schließt die nicht infektiöse Gastroenteritis ein, wie die Klammer der Spezifikation."
+      }]
+    },
+    {
+      "code" : "1406",
+      "display" : "Mesenterialinfarkt",
+      "target" : [{
+        "code" : "3558002",
+        "display" : "Mesenteric infarction",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1498",
+      "display" : "sonstige Erkrankung Abdomen",
+      "target" : [{
+        "code" : "118948005",
+        "display" : "Disorder of abdomen",
+        "equivalence" : "wider",
+        "comment" : "Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff."
+      }]
+    },
+    {
+      "code" : "1501",
+      "display" : "Depression, Angst",
+      "target" : [{
+        "code" : "35489007",
+        "display" : "Depressive disorder",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab."
+      },
+      {
+        "code" : "197480006",
+        "display" : "Anxiety disorder",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab."
+      }]
+    },
+    {
+      "code" : "1502",
+      "display" : "Manie, Psychose",
+      "target" : [{
+        "code" : "231494001",
+        "display" : "Mania",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab."
+      },
+      {
+        "code" : "69322001",
+        "display" : "Psychotic disorder",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab."
+      }]
+    },
+    {
+      "code" : "1503",
+      "display" : "Entzugssymptomatik, Delir",
+      "target" : [{
+        "code" : "2776000",
+        "display" : "Delirium",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab. Für die Entzugssymptomatik ohne Substanzangabe ist kein Ziel gewählt."
+      }]
+    },
+    {
+      "code" : "1504",
+      "display" : "Suizidalität",
+      "target" : [{
+        "code" : "267073005",
+        "display" : "Suicidal",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1505",
+      "display" : "psychosoziale Krise",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Für die psychosoziale Krise ist in SNOMED CT kein passendes Konzept gefunden."
+      }]
+    },
+    {
+      "code" : "1598",
+      "display" : "sonstige Erkrankung Psychiatrie",
+      "target" : [{
+        "code" : "74732009",
+        "display" : "Mental disorder",
+        "equivalence" : "wider",
+        "comment" : "Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff."
+      }]
+    },
+    {
+      "code" : "1601",
+      "display" : "Hypoglykämie",
+      "target" : [{
+        "code" : "302866003",
+        "display" : "Hypoglycemia",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1602",
+      "display" : "Hyperglykämie",
+      "target" : [{
+        "code" : "80394007",
+        "display" : "Hyperglycemia",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1603",
+      "display" : "Urämie/ANV",
+      "target" : [{
+        "code" : "44730006",
+        "display" : "Uremia",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab."
+      },
+      {
+        "code" : "14669001",
+        "display" : "Acute kidney injury",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab."
+      }]
+    },
+    {
+      "code" : "1604",
+      "display" : "Exsikkose",
+      "target" : [{
+        "code" : "34095006",
+        "display" : "Dehydration",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1605",
+      "display" : "Elektrolytstörungen",
+      "target" : [{
+        "code" : "237840007",
+        "display" : "Disorder of electrolytes",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1698",
+      "display" : "sonstige Erkrankung Stoffwechsel",
+      "target" : [{
+        "code" : "75934005",
+        "display" : "Metabolic disease",
+        "equivalence" : "wider",
+        "comment" : "Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff."
+      }]
+    },
+    {
+      "code" : "1701",
+      "display" : "Schwangerschaft > 35. SSW (zur Entbindung in die Klinik)",
+      "target" : [{
+        "code" : "77386006",
+        "display" : "Pregnancy",
+        "equivalence" : "wider",
+        "comment" : "Schwangerschaftswoche und Anlass des Transports sind im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "1702",
+      "display" : "Schwangerschaftskomplikation (z. B. Eklampsie)",
+      "target" : [{
+        "code" : "15938005",
+        "display" : "Eclampsia",
+        "equivalence" : "narrower",
+        "comment" : "Das Ziel ist nur das Beispiel der Spezifikation. Ein allgemeines Konzept für die Schwangerschaftskomplikation ist nicht gewählt."
+      }]
+    },
+    {
+      "code" : "1703",
+      "display" : "Präklinische Geburt",
+      "target" : [{
+        "code" : "169818001",
+        "display" : "Born before arrival",
+        "equivalence" : "inexact",
+        "comment" : "Das Ziel beschreibt die Geburt vor Ankunft in der Klinik als Situation."
+      }]
+    },
+    {
+      "code" : "1704",
+      "display" : "Extrauterine Gravidität",
+      "target" : [{
+        "code" : "34801009",
+        "display" : "Ectopic pregnancy",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1705",
+      "display" : "vaginale Blutung",
+      "target" : [{
+        "code" : "289530006",
+        "display" : "Vaginal bleeding",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1798",
+      "display" : "sonstige Erkrankung Gynäkologie",
+      "target" : [{
+        "code" : "310789003",
+        "display" : "Disorder of female genital system",
+        "equivalence" : "wider",
+        "comment" : "Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff."
+      }]
+    },
+    {
+      "code" : "1801",
+      "display" : "Anaphylaxie Grad 1/2",
+      "target" : [{
+        "code" : "39579001",
+        "display" : "Anaphylaxis",
+        "equivalence" : "wider",
+        "comment" : "Der Schweregrad ist im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "1802",
+      "display" : "Anaphylaxie Grad 3/4",
+      "target" : [{
+        "code" : "39579001",
+        "display" : "Anaphylaxis",
+        "equivalence" : "wider",
+        "comment" : "Der Schweregrad ist im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "1803",
+      "display" : "Intoxikation Alkohol",
+      "target" : [{
+        "code" : "25702006",
+        "display" : "Alcohol intoxication",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1804",
+      "display" : "Intoxikation Drogen",
+      "target" : [{
+        "code" : "772808000",
+        "display" : "Intoxication caused by recreational drug misuse",
+        "equivalence" : "inexact",
+        "comment" : "„Drogen“ ist als missbräuchlich verwendete Substanz gelesen."
+      }]
+    },
+    {
+      "code" : "1805",
+      "display" : "Intoxikation Medikamente",
+      "target" : [{
+        "code" : "7895008",
+        "display" : "Poisoning by drug AND/OR medicinal substance",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1806",
+      "display" : "sonstige Intoxikation",
+      "target" : [{
+        "code" : "75478009",
+        "display" : "Poisoning",
+        "equivalence" : "wider",
+        "comment" : "„Sonstige“ ist im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "1807",
+      "display" : "akzidentelle Intoxikation",
+      "target" : [{
+        "code" : "72431002",
+        "display" : "Accidental poisoning",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1808",
+      "display" : "Sepsis/sept. Schock",
+      "target" : [{
+        "code" : "91302008",
+        "display" : "Sepsis",
+        "equivalence" : "equivalent",
+        "comment" : "Der septische Schock (76571007) ist in SNOMED CT ein Unterbegriff der Sepsis."
+      }]
+    },
+    {
+      "code" : "1809",
+      "display" : "Hochkontagiöse Erreger (SARS, HKLE,...)",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Für den Verdacht auf hochkontagiöse Erreger ohne Angabe des Erregers ist kein passendes Konzept gefunden."
+      }]
+    },
+    {
+      "code" : "1810",
+      "display" : "sonstige Infektionserkrankungen",
+      "target" : [{
+        "code" : "40733004",
+        "display" : "Infectious disease",
+        "equivalence" : "wider",
+        "comment" : "Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff."
+      }]
+    },
+    {
+      "code" : "1811",
+      "display" : "Hitzeerschöpfung, Hitzschlag",
+      "target" : [{
+        "code" : "52072009",
+        "display" : "Heat stroke",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab. Für die Hitzeerschöpfung ist kein Ziel gewählt."
+      }]
+    },
+    {
+      "code" : "1812",
+      "display" : "Unterkühlung/Erfrierung",
+      "target" : [{
+        "code" : "386689009",
+        "display" : "Hypothermia",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab."
+      },
+      {
+        "code" : "370977006",
+        "display" : "Frostbite",
+        "equivalence" : "narrower",
+        "comment" : "Der Code der Spezifikation fasst mehrere Diagnosen zusammen. Jedes Ziel deckt nur einen Teil ab."
+      }]
+    },
+    {
+      "code" : "1813",
+      "display" : "SIDS",
+      "target" : [{
+        "code" : "51178009",
+        "display" : "Sudden infant death syndrome",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1814",
+      "display" : "akute Lumbago",
+      "target" : [{
+        "code" : "278862001",
+        "display" : "Acute low back pain",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1815",
+      "display" : "Palliative Situation",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Die palliative Situation ist keine Diagnose. Kein Ziel."
+      }]
+    },
+    {
+      "code" : "1816",
+      "display" : "medizinische Behandlungskomplikation",
+      "target" : [{
+        "code" : "35688006",
+        "display" : "Complication of medical care",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1817",
+      "display" : "Epistaxis/HNO-Erkrankung",
+      "target" : [{
+        "code" : "232208008",
+        "display" : "Ear, nose and throat disorder",
+        "equivalence" : "wider",
+        "comment" : "Die Epistaxis ist unter den Erkrankungen von Hals, Nase und Ohren eingeschlossen."
+      }]
+    },
+    {
+      "code" : "1818",
+      "display" : "urologische Erkrankung",
+      "target" : [{
+        "code" : "128606002",
+        "display" : "Disorder of urinary system",
+        "equivalence" : "inexact",
+        "comment" : "Das Fachgebiet Urologie umfasst auch die männlichen Geschlechtsorgane. Das Ziel deckt nur die Harnorgane ab."
+      }]
+    },
+    {
+      "code" : "1819",
+      "display" : "Augenerkrankung",
+      "target" : [{
+        "code" : "371405004",
+        "display" : "Disorder of eye",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1820",
+      "display" : "sonstiger akuter Schmerzzustand",
+      "target" : [{
+        "code" : "274663001",
+        "display" : "Acute pain",
+        "equivalence" : "wider",
+        "comment" : "„Sonstiger“ ist im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "1821",
+      "display" : "Schock unklarer Genese",
+      "target" : [{
+        "code" : "27942005",
+        "display" : "Shock",
+        "equivalence" : "wider",
+        "comment" : "„Unklarer Genese“ ist im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "1822",
+      "display" : "Erysipel",
+      "target" : [{
+        "code" : "44653001",
+        "display" : "Erysipelas",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "1898",
+      "display" : "sonstige Erkrankung",
+      "target" : [{
+        "code" : "64572001",
+        "display" : "Disease",
+        "equivalence" : "wider",
+        "comment" : "Sammelcode der Spezifikation. Das Ziel ist der nächste gemeinsame Oberbegriff."
+      }]
+    },
+    {
+      "code" : "1899",
+      "display" : "führendes soziales Problem",
+      "target" : [{
+        "code" : "56098000",
+        "display" : "Social problem not due to a mental disorder",
+        "equivalence" : "inexact",
+        "comment" : "„Führend“ ist im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "9999",
+      "display" : "keine Erkrankung/Verletzung feststellbar",
+      "target" : [{
+        "code" : "281900007",
+        "display" : "No abnormality detected",
+        "equivalence" : "inexact",
+        "comment" : "Das Ziel ist ein Befund ohne Bezug auf Erkrankung oder Verletzung."
+      }]
+    },
+    {
+      "code" : "2001",
+      "display" : "leicht",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2002",
+      "display" : "mittel",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2003",
+      "display" : "schwer",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2004",
+      "display" : "lebensbedrohlich oder tödlich",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2101",
+      "display" : "leicht",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2102",
+      "display" : "mittel",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2103",
+      "display" : "schwer",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2104",
+      "display" : "lebensbedrohlich oder tödlich",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2201",
+      "display" : "leicht",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2202",
+      "display" : "mittel",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2203",
+      "display" : "schwer",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2204",
+      "display" : "lebensbedrohlich oder tödlich",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2301",
+      "display" : "leicht",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2302",
+      "display" : "mittel",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2303",
+      "display" : "schwer",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2304",
+      "display" : "lebensbedrohlich oder tödlich",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2401",
+      "display" : "leicht",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2402",
+      "display" : "mittel",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2403",
+      "display" : "schwer",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2404",
+      "display" : "lebensbedrohlich oder tödlich",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2501",
+      "display" : "leicht",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2502",
+      "display" : "mittel",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2503",
+      "display" : "schwer",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2504",
+      "display" : "lebensbedrohlich oder tödlich",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2601",
+      "display" : "leicht",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2602",
+      "display" : "mittel",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2603",
+      "display" : "schwer",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2604",
+      "display" : "lebensbedrohlich oder tödlich",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2701",
+      "display" : "leicht",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2702",
+      "display" : "mittel",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2703",
+      "display" : "schwer",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2704",
+      "display" : "lebensbedrohlich oder tödlich",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2801",
+      "display" : "leicht",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2802",
+      "display" : "mittel",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2803",
+      "display" : "schwer",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2804",
+      "display" : "lebensbedrohlich oder tödlich",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2901",
+      "display" : "leicht",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2902",
+      "display" : "mittel",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2903",
+      "display" : "schwer",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2904",
+      "display" : "lebensbedrohlich oder tödlich",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2911",
+      "display" : "leicht",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2912",
+      "display" : "mittel",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2913",
+      "display" : "schwer",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "2914",
+      "display" : "lebensbedrohlich oder tödlich",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "Der Anzeigename nennt nur den Schweregrad. Die verletzte Körperregion ergibt sich aus dem Code und ist in der Werteliste nicht benannt. Bis die Sektion die Regionen bestätigt hat, bleibt der Code ohne Ziel."
+      }]
+    },
+    {
+      "code" : "3001",
+      "display" : "Verbrennung/Verbrühung",
+      "target" : [{
+        "code" : "125666000",
+        "display" : "Burn",
+        "equivalence" : "equivalent",
+        "comment" : "Die Verbrühung ist in SNOMED CT ein Unterbegriff der Verbrennung."
+      }]
+    },
+    {
+      "code" : "3002",
+      "display" : "Inhalationstrauma/Rauchgasinhalation",
+      "target" : [{
+        "code" : "426936004",
+        "display" : "Smoke inhalation injury",
+        "equivalence" : "narrower",
+        "comment" : "Das Ziel deckt die Rauchgasinhalation ab, nicht jedes Inhalationstrauma."
+      }]
+    },
+    {
+      "code" : "3003",
+      "display" : "Elektrounfall",
+      "target" : [{
+        "code" : "371708003",
+        "display" : "Injury caused by electrical exposure",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "3004",
+      "display" : "Verätzung",
+      "target" : [{
+        "code" : "426284001",
+        "display" : "Chemical burn",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "3005",
+      "display" : "(Beinahe-) Ertrinken",
+      "target" : [{
+        "code" : "87970004",
+        "display" : "Nonfatal submersion",
+        "equivalence" : "narrower",
+        "comment" : "Das Ziel deckt das Beinahe-Ertrinken ab. Das Ertrinken mit Todesfolge ist nicht gedeckt."
+      }]
+    },
+    {
+      "code" : "3006",
+      "display" : "Tauchunfall",
+      "target" : [{
+        "code" : "217623006",
+        "display" : "Accident due to pressure changes in diving",
+        "equivalence" : "inexact",
+        "comment" : "Das Ziel ist ein Ereignis, keine Erkrankung oder Verletzung."
+      }]
+    },
+    {
+      "code" : "3098",
+      "display" : "Sonstige",
+      "target" : [{
+        "equivalence" : "unmatched",
+        "comment" : "„Sonstige“ ohne Bezugsgruppe. Kein Ziel."
+      }]
+    }]
+  }]
+}
