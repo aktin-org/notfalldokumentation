@@ -1,6 +1,6 @@
-# Psychischer Zustand - AKTIN Notfalldokumentation v2.0.0
+# Psychischer Zustand (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Psychischer Zustand 
+## CodeSystem: Psychischer Zustand (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_psychischer_zustand",
-  "title" : "Psychischer Zustand",
+  "title" : "Psychischer Zustand (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

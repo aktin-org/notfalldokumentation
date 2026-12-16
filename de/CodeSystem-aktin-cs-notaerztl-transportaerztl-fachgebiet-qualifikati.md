@@ -1,6 +1,6 @@
-# Notärztl./Transportärztl.Fachgebiet/Qualifikation - AKTIN Notfalldokumentation v2.0.0
+# Notärztl./Transportärztl.Fachgebiet/Qualifikation (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Notärztl./Transportärztl.Fachgebiet/Qualifikation 
+## CodeSystem: Notärztl./Transportärztl.Fachgebiet/Qualifikation (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_notaerztl_transportaerztl_fachgebiet_qualifikati",
-  "title" : "Notärztl./Transportärztl.Fachgebiet/Qualifikation",
+  "title" : "Notärztl./Transportärztl.Fachgebiet/Qualifikation (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

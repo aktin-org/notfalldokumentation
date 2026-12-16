@@ -1,6 +1,6 @@
-# natürlich / unklar / nicht natürlich - AKTIN Notfalldokumentation v2.0.0
+# natürlich / unklar / nicht natürlich (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: natürlich / unklar / nicht natürlich 
+## CodeSystem: natürlich / unklar / nicht natürlich (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_natuerlich_unklar_nicht_natuerlich",
-  "title" : "natürlich / unklar / nicht natürlich",
+  "title" : "natürlich / unklar / nicht natürlich (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

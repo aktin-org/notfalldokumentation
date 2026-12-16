@@ -1,6 +1,6 @@
-# Verdachtsdiagnosen - AKTIN Notfalldokumentation v2.0.0
+# Verdachtsdiagnosen (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Verdachtsdiagnosen 
+## CodeSystem: Verdachtsdiagnosen (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_verdachtsdiagnosen",
-  "title" : "Verdachtsdiagnosen",
+  "title" : "Verdachtsdiagnosen (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

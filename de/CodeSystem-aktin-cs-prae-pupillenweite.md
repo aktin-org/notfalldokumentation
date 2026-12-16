@@ -1,10 +1,10 @@
-# Pupillenweite - AKTIN Notfalldokumentation v2.0.0
+# Pupillenweite ohne Seitenangabe (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Pupillenweite 
+## CodeSystem: Pupillenweite ohne Seitenangabe (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
-* [Pupillenweite](ValueSet-aktin-vs-prae-pupillenweite.md)
+* [Pupillenweite ohne Seitenangabe](ValueSet-aktin-vs-prae-pupillenweite.md)
 
 -------
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_prae_pupillenweite",
-  "title" : "Pupillenweite",
+  "title" : "Pupillenweite ohne Seitenangabe (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

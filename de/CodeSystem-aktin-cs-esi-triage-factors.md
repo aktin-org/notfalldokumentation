@@ -1,6 +1,6 @@
-# ESI-Triagefaktoren - AKTIN Notfalldokumentation v2.0.0
+# ESI-Triagefaktoren (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: ESI-Triagefaktoren 
+## CodeSystem: ESI-Triagefaktoren (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -36,10 +36,10 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "Esi_triage_factors",
-  "title" : "ESI-Triagefaktoren",
+  "title" : "ESI-Triagefaktoren (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-15T21:48:51+00:00",
+  "date" : "2026-12-16T10:06:07+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

@@ -1,6 +1,6 @@
-# Zugang Seite - AKTIN Notfalldokumentation v2.0.0
+# Zugang Seite (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Zugang Seite 
+## CodeSystem: Zugang Seite (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_zugang_seite",
-  "title" : "Zugang Seite",
+  "title" : "Zugang Seite (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

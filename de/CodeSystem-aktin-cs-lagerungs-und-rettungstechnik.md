@@ -1,6 +1,6 @@
-# Lagerungs- und Rettungstechnik - AKTIN Notfalldokumentation v2.0.0
+# Lagerungs- und Rettungstechnik (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Lagerungs- und Rettungstechnik 
+## CodeSystem: Lagerungs- und Rettungstechnik (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_lagerungs_und_rettungstechnik",
-  "title" : "Lagerungs- und Rettungstechnik",
+  "title" : "Lagerungs- und Rettungstechnik (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

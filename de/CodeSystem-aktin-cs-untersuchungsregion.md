@@ -1,6 +1,6 @@
-# Untersuchungsregion Bildgebung (AKTIN, Entwurf) - AKTIN Notfalldokumentation v2.0.0
+# Untersuchungsregion Bildgebung (AKTIN, Entwurf) (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Untersuchungsregion Bildgebung (AKTIN, Entwurf) (Experimentell) 
+## CodeSystem: Untersuchungsregion Bildgebung (AKTIN, Entwurf) (Code System) (Experimentell) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -25,7 +25,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-untersuchungsregion",
   "version" : "2.0.0",
   "name" : "AKTIN_CS_untersuchungsregion",
-  "title" : "Untersuchungsregion Bildgebung (AKTIN, Entwurf)",
+  "title" : "Untersuchungsregion Bildgebung (AKTIN, Entwurf) (Code System)",
   "status" : "draft",
   "experimental" : true,
   "date" : "2026-12-14",

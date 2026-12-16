@@ -1,6 +1,6 @@
-# Symptombeginn gesichert / Symptombeginn geschätzt - AKTIN Notfalldokumentation v2.0.0
+# Symptombeginn gesichert / Symptombeginn geschätzt (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Symptombeginn gesichert / Symptombeginn geschätzt 
+## CodeSystem: Symptombeginn gesichert / Symptombeginn geschätzt (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_ist_der_symptombeginn_gesichert_oder_geschaetzt",
-  "title" : "Symptombeginn gesichert / Symptombeginn geschätzt",
+  "title" : "Symptombeginn gesichert / Symptombeginn geschätzt (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

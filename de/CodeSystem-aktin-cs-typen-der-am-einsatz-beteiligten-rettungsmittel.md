@@ -1,6 +1,6 @@
-# Typen der am Einsatz beteiligten Rettungsmittel - AKTIN Notfalldokumentation v2.0.0
+# Typen der am Einsatz beteiligten Rettungsmittel (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Typen der am Einsatz beteiligten Rettungsmittel 
+## CodeSystem: Typen der am Einsatz beteiligten Rettungsmittel (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_typen_der_am_einsatz_beteiligten_rettungsmittel",
-  "title" : "Typen der am Einsatz beteiligten Rettungsmittel",
+  "title" : "Typen der am Einsatz beteiligten Rettungsmittel (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

@@ -1,6 +1,6 @@
-# Notaufnahmeregister Transitionsversion 2026 - AKTIN Notfalldokumentation v2.0.0
+# Notaufnahmeregister Transitionsversion 2026 (Logisches Modell) - AKTIN Notfalldokumentation v2.0.0
 
-## Logisches Modell: Notaufnahmeregister Transitionsversion 2026 
+## Logisches Modell: Notaufnahmeregister Transitionsversion 2026 (Logisches Modell) 
 
 **Usages:**
 
@@ -48,7 +48,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-lm-not
   "url" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion",
   "version" : "2.0.0",
   "name" : "AKTIN_LM_Notaufnahmeregister_Transitionsversion",
-  "title" : "Notaufnahmeregister Transitionsversion 2026",
+  "title" : "Notaufnahmeregister Transitionsversion 2026 (Logisches Modell)",
   "status" : "active",
   "date" : "2026-12-14",
   "publisher" : "AKTIN e.V.",
@@ -88,7 +88,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-lm-not
     "element" : [{
       "id" : "aktin-lm-notaufnahmeregister-transitionsversion",
       "path" : "aktin-lm-notaufnahmeregister-transitionsversion",
-      "short" : "Notaufnahmeregister Transitionsversion 2026",
+      "short" : "Notaufnahmeregister Transitionsversion 2026 (Logisches Modell)",
       "definition" : "Szenario Registermeldung Transitionsversion (Transaktionsgruppe 2.16.840.1.113883.2.6.60.3.4.61) mit der Transaktion **Notaufnahmeregister Transitionsversion** (2.16.840.1.113883.2.6.60.3.4.60) und Datenelementen aus dem Datensatz **Notfalldokumentation**. Die Meldung an das Notaufnahmeregister entsteht zunächst als Dokument (CDA-Template 1.2.276.0.76.3.1.195.10.93, als FHIR-Dokument die Episodenzusammenfassung Notaufnahmeregister)."
     },
     {

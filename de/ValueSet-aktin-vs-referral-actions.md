@@ -44,7 +44,7 @@
   "title" : "Typ Verlegung",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-15T21:48:51+00:00",
+  "date" : "2026-12-16T10:06:07+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -74,11 +74,11 @@
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions",
       "concept" : [{
         "code" : "1",
-        "display" : "intern - OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)"
+        "display" : "intern: OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)"
       },
       {
         "code" : "3",
-        "display" : "intern - Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)"
+        "display" : "intern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)"
       },
       {
         "extension" : [{
@@ -86,11 +86,11 @@
           "valueString" : "Verlegung auf Beobachtungsstation des Integrierten Notfallzentrums bzw. der Notaufnahme Element wird auf TraumaRegister-Überwachung gemappt."
         }],
         "code" : "7",
-        "display" : "intern - Beobachtungsstation der Notaufnahme/INZ"
+        "display" : "intern: Beobachtungsstation der Notaufnahme/INZ"
       },
       {
         "code" : "5",
-        "display" : "intern - Normalstation"
+        "display" : "intern: Normalstation"
       }]
     },
     {

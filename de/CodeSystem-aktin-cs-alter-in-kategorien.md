@@ -1,6 +1,6 @@
-# Alter in Kategorien - AKTIN Notfalldokumentation v2.0.0
+# Alter in Kategorien (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Alter in Kategorien 
+## CodeSystem: Alter in Kategorien (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -24,7 +24,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-alter-in-kategorien",
   "version" : "2.0.0",
   "name" : "AKTIN_CS_alter_in_kategorien",
-  "title" : "Alter in Kategorien",
+  "title" : "Alter in Kategorien (Code System)",
   "status" : "active",
   "experimental" : false,
   "date" : "2026-12-14",

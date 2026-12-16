@@ -1,6 +1,6 @@
-# Identifier-Typen (AKTIN, Entwurf) - AKTIN Notfalldokumentation v2.0.0
+# Identifier-Typen (AKTIN, Entwurf) (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Identifier-Typen (AKTIN, Entwurf) (Experimentell) 
+## CodeSystem: Identifier-Typen (AKTIN, Entwurf) (Code System) (Experimentell) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -24,7 +24,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-identifier-type",
   "version" : "2.0.0",
   "name" : "AKTIN_CS_identifier_type",
-  "title" : "Identifier-Typen (AKTIN, Entwurf)",
+  "title" : "Identifier-Typen (AKTIN, Entwurf) (Code System)",
   "status" : "draft",
   "experimental" : true,
   "date" : "2026-12-14",

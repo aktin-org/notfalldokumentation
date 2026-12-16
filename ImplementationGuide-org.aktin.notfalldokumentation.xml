@@ -400,7 +400,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-12-kanal-ekg"/>
       </reference>
-      <name value="12-Kanal-EKG"/>
+      <name value="12-Kanal-EKG (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „12-Kanal-EKG“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: EKG12Kanal."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -433,7 +433,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-airway-massnahmen"/>
       </reference>
-      <name value="Airway Maßnahmen"/>
+      <name value="Airway Maßnahmen (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Airway Maßnahmen“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Airway."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -455,7 +455,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-airway-massnahmen2"/>
       </reference>
-      <name value="Airway Maßnahmen2"/>
+      <name value="Airway Maßnahmen2 (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Airway Maßnahmen2“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Airway2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -499,7 +499,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-beobachtungen"/>
       </reference>
-      <name value="AKTIN-Codes für Beobachtungen ohne Standardcode"/>
+      <name value="AKTIN-Codes für Beobachtungen ohne Standardcode (Code System)"/>
       <description value="AKTIN-Codes für Beobachtungen, für die es keinen passenden Code in LOINC oder SNOMED CT gibt.&#xA;&#xA;**Regel**&#xA;&#xA;Standardcodes haben Vorrang. Ein Code steht nur in diesem Code System, solange für die Beobachtung kein Standardcode bestimmt ist. Wird später ein Standardcode bestimmt, tritt er im Profil als weiteres Coding neben den AKTIN-Code. Der AKTIN-Code bleibt für eine Übergangszeit gültig, damit die Zuordnung jederzeit eindeutig ist.&#xA;&#xA;**Herkunft**&#xA;&#xA;Das Code System hieß bis zur Version 1.0.0 des Leitfadens „Zukünftige LOINC Terme“ (aktin-cs-future-loincs) und in ART-DECOR zuletzt „Kandidaten LOINC Terme“ (aktin-cs-candidate-loincs). Die OID und alle bisherigen Codes sind unverändert. Anträge bei LOINC sind bisher nicht gestellt. Das Präfix FLN der älteren Codes stammt aus dieser Zeit und hat keine eigene Bedeutung mehr. Das Code System gilt für die Szenarien Notaufnahme und Präklinische Notfalldokumentation."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -519,17 +519,6 @@
         <valueString value="ValueSet"/>
       </extension>
       <reference>
-        <reference value="ValueSet/aktin-vs-akute-neurologische-auffaelligkeiten-zns-pns-2"/>
-      </reference>
-      <name value="Akute neurologische Auffälligkeiten (ZNS, PNS)"/>
-      <description value="Value Set für die Werteliste „Akute neurologische Auffälligkeiten (ZNS, PNS)“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2))."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
         <reference value="ValueSet/aktin-vs-akute-neurologische-auffaelligkeiten-zns-pns"/>
       </reference>
       <name value="Akute neurologische Auffälligkeiten (ZNS, PNS)"/>
@@ -541,10 +530,21 @@
         <valueString value="CodeSystem"/>
       </extension>
       <reference>
-        <reference value="CodeSystem/aktin-cs-akute-neurologische-auffaelligkeiten-zns-pns-2"/>
+        <reference value="CodeSystem/aktin-cs-akute-neurologische-auffaelligkeiten-zns-pns"/>
       </reference>
-      <name value="Akute neurologische Auffälligkeiten (ZNS, PNS)"/>
-      <description value="Kodesystem mit den gültigen Kodes der Werteliste „Akute neurologische Auffälligkeiten (ZNS, PNS)“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NeurologischeAuffaelligkeiten2."/>
+      <name value="Akute neurologische Auffälligkeiten (ZNS, PNS) (Code System)"/>
+      <description value="Kodesystem mit den gültigen Kodes der Werteliste „Akute neurologische Auffälligkeiten (ZNS, PNS)“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NeurologischeAuffaelligkeiten1."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/aktin-vs-akute-neurologische-auffaelligkeiten-zns-pns-2"/>
+      </reference>
+      <name value="Akute neurologische Auffälligkeiten (ZNS, PNS) (Variante 2)"/>
+      <description value="Value Set für die Werteliste „Akute neurologische Auffälligkeiten (ZNS, PNS)“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2))."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -552,10 +552,10 @@
         <valueString value="CodeSystem"/>
       </extension>
       <reference>
-        <reference value="CodeSystem/aktin-cs-akute-neurologische-auffaelligkeiten-zns-pns"/>
+        <reference value="CodeSystem/aktin-cs-akute-neurologische-auffaelligkeiten-zns-pns-2"/>
       </reference>
-      <name value="Akute neurologische Auffälligkeiten (ZNS, PNS)"/>
-      <description value="Kodesystem mit den gültigen Kodes der Werteliste „Akute neurologische Auffälligkeiten (ZNS, PNS)“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NeurologischeAuffaelligkeiten1."/>
+      <name value="Akute neurologische Auffälligkeiten (ZNS, PNS) (Variante 2) (Code System)"/>
+      <description value="Kodesystem mit den gültigen Kodes der Werteliste „Akute neurologische Auffälligkeiten (ZNS, PNS)“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NeurologischeAuffaelligkeiten2."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -609,7 +609,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-alter-in-kategorien"/>
       </reference>
-      <name value="Alter in Kategorien"/>
+      <name value="Alter in Kategorien (Code System)"/>
       <description value="Alter in Kategorien"/>
       <exampleBoolean value="false"/>
     </resource>
@@ -631,7 +631,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-amputation"/>
       </reference>
-      <name value="Amputation"/>
+      <name value="Amputation (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Amputation“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Amputation."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -642,7 +642,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-andere-entlassungsarten"/>
       </reference>
-      <name value="Andere Entlassungsarten"/>
+      <name value="Andere Entlassungsarten (Code System)"/>
       <description value="Entlassungsart (discharge disposition code) für &quot;kein Arztkontakt&quot; - AKTIN Notfalldokumentation"/>
       <exampleBoolean value="false"/>
     </resource>
@@ -653,7 +653,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-other-triage-systems"/>
       </reference>
-      <name value="Andere Triagesysteme"/>
+      <name value="Andere Triagesysteme (Code System)"/>
       <description value="Liste und Codes nicht internationaler Triagesysteme"/>
       <exampleBoolean value="false"/>
     </resource>
@@ -675,7 +675,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-anmeldung-wo"/>
       </reference>
-      <name value="Anmeldung wo"/>
+      <name value="Anmeldung wo (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Anmeldung wo“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: AnmeldungWo."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -708,7 +708,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-antikoagulanzien-vor-dem-notfallereignis"/>
       </reference>
-      <name value="Antikoagulanzien vor dem Notfallereignis"/>
+      <name value="Antikoagulanzien vor dem Notfallereignis (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Antikoagulanzien vor dem Notfallereignis“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: AntikoagulanzienVorEreignis."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -741,7 +741,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-atemunterstuetzung-beatmung"/>
       </reference>
-      <name value="Atemunterstützung - Beatmung"/>
+      <name value="Atemunterstützung - Beatmung (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Atemunterstützung - Beatmung“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Atemunterst."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -796,7 +796,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-augen-oeffnen"/>
       </reference>
-      <name value="Augen öffnen"/>
+      <name value="Augen öffnen (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Augen öffnen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: GCSAugenOeffnen1."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -818,7 +818,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-beatmung"/>
       </reference>
-      <name value="Beatmung"/>
+      <name value="Beatmung (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Beatmung“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Beatmung."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -840,7 +840,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-prae-befundzeitpunkt"/>
       </reference>
-      <name value="Befundzeitpunkt Präklinik"/>
+      <name value="Befundzeitpunkt Präklinik (Code System)"/>
       <description value="Kennzeichnet, ob ein Befund des Notfalleinsatzes zum Erstbefund oder zum Abschlussbefund bei Übergabe gehört. Die Kennzeichnung steht als zusätzliche Kategorie in Observation.category."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -862,7 +862,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-beginn-der-herzdruckmassage-durch"/>
       </reference>
-      <name value="Beginn der Herzdruckmassage durch"/>
+      <name value="Beginn der Herzdruckmassage durch (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Beginn der Herzdruckmassage durch“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZCHDM."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -939,7 +939,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-beschreibung-des-einsatzortes"/>
       </reference>
-      <name value="Beschreibung des Einsatzortes"/>
+      <name value="Beschreibung des Einsatzortes (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Beschreibung des Einsatzortes“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: EinsatzortTyp."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -983,7 +983,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-beste-motorische-reaktion"/>
       </reference>
-      <name value="Beste motorische Reaktion"/>
+      <name value="Beste motorische Reaktion (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Beste motorische Reaktion“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: GCSMotorischArmRechts1, GCSMotorischArmLinks1, GCSMotorischBeinRechts1, GCSMotorischBeinLinks1."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1005,7 +1005,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-beste-verbale-reaktion"/>
       </reference>
-      <name value="Beste verbale Reaktion"/>
+      <name value="Beste verbale Reaktion (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Beste verbale Reaktion“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: GCSVerbaleReaktion1."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1027,7 +1027,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-bewusstseinslage"/>
       </reference>
-      <name value="Bewusstseinslage"/>
+      <name value="Bewusstseinslage (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Bewusstseinslage“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Bewusstsein1, Bewusstsein2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1093,7 +1093,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-blutzucker"/>
       </reference>
-      <name value="Blutzucker"/>
+      <name value="Blutzucker (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Blutzucker“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Blutzuckerwert1, Blutzuckerwert2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1148,7 +1148,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-cedis30"/>
       </reference>
-      <name value="CEDIS Presenting Complaint List 3.0"/>
+      <name value="CEDIS Presenting Complaint List 3.0 (Code System)"/>
       <description value="CEDIS Presenting Complaint List 3.0 (URI 1.2.276.0.76.11.61--20160221000000)&#xA;Legenda&#xA;* CEDIS = Canadian Emergency Department Information System;&#xA;* ICD-10 = International Classification of Diseases and Related Health Problems, 10th revision;&#xA;* ENT = ear, nose and throat;&#xA;* URTI = upper respiratory tract infection;&#xA;* NOS = not otherwise specified;&#xA;* UTI = urinary tract infection;&#xA;* CVA = congenital ventricular aneurysm."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1170,7 +1170,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-circulation-zugang2"/>
       </reference>
-      <name value="Circulation Zugang2"/>
+      <name value="Circulation Zugang2 (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Circulation Zugang2“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: CirculationZugang2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1445,7 +1445,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-defi-geraeteart"/>
       </reference>
-      <name value="Defi Geräteart"/>
+      <name value="Defi Geräteart (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Defi Geräteart“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: DefiArtGeraet."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1500,7 +1500,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-einsatzart"/>
       </reference>
-      <name value="Einsatzart"/>
+      <name value="Einsatzart (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Einsatzart“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: EinsatzArt."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1522,7 +1522,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-einsatzbesonderheiten"/>
       </reference>
-      <name value="Einsatzbesonderheiten"/>
+      <name value="Einsatzbesonderheiten (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Einsatzbesonderheiten“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Einsatzbesonderheiten."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1555,7 +1555,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-ekg-befund"/>
       </reference>
-      <name value="EKG-Befund"/>
+      <name value="EKG-Befund (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „EKG-Befund“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: EKGBefund1, EKGBefund2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1599,19 +1599,8 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-emergencyseverityindex"/>
       </reference>
-      <name value="Emergency Severity Index"/>
+      <name value="Emergency Severity Index (Code System)"/>
       <description value="Emergency Severity Index"/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:logical"/>
-      </extension>
-      <reference>
-        <reference value="StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll"/>
-      </reference>
-      <name value="Erfassung Notfalleinsatzprotokoll 7.1"/>
-      <description value="Szenario Präklinische Notfalldokumentation (ART-DECOR-Szenario DIVI-Notfalleinsatzprotokoll und MIND, Transaktionsgruppe 2.16.840.1.113883.2.6.60.9.4.12) mit der Transaktion **Erfassung Notfalleinsatzprotokoll** (2.16.840.1.113883.2.6.60.9.4.13) und allen 262 Datenelementen in 18 Gruppen und 3 Untergruppen aus dem Datensatz **DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1** (2.16.840.1.113883.2.6.60.9.1.3), Version 7.1.2 (7.1 R2). Die Elementnamen sind die Feldnamen der Spezifikation. Felder mit Sonderwerten im Wertebereich behalten den Datentyp des Messwerts. Die Untergruppen Einzelne Medikamentengabe, Einzelne Infusionsgabe und Einzelner Gefäßzugang sind eine Ergänzung der Modellierung: Sie halten zusammengehörige Angaben zusammen, die in der Spezifikation getrennte Mehrfachfelder sind."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1623,6 +1612,17 @@
       </reference>
       <name value="Erfassung Notfalleinsatzprotokoll 7.1"/>
       <description value="Erfassung aller 262 Datenelemente des Gesamtdatensatzes durch das Einsatzteam. Pflichtfelder laut Spezifikation haben die Mindestkardinalität 1, Mehrfachfelder die Höchstkardinalität *."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:logical"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/aktin-lm-erfassung-notfalleinsatzprotokoll"/>
+      </reference>
+      <name value="Erfassung Notfalleinsatzprotokoll 7.1 (Logisches Modell)"/>
+      <description value="Szenario Präklinische Notfalldokumentation (ART-DECOR-Szenario DIVI-Notfalleinsatzprotokoll und MIND, Transaktionsgruppe 2.16.840.1.113883.2.6.60.9.4.12) mit der Transaktion **Erfassung Notfalleinsatzprotokoll** (2.16.840.1.113883.2.6.60.9.4.13) und allen 262 Datenelementen in 18 Gruppen und 3 Untergruppen aus dem Datensatz **DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1** (2.16.840.1.113883.2.6.60.9.1.3), Version 7.1.2 (7.1 R2). Die Elementnamen sind die Feldnamen der Spezifikation. Felder mit Sonderwerten im Wertebereich behalten den Datentyp des Messwerts. Die Untergruppen Einzelne Medikamentengabe, Einzelne Infusionsgabe und Einzelner Gefäßzugang sind eine Ergänzung der Modellierung: Sie halten zusammengehörige Angaben zusammen, die in der Spezifikation getrennte Mehrfachfelder sind."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1654,19 +1654,8 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-erste-defibrillation-durch"/>
       </reference>
-      <name value="Erste Defibrillation durch"/>
+      <name value="Erste Defibrillation durch (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Erste Defibrillation durch“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZCDEFI."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/aktin-vs-ersthelfermassnahmen-2"/>
-      </reference>
-      <name value="Ersthelfermaßnahmen"/>
-      <description value="Value Set für die Werteliste „Ersthelfermaßnahmen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2))."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1685,10 +1674,21 @@
         <valueString value="CodeSystem"/>
       </extension>
       <reference>
-        <reference value="CodeSystem/aktin-cs-ersthelfermassnahmen-2"/>
+        <reference value="CodeSystem/aktin-cs-ersthelfermassnahmen"/>
       </reference>
-      <name value="Ersthelfermaßnahmen"/>
-      <description value="Kodesystem mit den gültigen Kodes der Werteliste „Ersthelfermaßnahmen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Lysetherapie."/>
+      <name value="Ersthelfermaßnahmen (Code System)"/>
+      <description value="Kodesystem mit den gültigen Kodes der Werteliste „Ersthelfermaßnahmen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Ersthelfermassnahmen."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/aktin-vs-ersthelfermassnahmen-2"/>
+      </reference>
+      <name value="Ersthelfermaßnahmen (Variante 2)"/>
+      <description value="Value Set für die Werteliste „Ersthelfermaßnahmen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2))."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1696,10 +1696,10 @@
         <valueString value="CodeSystem"/>
       </extension>
       <reference>
-        <reference value="CodeSystem/aktin-cs-ersthelfermassnahmen"/>
+        <reference value="CodeSystem/aktin-cs-ersthelfermassnahmen-2"/>
       </reference>
-      <name value="Ersthelfermaßnahmen"/>
-      <description value="Kodesystem mit den gültigen Kodes der Werteliste „Ersthelfermaßnahmen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Ersthelfermassnahmen."/>
+      <name value="Ersthelfermaßnahmen (Variante 2) (Code System)"/>
+      <description value="Kodesystem mit den gültigen Kodes der Werteliste „Ersthelfermaßnahmen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Lysetherapie."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1742,7 +1742,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-esi-triage-factors"/>
       </reference>
-      <name value="ESI-Triagefaktoren"/>
+      <name value="ESI-Triagefaktoren (Code System)"/>
       <description value="ESI-Triage"/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1786,7 +1786,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-extremitaetenbewegung"/>
       </reference>
-      <name value="Extremitätenbewegung"/>
+      <name value="Extremitätenbewegung (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Extremitätenbewegung“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ExtremitaetenbewegungArmRechts1, ExtremitaetenbewegungArmLinks1, ExtremitaetenbewegungBeinRechts1, ExtremitaetenbewegungBeinLinks1, ExtremitaetenbewegungArmRechts2, ExtremitaetenbewegungArmLinks2, ExtremitaetenbewegungBeinRechts2, ExtremitaetenbewegungBeinLinks2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1852,7 +1852,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-fehleinsatz"/>
       </reference>
-      <name value="Fehleinsatz"/>
+      <name value="Fehleinsatz (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Fehleinsatz“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: FehleinsatzGrund."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1863,7 +1863,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-feldnamen"/>
       </reference>
-      <name value="Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1"/>
+      <name value="Feldnamen DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 (Code System)"/>
       <description value="Kodesystem mit den Kapitel- und Feldnamen (Spalte „Kapitel-/Feldname“) des Datensatzes DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1 als Kodes."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1896,7 +1896,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-geschlecht-des-patienten"/>
       </reference>
-      <name value="Geschlecht des Patienten"/>
+      <name value="Geschlecht des Patienten (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Geschlecht des Patienten“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Geschlecht."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1918,7 +1918,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-gesichert-geschaetzt"/>
       </reference>
-      <name value="gesichert / geschätzt"/>
+      <name value="gesichert / geschätzt (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „gesichert / geschätzt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ValiditaetAlter."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1951,7 +1951,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-grund-fuer-einsatz-ohne-transport-trotz-patiente"/>
       </reference>
-      <name value="Grund für Einsatz ohne Transport trotz Patientenkontakt"/>
+      <name value="Grund für Einsatz ohne Transport trotz Patientenkontakt (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Grund für Einsatz ohne Transport trotz Patientenkontakt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: KeinTranspMitPat."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -1973,7 +1973,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-grund-fuer-einsatz-ohne-transport-da-kein-patien"/>
       </reference>
-      <name value="Grund für Einsatz ohne Transport, da kein Patientenkontakt"/>
+      <name value="Grund für Einsatz ohne Transport, da kein Patientenkontakt (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Grund für Einsatz ohne Transport, da kein Patientenkontakt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: KeinTranspOhnePat."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2006,7 +2006,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-hautbefunde"/>
       </reference>
-      <name value="Hautbefunde"/>
+      <name value="Hautbefunde (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Hautbefunde“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Hautbefunde."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2061,7 +2061,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-identifier-type"/>
       </reference>
-      <name value="Identifier-Typen (AKTIN, Entwurf)"/>
+      <name value="Identifier-Typen (AKTIN, Entwurf) (Code System)"/>
       <description value="Identifier-Typen der AKTIN Notfalldokumentation, die nicht in v2-0203 oder identifier-type-de-basis enthalten sind"/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2083,7 +2083,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-indikation-intensivtransport"/>
       </reference>
-      <name value="Indikation Intensivtransport"/>
+      <name value="Indikation Intensivtransport (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Indikation Intensivtransport“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: IndikationIT."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2105,7 +2105,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-infusionen"/>
       </reference>
-      <name value="Infusionen"/>
+      <name value="Infusionen (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Infusionen“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Infusionsgabe."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2127,7 +2127,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-instabile-verletzung"/>
       </reference>
-      <name value="Instabile Verletzung"/>
+      <name value="Instabile Verletzung (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Instabile Verletzung“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Instabil."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2182,7 +2182,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-ja-nein"/>
       </reference>
-      <name value="Ja / Nein"/>
+      <name value="Ja / Nein (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Ja / Nein“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NotarztNachgefordert, TNANachgefordert, KollapsBeobachtet, AnkunftVorRettungsdienst, PatPseudonym, GebDatGeschaetzt, BMIunter40, Dialysepflichtigkeit, Infektiositaet, SauerstoffsaettigungRaumluft1, HerzfrequenzRhythmisch1, VBeatmung, VBeatmungDetail, KatecholaminPflicht, KatecholaminTherapie, FortlaufendSedierung, VigilanzMinderung, InvasivBlutdruck, IndikationArztbegleitung, Heimbeatmung, Heimsauerstoff, SoSiTransport, SauerstoffsaettigungRaumluft2, HerzfrequenzRhythmisch2, UebergVerzoegert, AnmeldungPatient, SPORT, ReanimationFeedback, ReanimationTelefon."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2204,7 +2204,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-eigenstaendig-oder-eigenverantwortlich-durchgefu"/>
       </reference>
-      <name value="ja, Medikamentengabe / ja, Maßnahmen / nein"/>
+      <name value="ja, Medikamentengabe / ja, Maßnahmen / nein (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „ja, Medikamentengabe / ja, Maßnahmen / nein“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: DurchfHeilkundlMassn."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2237,7 +2237,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-kennung-der-zielklinik"/>
       </reference>
-      <name value="Kennung der Zielklinik"/>
+      <name value="Kennung der Zielklinik (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Kennung der Zielklinik“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NummerZK."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2259,7 +2259,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-klinische-befunde-atmung"/>
       </reference>
-      <name value="Klinische Befunde Atmung"/>
+      <name value="Klinische Befunde Atmung (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Klinische Befunde Atmung“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Atmung1, Atmung2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2292,7 +2292,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-kollaps-beobachtet-durch"/>
       </reference>
-      <name value="Kollaps beobachtet durch"/>
+      <name value="Kollaps beobachtet durch (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Kollaps beobachtet durch“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZCKB."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2391,7 +2391,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-lag-eine-reanimationssituation-vor-wurde-von-der"/>
       </reference>
-      <name value="Lag eine Reanimationssituation vor / wurde von der Rettungsmittelbesatzung eine Reanimation begonnen?"/>
+      <name value="Lag eine Reanimationssituation vor / wurde von der Rettungsmittelbesatzung eine Reanimation begonnen? (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Lag eine Reanimationssituation vor / wurde von der Rettungsmittelbesatzung eine Reanimation begonnen?“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Reanimationssituation."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2413,7 +2413,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-lagerungs-und-rettungstechnik"/>
       </reference>
-      <name value="Lagerungs- und Rettungstechnik"/>
+      <name value="Lagerungs- und Rettungstechnik (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Lagerungs- und Rettungstechnik“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: LagTrans."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2435,7 +2435,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-lichtreaktion"/>
       </reference>
-      <name value="Lichtreaktion"/>
+      <name value="Lichtreaktion (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Lichtreaktion“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Lichtreaktion1, Lichtreaktion2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2457,7 +2457,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-lichtreaktion-rechts"/>
       </reference>
-      <name value="Lichtreaktion rechts"/>
+      <name value="Lichtreaktion rechts (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Lichtreaktion rechts“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: LichtreaktionRechts1, LichtreaktionLinks1, LichtreaktionRechts2, LichtreaktionLinks2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2479,7 +2479,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-m-naca-score"/>
       </reference>
-      <name value="M-NACA Score"/>
+      <name value="M-NACA Score (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „M-NACA Score“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: MNACAScore."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2512,7 +2512,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-manchestertriagesystem"/>
       </reference>
-      <name value="Manchester-Triage-System"/>
+      <name value="Manchester-Triage-System (Code System)"/>
       <description value="Manchester-Triage-System"/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2545,7 +2545,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-medikamente"/>
       </reference>
-      <name value="Medikamente"/>
+      <name value="Medikamente (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Medikamente“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Medikamentengabe."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2622,7 +2622,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-medikamentenzugang"/>
       </reference>
-      <name value="Medikamentenzugang"/>
+      <name value="Medikamentenzugang (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Medikamentenzugang“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: CirculationZugang."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2655,7 +2655,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-medizintechnik"/>
       </reference>
-      <name value="Medizintechnik"/>
+      <name value="Medizintechnik (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Medizintechnik“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Medizintechnik."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2677,7 +2677,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-mg-dl-mmol-l"/>
       </reference>
-      <name value="mg/dl / mmol/l"/>
+      <name value="mg/dl / mmol/l (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „mg/dl / mmol/l“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: BlutzuckerEinheit."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2699,7 +2699,7 @@
       <reference>
         <reference value="StructureDefinition/aktin-lm-mind-export"/>
       </reference>
-      <name value="MIND-Export 7.1"/>
+      <name value="MIND-Export 7.1 (Logisches Modell)"/>
       <description value="Szenario Präklinische Notfalldokumentation (ART-DECOR-Szenario DIVI-Notfalleinsatzprotokoll und MIND, Transaktionsgruppe 2.16.840.1.113883.2.6.60.9.4.12) mit der Transaktion **MIND-Export** (2.16.840.1.113883.2.6.60.9.4.14) und den 123 Datenelementen der MIND-Sicht aus dem Datensatz **DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1** (2.16.840.1.113883.2.6.60.9.1.3), Version 7.1.2 (7.1 R2). Die Elementnamen sind die Feldnamen der Spezifikation. Im Export ist jedes Feld befüllt, deshalb haben alle Elemente die Mindestkardinalität 1. Medikamente und Infusionen stehen in den Untergruppen Einzelne Medikamentengabe und Einzelne Infusionsgabe."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2710,7 +2710,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-modified-rankin-scale"/>
       </reference>
-      <name value="Modified Rankin Scale (AKTIN, Entwurf)"/>
+      <name value="Modified Rankin Scale (AKTIN, Entwurf) (Code System)"/>
       <description value="Vorläufige Codes für die Stufen 0 bis 6 der modifizierten Rankin-Skala. Die Konzeptliste des Datenelements 114 hat in ART-DECOR noch keine Codes."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2743,7 +2743,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-mts-indicators"/>
       </reference>
-      <name value="MTS-Indikatoren"/>
+      <name value="MTS-Indikatoren (Code System)"/>
       <description value="MTS-Indikatoren"/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2809,7 +2809,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-mts-presentationdiagram"/>
       </reference>
-      <name value="MTS-Präsentationsdiagramm"/>
+      <name value="MTS-Präsentationsdiagramm (Code System)"/>
       <description value="MTS-Präsentationsdiagramm"/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2831,7 +2831,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-naca-score"/>
       </reference>
-      <name value="NACA-Score"/>
+      <name value="NACA-Score (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „NACA-Score“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NACAScore."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2853,7 +2853,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-natuerlich-unklar-nicht-natuerlich"/>
       </reference>
-      <name value="natürlich / unklar / nicht natürlich"/>
+      <name value="natürlich / unklar / nicht natürlich (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „natürlich / unklar / nicht natürlich“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: TodArt."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2897,19 +2897,8 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-amtlicher-gemeindeschluessel-des-einsatzortes"/>
       </reference>
-      <name value="nicht dokumentiert / Einsatzort im Ausland / nicht bekannt"/>
+      <name value="nicht dokumentiert / Einsatzort im Ausland / nicht bekannt (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht dokumentiert / Einsatzort im Ausland / nicht bekannt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Gemeindeschluessel."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/aktin-vs-nicht-dokumentiert-nicht-bekannt-2"/>
-      </reference>
-      <name value="nicht dokumentiert / nicht bekannt"/>
-      <description value="Value Set für die Werteliste „nicht dokumentiert / nicht bekannt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2))."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -2928,10 +2917,21 @@
         <valueString value="CodeSystem"/>
       </extension>
       <reference>
-        <reference value="CodeSystem/aktin-cs-nicht-dokumentiert-nicht-bekannt-2"/>
+        <reference value="CodeSystem/aktin-cs-nicht-dokumentiert-nicht-bekannt"/>
       </reference>
-      <name value="nicht dokumentiert / nicht bekannt"/>
-      <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht dokumentiert / nicht bekannt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Postleitzahl."/>
+      <name value="nicht dokumentiert / nicht bekannt (Code System)"/>
+      <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht dokumentiert / nicht bekannt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Standortkennung."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/aktin-vs-nicht-dokumentiert-nicht-bekannt-2"/>
+      </reference>
+      <name value="nicht dokumentiert / nicht bekannt (Variante 2)"/>
+      <description value="Value Set für die Werteliste „nicht dokumentiert / nicht bekannt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2))."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -2939,10 +2939,10 @@
         <valueString value="CodeSystem"/>
       </extension>
       <reference>
-        <reference value="CodeSystem/aktin-cs-nicht-dokumentiert-nicht-bekannt"/>
+        <reference value="CodeSystem/aktin-cs-nicht-dokumentiert-nicht-bekannt-2"/>
       </reference>
-      <name value="nicht dokumentiert / nicht bekannt"/>
-      <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht dokumentiert / nicht bekannt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Standortkennung."/>
+      <name value="nicht dokumentiert / nicht bekannt (Variante 2) (Code System)"/>
+      <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht dokumentiert / nicht bekannt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Postleitzahl."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -2963,7 +2963,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-nicht-errechenbar"/>
       </reference>
-      <name value="nicht errechenbar"/>
+      <name value="nicht errechenbar (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht errechenbar“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: qSOFA, NEWS2Score."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -2985,19 +2985,8 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-nicht-gemessen-groesser-10-sekunden"/>
       </reference>
-      <name value="nicht gemessen / größer 10 Sekunden"/>
+      <name value="nicht gemessen / größer 10 Sekunden (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht gemessen / größer 10 Sekunden“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Rekapillarisierungszeit."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/aktin-vs-nicht-gemessen-nicht-beurteilbar-2"/>
-      </reference>
-      <name value="nicht gemessen / nicht beurteilbar"/>
-      <description value="Value Set für die Werteliste „nicht gemessen / nicht beurteilbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2))."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -3016,20 +3005,9 @@
         <valueString value="CodeSystem"/>
       </extension>
       <reference>
-        <reference value="CodeSystem/aktin-cs-nicht-gemessen-nicht-beurteilbar-2"/>
-      </reference>
-      <name value="nicht gemessen / nicht beurteilbar"/>
-      <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht gemessen / nicht beurteilbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Atemfrequenz1, Schmerzempfinden1, Atemfrequenz2, Schmerzempfinden2."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="CodeSystem"/>
-      </extension>
-      <reference>
         <reference value="CodeSystem/aktin-cs-nicht-gemessen-nicht-beurteilbar"/>
       </reference>
-      <name value="nicht gemessen / nicht beurteilbar"/>
+      <name value="nicht gemessen / nicht beurteilbar (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht gemessen / nicht beurteilbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Herzfrequenz1, Herzfrequenz2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3038,10 +3016,21 @@
         <valueString value="ValueSet"/>
       </extension>
       <reference>
-        <reference value="ValueSet/aktin-vs-nicht-gemessen-nicht-messbar-2"/>
+        <reference value="ValueSet/aktin-vs-nicht-gemessen-nicht-beurteilbar-2"/>
       </reference>
-      <name value="nicht gemessen / nicht messbar"/>
-      <description value="Value Set für die Werteliste „nicht gemessen / nicht messbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2))."/>
+      <name value="nicht gemessen / nicht beurteilbar (Variante 2)"/>
+      <description value="Value Set für die Werteliste „nicht gemessen / nicht beurteilbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2))."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/aktin-cs-nicht-gemessen-nicht-beurteilbar-2"/>
+      </reference>
+      <name value="nicht gemessen / nicht beurteilbar (Variante 2) (Code System)"/>
+      <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht gemessen / nicht beurteilbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Atemfrequenz1, Schmerzempfinden1, Atemfrequenz2, Schmerzempfinden2."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -3060,10 +3049,21 @@
         <valueString value="CodeSystem"/>
       </extension>
       <reference>
-        <reference value="CodeSystem/aktin-cs-nicht-gemessen-nicht-messbar-2"/>
+        <reference value="CodeSystem/aktin-cs-nicht-gemessen-nicht-messbar"/>
       </reference>
-      <name value="nicht gemessen / nicht messbar"/>
-      <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht gemessen / nicht messbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Temperatur."/>
+      <name value="nicht gemessen / nicht messbar (Code System)"/>
+      <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht gemessen / nicht messbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SystolischerBlutdruck1, Sauerstoffsaettigung1, EtCO2Wert1, DiastolischerBlutdruck1, SystolischerBlutdruck2, Sauerstoffsaettigung2, DiastolischerBlutdruck2, EtCO2Wert2."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/aktin-vs-nicht-gemessen-nicht-messbar-2"/>
+      </reference>
+      <name value="nicht gemessen / nicht messbar (Variante 2)"/>
+      <description value="Value Set für die Werteliste „nicht gemessen / nicht messbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2))."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -3071,10 +3071,10 @@
         <valueString value="CodeSystem"/>
       </extension>
       <reference>
-        <reference value="CodeSystem/aktin-cs-nicht-gemessen-nicht-messbar"/>
+        <reference value="CodeSystem/aktin-cs-nicht-gemessen-nicht-messbar-2"/>
       </reference>
-      <name value="nicht gemessen / nicht messbar"/>
-      <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht gemessen / nicht messbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SystolischerBlutdruck1, Sauerstoffsaettigung1, EtCO2Wert1, DiastolischerBlutdruck1, SystolischerBlutdruck2, Sauerstoffsaettigung2, DiastolischerBlutdruck2, EtCO2Wert2."/>
+      <name value="nicht gemessen / nicht messbar (Variante 2) (Code System)"/>
+      <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht gemessen / nicht messbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Temperatur."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -3095,7 +3095,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-nicht-untersucht-nicht-beurteilbar"/>
       </reference>
-      <name value="nicht untersucht / nicht beurteilbar"/>
+      <name value="nicht untersucht / nicht beurteilbar (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht untersucht / nicht beurteilbar“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: GlasgowComaScale1, GlasgowComaScale2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3117,7 +3117,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-neurologie-verlauf"/>
       </reference>
-      <name value="nicht untersucht / unverändert / neu erhoben"/>
+      <name value="nicht untersucht / unverändert / neu erhoben (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „nicht untersucht / unverändert / neu erhoben“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: NeurologieVerlauf."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3139,7 +3139,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-niemals-rosc-jemals-rosc"/>
       </reference>
-      <name value="niemals ROSC / jemals ROSC"/>
+      <name value="niemals ROSC / jemals ROSC (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „niemals ROSC / jemals ROSC“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ROSC."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3161,7 +3161,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-protokolltyp"/>
       </reference>
-      <name value="Notarztprotokoll / Rettungsdienstprotokoll"/>
+      <name value="Notarztprotokoll / Rettungsdienstprotokoll (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Notarztprotokoll / Rettungsdienstprotokoll“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Protokolltyp."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3172,7 +3172,7 @@
       <reference>
         <reference value="StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion"/>
       </reference>
-      <name value="Notaufnahmeregister Transitionsversion 2026"/>
+      <name value="Notaufnahmeregister Transitionsversion 2026 (Logisches Modell)"/>
       <description value="Szenario Registermeldung Transitionsversion (Transaktionsgruppe 2.16.840.1.113883.2.6.60.3.4.61) mit der Transaktion **Notaufnahmeregister Transitionsversion** (2.16.840.1.113883.2.6.60.3.4.60) und Datenelementen aus dem Datensatz **Notfalldokumentation**. Die Meldung an das Notaufnahmeregister entsteht zunächst als Dokument (CDA-Template 1.2.276.0.76.3.1.195.10.93, als FHIR-Dokument die Episodenzusammenfassung Notaufnahmeregister)."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3216,7 +3216,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-notaerztl-transportaerztl-fachgebiet-qualifikati"/>
       </reference>
-      <name value="Notärztl./Transportärztl.Fachgebiet/Qualifikation"/>
+      <name value="Notärztl./Transportärztl.Fachgebiet/Qualifikation (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Notärztl./Transportärztl.Fachgebiet/Qualifikation“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: AerztlQualifikation."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3238,7 +3238,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-ort-patienten-uebergabe"/>
       </reference>
-      <name value="Ort Patienten-Übergabe"/>
+      <name value="Ort Patienten-Übergabe (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Ort Patienten-Übergabe“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: OrtPatUeberg."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3282,7 +3282,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-patientenzustand-bei-krankenhausaufnahme"/>
       </reference>
-      <name value="Patientenzustand bei Krankenhausaufnahme"/>
+      <name value="Patientenzustand bei Krankenhausaufnahme (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Patientenzustand bei Krankenhausaufnahme“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: KHAUF."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3304,7 +3304,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-penetrierende-verletzung"/>
       </reference>
-      <name value="Penetrierende Verletzung"/>
+      <name value="Penetrierende Verletzung (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Penetrierende Verletzung“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Penetrierend."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3337,7 +3337,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-psychischer-zustand"/>
       </reference>
-      <name value="Psychischer Zustand"/>
+      <name value="Psychischer Zustand (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Psychischer Zustand“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Psyche1, Psyche2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3425,7 +3425,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-pupillenreaktion"/>
       </reference>
-      <name value="Pupillenreaktion (AKTIN)"/>
+      <name value="Pupillenreaktion (AKTIN) (Code System)"/>
       <description value="Lokale Codes für die Pupillenreaktion im Datensatz Notfalldokumentation"/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3445,32 +3445,10 @@
         <valueString value="ValueSet"/>
       </extension>
       <reference>
-        <reference value="ValueSet/aktin-vs-prae-pupillenweite"/>
-      </reference>
-      <name value="Pupillenweite"/>
-      <description value="Value Set für die Werteliste „Pupillenweite“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2))."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
         <reference value="ValueSet/aktin-vs-pupillenweite"/>
       </reference>
       <name value="Pupillenweite"/>
       <description value="Pupillenweite nach der Konzeptliste der Datenelemente 18 und 20018"/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="CodeSystem"/>
-      </extension>
-      <reference>
-        <reference value="CodeSystem/aktin-cs-prae-pupillenweite"/>
-      </reference>
-      <name value="Pupillenweite"/>
-      <description value="Kodesystem mit den gültigen Kodes der Werteliste „Pupillenweite“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Pupillenweite1, Pupillenweite2."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -3491,8 +3469,30 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-pupillenweite"/>
       </reference>
-      <name value="Pupillenweite (AKTIN)"/>
+      <name value="Pupillenweite (AKTIN) (Code System)"/>
       <description value="Lokale Codes für die Pupillenweite im Datensatz Notfalldokumentation"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/aktin-vs-prae-pupillenweite"/>
+      </reference>
+      <name value="Pupillenweite ohne Seitenangabe"/>
+      <description value="Value Set für die Werteliste „Pupillenweite“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2))."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/aktin-cs-prae-pupillenweite"/>
+      </reference>
+      <name value="Pupillenweite ohne Seitenangabe (Code System)"/>
+      <description value="Kodesystem mit den gültigen Kodes der Werteliste „Pupillenweite“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Pupillenweite1, Pupillenweite2."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -3513,7 +3513,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-pupillenweite-rechts"/>
       </reference>
-      <name value="Pupillenweite rechts"/>
+      <name value="Pupillenweite rechts (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Pupillenweite rechts“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: PupillenweiteRechts1, PupillenweiteLinks1, PupillenweiteRechts2, PupillenweiteLinks2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3546,7 +3546,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-reanimation-ja"/>
       </reference>
-      <name value="Reanimation Ja"/>
+      <name value="Reanimation Ja (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Reanimation Ja“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ReanimationJa."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3568,7 +3568,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-reanimation-nein"/>
       </reference>
-      <name value="Reanimation Nein"/>
+      <name value="Reanimation Nein (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Reanimation Nein“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ReanimationNein."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3590,7 +3590,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-reanimationstechnik"/>
       </reference>
-      <name value="Reanimationstechnik"/>
+      <name value="Reanimationstechnik (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Reanimationstechnik“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Reanimationstechnik."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3601,7 +3601,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-referral-actions"/>
       </reference>
-      <name value="Referral actions"/>
+      <name value="Referral actions (Code System)"/>
       <description value="Referral actions"/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3645,7 +3645,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-rettungsdienstlicher-transport"/>
       </reference>
-      <name value="Rettungsdienstlicher Transport"/>
+      <name value="Rettungsdienstlicher Transport (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Rettungsdienstlicher Transport“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: RDTransport."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3744,8 +3744,19 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-schwangerschaft"/>
       </reference>
-      <name value="Schwangerschaft (AKTIN)"/>
+      <name value="Schwangerschaft (AKTIN) (Code System)"/>
       <description value="Lokale Codes für den Schwangerschaftsstatus im Datensatz Notfalldokumentation"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/aktin-vs-schwangerschaftsstatus"/>
+      </reference>
+      <name value="Schwangerschaftsstatus"/>
+      <description value="Schwangerschaftsstatus nach der Konzeptliste des Datenelements 5. Ergänzende Codings zum Value Set SchwangerschaftsstatusVS von ISiK."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -3757,17 +3768,6 @@
       </reference>
       <name value="Schwangerschaftsstatus (AKTIN)"/>
       <description value="Schwangerschaft der Patientin (Datenelement 5)"/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/aktin-vs-schwangerschaftsstatus"/>
-      </reference>
-      <name value="Schwangerschaftsstatus (AKTIN)"/>
-      <description value="Schwangerschaftsstatus nach der Konzeptliste des Datenelements 5. Ergänzende Codings zum Value Set SchwangerschaftsstatusVS von ISiK."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -3788,7 +3788,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-sensomotorisches-defizit"/>
       </reference>
-      <name value="Sensomotorisches Defizit"/>
+      <name value="Sensomotorisches Defizit (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Sensomotorisches Defizit“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SensomotorDefizit."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3810,7 +3810,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-snomed-postcoordinations"/>
       </reference>
-      <name value="SNOMED-CT Postkoordinierte Terme"/>
+      <name value="SNOMED-CT Postkoordinierte Terme (Code System)"/>
       <description value="Dieses Codessystem umfasst SNOMED-CT Postkoordinierte Terme zur Nutzung in der Notfalldokumentation.&#xA;&#xA;**Hintergrund**&#xA;&#xA;In der Notfalldokumentation werden SNOMED-CT Postkoordinierte Terme verwendet, was an sich kein problem darstellt, wenn diese als &quot;String-Konstanten&quot; in Value Sets oder                     Terminologieassoziationen aufgefasst werden. Allerdings sind die meisten dieser Begriffe Kandidaten, um in SNOMED International als präkoordinierte aufgenommen zu werden. Um eine sofortige Nutzung von SNOMED-CT Postkoordinierten Terme zu gewährleisten und sie dennoch zu einem späteren Zeitpunkt nach der Einführung der präkoordinierten Termen übergangsmäßig zugleich zu verwenden                     und eine Eindeutige Zuordnung zu allen Zeiten zu erlauben, werden die meisten SNOMED-CT Postkoordinierte Terme zur Nutzung in der Notfalldokumentation hier mit einem &quot;Notfall&quot;-Code versehen.&#xA;&#xA;Die Ersatz-Terme sind zusammengesetzt aus &quot;SCT-POCC&quot; für SNOMED-CT Postkoordiniertes Konzept, einem Bindestrich und dem Fokuskonzept oder Differenzierungskonzept aus dem SNOMED-CT                     Ausdruck."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3843,7 +3843,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-spezielle-devices"/>
       </reference>
-      <name value="Spezielle Devices"/>
+      <name value="Spezielle Devices (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Spezielle Devices“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SpezDevices."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3865,7 +3865,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-spezielle-massnahmen"/>
       </reference>
-      <name value="Spezielle Maßnahmen"/>
+      <name value="Spezielle Maßnahmen (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Spezielle Maßnahmen“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SpezMassn."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3909,7 +3909,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-status-des-personals"/>
       </reference>
-      <name value="Status des Personals"/>
+      <name value="Status des Personals (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Status des Personals“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: StatusPersonal."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3953,7 +3953,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-ist-der-symptombeginn-gesichert-oder-geschaetzt"/>
       </reference>
-      <name value="Symptombeginn gesichert / Symptombeginn geschätzt"/>
+      <name value="Symptombeginn gesichert / Symptombeginn geschätzt (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Symptombeginn gesichert / Symptombeginn geschätzt“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SymptombeginnGesichert."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -3997,7 +3997,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-tetanusschutz"/>
       </reference>
-      <name value="Tetanusschutz (AKTIN, Entwurf)"/>
+      <name value="Tetanusschutz (AKTIN, Entwurf) (Code System)"/>
       <description value="Vorläufige Codes für den Tetanusschutz. Die Konzeptliste des Datenelements 6 hat in ART-DECOR noch keine Codes."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4030,7 +4030,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-tod-info"/>
       </reference>
-      <name value="Tod Info"/>
+      <name value="Tod Info (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Tod Info“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: TodInfo."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4052,7 +4052,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-tolerabel-nicht-tolerabel"/>
       </reference>
-      <name value="tolerabel / nicht tolerabel"/>
+      <name value="tolerabel / nicht tolerabel (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „tolerabel / nicht tolerabel“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Schmerzerleben."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4107,7 +4107,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-typ-des-dokumentierenden-rettungsmittels"/>
       </reference>
-      <name value="Typ des dokumentierenden Rettungsmittels"/>
+      <name value="Typ des dokumentierenden Rettungsmittels (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Typ des dokumentierenden Rettungsmittels“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: DokRM."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4162,7 +4162,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-typen-der-am-einsatz-beteiligten-rettungsmittel"/>
       </reference>
-      <name value="Typen der am Einsatz beteiligten Rettungsmittel"/>
+      <name value="Typen der am Einsatz beteiligten Rettungsmittel (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Typen der am Einsatz beteiligten Rettungsmittel“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: BeteilRM."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4184,7 +4184,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-unbekannt-ja-nein"/>
       </reference>
-      <name value="unbekannt / Ja / Nein"/>
+      <name value="unbekannt / Ja / Nein (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „unbekannt / Ja / Nein“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: SymptombeginnVor24h, HelmPat."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4206,7 +4206,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-unfallart"/>
       </reference>
-      <name value="Unfallart"/>
+      <name value="Unfallart (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Unfallart“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Unfallhergang2."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4250,7 +4250,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-unfallhergang"/>
       </reference>
-      <name value="Unfallhergang"/>
+      <name value="Unfallhergang (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Unfallhergang“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Unfallhergang."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4294,7 +4294,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-unfallmechanismus"/>
       </reference>
-      <name value="Unfallmechanismus"/>
+      <name value="Unfallmechanismus (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Unfallmechanismus“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Unfallmechanismus."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4322,17 +4322,6 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="CodeSystem"/>
-      </extension>
-      <reference>
-        <reference value="CodeSystem/aktin-cs-unfallursache"/>
-      </reference>
-      <name value="Unfallursache"/>
-      <description value="Kodesystem mit den gültigen Kodes der Werteliste „Unfallursache“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Unfallursache."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
@@ -4340,6 +4329,17 @@
       </reference>
       <name value="Unfallursache (AKTIN)"/>
       <description value="Ursache des Unfalles"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/aktin-cs-unfallursache"/>
+      </reference>
+      <name value="Unfallursache (Code System)"/>
+      <description value="Kodesystem mit den gültigen Kodes der Werteliste „Unfallursache“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Unfallursache."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -4360,7 +4360,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-untersuchungsregion"/>
       </reference>
-      <name value="Untersuchungsregion Bildgebung (AKTIN, Entwurf)"/>
+      <name value="Untersuchungsregion Bildgebung (AKTIN, Entwurf) (Code System)"/>
       <description value="Vorläufige Codes für die Untersuchungsregion der bildgebenden Diagnostik (Datenelemente 20726 und 20729). Die Konzeptlisten haben in ART-DECOR noch keine Codes."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4437,7 +4437,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-verdachtsdiagnosen"/>
       </reference>
-      <name value="Verdachtsdiagnosen"/>
+      <name value="Verdachtsdiagnosen (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Verdachtsdiagnosen“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Diagnose."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4459,7 +4459,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-verletzungsmuster"/>
       </reference>
-      <name value="Verletzungsmuster"/>
+      <name value="Verletzungsmuster (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Verletzungsmuster“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Verletzungsmuster."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4481,7 +4481,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-vermutete-ursache-des-kreislaufstillstandes"/>
       </reference>
-      <name value="Vermutete Ursache des Kreislaufstillstandes"/>
+      <name value="Vermutete Ursache des Kreislaufstillstandes (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Vermutete Ursache des Kreislaufstillstandes“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: URKRSTST."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4503,7 +4503,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-versorgungssituation"/>
       </reference>
-      <name value="Versorgungssituation"/>
+      <name value="Versorgungssituation (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Versorgungssituation“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Versorgungssituation."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4536,7 +4536,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-vitale-probleme-nach-abcde"/>
       </reference>
-      <name value="Vitale Probleme nach ABCDE"/>
+      <name value="Vitale Probleme nach ABCDE (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Vitale Probleme nach ABCDE“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: VitalProblem."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4580,7 +4580,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-weitere-massnahmen"/>
       </reference>
-      <name value="weitere Massnahmen"/>
+      <name value="weitere Massnahmen (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „weitere Massnahmen“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: MassnahmenWeitere."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4646,7 +4646,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-zeitliche-dringlichkeit"/>
       </reference>
-      <name value="Zeitliche Dringlichkeit"/>
+      <name value="Zeitliche Dringlichkeit (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Zeitliche Dringlichkeit“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZDringlichkeit."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4712,7 +4712,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-zugang-art"/>
       </reference>
-      <name value="Zugang Art"/>
+      <name value="Zugang Art (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Zugang Art“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZugangArt."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4734,7 +4734,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-zugang-erschwert"/>
       </reference>
-      <name value="Zugang erschwert"/>
+      <name value="Zugang erschwert (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Zugang erschwert“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZugangErschwert."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4756,7 +4756,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-zugang-groesse"/>
       </reference>
-      <name value="Zugang Größe"/>
+      <name value="Zugang Größe (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Zugang Größe“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZugangGroesse."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4778,7 +4778,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-zugang-ort"/>
       </reference>
-      <name value="Zugang Ort"/>
+      <name value="Zugang Ort (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Zugang Ort“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZugangOrt."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4800,7 +4800,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-zugang-seite"/>
       </reference>
-      <name value="Zugang Seite"/>
+      <name value="Zugang Seite (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Zugang Seite“ (Kapitel 6 „Codes DIVI“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: ZugangSeite."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4822,7 +4822,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-zustand-vor-eintritt-des-notfalls"/>
       </reference>
-      <name value="Zustand vor Eintritt des Notfalls"/>
+      <name value="Zustand vor Eintritt des Notfalls (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Zustand vor Eintritt des Notfalls“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: PreEmergencyStatus."/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4844,7 +4844,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-zuweiser"/>
       </reference>
-      <name value="Zuweiser"/>
+      <name value="Zuweiser (Code System)"/>
       <description value="Zuweiser"/>
       <exampleBoolean value="false"/>
     </resource>
@@ -4877,7 +4877,7 @@
       <reference>
         <reference value="CodeSystem/aktin-cs-aerztliche-transportbegleitung"/>
       </reference>
-      <name value="Ärztliche Transportbegleitung"/>
+      <name value="Ärztliche Transportbegleitung (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Ärztliche Transportbegleitung“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: AerztlBegleit."/>
       <exampleBoolean value="false"/>
     </resource>

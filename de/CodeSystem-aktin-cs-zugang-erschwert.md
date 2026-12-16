@@ -1,6 +1,6 @@
-# Zugang erschwert - AKTIN Notfalldokumentation v2.0.0
+# Zugang erschwert (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Zugang erschwert 
+## CodeSystem: Zugang erschwert (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_zugang_erschwert",
-  "title" : "Zugang erschwert",
+  "title" : "Zugang erschwert (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

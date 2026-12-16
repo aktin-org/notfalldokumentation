@@ -374,7 +374,7 @@ schreibt das aufrufende Modul in das Textelement daneben (CodeableConcept.text),
 
 <p><strong>Komponenten der Glasgow Coma Scale.</strong> Der Erstbefund führt neben der Summe die Komponenten: Augenöffnen, verbale Reaktion und die Motorik je Extremität. Die Observation trägt je eine Komponente für Augenöffnen, verbale Reaktion und Motorik. Als Motorik gilt die beste der vier Angaben, wie es die Glasgow Coma Scale mit der „besten motorischen Reaktion“ vorsieht. Der Abschlussbefund kennt keine Komponenten.</p>
 
-<p><strong>Pupillen.</strong> Das Protokoll führt Weite und Lichtreaktion doppelt: als Angabe für beide Augen (5092, 5093) und je Seite (5107 bis 5110). Die Felder je Seite führen. Die Angabe für beide Augen gilt für ein Auge nur, wenn sein Feld je Seite leer ist. Dann entsteht aus „beidseits eng“ je Auge eine Observation mit dem Wert „eng“. Zwei Werte der Spezifikation sind keine Weite und bekommen ein eigenes Zielprofil: „Anisokorie“ wird zur <a href="StructureDefinition-aktin-pr-prae-pupillensymmetrie.html">Pupillensymmetrie</a> für beide Augen, „entrundet“ je Seite zur <a href="StructureDefinition-aktin-pr-prae-pupillenform.html">Pupillenform</a>. Für vier Werte gibt es keine Abbildung: „entrundet“ ohne Seitenangabe, „Seitendifferenz“ der Lichtreaktion, „Sonstige“ und „keine“ als Weite je Seite. Die Transformation meldet sie und läuft weiter. Die Lichtreaktion trägt LOINC-Antwortcodes, die Weite SNOMED CT. Beides folgt den Pupillenprofilen der Medizininformatik-Initiative (MII). Widersprechen sich die Angabe für beide Augen und die Felder je Seite, prüft die Transformation das nicht.</p>
+<p><strong>Pupillen.</strong> Das Protokoll führt Weite und Lichtreaktion doppelt: als Angabe für beide Augen (5092, 5093) und je Seite (5107 bis 5110). Die Felder je Seite führen. Die Angabe für beide Augen gilt für ein Auge nur, wenn sein Feld je Seite leer ist. Dann entsteht aus „beidseits eng“ je Auge eine Observation mit dem Wert „eng“. Zwei Werte der Spezifikation sind keine Weite und bekommen ein eigenes Zielprofil: „Anisokorie“ wird zur <a href="StructureDefinition-aktin-pr-prae-pupillensymmetrie.html">Pupillensymmetrie</a> für beide Augen, „entrundet“ je Seite zur <a href="StructureDefinition-aktin-pr-prae-pupillenform.html">Pupillenform</a>. Für vier Werte gibt es keine Abbildung: „entrundet“ ohne Seitenangabe, „Seitendifferenz“ der Lichtreaktion, „Sonstige“ und „keine“ als Weite je Seite. Die Transformation meldet sie und läuft weiter. Die Lichtreaktion trägt LOINC-Antwortcodes, die Weite SNOMED CT. Beides folgt den Pupillenprofilen der Medizininformatik-Initiative (MII). Widerspricht die Angabe für beide Augen einem Feld je Seite, gilt das Feld je Seite, und die Transformation meldet den Widerspruch. Der Abschnitt Befunde entsteht nur, wenn aus den Antworten mindestens eine Observation entsteht.</p>
 
 <p><strong>Mehrdeutige Zahlen werden nicht gedeutet.</strong> Eine Zahl mit Punkt oder Komma vor genau drei Ziffern kann eine Tausendertrennung oder eine Dezimalstelle sein: „1.000 ml“ kann einen Liter oder einen Milliliter meinen. Das gilt nicht für Zahlen mit einer Null vor dem Trenner, denn eine Tausendergruppe folgt nie auf eine Null. In den übrigen Fällen rät das Modul nicht. Die Angabe gilt als nicht lesbar, steht als Text in der Dosierung und löst eine eigene Meldung aus.</p>
 
@@ -412,8 +412,8 @@ schreibt das aufrufende Modul in das Textelement daneben (CodeableConcept.text),
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-15 21:48:00 +0000">
-    2026-12-15
+  <span title="2026-12-16 10:06:00 +0000">
+    2026-12-16
   </span>
 
           <br/>

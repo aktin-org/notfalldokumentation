@@ -1,6 +1,6 @@
-# M-NACA Score - AKTIN Notfalldokumentation v2.0.0
+# M-NACA Score (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: M-NACA Score 
+## CodeSystem: M-NACA Score (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_m_naca_score",
-  "title" : "M-NACA Score",
+  "title" : "M-NACA Score (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

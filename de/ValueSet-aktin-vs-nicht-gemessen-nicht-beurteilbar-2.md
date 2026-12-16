@@ -1,6 +1,6 @@
-# nicht gemessen / nicht beurteilbar - AKTIN Notfalldokumentation v2.0.0
+# nicht gemessen / nicht beurteilbar (Variante 2) - AKTIN Notfalldokumentation v2.0.0
 
-## ValueSet: nicht gemessen / nicht beurteilbar 
+## ValueSet: nicht gemessen / nicht beurteilbar (Variante 2) 
 
  **References** 
 
@@ -34,7 +34,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_VS_nicht_gemessen_nicht_beurteilbar_2",
-  "title" : "nicht gemessen / nicht beurteilbar",
+  "title" : "nicht gemessen / nicht beurteilbar (Variante 2)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

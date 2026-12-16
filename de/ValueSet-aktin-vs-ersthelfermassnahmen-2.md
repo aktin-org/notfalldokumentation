@@ -1,6 +1,6 @@
-# Ersthelfermaßnahmen - AKTIN Notfalldokumentation v2.0.0
+# Ersthelfermaßnahmen (Variante 2) - AKTIN Notfalldokumentation v2.0.0
 
-## ValueSet: Ersthelfermaßnahmen 
+## ValueSet: Ersthelfermaßnahmen (Variante 2) 
 
  **References** 
 
@@ -34,7 +34,7 @@
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_VS_ersthelfermassnahmen_2",
-  "title" : "Ersthelfermaßnahmen",
+  "title" : "Ersthelfermaßnahmen (Variante 2)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

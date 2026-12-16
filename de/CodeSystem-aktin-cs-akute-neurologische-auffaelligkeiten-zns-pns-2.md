@@ -1,10 +1,10 @@
-# Akute neurologische Auffälligkeiten (ZNS, PNS) - AKTIN Notfalldokumentation v2.0.0
+# Akute neurologische Auffälligkeiten (ZNS, PNS) (Variante 2) (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Akute neurologische Auffälligkeiten (ZNS, PNS) 
+## CodeSystem: Akute neurologische Auffälligkeiten (ZNS, PNS) (Variante 2) (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
-* [Akute neurologische Auffälligkeiten (ZNS, PNS)](ValueSet-aktin-vs-akute-neurologische-auffaelligkeiten-zns-pns-2.md)
+* [Akute neurologische Auffälligkeiten (ZNS, PNS) (Variante 2)](ValueSet-aktin-vs-akute-neurologische-auffaelligkeiten-zns-pns-2.md)
 
 -------
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_akute_neurologische_auffaelligkeiten_zns_pns_2",
-  "title" : "Akute neurologische Auffälligkeiten (ZNS, PNS)",
+  "title" : "Akute neurologische Auffälligkeiten (ZNS, PNS) (Variante 2) (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

@@ -1,6 +1,6 @@
-# Modified Rankin Scale (AKTIN, Entwurf) - AKTIN Notfalldokumentation v2.0.0
+# Modified Rankin Scale (AKTIN, Entwurf) (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Modified Rankin Scale (AKTIN, Entwurf) (Experimentell) 
+## CodeSystem: Modified Rankin Scale (AKTIN, Entwurf) (Code System) (Experimentell) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -24,7 +24,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-modified-rankin-scale",
   "version" : "2.0.0",
   "name" : "AKTIN_CS_modified_rankin_scale",
-  "title" : "Modified Rankin Scale (AKTIN, Entwurf)",
+  "title" : "Modified Rankin Scale (AKTIN, Entwurf) (Code System)",
   "status" : "draft",
   "experimental" : true,
   "date" : "2026-12-14",

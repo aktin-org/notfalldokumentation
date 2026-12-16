@@ -1,10 +1,10 @@
 AKTIN_Notfalldokumentation : Validation Results
 =========================================
 
-err = 150, warn = 2768, info = 2488, broken links = 5
+err = 41, warn = 2768, info = 2487, broken links = 5
 $--
 Generated $--. FHIR version $-- for org.aktin.notfalldokumentation#$-- (canonical = http://aktin.org/fhir)
- Build Errors : 114 / 20 / 1
+ Build Errors : 6 / 20 / 1
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-prae-storyboard2 : 0 / 38 / 211
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-transitionsversion-storyboard1 : 0 / 25 / 114
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-transitionsversion-storyboard2 : 2 / 40 / 202
@@ -158,7 +158,7 @@ Generated $--. FHIR version $-- for org.aktin.notfalldokumentation#$-- (canonica
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll : 0 / 0 / 309
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Questionnaire-aktin-qq-ersteinschatzung : 0 / 3 / 4
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Questionnaire-aktin-qq-nokeda : 1 / 94 / 102
- /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr : 1 / 29 / 18
+ /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr : 0 / 29 / 18
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-kostentrager : 0 / 7 / 9
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-lm-erfassung-notfalleinsatzprotokoll : 0 / 631 / 2
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-lm-mind-export : 0 / 350 / 2
@@ -289,7 +289,7 @@ Generated $--. FHIR version $-- for org.aktin.notfalldokumentation#$-- (canonica
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ValueSet-aktin-vs-circulation-zugang2 : 0 / 0 / 1
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ValueSet-aktin-vs-complaint-dynamics : 0 / 0 / 7
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ValueSet-aktin-vs-defi-geraeteart : 0 / 0 / 1
- /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ValueSet-aktin-vs-discharge-disposition : 1 / 0 / 12
+ /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ValueSet-aktin-vs-discharge-disposition : 1 / 0 / 11
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ValueSet-aktin-vs-eigenstaendig-oder-eigenverantwortlich-durchgefu : 0 / 0 / 1
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ValueSet-aktin-vs-einsatzart : 0 / 0 / 1
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ValueSet-aktin-vs-einsatzbesonderheiten : 0 / 0 / 1
@@ -424,118 +424,10 @@ Generated $--. FHIR version $-- for org.aktin.notfalldokumentation#$-- (canonica
 </table>
 
 == n/a ==
-WARNING: ImplementationGuide: The IG's repository has 7 scripts or programs in sub-folders: translationstests/pruefskripte/aktin_hauptskript_tests.py, translationstests/pruefskripte/docnorm.py, translationstests/pruefskripte/medikation_tests.py, translationstests/pruefskripte/module_tests.py, translationstests/pruefskripte/person_tests.py, translationstests/pruefskripte/validate_bundles.sh, translationstests/pruefskripte/welle1b_tests.py. The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository
+WARNING: ImplementationGuide: The IG's repository has 10 scripts or programs in sub-folders: translationstests/pruefskripte/aktin_hauptskript_tests.py, translationstests/pruefskripte/anzeigename_tests.py, translationstests/pruefskripte/docnorm.py, translationstests/pruefskripte/fml_variablen_pruefung.py, translationstests/pruefskripte/medikation_tests.py, translationstests/pruefskripte/module_tests.py, translationstests/pruefskripte/person_tests.py, translationstests/pruefskripte/validate_bundles.sh, translationstests/pruefskripte/welle1b_tests.py, translationstests/pruefskripte/welle1c_tests.py. The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository
 WARNING: ImplementationGuide: The IG's repository has 8 scripts or programs in its root folder (/home/runner/work/notfalldokumentation/notfalldokumentation): _build.bat, _build.sh, _gencontinuous.bat, _gencontinuous.sh, _genonce.bat, _genonce.sh, _updatePublisher.bat, _updatePublisher.sh. These are accepted for this IG, as you said (-allow-committed-scripts): recorded in /home/runner/.fhir/fhir-settings.json, so you won't be asked again for this IG. Their content hasn't been checked. Note that in a future version of the IG Publisher, the ci-build will refuse to build an IG that has these, whatever you accept here
 WARNING: ImplementationGuide.dependency[3].url: The canonical URL for an Implementation Guide must point directly to the implementation guide resource, not to the Implementation Guide as a whole
 ERROR: ImplementationGuide/org.aktin.notfalldokumentation: This IG is version 4.0.1, while the IG 'hl7.fhir.uv.subscriptions-backport.r4' is from version 4.0.0
-ERROR: There are multiple resources with the same title [Erfassung Notfalleinsatzprotokoll 7.1].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Akute neurologische Auffälligkeiten (ZNS, PNS)].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Ersthelfermaßnahmen].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Pupillenweite].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Schwangerschaftsstatus (AKTIN)].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [nicht dokumentiert / nicht bekannt].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [nicht gemessen / nicht beurteilbar].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [nicht gemessen / nicht messbar].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [12-Kanal-EKG].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Airway Maßnahmen].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Airway Maßnahmen2].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Alter in Kategorien].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Amputation].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Anmeldung wo].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Antikoagulanzien vor dem Notfallereignis].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Atemunterstützung - Beatmung].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Augen öffnen].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Beatmung].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Befundzeitpunkt Präklinik].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Beginn der Herzdruckmassage durch].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Beschreibung des Einsatzortes].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Beste motorische Reaktion].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Beste verbale Reaktion].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Bewusstseinslage].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Blutzucker].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [CEDIS Presenting Complaint List 3.0].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Circulation Zugang2].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Defi Geräteart].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [EKG-Befund].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Einsatzart].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Einsatzbesonderheiten].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Emergency Severity Index].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Erste Defibrillation durch].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Extremitätenbewegung].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Fehleinsatz].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Geschlecht des Patienten].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Grund für Einsatz ohne Transport trotz Patientenkontakt].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Grund für Einsatz ohne Transport, da kein Patientenkontakt].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Hautbefunde].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Indikation Intensivtransport].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Infusionen].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Instabile Verletzung].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Ja / Nein].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Kennung der Zielklinik].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Klinische Befunde Atmung].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Kollaps beobachtet durch].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Lag eine Reanimationssituation vor / wurde von der Rettungsmittelbesatzung eine Reanimation begonnen?].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Lagerungs- und Rettungstechnik].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Lichtreaktion].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Lichtreaktion rechts].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [M-NACA Score].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [MTS-Präsentationsdiagramm].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Medikamente].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Medikamentenzugang].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Medizintechnik].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [NACA-Score].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Notarztprotokoll / Rettungsdienstprotokoll].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Notärztl./Transportärztl.Fachgebiet/Qualifikation].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Ort Patienten-Übergabe].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Patientenzustand bei Krankenhausaufnahme].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Penetrierende Verletzung].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Psychischer Zustand].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Pupillenreaktion (AKTIN)].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Pupillenweite (AKTIN)].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Pupillenweite rechts].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Reanimation Ja].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Reanimation Nein].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Reanimationstechnik].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Rettungsdienstlicher Transport].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Sensomotorisches Defizit].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Spezielle Devices].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Spezielle Maßnahmen].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Status des Personals].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Symptombeginn gesichert / Symptombeginn geschätzt].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Tod Info].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Typ des dokumentierenden Rettungsmittels].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Typen der am Einsatz beteiligten Rettungsmittel].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Unfallart].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Unfallhergang].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Unfallmechanismus].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Unfallursache].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Verdachtsdiagnosen].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Verletzungsmuster].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Vermutete Ursache des Kreislaufstillstandes].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Versorgungssituation].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Vitale Probleme nach ABCDE].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Zeitliche Dringlichkeit].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Zugang Art].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Zugang Größe].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Zugang Ort].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Zugang Seite].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Zugang erschwert].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Zustand vor Eintritt des Notfalls].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Zuweiser].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [gesichert / geschätzt].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [ja, Medikamentengabe / ja, Maßnahmen / nein].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [mg/dl / mmol/l].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [natürlich / unklar / nicht natürlich].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [nicht dokumentiert / Einsatzort im Ausland / nicht bekannt].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [nicht errechenbar].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [nicht gemessen / größer 10 Sekunden].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [nicht untersucht / nicht beurteilbar].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [nicht untersucht / unverändert / neu erhoben].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [niemals ROSC / jemals ROSC].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [tolerabel / nicht tolerabel].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [unbekannt / Ja / Nein].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [weitere Massnahmen].  This is not allowed because it produces duplicate entries in the table of contents.
-ERROR: There are multiple resources with the same title [Ärztliche Transportbegleitung].  This is not allowed because it produces duplicate entries in the table of contents.
 ERROR: de/StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion-mappings.html#/html/body/div/div/div/div/div/table/tr/td/div/a at Line 3752, column 136: The link 'StructureDefinition-aktin-kostentrager.html#Coverage.subscriber.identifier.value' for "Coverage.subscriber.identifier.value" cannot be resolved (valid targets: 579 targets)
 ERROR: de/StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion-mappings.html#/html/body/div/div/div/div/div/table/tr/td/div/a at Line 14241, column 136: The link 'StructureDefinition-aktin-pr-vitalsigns-atemfrequenz.html#Observation.value_x_' for "Observation.value[x]" cannot be resolved (valid targets: 738 targets)
 ERROR: de/StructureDefinition-aktin-lm-notaufnahmeregister-transitionsversion-mappings.html#/html/body/div/div/div/div/div/table/tr/td/div/a at Line 14360, column 136: The link 'StructureDefinition-aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung.html#Observation.value_x_' for "Observation.value[x]" cannot be resolved (valid targets: 786 targets)
@@ -3037,15 +2929,15 @@ INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: Questionn
 INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[2].item[2].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-geschlecht-des-patienten|2.0.0
 INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[0].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage|2.0.0
 INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[7].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-mg-dl-mmol-l|2.0.0
-INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[10].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-augen-oeffnen|2.0.0
-INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[11].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-beste-verbale-reaktion|2.0.0
-INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[12].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion|2.0.0
-INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[13].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion|2.0.0
+INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[9].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite|2.0.0
+INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[10].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion|2.0.0
+INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[12].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-augen-oeffnen|2.0.0
+INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[13].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-beste-verbale-reaktion|2.0.0
 INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[14].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion|2.0.0
 INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[15].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion|2.0.0
-INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[17].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-ja-nein|2.0.0
-INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[19].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-prae-pupillenweite|2.0.0
-INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[20].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion|2.0.0
+INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[16].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion|2.0.0
+INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[17].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-beste-motorische-reaktion|2.0.0
+INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3].item[19].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-ja-nein|2.0.0
 INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[4].item[0].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen|2.0.0
 INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[5].item[0].item[0].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-infusionen|2.0.0
 INFORMATION: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[6].item[0].answer[0].value.ofType(Coding): Reference to draft CodeSystem http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage|2.0.0
@@ -3054,7 +2946,6 @@ WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: Questionnaire
 WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[0]: Keine Antwort für das erforderliche Element gefunden Leitstelle
 WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse: Keine Antwort für das erforderliche Element gefunden RettungstechnischeDaten
 WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[1]: Keine Antwort für das erforderliche Element gefunden ZeitEinsatzende
-ERROR: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Struktureller Fehler: Elemente in falscher Reihenfolge
 WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden NeurologischeAuffaelligkeiten1
 WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden EKGBefund1
 WARNING: QuestionnaireResponse/aktin-beispiel-prae-storyboard2-qr: QuestionnaireResponse.item[3]: Keine Antwort für das erforderliche Element gefunden Rekapillarisierungszeit
@@ -6007,7 +5898,6 @@ INFORMATION: ValueSet/aktin-vs-complaint-dynamics: ValueSet.compose.include[0].c
 INFORMATION: ValueSet.compose.include[0]: Pinned the version of http://terminology.hl7.org/CodeSystem/v3-NullFlavor to 4.0.0 from choices of 2.1.0 (hl7.fhir.uv.xver-r5.r4#0.1.0), 3.0.0 (hl7.terminology.r4#6.3.0), 4.0.0 (hl7.terminology.r4#7.5.0)
 ERROR: ValueSet/aktin-vs-discharge-disposition: ValueSet.compose.include[0].concept[0]: Der Code OTH ist im System http://terminology.hl7.org/CodeSystem/v3-NullFlavor Version 4.0.0 nicht gültig
 INFORMATION: ValueSet/aktin-vs-discharge-disposition: ValueSet.compose.include[0].concept[0]: Wrong Display Name 'Sonstiges' for http://terminology.hl7.org/CodeSystem/v3-NullFlavor#OTH. There are no valid display names found for language(s) 'de'. Default display is 'other'. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
-INFORMATION: ValueSet/aktin-vs-discharge-disposition: ValueSet.compose.include[1].concept[0]: Der Displayname für http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten#6 sollte einer von ''Entlassung gegen ärztlichen Rat'' anstelle von 'Kein Arztkontakt' sein.. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
 INFORMATION: ValueSet/aktin-vs-discharge-disposition: ValueSet.compose.include[2].concept[0]: There are no valid display names found for the code http://snomed.info/sct#371828006 for language(s) 'de'. The display is 'Patient deceased during stay (discharge status = dead) (finding)' which is a valid display for the default language. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
 INFORMATION: ValueSet/aktin-vs-discharge-disposition: ValueSet.compose.include[2].concept[1]: There are no valid display names found for the code http://snomed.info/sct#225928004 for language(s) 'de'. The display is 'Patient self-discharge against medical advice (procedure)' which is a valid display for the default language. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
 INFORMATION: ValueSet/aktin-vs-discharge-disposition: ValueSet.compose.include[2].concept[2]: There are no valid display names found for the code http://snomed.info/sct#34596002 for language(s) 'de'. The display is 'Patient discharge, elopement (procedure)' which is a valid display for the default language. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
@@ -6426,10 +6316,10 @@ INFORMATION: ValueSet/aktin-vs-pupillenweite: ValueSet.compose.include[1].concep
 
 
 == fsh-generated/resources/ValueSet-aktin-vs-referral-actions.json ==
-INFORMATION: ValueSet/aktin-vs-referral-actions: ValueSet.compose.include[0].concept[0]: Wrong Display Name 'intern - OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)' for http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#1. There are no valid display names found for language(s) 'de'. Default display is 'intern: OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)'. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
-INFORMATION: ValueSet/aktin-vs-referral-actions: ValueSet.compose.include[0].concept[1]: Wrong Display Name 'intern - Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)' for http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#3. There are no valid display names found for language(s) 'de'. Default display is 'intern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)'. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
-INFORMATION: ValueSet/aktin-vs-referral-actions: ValueSet.compose.include[0].concept[2]: Wrong Display Name 'intern - Beobachtungsstation der Notaufnahme/INZ' for http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#7. There are no valid display names found for language(s) 'de'. Default display is 'intern: Beobachtungsstation der Notaufnahme/INZ'. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
-INFORMATION: ValueSet/aktin-vs-referral-actions: ValueSet.compose.include[0].concept[3]: Wrong Display Name 'intern - Normalstation' for http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#5. There are no valid display names found for language(s) 'de'. Default display is 'intern: Normalstation'. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+INFORMATION: ValueSet/aktin-vs-referral-actions: ValueSet.compose.include[0].concept[0]: There are no valid display names found for the code http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#1 for language(s) 'de'. The display is 'intern: OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)' which is a valid display for the default language. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+INFORMATION: ValueSet/aktin-vs-referral-actions: ValueSet.compose.include[0].concept[1]: There are no valid display names found for the code http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#3 for language(s) 'de'. The display is 'intern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)' which is a valid display for the default language. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+INFORMATION: ValueSet/aktin-vs-referral-actions: ValueSet.compose.include[0].concept[2]: There are no valid display names found for the code http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#7 for language(s) 'de'. The display is 'intern: Beobachtungsstation der Notaufnahme/INZ' which is a valid display for the default language. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
+INFORMATION: ValueSet/aktin-vs-referral-actions: ValueSet.compose.include[0].concept[3]: There are no valid display names found for the code http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions#5 for language(s) 'de'. The display is 'intern: Normalstation' which is a valid display for the default language. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
 INFORMATION: ValueSet/aktin-vs-referral-actions: ValueSet.compose.include[1].concept[0]: There are no valid display names found for the code http://snomed.info/sct#37729005 for language(s) 'de'. The display is 'Patient transfer, in-hospital (procedure)' which is a valid display for the default language. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
 INFORMATION: ValueSet/aktin-vs-referral-actions: ValueSet.compose.include[1].concept[1]: There are no valid display names found for the code http://snomed.info/sct#429202003 for language(s) 'de'. The display is 'Transfer of care to hospital (procedure)' which is a valid display for the default language. Note that the display in the ValueSet does not have to match; this check exists to help check that it's not accidentally the wrong code
 

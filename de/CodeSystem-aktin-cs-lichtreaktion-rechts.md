@@ -1,6 +1,6 @@
-# Lichtreaktion rechts - AKTIN Notfalldokumentation v2.0.0
+# Lichtreaktion rechts (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Lichtreaktion rechts 
+## CodeSystem: Lichtreaktion rechts (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_lichtreaktion_rechts",
-  "title" : "Lichtreaktion rechts",
+  "title" : "Lichtreaktion rechts (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

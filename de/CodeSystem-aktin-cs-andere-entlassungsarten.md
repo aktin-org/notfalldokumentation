@@ -1,6 +1,6 @@
-# Andere Entlassungsarten - AKTIN Notfalldokumentation v2.0.0
+# Andere Entlassungsarten (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Andere Entlassungsarten 
+## CodeSystem: Andere Entlassungsarten (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -35,7 +35,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "Andere_entlassungsarten",
-  "title" : "Andere Entlassungsarten",
+  "title" : "Andere Entlassungsarten (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",
@@ -66,7 +66,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "count" : 1,
   "concept" : [{
     "code" : "6",
-    "display" : "Entlassung gegen ärztlichen Rat"
+    "display" : "Kein Arztkontakt"
   }]
 }
 

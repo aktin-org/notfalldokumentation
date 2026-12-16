@@ -1,6 +1,6 @@
-# Pupillenweite - AKTIN Notfalldokumentation v2.0.0
+# Pupillenweite ohne Seitenangabe - AKTIN Notfalldokumentation v2.0.0
 
-## ValueSet: Pupillenweite 
+## ValueSet: Pupillenweite ohne Seitenangabe 
 
  **References** 
 
@@ -34,7 +34,7 @@
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_VS_prae_pupillenweite",
-  "title" : "Pupillenweite",
+  "title" : "Pupillenweite ohne Seitenangabe",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

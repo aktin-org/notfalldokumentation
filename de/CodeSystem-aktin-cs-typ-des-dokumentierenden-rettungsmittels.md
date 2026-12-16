@@ -1,6 +1,6 @@
-# Typ des dokumentierenden Rettungsmittels - AKTIN Notfalldokumentation v2.0.0
+# Typ des dokumentierenden Rettungsmittels (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Typ des dokumentierenden Rettungsmittels 
+## CodeSystem: Typ des dokumentierenden Rettungsmittels (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_typ_des_dokumentierenden_rettungsmittels",
-  "title" : "Typ des dokumentierenden Rettungsmittels",
+  "title" : "Typ des dokumentierenden Rettungsmittels (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

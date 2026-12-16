@@ -1,6 +1,6 @@
-# Andere Triagesysteme - AKTIN Notfalldokumentation v2.0.0
+# Andere Triagesysteme (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Andere Triagesysteme 
+## CodeSystem: Andere Triagesysteme (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -36,10 +36,10 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "Other_triage_systems",
-  "title" : "Andere Triagesysteme",
+  "title" : "Andere Triagesysteme (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-15T21:48:51+00:00",
+  "date" : "2026-12-16T10:06:07+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

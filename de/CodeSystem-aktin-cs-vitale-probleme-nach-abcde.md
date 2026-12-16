@@ -1,6 +1,6 @@
-# Vitale Probleme nach ABCDE - AKTIN Notfalldokumentation v2.0.0
+# Vitale Probleme nach ABCDE (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Vitale Probleme nach ABCDE 
+## CodeSystem: Vitale Probleme nach ABCDE (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_vitale_probleme_nach_abcde",
-  "title" : "Vitale Probleme nach ABCDE",
+  "title" : "Vitale Probleme nach ABCDE (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

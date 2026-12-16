@@ -1,6 +1,6 @@
-# Beatmung - AKTIN Notfalldokumentation v2.0.0
+# Beatmung (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Beatmung 
+## CodeSystem: Beatmung (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_beatmung",
-  "title" : "Beatmung",
+  "title" : "Beatmung (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

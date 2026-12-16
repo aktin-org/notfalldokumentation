@@ -72,7 +72,7 @@
     },
     {
       "code" : "03",
-      "display" : "Koversationsfähig verwirrt",
+      "display" : "Konversationsfähig verwirrt",
       "target" : [{
         "code" : "LA6560-2",
         "display" : "Confused",
@@ -81,7 +81,7 @@
     },
     {
       "code" : "04",
-      "display" : "Koversationsfähig orientiert",
+      "display" : "Konversationsfähig orientiert",
       "target" : [{
         "code" : "LA6561-0",
         "display" : "Oriented",

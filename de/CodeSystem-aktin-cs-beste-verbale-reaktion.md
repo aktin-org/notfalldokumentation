@@ -1,6 +1,6 @@
-# Beste verbale Reaktion - AKTIN Notfalldokumentation v2.0.0
+# Beste verbale Reaktion (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Beste verbale Reaktion 
+## CodeSystem: Beste verbale Reaktion (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_beste_verbale_reaktion",
-  "title" : "Beste verbale Reaktion",
+  "title" : "Beste verbale Reaktion (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",
@@ -76,11 +76,11 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   },
   {
     "code" : "03",
-    "display" : "Koversationsfähig verwirrt"
+    "display" : "Konversationsfähig verwirrt"
   },
   {
     "code" : "04",
-    "display" : "Koversationsfähig orientiert"
+    "display" : "Konversationsfähig orientiert"
   },
   {
     "code" : "99",

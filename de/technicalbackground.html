@@ -318,6 +318,16 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <p>Das Konzept dieses Leitfadens – vor allem der Teil für die präklinische Notfallversorgung – hat ein Ziel: Hersteller, die die Datensätze bisher umgesetzt haben, sollen mit möglichst geringem Aufwand in das FHIR-Ökosystem einsteigen können.</p>
 
   <p>Deshalb nutzt der Leitfaden FHIR-Questionnaires. Sie lassen sich ohne großen Aufwand aus den bereits umgesetzten Datensätzen befüllen. Dabei wird auch Gebrauch gemacht von den „Feldnamen“ in den bisherigen Implementierungen. Zugleich sind die Datensätze in FHIR ausgedrückt und können innerhalb des FHIR-Ökosystems übertragen werden. Aus ihnen entstehen mit der FHIR Mapping Language vor allem klinisch relevante FHIR-Ressourcen, so dass die Daten in diesem Format die Patientin oder den Patienten in der weiteren Versorgung begleiten.</p>
+
+  <p>Drei Ziele tragen das Vorhaben:</p>
+
+  <ol>
+    <li><strong>Der Einstieg in FHIR wird für Hersteller einfacher.</strong> Ein Questionnaire bildet den Datensatz mit allen Abschnitten, Wertebereichen und Bedingungen ab und kann direkt in Oberflächen eingebunden werden. Die Antworten liegen als QuestionnaireResponse vor. Die fachlichen Inhalte müssen dafür nicht neu modelliert werden.</li>
+    <li><strong>Die Methodik der Kodierung wird modernisiert.</strong> Sonderwerte wie <code class="language-plaintext highlighter-rouge">-1</code>, <code class="language-plaintext highlighter-rouge">999</code> oder <code class="language-plaintext highlighter-rouge">999999</code>, technische Defaults und präkoordinierte Medikamentencodes werden in eine Wiedergabe überführt, die FHIR und gängige Terminologien kennen.</li>
+    <li><strong>Die Empfänger erhalten Daten in ihrem eigenen Format.</strong> Krankenhäuser, die ISiK ohnehin umsetzen müssen, bekommen die QuestionnaireResponse und die daraus extrahierten Ressourcen. Dieselben Ressourcen speisen die AKTIN Akte „Notfalldokumentation“.</li>
+  </ol>
+
+  <p>Den fachlichen Hintergrund und den Weg von der Erfassung in die AKTIN Akte beschreibt die Seite <a href="prehospital.html">Präklinische Notfalldokumentation</a>.</p>
 </div>
 
 <p><a name="fml"></a></p>
@@ -583,8 +593,8 @@ antwort -&gt; gabe.dosage as dosierung then {
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-15 21:48:00 +0000">
-    2026-12-15
+  <span title="2026-12-16 10:06:00 +0000">
+    2026-12-16
   </span>
 
           <br/>

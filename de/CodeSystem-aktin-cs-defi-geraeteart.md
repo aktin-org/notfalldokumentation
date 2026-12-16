@@ -1,6 +1,6 @@
-# Defi Geräteart - AKTIN Notfalldokumentation v2.0.0
+# Defi Geräteart (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Defi Geräteart 
+## CodeSystem: Defi Geräteart (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_defi_geraeteart",
-  "title" : "Defi Geräteart",
+  "title" : "Defi Geräteart (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

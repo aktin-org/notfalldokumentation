@@ -1,6 +1,6 @@
-# Beschreibung des Einsatzortes - AKTIN Notfalldokumentation v2.0.0
+# Beschreibung des Einsatzortes (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Beschreibung des Einsatzortes 
+## CodeSystem: Beschreibung des Einsatzortes (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_beschreibung_des_einsatzortes",
-  "title" : "Beschreibung des Einsatzortes",
+  "title" : "Beschreibung des Einsatzortes (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

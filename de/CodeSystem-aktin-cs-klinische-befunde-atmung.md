@@ -1,6 +1,6 @@
-# Klinische Befunde Atmung - AKTIN Notfalldokumentation v2.0.0
+# Klinische Befunde Atmung (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Klinische Befunde Atmung 
+## CodeSystem: Klinische Befunde Atmung (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_klinische_befunde_atmung",
-  "title" : "Klinische Befunde Atmung",
+  "title" : "Klinische Befunde Atmung (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

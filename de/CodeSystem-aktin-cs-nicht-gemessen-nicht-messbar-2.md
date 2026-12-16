@@ -1,10 +1,10 @@
-# nicht gemessen / nicht messbar - AKTIN Notfalldokumentation v2.0.0
+# nicht gemessen / nicht messbar (Variante 2) (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: nicht gemessen / nicht messbar 
+## CodeSystem: nicht gemessen / nicht messbar (Variante 2) (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
-* [nicht gemessen / nicht messbar](ValueSet-aktin-vs-nicht-gemessen-nicht-messbar-2.md)
+* [nicht gemessen / nicht messbar (Variante 2)](ValueSet-aktin-vs-nicht-gemessen-nicht-messbar-2.md)
 
 -------
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_nicht_gemessen_nicht_messbar_2",
-  "title" : "nicht gemessen / nicht messbar",
+  "title" : "nicht gemessen / nicht messbar (Variante 2) (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

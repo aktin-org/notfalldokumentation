@@ -1,6 +1,6 @@
-# Befundzeitpunkt Präklinik - AKTIN Notfalldokumentation v2.0.0
+# Befundzeitpunkt Präklinik (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Befundzeitpunkt Präklinik 
+## CodeSystem: Befundzeitpunkt Präklinik (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -21,7 +21,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt",
   "version" : "2.0.0",
   "name" : "AKTIN_CS_prae_befundzeitpunkt",
-  "title" : "Befundzeitpunkt Präklinik",
+  "title" : "Befundzeitpunkt Präklinik (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

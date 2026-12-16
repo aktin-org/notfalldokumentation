@@ -1,6 +1,6 @@
-# MTS-Indikatoren - AKTIN Notfalldokumentation v2.0.0
+# MTS-Indikatoren (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: MTS-Indikatoren 
+## CodeSystem: MTS-Indikatoren (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -39,7 +39,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "Mts_indicators",
-  "title" : "MTS-Indikatoren",
+  "title" : "MTS-Indikatoren (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2024-07-22T16:52:09+02:00",

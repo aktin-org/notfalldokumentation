@@ -1,6 +1,6 @@
-# CEDIS Presenting Complaint List 3.0 - AKTIN Notfalldokumentation v2.0.0
+# CEDIS Presenting Complaint List 3.0 (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: CEDIS Presenting Complaint List 3.0 
+## CodeSystem: CEDIS Presenting Complaint List 3.0 (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -24,10 +24,10 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-cedis30",
   "version" : "2.0.0",
   "name" : "AKTIN_CS_cedis30",
-  "title" : "CEDIS Presenting Complaint List 3.0",
+  "title" : "CEDIS Presenting Complaint List 3.0 (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-15T21:48:51+00:00",
+  "date" : "2026-12-16T10:06:07+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

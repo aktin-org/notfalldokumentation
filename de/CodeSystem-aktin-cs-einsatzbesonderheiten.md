@@ -1,6 +1,6 @@
-# Einsatzbesonderheiten - AKTIN Notfalldokumentation v2.0.0
+# Einsatzbesonderheiten (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Einsatzbesonderheiten 
+## CodeSystem: Einsatzbesonderheiten (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_einsatzbesonderheiten",
-  "title" : "Einsatzbesonderheiten",
+  "title" : "Einsatzbesonderheiten (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

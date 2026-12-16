@@ -1,6 +1,6 @@
-# Pupillenweite rechts - AKTIN Notfalldokumentation v2.0.0
+# Pupillenweite rechts (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Pupillenweite rechts 
+## CodeSystem: Pupillenweite rechts (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_pupillenweite_rechts",
-  "title" : "Pupillenweite rechts",
+  "title" : "Pupillenweite rechts (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

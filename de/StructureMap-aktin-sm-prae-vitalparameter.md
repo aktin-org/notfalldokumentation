@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-vitalparameter",
   "status" : "draft",
-  "date" : "2026-12-15T21:48:51+00:00",
+  "date" : "2026-12-16T10:06:07+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -3357,7 +3357,7 @@
   {
     "name" : "GcsKomponenten",
     "typeMode" : "none",
-    "documentation" : "Komponenten der GCS. Nur der Erstbefund kennt sie: Augenöffnen (5096), verbale Reaktion (5097) und die Motorik je Extremität (5098 bis 5101).\r\nDie Observation hat eine Komponente für die Motorik. Sie trägt die beste der vier Angaben, wie es die GCS vorsieht\r\n(„Beste motorische Reaktion“, bei Seitendifferenz die bessere Seite). Die Werteliste ist aufsteigend geordnet: 00 keine bis 05 folgt Aufforderung.\r\nSonderwerte (-1 nicht untersucht, 99 nicht beurteilbar) ergeben eine Komponente mit dataAbsentReason. Bei der Motorik nur, wenn keine reguläre Angabe vorliegt.",
+    "documentation" : "Komponenten der GCS. Nur der Erstbefund kennt sie: Augenöffnen (5096), verbale Reaktion (5097) und die Motorik je Extremität (5098 bis 5101).\r\nDie Observation hat eine Komponente für die Motorik. Sie trägt die beste der vier Angaben, wie es die GCS vorsieht\r\n(„Beste motorische Reaktion“, bei Seitendifferenz die bessere Seite). Die Werteliste ist aufsteigend geordnet: 00 keine bis 05 folgt Aufforderung.\r\nSonderwerte (-1 nicht untersucht, 99 nicht beurteilbar) ergeben eine Komponente mit dataAbsentReason. Bei der Motorik nur, wenn keine reguläre Angabe vorliegt.\r\nDie Variable für den Code der Komponente heißt kc und nicht code: Ein Variablenname code würde in den Bedingungen\r\nder inneren Regeln das Element code des Codings überdecken.",
     "input" : [{
       "name" : "gruppe",
       "mode" : "source"
@@ -3392,10 +3392,10 @@
           "context" : "komponente",
           "contextType" : "variable",
           "element" : "code",
-          "variable" : "code"
+          "variable" : "kc"
         },
         {
-          "context" : "code",
+          "context" : "kc",
           "contextType" : "variable",
           "element" : "coding",
           "variable" : "l"
@@ -3515,10 +3515,10 @@
           "context" : "komponente",
           "contextType" : "variable",
           "element" : "code",
-          "variable" : "code"
+          "variable" : "kc"
         },
         {
-          "context" : "code",
+          "context" : "kc",
           "contextType" : "variable",
           "element" : "coding",
           "variable" : "l"
@@ -3639,10 +3639,10 @@
           "context" : "komponente",
           "contextType" : "variable",
           "element" : "code",
-          "variable" : "code"
+          "variable" : "kc"
         },
         {
-          "context" : "code",
+          "context" : "kc",
           "contextType" : "variable",
           "element" : "coding",
           "variable" : "l"
@@ -3728,10 +3728,10 @@
           "context" : "komponente",
           "contextType" : "variable",
           "element" : "code",
-          "variable" : "code"
+          "variable" : "kc"
         },
         {
-          "context" : "code",
+          "context" : "kc",
           "contextType" : "variable",
           "element" : "coding",
           "variable" : "l"

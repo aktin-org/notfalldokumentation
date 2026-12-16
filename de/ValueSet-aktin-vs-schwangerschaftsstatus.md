@@ -1,6 +1,6 @@
-# Schwangerschaftsstatus (AKTIN) - AKTIN Notfalldokumentation v2.0.0
+# Schwangerschaftsstatus - AKTIN Notfalldokumentation v2.0.0
 
-## ValueSet: Schwangerschaftsstatus (AKTIN) 
+## ValueSet: Schwangerschaftsstatus 
 
  **References** 
 
@@ -35,7 +35,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_VS_schwangerschaftsstatus",
-  "title" : "Schwangerschaftsstatus (AKTIN)",
+  "title" : "Schwangerschaftsstatus",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

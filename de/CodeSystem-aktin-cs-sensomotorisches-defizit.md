@@ -1,6 +1,6 @@
-# Sensomotorisches Defizit - AKTIN Notfalldokumentation v2.0.0
+# Sensomotorisches Defizit (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Sensomotorisches Defizit 
+## CodeSystem: Sensomotorisches Defizit (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_sensomotorisches_defizit",
-  "title" : "Sensomotorisches Defizit",
+  "title" : "Sensomotorisches Defizit (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

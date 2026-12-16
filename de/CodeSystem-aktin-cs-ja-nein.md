@@ -1,6 +1,6 @@
-# Ja / Nein - AKTIN Notfalldokumentation v2.0.0
+# Ja / Nein (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Ja / Nein 
+## CodeSystem: Ja / Nein (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_ja_nein",
-  "title" : "Ja / Nein",
+  "title" : "Ja / Nein (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

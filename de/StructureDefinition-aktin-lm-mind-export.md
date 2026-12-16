@@ -1,6 +1,6 @@
-# MIND-Export 7.1 - AKTIN Notfalldokumentation v2.0.0
+# MIND-Export 7.1 (Logisches Modell) - AKTIN Notfalldokumentation v2.0.0
 
-## Logisches Modell: MIND-Export 7.1 
+## Logisches Modell: MIND-Export 7.1 (Logisches Modell) 
 
 **Usages:**
 
@@ -48,7 +48,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-lm-min
   "url" : "http://aktin.org/fhir/StructureDefinition/aktin-lm-mind-export",
   "version" : "2.0.0",
   "name" : "AKTIN_LM_MIND_Export",
-  "title" : "MIND-Export 7.1",
+  "title" : "MIND-Export 7.1 (Logisches Modell)",
   "status" : "active",
   "date" : "2026-12-14",
   "publisher" : "AKTIN e.V.",
@@ -88,7 +88,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-lm-min
     "element" : [{
       "id" : "aktin-lm-mind-export",
       "path" : "aktin-lm-mind-export",
-      "short" : "MIND-Export 7.1",
+      "short" : "MIND-Export 7.1 (Logisches Modell)",
       "definition" : "Szenario Präklinische Notfalldokumentation (ART-DECOR-Szenario DIVI-Notfalleinsatzprotokoll und MIND, Transaktionsgruppe 2.16.840.1.113883.2.6.60.9.4.12) mit der Transaktion **MIND-Export** (2.16.840.1.113883.2.6.60.9.4.14) und den 123 Datenelementen der MIND-Sicht aus dem Datensatz **DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1** (2.16.840.1.113883.2.6.60.9.1.3), Version 7.1.2 (7.1 R2). Die Elementnamen sind die Feldnamen der Spezifikation. Im Export ist jedes Feld befüllt, deshalb haben alle Elemente die Mindestkardinalität 1. Medikamente und Infusionen stehen in den Untergruppen Einzelne Medikamentengabe und Einzelne Infusionsgabe."
     },
     {

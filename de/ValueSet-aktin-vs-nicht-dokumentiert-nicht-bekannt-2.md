@@ -1,6 +1,6 @@
-# nicht dokumentiert / nicht bekannt - AKTIN Notfalldokumentation v2.0.0
+# nicht dokumentiert / nicht bekannt (Variante 2) - AKTIN Notfalldokumentation v2.0.0
 
-## ValueSet: nicht dokumentiert / nicht bekannt 
+## ValueSet: nicht dokumentiert / nicht bekannt (Variante 2) 
 
  **References** 
 
@@ -34,7 +34,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_VS_nicht_dokumentiert_nicht_bekannt_2",
-  "title" : "nicht dokumentiert / nicht bekannt",
+  "title" : "nicht dokumentiert / nicht bekannt (Variante 2)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

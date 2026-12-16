@@ -1,6 +1,6 @@
-# niemals ROSC / jemals ROSC - AKTIN Notfalldokumentation v2.0.0
+# niemals ROSC / jemals ROSC (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: niemals ROSC / jemals ROSC 
+## CodeSystem: niemals ROSC / jemals ROSC (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_niemals_rosc_jemals_rosc",
-  "title" : "niemals ROSC / jemals ROSC",
+  "title" : "niemals ROSC / jemals ROSC (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

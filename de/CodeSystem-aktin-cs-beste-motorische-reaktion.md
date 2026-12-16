@@ -1,6 +1,6 @@
-# Beste motorische Reaktion - AKTIN Notfalldokumentation v2.0.0
+# Beste motorische Reaktion (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Beste motorische Reaktion 
+## CodeSystem: Beste motorische Reaktion (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_beste_motorische_reaktion",
-  "title" : "Beste motorische Reaktion",
+  "title" : "Beste motorische Reaktion (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

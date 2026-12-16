@@ -1,6 +1,6 @@
-# nicht gemessen / größer 10 Sekunden - AKTIN Notfalldokumentation v2.0.0
+# nicht gemessen / größer 10 Sekunden (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: nicht gemessen / größer 10 Sekunden 
+## CodeSystem: nicht gemessen / größer 10 Sekunden (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_nicht_gemessen_groesser_10_sekunden",
-  "title" : "nicht gemessen / größer 10 Sekunden",
+  "title" : "nicht gemessen / größer 10 Sekunden (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

@@ -1,6 +1,6 @@
-# Geschlecht des Patienten - AKTIN Notfalldokumentation v2.0.0
+# Geschlecht des Patienten (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Geschlecht des Patienten 
+## CodeSystem: Geschlecht des Patienten (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_geschlecht_des_patienten",
-  "title" : "Geschlecht des Patienten",
+  "title" : "Geschlecht des Patienten (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

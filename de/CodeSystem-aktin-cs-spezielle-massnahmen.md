@@ -1,6 +1,6 @@
-# Spezielle Maßnahmen - AKTIN Notfalldokumentation v2.0.0
+# Spezielle Maßnahmen (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Spezielle Maßnahmen 
+## CodeSystem: Spezielle Maßnahmen (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_spezielle_massnahmen",
-  "title" : "Spezielle Maßnahmen",
+  "title" : "Spezielle Maßnahmen (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

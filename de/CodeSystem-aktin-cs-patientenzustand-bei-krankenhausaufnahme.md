@@ -1,6 +1,6 @@
-# Patientenzustand bei Krankenhausaufnahme - AKTIN Notfalldokumentation v2.0.0
+# Patientenzustand bei Krankenhausaufnahme (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Patientenzustand bei Krankenhausaufnahme 
+## CodeSystem: Patientenzustand bei Krankenhausaufnahme (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_patientenzustand_bei_krankenhausaufnahme",
-  "title" : "Patientenzustand bei Krankenhausaufnahme",
+  "title" : "Patientenzustand bei Krankenhausaufnahme (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

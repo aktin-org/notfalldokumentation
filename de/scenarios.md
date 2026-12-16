@@ -8482,8 +8482,8 @@ Konzeptliste
 | keine | 00 | keine | [Beste verbale Reaktion](CodeSystem-aktin-cs-beste-verbale-reaktion.md) |
 | Laute | 01 | Laute | [Beste verbale Reaktion](CodeSystem-aktin-cs-beste-verbale-reaktion.md) |
 | Wörter | 02 | Wörter | [Beste verbale Reaktion](CodeSystem-aktin-cs-beste-verbale-reaktion.md) |
-| Koversationsfähig verwirrt | 03 | Koversationsfähig verwirrt | [Beste verbale Reaktion](CodeSystem-aktin-cs-beste-verbale-reaktion.md) |
-| Koversationsfähig orientiert | 04 | Koversationsfähig orientiert | [Beste verbale Reaktion](CodeSystem-aktin-cs-beste-verbale-reaktion.md) |
+| Konversationsfähig verwirrt | 03 | Konversationsfähig verwirrt | [Beste verbale Reaktion](CodeSystem-aktin-cs-beste-verbale-reaktion.md) |
+| Konversationsfähig orientiert | 04 | Konversationsfähig orientiert | [Beste verbale Reaktion](CodeSystem-aktin-cs-beste-verbale-reaktion.md) |
 | nicht beurteilbarAusnahme | 99 | nicht beurteilbar | [Beste verbale Reaktion](CodeSystem-aktin-cs-beste-verbale-reaktion.md) |
 
 Terminologie-Assoziationen

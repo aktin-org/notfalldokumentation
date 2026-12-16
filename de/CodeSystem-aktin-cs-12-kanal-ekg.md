@@ -1,6 +1,6 @@
-# 12-Kanal-EKG - AKTIN Notfalldokumentation v2.0.0
+# 12-Kanal-EKG (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: 12-Kanal-EKG 
+## CodeSystem: 12-Kanal-EKG (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_12_kanal_ekg",
-  "title" : "12-Kanal-EKG",
+  "title" : "12-Kanal-EKG (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

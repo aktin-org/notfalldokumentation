@@ -1,10 +1,10 @@
-# Schwangerschaft (AKTIN) - AKTIN Notfalldokumentation v2.0.0
+# Schwangerschaft (AKTIN) (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Schwangerschaft (AKTIN) 
+## CodeSystem: Schwangerschaft (AKTIN) (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
-* [Schwangerschaftsstatus (AKTIN)](ValueSet-aktin-vs-schwangerschaftsstatus.md)
+* [Schwangerschaftsstatus](ValueSet-aktin-vs-schwangerschaftsstatus.md)
 
 -------
 
@@ -29,7 +29,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_schwangerschaft",
-  "title" : "Schwangerschaft (AKTIN)",
+  "title" : "Schwangerschaft (AKTIN) (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

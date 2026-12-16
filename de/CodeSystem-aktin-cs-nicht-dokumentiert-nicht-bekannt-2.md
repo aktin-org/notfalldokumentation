@@ -1,10 +1,10 @@
-# nicht dokumentiert / nicht bekannt - AKTIN Notfalldokumentation v2.0.0
+# nicht dokumentiert / nicht bekannt (Variante 2) (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: nicht dokumentiert / nicht bekannt 
+## CodeSystem: nicht dokumentiert / nicht bekannt (Variante 2) (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
-* [nicht dokumentiert / nicht bekannt](ValueSet-aktin-vs-nicht-dokumentiert-nicht-bekannt-2.md)
+* [nicht dokumentiert / nicht bekannt (Variante 2)](ValueSet-aktin-vs-nicht-dokumentiert-nicht-bekannt-2.md)
 
 -------
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_nicht_dokumentiert_nicht_bekannt_2",
-  "title" : "nicht dokumentiert / nicht bekannt",
+  "title" : "nicht dokumentiert / nicht bekannt (Variante 2) (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

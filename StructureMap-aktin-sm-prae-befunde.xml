@@ -36,7 +36,8 @@
 <span style="color: navy">// </span><span style="color: green">Entrundung (Wert von 5107, 5108)                    aktin-pr-prae-pupillenform</span>
 <span style="color: navy">// </span><span style="color: green">Pupillen: Die Felder je Seite führen. Die Angabe für beide Augen (5092, 5093) gilt für ein Auge nur, wenn sein Feld</span>
 <span style="color: navy">// </span><span style="color: green">je Seite leer ist. Die Werte „entrundet“ ohne Seite, „Seitendifferenz“, „Sonstige“ und „keine“ als Weite haben keine</span>
-<span style="color: navy">// </span><span style="color: green">Abbildung. Die Transformation meldet sie und läuft weiter. Die Lichtreaktion trägt LOINC-Antwortcodes wie bei der MII.</span>
+<span style="color: navy">// </span><span style="color: green">Abbildung. Die Transformation meldet sie und läuft weiter. Sie meldet auch, wenn die Angabe für beide Augen einem Feld</span>
+<span style="color: navy">// </span><span style="color: green">je Seite widerspricht. Die Lichtreaktion trägt LOINC-Antwortcodes wie bei der MII.</span>
 <span style="color: navy">// </span><span style="color: green">Woher kommt was:</span>
 <span style="color: navy">// </span><span style="color: green">WO (Anker ist die linkId)   Erstbefund: Gruppe 5074, Zeitpunkt 5095. Abschlussbefund: Gruppe 5206, Zeitpunkt 5222</span>
 <span style="color: navy">// </span><span style="color: green">Observation.code            Konstante des Moduls je Befund (SNOMED CT). Das Profil legt denselben Code fest.</span>
@@ -53,8 +54,9 @@
 <span style="color: navy">// </span><span style="color: green">id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&lt;id&gt;, derselbe Verweis im Abschnitt</span>
 <span style="color: navy">// </span><span style="color: green">Mehrfach belegbare Felder   je Antwort eine eigene Observation</span>
 <b>group </b>AbschnittBefunde<span style="color: navy">(</span><b>source</b> <span style="color: maroon">qr</span><span style="color: navy"> : </span>QuestionnaireResponse, <b>target</b> <span style="color: maroon">bundle</span><span style="color: navy"> : </span>Bundle, <b>target</b> <span style="color: maroon">dokument</span><span style="color: navy"> : </span>Composition, <b>target</b> <span style="color: maroon">patient</span><span style="color: navy"> : </span>Reference, <b>target</b> <span style="color: maroon">einsatz</span><span style="color: navy"> : </span>Reference<span style="color: navy">)</span><span style="color: navy"> {
-</span>  <span style="color: navy">// </span><span style="color: green">Abschnitt Befunde (LOINC 29545-1). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat.</span>
-  qr<b> where </b><span style="color: navy">(</span>item.where((linkId = 'ErsteMesswerteUndBefunde') or (linkId = 'AbschlussBefundeBT')).item.where((linkId = 'Bewusstsein1') or (linkId = 'NeurologischeAuffaelligkeiten1') or (linkId = 'EKGBefund1') or (linkId = 'Atmung1') or (linkId = 'Hautbefunde') or (linkId = 'Psyche1') or (linkId = 'NeurologischeAuffaelligkeitenSonstige1') or (linkId = 'ExtremitaetenbewegungArmRechts1') or (linkId = 'ExtremitaetenbewegungArmLinks1') or (linkId = 'ExtremitaetenbewegungBeinRechts1') or (linkId = 'ExtremitaetenbewegungBeinLinks1') or (linkId = 'HerzfrequenzRhythmisch1') or (linkId = 'Bewusstsein2') or (linkId = 'Pupillenweite1') or (linkId = 'Lichtreaktion1') or (linkId = 'PupillenweiteRechts1') or (linkId = 'PupillenweiteLinks1') or (linkId = 'LichtreaktionRechts1') or (linkId = 'LichtreaktionLinks1')).answer.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
+</span>  <span style="color: navy">// </span><span style="color: green">Abschnitt Befunde (LOINC 29545-1). Er entsteht nur, wenn aus den Antworten mindestens eine Observation entsteht.</span>
+  <span style="color: navy">// </span><span style="color: green">Pupillenwerte ohne Abbildung allein erzeugen deshalb keinen Abschnitt.</span>
+  qr<b> where </b><span style="color: navy">(</span>item.where((linkId = 'ErsteMesswerteUndBefunde') or (linkId = 'AbschlussBefundeBT')).item.where((linkId = 'Bewusstsein1') or (linkId = 'NeurologischeAuffaelligkeiten1') or (linkId = 'EKGBefund1') or (linkId = 'Atmung1') or (linkId = 'Hautbefunde') or (linkId = 'Psyche1') or (linkId = 'NeurologischeAuffaelligkeitenSonstige1') or (linkId = 'ExtremitaetenbewegungArmRechts1') or (linkId = 'ExtremitaetenbewegungArmLinks1') or (linkId = 'ExtremitaetenbewegungBeinRechts1') or (linkId = 'ExtremitaetenbewegungBeinLinks1') or (linkId = 'HerzfrequenzRhythmisch1') or (linkId = 'Bewusstsein2')).answer.exists() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where((linkId = 'PupillenweiteRechts1') or (linkId = 'PupillenweiteLinks1')).answer.value.where((code = '01') or (code = '02') or (code = '03') or (code = '04') or (code = '-1') or (code = '99')).exists() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where((linkId = 'LichtreaktionRechts1') or (linkId = 'LichtreaktionLinks1')).answer.value.where((code = '00') or (code = '01') or (code = '02') or (code = '-1') or (code = '99')).exists() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'Pupillenweite1').answer.value.where(code = '04').exists() or (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'Pupillenweite1').answer.value.where((code = '01') or (code = '02') or (code = '03') or (code = '-1') or (code = '99')).exists() and (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'PupillenweiteRechts1').answer.empty() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'PupillenweiteLinks1').answer.empty())) or (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'Lichtreaktion1').answer.value.where((code = '00') or (code = '01') or (code = '02') or (code = '-1') or (code = '99')).exists() and (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'LichtreaktionRechts1').answer.empty() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'LichtreaktionLinks1').answer.empty()))<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>dokument.section<b> as </b><span style="color: maroon">abschnitt</span><b> then</b><span style="color: navy"> {
 </span>    qr<span style="color: navy"><b> -&gt; </b></span>abschnitt.title = <span style="color: blue">'Befunde'</span> <i>&quot;titel&quot;</i><span style="color: navy">;</span>
     qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.code<b> as </b><span style="color: maroon">code</span><span style="color: navy">, </span> code.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'29545-1'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Physical findings note'</span><span style="color: navy">, </span> code.text = <span style="color: blue">'Befunde'</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
     qr<span style="color: navy"><b> -&gt; </b></span> abschnitt.text<b> as </b><span style="color: maroon">text</span><span style="color: navy">, </span> text.status = <span style="color: blue">'generated'</span><span style="color: navy">, </span> text.div = <span style="color: blue">'&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;Befunde: siehe die strukturierten Einträge dieses Abschnitts.&lt;/div&gt;'</span> <i>&quot;text&quot;</i><span style="color: navy">;</span>
@@ -161,7 +163,6 @@
           antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'52378001'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of right eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
           antwort<b> then </b>Pupillenform<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
         <span style="color: navy">}</span> <i>&quot;form5107&quot;</i><span style="color: navy">;</span>
-        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '00'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite je Seite (5107): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;keine5107&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;feld5107&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">// </span><span style="color: green">Pupillenweite links (5108)</span>
       gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'PupillenweiteLinks1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
@@ -175,7 +176,6 @@
           antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'16089004'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of left eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
           antwort<b> then </b>Pupillenform<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
         <span style="color: navy">}</span> <i>&quot;form5108&quot;</i><span style="color: navy">;</span>
-        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '00'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite je Seite (5108): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;keine5108&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;feld5108&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">// </span><span style="color: green">Lichtreaktion rechts (5109)</span>
       gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'LichtreaktionRechts1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
@@ -210,8 +210,6 @@
           antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'67019001'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of both eyes'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
           antwort<b> then </b>Pupillensymmetrie<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
         <span style="color: navy">}</span> <i>&quot;symmetrie5092&quot;</i><span style="color: navy">;</span>
-        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '05'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite (5092): Der Wert 05 (entrundet) nennt keine Seite und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;entrundet5092&quot;</i><span style="color: navy">;</span>
-        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '98'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite (5092): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;sonstige5092&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;feld5092&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">// </span><span style="color: green">Lichtreaktion ohne Seitenangabe (5093)</span>
       gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'Lichtreaktion1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
@@ -225,8 +223,6 @@
           antwort<span style="color: navy"><b> -&gt; </b></span> obs.bodySite<b> as </b><span style="color: maroon">ort</span><span style="color: navy">, </span> ort.coding<b> as </b><span style="color: maroon">c</span><span style="color: navy">, </span> c.system = <span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span> c.code = <span style="color: blue">'16089004'</span><span style="color: navy">, </span> c.display = <span style="color: blue">'Structure of pupil of left eye'</span> <i>&quot;auge&quot;</i><span style="color: navy">;</span>
           antwort<b> then </b>Lichtreaktion<span style="color: navy">(</span><span style="color: maroon">antwort</span><span style="color: navy">, </span><span style="color: maroon">obs</span><span style="color: navy">)</span> <i>&quot;befund&quot;</i><span style="color: navy">;</span>
         <span style="color: navy">}</span> <i>&quot;reaktion5093links&quot;</i><span style="color: navy">;</span>
-        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '03'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Lichtreaktion (5093): Der Wert 03 (Seitendifferenz) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;seitendifferenz5093&quot;</i><span style="color: navy">;</span>
-        feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '98'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Lichtreaktion (5093): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;sonstige5093&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">}</span> <i>&quot;feld5093&quot;</i><span style="color: navy">;</span>
       <span style="color: navy">// </span><span style="color: green">Sonstige neurologische Auffälligkeiten (5102): Freitext, Code 74964007 Other</span>
       gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'NeurologischeAuffaelligkeitenSonstige1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
@@ -237,6 +233,25 @@
       <span style="color: navy">}</span> <i>&quot;feld5102&quot;</i><span style="color: navy">;</span>
     <span style="color: navy">}</span> <i>&quot;gruppe&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;abschnitt&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Meldungen zu den Pupillen. Sie stehen außerhalb des Abschnitts, damit sie auch dann erscheinen, wenn kein Abschnitt entsteht.</span>
+  qr.item<b> as </b><span style="color: maroon">gruppe</span><b> where </b><span style="color: navy">(</span>linkId = 'ErsteMesswerteUndBefunde'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'PupillenweiteRechts1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '00'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite je Seite (5107): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;keine5107&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;meldungenPupillenweiteRechts1&quot;</i><span style="color: navy">;</span>
+    gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'PupillenweiteLinks1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '00'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite je Seite (5108): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;keine5108&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;meldungenPupillenweiteLinks1&quot;</i><span style="color: navy">;</span>
+    gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'Pupillenweite1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>((value.code = '01') and %gruppe.item.where((linkId = 'PupillenweiteRechts1') or (linkId = 'PupillenweiteLinks1')).answer.value.where((code = '02') or (code = '03')).exists()) or ((value.code = '02') and %gruppe.item.where((linkId = 'PupillenweiteRechts1') or (linkId = 'PupillenweiteLinks1')).answer.value.where((code = '01') or (code = '03')).exists()) or ((value.code = '03') and %gruppe.item.where((linkId = 'PupillenweiteRechts1') or (linkId = 'PupillenweiteLinks1')).answer.value.where((code = '01') or (code = '02')).exists())<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite (5092, 5107, 5108): Die Angabe für beide Augen und ein Feld je Seite widersprechen sich. Es gilt das Feld je Seite.'<span style="color: navy">)</span> <i>&quot;widerspruch5092&quot;</i><span style="color: navy">;</span>
+      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '05'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite (5092): Der Wert 05 (entrundet) nennt keine Seite und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;entrundet5092&quot;</i><span style="color: navy">;</span>
+      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '98'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Pupillenweite (5092): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;sonstige5092&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;meldungenPupillenweite1&quot;</i><span style="color: navy">;</span>
+    gruppe.item<b> as </b><span style="color: maroon">feld</span><b> where </b><span style="color: navy">(</span>linkId = 'Lichtreaktion1'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>((value.code = '00') and %gruppe.item.where((linkId = 'LichtreaktionRechts1') or (linkId = 'LichtreaktionLinks1')).answer.value.where((code = '00') or (code = '01')).exists()) or ((value.code = '01') and %gruppe.item.where((linkId = 'LichtreaktionRechts1') or (linkId = 'LichtreaktionLinks1')).answer.value.where((code = '00') or (code = '02')).exists()) or ((value.code = '02') and %gruppe.item.where((linkId = 'LichtreaktionRechts1') or (linkId = 'LichtreaktionLinks1')).answer.value.where((code = '01') or (code = '02')).exists())<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Lichtreaktion (5093, 5109, 5110): Die Angabe für beide Augen und ein Feld je Seite widersprechen sich. Es gilt das Feld je Seite.'<span style="color: navy">)</span> <i>&quot;widerspruch5093&quot;</i><span style="color: navy">;</span>
+      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '03'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Lichtreaktion (5093): Der Wert 03 (Seitendifferenz) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;seitendifferenz5093&quot;</i><span style="color: navy">;</span>
+      feld.answer<b> as </b><span style="color: maroon">antwort</span><b> where </b><span style="color: navy">(</span>value.code = '98'<span style="color: navy">)</span><b> log </b><span style="color: navy">(</span>'Lichtreaktion (5093): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.'<span style="color: navy">)</span> <i>&quot;sonstige5093&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;meldungenLichtreaktion1&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;meldungenPupillen&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
 </span><span style="color: navy">// </span><span style="color: green">Angaben, die alle Observations dieses Moduls teilen</span>
@@ -445,7 +460,7 @@
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-befunde"/>
   <status value="draft"/>
-  <date value="2026-12-15T21:48:51+00:00"/>
+  <date value="2026-12-16T10:06:07+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -492,7 +507,7 @@
   <group>
     <name value="AbschnittBefunde"/>
     <typeMode value="none"/>
-    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Observation nach dem Profil des Befunds&#xD;&#xA;Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.&#xD;&#xA;Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.&#xD;&#xA;Es legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.&#xD;&#xA;Befunde dieses Moduls (Feld im Erstbefund, Gruppe 5074):&#xD;&#xA;Bewusstseinslage (5075, im Abschlussbefund 5207)   aktin-pr-prae-bewusstseinslage&#xD;&#xA;Neurologische Auffälligkeiten (5077, Freitext 5102) aktin-pr-prae-neurologische-auffaelligkeit&#xD;&#xA;EKG-Befund (5079)                                   aktin-pr-prae-ekg-befund&#xD;&#xA;Atmung (5089)                                       aktin-pr-prae-atmung&#xD;&#xA;Hautbefund (5090)                                   aktin-pr-prae-hautbefund&#xD;&#xA;Psychischer Zustand (5091)                          aktin-pr-prae-psychischer-zustand&#xD;&#xA;Kraft je Extremität (5103 bis 5106)                 aktin-pr-prae-extremitaetenbewegung&#xD;&#xA;Herzaktion rhythmisch (5113)                        aktin-pr-prae-herzrhythmus&#xD;&#xA;Pupillenweite (5107, 5108, ersatzweise 5092)        aktin-pr-pupillenweite&#xD;&#xA;Lichtreaktion (5109, 5110, ersatzweise 5093)        aktin-pr-pupillenreaktion&#xD;&#xA;Anisokorie (Wert von 5092)                          aktin-pr-prae-pupillensymmetrie&#xD;&#xA;Entrundung (Wert von 5107, 5108)                    aktin-pr-prae-pupillenform&#xD;&#xA;Pupillen: Die Felder je Seite führen. Die Angabe für beide Augen (5092, 5093) gilt für ein Auge nur, wenn sein Feld&#xD;&#xA;je Seite leer ist. Die Werte „entrundet“ ohne Seite, „Seitendifferenz“, „Sonstige“ und „keine“ als Weite haben keine&#xD;&#xA;Abbildung. Die Transformation meldet sie und läuft weiter. Die Lichtreaktion trägt LOINC-Antwortcodes wie bei der MII.&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)   Erstbefund: Gruppe 5074, Zeitpunkt 5095. Abschlussbefund: Gruppe 5206, Zeitpunkt 5222&#xD;&#xA;Observation.code            Konstante des Moduls je Befund (SNOMED CT). Das Profil legt denselben Code fest.&#xD;&#xA;Observation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe&#xD;&#xA;Observation.value[x]        Antwort, übersetzt mit der ConceptMap des Befunds (SNOMED CT).&#xD;&#xA;Der Code der Spezifikation bleibt als weiteres Coding erhalten, ohne Anzeigenamen.&#xD;&#xA;Der Anzeigename der Antwort steht in value.text.&#xD;&#xA;Hat ein Code in der ConceptMap kein Ziel, steht nur der Code der Spezifikation im Wert.&#xD;&#xA;Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,&#xD;&#xA;über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].&#xD;&#xA;Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.&#xD;&#xA;Observation.bodySite        Kraft je Extremität und Pupillen: Konstante je Feld&#xD;&#xA;subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat&#xD;&#xA;id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&lt;id&gt;, derselbe Verweis im Abschnitt&#xD;&#xA;Mehrfach belegbare Felder   je Antwort eine eigene Observation"/>
+    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Observation nach dem Profil des Befunds&#xD;&#xA;Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.&#xD;&#xA;Es bekommt das Bundle, die Composition und die Verweise auf Person und Einsatz.&#xD;&#xA;Es legt seinen Abschnitt der Composition selbst an, sobald die QuestionnaireResponse Angaben dafür enthält.&#xD;&#xA;Befunde dieses Moduls (Feld im Erstbefund, Gruppe 5074):&#xD;&#xA;Bewusstseinslage (5075, im Abschlussbefund 5207)   aktin-pr-prae-bewusstseinslage&#xD;&#xA;Neurologische Auffälligkeiten (5077, Freitext 5102) aktin-pr-prae-neurologische-auffaelligkeit&#xD;&#xA;EKG-Befund (5079)                                   aktin-pr-prae-ekg-befund&#xD;&#xA;Atmung (5089)                                       aktin-pr-prae-atmung&#xD;&#xA;Hautbefund (5090)                                   aktin-pr-prae-hautbefund&#xD;&#xA;Psychischer Zustand (5091)                          aktin-pr-prae-psychischer-zustand&#xD;&#xA;Kraft je Extremität (5103 bis 5106)                 aktin-pr-prae-extremitaetenbewegung&#xD;&#xA;Herzaktion rhythmisch (5113)                        aktin-pr-prae-herzrhythmus&#xD;&#xA;Pupillenweite (5107, 5108, ersatzweise 5092)        aktin-pr-pupillenweite&#xD;&#xA;Lichtreaktion (5109, 5110, ersatzweise 5093)        aktin-pr-pupillenreaktion&#xD;&#xA;Anisokorie (Wert von 5092)                          aktin-pr-prae-pupillensymmetrie&#xD;&#xA;Entrundung (Wert von 5107, 5108)                    aktin-pr-prae-pupillenform&#xD;&#xA;Pupillen: Die Felder je Seite führen. Die Angabe für beide Augen (5092, 5093) gilt für ein Auge nur, wenn sein Feld&#xD;&#xA;je Seite leer ist. Die Werte „entrundet“ ohne Seite, „Seitendifferenz“, „Sonstige“ und „keine“ als Weite haben keine&#xD;&#xA;Abbildung. Die Transformation meldet sie und läuft weiter. Sie meldet auch, wenn die Angabe für beide Augen einem Feld&#xD;&#xA;je Seite widerspricht. Die Lichtreaktion trägt LOINC-Antwortcodes wie bei der MII.&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)   Erstbefund: Gruppe 5074, Zeitpunkt 5095. Abschlussbefund: Gruppe 5206, Zeitpunkt 5222&#xD;&#xA;Observation.code            Konstante des Moduls je Befund (SNOMED CT). Das Profil legt denselben Code fest.&#xD;&#xA;Observation.category        Konstante exam, dazu erstbefund oder abschlussbefund je nach Gruppe&#xD;&#xA;Observation.value[x]        Antwort, übersetzt mit der ConceptMap des Befunds (SNOMED CT).&#xD;&#xA;Der Code der Spezifikation bleibt als weiteres Coding erhalten, ohne Anzeigenamen.&#xD;&#xA;Der Anzeigename der Antwort steht in value.text.&#xD;&#xA;Hat ein Code in der ConceptMap kein Ziel, steht nur der Code der Spezifikation im Wert.&#xD;&#xA;Observation.dataAbsentReason  Sonderwerte der Werteliste: -1 = nicht untersucht, 99 = nicht beurteilbar,&#xD;&#xA;über die zweite Gruppe derselben ConceptMap. Dann entfällt value[x].&#xD;&#xA;Observation.effective[x]    Zeitpunkt der Gruppe (5095, 5222). Fehlt er, gilt QuestionnaireResponse.authored.&#xD;&#xA;Observation.bodySite        Kraft je Extremität und Pupillen: Konstante je Feld&#xD;&#xA;subject, encounter          Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat&#xD;&#xA;id, fullUrl, Abschnitt      je Observation eine UUID, fullUrl urn:uuid:&lt;id&gt;, derselbe Verweis im Abschnitt&#xD;&#xA;Mehrfach belegbare Felder   je Antwort eine eigene Observation"/>
     <input>
       <name value="qr"/>
       <type value="QuestionnaireResponse"/>
@@ -522,7 +537,7 @@
       <name value="abschnitt"/>
       <source>
         <context value="qr"/>
-        <condition value="item.where((linkId = 'ErsteMesswerteUndBefunde') or (linkId = 'AbschlussBefundeBT')).item.where((linkId = 'Bewusstsein1') or (linkId = 'NeurologischeAuffaelligkeiten1') or (linkId = 'EKGBefund1') or (linkId = 'Atmung1') or (linkId = 'Hautbefunde') or (linkId = 'Psyche1') or (linkId = 'NeurologischeAuffaelligkeitenSonstige1') or (linkId = 'ExtremitaetenbewegungArmRechts1') or (linkId = 'ExtremitaetenbewegungArmLinks1') or (linkId = 'ExtremitaetenbewegungBeinRechts1') or (linkId = 'ExtremitaetenbewegungBeinLinks1') or (linkId = 'HerzfrequenzRhythmisch1') or (linkId = 'Bewusstsein2') or (linkId = 'Pupillenweite1') or (linkId = 'Lichtreaktion1') or (linkId = 'PupillenweiteRechts1') or (linkId = 'PupillenweiteLinks1') or (linkId = 'LichtreaktionRechts1') or (linkId = 'LichtreaktionLinks1')).answer.exists()"/>
+        <condition value="item.where((linkId = 'ErsteMesswerteUndBefunde') or (linkId = 'AbschlussBefundeBT')).item.where((linkId = 'Bewusstsein1') or (linkId = 'NeurologischeAuffaelligkeiten1') or (linkId = 'EKGBefund1') or (linkId = 'Atmung1') or (linkId = 'Hautbefunde') or (linkId = 'Psyche1') or (linkId = 'NeurologischeAuffaelligkeitenSonstige1') or (linkId = 'ExtremitaetenbewegungArmRechts1') or (linkId = 'ExtremitaetenbewegungArmLinks1') or (linkId = 'ExtremitaetenbewegungBeinRechts1') or (linkId = 'ExtremitaetenbewegungBeinLinks1') or (linkId = 'HerzfrequenzRhythmisch1') or (linkId = 'Bewusstsein2')).answer.exists() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where((linkId = 'PupillenweiteRechts1') or (linkId = 'PupillenweiteLinks1')).answer.value.where((code = '01') or (code = '02') or (code = '03') or (code = '04') or (code = '-1') or (code = '99')).exists() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where((linkId = 'LichtreaktionRechts1') or (linkId = 'LichtreaktionLinks1')).answer.value.where((code = '00') or (code = '01') or (code = '02') or (code = '-1') or (code = '99')).exists() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'Pupillenweite1').answer.value.where(code = '04').exists() or (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'Pupillenweite1').answer.value.where((code = '01') or (code = '02') or (code = '03') or (code = '-1') or (code = '99')).exists() and (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'PupillenweiteRechts1').answer.empty() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'PupillenweiteLinks1').answer.empty())) or (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'Lichtreaktion1').answer.value.where((code = '00') or (code = '01') or (code = '02') or (code = '-1') or (code = '99')).exists() and (item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'LichtreaktionRechts1').answer.empty() or item.where(linkId = 'ErsteMesswerteUndBefunde').item.where(linkId = 'LichtreaktionLinks1').answer.empty()))"/>
       </source>
       <target>
         <context value="dokument"/>
@@ -2311,16 +2326,6 @@
               </dependent>
             </rule>
           </rule>
-          <rule>
-            <name value="keine5107"/>
-            <source>
-              <context value="feld"/>
-              <element value="answer"/>
-              <variable value="antwort"/>
-              <condition value="value.code = '00'"/>
-              <logMessage value="'Pupillenweite je Seite (5107): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.'"/>
-            </source>
-          </rule>
           <documentation value="Pupillen (5092, 5093, 5107 bis 5110). Die Felder je Seite führen. Die Angabe für beide Augen gilt für ein Auge nur,&#xD;&#xA;wenn sein Feld je Seite leer ist. Vorbild der Zielprofile sind die Pupillenprofile der MII.&#xD;&#xA;Pupillenweite rechts (5107)"/>
         </rule>
         <rule>
@@ -2604,16 +2609,6 @@
                 <variable value="obs"/>
               </dependent>
             </rule>
-          </rule>
-          <rule>
-            <name value="keine5108"/>
-            <source>
-              <context value="feld"/>
-              <element value="answer"/>
-              <variable value="antwort"/>
-              <condition value="value.code = '00'"/>
-              <logMessage value="'Pupillenweite je Seite (5108): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.'"/>
-            </source>
           </rule>
           <documentation value="Pupillenweite links (5108)"/>
         </rule>
@@ -3330,26 +3325,6 @@
               </dependent>
             </rule>
           </rule>
-          <rule>
-            <name value="entrundet5092"/>
-            <source>
-              <context value="feld"/>
-              <element value="answer"/>
-              <variable value="antwort"/>
-              <condition value="value.code = '05'"/>
-              <logMessage value="'Pupillenweite (5092): Der Wert 05 (entrundet) nennt keine Seite und wird nicht übernommen.'"/>
-            </source>
-          </rule>
-          <rule>
-            <name value="sonstige5092"/>
-            <source>
-              <context value="feld"/>
-              <element value="answer"/>
-              <variable value="antwort"/>
-              <condition value="value.code = '98'"/>
-              <logMessage value="'Pupillenweite (5092): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.'"/>
-            </source>
-          </rule>
           <documentation value="Pupillenweite ohne Seitenangabe (5092)"/>
         </rule>
         <rule>
@@ -3634,26 +3609,6 @@
               </dependent>
             </rule>
           </rule>
-          <rule>
-            <name value="seitendifferenz5093"/>
-            <source>
-              <context value="feld"/>
-              <element value="answer"/>
-              <variable value="antwort"/>
-              <condition value="value.code = '03'"/>
-              <logMessage value="'Lichtreaktion (5093): Der Wert 03 (Seitendifferenz) hat keine Abbildung und wird nicht übernommen.'"/>
-            </source>
-          </rule>
-          <rule>
-            <name value="sonstige5093"/>
-            <source>
-              <context value="feld"/>
-              <element value="answer"/>
-              <variable value="antwort"/>
-              <condition value="value.code = '98'"/>
-              <logMessage value="'Lichtreaktion (5093): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.'"/>
-            </source>
-          </rule>
           <documentation value="Lichtreaktion ohne Seitenangabe (5093)"/>
         </rule>
         <rule>
@@ -3758,7 +3713,133 @@
           <documentation value="Sonstige neurologische Auffälligkeiten (5102): Freitext, Code 74964007 Other"/>
         </rule>
       </rule>
-      <documentation value="Abschnitt Befunde (LOINC 29545-1). Er entsteht nur, wenn eines der Felder dieses Moduls eine Antwort hat."/>
+      <documentation value="Abschnitt Befunde (LOINC 29545-1). Er entsteht nur, wenn aus den Antworten mindestens eine Observation entsteht.&#xD;&#xA;Pupillenwerte ohne Abbildung allein erzeugen deshalb keinen Abschnitt."/>
+    </rule>
+    <rule>
+      <name value="meldungenPupillen"/>
+      <source>
+        <context value="qr"/>
+        <element value="item"/>
+        <variable value="gruppe"/>
+        <condition value="linkId = 'ErsteMesswerteUndBefunde'"/>
+      </source>
+      <rule>
+        <name value="meldungenPupillenweiteRechts1"/>
+        <source>
+          <context value="gruppe"/>
+          <element value="item"/>
+          <variable value="feld"/>
+          <condition value="linkId = 'PupillenweiteRechts1'"/>
+        </source>
+        <rule>
+          <name value="keine5107"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+            <condition value="value.code = '00'"/>
+            <logMessage value="'Pupillenweite je Seite (5107): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.'"/>
+          </source>
+        </rule>
+      </rule>
+      <rule>
+        <name value="meldungenPupillenweiteLinks1"/>
+        <source>
+          <context value="gruppe"/>
+          <element value="item"/>
+          <variable value="feld"/>
+          <condition value="linkId = 'PupillenweiteLinks1'"/>
+        </source>
+        <rule>
+          <name value="keine5108"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+            <condition value="value.code = '00'"/>
+            <logMessage value="'Pupillenweite je Seite (5108): Der Wert 00 (keine) hat keine Abbildung und wird nicht übernommen.'"/>
+          </source>
+        </rule>
+      </rule>
+      <rule>
+        <name value="meldungenPupillenweite1"/>
+        <source>
+          <context value="gruppe"/>
+          <element value="item"/>
+          <variable value="feld"/>
+          <condition value="linkId = 'Pupillenweite1'"/>
+        </source>
+        <rule>
+          <name value="widerspruch5092"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+            <condition value="((value.code = '01') and %gruppe.item.where((linkId = 'PupillenweiteRechts1') or (linkId = 'PupillenweiteLinks1')).answer.value.where((code = '02') or (code = '03')).exists()) or ((value.code = '02') and %gruppe.item.where((linkId = 'PupillenweiteRechts1') or (linkId = 'PupillenweiteLinks1')).answer.value.where((code = '01') or (code = '03')).exists()) or ((value.code = '03') and %gruppe.item.where((linkId = 'PupillenweiteRechts1') or (linkId = 'PupillenweiteLinks1')).answer.value.where((code = '01') or (code = '02')).exists())"/>
+            <logMessage value="'Pupillenweite (5092, 5107, 5108): Die Angabe für beide Augen und ein Feld je Seite widersprechen sich. Es gilt das Feld je Seite.'"/>
+          </source>
+        </rule>
+        <rule>
+          <name value="entrundet5092"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+            <condition value="value.code = '05'"/>
+            <logMessage value="'Pupillenweite (5092): Der Wert 05 (entrundet) nennt keine Seite und wird nicht übernommen.'"/>
+          </source>
+        </rule>
+        <rule>
+          <name value="sonstige5092"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+            <condition value="value.code = '98'"/>
+            <logMessage value="'Pupillenweite (5092): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.'"/>
+          </source>
+        </rule>
+      </rule>
+      <rule>
+        <name value="meldungenLichtreaktion1"/>
+        <source>
+          <context value="gruppe"/>
+          <element value="item"/>
+          <variable value="feld"/>
+          <condition value="linkId = 'Lichtreaktion1'"/>
+        </source>
+        <rule>
+          <name value="widerspruch5093"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+            <condition value="((value.code = '00') and %gruppe.item.where((linkId = 'LichtreaktionRechts1') or (linkId = 'LichtreaktionLinks1')).answer.value.where((code = '00') or (code = '01')).exists()) or ((value.code = '01') and %gruppe.item.where((linkId = 'LichtreaktionRechts1') or (linkId = 'LichtreaktionLinks1')).answer.value.where((code = '00') or (code = '02')).exists()) or ((value.code = '02') and %gruppe.item.where((linkId = 'LichtreaktionRechts1') or (linkId = 'LichtreaktionLinks1')).answer.value.where((code = '01') or (code = '02')).exists())"/>
+            <logMessage value="'Lichtreaktion (5093, 5109, 5110): Die Angabe für beide Augen und ein Feld je Seite widersprechen sich. Es gilt das Feld je Seite.'"/>
+          </source>
+        </rule>
+        <rule>
+          <name value="seitendifferenz5093"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+            <condition value="value.code = '03'"/>
+            <logMessage value="'Lichtreaktion (5093): Der Wert 03 (Seitendifferenz) hat keine Abbildung und wird nicht übernommen.'"/>
+          </source>
+        </rule>
+        <rule>
+          <name value="sonstige5093"/>
+          <source>
+            <context value="feld"/>
+            <element value="answer"/>
+            <variable value="antwort"/>
+            <condition value="value.code = '98'"/>
+            <logMessage value="'Lichtreaktion (5093): Der Wert 98 (Sonstige) hat keine Abbildung und wird nicht übernommen.'"/>
+          </source>
+        </rule>
+      </rule>
+      <documentation value="Meldungen zu den Pupillen. Sie stehen außerhalb des Abschnitts, damit sie auch dann erscheinen, wenn kein Abschnitt entsteht."/>
     </rule>
   </group>
   <group>

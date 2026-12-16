@@ -1,6 +1,6 @@
-# Reanimation Nein - AKTIN Notfalldokumentation v2.0.0
+# Reanimation Nein (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Reanimation Nein 
+## CodeSystem: Reanimation Nein (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_reanimation_nein",
-  "title" : "Reanimation Nein",
+  "title" : "Reanimation Nein (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

@@ -1,6 +1,6 @@
-# Fehleinsatz - AKTIN Notfalldokumentation v2.0.0
+# Fehleinsatz (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: Fehleinsatz 
+## CodeSystem: Fehleinsatz (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_fehleinsatz",
-  "title" : "Fehleinsatz",
+  "title" : "Fehleinsatz (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",

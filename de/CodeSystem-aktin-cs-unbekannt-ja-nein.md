@@ -1,6 +1,6 @@
-# unbekannt / Ja / Nein - AKTIN Notfalldokumentation v2.0.0
+# unbekannt / Ja / Nein (Code System) - AKTIN Notfalldokumentation v2.0.0
 
-## CodeSystem: unbekannt / Ja / Nein 
+## CodeSystem: unbekannt / Ja / Nein (Code System) 
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
@@ -28,7 +28,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "version" : "2.0.0",
   "name" : "AKTIN_CS_unbekannt_ja_nein",
-  "title" : "unbekannt / Ja / Nein",
+  "title" : "unbekannt / Ja / Nein (Code System)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-14",
