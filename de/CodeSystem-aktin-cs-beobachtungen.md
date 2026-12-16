@@ -39,7 +39,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "title" : "AKTIN-Codes für Beobachtungen ohne Standardcode (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T17:46:36+00:00",
+  "date" : "2026-12-16T20:00:21+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -64,7 +64,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "caseSensitive" : false,
   "content" : "complete",
-  "count" : 25,
+  "count" : 26,
   "property" : [{
     "code" : "status",
     "uri" : "http://hl7.org/fhir/concept-properties#status",
@@ -374,6 +374,19 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
     {
       "code" : "effectiveDate",
       "valueDateTime" : "2024-04-30"
+    }]
+  },
+  {
+    "code" : "FLN-140",
+    "display" : "Fahrzeug des Verunfallten",
+    "definition" : "Welches Fahrzeug hat die verunfallte Person genutzt, oder war sie als Fußgängerin oder Fußgänger beteiligt",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "draft"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2026-12-16"
     }]
   },
   {

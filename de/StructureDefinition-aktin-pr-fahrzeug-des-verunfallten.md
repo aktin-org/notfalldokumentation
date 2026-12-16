@@ -152,7 +152,34 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-fah
     {
       "id" : "Observation.code.coding",
       "path" : "Observation.code.coding",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "pattern",
+          "path" : "$this"
+        }],
+        "rules" : "open"
+      },
+      "min" : 1,
       "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code.coding:AKTIN",
+      "path" : "Observation.code.coding",
+      "sliceName" : "AKTIN",
+      "comment" : "Seit Version 2.0.0, vorher ohne festen Code. LOINC und SNOMED CT haben keine beobachtbare Größe für das Fahrzeug der verunfallten Person. Im CDA ist das Fahrzeug ein participant (typeCode DEV) am Unfallereignis, der Code des Fahrzeugs steht dort in participantRole/code.",
+      "min" : 1,
+      "max" : "1",
+      "patternCoding" : {
+        "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beobachtungen",
+        "code" : "FLN-140",
+        "display" : "Fahrzeug des Verunfallten"
+      },
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code.text",
+      "path" : "Observation.code.text",
+      "patternString" : "Fahrzeug des Verunfallten"
     },
     {
       "id" : "Observation.subject",

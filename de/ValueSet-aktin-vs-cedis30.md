@@ -38,7 +38,7 @@
   "title" : "CEDIS Presenting Complaint List 3.0",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-16T17:46:36+00:00",
+  "date" : "2026-12-16T20:00:21+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -61,20 +61,20 @@
       "code" : "DEU"
     }]
   }],
+  "copyright" : "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO).",
   "compose" : {
     "include" : [{
       "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-cedis30"
     },
     {
-      "system" : "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-      "version" : "4.0.0",
+      "system" : "http://snomed.info/sct",
       "concept" : [{
-        "code" : "OTH",
-        "display" : "Sonstiges"
-      },
-      {
-        "code" : "UNK",
-        "display" : "Unbekannt"
+        "code" : "74964007",
+        "display" : "Other (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstiges"
+        }]
       }]
     }]
   }

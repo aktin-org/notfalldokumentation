@@ -152,7 +152,34 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-unf
     {
       "id" : "Observation.code.coding",
       "path" : "Observation.code.coding",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "pattern",
+          "path" : "$this"
+        }],
+        "rules" : "open"
+      },
+      "min" : 1,
       "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code.coding:LOINC",
+      "path" : "Observation.code.coding",
+      "sliceName" : "LOINC",
+      "comment" : "Derselbe Code wie im CDA-Template Unfallart Traumaregister (1.2.276.0.76.3.1.195.10.30). Seit Version 2.0.0, vorher ohne festen Code.",
+      "min" : 1,
+      "max" : "1",
+      "patternCoding" : {
+        "system" : "http://loinc.org",
+        "code" : "11373-8",
+        "display" : "Injury cause"
+      },
+      "mustSupport" : true
+    },
+    {
+      "id" : "Observation.code.text",
+      "path" : "Observation.code.text",
+      "patternString" : "Unfallart TraumaRegister"
     },
     {
       "id" : "Observation.subject",

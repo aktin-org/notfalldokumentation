@@ -45,7 +45,7 @@
   "title" : "Unfallkinetik",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T17:46:36+00:00",
+  "date" : "2026-12-16T20:00:21+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -72,35 +72,16 @@
   "copyright" : "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org.",
   "compose" : {
     "include" : [{
-      "system" : "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-      "version" : "4.0.0",
+      "system" : "http://snomed.info/sct",
       "concept" : [{
-        "code" : "OTH",
-        "display" : "Andere"
-      }]
-    },
-    {
-      "system" : "http://loinc.org",
-      "concept" : [{
-        "code" : "LA28131-3",
-        "display" : "Height range of fall - Less than 3 meters",
+        "code" : "74964007",
+        "display" : "Other (qualifier value)",
         "designation" : [{
           "language" : "de-DE",
-          "value" : "Sturz mit Fallhöhe < 3 m"
+          "value" : "Andere"
         }]
       },
       {
-        "code" : "LA28130-5",
-        "display" : "Height range of fall - Greater than 3 meters",
-        "designation" : [{
-          "language" : "de-DE",
-          "value" : "Sturz mit Fallhöhe >= 3 m"
-        }]
-      }]
-    },
-    {
-      "system" : "http://snomed.info/sct",
-      "concept" : [{
         "code" : "33036003",
         "display" : "Fall on same level (event)",
         "designation" : [{
@@ -178,6 +159,25 @@
         "designation" : [{
           "language" : "de-DE",
           "value" : "Lawine"
+        }]
+      }]
+    },
+    {
+      "system" : "http://loinc.org",
+      "concept" : [{
+        "code" : "LA28131-3",
+        "display" : "Height range of fall - Less than 3 meters",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sturz mit Fallhöhe < 3 m"
+        }]
+      },
+      {
+        "code" : "LA28130-5",
+        "display" : "Height range of fall - Greater than 3 meters",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sturz mit Fallhöhe >= 3 m"
         }]
       }]
     }]

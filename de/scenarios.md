@@ -1310,7 +1310,7 @@ Terminologie-Assoziationen
 
 | | | |
 | :--- | :--- | :--- |
-| 69543-7 | Cause of injury NEMSIS | Logical Observation Identifier Names and Codes |
+| 11375-3 | Injury intent | Logical Observation Identifier Names and Codes |
 
 Konzeptliste
 

@@ -4339,6 +4339,17 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/aktin-vs-accident-reason-snomed"/>
+      </reference>
+      <name value="Unfallursache"/>
+      <description value="Unfallursache als Absicht hinter der Verletzung. Seit der Version vom 16.12.2026 mit den Antwortcodes von LOINC 11375-3 „Injury intent“. Die Id enthält aus historischen Gründen „snomed“."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
@@ -4357,17 +4368,6 @@
       </reference>
       <name value="Unfallursache (Code System)"/>
       <description value="Kodesystem mit den gültigen Kodes der Werteliste „Unfallursache“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Unfallursache."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/aktin-vs-accident-reason-snomed"/>
-      </reference>
-      <name value="Unfallursache (SNOMED)"/>
-      <description value="Unfallursache (SNOMED)"/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>

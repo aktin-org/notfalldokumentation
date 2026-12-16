@@ -31,7 +31,8 @@ weiterer dokumentationswürdigem Monitoring und Therapie.</p>
 </div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-137<a name="aktin-cs-beobachtungen-FLN-137"> </a></td><td>Zeitpunkt Export aus EDIS</td><td><div><p>Abgeleitete Informationen über Diagnostik zur Weitergabe - Zeitpunkt wann Datensatz aus dem EDIS an einen weiteren Datennutzer exportiert wurde</p>
 </div></td><td>draft</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-138<a name="aktin-cs-beobachtungen-FLN-138"> </a></td><td>Auslandsreise innerhalb der letzten 12 Monate</td><td><div><p>War der Patient innerhalb der letzten 12 Monate außerhalb Deutschlands</p>
 </div></td><td>draft</td><td>2024-04-30</td></tr><tr style="background-color: #ffeeee"><td style="white-space:nowrap">FLN-139<a name="aktin-cs-beobachtungen-FLN-139"> </a></td><td>Besuchte Länder</td><td><div><p>Besuchte Länder in den letzten 12 Monaten</p>
-</div></td><td>deprecated</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">schmerz-tolerabel<a name="aktin-cs-beobachtungen-schmerz-tolerabel"> </a></td><td>Schmerz tolerabel</td><td><div><p>Subjektiver Bedarf nach einer Schmerztherapie: Schmerz tolerabel oder nicht tolerabel</p>
+</div></td><td>deprecated</td><td>2024-04-30</td></tr><tr><td style="white-space:nowrap">FLN-140<a name="aktin-cs-beobachtungen-FLN-140"> </a></td><td>Fahrzeug des Verunfallten</td><td><div><p>Welches Fahrzeug hat die verunfallte Person genutzt, oder war sie als Fußgängerin oder Fußgänger beteiligt</p>
+</div></td><td>draft</td><td>2026-12-16</td></tr><tr><td style="white-space:nowrap">schmerz-tolerabel<a name="aktin-cs-beobachtungen-schmerz-tolerabel"> </a></td><td>Schmerz tolerabel</td><td><div><p>Subjektiver Bedarf nach einer Schmerztherapie: Schmerz tolerabel oder nicht tolerabel</p>
 </div></td><td>draft</td><td>2026-12-14</td></tr><tr><td style="white-space:nowrap">news2<a name="aktin-cs-beobachtungen-news2"> </a></td><td>NEWS2-Score</td><td><div><p>National Early Warning Score 2, Wertebereich 0 bis 20</p>
 </div></td><td>draft</td><td>2026-12-14</td></tr></table></div>
   </text>
@@ -51,7 +52,7 @@ weiterer dokumentationswürdigem Monitoring und Therapie.</p>
   <title value="AKTIN-Codes für Beobachtungen ohne Standardcode (Code System)"/>
   <status value="draft"/>
   <experimental value="false"/>
-  <date value="2026-12-16T17:46:36+00:00"/>
+  <date value="2026-12-16T20:00:21+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -76,7 +77,7 @@ weiterer dokumentationswürdigem Monitoring und Therapie.</p>
   </jurisdiction>
   <caseSensitive value="false"/>
   <content value="complete"/>
-  <count value="25"/>
+  <count value="26"/>
   <property>
     <code value="status"/>
     <uri value="http://hl7.org/fhir/concept-properties#status"/>
@@ -386,6 +387,19 @@ weiterer dokumentationswürdigem Monitoring und Therapie.</p>
     <property>
       <code value="effectiveDate"/>
       <valueDateTime value="2024-04-30"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="FLN-140"/>
+    <display value="Fahrzeug des Verunfallten"/>
+    <definition value="Welches Fahrzeug hat die verunfallte Person genutzt, oder war sie als Fußgängerin oder Fußgänger beteiligt"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="draft"/>
+    </property>
+    <property>
+      <code value="effectiveDate"/>
+      <valueDateTime value="2026-12-16"/>
     </property>
   </concept>
   <concept>

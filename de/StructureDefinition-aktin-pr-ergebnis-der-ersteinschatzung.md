@@ -265,6 +265,19 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-erg
       "path" : "Observation.method.coding.version",
       "short" : "Version Ersteinschätzungssystem",
       "mustSupport" : true
+    },
+    {
+      "id" : "Observation.hasMember",
+      "path" : "Observation.hasMember",
+      "short" : "Detailangaben des verwendeten Ersteinschätzungssystems (MTS oder ESI)",
+      "comment" : "Das Ergebnis der Ersteinschätzung ist systemübergreifend kodiert. Die Detailangaben des verwendeten Systems (Präsentationsdiagramm und Indikatoren beim MTS, Triagefaktoren beim ESI) stehen in einer eigenen Observation nach dem Profil des Systems. hasMember verweist auf sie. Seit Version 2.0.0 (NOTD-9).",
+      "max" : "1",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-manchester-triage-system",
+        "http://aktin.org/fhir/StructureDefinition/aktin-pr-esitriage"]
+      }],
+      "mustSupport" : true
     }]
   }
 }

@@ -15,7 +15,7 @@ Für das Szenario [Präklinische Notfalldokumentation](scenarios.md#praeklinik) 
 | **Name** | **Beschreibung** |
 | [AKTIN_VS_12_kanal_ekg](ValueSet-aktin-vs-12-kanal-ekg.md) | **12-Kanal-EKG**Value Set für die Werteliste „12-Kanal-EKG“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). |
 | [Accident_mechanism](ValueSet-aktin-vs-accident-mechanism.md) | **Unfallmechanismus (SNOMED)**Unfallmechanismus (SNOMED) |
-| [Accident_reason_snomed](ValueSet-aktin-vs-accident-reason-snomed.md) | **Unfallursache (SNOMED)**Unfallursache (SNOMED) |
+| [Accident_reason_snomed](ValueSet-aktin-vs-accident-reason-snomed.md) | **Unfallursache**Unfallursache als Absicht hinter der Verletzung. Seit der Version vom 16.12.2026 mit den Antwortcodes von LOINC 11375-3 „Injury intent“. Die Id enthält aus historischen Gründen „snomed“. |
 | [Accident_type](ValueSet-aktin-vs-accident-type.md) | **Unfallkinetik**Unfallkinetik |
 | [AKTIN_VS_aerztliche_transportbegleitung](ValueSet-aktin-vs-aerztliche-transportbegleitung.md) | **Ärztliche Transportbegleitung**Value Set für die Werteliste „Ärztliche Transportbegleitung“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). |
 | [AKTIN_VS_age_in_categories](ValueSet-aktin-vs-age-in-categories.md) | **Alter in Kategorien**Alter in Kategorien |

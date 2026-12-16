@@ -7,7 +7,7 @@
 <html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Unfallursache (SNOMED) - AKTIN Notfalldokumentation v2.0.0</title>
+    <title>Unfallursache - AKTIN Notfalldokumentation v2.0.0</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -164,7 +164,7 @@
     <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
-          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artefaktübersicht</b></a></li><li><b>Unfallursache (SNOMED)</b></li>
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artefaktübersicht</b></a></li><li><b>Unfallursache</b></li>
 
         </ul>
       </div>  <!-- /container -->
@@ -217,7 +217,7 @@
 </ul>
 
   <a name="root"> </a>
-  <h2 id="root">ValueSet: Unfallursache (SNOMED)
+  <h2 id="root">ValueSet: Unfallursache
 
   </h2>
   <table class="colsd" data-fhir="generated">
@@ -251,7 +251,7 @@
           
 
             Stand: 
-2025-05-26
+2026-12-16
 
           
         
@@ -273,14 +273,14 @@
 
 
     <tr>
-      <td colspan="6" data-fhir="generated"><p><em>Copyright/Rechtliches</em>: This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org.</p>
+      <td colspan="6" data-fhir="generated"><p><em>Copyright/Rechtliches</em>: This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO).</p>
 </td>
     </tr>
 
   </table>
 
 <div data-fhir="generated">
-<p>Unfallursache (SNOMED)</p>
+<p>Unfallursache als Absicht hinter der Verletzung. Seit der Version vom 16.12.2026 mit den Antwortcodes von LOINC 11375-3 „Injury intent“. Die Id enthält aus historischen Gründen „snomed“.</p>
 
 </div>
 
@@ -306,16 +306,9 @@
   <h3>Logical Definition (CLD)</h3>
 <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated"><p class="res-header-id"></p><a name="aktin-vs-accident-reason-snomed"> </a><a name="hcaktin-vs-accident-reason-snomed"> </a>
 <div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"></p><p style="margin-bottom: 0px">Profil: <a href="http://hl7.org/fhir/R4/shareablevalueset.html">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p>
-<ul><li>Include these codes as defined in <a href="CodeSystem-aktin-cs-snomed-postcoordinations.html"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations</code></a><span title="Version is not explicitly stated, which means it is fixed to the version provided in this specification"> version &#x1F4E6;2.0.0</span><table class="none" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href="CodeSystem-aktin-cs-snomed-postcoordinations.html#aktin-cs-snomed-postcoordinations-SCTPOCC-52684005">SCTPOCC-52684005</a></td><td>Verdacht auf Gewaltverbrechen</td><td>413350009:246090004=52684005,408729009=415684004 |Finding with explicit context|:|Associated finding|=|Assault|,|Finding context|=|Suspected|</td><td></td></tr></table></li>
+<ul><li>Include these codes as defined in <a href="http://loinc.org"><code>http://loinc.org</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span><table class="none" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href="https://loinc.org/LA14094-9/">LA14094-9</a></td><td>Unintentional</td><td>Unfall</td></tr><tr><td><a href="https://loinc.org/LA14096-4/">LA14096-4</a></td><td>Intentional self-inflicted suspected</td><td>Verdacht auf Suizid</td></tr><tr><td><a href="https://loinc.org/LA14098-0/">LA14098-0</a></td><td>Assault suspected</td><td>Verdacht auf Gewaltverbrechen</td></tr></table></li>
 <li>Include these codes as defined in <a href="http://www.snomed.org/"><code>http://snomed.info/sct</code></a><span title="Version is not explicitly stated. No matching Code System found"> version Not Stated (use latest from terminology server)</span>
 <table class="none" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr>
-<tr><td><a href="http://snomed.info/id/418019003">418019003</a></td>
-<td>Accidental event (event)</td>
-<td></td></tr>
-<tr><td><a href="http://snomed.info/id/68023007">68023007</a></td>
-<td>Undetermined manner of death, suicide suspected (event)	
-</td>
-<td></td></tr>
 <tr><td><a href="http://snomed.info/id/74964007">74964007</a></td>
 <td>Other (qualifier value)</td>
 <td>andere</td></tr></table></li></ul></div>
@@ -324,7 +317,7 @@
   <a name="expansion"> </a>
   <h3 id="expansion">Expansion</h3>
 
-  <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated"><p class="res-header-id"/><div style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px"><p>Expansion from tx.fhir.org based on:</p><ul><li><a href="CodeSystem-aktin-cs-snomed-postcoordinations.html">codesystem SNOMED-CT Postkoordinierte Terme (Code System) v2.0.0 (CodeSystem)</a><span class="copy-text-inline"><button data-clipboard-text="http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations|2.0.0" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li><li>SNOMED CT International edition 01-Jul 2026<span class="copy-text-inline"><button data-clipboard-text="http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20260701" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li></ul></div><p>This value set contains 4 concepts</p><table class="codes" data-fhir="generated"><tr><td><b>System</b></td><td style="white-space:nowrap"><b>Code</b></td><td><b>Display (de)</b></td><td><b>Definition</b></td><td><b><a href="http://hl7.org/fhir/concept-properties#status">status</a></b></td><td><b>JSON</b></td><td><b>XML</b></td></tr><tr><td><a name="x-http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations-SCTPOCC-52684005"> </a><code>http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations</code></td><td style="white-space:nowrap">  <a href="CodeSystem-aktin-cs-snomed-postcoordinations.html#aktin-cs-snomed-postcoordinations-SCTPOCC-52684005">SCTPOCC-52684005</a></td><td>Suspected assault</td><td>413350009:246090004=52684005,408729009=415684004 |Finding with explicit context|:|Associated finding|=|Assault|,|Finding context|=|Suspected|</td><td>draft</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations&quot;, &quot;version&quot;: &quot;2.0.0&quot;, &quot;code&quot;: &quot;SCTPOCC-52684005&quot;, &quot;display&quot;: &quot;Suspected assault&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations&quot;/&gt;&lt;version value=&quot;2.0.0&quot;/&gt;&lt;code value=&quot;SCTPOCC-52684005&quot;/&gt;&lt;display value=&quot;Suspected assault&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-418019003"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">  <a href="http://snomed.info/id/418019003">418019003</a></td><td/><td/><td/><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;418019003&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;418019003&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-68023007"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">  <a href="http://snomed.info/id/68023007">68023007</a></td><td/><td/><td/><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;68023007&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;68023007&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-74964007"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">  <a href="http://snomed.info/id/74964007">74964007</a></td><td/><td/><td/><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;74964007&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;74964007&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr></table></div>
+  <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated"><p class="res-header-id"/><div style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px"><p>Expansion from tx.fhir.org based on:</p><ul><li>Loinc v2.83<span class="copy-text-inline"><button data-clipboard-text="http://loinc.org|2.83" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li><li>SNOMED CT International edition 01-Jul 2026<span class="copy-text-inline"><button data-clipboard-text="http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20260701" title="Click to Copy URL" class="btn-copy" aria-label="copy"> </button></span></li></ul></div><p>This value set contains 4 concepts</p><table class="codes" data-fhir="generated"><tr><td><b>System</b></td><td style="white-space:nowrap"><b>Code</b></td><td><b>Display (de)</b></td><td><b>JSON</b></td><td><b>XML</b></td></tr><tr><td><a name="x-http://loinc.org-LA14094-9"> </a><code>http://loinc.org</code></td><td style="white-space:nowrap">  <a href="https://loinc.org/LA14094-9/">LA14094-9</a></td><td>Unfall</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://loinc.org&quot;, &quot;version&quot;: &quot;2.83&quot;, &quot;code&quot;: &quot;LA14094-9&quot;, &quot;display&quot;: &quot;Unfall&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://loinc.org&quot;/&gt;&lt;version value=&quot;2.83&quot;/&gt;&lt;code value=&quot;LA14094-9&quot;/&gt;&lt;display value=&quot;Unfall&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://loinc.org-LA14096-4"> </a><code>http://loinc.org</code></td><td style="white-space:nowrap">  <a href="https://loinc.org/LA14096-4/">LA14096-4</a></td><td>Verdacht auf Suizid</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://loinc.org&quot;, &quot;version&quot;: &quot;2.83&quot;, &quot;code&quot;: &quot;LA14096-4&quot;, &quot;display&quot;: &quot;Verdacht auf Suizid&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://loinc.org&quot;/&gt;&lt;version value=&quot;2.83&quot;/&gt;&lt;code value=&quot;LA14096-4&quot;/&gt;&lt;display value=&quot;Verdacht auf Suizid&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://loinc.org-LA14098-0"> </a><code>http://loinc.org</code></td><td style="white-space:nowrap">  <a href="https://loinc.org/LA14098-0/">LA14098-0</a></td><td>Verdacht auf Gewaltverbrechen</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://loinc.org&quot;, &quot;version&quot;: &quot;2.83&quot;, &quot;code&quot;: &quot;LA14098-0&quot;, &quot;display&quot;: &quot;Verdacht auf Gewaltverbrechen&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://loinc.org&quot;/&gt;&lt;version value=&quot;2.83&quot;/&gt;&lt;code value=&quot;LA14098-0&quot;/&gt;&lt;display value=&quot;Verdacht auf Gewaltverbrechen&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr><tr><td><a name="x-http://snomed.info/sct-74964007"> </a><code>http://snomed.info/sct</code></td><td style="white-space:nowrap">  <a href="http://snomed.info/id/74964007">74964007</a></td><td>andere</td><td><span class="copy-text-inline"><button data-clipboard-text="{&quot;system&quot;: &quot;http://snomed.info/sct&quot;, &quot;version&quot;: &quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;, &quot;code&quot;: &quot;74964007&quot;, &quot;display&quot;: &quot;andere&quot;}" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td><td><span class="copy-text-inline"><button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;http://snomed.info/sct&quot;/&gt;&lt;version value=&quot;http://snomed.info/sct/900000000000207008/version/20260701&quot;/&gt;&lt;code value=&quot;74964007&quot;/&gt;&lt;display value=&quot;andere&quot;/&gt;&lt;/coding&gt;" title="Click to Copy as Coding" class="btn-copy" aria-label="copy"> </button></span></td></tr></table></div>
 
   <hr/>
   <p>
@@ -365,7 +358,7 @@
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-16 17:46:00 +0000">
+  <span title="2026-12-16 20:00:00 +0000">
     2026-12-16
   </span>
 

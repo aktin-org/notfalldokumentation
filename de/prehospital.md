@@ -284,7 +284,7 @@ Die folgende Tabelle nennt für jedes der 200 Elemente die geplante FHIR-Ressour
 | 5143 | Erstdiagnosen (Freitext)`Erstdiagnosen` | Condition | neu | 2 |   |
 |   | **Verletzungen im Detail** |   |   |   |   |
 | 5145 | Verletzungsmuster`Verletzungsmuster` | Condition | neu | 2 |   |
-| 5146 | Unfallursache`Unfallursache` | Observation | aktin-pr-unfallursache | 2 | SNOMED CT:`213769004`Causes of injury and poisoning |
+| 5146 | Unfallursache`Unfallursache` | Observation | aktin-pr-unfallursache | 2 | LOINC:`11375-3`Injury intent |
 | 5147 | Unfallmechanismus`Unfallmechanismus` | Observation | neu | 2 |   |
 | 5148 | Unfallhergang`Unfallhergang` | Observation | neu | 2 |   |
 | 5149 | Helm getragen`HelmPat` | Observation | neu | 3 |   |

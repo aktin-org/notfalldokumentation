@@ -29,10 +29,9 @@
     "version" : "2.0.0",
     "status" : "draft",
     "name" : "Accident_reason_snomed",
-    "title" : "Unfallursache (SNOMED)",
-    "description" : "Unfallursache (SNOMED)",
-    "systems" : ["http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations",
-    "http://snomed.info/sct"],
+    "title" : "Unfallursache",
+    "description" : "Unfallursache als Absicht hinter der Verletzung. Seit der Version vom 16.12.2026 mit den Antwortcodes von LOINC 11375-3 „Injury intent“. Die Id enthält aus historischen Gründen „snomed“.",
+    "systems" : ["http://loinc.org", "http://snomed.info/sct"],
     "oids" : ["1.2.276.0.76.3.1.195.11.6"],
     "sources" : ["1.2.276.0.76.3.1.195.11.6"],
     "uses" : {
@@ -47,9 +46,7 @@
     "name" : "Accident_type",
     "title" : "Unfallkinetik",
     "description" : "Unfallkinetik",
-    "systems" : ["http://loinc.org",
-    "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-    "http://snomed.info/sct"],
+    "systems" : ["http://loinc.org", "http://snomed.info/sct"],
     "oids" : ["1.2.276.0.76.3.1.195.11.5"],
     "sources" : ["1.2.276.0.76.3.1.195.11.5"],
     "uses" : {
@@ -125,8 +122,8 @@
     "sources" : ["2.16.840.1.113883.2.6.60.9.11.27"],
     "uses" : {
     },
-    "ConceptMap-aktin-cm-prae-neurologische-auffaelligkeiten.html" : "ConceptMap Präklinik: Akute neurologische Auffälligkeiten (DIVI/MIND 7.1) nach SNOMED CT",
-    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)"
+    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)",
+    "ConceptMap-aktin-cm-prae-neurologische-auffaelligkeiten.html" : "ConceptMap Präklinik: Akute neurologische Auffälligkeiten (DIVI/MIND 7.1) nach SNOMED CT"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-akute-neurologische-auffaelligkeiten-zns-pns-2",
@@ -344,7 +341,7 @@
     "title" : "CEDIS Presenting Complaint List 3.0",
     "description" : "CEDIS Presenting Complaint List 3.0",
     "systems" : ["http://aktin.org/fhir/CodeSystem/aktin-cs-cedis30",
-    "http://terminology.hl7.org/CodeSystem/v3-NullFlavor"],
+    "http://snomed.info/sct"],
     "oids" : ["1.2.276.0.76.11.61"],
     "sources" : ["1.2.276.0.76.11.61"],
     "uses" : {
@@ -398,7 +395,6 @@
     "title" : "Typ Entlassung",
     "description" : "Typ Entlassung",
     "systems" : ["http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten",
-    "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
     "http://snomed.info/sct"],
     "oids" : ["1.2.276.0.76.3.1.195.11.7"],
     "sources" : ["1.2.276.0.76.3.1.195.11.7"],
@@ -461,8 +457,8 @@
     "sources" : ["2.16.840.1.113883.2.6.60.9.11.29"],
     "uses" : {
     },
-    "ConceptMap-aktin-cm-prae-ekg-befund.html" : "ConceptMap Präklinik: EKG-Befund (DIVI/MIND 7.1) nach SNOMED CT",
-    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)"
+    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)",
+    "ConceptMap-aktin-cm-prae-ekg-befund.html" : "ConceptMap Präklinik: EKG-Befund (DIVI/MIND 7.1) nach SNOMED CT"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-emergencyseverityindex",
@@ -546,8 +542,8 @@
     "sources" : ["2.16.840.1.113883.2.6.60.9.11.45"],
     "uses" : {
     },
-    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)",
-    "ConceptMap-aktin-cm-prae-extremitaetenbewegung.html" : "ConceptMap Präklinik: Extremitätenbewegung (DIVI/MIND 7.1) nach SNOMED CT"
+    "ConceptMap-aktin-cm-prae-extremitaetenbewegung.html" : "ConceptMap Präklinik: Extremitätenbewegung (DIVI/MIND 7.1) nach SNOMED CT",
+    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-fahrzeug-des-verunfallten",
@@ -556,9 +552,7 @@
     "name" : "Fahrzeug_des_verunfallten",
     "title" : "Fahrzeug des Verunfallten",
     "description" : "Fahrzeug des Verunfallten",
-    "systems" : ["http://hl7.org/fhir/sid/icd-10",
-    "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-    "http://snomed.info/sct"],
+    "systems" : ["http://hl7.org/fhir/sid/icd-10", "http://snomed.info/sct"],
     "oids" : ["1.2.276.0.76.3.1.195.11.8"],
     "sources" : ["1.2.276.0.76.3.1.195.11.8"],
     "uses" : {
@@ -593,8 +587,8 @@
     "uses" : {
     },
     "Questionnaire-aktin-qq-nokeda.html" : "AKTIN Registermeldung als Questionnaire: NoKeda",
-    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung",
-    "StructureDefinition-aktin-pr-ergebnis-der-ersteinschatzung.html" : "Ergebnis der Ersteinschätzung (AKTIN)"
+    "StructureDefinition-aktin-pr-ergebnis-der-ersteinschatzung.html" : "Ergebnis der Ersteinschätzung (AKTIN)",
+    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-geschlecht-des-patienten",
@@ -608,8 +602,8 @@
     "sources" : ["2.16.840.1.113883.2.6.60.9.11.20"],
     "uses" : {
     },
-    "ConceptMap-aktin-cm-prae-geschlecht.html" : "ConceptMap Präklinik: Geschlecht des Patienten (DIVI/MIND 7.1) nach administrativem Geschlecht",
-    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)"
+    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)",
+    "ConceptMap-aktin-cm-prae-geschlecht.html" : "ConceptMap Präklinik: Geschlecht des Patienten (DIVI/MIND 7.1) nach administrativem Geschlecht"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-gesichert-geschaetzt",
@@ -695,9 +689,9 @@
     "sources" : ["2.16.840.1.113883.2.6.60.9.11.83"],
     "uses" : {
     },
-    "StructureDefinition-aktin-pr-prae-medikationsgabe.html" : "Medikamenten- und Infusionsgabe (Präklinik)",
     "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)",
-    "StructureDefinition-aktin-pr-prae-vorbehandlung.html" : "Vorbehandlung mit Medikament oder Infusion (Präklinik)"
+    "StructureDefinition-aktin-pr-prae-vorbehandlung.html" : "Vorbehandlung mit Medikament oder Infusion (Präklinik)",
+    "StructureDefinition-aktin-pr-prae-medikationsgabe.html" : "Medikamenten- und Infusionsgabe (Präklinik)"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-injury-body-regions",
@@ -761,8 +755,8 @@
     "sources" : ["2.16.840.1.113883.2.6.60.9.11.18"],
     "uses" : {
     },
-    "StructureDefinition-aktin-xt-prae-symptombeginn-sicherheit.html" : "Symptombeginn gesichert oder geschätzt",
-    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)"
+    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)",
+    "StructureDefinition-aktin-xt-prae-symptombeginn-sicherheit.html" : "Symptombeginn gesichert oder geschätzt"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-ja-nein",
@@ -802,8 +796,8 @@
     "sources" : ["2.16.840.1.113883.2.6.60.9.11.37"],
     "uses" : {
     },
-    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)",
-    "ConceptMap-aktin-cm-prae-atmung.html" : "ConceptMap Präklinik: Klinische Befunde Atmung (DIVI/MIND 7.1) nach SNOMED CT"
+    "ConceptMap-aktin-cm-prae-atmung.html" : "ConceptMap Präklinik: Klinische Befunde Atmung (DIVI/MIND 7.1) nach SNOMED CT",
+    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-kollaps-beobachtet-durch",
@@ -859,8 +853,8 @@
     "sources" : ["2.16.840.1.113883.2.6.60.9.11.41"],
     "uses" : {
     },
-    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)",
-    "ConceptMap-aktin-cm-prae-lichtreaktion.html" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach LOINC"
+    "ConceptMap-aktin-cm-prae-lichtreaktion.html" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach LOINC",
+    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-lichtreaktion-rechts",
@@ -917,9 +911,9 @@
     "sources" : ["2.16.840.1.113883.2.6.60.9.11.82"],
     "uses" : {
     },
-    "StructureDefinition-aktin-pr-prae-medikationsgabe.html" : "Medikamenten- und Infusionsgabe (Präklinik)",
     "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)",
-    "StructureDefinition-aktin-pr-prae-vorbehandlung.html" : "Vorbehandlung mit Medikament oder Infusion (Präklinik)"
+    "StructureDefinition-aktin-pr-prae-vorbehandlung.html" : "Vorbehandlung mit Medikament oder Infusion (Präklinik)",
+    "StructureDefinition-aktin-pr-prae-medikationsgabe.html" : "Medikamenten- und Infusionsgabe (Präklinik)"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-medikamentenzugang",
@@ -988,8 +982,8 @@
     "uses" : {
     },
     "Questionnaire-aktin-qq-nokeda.html" : "AKTIN Registermeldung als Questionnaire: NoKeda",
-    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung",
-    "StructureDefinition-aktin-pr-manchester-triage-system.html" : "Manchester Triage System (AKTIN)"
+    "StructureDefinition-aktin-pr-manchester-triage-system.html" : "Manchester Triage System (AKTIN)",
+    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-orange",
@@ -1004,8 +998,8 @@
     "uses" : {
     },
     "Questionnaire-aktin-qq-nokeda.html" : "AKTIN Registermeldung als Questionnaire: NoKeda",
-    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung",
-    "StructureDefinition-aktin-pr-manchester-triage-system.html" : "Manchester Triage System (AKTIN)"
+    "StructureDefinition-aktin-pr-manchester-triage-system.html" : "Manchester Triage System (AKTIN)",
+    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-red",
@@ -1020,8 +1014,8 @@
     "uses" : {
     },
     "Questionnaire-aktin-qq-nokeda.html" : "AKTIN Registermeldung als Questionnaire: NoKeda",
-    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung",
-    "StructureDefinition-aktin-pr-manchester-triage-system.html" : "Manchester Triage System (AKTIN)"
+    "StructureDefinition-aktin-pr-manchester-triage-system.html" : "Manchester Triage System (AKTIN)",
+    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-yellow",
@@ -1036,8 +1030,8 @@
     "uses" : {
     },
     "Questionnaire-aktin-qq-nokeda.html" : "AKTIN Registermeldung als Questionnaire: NoKeda",
-    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung",
-    "StructureDefinition-aktin-pr-manchester-triage-system.html" : "Manchester Triage System (AKTIN)"
+    "StructureDefinition-aktin-pr-manchester-triage-system.html" : "Manchester Triage System (AKTIN)",
+    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-mts-presenting-diagram",
@@ -1052,8 +1046,8 @@
     "uses" : {
     },
     "Questionnaire-aktin-qq-nokeda.html" : "AKTIN Registermeldung als Questionnaire: NoKeda",
-    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung",
-    "StructureDefinition-aktin-pr-manchester-triage-system.html" : "Manchester Triage System (AKTIN)"
+    "StructureDefinition-aktin-pr-manchester-triage-system.html" : "Manchester Triage System (AKTIN)",
+    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-naca-score",
@@ -1303,30 +1297,30 @@
     "systems" : ["http://aktin.org/fhir/CodeSystem/aktin-cs-prae-befundzeitpunkt"],
     "uses" : {
     },
-    "StructureDefinition-aktin-pr-vitalsigns-blutdruck.html" : "Blutdruck",
-    "StructureDefinition-aktin-pr-vitalsigns-korperkerntemperatur.html" : "Körperkerntemperatur",
-    "StructureDefinition-aktin-pr-prae-schmerz-tolerabel.html" : "Schmerz tolerabel (Präklinik)",
-    "StructureDefinition-aktin-pr-prae-qsofa.html" : "qSOFA-Score (Präklinik)",
-    "StructureDefinition-aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung.html" : "Pulsoximetrische Sauerstoffsättigung",
     "StructureDefinition-aktin-pr-vitalsigns-herzfrequenz.html" : "Herzfrequenz",
-    "StructureDefinition-aktin-pr-pupillenreaktion.html" : "Pupillenreaktion (AKTIN)",
-    "StructureDefinition-aktin-pr-prae-bewusstseinslage.html" : "Bewusstseinslage (Präklinik)",
-    "StructureDefinition-aktin-pr-prae-atmung.html" : "Atmung (klinisch) (Präklinik)",
-    "StructureDefinition-aktin-pr-prae-blutzucker.html" : "Blutzucker (Präklinik)",
-    "StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html" : "Glasgow Coma Scale (GCS)",
-    "StructureDefinition-aktin-pr-vitalsigns-schmerz.html" : "Schmerzmessung",
-    "StructureDefinition-aktin-pr-prae-etco2.html" : "etCO₂ unter Beatmung (Präklinik)",
-    "StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.html" : "Neurologische Auffälligkeit (Präklinik)",
-    "StructureDefinition-aktin-pr-prae-herzrhythmus.html" : "Herzaktion rhythmisch (Präklinik)",
-    "StructureDefinition-aktin-pr-prae-ekg-befund.html" : "EKG-Befund (Präklinik)",
-    "StructureDefinition-aktin-pr-prae-hautbefund.html" : "Hautbefund (Präklinik)",
-    "StructureDefinition-aktin-pr-pupillenweite.html" : "Pupillenweite (AKTIN)",
-    "StructureDefinition-aktin-pr-vitalsigns-atemfrequenz.html" : "Atemfrequenz",
-    "StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html" : "Kraft der Extremität (Präklinik)",
-    "StructureDefinition-aktin-pr-prae-pupillenform.html" : "Pupillenform (Präklinik)",
     "StructureDefinition-aktin-pr-prae-spo2-raumluft.html" : "SpO₂ bei Raumluft gemessen (Präklinik)",
+    "StructureDefinition-aktin-pr-prae-herzrhythmus.html" : "Herzaktion rhythmisch (Präklinik)",
+    "StructureDefinition-aktin-pr-pupillenweite.html" : "Pupillenweite (AKTIN)",
+    "StructureDefinition-aktin-pr-prae-atmung.html" : "Atmung (klinisch) (Präklinik)",
+    "StructureDefinition-aktin-pr-vitalsigns-korperkerntemperatur.html" : "Körperkerntemperatur",
+    "StructureDefinition-aktin-pr-vitalsigns-blutdruck.html" : "Blutdruck",
+    "StructureDefinition-aktin-pr-prae-neurologische-auffaelligkeit.html" : "Neurologische Auffälligkeit (Präklinik)",
+    "StructureDefinition-aktin-pr-prae-etco2.html" : "etCO₂ unter Beatmung (Präklinik)",
+    "StructureDefinition-aktin-pr-vitalsigns-schmerz.html" : "Schmerzmessung",
+    "StructureDefinition-aktin-pr-prae-pupillenform.html" : "Pupillenform (Präklinik)",
+    "StructureDefinition-aktin-pr-pupillenreaktion.html" : "Pupillenreaktion (AKTIN)",
+    "StructureDefinition-aktin-pr-vitalsigns-pulsoximetrische-sauerstoffsattigung.html" : "Pulsoximetrische Sauerstoffsättigung",
+    "StructureDefinition-aktin-pr-prae-schmerz-tolerabel.html" : "Schmerz tolerabel (Präklinik)",
+    "StructureDefinition-aktin-pr-prae-ekg-befund.html" : "EKG-Befund (Präklinik)",
+    "StructureDefinition-aktin-pr-prae-bewusstseinslage.html" : "Bewusstseinslage (Präklinik)",
     "StructureDefinition-aktin-pr-prae-psychischer-zustand.html" : "Psychischer Zustand (Präklinik)",
+    "StructureDefinition-aktin-pr-vitalsigns-atemfrequenz.html" : "Atemfrequenz",
+    "StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale.html" : "Glasgow Coma Scale (GCS)",
+    "StructureDefinition-aktin-pr-prae-qsofa.html" : "qSOFA-Score (Präklinik)",
+    "StructureDefinition-aktin-pr-prae-hautbefund.html" : "Hautbefund (Präklinik)",
+    "StructureDefinition-aktin-pr-prae-extremitaetenbewegung.html" : "Kraft der Extremität (Präklinik)",
     "StructureDefinition-aktin-pr-prae-pupillensymmetrie.html" : "Pupillensymmetrie (Präklinik)",
+    "StructureDefinition-aktin-pr-prae-blutzucker.html" : "Blutzucker (Präklinik)",
     "StructureDefinition-aktin-pr-prae-rekapillarisierungszeit.html" : "Rekapillarisierungszeit (Präklinik)",
     "StructureDefinition-aktin-pr-prae-news2.html" : "NEWS2-Score (Präklinik)"
   },
@@ -1498,14 +1492,14 @@
     "systems" : ["http://hl7.org/fhir/event-status"],
     "uses" : {
     },
-    "StructureDefinition-aktin-pr-rontgenthorax-durchgefuhrt.html" : "Röntgen-Thorax durchgeführt (AKTIN)",
-    "StructureDefinition-aktin-pr-ct-hws-durchgefuhrt.html" : "CT HWS durchgeführt (AKTIN)",
     "StructureDefinition-aktin-pr-ct-abdomen-durchgefuhrt.html" : "CT Abdomen durchgeführt (AKTIN)",
+    "StructureDefinition-aktin-pr-rontgenwirbelsaule-durchgefuhrt.html" : "Röntgen-Wirbelsäule durchgeführt (AKTIN)",
+    "StructureDefinition-aktin-pr-ct-hws-durchgefuhrt.html" : "CT HWS durchgeführt (AKTIN)",
+    "StructureDefinition-aktin-pr-rontgenthorax-durchgefuhrt.html" : "Röntgen-Thorax durchgeführt (AKTIN)",
     "StructureDefinition-aktin-pr-ct-bzw-mr-bzw-dsangiographie.html" : "CT- bzw. MR- bzw. DS-Angiographie (AKTIN)",
     "StructureDefinition-aktin-pr-rontgenbecken-durchgefuhrt.html" : "Röntgen-Becken durchgeführt (AKTIN)",
     "StructureDefinition-aktin-pr-ct-thorax-durchgefuhrt.html" : "CT Thorax durchgeführt (AKTIN)",
-    "StructureDefinition-aktin-pr-ct-kopf-durchgefuhrt.html" : "CT Kopf durchgeführt (AKTIN)",
-    "StructureDefinition-aktin-pr-rontgenwirbelsaule-durchgefuhrt.html" : "Röntgen-Wirbelsäule durchgeführt (AKTIN)"
+    "StructureDefinition-aktin-pr-ct-kopf-durchgefuhrt.html" : "CT Kopf durchgeführt (AKTIN)"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-psychischer-zustand",
@@ -1519,8 +1513,8 @@
     "sources" : ["2.16.840.1.113883.2.6.60.9.11.39"],
     "uses" : {
     },
-    "ConceptMap-aktin-cm-prae-psychischer-zustand.html" : "ConceptMap Präklinik: Psychischer Zustand (DIVI/MIND 7.1) nach SNOMED CT",
-    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)"
+    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)",
+    "ConceptMap-aktin-cm-prae-psychischer-zustand.html" : "ConceptMap Präklinik: Psychischer Zustand (DIVI/MIND 7.1) nach SNOMED CT"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-pupillenreaktion",
@@ -1564,8 +1558,8 @@
     "sources" : ["2.16.840.1.113883.2.6.60.9.11.46"],
     "uses" : {
     },
-    "ConceptMap-aktin-cm-prae-pupillenweite-seite.html" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC",
-    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)"
+    "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)",
+    "ConceptMap-aktin-cm-prae-pupillenweite-seite.html" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-reanimation-ja",
@@ -1633,7 +1627,6 @@
     "description" : "Typ Verlegung Entlassung Kombi aus den beiden Value Sets",
     "systems" : ["http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions",
     "http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten",
-    "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
     "http://snomed.info/sct"],
     "oids" : ["1.2.276.0.76.3.1.195.5.11.30"],
     "sources" : ["1.2.276.0.76.3.1.195.5.11.30"],
@@ -1964,8 +1957,8 @@
     "uses" : {
     },
     "Questionnaire-aktin-qq-nokeda.html" : "AKTIN Registermeldung als Questionnaire: NoKeda",
-    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung",
-    "StructureDefinition-aktin-pr-ergebnis-der-ersteinschatzung.html" : "Ergebnis der Ersteinschätzung (AKTIN)"
+    "StructureDefinition-aktin-pr-ergebnis-der-ersteinschatzung.html" : "Ergebnis der Ersteinschätzung (AKTIN)",
+    "Questionnaire-aktin-qq-ersteinschatzung.html" : "AKTIN Registermeldung als Questionnaire: Ersteinschätzung"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-verdachtsdiagnosen",
@@ -1979,9 +1972,9 @@
     "sources" : ["2.16.840.1.113883.2.6.60.9.11.52"],
     "uses" : {
     },
-    "ConceptMap-aktin-cm-prae-verdachtsdiagnosen.html" : "ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT",
+    "StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html" : "Verdachtsdiagnose (Präklinik)",
     "Questionnaire-aktin-qq-erfassung-notfalleinsatzprotokoll.html" : "Erfassung Notfalleinsatzprotokoll (DIVI-Notfalleinsatzprotokoll 7.1 / MIND 7.1)",
-    "StructureDefinition-aktin-pr-prae-verdachtsdiagnose.html" : "Verdachtsdiagnose (Präklinik)"
+    "ConceptMap-aktin-cm-prae-verdachtsdiagnosen.html" : "ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT"
   },
   {
     "url" : "http://aktin.org/fhir/ValueSet/aktin-vs-verletzungsmuster",
@@ -2272,8 +2265,8 @@
     "systems" : ["http://snomed.info/sct"],
     "uses" : {
     },
-    "StructureDefinition-aktin-pr-prae-pupillenform.html" : "Pupillenform (Präklinik)",
     "StructureDefinition-aktin-pr-pupillenweite.html" : "Pupillenweite (AKTIN)",
+    "StructureDefinition-aktin-pr-prae-pupillenform.html" : "Pupillenform (Präklinik)",
     "StructureDefinition-aktin-pr-pupillenreaktion.html" : "Pupillenreaktion (AKTIN)"
   },
   {

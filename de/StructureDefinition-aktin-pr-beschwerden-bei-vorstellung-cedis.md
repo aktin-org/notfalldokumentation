@@ -26,6 +26,8 @@ Diese Struktur ist abgeleitet von [Condition](http://hl7.org/fhir/R4/condition.h
 
 #### Terminology Bindings (Differential)
 
+#### Constraints
+
 #### Terminology Bindings
 
 #### Constraints
@@ -43,6 +45,8 @@ Diese Struktur ist abgeleitet von [Condition](http://hl7.org/fhir/R4/condition.h
 Diese Struktur ist abgeleitet von [Condition](http://hl7.org/fhir/R4/condition.html) 
 
 #### Terminology Bindings (Differential)
+
+#### Constraints
 
  **Snapshot-AnsichtView** 
 
@@ -166,6 +170,28 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-bes
     {
       "id" : "Condition.code",
       "path" : "Condition.code",
+      "min" : 1,
+      "constraint" : [{
+        "key" : "aktin-cedis-1",
+        "severity" : "error",
+        "human" : "Die Beschwerde bei Vorstellung trägt entweder einen CEDIS-Code oder die Angabe, warum sie fehlt (data-absent-reason), nicht beides.",
+        "expression" : "coding.exists() xor extension('http://hl7.org/fhir/StructureDefinition/data-absent-reason').exists()",
+        "source" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-beschwerden-bei-vorstellung-cedis"
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Condition.code.extension:dataAbsentReason",
+      "path" : "Condition.code.extension",
+      "sliceName" : "dataAbsentReason",
+      "short" : "Beschwerde bei Vorstellung nicht bekannt",
+      "comment" : "CEDIS hat keinen Code für „unbekannt“. Ist die Beschwerde nicht bekannt, trägt code kein coding, sondern diese Extension, in der Regel mit dem Wert unknown. Seit Version 2.0.0 (NOTD-13). Bis dahin stand „Unbekannt“ als NullFlavor UNK im ValueSet.",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Extension",
+        "profile" : ["http://hl7.org/fhir/StructureDefinition/data-absent-reason"]
+      }],
       "mustSupport" : true
     },
     {

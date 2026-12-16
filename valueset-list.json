@@ -26,10 +26,9 @@
     "version" : "2.0.0",
     "status" : "draft",
     "name" : "Accident_reason_snomed",
-    "title" : "Unfallursache (SNOMED)",
-    "description" : "Unfallursache (SNOMED)",
-    "systems" : ["http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations",
-    "http://snomed.info/sct"],
+    "title" : "Unfallursache",
+    "description" : "Unfallursache als Absicht hinter der Verletzung. Seit der Version vom 16.12.2026 mit den Antwortcodes von LOINC 11375-3 „Injury intent“. Die Id enthält aus historischen Gründen „snomed“.",
+    "systems" : ["http://loinc.org", "http://snomed.info/sct"],
     "oids" : ["1.2.276.0.76.3.1.195.11.6"],
     "sources" : ["1.2.276.0.76.3.1.195.11.6"]
   },
@@ -40,9 +39,7 @@
     "name" : "Accident_type",
     "title" : "Unfallkinetik",
     "description" : "Unfallkinetik",
-    "systems" : ["http://loinc.org",
-    "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-    "http://snomed.info/sct"],
+    "systems" : ["http://loinc.org", "http://snomed.info/sct"],
     "oids" : ["1.2.276.0.76.3.1.195.11.5"],
     "sources" : ["1.2.276.0.76.3.1.195.11.5"]
   },
@@ -274,7 +271,7 @@
     "title" : "CEDIS Presenting Complaint List 3.0",
     "description" : "CEDIS Presenting Complaint List 3.0",
     "systems" : ["http://aktin.org/fhir/CodeSystem/aktin-cs-cedis30",
-    "http://terminology.hl7.org/CodeSystem/v3-NullFlavor"],
+    "http://snomed.info/sct"],
     "oids" : ["1.2.276.0.76.11.61"],
     "sources" : ["1.2.276.0.76.11.61"]
   },
@@ -319,7 +316,6 @@
     "title" : "Typ Entlassung",
     "description" : "Typ Entlassung",
     "systems" : ["http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten",
-    "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
     "http://snomed.info/sct"],
     "oids" : ["1.2.276.0.76.3.1.195.11.7"],
     "sources" : ["1.2.276.0.76.3.1.195.11.7"]
@@ -441,9 +437,7 @@
     "name" : "Fahrzeug_des_verunfallten",
     "title" : "Fahrzeug des Verunfallten",
     "description" : "Fahrzeug des Verunfallten",
-    "systems" : ["http://hl7.org/fhir/sid/icd-10",
-    "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-    "http://snomed.info/sct"],
+    "systems" : ["http://hl7.org/fhir/sid/icd-10", "http://snomed.info/sct"],
     "oids" : ["1.2.276.0.76.3.1.195.11.8"],
     "sources" : ["1.2.276.0.76.3.1.195.11.8"]
   },
@@ -1268,7 +1262,6 @@
     "description" : "Typ Verlegung Entlassung Kombi aus den beiden Value Sets",
     "systems" : ["http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions",
     "http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten",
-    "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
     "http://snomed.info/sct"],
     "oids" : ["1.2.276.0.76.3.1.195.5.11.30"],
     "sources" : ["1.2.276.0.76.3.1.195.5.11.30"]

@@ -5,8 +5,8 @@
     "profile" : ["http://hl7.org/fhir/StructureDefinition/shareablevalueset"]
   },
   "text" : {
-    "status" : "extensions",
-    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-accident-reason-snomed</b></p><a name=\"aktin-vs-accident-reason-snomed\"> </a><a name=\"hcaktin-vs-accident-reason-snomed\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"http://hl7.org/fhir/R4/shareablevalueset.html\">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p><ul><li>Include these codes as defined in <a href=\"CodeSystem-aktin-cs-snomed-postcoordinations.html\"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations</code></a><span title=\"Version is not explicitly stated, which means it is fixed to the version provided in this specification\"> version &#x1F4E6;2.0.0</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"CodeSystem-aktin-cs-snomed-postcoordinations.html#aktin-cs-snomed-postcoordinations-SCTPOCC-52684005\">SCTPOCC-52684005</a></td><td>Verdacht auf Gewaltverbrechen</td><td>413350009:246090004=52684005,408729009=415684004 |Finding with explicit context|:|Associated finding|=|Assault|,|Finding context|=|Suspected|</td><td></td></tr></table></li><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"http://snomed.info/id/418019003\">418019003</a></td><td>Accidental event (event)</td><td></td></tr><tr><td><a href=\"http://snomed.info/id/68023007\">68023007</a></td><td>Undetermined manner of death, suicide suspected (event)\t\n</td><td></td></tr><tr><td><a href=\"http://snomed.info/id/74964007\">74964007</a></td><td>Other (qualifier value)</td><td>andere</td></tr></table></li></ul></div>"
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-accident-reason-snomed</b></p><a name=\"aktin-vs-accident-reason-snomed\"> </a><a name=\"hcaktin-vs-accident-reason-snomed\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"http://hl7.org/fhir/R4/shareablevalueset.html\">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p><ul><li>Include these codes as defined in <a href=\"http://loinc.org\"><code>http://loinc.org</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"https://loinc.org/LA14094-9/\">LA14094-9</a></td><td>Unintentional</td><td>Unfall</td></tr><tr><td><a href=\"https://loinc.org/LA14096-4/\">LA14096-4</a></td><td>Intentional self-inflicted suspected</td><td>Verdacht auf Suizid</td></tr><tr><td><a href=\"https://loinc.org/LA14098-0/\">LA14098-0</a></td><td>Assault suspected</td><td>Verdacht auf Gewaltverbrechen</td></tr></table></li><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"http://snomed.info/id/74964007\">74964007</a></td><td>Other (qualifier value)</td><td>andere</td></tr></table></li></ul></div>"
   },
   "extension" : [{
     "url" : "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod",
@@ -22,10 +22,10 @@
   }],
   "version" : "2.0.0",
   "name" : "Accident_reason_snomed",
-  "title" : "Unfallursache (SNOMED)",
+  "title" : "Unfallursache",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2025-05-26T16:20:16+02:00",
+  "date" : "2026-12-16",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -41,7 +41,7 @@
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Unfallursache (SNOMED)",
+  "description" : "Unfallursache als Absicht hinter der Verletzung. Seit der Version vom 16.12.2026 mit den Antwortcodes von LOINC 11375-3 „Injury intent“. Die Id enthält aus historischen Gründen „snomed“.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -49,26 +49,38 @@
     }]
   }],
   "immutable" : false,
-  "copyright" : "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org.",
+  "copyright" : "This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO).",
   "compose" : {
     "include" : [{
-      "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations",
+      "system" : "http://loinc.org",
       "concept" : [{
-        "code" : "SCTPOCC-52684005",
-        "display" : "Verdacht auf Gewaltverbrechen"
+        "code" : "LA14094-9",
+        "display" : "Unintentional",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Unfall"
+        }]
+      },
+      {
+        "code" : "LA14096-4",
+        "display" : "Intentional self-inflicted suspected",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verdacht auf Suizid"
+        }]
+      },
+      {
+        "code" : "LA14098-0",
+        "display" : "Assault suspected",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verdacht auf Gewaltverbrechen"
+        }]
       }]
     },
     {
       "system" : "http://snomed.info/sct",
       "concept" : [{
-        "code" : "418019003",
-        "display" : "Accidental event (event)"
-      },
-      {
-        "code" : "68023007",
-        "display" : "Undetermined manner of death, suicide suspected (event)\t\n"
-      },
-      {
         "code" : "74964007",
         "display" : "Other (qualifier value)",
         "designation" : [{

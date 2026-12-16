@@ -903,8 +903,8 @@ Es sind derzeit keine QuestionnaireResponse-Instanzen für diesen Fragebogen in 
         "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.20156",
         "code" : [{
           "system" : "http://loinc.org",
-          "code" : "69543-7",
-          "display" : "Cause of injury NEMSIS"
+          "code" : "11375-3",
+          "display" : "Injury intent"
         }],
         "text" : "Unfallursache",
         "type" : "choice",

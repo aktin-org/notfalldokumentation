@@ -159,32 +159,20 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-unf
         }],
         "rules" : "open"
       },
-      "min" : 2,
-      "mustSupport" : true
-    },
-    {
-      "id" : "Observation.code.coding:SNOMED",
-      "path" : "Observation.code.coding",
-      "sliceName" : "SNOMED",
       "min" : 1,
-      "max" : "1",
-      "patternCoding" : {
-        "system" : "http://snomed.info/sct",
-        "code" : "213769004",
-        "display" : "Causes of injury and poisoning"
-      },
       "mustSupport" : true
     },
     {
       "id" : "Observation.code.coding:LOINC",
       "path" : "Observation.code.coding",
       "sliceName" : "LOINC",
+      "comment" : "Seit Version 2.0.0. Bis 1.0.0 trug das Profil SNOMED CT 213769004 (inzwischen inaktiv, ein Navigationskonzept) und LOINC 69543-7 „Cause of injury NEMSIS“. Die Werte beschreiben die Absicht (Unfall, Verdacht auf Selbstverletzung, Verdacht auf Gewalteinwirkung), dazu passt 11375-3 aus den DEEDS-Datenelementen. Das CDA-Template Unfallursache/-kinetik (1.2.276.0.76.3.1.195.10.29) zieht mit.",
       "min" : 1,
       "max" : "1",
       "patternCoding" : {
         "system" : "http://loinc.org",
-        "code" : "69543-7",
-        "display" : "Cause of injury NEMSIS"
+        "code" : "11375-3",
+        "display" : "Injury intent"
       },
       "mustSupport" : true
     },

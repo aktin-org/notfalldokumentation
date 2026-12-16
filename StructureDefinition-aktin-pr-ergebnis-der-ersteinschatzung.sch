@@ -16,6 +16,7 @@
       <sch:assert test="count(f:encounter) &gt;= 1">encounter: minimum cardinality of 'encounter' is 1</sch:assert>
       <sch:assert test="count(f:effective[x]) &gt;= 1">effective[x]: minimum cardinality of 'effective[x]' is 1</sch:assert>
       <sch:assert test="count(f:method) &gt;= 1">method: minimum cardinality of 'method' is 1</sch:assert>
+      <sch:assert test="count(f:hasMember) &lt;= 1">hasMember: maximum cardinality of 'hasMember' is 1</sch:assert>
     </sch:rule>
   </sch:pattern>
   <sch:pattern>

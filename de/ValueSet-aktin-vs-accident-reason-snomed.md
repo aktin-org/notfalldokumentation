@@ -1,6 +1,6 @@
-# Unfallursache (SNOMED) - AKTIN Notfalldokumentation v2.0.0
+# Unfallursache - AKTIN Notfalldokumentation v2.0.0
 
-## ValueSet: Unfallursache (SNOMED) 
+## ValueSet: Unfallursache 
 
  **References** 
 
@@ -42,10 +42,10 @@
   }],
   "version" : "2.0.0",
   "name" : "Accident_reason_snomed",
-  "title" : "Unfallursache (SNOMED)",
+  "title" : "Unfallursache",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2025-05-26T16:20:16+02:00",
+  "date" : "2026-12-16",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -61,7 +61,7 @@
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Unfallursache (SNOMED)",
+  "description" : "Unfallursache als Absicht hinter der Verletzung. Seit der Version vom 16.12.2026 mit den Antwortcodes von LOINC 11375-3 „Injury intent“. Die Id enthält aus historischen Gründen „snomed“.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -69,26 +69,38 @@
     }]
   }],
   "immutable" : false,
-  "copyright" : "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org.",
+  "copyright" : "This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO).",
   "compose" : {
     "include" : [{
-      "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations",
+      "system" : "http://loinc.org",
       "concept" : [{
-        "code" : "SCTPOCC-52684005",
-        "display" : "Verdacht auf Gewaltverbrechen"
+        "code" : "LA14094-9",
+        "display" : "Unintentional",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Unfall"
+        }]
+      },
+      {
+        "code" : "LA14096-4",
+        "display" : "Intentional self-inflicted suspected",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verdacht auf Suizid"
+        }]
+      },
+      {
+        "code" : "LA14098-0",
+        "display" : "Assault suspected",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Verdacht auf Gewaltverbrechen"
+        }]
       }]
     },
     {
       "system" : "http://snomed.info/sct",
       "concept" : [{
-        "code" : "418019003",
-        "display" : "Accidental event (event)"
-      },
-      {
-        "code" : "68023007",
-        "display" : "Undetermined manner of death, suicide suspected (event)\t\n"
-      },
-      {
         "code" : "74964007",
         "display" : "Other (qualifier value)",
         "designation" : [{

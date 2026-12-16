@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-befunde",
   "status" : "draft",
-  "date" : "2026-12-16T17:46:36+00:00",
+  "date" : "2026-12-16T20:00:21+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

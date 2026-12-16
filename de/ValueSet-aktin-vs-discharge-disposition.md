@@ -45,7 +45,7 @@
   "title" : "Typ Entlassung",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T17:46:36+00:00",
+  "date" : "2026-12-16T20:00:21+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -72,23 +72,16 @@
   "copyright" : "This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyright of the International Health Terminology Standards Development Organisation (IHTSDO). Implementers of these artefacts must have the appropriate SNOMED CT Affiliate license - for more information contact http://www.snomed.org/snomed-ct/getsnomed-ct or info@snomed.org.",
   "compose" : {
     "include" : [{
-      "system" : "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-      "version" : "4.0.0",
-      "concept" : [{
-        "code" : "OTH",
-        "display" : "Sonstiges"
-      }]
-    },
-    {
-      "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten",
-      "concept" : [{
-        "code" : "6",
-        "display" : "Kein Arztkontakt"
-      }]
-    },
-    {
       "system" : "http://snomed.info/sct",
       "concept" : [{
+        "code" : "74964007",
+        "display" : "Other (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Sonstiges"
+        }]
+      },
+      {
         "code" : "371828006",
         "display" : "Patient deceased during stay (discharge status = dead) (finding)",
         "designation" : [{
@@ -139,6 +132,13 @@
           "language" : "de-DE",
           "value" : "Entlassung zu weiterbehandelnden Arzt"
         }]
+      }]
+    },
+    {
+      "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten",
+      "concept" : [{
+        "code" : "6",
+        "display" : "Kein Arztkontakt"
       }]
     }]
   }

@@ -4,7 +4,7 @@
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
-* [Unfallursache (SNOMED)](ValueSet-aktin-vs-accident-reason-snomed.md)
+* This CodeSystem is not used here; it may be used elsewhere (e.g. specifications and/or implementations that use this content)
 
 -------
 
@@ -39,7 +39,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "title" : "SNOMED-CT Postkoordinierte Terme (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T17:46:36+00:00",
+  "date" : "2026-12-16T20:00:21+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

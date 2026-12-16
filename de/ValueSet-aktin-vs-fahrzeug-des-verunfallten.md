@@ -45,7 +45,7 @@
   "title" : "Fahrzeug des Verunfallten",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-16T17:46:36+00:00",
+  "date" : "2026-12-16T20:00:21+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -83,16 +83,16 @@
       }]
     },
     {
-      "system" : "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-      "version" : "4.0.0",
-      "concept" : [{
-        "code" : "OTH",
-        "display" : "Andere"
-      }]
-    },
-    {
       "system" : "http://snomed.info/sct",
       "concept" : [{
+        "code" : "74964007",
+        "display" : "Other (qualifier value)",
+        "designation" : [{
+          "language" : "de-DE",
+          "value" : "Andere"
+        }]
+      },
+      {
         "code" : "71783008",
         "display" : "Automobile, device (physical object)",
         "designation" : [{
