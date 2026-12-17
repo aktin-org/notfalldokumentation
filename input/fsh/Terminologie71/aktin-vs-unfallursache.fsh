@@ -1,7 +1,7 @@
 // ART-DECOR notap-: 2.16.840.1.113883.2.6.60.9.11.54, Version 7.1.2, Stand 2026-09-21
 ValueSet: AKTIN_VS_unfallursache
 Id: aktin-vs-unfallursache
-Title: "Unfallursache"
+Title: "Unfallursache (Präklinik)"
 Description: "Value Set für die Werteliste „Unfallursache“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2))."
 * insert AKTIN_CS_VS_Version
 * insert Publisher

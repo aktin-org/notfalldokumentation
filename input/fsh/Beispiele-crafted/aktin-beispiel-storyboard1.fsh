@@ -96,6 +96,38 @@ Usage: #inline
 * onsetDateTime = "2024-01-17T15:45:00+01:00"
 * note.text = "Distorsionstrauma linker Fuß beim Fußballtraining. Keine Vorerkrankungen, keine regelmäßigen Medikamente."
 
+Instance: SB1Unfallursache
+InstanceOf: AKTIN_PR_unfallursache
+Usage: #inline
+* status = #final
+* subject.reference = "urn:uuid:28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2"
+* encounter.reference = "urn:uuid:5ea648a0-ffec-40c2-9a4d-4b3fef4035c6"
+* effectiveDateTime = "2024-01-17T15:45:00+01:00"
+* valueCodeableConcept = http://loinc.org#LA14094-9 "Unintentional"
+* valueCodeableConcept.text = "Unfall"
+
+Instance: SB1Unfallkinetik
+InstanceOf: AKTIN_PR_unfallkinetik
+Usage: #inline
+* status = #final
+* subject.reference = "urn:uuid:28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2"
+* encounter.reference = "urn:uuid:5ea648a0-ffec-40c2-9a4d-4b3fef4035c6"
+* effectiveDateTime = "2024-01-17T15:45:00+01:00"
+* valueCodeableConcept = $SCT#74964007 "Other (qualifier value)"
+* valueCodeableConcept.text = "Andere: Umknicken beim Fußballtraining"
+
+// Unfallart Traumaregister abgeleitet nach dem Vorschlag der Zuordnungsvorschrift (TO_DECIDE_DIVI_SEKTION.md, S-27):
+// kein Fahrzeug dokumentiert, Unfallkinetik „Andere“ ergibt „Sonstige - andere Unfallarten“ (X59.9).
+Instance: SB1Unfallart
+InstanceOf: AKTIN_PR_unfallart_trauma_register
+Usage: #inline
+* status = #final
+* subject.reference = "urn:uuid:28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2"
+* encounter.reference = "urn:uuid:5ea648a0-ffec-40c2-9a4d-4b3fef4035c6"
+* effectiveDateTime = "2024-01-17T15:45:00+01:00"
+* valueCodeableConcept = http://hl7.org/fhir/sid/icd-10#X59.9 "Exposure to unspecified factor causing other and unspecified injury"
+* valueCodeableConcept.text = "Sonstige - andere Unfallarten"
+
 Instance: SB1Atemfrequenz
 InstanceOf: AKTIN_PR_vitalsigns_atemfrequenz
 Usage: #inline
@@ -201,7 +233,10 @@ Usage: #inline
 * section[sectionErsteinschatzung].entry[Ersteinschatzung].reference = "urn:uuid:d8f39255-8bc4-4d32-9e33-4cd83d05ed86"
 * section[sectionErsteinschatzung].entry[Manchester].reference = "urn:uuid:f4123637-cf28-4c0f-9ad8-3557d06f420a"
 * section[sectionNotfallanamnese].text.status = #generated
-* section[sectionNotfallanamnese].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Distorsionstrauma des linken Fußes beim Fußballtraining. Leitsymptom: Verletzung untere Extremität (CEDIS 557). Anamnese durch den Unfallchirurgen um 16:32 Uhr: keine Vorerkrankungen, keine regelmäßigen Medikamente.</div>"
+* section[sectionNotfallanamnese].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Distorsionstrauma des linken Fußes beim Fußballtraining, Unfall durch Umknicken. Leitsymptom: Verletzung untere Extremität (CEDIS 557). Anamnese durch den Unfallchirurgen um 16:32 Uhr: keine Vorerkrankungen, keine regelmäßigen Medikamente.</div>"
+* section[sectionNotfallanamnese].entry[Unfallursache].reference = "urn:uuid:c44771f1-bcc1-5053-af03-ecd5a276e642"
+* section[sectionNotfallanamnese].entry[Unfallkinetik].reference = "urn:uuid:74f1f118-cdeb-5a77-a7f6-714dfd5776fb"
+* section[sectionNotfallanamnese].entry[Unfallart].reference = "urn:uuid:3ea194f6-0f6d-51c1-9c7e-b3f21357faad"
 * section[sectionBeschwerden].text.status = #generated
 * section[sectionBeschwerden].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Verletzung des linken Fußes beim Fußballtraining. Leitsymptom: Verletzung untere Extremität (CEDIS 557)</div>"
 * section[sectionBeschwerden].entry[Cedis].reference = "urn:uuid:6fbeb385-df95-4c59-b653-a7c10da0f6b5"
@@ -268,3 +303,9 @@ Description: "Dokument-Bundle zu Storyboard 1: Selbstvorstellung nach Distorsion
 * entry[15].resource = SB1Ibuprofen
 * entry[16].fullUrl = "urn:uuid:90201801-9ad0-4f6a-b4ef-3b27e660916a"
 * entry[16].resource = SB1Diagnose
+* entry[17].fullUrl = "urn:uuid:c44771f1-bcc1-5053-af03-ecd5a276e642"
+* entry[17].resource = SB1Unfallursache
+* entry[18].fullUrl = "urn:uuid:74f1f118-cdeb-5a77-a7f6-714dfd5776fb"
+* entry[18].resource = SB1Unfallkinetik
+* entry[19].fullUrl = "urn:uuid:3ea194f6-0f6d-51c1-9c7e-b3f21357faad"
+* entry[19].resource = SB1Unfallart

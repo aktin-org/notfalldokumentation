@@ -1,7 +1,7 @@
 // Aus input/resources/aktin-vs-accident-reason-snomed.json nach FSH übertragen
 ValueSet: Accident_reason_snomed
 Id: aktin-vs-accident-reason-snomed
-Title: "Unfallursache"
+Title: "Unfallursache (Notaufnahme)"
 Description: "Unfallursache als Absicht hinter der Verletzung. Seit der Version vom 16.12.2026 mit den Antwortcodes von LOINC 11375-3 „Injury intent“. Die Id enthält aus historischen Gründen „snomed“."
 * ^meta.profile[0] = "http://hl7.org/fhir/StructureDefinition/shareablevalueset"
 * ^extension[0].url = "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod"

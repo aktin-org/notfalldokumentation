@@ -2,7 +2,7 @@ Die Beispiele dieses Leitfadens folgen Storyboards. Ein Storyboard erzählt eine
 
 | Storyboard | Szenario | Beispiel-Instanzen | Datenelemente mit Angabe | FHIR-Ressourcen im Dokument |
 |---|---|---|---|---|
-| [Storyboard 1: Distorsion Sprunggelenk](#storyboard1) | Notaufnahme | [Episodenzusammenfassung](Bundle-aktin-beispiel-transitionsversion-storyboard1.html) | 31 | 17 |
+| [Storyboard 1: Distorsion Sprunggelenk](#storyboard1) | Notaufnahme | [Episodenzusammenfassung](Bundle-aktin-beispiel-transitionsversion-storyboard1.html) | 34 | 20 |
 | [Storyboard 2: Urosepsis](#storyboard2) | Notaufnahme | [Episodenzusammenfassung](Bundle-aktin-beispiel-transitionsversion-storyboard2.html) | 42 | 31 |
 | [Storyboard 2, Urosepsis (Rettungsdiensteinsatz)](#storyboard2-praeklinik) | Präklinik | [QuestionnaireResponse](QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html), [präklinische Episodenzusammenfassung](Bundle-aktin-beispiel-prae-storyboard2.html) | 46, davon 40 Priorität 1 | 29 |
 | [Storyboard 3, Fahrradsturz (Rettungsdiensteinsatz)](#storyboard3-praeklinik), Entwurf ohne klinische Prüfung | Präklinik | [QuestionnaireResponse](QuestionnaireResponse-aktin-beispiel-prae-trauma-qr.html) | 48, davon 43 Priorität 1 | 30 |
@@ -36,10 +36,11 @@ Das Storyboard lässt folgende Angaben offen:
 - Ersteinschätzung um 16:23 Uhr, MTS-Präsentationsdiagramm „Extremitätenprobleme“
 - Vitalparameter um 16:21 Uhr: Atemfrequenz 12/min, Herzfrequenz 80/min, Blutdruck 130/89 mmHg
 - Gabe von Diclofenac und Ibuprofen um 17:14 Uhr
+- Unfallursache „Unfall“, Unfallkinetik „Andere: Umknicken beim Fußballtraining“. Die Unfallart Traumaregister „Sonstige – andere Unfallarten“ ist daraus abgeleitet, nach dem Vorschlag der Zuordnungsvorschrift, der der Sektion vorliegt (kein Fahrzeug, Unfallkinetik „Andere“)
 
 #### Beispiel-Instanzen
 
-* [Beispiel Storyboard 1: Distorsion Sprunggelenk](Bundle-aktin-beispiel-transitionsversion-storyboard1.html): Dokument-Bundle nach der Transaktion Notaufnahmeregister Transitionsversion mit Selbstvorstellung, Ersteinschätzung nach MTS (grün), Leitsymptom nach CEDIS, Atemfrequenz, Herzfrequenz und Blutdruck, CT des Sprunggelenks und Orthese als Wildcard „Maßnahme / Prozedur (SNOMED)“, Diclofenac und Ibuprofen, Entlassung in die hausärztliche Versorgung und Abschlussdiagnose nach ICD-10-GM.
+* [Beispiel Storyboard 1: Distorsion Sprunggelenk](Bundle-aktin-beispiel-transitionsversion-storyboard1.html): Dokument-Bundle nach der Transaktion Notaufnahmeregister Transitionsversion mit Selbstvorstellung, Ersteinschätzung nach MTS (grün), Leitsymptom nach CEDIS, Unfallursache, Unfallkinetik und Unfallart Traumaregister, Atemfrequenz, Herzfrequenz und Blutdruck, CT des Sprunggelenks und Orthese als Wildcard „Maßnahme / Prozedur (SNOMED)“, Diclofenac und Ibuprofen, Entlassung in die hausärztliche Versorgung und Abschlussdiagnose nach ICD-10-GM.
 
 <a name="storyboard2"> </a>
 
