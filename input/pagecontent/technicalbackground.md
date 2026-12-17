@@ -228,3 +228,35 @@ Bei vielen Beobachtungen sind LOINC-Codes vorgesehen, vor allem in den bekannten
 **SNOMED CT als Referenzterminologie.** SNOMED CT ist die Referenzterminologie der AKTIN Akte „Notfalldokumentation“. Neue Profile legen den Code einer Beobachtung und ihre kodierten Werte in SNOMED CT fest. Eine Ausnahme gilt für abgeleitete Profile: Gibt das Profil, von dem abgeleitet wird, LOINC als primären Code vor und sieht es SNOMED CT als weiteren Code vor oder lässt es ihn zu, dann bleibt LOINC der primäre Code. Das gilt zum Beispiel für die Vitalparameter nach ISiK, bei denen LOINC der Pflichtcode ist. In den neuen Profilen der Präklinik steht ein LOINC-Code als zusätzliches, optionales Coding neben dem SNOMED-CT-Code, wo ein passender Code vorliegt. Die Codes stammen aus dem LOINC-Panel 88677-0, das die DIVI für das MIND-Protokoll eingerichtet hat. Eine zweite Ausnahme gilt für kodierte Werte, für die SNOMED CT kein passendes Konzept führt und eine übernommene Vorgabe LOINC nutzt: Die Lichtreaktion der Pupille und die Pupillenform tragen die LOINC-Antwortcodes aus den Pupillenprofilen der Medizininformatik-Initiative (MII). SNOMED CT kennt für die Lichtreaktion keine Abstufung „prompt“ und „träge“. Gibt es weder in SNOMED CT noch in LOINC einen passenden Code, führt das Code System [AKTIN-Codes für Beobachtungen ohne Standardcode](CodeSystem-aktin-cs-beobachtungen.html) einen eigenen Code.
 
 {% include img.html img="TermAssocBeispiel.png" caption="Mehrere Terminologie-Assoziationen am Beispiel der Atemfrequenz" width="70%" %}
+
+<a name="complieswithprofile"></a>
+
+#### Ableitung, Profile nach Vorbild und `compliesWithProfile`
+
+Ein Profil kann sich auf drei Arten auf ein anderes beziehen. Welche Art der Leitfaden wählt, hängt davon ab, ob das andere Profil eine Aussage des Datensatzes ausschließt.
+
+**Ein abgeleitetes Profil darf nur verschärfen.** Ein Profil mit `baseDefinition` auf ein anderes Profil und `derivation = constraint` übernimmt alle Regeln des Basisprofils. Es kann Kardinalitäten einengen, Werte festlegen und Bindungen verschärfen, aber keine Vorgabe lockern. Ein Pflichtelement bleibt Pflicht, ein Typprofil bleibt bindend. Auch das Hinzufügen von Extensions gilt als Verschärfung, denn es schränkt die offene Liste `extension` des Basisprofils auf bestimmte Extensions ein. Jede Instanz eines abgeleiteten Profils ist damit auch eine gültige Instanz des Basisprofils.
+
+**Zwei Extensions beschreiben Beziehungen ohne Ableitung.** Beide stehen an der StructureDefinition und verweisen auf ein anderes Profil.
+
+* `structuredefinition-imposeProfile` verlangt, dass eine Instanz zusätzlich gegen das genannte Profil gültig ist. Der Validator prüft beide Profile. Die Extension verschärft also, ohne abzuleiten.
+* `structuredefinition-compliesWithProfile` sichert zu, dass jede Instanz, die nach dem eigenen Profil gültig ist, auch nach dem genannten Profil gültig ist. Die Extension ist eine Behauptung über das ganze Profil, nicht über typische Instanzen. Sie hat im FHIR Extensions Pack den Status „draft“.
+
+**Eine Transformation verbindet Daten, nicht Profile.** Eine StructureMap in der FHIR Mapping Language überführt Instanzen einer Struktur in Instanzen einer anderen. In diesem Leitfaden überführen die [FML-Module](fmlmodules.html) die QuestionnaireResponse des Notfalleinsatzprotokolls in Ressourcen nach den Profilen der Präklinik (siehe [Transformation mit der FHIR Mapping Language](#fml)). Über die Beziehung zwischen zwei Profilen sagt eine StructureMap nichts aus.
+
+| Ziel | Mechanismus | Wirkung auf die Regeln |
+|---|---|---|
+| Vorgaben übernehmen und verschärfen, Extensions ergänzen | Ableitung (`baseDefinition`, `derivation = constraint`) | nur Verschärfung, jede Instanz ist auch nach dem Basisprofil gültig |
+| Zwei Profile zugleich verbindlich machen | `imposeProfile` | beide Regelwerke gelten, der Validator prüft beide |
+| Ohne Ableitung zusichern, dass jede Instanz auch das andere Profil erfüllt | `compliesWithProfile` | keine Regel wird übernommen, die Zusicherung muss für jede Instanz stimmen |
+| Daten aus einer Struktur in eine andere überführen | StructureMap | betrifft Instanzen, nicht Profile |
+{:.grid}
+
+**Wie der Leitfaden die Mechanismen einsetzt.** Abgeleitet wird, wo das Vorbild keine Aussage des Datensatzes ausschließt. Das gilt für die meisten Profile auf Basis von ISiK. Wo eine Vorgabe des Vorbilds eine Aussage ausschließt, ist das Profil eigenständig: Es setzt auf dem FHIR-Basistyp auf, übernimmt die Festlegungen des Vorbilds und lockert nur die hinderliche Vorgabe. Ein Beispiel ist die Glasgow Coma Scale: Das Notfalleinsatzprotokoll kennt „nicht untersucht“, ISiKGCS verlangt einen Wert. Welche Profile eigenständig sind, nach welchem Vorbild und mit welcher Begründung, steht unter [Ableitung von ISiK und eigene Profile nach dem Vorbild von ISiK und MII](profiles.html#ableitung-von-isik-und-eigene-profile-nach-dem-vorbild-von-isik-und-mii).
+
+**Die eigenständigen Profile tragen kein `compliesWithProfile`.** Die Extension würde zusichern, dass jede Instanz auch das Vorbild erfüllt. Für ein gelockertes Profil ist das falsch: Eine Glasgow Coma Scale ohne Wert ist nach dem eigenen Profil gültig, nach ISiKGCS nicht. Richtig ist die schwächere Aussage, die jedes dieser Profile in seinem Zweck (`purpose`) nennt: Eine Instanz, die auch die strengere Vorgabe erfüllt, ist weiterhin nach dem Vorbild gültig. `imposeProfile` kommt ebenfalls nicht in Frage, denn es würde die gelockerte Vorgabe wieder verbindlich machen.
+
+**Wo `compliesWithProfile` tragen würde.** Ein eigenständiges Profil, das nichts lockert, könnte seine Verträglichkeit mit der Extension maschinenlesbar erklären. Im Leitfaden 2.0.0 gibt es kein solches Profil. Vor dem ersten Einsatz ist zu prüfen, ob der IG Publisher die Zusicherung prüft.
+
+**Die Abweichungen sind eine Rückmeldung.** Die Liste der eigenständigen Profile ist zugleich die Liste der begründeten Abweichungen von ISiK, der MII und den Deutschen Basisprofilen. Sie ist als Eingabe für deren Weiterentwicklung und für die kommenden Kernprofile gedacht.
+
