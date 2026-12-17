@@ -1,12 +1,12 @@
 AKTIN_Notfalldokumentation : Validation Results
 =========================================
 
-err = 8, warn = 2755, info = 2603, broken links = 0
+err = 7, warn = 2754, info = 2618, broken links = 0
 IG Publisher Version: 3.0.11
-Generated Wed Dec 16 20:05:49 UTC 2026. FHIR version 4.0.1 for org.aktin.notfalldokumentation#2.0.0 (canonical = http://aktin.org/fhir)
- Build Errors : 2 / 20 / 1
+Generated Thu Dec 17 12:14:17 UTC 2026. FHIR version 4.0.1 for org.aktin.notfalldokumentation#2.0.0 (canonical = http://aktin.org/fhir)
+ Build Errors : 1 / 20 / 1
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-prae-storyboard2 : 0 / 38 / 213
- /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-transitionsversion-storyboard1 : 0 / 25 / 117
+ /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-transitionsversion-storyboard1 : 0 / 28 / 134
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-transitionsversion-storyboard2 : 2 / 40 / 206
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/CodeSystem-aktin-cs-12-kanal-ekg : 0 / 0 / 1
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/CodeSystem-aktin-cs-aerztliche-transportbegleitung : 0 / 0 / 1
@@ -239,10 +239,10 @@ Generated Wed Dec 16 20:05:49 UTC 2026. FHIR version 4.0.1 for org.aktin.notfall
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-tetanusschutz : 0 / 5 / 4
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-tranexamsaure : 0 / 3 / 7
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-transportmittel : 0 / 2 / 7
- /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-unfallart-trauma-register : 0 / 3 / 6
- /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-unfallkinetik : 0 / 3 / 6
- /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-unfallursache : 0 / 3 / 6
- /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-verdacht-auf-alkohol-drogen-medikamenteneinfluss : 0 / 3 / 5
+ /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-unfallart-trauma-register : 0 / 2 / 7
+ /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-unfallkinetik : 0 / 2 / 7
+ /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-unfallursache : 0 / 2 / 7
+ /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-verdacht-auf-alkohol-drogen-medikamenteneinfluss : 0 / 2 / 6
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-vitalsigns-atemfrequenz : 0 / 9 / 10
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-vitalsigns-blutdruck : 0 / 13 / 16
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/StructureDefinition-aktin-pr-vitalsigns-glasgow-coma-scale : 0 / 10 / 14
@@ -430,7 +430,6 @@ WARNING: ImplementationGuide: The IG's repository has 12 scripts or programs in 
 WARNING: ImplementationGuide: The IG's repository has 8 scripts or programs in its root folder (/home/runner/work/notfalldokumentation/notfalldokumentation): _build.bat, _build.sh, _gencontinuous.bat, _gencontinuous.sh, _genonce.bat, _genonce.sh, _updatePublisher.bat, _updatePublisher.sh. These are accepted for this IG, as you said (-allow-committed-scripts): recorded in /home/runner/.fhir/fhir-settings.json, so you won't be asked again for this IG. Their content hasn't been checked. Note that in a future version of the IG Publisher, the ci-build will refuse to build an IG that has these, whatever you accept here
 WARNING: ImplementationGuide.dependency[3].url: The canonical URL for an Implementation Guide must point directly to the implementation guide resource, not to the Implementation Guide as a whole
 ERROR: ImplementationGuide/org.aktin.notfalldokumentation: This IG is for FHIR version 4.0.1, while the package 'hl7.fhir.uv.subscriptions-backport.r4#1.1.0' is for FHIR version 4.0.0
-ERROR: There are multiple resources with the same title [Unfallursache].  This is not allowed because it produces duplicate entries in the table of contents.
 INFORMATION: de/scenarios.html: No conformance term found in the text: 293 Absatz 6 SGB V aus dem bundesweiten Verzeichnis der Standorte der nach 
 WARNING: /home/runner/work/notfalldokumentation/notfalldokumentation/output/de/scenarios.html: The html source has duplicate element ids: xf-761,xf-818. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML
 WARNING: /home/runner/work/notfalldokumentation/notfalldokumentation/output/de/searchform.html: The html source is not well formed: Found "</a>" expecting "</img>" at line 34 column 176
@@ -637,6 +636,9 @@ INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[
 INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[14]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile http://aktin.org/fhir/StructureDefinition/aktin-pr-bundle-episodenzusammenfassung-notaufnahmeregister|2.0.0 überein.
 INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[15]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile http://aktin.org/fhir/StructureDefinition/aktin-pr-bundle-episodenzusammenfassung-notaufnahmeregister|2.0.0 überein.
 INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[16]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile http://aktin.org/fhir/StructureDefinition/aktin-pr-bundle-episodenzusammenfassung-notaufnahmeregister|2.0.0 überein.
+INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[17]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile http://aktin.org/fhir/StructureDefinition/aktin-pr-bundle-episodenzusammenfassung-notaufnahmeregister|2.0.0 überein.
+INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[18]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile http://aktin.org/fhir/StructureDefinition/aktin-pr-bundle-episodenzusammenfassung-notaufnahmeregister|2.0.0 überein.
+INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[19]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile http://aktin.org/fhir/StructureDefinition/aktin-pr-bundle-episodenzusammenfassung-notaufnahmeregister|2.0.0 überein.
 INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[0].resource.type.coding[0].display: There are no valid display names found for the code http://loinc.org#97663-9 for language(s) 'de'. The display is 'Emergency medicine Emergency department Discharge summary' which is a valid display for the default language
 INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[0].resource.section[0].code.coding[0].display: There are no valid display names found for the code http://loinc.org#11293-8 for language(s) 'de'. The display is 'Type of Referral source' which is a valid display for the default language
 INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[0].resource.section[1].code.coding[0].display: There are no valid display names found for the code http://loinc.org#11459-5 for language(s) 'de'. The display is 'Transport mode EMS system' which is a valid display for the default language
@@ -705,6 +707,14 @@ WARNING: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[15].
 WARNING: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[16].resource/*Condition/SB1Diagnose*/.code.coding[0].system: A definition for CodeSystem 'http://fhir.de/CodeSystem/bfarm/icd-10-gm' version '2024' could not be found, so the code cannot be validated. No versions of this code system are known
 INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[16].resource/*Condition/SB1Diagnose*/.code.coding[1].display: There are no valid display names found for the code http://snomed.info/sct#52781000087103 for language(s) 'de'. The display is 'Sprain of anterior talofibular ligament of left ankle (disorder)' which is a valid display for the default language
 WARNING: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[16].resource/*Condition/SB1Diagnose*/.code.coding[1]: There are no valid display names found for the code http://snomed.info/sct#52781000087103 for language(s) 'de'. The display is 'Sprain of anterior talofibular ligament of left ankle (disorder)' which is a valid display for the default language
+WARNING: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[17].resource/*Observation/SB1Unfallursache*/: Alle Observations sollten einen Performer haben
+INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[17].resource/*Observation/SB1Unfallursache*/.code.coding[0].display: There are no valid display names found for the code http://loinc.org#11375-3 for language(s) 'de'. The display is 'Injury intent' which is a valid display for the default language
+INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[17].resource/*Observation/SB1Unfallursache*/.value.ofType(CodeableConcept).coding[0].display: There are no valid display names found for the code http://loinc.org#LA14094-9 for language(s) 'de'. The display is 'Unintentional' which is a valid display for the default language
+WARNING: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[18].resource/*Observation/SB1Unfallkinetik*/: Alle Observations sollten einen Performer haben
+INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[18].resource/*Observation/SB1Unfallkinetik*/.code.coding[0].display: There are no valid display names found for the code http://loinc.org#67496-0 for language(s) 'de'. The display is 'Other injury risk factors NEMSIS' which is a valid display for the default language
+INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[18].resource/*Observation/SB1Unfallkinetik*/.value.ofType(CodeableConcept).coding[0].display: There are no valid display names found for the code http://snomed.info/sct#74964007 for language(s) 'de'. The display is 'Other (qualifier value)' which is a valid display for the default language
+WARNING: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[19].resource/*Observation/SB1Unfallart*/: Alle Observations sollten einen Performer haben
+INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[19].resource/*Observation/SB1Unfallart*/.code.coding[0].display: There are no valid display names found for the code http://loinc.org#11373-8 for language(s) 'de'. The display is 'Injury cause' which is a valid display for the default language
 INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle: Can't find 'https://art-decor.org/ad/' in the bundle (Bundle.entry[12].resource.instantiatesUri)
 INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle: Can't find 'https://art-decor.org/ad/' in the bundle (Bundle.entry[13].resource.instantiatesUri)
 WARNING: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[3]: Der Eintrag 'urn:uuid:41e464cc-a7f0-49df-8b4e-687906b07c9a' ist nicht erreichbar, wenn man von der Komposition aus vorwärts traversiert. Nur Provenance ist für diese Art der Verwendung zugelassen (R4 Abschnitt 3.3.1)
@@ -722,6 +732,9 @@ INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[
 INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[15]: Das Element entry ist im Profil http://hl7.org/fhir/StructureDefinition/Bundle|4.0.1 nicht als 'mustSupport' gekennzeichnet. Erwägen Sie, das Element nicht zu verwenden oder das Element als 'must-Support' im Profil zu markieren.
 INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[16]: Das Element entry ist im Profil http://hl7.org/fhir/StructureDefinition/Bundle|4.0.1 nicht als 'mustSupport' gekennzeichnet. Erwägen Sie, das Element nicht zu verwenden oder das Element als 'must-Support' im Profil zu markieren.
 INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[17]: Das Element entry ist im Profil http://hl7.org/fhir/StructureDefinition/Bundle|4.0.1 nicht als 'mustSupport' gekennzeichnet. Erwägen Sie, das Element nicht zu verwenden oder das Element als 'must-Support' im Profil zu markieren.
+INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[18]: Das Element entry ist im Profil http://hl7.org/fhir/StructureDefinition/Bundle|4.0.1 nicht als 'mustSupport' gekennzeichnet. Erwägen Sie, das Element nicht zu verwenden oder das Element als 'must-Support' im Profil zu markieren.
+INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[19]: Das Element entry ist im Profil http://hl7.org/fhir/StructureDefinition/Bundle|4.0.1 nicht als 'mustSupport' gekennzeichnet. Erwägen Sie, das Element nicht zu verwenden oder das Element als 'must-Support' im Profil zu markieren.
+INFORMATION: Bundle/aktin-beispiel-transitionsversion-storyboard1: Bundle.entry[20]: Das Element entry ist im Profil http://hl7.org/fhir/StructureDefinition/Bundle|4.0.1 nicht als 'mustSupport' gekennzeichnet. Erwägen Sie, das Element nicht zu verwenden oder das Element als 'must-Support' im Profil zu markieren.
 
 
 == fsh-generated/resources/Bundle-aktin-beispiel-transitionsversion-storyboard2.json ==
@@ -5496,7 +5509,7 @@ WARNING: StructureDefinition/aktin-pr-unfallart-trauma-register: StructureDefini
 INFORMATION: StructureDefinition/aktin-pr-unfallart-trauma-register: StructureDefinition.differential.element[4].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
 INFORMATION: StructureDefinition/aktin-pr-unfallart-trauma-register: StructureDefinition.snapshot.element[17].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
 INFORMATION: Resource: The resource StructureDefinition/aktin-pr-unfallart-trauma-register could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
-WARNING: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallart-trauma-register'): The Implementation Guide contains no examples for this profile
+INFORMATION: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallart-trauma-register'): The Implementation Guide contains no explicitly linked examples for this profile
 
 
 == fsh-generated/resources/StructureDefinition-aktin-pr-unfallkinetik.json ==
@@ -5507,7 +5520,7 @@ WARNING: StructureDefinition/aktin-pr-unfallkinetik: StructureDefinition.differe
 INFORMATION: StructureDefinition/aktin-pr-unfallkinetik: StructureDefinition.differential.element[4].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
 INFORMATION: StructureDefinition/aktin-pr-unfallkinetik: StructureDefinition.snapshot.element[17].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
 INFORMATION: Resource: The resource StructureDefinition/aktin-pr-unfallkinetik could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
-WARNING: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallkinetik'): The Implementation Guide contains no examples for this profile
+INFORMATION: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallkinetik'): The Implementation Guide contains no explicitly linked examples for this profile
 
 
 == fsh-generated/resources/StructureDefinition-aktin-pr-unfallursache.json ==
@@ -5518,7 +5531,7 @@ WARNING: StructureDefinition/aktin-pr-unfallursache: StructureDefinition.differe
 INFORMATION: StructureDefinition/aktin-pr-unfallursache: StructureDefinition.differential.element[4].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
 INFORMATION: StructureDefinition/aktin-pr-unfallursache: StructureDefinition.snapshot.element[17].slicing.discriminator[0]: The discriminator type 'pattern' is deprecated in R5+. For future compatibility, you could consider using type=value with a pattern[x] instead (if this is not an inherited slicing)
 INFORMATION: Resource: The resource StructureDefinition/aktin-pr-unfallursache could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
-WARNING: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallursache'): The Implementation Guide contains no examples for this profile
+INFORMATION: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallursache'): The Implementation Guide contains no explicitly linked examples for this profile
 
 
 == fsh-generated/resources/StructureDefinition-aktin-pr-verdacht-auf-alkohol-drogen-medikamenteneinfluss.json ==
@@ -5528,7 +5541,7 @@ INFORMATION: StructureDefinition/aktin-pr-verdacht-auf-alkohol-drogen-medikament
 WARNING: StructureDefinition/aktin-pr-verdacht-auf-alkohol-drogen-medikamenteneinfluss: StructureDefinition.differential.element[4].pattern.ofType(Coding): There are no valid display names found for the code http://loinc.org#88068-2 for language(s) 'de'. The display is 'Cause of intoxication' which is a valid display for the default language für 'http://loinc.org#88068-2'
 INFORMATION: StructureDefinition/aktin-pr-verdacht-auf-alkohol-drogen-medikamenteneinfluss: StructureDefinition.snapshot.element[17].pattern.ofType(Coding): Das sich wiederholende Element hat ein pattern. Die pattern gilt für alle Wiederholungen (dies war nicht allen Benutzern klar)
 INFORMATION: Resource: The resource StructureDefinition/aktin-pr-verdacht-auf-alkohol-drogen-medikamenteneinfluss could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
-WARNING: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-verdacht-auf-alkohol-drogen-medikamenteneinfluss'): The Implementation Guide contains no examples for this profile
+INFORMATION: StructureDefinition.where(url = 'http://aktin.org/fhir/StructureDefinition/aktin-pr-verdacht-auf-alkohol-drogen-medikamenteneinfluss'): The Implementation Guide contains no explicitly linked examples for this profile
 
 
 == fsh-generated/resources/StructureDefinition-aktin-pr-vitalsigns-atemfrequenz.json ==

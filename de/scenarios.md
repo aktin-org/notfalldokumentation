@@ -1316,7 +1316,7 @@ Konzeptliste
 
 | | | |
 | :--- | :--- | :--- |
-| [Unfallursache (SNOMED)](ValueSet-aktin-vs-accident-reason-snomed.md) | 1.2.276.0.76.3.1.195.11.6 | 2024-02-14 |
+| [Unfallursache (Notaufnahme)](ValueSet-aktin-vs-accident-reason-snomed.md) | 1.2.276.0.76.3.1.195.11.6 | 2024-02-14 |
 
 | | | | |
 | :--- | :--- | :--- | :--- |
@@ -10884,7 +10884,7 @@ Konzeptliste
 
 | | | |
 | :--- | :--- | :--- |
-| [Unfallursache](ValueSet-aktin-vs-unfallursache.md) | 2.16.840.1.113883.2.6.60.9.11.54 | 2026-09-21 |
+| [Unfallursache (Präklinik)](ValueSet-aktin-vs-unfallursache.md) | 2.16.840.1.113883.2.6.60.9.11.54 | 2026-09-21 |
 
 | | | | |
 | :--- | :--- | :--- | :--- |
@@ -22333,7 +22333,7 @@ Konzeptliste
 
 | | | |
 | :--- | :--- | :--- |
-| [Unfallursache](ValueSet-aktin-vs-unfallursache.md) | 2.16.840.1.113883.2.6.60.9.11.54 | 2026-09-21 |
+| [Unfallursache (Präklinik)](ValueSet-aktin-vs-unfallursache.md) | 2.16.840.1.113883.2.6.60.9.11.54 | 2026-09-21 |
 
 | | | | |
 | :--- | :--- | :--- | :--- |

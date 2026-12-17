@@ -1,6 +1,6 @@
-# Unfallursache - AKTIN Notfalldokumentation v2.0.0
+# Unfallursache (Notaufnahme) - AKTIN Notfalldokumentation v2.0.0
 
-## ValueSet: Unfallursache 
+## ValueSet: Unfallursache (Notaufnahme) 
 
  **References** 
 
@@ -42,7 +42,7 @@
   }],
   "version" : "2.0.0",
   "name" : "Accident_reason_snomed",
-  "title" : "Unfallursache",
+  "title" : "Unfallursache (Notaufnahme)",
   "status" : "draft",
   "experimental" : false,
   "date" : "2026-12-16",

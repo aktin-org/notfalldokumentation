@@ -108,8 +108,17 @@
         },
         "text" : {
           "status" : "generated",
-          "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\">Distorsionstrauma des linken Fußes beim Fußballtraining. Leitsymptom: Verletzung untere Extremität (CEDIS 557). Anamnese durch den Unfallchirurgen um 16:32 Uhr: keine Vorerkrankungen, keine regelmäßigen Medikamente.</div>"
-        }
+          "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\">Distorsionstrauma des linken Fußes beim Fußballtraining, Unfall durch Umknicken. Leitsymptom: Verletzung untere Extremität (CEDIS 557). Anamnese durch den Unfallchirurgen um 16:32 Uhr: keine Vorerkrankungen, keine regelmäßigen Medikamente.</div>"
+        },
+        "entry" : [{
+          "reference" : "urn:uuid:c44771f1-bcc1-5053-af03-ecd5a276e642"
+        },
+        {
+          "reference" : "urn:uuid:74f1f118-cdeb-5a77-a7f6-714dfd5776fb"
+        },
+        {
+          "reference" : "urn:uuid:3ea194f6-0f6d-51c1-9c7e-b3f21357faad"
+        }]
       },
       {
         "title" : "Beschwerden bei Vorstellung",
@@ -954,6 +963,120 @@
         "reference" : "urn:uuid:5ea648a0-ffec-40c2-9a4d-4b3fef4035c6"
       },
       "recordedDate" : "2024-01-17T17:35:00+01:00"
+    }
+  },
+  {
+    "fullUrl" : "urn:uuid:c44771f1-bcc1-5053-af03-ecd5a276e642",
+    "resource" : {
+      "resourceType" : "Observation",
+      "id" : "SB1Unfallursache",
+      "meta" : {
+        "profile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallursache"]
+      },
+      "language" : "de",
+      "text" : {
+        "status" : "generated",
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Observation_SB1Unfallursache\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Observation SB1Unfallursache</b></p><a name=\"SB1Unfallursache\"> </a><a name=\"hcSB1Unfallursache\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"StructureDefinition-aktin-pr-unfallursache.html\">Unfallursache (AKTIN)</a></p></div><p><b>status</b>: Final</p><p><b>code</b>: <span title=\"Codes:{http://loinc.org 11375-3}\">Injury intent</span></p><p><b>subject</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2\">Anonymous Patient Male, DoB: 1996-05-31 ( Krankenaktennummer: 4711)</a></p><p><b>encounter</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-5ea648a0-ffec-40c2-9a4d-4b3fef4035c6\">Encounter: identifier = Episodennummer: E-2024-0117-01,Fallnummer: F-2024-0117; status = finished; class = ambulatory (ActCode#AMB); type = Abteilungskontakt; serviceType = Emergency department patient visit (procedure); period = 2024-01-17 16:03:00+0100 --&gt; 2024-01-17 17:35:00+0100</a></p><p><b>effective</b>: 2024-01-17 15:45:00+0100</p><p><b>value</b>: <span title=\"Codes:{http://loinc.org LA14094-9}\">Unfall</span></p></div>"
+      },
+      "status" : "final",
+      "code" : {
+        "coding" : [{
+          "system" : "http://loinc.org",
+          "code" : "11375-3",
+          "display" : "Injury intent"
+        }]
+      },
+      "subject" : {
+        "reference" : "urn:uuid:28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2"
+      },
+      "encounter" : {
+        "reference" : "urn:uuid:5ea648a0-ffec-40c2-9a4d-4b3fef4035c6"
+      },
+      "effectiveDateTime" : "2024-01-17T15:45:00+01:00",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://loinc.org",
+          "code" : "LA14094-9",
+          "display" : "Unintentional"
+        }],
+        "text" : "Unfall"
+      }
+    }
+  },
+  {
+    "fullUrl" : "urn:uuid:74f1f118-cdeb-5a77-a7f6-714dfd5776fb",
+    "resource" : {
+      "resourceType" : "Observation",
+      "id" : "SB1Unfallkinetik",
+      "meta" : {
+        "profile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallkinetik"]
+      },
+      "language" : "de",
+      "text" : {
+        "status" : "generated",
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Observation_SB1Unfallkinetik\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Observation SB1Unfallkinetik</b></p><a name=\"SB1Unfallkinetik\"> </a><a name=\"hcSB1Unfallkinetik\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"StructureDefinition-aktin-pr-unfallkinetik.html\">Unfallkinetik (AKTIN)</a></p></div><p><b>status</b>: Final</p><p><b>code</b>: <span title=\"Codes:{http://loinc.org 67496-0}\">Other injury risk factors NEMSIS</span></p><p><b>subject</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2\">Anonymous Patient Male, DoB: 1996-05-31 ( Krankenaktennummer: 4711)</a></p><p><b>encounter</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-5ea648a0-ffec-40c2-9a4d-4b3fef4035c6\">Encounter: identifier = Episodennummer: E-2024-0117-01,Fallnummer: F-2024-0117; status = finished; class = ambulatory (ActCode#AMB); type = Abteilungskontakt; serviceType = Emergency department patient visit (procedure); period = 2024-01-17 16:03:00+0100 --&gt; 2024-01-17 17:35:00+0100</a></p><p><b>effective</b>: 2024-01-17 15:45:00+0100</p><p><b>value</b>: <span title=\"Codes:{http://snomed.info/sct 74964007}\">Andere: Umknicken beim Fußballtraining</span></p></div>"
+      },
+      "status" : "final",
+      "code" : {
+        "coding" : [{
+          "system" : "http://loinc.org",
+          "code" : "67496-0",
+          "display" : "Other injury risk factors NEMSIS"
+        }]
+      },
+      "subject" : {
+        "reference" : "urn:uuid:28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2"
+      },
+      "encounter" : {
+        "reference" : "urn:uuid:5ea648a0-ffec-40c2-9a4d-4b3fef4035c6"
+      },
+      "effectiveDateTime" : "2024-01-17T15:45:00+01:00",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://snomed.info/sct",
+          "code" : "74964007",
+          "display" : "Other (qualifier value)"
+        }],
+        "text" : "Andere: Umknicken beim Fußballtraining"
+      }
+    }
+  },
+  {
+    "fullUrl" : "urn:uuid:3ea194f6-0f6d-51c1-9c7e-b3f21357faad",
+    "resource" : {
+      "resourceType" : "Observation",
+      "id" : "SB1Unfallart",
+      "meta" : {
+        "profile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallart-trauma-register"]
+      },
+      "language" : "de",
+      "text" : {
+        "status" : "generated",
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><a name=\"Observation_SB1Unfallart\"> </a><p class=\"res-header-id\"><b>Generated Narrative: Observation SB1Unfallart</b></p><a name=\"SB1Unfallart\"> </a><a name=\"hcSB1Unfallart\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"StructureDefinition-aktin-pr-unfallart-trauma-register.html\">Unfallart TraumaRegister (AKTIN)</a></p></div><p><b>status</b>: Final</p><p><b>code</b>: <span title=\"Codes:{http://loinc.org 11373-8}\">Injury cause</span></p><p><b>subject</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2\">Anonymous Patient Male, DoB: 1996-05-31 ( Krankenaktennummer: 4711)</a></p><p><b>encounter</b>: <a href=\"Bundle-aktin-beispiel-transitionsversion-storyboard1.html#urn-uuid-5ea648a0-ffec-40c2-9a4d-4b3fef4035c6\">Encounter: identifier = Episodennummer: E-2024-0117-01,Fallnummer: F-2024-0117; status = finished; class = ambulatory (ActCode#AMB); type = Abteilungskontakt; serviceType = Emergency department patient visit (procedure); period = 2024-01-17 16:03:00+0100 --&gt; 2024-01-17 17:35:00+0100</a></p><p><b>effective</b>: 2024-01-17 15:45:00+0100</p><p><b>value</b>: <span title=\"Codes:{http://hl7.org/fhir/sid/icd-10 X59.9}\">Sonstige - andere Unfallarten</span></p></div>"
+      },
+      "status" : "final",
+      "code" : {
+        "coding" : [{
+          "system" : "http://loinc.org",
+          "code" : "11373-8",
+          "display" : "Injury cause"
+        }]
+      },
+      "subject" : {
+        "reference" : "urn:uuid:28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2"
+      },
+      "encounter" : {
+        "reference" : "urn:uuid:5ea648a0-ffec-40c2-9a4d-4b3fef4035c6"
+      },
+      "effectiveDateTime" : "2024-01-17T15:45:00+01:00",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://hl7.org/fhir/sid/icd-10",
+          "code" : "X59.9",
+          "display" : "Exposure to unspecified factor causing other and unspecified injury"
+        }],
+        "text" : "Sonstige - andere Unfallarten"
+      }
     }
   }]
 }
