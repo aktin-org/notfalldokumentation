@@ -44,7 +44,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   "title" : "Yes No Other Unknown Not Recorded",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-17T12:09:07+00:00",
+  "date" : "2026-12-17T12:21:06+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

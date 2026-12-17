@@ -568,6 +568,63 @@ antwort -&gt; gabe.dosage as dosierung then {
 <p><i><strong>Abbildung: </strong>Mehrere Terminologie-Assoziationen am Beispiel der Atemfrequenz</i></p>
 <div style="clear:both;"></div>
 
+<p><a name="complieswithprofile"></a></p>
+
+<h4 id="ableitung-profile-nach-vorbild-und-complieswithprofile">Ableitung, Profile nach Vorbild und <code class="language-plaintext highlighter-rouge">compliesWithProfile</code></h4>
+
+<p>Ein Profil kann sich auf drei Arten auf ein anderes beziehen. Welche Art der Leitfaden wählt, hängt davon ab, ob das andere Profil eine Aussage des Datensatzes ausschließt.</p>
+
+<p><strong>Ein abgeleitetes Profil darf nur verschärfen.</strong> Ein Profil mit <code class="language-plaintext highlighter-rouge">baseDefinition</code> auf ein anderes Profil und <code class="language-plaintext highlighter-rouge">derivation = constraint</code> übernimmt alle Regeln des Basisprofils. Es kann Kardinalitäten einengen, Werte festlegen und Bindungen verschärfen, aber keine Vorgabe lockern. Ein Pflichtelement bleibt Pflicht, ein Typprofil bleibt bindend. Auch das Hinzufügen von Extensions gilt als Verschärfung, denn es schränkt die offene Liste <code class="language-plaintext highlighter-rouge">extension</code> des Basisprofils auf bestimmte Extensions ein. Jede Instanz eines abgeleiteten Profils ist damit auch eine gültige Instanz des Basisprofils.</p>
+
+<p><strong>Zwei Extensions beschreiben Beziehungen ohne Ableitung.</strong> Beide stehen an der StructureDefinition und verweisen auf ein anderes Profil.</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">structuredefinition-imposeProfile</code> verlangt, dass eine Instanz zusätzlich gegen das genannte Profil gültig ist. Der Validator prüft beide Profile. Die Extension verschärft also, ohne abzuleiten.</li>
+  <li><code class="language-plaintext highlighter-rouge">structuredefinition-compliesWithProfile</code> sichert zu, dass jede Instanz, die nach dem eigenen Profil gültig ist, auch nach dem genannten Profil gültig ist. Die Extension ist eine Behauptung über das ganze Profil, nicht über typische Instanzen. Sie hat im FHIR Extensions Pack den Status „draft“.</li>
+</ul>
+
+<p><strong>Eine Transformation verbindet Daten, nicht Profile.</strong> Eine StructureMap in der FHIR Mapping Language überführt Instanzen einer Struktur in Instanzen einer anderen. In diesem Leitfaden überführen die <a href="fmlmodules.html">FML-Module</a> die QuestionnaireResponse des Notfalleinsatzprotokolls in Ressourcen nach den Profilen der Präklinik (siehe <a href="#fml">Transformation mit der FHIR Mapping Language</a>). Über die Beziehung zwischen zwei Profilen sagt eine StructureMap nichts aus.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Ziel</th>
+      <th>Mechanismus</th>
+      <th>Wirkung auf die Regeln</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vorgaben übernehmen und verschärfen, Extensions ergänzen</td>
+      <td>Ableitung (<code class="language-plaintext highlighter-rouge">baseDefinition</code>, <code class="language-plaintext highlighter-rouge">derivation = constraint</code>)</td>
+      <td>nur Verschärfung, jede Instanz ist auch nach dem Basisprofil gültig</td>
+    </tr>
+    <tr>
+      <td>Zwei Profile zugleich verbindlich machen</td>
+      <td><code class="language-plaintext highlighter-rouge">imposeProfile</code></td>
+      <td>beide Regelwerke gelten, der Validator prüft beide</td>
+    </tr>
+    <tr>
+      <td>Ohne Ableitung zusichern, dass jede Instanz auch das andere Profil erfüllt</td>
+      <td><code class="language-plaintext highlighter-rouge">compliesWithProfile</code></td>
+      <td>keine Regel wird übernommen, die Zusicherung muss für jede Instanz stimmen</td>
+    </tr>
+    <tr>
+      <td>Daten aus einer Struktur in eine andere überführen</td>
+      <td>StructureMap</td>
+      <td>betrifft Instanzen, nicht Profile</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Wie der Leitfaden die Mechanismen einsetzt.</strong> Abgeleitet wird, wo das Vorbild keine Aussage des Datensatzes ausschließt. Das gilt für die meisten Profile auf Basis von ISiK. Wo eine Vorgabe des Vorbilds eine Aussage ausschließt, ist das Profil eigenständig: Es setzt auf dem FHIR-Basistyp auf, übernimmt die Festlegungen des Vorbilds und lockert nur die hinderliche Vorgabe. Ein Beispiel ist die Glasgow Coma Scale: Das Notfalleinsatzprotokoll kennt „nicht untersucht“, ISiKGCS verlangt einen Wert. Welche Profile eigenständig sind, nach welchem Vorbild und mit welcher Begründung, steht unter <a href="profiles.html#ableitung-von-isik-und-eigene-profile-nach-dem-vorbild-von-isik-und-mii">Ableitung von ISiK und eigene Profile nach dem Vorbild von ISiK und MII</a>.</p>
+
+<p><strong>Die eigenständigen Profile tragen kein <code class="language-plaintext highlighter-rouge">compliesWithProfile</code>.</strong> Die Extension würde zusichern, dass jede Instanz auch das Vorbild erfüllt. Für ein gelockertes Profil ist das falsch: Eine Glasgow Coma Scale ohne Wert ist nach dem eigenen Profil gültig, nach ISiKGCS nicht. Richtig ist die schwächere Aussage, die jedes dieser Profile in seinem Zweck (<code class="language-plaintext highlighter-rouge">purpose</code>) nennt: Eine Instanz, die auch die strengere Vorgabe erfüllt, ist weiterhin nach dem Vorbild gültig. <code class="language-plaintext highlighter-rouge">imposeProfile</code> kommt ebenfalls nicht in Frage, denn es würde die gelockerte Vorgabe wieder verbindlich machen.</p>
+
+<p><strong>Wo <code class="language-plaintext highlighter-rouge">compliesWithProfile</code> tragen würde.</strong> Ein eigenständiges Profil, das nichts lockert, könnte seine Verträglichkeit mit der Extension maschinenlesbar erklären. Im Leitfaden 2.0.0 gibt es kein solches Profil. Vor dem ersten Einsatz ist zu prüfen, ob der IG Publisher die Zusicherung prüft.</p>
+
+<p><strong>Die Abweichungen sind eine Rückmeldung.</strong> Die Liste der eigenständigen Profile ist zugleich die Liste der begründeten Abweichungen von ISiK, der MII und den Deutschen Basisprofilen. Sie ist als Eingabe für deren Weiterentwicklung und für die kommenden Kernprofile gedacht.</p>
+
 
 
 
@@ -596,7 +653,7 @@ antwort -&gt; gabe.dosage as dosierung then {
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-17 12:09:00 +0000">
+  <span title="2026-12-17 12:21:00 +0000">
     2026-12-17
   </span>
 
