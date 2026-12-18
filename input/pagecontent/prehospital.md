@@ -450,6 +450,21 @@ Für die Medikation enthält der Leitfaden zwei ConceptMaps. Beide gehen von den
 
 Da jeder Code der Spezifikation Wirkstoff und Applikationsweg verbindet, ist der Wirkstoff als Ziel weiter gefasst als die Quelle. Die Zuordnungen sind entsprechend gekennzeichnet. Sammelcodes wie „sonstige Analgetika“ sind einer Stoffklasse zugeordnet.
 
+#### Vorschlag: Rückmeldung der Notaufnahme an den Rettungsdienst
+
+Der Leitfaden beschreibt den Weg vom Rettungsdienst in die Notaufnahme. Den umgekehrten Weg beschreibt er bisher nicht. Ohne ihn erfährt das Einsatzteam nicht, ob die Verdachtsdiagnose zutraf. Für die Qualitätssicherung im Rettungsdienst liefert eine solche Rückmeldung die Grundlage, präklinische Verdachtsdiagnosen mit den Diagnosen der Notaufnahme zu vergleichen.
+
+Die niederländische Spezifikation „Acute Zorg“ von Nictiz zeigt, dass diese Rückmeldung schlank bleiben kann. Ihre Transaktion für die Rückmeldung der Notaufnahme an den Rettungsdienst enthält:
+
+1. Angaben zur Person und zum Einsatz, darunter Rettungsmittel und Einsatznummer,
+2. die Bestätigung der Arbeitsdiagnose des Rettungsdienstes als Ja oder Nein,
+3. die Entlassdiagnosen der Notaufnahme, keine bis mehrere, kodiert nach SNOMED CT, ICD-10 oder einer anderen Klassifikation,
+4. Freitext zu medizinischen Hinweisen und zur Zusammenarbeit.
+
+Für diesen Leitfaden bietet sich ein Dokument an, das die Notaufnahme aus Angaben erzeugt, die sie ohnehin führt: die Einsatznummer aus dem Einsatzprotokoll zur Zuordnung, die Diagnosen der Notaufnahme, den Verbleib nach der Notaufnahme und die Bestätigung der Verdachtsdiagnose. Zwei Voraussetzungen sind offen. Erstens braucht die Zuordnung über die Einsatznummer einen Namensraum, den die Spezifikation bisher nicht kennt. Zweitens ist die rechtliche Grundlage für die Weitergabe dieser Angaben an den Rettungsdienst zu klären.
+
+Der Vorschlag liegt der Sektion Notfalldokumentation der DIVI zur Entscheidung vor. Profile gibt es dafür noch nicht.
+
 #### Dank und Vorarbeiten
 
 Till Koch hat in seiner Masterarbeit an der Technischen Hochschule Mittelhessen den Datensatz MIND 7.1 in FHIR-Profile, Terminologien und ConceptMaps überführt und den Stand für jedes der 262 Datenfelder dokumentiert ([Leitfaden](https://till-ko.github.io/de-ems/en/artifacts.html), [Repository](https://github.com/till-ko/de-ems/tree/develop)). Diese Arbeit war für die Planung auf dieser Seite eine wichtige Quelle und Anregung, dafür danken wir ihm. Die Profile dieses Leitfadens entstehen eigenständig auf der Grundlage von ISiK und der bestehenden AKTIN-Profile. Die beiden ConceptMaps zur Medikation gehen auf seine ConceptMap zurück und wurden aufgeteilt, an die Codes der Version 7.1.2 angepasst und geprüft.
@@ -468,5 +483,6 @@ Till Koch hat in seiner Masterarbeit an der Technischen Hochschule Mittelhessen 
 * [Moecke et al.: DIVI-Notarzteinsatzprotokoll Version 4.2. Notfall + Rettungsmedizin 2004](https://link.springer.com/article/10.1007/s10049-004-0661-y)
 * [SQR-BW: Datenerhebung und Dokumentation](https://www.sqrbw.de/datenaustausch/datenerhebung-und-dokumentation)
 * [Koch T: DE EMS (R4), Implementation Guide for the DIVI Emergency Medical Service Report](https://till-ko.github.io/de-ems/en/artifacts.html)
+* [Nictiz: Acute Zorg, Release 2.5.0-beta.2, Ambulanceoverdracht en Spoedeisendehulpterugkoppeling (ART-DECOR)](https://decor.nictiz.nl/pub/acutezorg/acutezorg-html-20251203T131710/index.html)
 
 [^r5]: Reng und Mitautoren nennen als Zielformat HL7 FHIR Release 5. In Deutschland kommt R5 für diese Zwecke nicht zum Einsatz. Der FHIR-R5-Roundtable des Interop Council, an dem unter anderem mio42, HL7 Deutschland, gematik, die Medizininformatik-Initiative, das RKI und der GKV-Spitzenverband teilnahmen, hielt am 13.10.2023 als Konsens fest, dass niemand eine Migration plant und bis auf Weiteres die Version 4.0.1 gilt. Das Technische Komitee FHIR von HL7 Deutschland empfiehlt entsprechend, R5 zu lesen, aber R4 zu nutzen ([Heckmann, Jahrestagung HL7 Deutschland, 19.10.2023](https://hl7.de/wp-content/uploads/heckmann_r5_migration.pdf)). Inzwischen gilt R6 als Kandidat für spätere Migrationen und für das heutige Vorauslernen, R5 wird übersprungen. ISiK und dieser Leitfaden bauen auf R4 auf, und darauf bezieht sich auch die hier beschriebene Überführung.

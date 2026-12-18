@@ -116,7 +116,7 @@ Usage: #inline
 * valueCodeableConcept = $SCT#74964007 "Other (qualifier value)"
 * valueCodeableConcept.text = "Andere: Umknicken beim Fußballtraining"
 
-// Unfallart Traumaregister abgeleitet nach dem Vorschlag der Zuordnungsvorschrift (TO_DECIDE_DIVI_SEKTION.md, S-27):
+// Unfallart Traumaregister abgeleitet nach dem Vorschlag der Zuordnungsvorschrift (TO_DECIDE_DIVI_SEKTION_NOTFALLDOKUMENTATION.md, S-27):
 // kein Fahrzeug dokumentiert, Unfallkinetik „Andere“ ergibt „Sonstige - andere Unfallarten“ (X59.9).
 Instance: SB1Unfallart
 InstanceOf: AKTIN_PR_unfallart_trauma_register

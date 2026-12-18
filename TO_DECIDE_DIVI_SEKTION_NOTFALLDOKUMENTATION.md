@@ -1,10 +1,10 @@
 # Zur Entscheidung durch die Sektion: Befunde am Datensatz DIVI-Notfalleinsatzprotokoll / MIND 7.1 und an der Notaufnahme (Transitionsversion)
 
-Stand: 16.12.2026. Grundlage ist die Spezifikation in der Version 7.1.2 (7.1 R2) vom 21.09.2026, wie sie im ART-DECOR-Projekt der präklinischen Notfalldokumentation abgebildet ist.
+Stand: 18.12.2026. Grundlage ist die Spezifikation in der Version 7.1.2 (7.1 R2) vom 21.09.2026, wie sie im ART-DECOR-Projekt der präklinischen Notfalldokumentation abgebildet ist.
 
 Diese Sammlung nennt, was bei der Umsetzung des Datensatzes in den FHIR-Leitfaden „AKTIN Notfalldokumentation“ aufgefallen ist. Die fachliche Absicht der Spezifikation steht dabei nicht in Frage. Es geht um Stellen, an denen das Datenmodell, eine Werteliste oder eine Beschreibung diese Absicht nicht eindeutig wiedergibt. Jeder Eintrag nennt den Befund, den heutigen Umgang im Leitfaden und die Frage an die Sektion.
 
-Abschnitt E enthält Einträge zum Datensatz der Notaufnahme, Transaktion Notaufnahmeregister Transitionsversion.
+Abschnitt E enthält Einträge zum Datensatz der Notaufnahme, Transaktion Notaufnahmeregister Transitionsversion. Abschnitt F enthält Vorschläge für Erweiterungen, die bei der Auswertung der niederländischen Spezifikation „Acute Zorg“ von Nictiz aufgefallen sind.
 
 Bei zwei Arten von Einträgen ist vorab zu prüfen, ob der Befund aus der Spezifikation stammt oder aus ihrer Übertragung nach ART-DECOR. Sie sind mit „Herkunft prüfen“ gekennzeichnet.
 
@@ -36,9 +36,12 @@ Bei zwei Arten von Einträgen ist vorab zu prüfen, ob der Befund aus der Spezif
 | S-22 | Zeitpunkt von Erst- und Abschlussbefund optional | ersatzweise Zeitpunkt der Dokumentation | Pflicht, sobald ein Messwert vorliegt |
 | S-23 | Zielterminologie der Verdachtsdiagnosen | nur Code der Spezifikation | Abstimmung |
 | S-24 | Sonderwerte in Zahlen- und Textfeldern | in der Transformation aufgelöst | Richtung für künftige Fassungen |
-| S-25 | Verletzungsschwere in den Verdachtsdiagnosen ohne Körperregion im Anzeigenamen (Herkunft prüfen) | keine Zuordnung nach SNOMED CT | Anzeigenamen mit Körperregion |
+| S-25 | Verletzungsschwere in den Verdachtsdiagnosen ohne Körperregion im Anzeigenamen | Region als Ziel in SNOMED CT, unter fachlichem Review | Anzeigenamen mit Körperregion |
 | S-26 | Notaufnahme: Anforderung und Durchführung bei Diagnostik (NOTD-49) | wie im Datensatz, nur eines von beiden bei einigen Untersuchungen | beides für jede Diagnostik |
 | S-27 | Notaufnahme: Abgrenzung Unfallkinetik und Unfallart Traumaregister (NOTD-26) | zwei Elemente mit überschneidenden Werten | zusammenlegen oder schärfen |
+| S-28 | Schutzausrüstung beim Unfall | nicht vorhanden | Aufnahme in den Datensatz |
+| S-29 | Fußgänger beim Fahrzeug des Verunfallten mit SNOMED CT | ICD-10 V09.3 | Entscheidung über den Code |
+| S-30 | Rückmeldung der Notaufnahme an den Rettungsdienst | als Vorschlag beschrieben | Entscheidung über ein Rückmeldedokument |
 
 ## A. Struktur des Datenmodells
 
@@ -189,13 +192,13 @@ Bei zwei Arten von Einträgen ist vorab zu prüfen, ob der Befund aus der Spezif
 
 ### S-25 Verletzungsschwere in den Verdachtsdiagnosen ohne Körperregion im Anzeigenamen
 
-Herkunft prüfen.
-
 **Befund.** Die Werteliste „Verdachtsdiagnosen“ (5131) enthält 44 Codes von 2001 bis 2914. Sie tragen in elf Vierergruppen dieselben Anzeigenamen „leicht“, „mittel“, „schwer“ und „lebensbedrohlich oder tödlich“. Welche Körperregion eine Gruppe meint, ergibt sich nur aus dem Code. Die Werteliste benennt die Region nicht. Der Vorgängerdatensatz in ART-DECOR führte je Region ein eigenes Datenelement, zum Beispiel „Verletzungsschwere Schädel-Hirn“ (20xx), „Trauma Thorax“ (23xx), „Trauma Abdomen“ (24xx), „Trauma BWS/LWS“ (25xx), „Trauma Becken“ (26xx), „Trauma obere Extremität“ (27xx), „Trauma untere Extremität“ (28xx), „Weichteile“ (290x) und „Trauma Gefäße“ (291x). Beim Zusammenführen in eine Werteliste ist die Region aus den Anzeigenamen verschwunden. Für 21xx und 22xx (Gesicht/Kopf, Hals) ist die Zuordnung im Vorgängerdatensatz nicht eindeutig. Ein Empfänger, der nur Code und Anzeigenamen erhält, kann 2003 und 2303 nicht unterscheiden.
 
-**Im Leitfaden.** Die Codes sind unverändert übernommen. Die ConceptMap der Verdachtsdiagnosen nach SNOMED CT führt für diese 44 Codes kein Ziel.
+**Nachtrag 18.12.2026.** Im ART-DECOR-Datensatz der Version 7.1.2 steht die Region in der Beschreibung jedes Konzepts, zum Beispiel „Gruppe: SHT“ für 2001 bis 2004. Für 21xx lautet sie „Trauma Gesicht/Kopf/Hals“, für 22xx „Trauma HWS“. Damit ist die Zuordnung für alle elf Gruppen eindeutig. Im Anzeigenamen fehlt sie weiterhin.
 
-**Frage.** Bestätigt die Sektion die Zuordnung der Körperregionen aus dem Vorgängerdatensatz, insbesondere für 21xx und 22xx, und kann der Anzeigename die Region künftig nennen, zum Beispiel „Schädel-Hirn-Trauma, schwer“?
+**Im Leitfaden.** Die Codes sind unverändert übernommen. Seit dem 18.12.2026 ordnet die ConceptMap der Verdachtsdiagnosen diese 44 Codes nach der Beschreibung im Datensatz einem SNOMED-CT-Konzept für die Region zu, zum Beispiel 127295002 „Traumatic brain injury“ für 20xx. Der Schweregrad ist im Ziel nicht ausgedrückt. Die ConceptMap ist unter fachlichem Review.
+
+**Frage.** Bestätigt die Sektion die Regionen, und kann der Anzeigename die Region künftig nennen, zum Beispiel „Schädel-Hirn-Trauma, schwer“?
 
 ## C. Beschreibung einzelner Felder
 
@@ -253,7 +256,7 @@ Herkunft prüfen.
 
 **Befund.** Die Verdachtsdiagnosen (5131) tragen Codes einer eigenen Werteliste der Spezifikation.
 
-**Im Leitfaden.** Die Diagnose trägt nur den Code der Spezifikation. Seit dem 16.12.2026 gibt es den Entwurf einer ConceptMap nach SNOMED CT. Sie ordnet 98 der 146 Codes zu und ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Eine Zuordnung zu ICD-10-GM gibt es nicht.
+**Im Leitfaden.** Die Diagnose trägt nur den Code der Spezifikation. Seit dem 16.12.2026 gibt es den Entwurf einer ConceptMap nach SNOMED CT. Sie ordnet 142 der 146 Codes zu und ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Eine Zuordnung zu ICD-10-GM gibt es nicht.
 
 **Frage.** Gibt es von der Sektion eine bevorzugte Zielterminologie oder bereits eine Zuordnung?
 
@@ -324,3 +327,34 @@ Diese Einträge betreffen den Datensatz der Notaufnahme, Transaktion Notaufnahme
 
 **Frage.** Soll es bei den zwei Wegen bleiben? Wenn ja: Bestätigt die Sektion die vorgeschlagene Zuordnungsvorschrift, insbesondere den Vorrang des Fahrzeugs vor der Unfallkinetik? Wenn nein: Welches der Elemente entfällt?
 
+## F. Erweiterungen nach dem Vorbild anderer Spezifikationen
+
+Diese Einträge stammen aus der Auswertung der Spezifikation „Acute Zorg“ von Nictiz, Release 2.5.0-beta.2, mit der Übergabe vom Rettungsdienst an die Notaufnahme und der Rückmeldung in umgekehrter Richtung. Die Codes stehen gesammelt in `TERMINOLOGY_MARKETPLACE.md`.
+
+### S-28 Schutzausrüstung beim Unfall
+
+**Befund.** Weder das DIVI-Notfalleinsatzprotokoll noch der Datensatz der Notaufnahme erfassen, ob bei einem Unfall Schutzausrüstung getragen oder genutzt wurde. Die niederländische Übergabe führt dafür eine Werteliste mit Helm (285695004), Sicherheitsgurt (60054005), Airbag (102384007) und Kindersitz (464916003), alle aus der internationalen Ausgabe von SNOMED CT.
+
+**Im Leitfaden.** Nicht vorhanden.
+
+**Frage.** Soll der Datensatz die Schutzausrüstung aufnehmen, präklinisch, in der Notaufnahme oder in beiden?
+
+### S-29 Fußgänger beim Fahrzeug des Verunfallten
+
+**Befund.** Die Werteliste „Fahrzeug des Verunfallten“ der Notaufnahme führt den Wert „kein Fahrzeug – als Fußgänger angefahren“ mit dem ICD-10-Code V09.3, die übrigen Werte überwiegend mit SNOMED CT. Die niederländische Übergabe kodiert den Fußgänger mit 257518000 „Pedestrian“ aus der internationalen Ausgabe von SNOMED CT. Die vorgeschlagene Zuordnungsvorschrift in S-27 beginnt mit diesem Wert.
+
+**Im Leitfaden.** ICD-10 V09.3, unverändert.
+
+**Frage.** Soll der Wert künftig mit 257518000 kodiert werden? Für die CDA-Implementierung bräuchte das eine neue Version der Werteliste in ART-DECOR, das CDA-Template bindet die bisherige Version statisch.
+
+### S-30 Rückmeldung der Notaufnahme an den Rettungsdienst
+
+**Befund.** Der Leitfaden beschreibt den Weg vom Rettungsdienst in die Notaufnahme. Einen Rückweg gibt es nicht. Das Einsatzteam erfährt nicht, ob die Verdachtsdiagnose zutraf. Die niederländische Spezifikation hat dafür eine eigene, schlanke Transaktion: Angaben zum Einsatz, Bestätigung der Arbeitsdiagnose als Ja oder Nein, Entlassdiagnosen der Notaufnahme und Freitext.
+
+**Im Leitfaden.** Als Vorschlag auf der Seite zur präklinischen Notfalldokumentation beschrieben, ohne Profile.
+
+**Fragen.**
+
+1. Soll es ein Rückmeldedokument der Notaufnahme an den Rettungsdienst geben?
+2. Welche Angaben gehören hinein: nur die Bestätigung der Verdachtsdiagnose, auch die Diagnosen der Notaufnahme, auch der Verbleib nach der Notaufnahme?
+3. Auf welcher rechtlichen Grundlage darf die Notaufnahme diese Angaben an den Rettungsdienst geben, und wer klärt das?

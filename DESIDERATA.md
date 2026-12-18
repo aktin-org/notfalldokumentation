@@ -1,6 +1,6 @@
 # Desiderata
 
-Fragen an die Sektion zum Datensatz DIVI-Notfalleinsatzprotokoll / MIND 7.1 stehen gesammelt in `TO_DECIDE_DIVI_SEKTION.md`.
+Fragen an die Sektion zum Datensatz DIVI-Notfalleinsatzprotokoll / MIND 7.1 stehen gesammelt in `TO_DECIDE_DIVI_SEKTION_NOTFALLDOKUMENTATION.md`, Fragen an das TC Terminologien von HL7 Deutschland in `TO_DECIDE_HL7_TC_TERMINOLOGIEN.md`. Kandidaten für Codes sammelt `TERMINOLOGY_MARKETPLACE.md`.
 
 Diese Datei sammelt Grundsatzfragen des Leitfadens „AKTIN Notfalldokumentation“, die eine abschließende Entscheidung brauchen. Jeder Eintrag nennt den Befund, die Analyse, die Optionen und eine vorläufige Empfehlung. Entschieden wird später. Bis dahin gilt der Stand, der unter „Vorläufig“ steht.
 
@@ -238,7 +238,7 @@ Diese Punkte stammen aus dem Austausch der Agenten (`_AGENTEN_AMAL_IGOR.md`, Ein
 | D-04.1 | Sammelcodes der Spezifikation: Ziel in den ConceptMaps. „Methyl-/Prednisolon“ geht auf ATC `H02AB` und SNOMED CT 419933005 „Glucocorticoid“. „Sedativa/Antiepileptika“ geht auf ATC `N`. „Antihypertensiva/Vasodilatantien“ geht auf ATC `C`. | eingetragen mit der Äquivalenz `wider` | `N` und `C` sind die erste Ebene des ATC und sagen fast nichts. Die Alternative wäre eine Regel im Modul, die zwei Codings erzeugt. |
 | D-04.2 | Codes ohne Ziel in SNOMED CT: `09` Herdblick, `97` vorbestehendes neurologisches Defizit (neurologische Auffälligkeiten), `00` keine (Pupillenweite je Seite) | `09` geht seit dem 14.12.2026 auf 1231632004 „Sustained horizontal conjugate gaze deviation“ (`narrower`). Geprüfte Alternative: 1119531008 „Visual gaze preference“, weiter gefasst. `97` und `00` bleiben `unmatched`. Für `97` ist 264552009 „Neurological deficit“ geprüft und verworfen: Der Code trägt „vorbestehend“ nicht. | Für `97` steht im Wert nur der Code der Spezifikation, die Transformation bricht nicht ab. Zu entscheiden: Gehört ein vorbestehendes Defizit überhaupt in das Profil der akuten Auffälligkeiten, oder in eine eigene Ressource zur Vorgeschichte? |
 | D-04.3 | Sprache der ATC-Anzeigenamen. Das System der ConceptMap ist das des BfArM, die Anzeigenamen sind die englischen der WHO. | Entschieden von Kai am 14.12.2026: immer englisch. Die Beispiele sind angepasst. | Möglich ist eine Warnung des Validators, wenn das Code System des BfArM deutsche Anzeigenamen führt. |
-| D-04.4 | Zielsystem der Verdachtsdiagnosen (5131): ICD-10-GM oder SNOMED CT | Die Condition trägt nur den Code der Spezifikation. Seit dem 16.12.2026 liegt der Entwurf `aktin-cm-prae-verdachtsdiagnosen` nach SNOMED CT vor: 98 von 146 Codes mit Ziel, 44 Codes der Verletzungsschwere ohne Ziel, weil die Werteliste die Körperregion nicht nennt. Unter fachlichem Review. Entschieden von Kai am 16.12.2026: Das Modul wendet die ConceptMap noch nicht an, voraussichtlich auch nicht zum Kommentierungsverfahren. | Offen: ein Verfahren, das terminologische Rückmeldungen aus der Sektion und von anderen Stellen sammelt und einarbeitet. Danach Anwendung im Modul Verdachtsdiagnosen (Slice SNOMED CT von ISiKDiagnose), Umgang mit Codes mit zwei Zielen, Zuordnung nach ICD-10-GM. |
+| D-04.4 | Zielsystem der Verdachtsdiagnosen (5131): ICD-10-GM oder SNOMED CT | Die Condition trägt nur den Code der Spezifikation. Seit dem 16.12.2026 liegt der Entwurf `aktin-cm-prae-verdachtsdiagnosen` nach SNOMED CT vor: seit dem 18.12.2026 142 von 146 Codes mit Ziel, die 44 Codes der Verletzungsschwere der Region zugeordnet (wider), die Region nach der Beschreibung im ART-DECOR-Datensatz. Unter fachlichem Review. Entschieden von Kai am 16.12.2026: Das Modul wendet die ConceptMap noch nicht an, voraussichtlich auch nicht zum Kommentierungsverfahren. | Offen: ein Verfahren, das terminologische Rückmeldungen aus der Sektion und von anderen Stellen sammelt und einarbeitet. Danach Anwendung im Modul Verdachtsdiagnosen (Slice SNOMED CT von ISiKDiagnose), Umgang mit Codes mit zwei Zielen, Zuordnung nach ICD-10-GM. |
 | D-04.5 | Reihenfolge der Einträge im Bundle | Composition an erster Stelle, der Rest folgt den Regeln des Hauptskripts | Der Vergleich in den Tests muss Einträge über Profil und Inhalt zuordnen. |
 | D-04.6 | Zeitpunkt der Medikationsgabe. Das Protokoll kennt keinen Zeitpunkt je Gabe. | Seit dem 15.12.2026 der Einsatzzeitraum (Alarmierung 5043 bis Patientenübergabe 5049) als `effectivePeriod`, wie es das Profil schon beschrieb. Fehlt eine der Zeiten, gilt der Zeitpunkt der Dokumentation. Dosis: Zahl mit Einheit (ml, mg, g, µg) in `dosage.dose`, sonst `dosage.dose` mit data-absent-reason, weil die R4-Invariante mad-1 eine Dosis verlangt. | Entschieden von Kai am 15.12.2026: Beides gilt, der Zeitbezug mit Kommentar im Profil. Eine Zahl mit Punkt oder Komma vor genau drei Ziffern („1.000 ml“) gilt als mehrdeutig und nicht lesbar (Kai, 15.12.2026: Der Faktor 1000 ist unbedingt zu verhindern). Ausnahme seit I-007: Steht vor dem Trenner nur eine Null („0,125 mg“), ist die Zahl eindeutig und wird gelesen. Die Invariante stammt aus FHIR R4 selbst und lässt sich durch ein eigenes Profil nicht lockern. R5 lässt an dieser Stelle auch den Text zu. |
 | D-04.7 | Was umfasst „vorbehandelt mit“: Dauermedikation, Behandlung vor Eintreffen oder beides? | MedicationStatement mit dem Status `unknown` im Abschnitt Medikation | Ein eigener Abschnitt für die Vorbehandlung hängt davon ab. |
@@ -429,3 +429,23 @@ Die ungleiche Schwere wird auf der Ebene der Datenmodellierung aufgelöst und ni
 
 - Wie die Stufen im Datenmodell benannt und voneinander abgeleitet werden.
 - Ob daraus eine Rückmeldung an die MII und an die gematik zu den Kernprofilen entsteht.
+
+## D-11 Maßnahmen der Präklinik: Zielcodes in Priorität 2
+
+### Befund
+
+Die Maßnahmen des DIVI-Notfalleinsatzprotokolls (Airway-Maßnahmen, Atemunterstützung, Zugänge, spezielle und weitere Maßnahmen, Reanimationstechnik) tragen im Leitfaden nur die Codes der Spezifikation. Sie gehören zur Priorität 2 und haben noch keine Zielprofile und keine ConceptMaps.
+
+### Vorlage
+
+Die Wertelisten „Handelingen“ der niederländischen Spezifikation „Acute Zorg“ (Nictiz, Release 2.5.0-beta.2) sind eine Sammlung präklinischer Maßnahmen in SNOMED CT. Die Codes aus der internationalen Ausgabe stehen mit einem ersten, ungeprüften Vorschlag für die Entsprechung im Datensatz in `TERMINOLOGY_MARKETPLACE.md`, Abschnitt 9. Gemeinsam mit dem Leitfaden ist nur 170497006 „Isolation because of infection“ (Isolation der Notaufnahme).
+
+### Vorläufig
+
+Die Liste ist Ausgangspunkt für die ConceptMaps der Maßnahmen, wenn die Priorität 2 umgesetzt wird. Für Maßnahmen ohne Konzept in der internationalen Ausgabe gilt T-09 beziehungsweise T-01.
+
+### Offen
+
+- Fachliche Prüfung der Entsprechungen.
+- Ob Maßnahmen als Procedure abgebildet werden, wie in der Notaufnahme, und welches Profil das Vorbild ist.
+

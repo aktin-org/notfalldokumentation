@@ -1,8 +1,8 @@
 # Anfragen an das Technische Komitee Terminologien von HL7 Deutschland
 
-Stand: 16.12.2026. Grundlage ist der FHIR-Leitfaden „AKTIN Notfalldokumentation“ in der Version 2.0.0 (Kommentierungsverfahren Januar 2027) mit den Szenarien Notaufnahme (Transitionsversion) und Präklinische Notfalldokumentation (DIVI-Notfalleinsatzprotokoll / MIND 7.1).
+Stand: 18.12.2026. Grundlage ist der FHIR-Leitfaden „AKTIN Notfalldokumentation“ in der Version 2.0.0 (Kommentierungsverfahren Januar 2027) mit den Szenarien Notaufnahme (Transitionsversion) und Präklinische Notfalldokumentation (DIVI-Notfalleinsatzprotokoll / MIND 7.1).
 
-Diese Sammlung nennt terminologische Fragen, die der Leitfaden nicht allein beantworten kann. Es geht um Anträge auf neue Konzepte, um Regeln für Versionen und Sprachen und um Verfahren, die über diesen Leitfaden hinaus gelten sollten. Fachliche Fragen an den Datensatz stehen in `TO_DECIDE_DIVI_SEKTION.md`, offene Punkte des Leitfadens in `DESIDERATA.md`.
+Diese Sammlung nennt terminologische Fragen, die der Leitfaden nicht allein beantworten kann. Es geht um Anträge auf neue Konzepte, um Regeln für Versionen und Sprachen und um Verfahren, die über diesen Leitfaden hinaus gelten sollten. Fachliche Fragen an den Datensatz stehen in `TO_DECIDE_DIVI_SEKTION_NOTFALLDOKUMENTATION.md`, offene Punkte des Leitfadens in `DESIDERATA.md`, gesammelte Kandidaten für Codes in `TERMINOLOGY_MARKETPLACE.md`.
 
 ## Übersicht
 
@@ -14,8 +14,9 @@ Diese Sammlung nennt terminologische Fragen, die der Leitfaden nicht allein bean
 | T-04 | Angabe der SNOMED-CT-Ausgabe und -Version (NOTD-12) | keine Versionsangabe | Regel für Leitfäden in Deutschland |
 | T-05 | Versionierung von Terminologien, ATC und ICD-10-GM | ATC mit Version „2026“, eigene Terminologien mit Datum | verbindliche Versionierungsstrategie |
 | T-06 | Deutsche Anzeigenamen für SNOMED CT und LOINC | Designations im ValueSet, 72 Codes ohne deutschen Namen | Quelle für deutsche Bezeichnungen |
-| T-07 | Ausnahmen von SNOMED CT als Referenzterminologie | LOINC-Antwortcodes bei Pupillen und Unfallursache | Bestätigung der Regel |
+| T-07 | Ausnahmen von SNOMED CT als Referenzterminologie | LOINC-Antwortcodes bei Lichtreaktion, Pupillenform und Unfallursache | Bestätigung der Regeln, korrigiert am 18.12.2026 |
 | T-08 | Verfahren für terminologische Rückmeldungen | ConceptMap der Verdachtsdiagnosen unter fachlichem Review | Verfahren für Review und Rückmeldung |
+| T-09 | Fehlende Konzepte, die in der niederländischen Erweiterung vorhanden sind | nicht kodiert oder ohne Ziel | Sammelantrag an SNOMED International |
 
 ## T-01 Platzhalter für fehlende SNOMED-CT-Konzepte
 
@@ -42,6 +43,8 @@ Der Platzhalter SCTPOCC-52684005 „Verdacht auf Gewaltverbrechen“ ist im FHIR
 ## T-02 Konzept 4251000202104 „Regular heart rhythm“
 
 **Befund.** Das ValueSet `aktin-vs-prae-herzrhythmus-sct` und die ConceptMap `aktin-cm-prae-herzrhythmus` der Präklinik verwenden 4251000202104. Das Konzept steht im Arbeitsstand von SNOMED International im Kernmodul. Die veröffentlichten Ausgaben vom 01.07.2026 und vom 01.12.2026 enthalten es nicht. Der Publisher meldet den Code als unbekannt. Der Leitfaden behält ihn bewusst (`DESIDERATA.md`, D-07).
+
+**Geprüfte Alternative (18.12.2026).** Die niederländische Spezifikation „Acute Zorg“ verwendet 251150006 „Sinus rhythm“. Der Leitfaden übernimmt das nicht: Das Feld „Herzaktion rhythmisch“ fragt nach der Regelmäßigkeit, und ein regelmäßiger Rhythmus muss kein Sinusrhythmus sein. Es bleibt bei 4251000202104.
 
 **Fragen.**
 
@@ -80,15 +83,41 @@ Der Platzhalter SCTPOCC-52684005 „Verdacht auf Gewaltverbrechen“ ist im FHIR
 
 ## T-07 Ausnahmen von SNOMED CT als Referenzterminologie
 
-**Befund.** SNOMED CT ist im Leitfaden die Referenzterminologie, LOINC ein optionales zweites Coding. Zwei Ausnahmen sind entschieden:
+**Befund.** SNOMED CT ist im Leitfaden die Referenzterminologie, LOINC ein optionales zweites Coding. Drei Ausnahmen sind entschieden:
 
 1. Gibt ein übernommenes Elternprofil LOINC als primären Code vor, bleibt LOINC primär.
-2. Hat SNOMED CT kein passendes Konzept und nutzt eine übernommene Vorgabe LOINC, gilt LOINC. Beispiele sind die Lichtreaktion und die Form der Pupillen nach der Medizininformatik-Initiative und die Unfallursache mit den Antwortcodes von LOINC 11375-3 „Injury intent“.
+2. Hat SNOMED CT kein passendes Konzept und nutzt eine übernommene Vorgabe LOINC, gilt LOINC. Beispiele sind die Lichtreaktion der Pupillen nach der Medizininformatik-Initiative (SNOMED CT kennt keine Abstufung „prompt“ und „träge“) und die Unfallursache mit den Antwortcodes von LOINC 11375-3 „Injury intent“.
+3. Übernimmt der Leitfaden eine Werteliste unverändert aus einem Vorbild, bleibt sie gebunden, auch wenn SNOMED CT passende Konzepte führt. Das betrifft die Pupillenform: Sie trägt die LOINC-Antwortcodes der MII, obwohl SNOMED CT 421356009 „Pupil round“ und 79017007 „Deformed pupil“ führt. CH EMS von HL7 Schweiz verwendet diese beiden Konzepte. Grund für die Übernahme ist die Vergleichbarkeit mit den Daten der Intensivmedizin.
 
-**Frage.** Trägt das TC diese Regel mit, oder gibt es eine Empfehlung, wann LOINC-Antwortcodes statt SNOMED CT zu verwenden sind?
+**Korrektur (18.12.2026).** Bis zu diesem Datum stand die Pupillenform hier und im Leitfaden unter Ausnahme 2. Das traf nicht zu, weil SNOMED CT passende Konzepte hat.
+
+**Fragen.**
+
+1. Trägt das TC diese Regeln mit, oder gibt es eine Empfehlung, wann LOINC-Antwortcodes statt SNOMED CT zu verwenden sind?
+2. Soll bei Ausnahme 3 SNOMED CT als zweites Coding neben dem LOINC-Antwortcode stehen?
 
 ## T-08 Verfahren für terminologische Rückmeldungen
 
-**Befund.** Die ConceptMap `aktin-cm-prae-verdachtsdiagnosen` ordnet 98 von 146 Verdachtsdiagnosen des Notfalleinsatzprotokolls SNOMED CT zu. Sie ist unter fachlichem Review, die Transformation wendet sie noch nicht an. Weitere Zuordnungen des Leitfadens sind fachlich vorgeprüft und gehen in das Peer-Review des Kommentierungsverfahrens.
+**Befund.** Die ConceptMap `aktin-cm-prae-verdachtsdiagnosen` ordnet 142 von 146 Verdachtsdiagnosen des Notfalleinsatzprotokolls SNOMED CT zu. Sie ist unter fachlichem Review, die Transformation wendet sie noch nicht an. Weitere Zuordnungen des Leitfadens sind fachlich vorgeprüft und gehen in das Peer-Review des Kommentierungsverfahrens.
 
 **Frage.** Gibt es ein Verfahren, mit dem terminologische Rückmeldungen aus Fachgesellschaften, Sektionen und dem Kommentierungsverfahren gesammelt, bewertet und eingearbeitet werden? Wenn nicht: Kann das TC ein solches Verfahren vorschlagen?
+
+## T-09 Fehlende Konzepte, die in der niederländischen Erweiterung vorhanden sind
+
+**Befund.** Bei der Auswertung der Spezifikation „Acute Zorg“ von Nictiz (Release 2.5.0-beta.2, Übergabe Rettungsdienst an Notaufnahme) fanden sich Konzepte, die der Leitfaden braucht, die aber nur in der niederländischen Erweiterung von SNOMED CT stehen (Namensraum 1000146). Der Leitfaden übernimmt keine Codes aus nationalen Erweiterungen. Die niederländischen Codes belegen aber, dass der Bedarf nicht nur in Deutschland besteht.
+
+| Bedarf im Leitfaden | Stelle im Leitfaden | Code bei Nictiz (niederländische Erweiterung) |
+|---|---|---|
+| Palliative Situation | Verdachtsdiagnose 1815, ohne Ziel | 440341000146104 toedienen van palliatief sedativum (eine Prozedur, kein Befund) |
+| Verdacht auf hochkontagiöse Erreger | Verdachtsdiagnose 1809, ohne Ziel | 430291000146100 verdenking op besmettelijke ziekte, 430301000146101 geen verdenking op besmettelijke ziekte |
+| Hochrasanztrauma | Unfallkinetik, kein eigener Wert | 33501000146107 hoog energetisch trauma |
+| Herdblick (Blicklähmung zur Seite) | neurologische Auffälligkeit 09, heute LOINC 70187-0 mit LA18447-5 | 32361000146105 horizontale blikverlamming naar links, 32371000146104 naar rechts |
+| FAST-Befund | nicht im Datensatz, Kandidat für Priorität 2 | 30471000146105 FAST-symptomen aangetoond, 300541000146108 niet aangetoond |
+| E-Bike und schnelles E-Bike als Fahrzeug | Fahrzeug des Verunfallten | 33601000146106 e-bike, 33611000146108 speedbike |
+| Zeitstempel des Einsatzes (Auftrag, Ankunft am Patienten, Abfahrt, Ankunft am Ziel, Freimeldung) | Zeiten des Notfalleinsatzprotokolls, ohne SNOMED CT | 30451000146102, 500331000146105, 30431000146108, 500341000146102 und weitere |
+
+**Fragen.**
+
+1. Kann das TC einen Sammelantrag an SNOMED International auf Aufnahme dieser Konzepte in die internationale Ausgabe unterstützen, gegebenenfalls gemeinsam mit Nictiz?
+2. Gibt es einen Weg, über die deutsche Ausgabe vorzugehen, solange die internationale Ausgabe die Konzepte nicht enthält?
+
