@@ -16,7 +16,7 @@
   "title" : "AKTIN Mapping Notaufnahmeregister Transitionsversion",
   "status" : "draft",
   "experimental" : true,
-  "date" : "2026-12-18T14:50:57+00:00",
+  "date" : "2026-12-18T15:21:39+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -572,7 +572,7 @@
       "target" : [{
         "code" : "Condition.onset[x]",
         "equivalence" : "equivalent",
-        "comment" : "Zielelement zu prüfen"
+        "comment" : "Ein unbekannter Ereigniseintritt wird als onsetDateTime ohne Wert mit der Extension data-absent-reason angegeben, entsprechend nullFlavor UNK im CDA."
       }]
     }]
   },

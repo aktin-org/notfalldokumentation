@@ -136,7 +136,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-bes
     "element" : [{
       "id" : "Condition",
       "path" : "Condition",
-      "definition" : "Genauer Zeitpunkt des Ereigniseintritts bzw. Symptombeginns bei Schlaganfall, Herzinfarkt, Unfall, Reanimation, etc. (minimal Angabe des Datums und der Uhrzeit) – oder – auf der Basis der Angabe einer Symptomdauer ausgerechnetes Datum (minimal Angabe des Datums)"
+      "definition" : "Die Beschwerden, die der Patient bei der Vorstellung in der Notaufnahme nach dem Katalog CEDIS vorbringt. Version CEDIS-PCL Version 5.1"
     },
     {
       "id" : "Condition.identifier",
@@ -225,9 +225,44 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-bes
     {
       "id" : "Condition.onset[x]",
       "path" : "Condition.onset[x]",
+      "short" : "Ereigniseintritt beziehungsweise Symptombeginn (20101)",
+      "definition" : "Genauer Zeitpunkt des Ereigniseintritts bzw. Symptombeginns bei Schlaganfall, Herzinfarkt, Unfall, Reanimation, etc. (minimal Angabe des Datums und der Uhrzeit) – oder – auf der Basis der Angabe einer Symptomdauer ausgerechnetes Datum (minimal Angabe des Datums)",
+      "comment" : "Das Element ist Pflicht, das Datensatzelement 20101 ist optional. Ist der Ereigniseintritt unbekannt, trägt onsetDateTime keinen Wert, sondern die Extension data-absent-reason, in der Regel mit dem Wert unknown. Das entspricht effectiveTime/low mit nullFlavor=\"UNK\" im Problem Concern Act (1.2.276.0.76.10.4039) des CDA-Leitfadens der Transitionsversion. Seit Version 2.0.0 (NOTD-65).",
       "min" : 1,
       "type" : [{
         "code" : "dateTime"
+      }],
+      "constraint" : [{
+        "key" : "aktin-onset-1",
+        "severity" : "error",
+        "human" : "Der Ereigniseintritt trägt entweder einen Zeitpunkt oder die Angabe, warum er fehlt (data-absent-reason), nicht beides.",
+        "expression" : "hasValue() xor extension('http://hl7.org/fhir/StructureDefinition/data-absent-reason').exists()",
+        "source" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-beschwerden-bei-vorstellung-cedis"
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Condition.onset[x].extension",
+      "path" : "Condition.onset[x].extension",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "value",
+          "path" : "url"
+        }],
+        "ordered" : false,
+        "rules" : "open"
+      }
+    },
+    {
+      "id" : "Condition.onset[x].extension:dataAbsentReason",
+      "path" : "Condition.onset[x].extension",
+      "sliceName" : "dataAbsentReason",
+      "short" : "Ereigniseintritt nicht bekannt",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Extension",
+        "profile" : ["http://hl7.org/fhir/StructureDefinition/data-absent-reason"]
       }],
       "mustSupport" : true
     }]
