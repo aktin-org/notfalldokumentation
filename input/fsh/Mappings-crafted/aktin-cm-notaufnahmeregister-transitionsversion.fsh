@@ -295,7 +295,7 @@ Alle Elemente der Transaktion haben ein Zielprofil."""
 * group[=].element[=].display = "Ereigniseintritt (20101)"
 * group[=].element[=].target[+].code = #Condition.onset[x]
 * group[=].element[=].target[=].equivalence = #equivalent
-* group[=].element[=].target[=].comment = "Zielelement zu prüfen"
+* group[=].element[=].target[=].comment = "Ein unbekannter Ereigniseintritt wird als onsetDateTime ohne Wert mit der Extension data-absent-reason angegeben, entsprechend nullFlavor UNK im CDA."
 
 * group[+].source = "http://aktin.org/fhir/StructureDefinition/aktin-lm-notaufnahmeregister-transitionsversion"
 * group[=].target = "http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallursache"
