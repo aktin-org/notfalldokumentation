@@ -2434,6 +2434,23 @@ Die Zuordnungen nach SNOMED CT sind fachlich vorgeprüft, und die Codes sind geg
 
 <p>Da jeder Code der Spezifikation Wirkstoff und Applikationsweg verbindet, ist der Wirkstoff als Ziel weiter gefasst als die Quelle. Die Zuordnungen sind entsprechend gekennzeichnet. Sammelcodes wie „sonstige Analgetika“ sind einer Stoffklasse zugeordnet.</p>
 
+<h4 id="vorschlag-rückmeldung-der-notaufnahme-an-den-rettungsdienst">Vorschlag: Rückmeldung der Notaufnahme an den Rettungsdienst</h4>
+
+<p>Der Leitfaden beschreibt den Weg vom Rettungsdienst in die Notaufnahme. Den umgekehrten Weg beschreibt er bisher nicht. Ohne ihn erfährt das Einsatzteam nicht, ob die Verdachtsdiagnose zutraf. Für die Qualitätssicherung im Rettungsdienst liefert eine solche Rückmeldung die Grundlage, präklinische Verdachtsdiagnosen mit den Diagnosen der Notaufnahme zu vergleichen.</p>
+
+<p>Die niederländische Spezifikation „Acute Zorg“ von Nictiz zeigt, dass diese Rückmeldung schlank bleiben kann. Ihre Transaktion für die Rückmeldung der Notaufnahme an den Rettungsdienst enthält:</p>
+
+<ol>
+  <li>Angaben zur Person und zum Einsatz, darunter Rettungsmittel und Einsatznummer,</li>
+  <li>die Bestätigung der Arbeitsdiagnose des Rettungsdienstes als Ja oder Nein,</li>
+  <li>die Entlassdiagnosen der Notaufnahme, keine bis mehrere, kodiert nach SNOMED CT, ICD-10 oder einer anderen Klassifikation,</li>
+  <li>Freitext zu medizinischen Hinweisen und zur Zusammenarbeit.</li>
+</ol>
+
+<p>Für diesen Leitfaden bietet sich ein Dokument an, das die Notaufnahme aus Angaben erzeugt, die sie ohnehin führt: die Einsatznummer aus dem Einsatzprotokoll zur Zuordnung, die Diagnosen der Notaufnahme, den Verbleib nach der Notaufnahme und die Bestätigung der Verdachtsdiagnose. Zwei Voraussetzungen sind offen. Erstens braucht die Zuordnung über die Einsatznummer einen Namensraum, den die Spezifikation bisher nicht kennt. Zweitens ist die rechtliche Grundlage für die Weitergabe dieser Angaben an den Rettungsdienst zu klären.</p>
+
+<p>Der Vorschlag liegt der Sektion Notfalldokumentation der DIVI zur Entscheidung vor. Profile gibt es dafür noch nicht.</p>
+
 <h4 id="dank-und-vorarbeiten">Dank und Vorarbeiten</h4>
 
 <p>Till Koch hat in seiner Masterarbeit an der Technischen Hochschule Mittelhessen den Datensatz MIND 7.1 in FHIR-Profile, Terminologien und ConceptMaps überführt und den Stand für jedes der 262 Datenfelder dokumentiert (<a href="https://till-ko.github.io/de-ems/en/artifacts.html">Leitfaden</a>, <a href="https://github.com/till-ko/de-ems/tree/develop">Repository</a>). Diese Arbeit war für die Planung auf dieser Seite eine wichtige Quelle und Anregung, dafür danken wir ihm. Die Profile dieses Leitfadens entstehen eigenständig auf der Grundlage von ISiK und der bestehenden AKTIN-Profile. Die beiden ConceptMaps zur Medikation gehen auf seine ConceptMap zurück und wurden aufgeteilt, an die Codes der Version 7.1.2 angepasst und geprüft.</p>
@@ -2455,6 +2472,7 @@ Die Zuordnungen nach SNOMED CT sind fachlich vorgeprüft, und die Codes sind geg
   <li><a href="https://link.springer.com/article/10.1007/s10049-004-0661-y">Moecke et al.: DIVI-Notarzteinsatzprotokoll Version 4.2. Notfall + Rettungsmedizin 2004</a></li>
   <li><a href="https://www.sqrbw.de/datenaustausch/datenerhebung-und-dokumentation">SQR-BW: Datenerhebung und Dokumentation</a></li>
   <li><a href="https://till-ko.github.io/de-ems/en/artifacts.html">Koch T: DE EMS (R4), Implementation Guide for the DIVI Emergency Medical Service Report</a></li>
+  <li><a href="https://decor.nictiz.nl/pub/acutezorg/acutezorg-html-20251203T131710/index.html">Nictiz: Acute Zorg, Release 2.5.0-beta.2, Ambulanceoverdracht en Spoedeisendehulpterugkoppeling (ART-DECOR)</a></li>
 </ul>
 
 <div class="footnotes" role="doc-endnotes">
@@ -2492,8 +2510,8 @@ Die Zuordnungen nach SNOMED CT sind fachlich vorgeprüft, und die Codes sind geg
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-17 12:21:00 +0000">
-    2026-12-17
+  <span title="2026-12-18 14:50:00 +0000">
+    2026-12-18
   </span>
 
           <br/>

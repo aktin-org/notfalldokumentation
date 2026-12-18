@@ -209,9 +209,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </ul>
 
 </div>
-<p>Dies ist die Liste der bisherigen <strong>Terminologien</strong> für die AKTIN Akte „Notfalldokumentation“. Es sind die gleichen, wie für die CDA-Leitfäden.</p>
+<p>Dies ist die Liste der bisherigen <strong>Terminologien</strong> für die AKTIN Akte „Notfalldokumentation“. Sie gehen auf die Terminologien der CDA-Leitfäden zurück. Wo dieser Leitfaden Codes auf SNOMED CT umstellt, behält der CDA-Leitfaden der Transitionsversion die bisherigen Codes in der bisherigen Version der Werteliste, siehe <a href="emergencydepartment.html#cda-abgleich">Abgleich mit dem CDA-Leitfaden</a>.</p>
 
-<p>In der Arbeit des Technischen Komittees FHIR von HL7 Deutschland hat sich als Best Practice herausgestellt, Terminologien separat zu führen, z um Beispiel wegen unterschiedlicher Versiuonierungszyklen. Deshalb werden die zurzeit noch hier mit diesem Implementierungsleitfaden veröffentlichten Terminologien in Kürze in einen <strong>eigenständigen Leitfaden</strong> überführt und selbständig fortgeschrieben und konsentiert. Dies geschieht auch in Hinblick auf die gleichwertige Nutzung dieser Terminologien in den CDA-Leitfäden.</p>
+<p>In der Arbeit des Technischen Komitees FHIR von HL7 Deutschland hat sich als Best Practice herausgestellt, Terminologien separat zu führen, zum Beispiel wegen unterschiedlicher Versionierungszyklen. Deshalb werden die zurzeit noch hier mit diesem Implementierungsleitfaden veröffentlichten Terminologien in Kürze in einen <strong>eigenständigen Leitfaden</strong> überführt und selbständig fortgeschrieben und konsentiert. Dies geschieht auch in Hinblick auf die gleichwertige Nutzung dieser Terminologien in den CDA-Leitfäden.</p>
 
 <p>Für das Szenario <a href="scenarios.html#praeklinik">Präklinische Notfalldokumentation</a> kommen die Wertelisten der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2) vom 21.09.2026, hinzu. Sie folgen demselben Namensschema wie die übrigen Terminologien (<code class="language-plaintext highlighter-rouge">aktin-vs-…</code> und <code class="language-plaintext highlighter-rouge">aktin-cs-…</code>) und sind an ihrer Beschreibung zu erkennen, die auf die Spezifikation verweist. Das Code System <code class="language-plaintext highlighter-rouge">aktin-cs-feldnamen</code> enthält die Kapitel- und Feldnamen des Datensatzes. Die Rechte an diesen Inhalten liegen bei der Sektion Notfalldokumentation der DIVI.</p>
 
@@ -225,6 +225,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </tr>
 </thead>
 <tbody>
+ 
+
+ 
+
+ 
+
  
 
  
@@ -3328,6 +3334,12 @@ Die Ersatz-Terme sind zusammengesetzt aus "SCT-POCC" für SNOMED-CT Postkoordini
 
  
 
+ 
+
+ 
+
+ 
+
 
 </tbody>
 </table>
@@ -3603,6 +3615,27 @@ Die Ersatz-Terme sind zusammengesetzt aus "SCT-POCC" für SNOMED-CT Postkoordini
  
 
 <tr>
+  <td><a href="ConceptMap-aktin-cm-cda-fhir-cedis.html">AKTIN_CM__cda_fhir_cedis</a></td>
+  <td><strong>ConceptMap Notaufnahme: Beschwerden nach CEDIS, CDA-Transitionsversion nach FHIR</strong><p></p>Ordnet die Ausnahmewerte der Werteliste „CEDIS Presenting Complaint List 3.0“ (1.2.276.0.76.11.61) in der Version vom 2016-02-21, an die das CDA-Template der Transitionsversion bindet, der Version vom 2026-12-16 zu, die dieser Leitfaden verwendet. „Sonstiges“ wird zu SNOMED CT 74964007. „Unbekannt“ ist in diesem Leitfaden kein Code, sondern eine fehlende Angabe mit der Erweiterung data-absent-reason. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert.</td>
+</tr>
+
+ 
+
+<tr>
+  <td><a href="ConceptMap-aktin-cm-cda-fhir-unfallart-traumaregister.html">AKTIN_CM__cda_fhir_unfallart_traumaregister</a></td>
+  <td><strong>ConceptMap Notaufnahme: Unfallart Traumaregister, CDA-Transitionsversion nach FHIR</strong><p></p>Ordnet die Codes der Werteliste „Unfallart Traumaregister“ (1.2.276.0.76.3.1.195.11.18) in der Version vom 2024-08-08, an die das CDA-Template der Transitionsversion bindet, den Codes der Version vom 2026-12-16 zu, die dieser Leitfaden verwendet. Die bisherigen Codes V29.91 und V29.99 stammen aus der US-Fassung ICD-10-CM und sind in der ICD-10 der WHO nicht enthalten. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert.</td>
+</tr>
+
+ 
+
+<tr>
+  <td><a href="ConceptMap-aktin-cm-cda-fhir-unfallursache.html">AKTIN_CM__cda_fhir_unfallursache</a></td>
+  <td><strong>ConceptMap Notaufnahme: Unfallursache, CDA-Transitionsversion nach FHIR</strong><p></p>Ordnet die Codes der Werteliste „Unfallursache“ (1.2.276.0.76.3.1.195.11.6) in der Version vom 2024-02-14, an die das CDA-Template der Transitionsversion bindet, den Codes der Version vom 2026-12-16 zu, die dieser Leitfaden verwendet. Die neue Version nutzt die Antwortcodes von LOINC 11375-3 „Injury intent“. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert.</td>
+</tr>
+
+ 
+
+<tr>
   <td><a href="ConceptMap-aktin-cm-medikamente-applikationsweg.html">AKTIN_CM_medikamente_applikationsweg</a></td>
   <td><strong>Medikamente und Infusionen (DIVI/MIND 7.1) nach Applikationsweg (SNOMED CT)</strong><p></p>Ordnet die Codes der Wertelisten „Medikamente“ und „Infusionen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), dem Applikationsweg in SNOMED CT zu, zum Beispiel 1001iv nach 47625008 Intravenous route. Ziel ist dosage.route. Der Wirkstoff steht in der ConceptMap aktin-cm-medikamente-wirkstoff. Grundlage ist die ConceptMap MindMedikamentengabe2SnomedAtc von Till Koch (Repository till-ko/de-ems, Stand 30.10.2026), hier in zwei ConceptMaps aufgeteilt, an die Codes des Datensatzes 7.1.2 angepasst und geprüft.</td>
 </tr>
@@ -3746,7 +3779,7 @@ Alle Elemente der Transaktion haben ein Zielprofil.</td>
 
 <tr>
   <td><a href="ConceptMap-aktin-cm-prae-verdachtsdiagnosen.html">AKTIN_CM_prae_verdachtsdiagnosen</a></td>
-  <td><strong>ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT</strong><p></p>Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 98 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion haben kein Ziel, weil die Werteliste die Körperregion nicht benennt.</td>
+  <td><strong>ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT</strong><p></p>Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 142 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion sind der Region zugeordnet (wider). Die Region steht in der Beschreibung des Konzepts im ART-DECOR-Datensatz, der Schweregrad ist im Ziel nicht ausgedrückt.</td>
 </tr>
 
  
@@ -4321,8 +4354,8 @@ Alle Elemente der Transaktion haben ein Zielprofil.</td>
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-17 12:21:00 +0000">
-    2026-12-17
+  <span title="2026-12-18 14:50:00 +0000">
+    2026-12-18
   </span>
 
           <br/>

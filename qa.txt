@@ -1,9 +1,9 @@
 AKTIN_Notfalldokumentation : Validation Results
 =========================================
 
-err = 7, warn = 2754, info = 2618, broken links = 0
+err = 7, warn = 2758, info = 2623, broken links = 0
 IG Publisher Version: 3.0.11
-Generated Thu Dec 17 12:26:15 UTC 2026. FHIR version 4.0.1 for org.aktin.notfalldokumentation#2.0.0 (canonical = http://aktin.org/fhir)
+Generated Fri Dec 18 14:55:55 UTC 2026. FHIR version 4.0.1 for org.aktin.notfalldokumentation#2.0.0 (canonical = http://aktin.org/fhir)
  Build Errors : 1 / 20 / 1
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-prae-storyboard2 : 0 / 38 / 213
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/Bundle-aktin-beispiel-transitionsversion-storyboard1 : 0 / 28 / 134
@@ -133,6 +133,9 @@ Generated Thu Dec 17 12:26:15 UTC 2026. FHIR version 4.0.1 for org.aktin.notfall
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/CodeSystem-aktin-cs-zugang-seite : 0 / 0 / 1
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/CodeSystem-aktin-cs-zustand-vor-eintritt-des-notfalls : 0 / 0 / 1
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/CodeSystem-aktin-cs-zuweiser : 0 / 0 / 1
+ /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ConceptMap-aktin-cm-cda-fhir-cedis : 0 / 3 / 2
+ /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ConceptMap-aktin-cm-cda-fhir-unfallart-traumaregister : 0 / 1 / 2
+ /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ConceptMap-aktin-cm-cda-fhir-unfallursache : 0 / 0 / 4
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ConceptMap-aktin-cm-medikamente-applikationsweg : 0 / 0 / 3
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ConceptMap-aktin-cm-medikamente-atc : 0 / 2 / 1
  /home/runner/work/notfalldokumentation/notfalldokumentation/fsh-generated/resources/ConceptMap-aktin-cm-medikamente-wirkstoff : 0 / 0 / 3
@@ -2219,6 +2222,24 @@ WARNING: Resource: The resource CodeSystem/aktin-cs-untersuchungsregion should h
 
 
 == fsh-generated/resources/CodeSystem-aktin-cs-zuweiser.json ==
+
+
+== fsh-generated/resources/ConceptMap-aktin-cm-cda-fhir-cedis.json ==
+WARNING: ConceptMap/aktin-cm-cda-fhir-cedis: ConceptMap.group[0]: There are multiple different potential matches for the url 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor'. It might be a good idea to fix to the correct version to reduce the likelihood of a wrong version being selected by an implementation/implementer, or use the [IG Parameter `pin-canonicals`](https://hl7.org/fhir/tools/CodeSystem-ig-parameters.html). Using version '4.0.0', found versions: 2.1.0 (from hl7.terminology.r4#5.0.0), 3.0.0 (from hl7.terminology.r4#6.5.0), 4.0.0 (from hl7.terminology.r4#7.2.0). Suggested fix: change the canonical reference from 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor' to 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor|4.0.0'
+INFORMATION: ConceptMap/aktin-cm-cda-fhir-cedis: ConceptMap.group[0].target: Target Code System http://snomed.info/sct is only supported on the terminology server, so the target codes are not validated for performance reasons
+WARNING: ConceptMap/aktin-cm-cda-fhir-cedis: ConceptMap.group[1]: There are multiple different potential matches for the url 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor'. It might be a good idea to fix to the correct version to reduce the likelihood of a wrong version being selected by an implementation/implementer, or use the [IG Parameter `pin-canonicals`](https://hl7.org/fhir/tools/CodeSystem-ig-parameters.html). Using version '4.0.0', found versions: 2.1.0 (from hl7.terminology.r4#5.0.0), 3.0.0 (from hl7.terminology.r4#6.5.0), 4.0.0 (from hl7.terminology.r4#7.2.0). Suggested fix: change the canonical reference from 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor' to 'http://terminology.hl7.org/CodeSystem/v3-NullFlavor|4.0.0'
+WARNING: ConceptMap/aktin-cm-cda-fhir-cedis: ConceptMap.group[1]: There are multiple different potential matches for the url 'http://terminology.hl7.org/CodeSystem/data-absent-reason'. It might be a good idea to fix to the correct version to reduce the likelihood of a wrong version being selected by an implementation/implementer, or use the [IG Parameter `pin-canonicals`](https://hl7.org/fhir/tools/CodeSystem-ig-parameters.html). Using version '2.0.0', found versions: 0.1.0 (from hl7.terminology.r4#5.0.0), 1.0.0 (from hl7.terminology.r4#6.5.0), 2.0.0 (from hl7.terminology.r4#7.5.0). Suggested fix: change the canonical reference from 'http://terminology.hl7.org/CodeSystem/data-absent-reason' to 'http://terminology.hl7.org/CodeSystem/data-absent-reason|2.0.0'
+
+
+== fsh-generated/resources/ConceptMap-aktin-cm-cda-fhir-unfallart-traumaregister.json ==
+WARNING: ConceptMap/aktin-cm-cda-fhir-unfallart-traumaregister: ConceptMap.group[0].source: Das Quellcode-System http://hl7.org/fhir/sid/icd-10-cm hat nicht alle Inhalte (Inhalt = not-present), so dass die Codes nicht geprüft werden können.
+INFORMATION: ConceptMap/aktin-cm-cda-fhir-unfallart-traumaregister: ConceptMap.group[0].target: Target Code System http://snomed.info/sct is only supported on the terminology server, so the target codes are not validated for performance reasons
+
+
+== fsh-generated/resources/ConceptMap-aktin-cm-cda-fhir-unfallursache.json ==
+INFORMATION: ConceptMap/aktin-cm-cda-fhir-unfallursache: ConceptMap.group[0].source: Source Code System http://snomed.info/sct is only supported on the terminology server, so the source codes are not validated for performance reasons
+INFORMATION: ConceptMap/aktin-cm-cda-fhir-unfallursache: ConceptMap.group[0].target: Target Code System http://loinc.org is only supported on the terminology server, so the target codes are not validated for performance reasons
+INFORMATION: ConceptMap/aktin-cm-cda-fhir-unfallursache: ConceptMap.group[1].target: Target Code System http://loinc.org is only supported on the terminology server, so the target codes are not validated for performance reasons
 
 
 == fsh-generated/resources/ConceptMap-aktin-cm-medikamente-applikationsweg.json ==

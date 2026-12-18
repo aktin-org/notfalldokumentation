@@ -1701,6 +1701,54 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ConceptMap-aktin-cm-cda-fhir-cedis.html"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-cda-fhir-cedis"
+      },
+      "name" : "ConceptMap Notaufnahme: Beschwerden nach CEDIS, CDA-Transitionsversion nach FHIR",
+      "description" : "Ordnet die Ausnahmewerte der Werteliste „CEDIS Presenting Complaint List 3.0“ (1.2.276.0.76.11.61) in der Version vom 2016-02-21, an die das CDA-Template der Transitionsversion bindet, der Version vom 2026-12-16 zu, die dieser Leitfaden verwendet. „Sonstiges“ wird zu SNOMED CT 74964007. „Unbekannt“ ist in diesem Leitfaden kein Code, sondern eine fehlende Angabe mit der Erweiterung data-absent-reason. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ConceptMap-aktin-cm-cda-fhir-unfallart-traumaregister.html"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-cda-fhir-unfallart-traumaregister"
+      },
+      "name" : "ConceptMap Notaufnahme: Unfallart Traumaregister, CDA-Transitionsversion nach FHIR",
+      "description" : "Ordnet die Codes der Werteliste „Unfallart Traumaregister“ (1.2.276.0.76.3.1.195.11.18) in der Version vom 2024-08-08, an die das CDA-Template der Transitionsversion bindet, den Codes der Version vom 2026-12-16 zu, die dieser Leitfaden verwendet. Die bisherigen Codes V29.91 und V29.99 stammen aus der US-Fassung ICD-10-CM und sind in der ICD-10 der WHO nicht enthalten. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ConceptMap-aktin-cm-cda-fhir-unfallursache.html"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-cda-fhir-unfallursache"
+      },
+      "name" : "ConceptMap Notaufnahme: Unfallursache, CDA-Transitionsversion nach FHIR",
+      "description" : "Ordnet die Codes der Werteliste „Unfallursache“ (1.2.276.0.76.3.1.195.11.6) in der Version vom 2024-02-14, an die das CDA-Template der Transitionsversion bindet, den Codes der Version vom 2026-12-16 zu, die dieser Leitfaden verwendet. Die neue Version nutzt die Antwortcodes von LOINC 11375-3 „Injury intent“. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "ConceptMap-aktin-cm-prae-neurologische-auffaelligkeiten.html"
       }],
       "reference" : {
@@ -1963,7 +2011,7 @@
         "reference" : "ConceptMap/aktin-cm-prae-verdachtsdiagnosen"
       },
       "name" : "ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT",
-      "description" : "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 98 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion haben kein Ziel, weil die Werteliste die Körperregion nicht benennt.",
+      "description" : "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 142 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion sind der Region zugeordnet (wider). Die Region steht in der Beschreibung des Konzepts im ART-DECOR-Datensatz, der Schweregrad ist im Ziel nicht ausgedrückt.",
       "exampleBoolean" : false
     },
     {

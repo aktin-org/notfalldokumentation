@@ -44,7 +44,7 @@
   "title" : "Transportmethode",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-17T12:21:06+00:00",
+  "date" : "2026-12-18T14:50:57+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

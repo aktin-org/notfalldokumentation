@@ -298,6 +298,20 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>Der CDA-Leitfaden der Transitionsversion und dieser Leitfaden gehen von derselben Transaktion mit 142 Datenelementen aus. Die Abschnitte beider Dokumente sollen sich entsprechen. Mit der Version 2.0.0 ist die Episodenzusammenfassung an sechs Stellen an den CDA-Leitfaden angeglichen.</p>
 
+<div class="alert alert-warning" role="alert">
+  <p><strong>Dieselben Datenelemente, nicht immer dieselben Codes.</strong> Der CDA-Leitfaden der Transitionsversion und dieser Leitfaden bilden dieselben Datenelemente ab. Für die Terminologie gilt das nicht durchgehend, und darin liegt der wesentliche Unterschied der beiden Leitfäden.</p>
+
+  <p>Die CDA-Templates der Transitionsversion binden ihre Wertelisten statisch an eine bestimmte Version und behalten die bisherigen Codes. Die angeschlossenen Notaufnahmen liefern dadurch ohne Änderung weiter. Dieser Leitfaden stellt Codes auf SNOMED CT um, wo die bisherigen Codes keiner Standardterminologie angehörten oder einen Sachverhalt nur näherungsweise trafen. Ausnahmen mit LOINC-Antwortcodes sind dort begründet, wo SNOMED CT kein passendes Konzept hat. Beispiele:</p>
+
+  <ul>
+    <li><strong>Unfallursache:</strong> Antwortcodes von LOINC 11375-3 „Injury intent“.</li>
+    <li><strong>Unfallart Traumaregister:</strong> SNOMED CT für das unterstützte Fahrrad und das Motorrad statt V29.91 und V29.99 aus der US-Fassung ICD-10-CM.</li>
+    <li><strong>Beschwerden nach CEDIS:</strong> „Sonstiges“ als SNOMED CT 74964007 statt des Ausnahmewerts OTH, „unbekannt“ als fehlende Angabe mit <code class="language-plaintext highlighter-rouge">dataAbsentReason</code> statt UNK.</li>
+  </ul>
+
+  <p>In ART-DECOR steht die geänderte Werteliste als neue Version neben der bisherigen, die das CDA-Template weiter verwendet. Eine Umsetzung zwischen CDA und FHIR braucht für diese Wertelisten deshalb eine Zuordnung der Codes, nicht nur der Elemente. Der Leitfaden liefert sie als ConceptMaps von der bisherigen zur neuen Version: <a href="ConceptMap-aktin-cm-cda-fhir-unfallursache.html">Unfallursache</a>, <a href="ConceptMap-aktin-cm-cda-fhir-unfallart-traumaregister.html">Unfallart Traumaregister</a> und <a href="ConceptMap-aktin-cm-cda-fhir-cedis.html">Beschwerden nach CEDIS</a>. Codes, die in beiden Versionen gleich sind, gelten unverändert.</p>
+</div>
+
 <ul>
   <li><strong>Beschwerden bei Vorstellung</strong> sind ein eigener Abschnitt mit dem Code LOINC 46239-0. Bisher standen sie in der Notfallanamnese.</li>
   <li><strong>Direkter Arztkontakt</strong> hat das Profil <a href="StructureDefinition-aktin-pr-direkter-arztkontakt.html">aktin-pr-direkter-arztkontakt</a> und steht im Abschnitt Ersteinschätzung.</li>
@@ -691,8 +705,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-17 12:21:00 +0000">
-    2026-12-17
+  <span title="2026-12-18 14:50:00 +0000">
+    2026-12-18
   </span>
 
           <br/>

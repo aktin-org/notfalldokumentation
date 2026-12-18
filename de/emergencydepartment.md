@@ -85,6 +85,16 @@ Tatsächlich kommt im Fall des hier fokussierten Szenarios "Notaufnahmeregister"
 
 Der CDA-Leitfaden der Transitionsversion und dieser Leitfaden gehen von derselben Transaktion mit 142 Datenelementen aus. Die Abschnitte beider Dokumente sollen sich entsprechen. Mit der Version 2.0.0 ist die Episodenzusammenfassung an sechs Stellen an den CDA-Leitfaden angeglichen.
 
+**Dieselben Datenelemente, nicht immer dieselben Codes.** Der CDA-Leitfaden der Transitionsversion und dieser Leitfaden bilden dieselben Datenelemente ab. Für die Terminologie gilt das nicht durchgehend, und darin liegt der wesentliche Unterschied der beiden Leitfäden.
+
+Die CDA-Templates der Transitionsversion binden ihre Wertelisten statisch an eine bestimmte Version und behalten die bisherigen Codes. Die angeschlossenen Notaufnahmen liefern dadurch ohne Änderung weiter. Dieser Leitfaden stellt Codes auf SNOMED CT um, wo die bisherigen Codes keiner Standardterminologie angehörten oder einen Sachverhalt nur näherungsweise trafen. Ausnahmen mit LOINC-Antwortcodes sind dort begründet, wo SNOMED CT kein passendes Konzept hat. Beispiele:
+
+* **Unfallursache:** Antwortcodes von LOINC 11375-3 „Injury intent“.
+* **Unfallart Traumaregister:** SNOMED CT für das unterstützte Fahrrad und das Motorrad statt V29.91 und V29.99 aus der US-Fassung ICD-10-CM.
+* **Beschwerden nach CEDIS:** „Sonstiges“ als SNOMED CT 74964007 statt des Ausnahmewerts OTH, „unbekannt“ als fehlende Angabe mit `dataAbsentReason` statt UNK.
+
+In ART-DECOR steht die geänderte Werteliste als neue Version neben der bisherigen, die das CDA-Template weiter verwendet. Eine Umsetzung zwischen CDA und FHIR braucht für diese Wertelisten deshalb eine Zuordnung der Codes, nicht nur der Elemente. Der Leitfaden liefert sie als ConceptMaps von der bisherigen zur neuen Version: [Unfallursache](ConceptMap-aktin-cm-cda-fhir-unfallursache.md), [Unfallart Traumaregister](ConceptMap-aktin-cm-cda-fhir-unfallart-traumaregister.md) und [Beschwerden nach CEDIS](ConceptMap-aktin-cm-cda-fhir-cedis.md). Codes, die in beiden Versionen gleich sind, gelten unverändert.
+
 * **Beschwerden bei Vorstellung** sind ein eigener Abschnitt mit dem Code LOINC 46239-0. Bisher standen sie in der Notfallanamnese.
 * **Direkter Arztkontakt** hat das Profil [aktin-pr-direkter-arztkontakt](StructureDefinition-aktin-pr-direkter-arztkontakt.md) und steht im Abschnitt Ersteinschätzung.
 * **Wildcards** für Diagnostik und Therapie haben die Profile [aktin-pr-wildcard-diagnostik](StructureDefinition-aktin-pr-wildcard-diagnostik.md) und [aktin-pr-wildcard-therapie](StructureDefinition-aktin-pr-wildcard-therapie.md).
