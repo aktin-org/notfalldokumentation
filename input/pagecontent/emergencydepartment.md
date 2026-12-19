@@ -12,7 +12,7 @@ Neben dem **Datensatz** für das Basismodul und das Traumamodul wurden auch **se
 
 Seinerzeit wurden schließlich **Leitfäden auf der Basis der HL7 Clinical Document Architecture Release 2 (CDA)** definiert, abgestimmt und veröffentlicht. Der entwickelte HL7-CDA Implementierungsleitfaden für das Basismodul wurde in einem öffentlichen Abstimmungsverfahren im Interoperabilitätsforum positiv bewertet und erstmals im November 2015 veröffentlicht. Im Mai 2017 wurde auch das HL7-CDA des Traumamodul im Abstimmungsverfahren positiv bewertet und veröffentlicht.
 
-{% include img.html img="Aktinhistory.png" caption="Bisherige Datensätze, Szenarien und Leitfäden (Basis der HL7 Clinical Document Architecture CDA)" width="70%" %}
+{% include img.html img="Aktinhistory.png" caption="Datensätze, Leitfäden und Kommentierungsverfahren von den CDA-Modulen 2015 bis zum Kommentierungsverfahren FHIR 2.0.0 im Jahr 2027" width="100%" %}
 
 #### Heutige Implementierungen und Infrastrukturen
 
