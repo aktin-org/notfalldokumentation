@@ -3,7 +3,10 @@ Id: aktin-vs-pupillenweite
 Title: "Pupillenweite"
 Description: "Pupillenweite nach der Konzeptliste der Datenelemente 18 und 20018"
 * insert Meta
-* insert AKTIN_CS_VS_Version
+// Neue Version zum 18.12.2026: SNOMED CT ergänzt, „Unbekannt“ (UNK) ist kein Antwortwert, sondern dataAbsentReason.
+// Die Version 2015-11-17 bleibt in ART-DECOR für die CDA-Templates gültig, die sie statisch binden.
+* ^version = "2026-12-18T00:00:00"
+* ^date = "2026-12-18"
 * insert Publisher
 * ^meta.profile = $shareablevalueset
 * ^url = "http://aktin.org/fhir/ValueSet/aktin-vs-pupillenweite"

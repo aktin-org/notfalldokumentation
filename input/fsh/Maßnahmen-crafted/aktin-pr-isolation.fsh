@@ -30,7 +30,8 @@ Description: "Patient muss aufgrund einer (z.B. möglicherweise übertragbaren E
 
 * reasonCode 0..1 MS
   * ^short = "Grund der Isolation; verpflichtend, außer bei status not-done oder unknown"
-* obeys aktin-iso-1 and aktin-proc-1
+  * ^comment = "Bei status = not-done entfällt der Grund. Die Begründung „Keine Isolation“ des Datensatzes ist durch not-done ausgedrückt und wird nicht kodiert (NOTD-64)."
+* obeys aktin-iso-1 and aktin-iso-2 and aktin-proc-1
 * reasonCode.coding from aktin-vs-isolation-reason (required)
 * performed[x] 0..1 MS
   * ^short = "Zeitpunkt oder Zeitraum der Isolation, entfällt bei not-done und unknown"

@@ -10,7 +10,8 @@ Description: "Referral actions"
 * ^url = "http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions"
 * ^identifier[0].use = #official
 * ^identifier[0].system = "urn:ietf:rfc:3986"
-* ^identifier[0].value = "urn:oid:1.2.276.0.76.11.53"
+// OID korrigiert am 18.12.2026 (NOTD-58, NOTD-63): bisher stand hier die OID des Value Sets 1.2.276.0.76.11.53.
+* ^identifier[0].value = "urn:oid:1.2.276.0.76.3.1.195.5.53"
 * ^version = "2015-11-17T00:00:00"
 * ^status = #draft
 * ^experimental = false

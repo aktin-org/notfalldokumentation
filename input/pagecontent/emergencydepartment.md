@@ -80,13 +80,23 @@ Der CDA-Leitfaden der Transitionsversion und dieser Leitfaden gehen von derselbe
 <div class="alert alert-warning" role="alert" markdown="1">
 **Dieselben Datenelemente, nicht immer dieselben Codes.** Der CDA-Leitfaden der Transitionsversion und dieser Leitfaden bilden dieselben Datenelemente ab. Für die Terminologie gilt das nicht durchgehend, und darin liegt der wesentliche Unterschied der beiden Leitfäden.
 
-Die CDA-Templates der Transitionsversion binden ihre Wertelisten statisch an eine bestimmte Version und behalten die bisherigen Codes. Die angeschlossenen Notaufnahmen liefern dadurch ohne Änderung weiter. Dieser Leitfaden stellt Codes auf SNOMED CT um, wo die bisherigen Codes keiner Standardterminologie angehörten oder einen Sachverhalt nur näherungsweise trafen. Ausnahmen mit LOINC-Antwortcodes sind dort begründet, wo SNOMED CT kein passendes Konzept hat. Beispiele:
+Die CDA-Templates der Transitionsversion binden ihre Wertelisten an eine bestimmte Version und behalten die bisherigen Codes. Die angeschlossenen Notaufnahmen liefern dadurch ohne Änderung weiter. Dieser Leitfaden stellt Codes auf SNOMED CT um, wo die bisherigen Codes keiner Standardterminologie angehörten oder einen Sachverhalt nur näherungsweise trafen. Ausnahmen mit LOINC-Antwortcodes sind dort begründet, wo SNOMED CT kein passendes Konzept hat. Ausnahmewerte wie „unbekannt“ sind in FHIR keine Codes, sondern fehlende Angaben mit `dataAbsentReason`.
 
-* **Unfallursache:** Antwortcodes von LOINC 11375-3 „Injury intent“.
-* **Unfallart Traumaregister:** SNOMED CT für das unterstützte Fahrrad und das Motorrad statt V29.91 und V29.99 aus der US-Fassung ICD-10-CM.
-* **Beschwerden nach CEDIS:** „Sonstiges“ als SNOMED CT 74964007 statt des Ausnahmewerts OTH, „unbekannt“ als fehlende Angabe mit `dataAbsentReason` statt UNK.
+Eine Umsetzung zwischen CDA und FHIR braucht für die folgenden Wertelisten deshalb eine Zuordnung der Codes, nicht nur der Elemente. Der Leitfaden liefert sie als ConceptMaps. Codes, die in beiden Fassungen gleich sind, gelten unverändert und stehen nicht in den ConceptMaps.
 
-In ART-DECOR steht die geänderte Werteliste als neue Version neben der bisherigen, die das CDA-Template weiter verwendet. Eine Umsetzung zwischen CDA und FHIR braucht für diese Wertelisten deshalb eine Zuordnung der Codes, nicht nur der Elemente. Der Leitfaden liefert sie als ConceptMaps von der bisherigen zur neuen Version: [Unfallursache](ConceptMap-aktin-cm-cda-fhir-unfallursache.html), [Unfallart Traumaregister](ConceptMap-aktin-cm-cda-fhir-unfallart-traumaregister.html) und [Beschwerden nach CEDIS](ConceptMap-aktin-cm-cda-fhir-cedis.html). Codes, die in beiden Versionen gleich sind, gelten unverändert.
+| Werteliste | CDA-Transitionsversion | Dieser Leitfaden | ConceptMap |
+|---|---|---|---|
+| Transportmittel | Fahrzeugtypen KTW, RTW, NAW/NEF/ITW, RTH/ITH (Version 2015-11-17), seit NOTD-59 auch SNOMED CT | SNOMED CT (Version 2024-02-14) | [Transportmittel](ConceptMap-aktin-cm-cda-fhir-transportmittel.html) |
+| Zuweiser | eigene Codes (Version 2015-09-18) | überwiegend SNOMED CT (Version 2024-02-14) | [Zuweiser](ConceptMap-aktin-cm-cda-fhir-zuweiser.html) |
+| Typ Verlegung | Codes 1 bis 6 mit interner und externer Verlegung (Referral actions, Version 2015-11-17), seit NOTD-63 auch die neue Werteliste | interne Verlegungen 1, 3, 5, 7 und SNOMED CT für die Verlegung in ein anderes Krankenhaus (Typ Verlegung) | [Typ Verlegung](ConceptMap-aktin-cm-cda-fhir-verlegung.html) |
+| Entlassung | Codes 1 bis 6 (Discharge Disposition Codes, Version 2015-11-17) | SNOMED CT (Typ Entlassung) | [Entlassung](ConceptMap-aktin-cm-cda-fhir-entlassung.html) |
+| Beschwerden nach CEDIS | „Sonstiges“ und „Unbekannt“ als Ausnahmewerte OTH und UNK | 74964007 und `dataAbsentReason` | [Beschwerden nach CEDIS](ConceptMap-aktin-cm-cda-fhir-cedis.html) |
+| Pupillenweite, Pupillenreaktion | „Unbekannt“ als Ausnahmewert UNK | `dataAbsentReason` | [Pupillenweite](ConceptMap-aktin-cm-cda-fhir-pupillenweite.html), [Pupillenreaktion](ConceptMap-aktin-cm-cda-fhir-pupillenreaktion.html) |
+| Unfallursache | SNOMED CT und eine eigene Nachkoordination (Version 2024-02-14) | Antwortcodes von LOINC 11375-3 „Injury intent“ | [Unfallursache](ConceptMap-aktin-cm-cda-fhir-unfallursache.html) |
+| Unfallart Traumaregister | V29.91 und V29.99 aus der US-Fassung ICD-10-CM (Version 2024-08-08) | SNOMED CT für das unterstützte Fahrrad und das Motorrad | [Unfallart Traumaregister](ConceptMap-aktin-cm-cda-fhir-unfallart-traumaregister.html) |
+{:.grid}
+
+In ART-DECOR stehen die Fassungen als Versionen derselben Werteliste nebeneinander, bei der Entlassung und beim Typ Verlegung als zwei Wertelisten.
 </div>
 
 * **Beschwerden bei Vorstellung** sind ein eigener Abschnitt mit dem Code LOINC 46239-0. Bisher standen sie in der Notfallanamnese.

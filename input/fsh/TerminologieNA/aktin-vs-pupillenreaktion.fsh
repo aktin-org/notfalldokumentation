@@ -3,7 +3,10 @@ Id: aktin-vs-pupillenreaktion
 Title: "Pupillenreaktion"
 Description: "Direkte Lichtreaktion der Pupille nach der Konzeptliste der Datenelemente 19 und 20019, mit den LOINC-Antwortcodes der MII"
 * insert Meta
-* insert AKTIN_CS_VS_Version
+// Neue Version zum 18.12.2026: LOINC-Antwortcodes der MII ergänzt, „Unbekannt“ (UNK) ist kein Antwortwert, sondern dataAbsentReason.
+// Die Version 2015-11-17 bleibt in ART-DECOR für die CDA-Templates gültig, die sie statisch binden.
+* ^version = "2026-12-18T00:00:00"
+* ^date = "2026-12-18"
 * insert Publisher
 * ^meta.profile = $shareablevalueset
 * ^url = "http://aktin.org/fhir/ValueSet/aktin-vs-pupillenreaktion"
