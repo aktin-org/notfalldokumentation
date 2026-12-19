@@ -26,7 +26,7 @@ Er hat beim Training des Fußballvereins mit dem linken Fuß ein Distorsionstrau
 
 Die vom Unfallchirurgen um 16:32 Uhr erhobene Anamnese ergibt keine weiteren Vorerkrankungen und keine regelmäßigen Medikamenteneinnahmen. Es werden in Anbetracht der Verletzungsschwere nur wenige Vitalparameter wie Atemfrequenz, Herzfrequenz oder Blutdruck erhoben. An Diagnostik wird um 16:50 Uhr eine CT-Untersuchung des Sprunggelenks durchgeführt. Nach erfolgtem Ausschluss einer Fraktur wird um 17:14 Uhr als Therapie eine Sprunggelenkorthese angelegt. Er erhält Diclofenac und Ibuprofen. Der Patient wird um 17:35 Uhr in die hausärztliche Versorgung entlassen.
 
-Als Entlassungsdiagnose wird die ICD-10 S93.48 „Distorsion oberes Sprunggelenk Ligamentum fibulotalare anterius inkomplett“ gestellt (SNOMED CT 52781000087103 Sprain of anterior talofibular ligament of left ankle).
+Als Entlassungsdiagnose wird die ICD-10 S93.48 L „Distorsion oberes Sprunggelenk Ligamentum fibulotalare anterius inkomplett“ gestellt (SNOMED CT 52781000087103 Sprain of anterior talofibular ligament of left ankle).
 
 #### Für das Beispiel angenommene Angaben
 
@@ -190,7 +190,7 @@ In der Anamnese gibt Frau Radtke an, gegen 14:05 Uhr auf ebener Strecke mit dem 
 
 Das Röntgenbild des rechten Handgelenks in zwei Ebenen zeigt um 15:25 Uhr eine dislozierte distale Radiusfraktur vom Extensionstyp ohne Gelenkbeteiligung. Um 16:20 Uhr wird die Fraktur in Bruchspaltanästhesie geschlossen reponiert, um 16:35 Uhr eine dorsale Unterarmgipsschiene angelegt. Die Retentionskontrolle im Gips um 16:55 Uhr zeigt eine achsgerechte Stellung.
 
-Um 17:40 Uhr wird Frau Radtke mit der Abschlussdiagnose S52.51 „Distale Fraktur des Radius: Extensionsfraktur“ nach Hause entlassen (SNOMED CT 263199001 Fracture of distal end of radius). Sie stellt sich zur Röntgenkontrolle und zur Entscheidung über das weitere Vorgehen in der unfallchirurgischen Sprechstunde wieder vor.
+Um 17:40 Uhr wird Frau Radtke mit der Abschlussdiagnose S52.51 R „Distale Fraktur des Radius: Extensionsfraktur“, Seitenlokalisation rechts, nach Hause entlassen (SNOMED CT 18310001000004100 Fracture of distal end of right radius). Sie stellt sich zur Röntgenkontrolle und zur Entscheidung über das weitere Vorgehen in der unfallchirurgischen Sprechstunde wieder vor.
 
 ##### Für das Beispiel angenommene Angaben
 
@@ -204,7 +204,7 @@ Um 17:40 Uhr wird Frau Radtke mit der Abschlussdiagnose S52.51 „Distale Fraktu
 
 * [Episodenzusammenfassung Notaufnahmeregister zu Storyboard 3](Bundle-aktin-beispiel-transitionsversion-storyboard3.html): das Dokument der Notaufnahme mit Verweis auf das präklinische Dokument über dieselbe Einsatznummer 2024-0608-R-0212.
 
-**Was der Fall zeigt.** Erstens ist es das einzige Beispiel mit einem Fahrzeug des Verunfallten. Daraus folgt nach dem Vorschlag der Zuordnungsvorschrift die Unfallart Traumaregister, obwohl die Unfallkinetik „ebenerdiger Sturz“ in der Werteliste der Unfallart ebenfalls vorkommt. Zweitens zeigt der Fall die Verbindung beider Szenarien: Die Notfallepisode trägt die Einsatznummer des Rettungsdienstes, der Dokumentverweis zeigt auf die präklinische Episodenzusammenfassung, und die Herkunftsangabe nennt die Ressourcen, die die Notaufnahme aus der Präklinik übernommen hat (Transportmittel und Begleitung). Die Angaben zum Unfall erhebt die Notaufnahme selbst, weil sie im präklinischen Beispiel nicht erfasst sind.
+**Was der Fall zeigt.** Erstens ist es das einzige Beispiel mit einem Fahrzeug des Verunfallten. Daraus folgt nach dem Vorschlag der Zuordnungsvorschrift die Unfallart Traumaregister, obwohl die Unfallkinetik „ebenerdiger Sturz“ in der Werteliste der Unfallart ebenfalls vorkommt. Zweitens zeigt der Fall die Verbindung beider Szenarien: Die Notfallepisode trägt die Einsatznummer des Rettungsdienstes, der Dokumentverweis zeigt auf die präklinische Episodenzusammenfassung, und die Herkunftsangabe nennt die Ressourcen, die die Notaufnahme aus der Präklinik übernommen hat (Transportmittel und Begleitung). Die Angaben zum Unfall erhebt die Notaufnahme selbst, weil sie im präklinischen Beispiel nicht erfasst sind. Drittens trägt die Abschlussdiagnose die Seite zweifach: als Seitenlokalisation am ICD-10-GM-Code, wie ISiK es vorsieht, und im SNOMED-CT-Konzept selbst. Ein eigener Eintrag in `bodySite` entfällt deshalb, weil die Körperstelle bereits im Code steht.
 
 <a name="testfall-minimal"> </a>
 

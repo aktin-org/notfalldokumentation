@@ -28,6 +28,8 @@ ISiK verlangt recordedDate. Ist kein eigener Zeitpunkt dokumentiert, gilt das Er
 * insert Publisher
 * code.coding[ICD-10-GM] ^short = "ICD-10 (Datenelement 44) bzw. ICD-10 Sekundärdiagnose (Datenelement 29508)"
 * code.coding[ICD-10-GM].extension[Diagnosesicherheit] ^short = "Zusatzkennzeichen (Datenelement 20024)"
+* code.coding[ICD-10-GM].extension[Seitenlokalisation] ^short = "Seitenlokalisation (kein eigenes Datenelement)"
+* code.coding[ICD-10-GM].extension[Seitenlokalisation] ^comment = "Der Datensatz der Transitionsversion hat für die Seite der Diagnose kein eigenes Datenelement. Die Extension stammt aus ISiKDiagnose und kann angegeben werden, wenn die ICD-10-GM-Kodierung eine Seite trägt (R, L oder B). Ist zusätzlich ein lateralisiertes SNOMED-CT-Konzept angegeben, müssen beide Seitenangaben übereinstimmen. bodySite wird für die Seite nicht verwendet, wenn die Körperstelle bereits im Code enthalten ist."
 * code.text MS
 * code.text ^short = "Freitext Abschlussdiagnose (Datenelement 42)"
 * subject only Reference(AKTIN_PR_patient)

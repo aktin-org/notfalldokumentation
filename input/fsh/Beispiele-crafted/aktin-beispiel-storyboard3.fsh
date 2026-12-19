@@ -263,13 +263,16 @@ Usage: #inline
 * dosage.route = $SCT#47625008 "Intravenous route (qualifier value)"
 * dosage.dose = 1 'g' "g"
 
+// Seite der Fraktur: Seitenlokalisation am ICD-10-GM-Coding (wie in ISiK vorgesehen) und lateralisiertes SNOMED-CT-Konzept der internationalen Ausgabe (seit 2023-07-31).
+// bodySite entfällt, weil die Körperstelle im Code enthalten ist.
 Instance: SB3Diagnose
 InstanceOf: AKTIN_PR_abschlussdiagnose
 Usage: #inline
 * clinicalStatus = http://terminology.hl7.org/CodeSystem/condition-clinical#active
 * code.coding[ICD-10-GM] = http://fhir.de/CodeSystem/bfarm/icd-10-gm|2024#S52.51 "Distale Fraktur des Radius: Extensionsfraktur"
 * code.coding[ICD-10-GM].version = "2024"
-* code.coding[SNOMED-CT] = $SCT#263199001 "Fracture of distal end of radius (disorder)"
+* code.coding[ICD-10-GM].extension[Seitenlokalisation].valueCoding = $icd-seitenlokalisation#R "rechts"
+* code.coding[SNOMED-CT] = $SCT#18310001000004100 "Fracture of distal end of right radius (disorder)"
 * code.text = "Distale Radiusfraktur rechts, Extensionsfraktur, geschlossen"
 * subject.reference = "urn:uuid:acdd01f1-e7c3-51c4-8a3c-ba446c768d24"
 * encounter.reference = "urn:uuid:36d62b4f-8efa-5578-b58f-31a987d9ae84"
@@ -379,7 +382,7 @@ Instance: aktin-beispiel-transitionsversion-storyboard3
 InstanceOf: AKTIN_PR_bundle_episodenzusammenfassung_notaufnahmeregister
 Usage: #example
 Title: "Beispiel Storyboard 3: Fahrradsturz (Transitionsversion, Entwurf ohne klinische Prüfung)"
-Description: "Dokument-Bundle zu Storyboard 3, Fortsetzung des präklinischen Beispiels: Zuweisung durch den Rettungsdienst, Rettungswagen mit medizinischer Begleitung, Ersteinschätzung nach MTS (gelb), CEDIS 556, Unfallursache, Unfallkinetik, Fahrzeug des Verunfallten (Fahrrad) und daraus abgeleitete Unfallart Traumaregister (V19), Vitalparameter mit Schmerz, zwei Röntgenuntersuchungen, Reposition und Gipsschiene, Metamizol, Abschlussdiagnose S52.51, Entlassung mit Wiedervorstellung. Entwurf ohne klinische Prüfung."
+Description: "Dokument-Bundle zu Storyboard 3, Fortsetzung des präklinischen Beispiels: Zuweisung durch den Rettungsdienst, Rettungswagen mit medizinischer Begleitung, Ersteinschätzung nach MTS (gelb), CEDIS 556, Unfallursache, Unfallkinetik, Fahrzeug des Verunfallten (Fahrrad) und daraus abgeleitete Unfallart Traumaregister (V19), Vitalparameter mit Schmerz, zwei Röntgenuntersuchungen, Reposition und Gipsschiene, Metamizol, Abschlussdiagnose S52.51 mit Seitenlokalisation rechts, Entlassung mit Wiedervorstellung. Entwurf ohne klinische Prüfung."
 * identifier.system = "urn:ietf:rfc:3986"
 * identifier.value = "urn:uuid:3c1b8282-cf5e-5041-85e1-26327ab0a875"
 * timestamp = "2024-06-08T17:40:00+02:00"

@@ -201,12 +201,15 @@ Usage: #inline
 * context.reference = "urn:uuid:5ea648a0-ffec-40c2-9a4d-4b3fef4035c6"
 * effectiveDateTime = "2024-01-17T17:14:00+01:00"
 
+// Seite der Verletzung: Seitenlokalisation am ICD-10-GM-Coding (wie in ISiK vorgesehen) und lateralisiertes SNOMED-CT-Konzept der internationalen Ausgabe (seit 2025-09-01).
+// bodySite entfällt, weil die Körperstelle im Code enthalten ist.
 Instance: SB1Diagnose
 InstanceOf: AKTIN_PR_abschlussdiagnose
 Usage: #inline
 * clinicalStatus = http://terminology.hl7.org/CodeSystem/condition-clinical#active
 * code.coding[ICD-10-GM] = http://fhir.de/CodeSystem/bfarm/icd-10-gm|2024#S93.48 "Verstauchung und Zerrung des oberen Sprunggelenkes: Sonstige Teile"
 * code.coding[ICD-10-GM].version = "2024"
+* code.coding[ICD-10-GM].extension[Seitenlokalisation].valueCoding = $icd-seitenlokalisation#L "links"
 * code.coding[SNOMED-CT] = $SCT#52781000087103 "Sprain of anterior talofibular ligament of left ankle (disorder)"
 * code.text = "Distorsion oberes Sprunggelenk, Ligamentum fibulotalare anterius, inkomplett"
 * subject.reference = "urn:uuid:28a37ffe-ac85-4bbe-98e8-bb3cd75dc8c2"
