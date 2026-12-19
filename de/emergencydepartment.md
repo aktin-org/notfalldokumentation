@@ -18,7 +18,7 @@ Seinerzeit wurden schließlich **Leitfäden auf der Basis der HL7 Clinical Docum
 
 ![](Aktinhistory.png)
 
-***Abbildung: **Bisherige Datensätze, Szenarien und Leitfäden (Basis der HL7 Clinical Document Architecture CDA)*
+***Abbildung: **Datensätze, Leitfäden und Kommentierungsverfahren von den CDA-Modulen 2015 bis zum Kommentierungsverfahren FHIR 2.0.0 im Jahr 2027*
 
 #### Heutige Implementierungen und Infrastrukturen
 

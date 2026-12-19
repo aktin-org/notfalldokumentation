@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-verdachtsdiagnosen",
   "status" : "draft",
-  "date" : "2026-12-19T14:47:36+00:00",
+  "date" : "2026-12-19T16:05:22+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
