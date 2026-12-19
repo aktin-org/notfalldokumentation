@@ -140,6 +140,13 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-abs
       "short" : "ICD-10 (Datenelement 44) bzw. ICD-10 Sekundärdiagnose (Datenelement 29508)"
     },
     {
+      "id" : "Condition.code.coding:ICD-10-GM.extension:Seitenlokalisation",
+      "path" : "Condition.code.coding.extension",
+      "sliceName" : "Seitenlokalisation",
+      "short" : "Seitenlokalisation (kein eigenes Datenelement)",
+      "comment" : "Der Datensatz der Transitionsversion hat für die Seite der Diagnose kein eigenes Datenelement. Die Extension stammt aus ISiKDiagnose und kann angegeben werden, wenn die ICD-10-GM-Kodierung eine Seite trägt (R, L oder B). Ist zusätzlich ein lateralisiertes SNOMED-CT-Konzept angegeben, müssen beide Seitenangaben übereinstimmen. bodySite wird für die Seite nicht verwendet, wenn die Körperstelle bereits im Code enthalten ist."
+    },
+    {
       "id" : "Condition.code.coding:ICD-10-GM.extension:Diagnosesicherheit",
       "path" : "Condition.code.coding.extension",
       "sliceName" : "Diagnosesicherheit",

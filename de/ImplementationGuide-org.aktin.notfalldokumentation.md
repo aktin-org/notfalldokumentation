@@ -1291,7 +1291,7 @@
         "reference" : "Bundle/aktin-beispiel-transitionsversion-storyboard3"
       },
       "name" : "Beispiel Storyboard 3: Fahrradsturz (Transitionsversion, Entwurf ohne klinische Prüfung)",
-      "description" : "Dokument-Bundle zu Storyboard 3, Fortsetzung des präklinischen Beispiels: Zuweisung durch den Rettungsdienst, Rettungswagen mit medizinischer Begleitung, Ersteinschätzung nach MTS (gelb), CEDIS 556, Unfallursache, Unfallkinetik, Fahrzeug des Verunfallten (Fahrrad) und daraus abgeleitete Unfallart Traumaregister (V19), Vitalparameter mit Schmerz, zwei Röntgenuntersuchungen, Reposition und Gipsschiene, Metamizol, Abschlussdiagnose S52.51, Entlassung mit Wiedervorstellung. Entwurf ohne klinische Prüfung.",
+      "description" : "Dokument-Bundle zu Storyboard 3, Fortsetzung des präklinischen Beispiels: Zuweisung durch den Rettungsdienst, Rettungswagen mit medizinischer Begleitung, Ersteinschätzung nach MTS (gelb), CEDIS 556, Unfallursache, Unfallkinetik, Fahrzeug des Verunfallten (Fahrrad) und daraus abgeleitete Unfallart Traumaregister (V19), Vitalparameter mit Schmerz, zwei Röntgenuntersuchungen, Reposition und Gipsschiene, Metamizol, Abschlussdiagnose S52.51 mit Seitenlokalisation rechts, Entlassung mit Wiedervorstellung. Entwurf ohne klinische Prüfung.",
       "exampleCanonical" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-bundle-episodenzusammenfassung-notaufnahmeregister"
     },
     {

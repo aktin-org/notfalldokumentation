@@ -45,7 +45,7 @@
   "title" : "Zuweiser",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-19T13:58:09+00:00",
+  "date" : "2026-12-19T14:47:36+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

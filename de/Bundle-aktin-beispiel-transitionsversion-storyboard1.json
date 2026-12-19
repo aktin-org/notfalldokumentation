@@ -944,6 +944,14 @@
       },
       "code" : {
         "coding" : [{
+          "extension" : [{
+            "url" : "http://fhir.de/StructureDefinition/seitenlokalisation",
+            "valueCoding" : {
+              "system" : "http://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_SEITENLOKALISATION",
+              "code" : "L",
+              "display" : "links"
+            }
+          }],
           "system" : "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
           "version" : "2024",
           "code" : "S93.48",

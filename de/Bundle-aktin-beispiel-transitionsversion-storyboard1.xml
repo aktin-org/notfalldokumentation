@@ -934,6 +934,13 @@
         </clinicalStatus>
         <code>
           <coding>
+            <extension url="http://fhir.de/StructureDefinition/seitenlokalisation">
+              <valueCoding>
+                <system value="http://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_ICD_SEITENLOKALISATION"/>
+                <code value="L"/>
+                <display value="links"/>
+              </valueCoding>
+            </extension>
             <system value="http://fhir.de/CodeSystem/bfarm/icd-10-gm"/>
             <version value="2024"/>
             <code value="S93.48"/>
