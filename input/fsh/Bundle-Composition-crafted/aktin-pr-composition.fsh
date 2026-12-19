@@ -181,6 +181,12 @@ Ressource die Composition ist.
       Unfallart,
       AKTIN_PR_unfallart_trauma_register)
   * insert SectionEntrySliceDefRules (
+      Fahrzeug,
+      0..1,
+      Fahrzeug des Verunfallten,
+      Fahrzeug des Verunfallten,
+      AKTIN_PR_fahrzeug_des_verunfallten)
+  * insert SectionEntrySliceDefRules (
       Substanzeinfluss,
       0..1,
       Substanzeinfluss,

@@ -6,6 +6,7 @@ Die Beispiele dieses Leitfadens folgen Storyboards. Ein Storyboard erzählt eine
 | [Storyboard 2: Urosepsis](#storyboard2) | Notaufnahme | [Episodenzusammenfassung](Bundle-aktin-beispiel-transitionsversion-storyboard2.html) | 42 | 31 |
 | [Storyboard 2, Urosepsis (Rettungsdiensteinsatz)](#storyboard2-praeklinik) | Präklinik | [QuestionnaireResponse](QuestionnaireResponse-aktin-beispiel-prae-storyboard2-qr.html), [präklinische Episodenzusammenfassung](Bundle-aktin-beispiel-prae-storyboard2.html) | 46, davon 40 Priorität 1 | 29 |
 | [Storyboard 3, Fahrradsturz (Rettungsdiensteinsatz)](#storyboard3-praeklinik), Entwurf ohne klinische Prüfung | Präklinik | [QuestionnaireResponse](QuestionnaireResponse-aktin-beispiel-prae-trauma-qr.html) | 48, davon 43 Priorität 1 | 30 |
+| [Storyboard 3, Fahrradsturz (Notaufnahme)](#storyboard3-notaufnahme), Entwurf ohne klinische Prüfung | Notaufnahme | [Episodenzusammenfassung](Bundle-aktin-beispiel-transitionsversion-storyboard3.html) | 46 | 29 |
 | [Analgesie im Einsatz](#testfall-minimal) | Präklinik | Testfall im Repository | 13, davon 12 Priorität 1 | 10 |
 {: .table .table-bordered .table-condensed}
 
@@ -13,7 +14,7 @@ Die Beispiele dieses Leitfadens folgen Storyboards. Ein Storyboard erzählt eine
 
 „FHIR-Ressourcen im Dokument“ zählt alle Einträge des Dokument-Bundles einschließlich der Composition. Es entstehen weniger Ressourcen als Datenelemente, weil mehrere Elemente in eine Ressource eingehen: in der Präklinik Name, Geschlecht und Geburtsdatum in die Person, in beiden Szenarien systolischer und diastolischer Wert in den Blutdruck, Summe und Einzelwerte in die Glasgow Coma Scale.
 
-Die Storyboards 1 und 2 beschreiben typische Verläufe in der Notaufnahme. Die präklinischen Verläufe sind für diesen Leitfaden entworfen. Alle Personen und Kennungen sind fiktiv.
+Die Storyboards 1 und 2 beschreiben typische Verläufe in der Notaufnahme. Die präklinischen Verläufe und der Verlauf von Storyboard 3 in der Notaufnahme sind für diesen Leitfaden entworfen. Storyboard 3 erzählt einen Fall durchgehend vom Rettungsdiensteinsatz bis zur Entlassung aus der Notaufnahme. Alle Personen und Kennungen sind fiktiv.
 
 <a name="storyboard1"> </a>
 
@@ -136,7 +137,9 @@ Beide Instanzen bilden ein Paar. Die [FHIR Mapping Language Module](fmlmodules.h
 
 <a name="storyboard3-praeklinik"> </a>
 
-### Storyboard 3, Fahrradsturz mit Verdacht auf Unterarmfraktur (Rettungsdiensteinsatz)
+### Storyboard 3, Fahrradsturz mit Verdacht auf Unterarmfraktur (Rettungsdiensteinsatz und Notaufnahme)
+
+#### Rettungsdiensteinsatz
 
 <div class="alert alert-warning" role="alert" markdown="1">
 **Entwurf ohne klinische Prüfung.** Dieser Verlauf ist für den Leitfaden entworfen. Messwerte, Medikation und Dosis sind angenommen und klinisch nicht geprüft.
@@ -162,20 +165,46 @@ Um 14:58 Uhr übergibt die Besatzung die Patientin in der Notaufnahme. Der Absch
 - Blutdruck 128/80 mmHg, Herzfrequenz 84/min
 - Schmerz 3 auf der numerischen Skala
 
-#### Für das Beispiel angenommene Angaben
+##### Für das Beispiel angenommene Angaben
 
 - Alle Angaben zur Person, die Projekt-ID des Standorts und die Einsatznummer sind fiktiv
 - Eine Versichertennummer ist nicht erfasst
 - Die Schienung steht nur in der Erzählung. Maßnahmen gehören nicht zur ersten Umsetzungsstufe und fehlen in der QuestionnaireResponse
 - Die QuestionnaireResponse ist ein Auszug und trägt den Status `in-progress`
 
-#### Beispiel-Instanzen
+##### Beispiel-Instanzen
 
 * [QuestionnaireResponse zum Beispiel Präklinik Trauma](QuestionnaireResponse-aktin-beispiel-prae-trauma-qr.html): die Erfassung im Notfalleinsatzprotokoll.
 
 Die Transformation erzeugt aus dieser QuestionnaireResponse ein Dokument mit 30 Ressourcen: 16 Einträge im Abschnitt Vitalparameter und Scores, sechs im Abschnitt Befunde, eine Verdachtsdiagnose und zwei Gaben im Abschnitt Medikation. Das Dokument ist noch nicht als Beispiel-Instanz veröffentlicht.
 
 **Was der Fall zeigt.** Die Verdachtsdiagnose trägt den Code 2702 der Spezifikation. Sein Anzeigename lautet nur „mittel“. Dass die obere Extremität gemeint ist, ergibt sich allein aus dem Code. Im Dokument steht deshalb als Text der Diagnose „mittel“. Der Punkt ist der Sektion zur Entscheidung vorgelegt.
+
+<a name="storyboard3-notaufnahme"> </a>
+
+#### Notaufnahme
+
+Nach der Übergabe um 14:58 Uhr schätzt die Pflege die Patientin um 15:03 Uhr nach dem Manchester Triage System als „gelb“ ein, Präsentationsdiagramm „Extremitätenprobleme“. Das Leitsymptom ist die Verletzung der oberen Extremität (CEDIS 556). Die Vitalparameter sind stabil: Atemfrequenz 16/min, SpO₂ 98 %, Blutdruck 126/78 mmHg, Herzfrequenz 82/min, GCS 15. Der Schmerz liegt bei 4 auf der numerischen Skala. Die Patientin erhält um 15:10 Uhr 1 g Metamizol intravenös.
+
+In der Anamnese gibt Frau Radtke an, gegen 14:05 Uhr auf ebener Strecke mit dem Fahrrad gestürzt zu sein und sich mit der ausgestreckten rechten Hand abgestützt zu haben. Sie trug einen Helm, ein Kopfanprall wird verneint. Vorerkrankungen und Dauermedikation bestehen nicht. Die Notaufnahme dokumentiert Unfallursache „Unfall“, Unfallkinetik „ebenerdiger Sturz“ und als Fahrzeug der Verunfallten „Fahrrad“.
+
+Das Röntgenbild des rechten Handgelenks in zwei Ebenen zeigt um 15:25 Uhr eine dislozierte distale Radiusfraktur vom Extensionstyp ohne Gelenkbeteiligung. Um 16:20 Uhr wird die Fraktur in Bruchspaltanästhesie geschlossen reponiert, um 16:35 Uhr eine dorsale Unterarmgipsschiene angelegt. Die Retentionskontrolle im Gips um 16:55 Uhr zeigt eine achsgerechte Stellung.
+
+Um 17:40 Uhr wird Frau Radtke mit der Abschlussdiagnose S52.51 „Distale Fraktur des Radius: Extensionsfraktur“ nach Hause entlassen (SNOMED CT 263199001 Fracture of distal end of radius). Sie stellt sich zur Röntgenkontrolle und zur Entscheidung über das weitere Vorgehen in der unfallchirurgischen Sprechstunde wieder vor.
+
+##### Für das Beispiel angenommene Angaben
+
+- Patienten-ID, Versichertennummer, Fall- und Episodennummer sind fiktiv. Die Versichertennummer liegt erst in der Notaufnahme vor
+- Unfallzeitpunkt 14:05 Uhr
+- Alle Zeiten, Befunde und Maßnahmen in der Notaufnahme
+- Die Unfallart Traumaregister „Verkehr – Fahrrad“ (V19) ist abgeleitet, nach dem Vorschlag der Zuordnungsvorschrift, der der Sektion vorliegt: Ist ein Straßenfahrzeug dokumentiert, entscheidet das Fahrzeug, nicht die Unfallkinetik
+- Der Verweis auf das präklinische Dokument trägt eine fiktive Adresse
+
+##### Beispiel-Instanzen
+
+* [Episodenzusammenfassung Notaufnahmeregister zu Storyboard 3](Bundle-aktin-beispiel-transitionsversion-storyboard3.html): das Dokument der Notaufnahme mit Verweis auf das präklinische Dokument über dieselbe Einsatznummer 2024-0608-R-0212.
+
+**Was der Fall zeigt.** Erstens ist es das einzige Beispiel mit einem Fahrzeug des Verunfallten. Daraus folgt nach dem Vorschlag der Zuordnungsvorschrift die Unfallart Traumaregister, obwohl die Unfallkinetik „ebenerdiger Sturz“ in der Werteliste der Unfallart ebenfalls vorkommt. Zweitens zeigt der Fall die Verbindung beider Szenarien: Die Notfallepisode trägt die Einsatznummer des Rettungsdienstes, der Dokumentverweis zeigt auf die präklinische Episodenzusammenfassung, und die Herkunftsangabe nennt die Ressourcen, die die Notaufnahme aus der Präklinik übernommen hat (Transportmittel und Begleitung). Die Angaben zum Unfall erhebt die Notaufnahme selbst, weil sie im präklinischen Beispiel nicht erfasst sind.
 
 <a name="testfall-minimal"> </a>
 
