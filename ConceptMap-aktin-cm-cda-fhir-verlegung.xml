@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-cda-fhir-verlegung"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-cda-fhir-verlegung</b></p><a name="aktin-cm-cda-fhir-verlegung"> </a><a name="hcaktin-cm-cda-fhir-verlegung"> </a><p>This mapping does not specify any particular context of use.</p><br/><p>Mapping from <a href="CodeSystem-aktin-cs-referral-actions.html">Referral actions (Code System)</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>2 (extern: OP / Intervention (z.B. Herzkatheter, Endoskopie, ...))</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>429202003 (Transfer of care to hospital (procedure))</td><td>Die Art der Weiterbehandlung im anderen Krankenhaus ist im Ziel nicht ausgedrückt.</td></tr><tr><td>4 (extern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke))</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>429202003 (Transfer of care to hospital (procedure))</td><td>Die Art der Weiterbehandlung im anderen Krankenhaus ist im Ziel nicht ausgedrückt.</td></tr><tr><td>6 (extern: Normalstation)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>429202003 (Transfer of care to hospital (procedure))</td><td>Die Art der Weiterbehandlung im anderen Krankenhaus ist im Ziel nicht ausgedrückt.</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-verlegung"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.3.24.9"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM_cda_fhir_verlegung"/>
+  <title value="ConceptMap Notaufnahme: Typ Verlegung, CDA-Transitionsversion nach FHIR"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-18"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „Referral actions“ (1.2.276.0.76.11.53) in der Version vom 2015-11-17 den Codes der Werteliste „Typ Verlegung“ (1.2.276.0.76.3.1.195.11.26) zu, die dieser Leitfaden verwendet. Das CDA-Template der Transitionsversion lässt beide Wertelisten zu (NOTD-58, NOTD-63). Die internen Verlegungen 1, 3 und 5 sind in beiden gleich und stehen nicht in der ConceptMap."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved."/>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="2"/>
+      <display value="extern: OP / Intervention (z.B. Herzkatheter, Endoskopie, ...)"/>
+      <target>
+        <code value="429202003"/>
+        <display value="Transfer of care to hospital (procedure)"/>
+        <equivalence value="wider"/>
+        <comment value="Die Art der Weiterbehandlung im anderen Krankenhaus ist im Ziel nicht ausgedrückt."/>
+      </target>
+    </element>
+    <element>
+      <code value="4"/>
+      <display value="extern: Überwachung (ICU / IMC / Chest-Pain-Unit / Stroke)"/>
+      <target>
+        <code value="429202003"/>
+        <display value="Transfer of care to hospital (procedure)"/>
+        <equivalence value="wider"/>
+        <comment value="Die Art der Weiterbehandlung im anderen Krankenhaus ist im Ziel nicht ausgedrückt."/>
+      </target>
+    </element>
+    <element>
+      <code value="6"/>
+      <display value="extern: Normalstation"/>
+      <target>
+        <code value="429202003"/>
+        <display value="Transfer of care to hospital (procedure)"/>
+        <equivalence value="wider"/>
+        <comment value="Die Art der Weiterbehandlung im anderen Krankenhaus ist im Ziel nicht ausgedrückt."/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

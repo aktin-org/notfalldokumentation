@@ -1,0 +1,110 @@
+{
+  "resourceType" : "ConceptMap",
+  "id" : "aktin-cm-cda-fhir-transportmittel",
+  "language" : "de",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap aktin-cm-cda-fhir-transportmittel</b></p><a name=\"aktin-cm-cda-fhir-transportmittel\"> </a><a name=\"hcaktin-cm-cda-fhir-transportmittel\"> </a><p>This mapping does not specify any particular context of use.</p><br/><p><b>Group 1 </b>Mapping from <code>urn:oid:1.2.276.0.76.3.1.195.5.41</code> to<a href=\"http://hl7.org/fhir/R4/codesystem-snomedct.html\">SNOMED CT (all versions)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>1 (KTW)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td>44613004 (Ground transport ambulance (physical object))</td><td>Der Fahrzeugtyp ist im Ziel nicht ausgedrückt.</td></tr><tr><td>2 (RTW)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td>44613004 (Ground transport ambulance (physical object))</td><td>Der Fahrzeugtyp ist im Ziel nicht ausgedrückt.</td></tr><tr><td>3 (NAW/NEF/ITW)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td>44613004 (Ground transport ambulance (physical object))</td><td>Der Fahrzeugtyp ist im Ziel nicht ausgedrückt.</td></tr><tr><td>4 (RTH/ITH)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider\" title=\"wider\">maps to wider concept</a></td><td>73957001 (Air transport ambulance, device (physical object))</td><td>Der Fahrzeugtyp ist im Ziel nicht ausgedrückt.</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href=\"http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html\">NullFlavor</a> to<a href=\"http://hl7.org/fhir/R4/codesystem-snomedct.html\">SNOMED CT (all versions)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>NA (not applicable)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>260413007 (None (qualifier value))</td><td>„Ohne“ Transportmittel des Gesundheitswesens.</td></tr><tr><td>OTH (other)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>74964007 (Other (qualifier value))</td><td/></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-transportmittel",
+  "identifier" : {
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.3.24.4"
+  },
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM__cda_fhir_transportmittel",
+  "title" : "ConceptMap Notaufnahme: Transportmittel, CDA-Transitionsversion nach FHIR",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-18",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Ordnet die Codes der Werteliste „Transportmethode“ (1.2.276.0.76.11.41) in der Version vom 2015-11-17 den SNOMED-CT-Codes der Version vom 2024-02-14 zu, die dieser Leitfaden verwendet. Das CDA-Template der Transitionsversion lässt beide Versionen zu (NOTD-59, NOTD-62). Die Unterscheidung der Fahrzeugtypen geht bei der Zuordnung verloren. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved.",
+  "group" : [{
+    "source" : "urn:oid:1.2.276.0.76.3.1.195.5.41",
+    "target" : "http://snomed.info/sct",
+    "element" : [{
+      "code" : "1",
+      "display" : "KTW",
+      "target" : [{
+        "code" : "44613004",
+        "display" : "Ground transport ambulance (physical object)",
+        "equivalence" : "wider",
+        "comment" : "Der Fahrzeugtyp ist im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "2",
+      "display" : "RTW",
+      "target" : [{
+        "code" : "44613004",
+        "display" : "Ground transport ambulance (physical object)",
+        "equivalence" : "wider",
+        "comment" : "Der Fahrzeugtyp ist im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "3",
+      "display" : "NAW/NEF/ITW",
+      "target" : [{
+        "code" : "44613004",
+        "display" : "Ground transport ambulance (physical object)",
+        "equivalence" : "wider",
+        "comment" : "Der Fahrzeugtyp ist im Ziel nicht ausgedrückt."
+      }]
+    },
+    {
+      "code" : "4",
+      "display" : "RTH/ITH",
+      "target" : [{
+        "code" : "73957001",
+        "display" : "Air transport ambulance, device (physical object)",
+        "equivalence" : "wider",
+        "comment" : "Der Fahrzeugtyp ist im Ziel nicht ausgedrückt."
+      }]
+    }]
+  },
+  {
+    "source" : "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+    "target" : "http://snomed.info/sct",
+    "element" : [{
+      "code" : "NA",
+      "display" : "not applicable",
+      "target" : [{
+        "code" : "260413007",
+        "display" : "None (qualifier value)",
+        "equivalence" : "equivalent",
+        "comment" : "„Ohne“ Transportmittel des Gesundheitswesens."
+      }]
+    },
+    {
+      "code" : "OTH",
+      "display" : "other",
+      "target" : [{
+        "code" : "74964007",
+        "display" : "Other (qualifier value)",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  }]
+}

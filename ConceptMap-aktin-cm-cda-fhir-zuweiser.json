@@ -1,0 +1,106 @@
+{
+  "resourceType" : "ConceptMap",
+  "id" : "aktin-cm-cda-fhir-zuweiser",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap aktin-cm-cda-fhir-zuweiser</b></p><a name=\"aktin-cm-cda-fhir-zuweiser\"> </a><a name=\"hcaktin-cm-cda-fhir-zuweiser\"> </a><p>This mapping does not specify any particular context of use.</p><br/><p><b>Group 1 </b>Mapping from <a href=\"CodeSystem-aktin-cs-zuweiser.html\">Zuweiser (Code System)</a> to<a href=\"http://hl7.org/fhir/R4/codesystem-snomedct.html\">SNOMED CT (all versions)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>VAP (Vertragsarzt/Praxis)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>305931005 (Referral by general practitioner (procedure))</td><td>Der Vertragsarzt umfasst auch Fachärztinnen und Fachärzte, das Ziel nennt die Allgemeinmedizin.</td></tr><tr><td>RD (Rettungsdienst)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>397721007 (Referral by Accident and Emergency (procedure))</td><td/></tr><tr><td>NA (Notarzt)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>305925007 (Referral by Accident and Emergency doctor (procedure))</td><td/></tr><tr><td>KLINV (Klinik/Verlegung)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>107724000 (Patient transfer (procedure))</td><td/></tr><tr><td>NPHYS (Zuweisung nicht durch Arzt)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact\" title=\"inexact\">maps loosely to</a></td><td>183877003 (Private referral (procedure))</td><td>Die neue Version bezeichnet den Wert als „ohne“.</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href=\"http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html\">NullFlavor</a> to<a href=\"http://hl7.org/fhir/R4/codesystem-snomedct.html\">SNOMED CT (all versions)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>OTH (other)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>74964007 (Other (qualifier value))</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-zuweiser",
+  "identifier" : {
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.3.24.5"
+  },
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM__cda_fhir_zuweiser",
+  "title" : "ConceptMap Notaufnahme: Zuweiser, CDA-Transitionsversion nach FHIR",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-18",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Ordnet die Codes der Werteliste „Zuweiser“ (1.2.276.0.76.11.42) in der Version vom 2015-09-18, an die das CDA-Template der Transitionsversion bindet, den Codes der Version vom 2024-02-14 zu, die dieser Leitfaden verwendet. Die Zuordnung folgt den deutschen Bezeichnungen der neuen Version. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved.",
+  "group" : [{
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-zuweiser",
+    "target" : "http://snomed.info/sct",
+    "element" : [{
+      "code" : "VAP",
+      "display" : "Vertragsarzt/Praxis",
+      "target" : [{
+        "code" : "305931005",
+        "display" : "Referral by general practitioner (procedure)",
+        "equivalence" : "equivalent",
+        "comment" : "Der Vertragsarzt umfasst auch Fachärztinnen und Fachärzte, das Ziel nennt die Allgemeinmedizin."
+      }]
+    },
+    {
+      "code" : "RD",
+      "display" : "Rettungsdienst",
+      "target" : [{
+        "code" : "397721007",
+        "display" : "Referral by Accident and Emergency (procedure)",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "NA",
+      "display" : "Notarzt",
+      "target" : [{
+        "code" : "305925007",
+        "display" : "Referral by Accident and Emergency doctor (procedure)",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "KLINV",
+      "display" : "Klinik/Verlegung",
+      "target" : [{
+        "code" : "107724000",
+        "display" : "Patient transfer (procedure)",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "NPHYS",
+      "display" : "Zuweisung nicht durch Arzt",
+      "target" : [{
+        "code" : "183877003",
+        "display" : "Private referral (procedure)",
+        "equivalence" : "inexact",
+        "comment" : "Die neue Version bezeichnet den Wert als „ohne“."
+      }]
+    }]
+  },
+  {
+    "source" : "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+    "target" : "http://snomed.info/sct",
+    "element" : [{
+      "code" : "OTH",
+      "display" : "other",
+      "target" : [{
+        "code" : "74964007",
+        "display" : "Other (qualifier value)",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  }]
+}

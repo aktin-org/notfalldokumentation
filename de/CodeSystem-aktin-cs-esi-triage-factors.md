@@ -39,7 +39,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "title" : "ESI-Triagefaktoren (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-18T15:21:39+00:00",
+  "date" : "2026-12-19T13:58:09+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

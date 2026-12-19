@@ -178,7 +178,8 @@
   "type" : "CodeSystem",
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-cedis30",
   "version" : "2.0.0",
-  "name" : "AKTIN_CS_cedis30"
+  "name" : "AKTIN_CS_cedis30",
+  "oids" : ["1.2.276.0.76.5.439"]
 },
 {
   "id" : "aktin-cs-circulation-zugang2",
@@ -735,7 +736,7 @@
   "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-referral-actions",
   "version" : "2.0.0",
   "name" : "Referral_actions",
-  "oids" : ["1.2.276.0.76.11.53"]
+  "oids" : ["1.2.276.0.76.3.1.195.5.53"]
 },
 {
   "id" : "aktin-cs-rettungsdienstlicher-transport",
@@ -1000,6 +1001,38 @@
   "oids" : ["2.16.840.1.113883.2.6.60.3.24.3"]
 },
 {
+  "id" : "aktin-cm-cda-fhir-entlassung",
+  "type" : "ConceptMap",
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-entlassung",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM__cda_fhir_entlassung",
+  "oids" : ["2.16.840.1.113883.2.6.60.3.24.6"]
+},
+{
+  "id" : "aktin-cm-cda-fhir-pupillenreaktion",
+  "type" : "ConceptMap",
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-pupillenreaktion",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM__cda_fhir_pupillenreaktion",
+  "oids" : ["2.16.840.1.113883.2.6.60.3.24.8"]
+},
+{
+  "id" : "aktin-cm-cda-fhir-pupillenweite",
+  "type" : "ConceptMap",
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-pupillenweite",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM__cda_fhir_pupillenweite",
+  "oids" : ["2.16.840.1.113883.2.6.60.3.24.7"]
+},
+{
+  "id" : "aktin-cm-cda-fhir-transportmittel",
+  "type" : "ConceptMap",
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-transportmittel",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM__cda_fhir_transportmittel",
+  "oids" : ["2.16.840.1.113883.2.6.60.3.24.4"]
+},
+{
   "id" : "aktin-cm-cda-fhir-unfallart-traumaregister",
   "type" : "ConceptMap",
   "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-unfallart-traumaregister",
@@ -1014,6 +1047,22 @@
   "version" : "2.0.0",
   "name" : "AKTIN_CM__cda_fhir_unfallursache",
   "oids" : ["2.16.840.1.113883.2.6.60.3.24.1"]
+},
+{
+  "id" : "aktin-cm-cda-fhir-verlegung",
+  "type" : "ConceptMap",
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-verlegung",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM_cda_fhir_verlegung",
+  "oids" : ["2.16.840.1.113883.2.6.60.3.24.9"]
+},
+{
+  "id" : "aktin-cm-cda-fhir-zuweiser",
+  "type" : "ConceptMap",
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-zuweiser",
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM__cda_fhir_zuweiser",
+  "oids" : ["2.16.840.1.113883.2.6.60.3.24.5"]
 },
 {
   "id" : "aktin-cm-medikamente-applikationsweg",

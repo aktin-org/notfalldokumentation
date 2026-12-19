@@ -32,14 +32,14 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "identifier" : [{
     "use" : "official",
     "system" : "urn:ietf:rfc:3986",
-    "value" : "urn:oid:1.2.276.0.76.11.53"
+    "value" : "urn:oid:1.2.276.0.76.3.1.195.5.53"
   }],
   "version" : "2.0.0",
   "name" : "Referral_actions",
   "title" : "Referral actions (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-18T15:21:39+00:00",
+  "date" : "2026-12-19T13:58:09+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

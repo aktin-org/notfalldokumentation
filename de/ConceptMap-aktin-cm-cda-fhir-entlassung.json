@@ -1,0 +1,105 @@
+{
+  "resourceType" : "ConceptMap",
+  "id" : "aktin-cm-cda-fhir-entlassung",
+  "language" : "de",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap aktin-cm-cda-fhir-entlassung</b></p><a name=\"aktin-cm-cda-fhir-entlassung\"> </a><a name=\"hcaktin-cm-cda-fhir-entlassung\"> </a><p>This mapping does not specify any particular context of use.</p><br/><p><b>Group 1 </b>Mapping from <a href=\"CodeSystem-aktin-cs-andere-entlassungsarten.html\">Andere Entlassungsarten (Code System)</a> to<a href=\"http://hl7.org/fhir/R4/codesystem-snomedct.html\">SNOMED CT (all versions)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>1 (Tod)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>371828006 (Patient deceased during stay (discharge status = dead) (finding))</td></tr><tr><td>2 (Entlassung gegen ärztlichen Rat)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>225928004 (Patient self-discharge against medical advice (procedure))</td></tr><tr><td>3 (Behandlung durch Pat. abgebrochen)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>34596002 (Patient discharge, elopement (procedure))</td></tr><tr><td>4 (Entlassung nach Hause)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>306689006 (Discharge to home (procedure))</td></tr><tr><td>5 (Entlassung zu weiterbehandelnden Arzt)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>183515008 (Referral to physician (procedure))</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href=\"http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html\">NullFlavor</a> to<a href=\"http://hl7.org/fhir/R4/codesystem-snomedct.html\">SNOMED CT (all versions)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>OTH (other)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>74964007 (Other (qualifier value))</td></tr></table></div>"
+  },
+  "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-entlassung",
+  "identifier" : {
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:oid:2.16.840.1.113883.2.6.60.3.24.6"
+  },
+  "version" : "2.0.0",
+  "name" : "AKTIN_CM__cda_fhir_entlassung",
+  "title" : "ConceptMap Notaufnahme: Entlassung, CDA-Transitionsversion nach FHIR",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-18",
+  "publisher" : "AKTIN e.V.",
+  "contact" : [{
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org"
+    }]
+  },
+  {
+    "name" : "AKTIN e.V.",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.aktin.org/"
+    }]
+  }],
+  "description" : "Ordnet die Codes der Werteliste „Discharge Disposition Codes“ (1.2.276.0.76.11.56) in der Version vom 2015-11-17, an die das CDA-Template der Transitionsversion (encompassingEncounter) bindet, den Codes der Werteliste „Typ Entlassung“ (1.2.276.0.76.3.1.195.11.7) zu, die dieser Leitfaden verwendet. Die Zuordnung folgt den deutschen Bezeichnungen der neuen Werteliste. Der Code 6 „kein Arztkontakt“ ist in beiden gleich.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "DEU"
+    }]
+  }],
+  "copyright" : "This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved.",
+  "group" : [{
+    "source" : "http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten",
+    "target" : "http://snomed.info/sct",
+    "element" : [{
+      "code" : "1",
+      "display" : "Tod",
+      "target" : [{
+        "code" : "371828006",
+        "display" : "Patient deceased during stay (discharge status = dead) (finding)",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "2",
+      "display" : "Entlassung gegen ärztlichen Rat",
+      "target" : [{
+        "code" : "225928004",
+        "display" : "Patient self-discharge against medical advice (procedure)",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "3",
+      "display" : "Behandlung durch Pat. abgebrochen",
+      "target" : [{
+        "code" : "34596002",
+        "display" : "Patient discharge, elopement (procedure)",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "4",
+      "display" : "Entlassung nach Hause",
+      "target" : [{
+        "code" : "306689006",
+        "display" : "Discharge to home (procedure)",
+        "equivalence" : "equivalent"
+      }]
+    },
+    {
+      "code" : "5",
+      "display" : "Entlassung zu weiterbehandelnden Arzt",
+      "target" : [{
+        "code" : "183515008",
+        "display" : "Referral to physician (procedure)",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  },
+  {
+    "source" : "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+    "target" : "http://snomed.info/sct",
+    "element" : [{
+      "code" : "OTH",
+      "display" : "other",
+      "target" : [{
+        "code" : "74964007",
+        "display" : "Other (qualifier value)",
+        "equivalence" : "equivalent"
+      }]
+    }]
+  }]
+}

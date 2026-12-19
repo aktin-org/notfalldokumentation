@@ -4,7 +4,7 @@
 
 **Usages:**
 
-* Examples for this Profil: [Bundle/aktin-beispiel-transitionsversion-storyboard1](Bundle-aktin-beispiel-transitionsversion-storyboard1.md) and [Bundle/aktin-beispiel-transitionsversion-storyboard2](Bundle-aktin-beispiel-transitionsversion-storyboard2.md)
+* Examples for this Profil: [Bundle/aktin-beispiel-transitionsversion-storyboard1](Bundle-aktin-beispiel-transitionsversion-storyboard1.md), [Bundle/aktin-beispiel-transitionsversion-storyboard2](Bundle-aktin-beispiel-transitionsversion-storyboard2.md) and [Bundle/aktin-beispiel-transitionsversion-storyboard3](Bundle-aktin-beispiel-transitionsversion-storyboard3.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/org.aktin.notfalldokumentation|current/StructureDefinition/StructureDefinition-aktin-pr-bundle-episodenzusammenfassung-notaufnahmeregister.json)
 
@@ -65,7 +65,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-bun
   "name" : "AKTIN_PR_bundle_episodenzusammenfassung_notaufnahmeregister",
   "title" : "Bundle (Episodenzusammenfassung Notaufnahmeregister)",
   "status" : "draft",
-  "date" : "2026-12-18T15:21:39+00:00",
+  "date" : "2026-12-19T13:58:09+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

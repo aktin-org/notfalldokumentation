@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-cda-fhir-transportmittel"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-cda-fhir-transportmittel</b></p><a name="aktin-cm-cda-fhir-transportmittel"> </a><a name="hcaktin-cm-cda-fhir-transportmittel"> </a><p>This mapping does not specify any particular context of use.</p><br/><p><b>Group 1 </b>Mapping from <code>urn:oid:1.2.276.0.76.3.1.195.5.41</code> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>1 (KTW)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>44613004 (Ground transport ambulance (physical object))</td><td>Der Fahrzeugtyp ist im Ziel nicht ausgedrückt.</td></tr><tr><td>2 (RTW)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>44613004 (Ground transport ambulance (physical object))</td><td>Der Fahrzeugtyp ist im Ziel nicht ausgedrückt.</td></tr><tr><td>3 (NAW/NEF/ITW)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>44613004 (Ground transport ambulance (physical object))</td><td>Der Fahrzeugtyp ist im Ziel nicht ausgedrückt.</td></tr><tr><td>4 (RTH/ITH)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-wider" title="wider">maps to wider concept</a></td><td>73957001 (Air transport ambulance, device (physical object))</td><td>Der Fahrzeugtyp ist im Ziel nicht ausgedrückt.</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html">NullFlavor</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>NA (not applicable)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>260413007 (None (qualifier value))</td><td>„Ohne“ Transportmittel des Gesundheitswesens.</td></tr><tr><td>OTH (other)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>74964007 (Other (qualifier value))</td><td/></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-transportmittel"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.3.24.4"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM__cda_fhir_transportmittel"/>
+  <title value="ConceptMap Notaufnahme: Transportmittel, CDA-Transitionsversion nach FHIR"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-18"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „Transportmethode“ (1.2.276.0.76.11.41) in der Version vom 2015-11-17 den SNOMED-CT-Codes der Version vom 2024-02-14 zu, die dieser Leitfaden verwendet. Das CDA-Template der Transitionsversion lässt beide Versionen zu (NOTD-59, NOTD-62). Die Unterscheidung der Fahrzeugtypen geht bei der Zuordnung verloren. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved."/>
+  <group>
+    <source value="urn:oid:1.2.276.0.76.3.1.195.5.41"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="1"/>
+      <display value="KTW"/>
+      <target>
+        <code value="44613004"/>
+        <display value="Ground transport ambulance (physical object)"/>
+        <equivalence value="wider"/>
+        <comment value="Der Fahrzeugtyp ist im Ziel nicht ausgedrückt."/>
+      </target>
+    </element>
+    <element>
+      <code value="2"/>
+      <display value="RTW"/>
+      <target>
+        <code value="44613004"/>
+        <display value="Ground transport ambulance (physical object)"/>
+        <equivalence value="wider"/>
+        <comment value="Der Fahrzeugtyp ist im Ziel nicht ausgedrückt."/>
+      </target>
+    </element>
+    <element>
+      <code value="3"/>
+      <display value="NAW/NEF/ITW"/>
+      <target>
+        <code value="44613004"/>
+        <display value="Ground transport ambulance (physical object)"/>
+        <equivalence value="wider"/>
+        <comment value="Der Fahrzeugtyp ist im Ziel nicht ausgedrückt."/>
+      </target>
+    </element>
+    <element>
+      <code value="4"/>
+      <display value="RTH/ITH"/>
+      <target>
+        <code value="73957001"/>
+        <display value="Air transport ambulance, device (physical object)"/>
+        <equivalence value="wider"/>
+        <comment value="Der Fahrzeugtyp ist im Ziel nicht ausgedrückt."/>
+      </target>
+    </element>
+  </group>
+  <group>
+    <source value="http://terminology.hl7.org/CodeSystem/v3-NullFlavor"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="NA"/>
+      <display value="not applicable"/>
+      <target>
+        <code value="260413007"/>
+        <display value="None (qualifier value)"/>
+        <equivalence value="equivalent"/>
+        <comment value="„Ohne“ Transportmittel des Gesundheitswesens."/>
+      </target>
+    </element>
+    <element>
+      <code value="OTH"/>
+      <display value="other"/>
+      <target>
+        <code value="74964007"/>
+        <display value="Other (qualifier value)"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

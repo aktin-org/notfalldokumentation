@@ -73,7 +73,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-epi
   "name" : "AKTIN_PR_episodenzusammenfassung_notaufnahmeregister",
   "title" : "Composition (Episodenzusammenfassung Notaufnahmeregister)",
   "status" : "draft",
-  "date" : "2026-12-18T15:21:39+00:00",
+  "date" : "2026-12-19T13:58:09+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -592,6 +592,19 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-epi
       "type" : [{
         "code" : "Reference",
         "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-unfallart-trauma-register"]
+      }]
+    },
+    {
+      "id" : "Composition.section:sectionNotfallanamnese.entry:Fahrzeug",
+      "path" : "Composition.section.entry",
+      "sliceName" : "Fahrzeug",
+      "short" : "Fahrzeug des Verunfallten",
+      "definition" : "Fahrzeug des Verunfallten",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://aktin.org/fhir/StructureDefinition/aktin-pr-fahrzeug-des-verunfallten"]
       }]
     },
     {

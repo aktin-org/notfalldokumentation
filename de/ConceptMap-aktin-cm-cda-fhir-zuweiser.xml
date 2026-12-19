@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-cda-fhir-zuweiser"/>
+  <language value="de"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-cda-fhir-zuweiser</b></p><a name="aktin-cm-cda-fhir-zuweiser"> </a><a name="hcaktin-cm-cda-fhir-zuweiser"> </a><p>This mapping does not specify any particular context of use.</p><br/><p><b>Group 1 </b>Mapping from <a href="CodeSystem-aktin-cs-zuweiser.html">Zuweiser (Code System)</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>VAP (Vertragsarzt/Praxis)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>305931005 (Referral by general practitioner (procedure))</td><td>Der Vertragsarzt umfasst auch Fachärztinnen und Fachärzte, das Ziel nennt die Allgemeinmedizin.</td></tr><tr><td>RD (Rettungsdienst)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>397721007 (Referral by Accident and Emergency (procedure))</td><td/></tr><tr><td>NA (Notarzt)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>305925007 (Referral by Accident and Emergency doctor (procedure))</td><td/></tr><tr><td>KLINV (Klinik/Verlegung)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>107724000 (Patient transfer (procedure))</td><td/></tr><tr><td>NPHYS (Zuweisung nicht durch Arzt)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-inexact" title="inexact">maps loosely to</a></td><td>183877003 (Private referral (procedure))</td><td>Die neue Version bezeichnet den Wert als „ohne“.</td></tr></table><hr/><p><b>Group 2 </b>Mapping from <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html">NullFlavor</a> to<a href="http://hl7.org/fhir/R4/codesystem-snomedct.html">SNOMED CT (all versions)</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td></tr><tr><td>OTH (other)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>74964007 (Other (qualifier value))</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-zuweiser"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.3.24.5"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM__cda_fhir_zuweiser"/>
+  <title value="ConceptMap Notaufnahme: Zuweiser, CDA-Transitionsversion nach FHIR"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-18"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet die Codes der Werteliste „Zuweiser“ (1.2.276.0.76.11.42) in der Version vom 2015-09-18, an die das CDA-Template der Transitionsversion bindet, den Codes der Version vom 2024-02-14 zu, die dieser Leitfaden verwendet. Die Zuordnung folgt den deutschen Bezeichnungen der neuen Version. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <copyright value="This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved."/>
+  <group>
+    <source value="http://aktin.org/fhir/CodeSystem/aktin-cs-zuweiser"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="VAP"/>
+      <display value="Vertragsarzt/Praxis"/>
+      <target>
+        <code value="305931005"/>
+        <display value="Referral by general practitioner (procedure)"/>
+        <equivalence value="equivalent"/>
+        <comment value="Der Vertragsarzt umfasst auch Fachärztinnen und Fachärzte, das Ziel nennt die Allgemeinmedizin."/>
+      </target>
+    </element>
+    <element>
+      <code value="RD"/>
+      <display value="Rettungsdienst"/>
+      <target>
+        <code value="397721007"/>
+        <display value="Referral by Accident and Emergency (procedure)"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="NA"/>
+      <display value="Notarzt"/>
+      <target>
+        <code value="305925007"/>
+        <display value="Referral by Accident and Emergency doctor (procedure)"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="KLINV"/>
+      <display value="Klinik/Verlegung"/>
+      <target>
+        <code value="107724000"/>
+        <display value="Patient transfer (procedure)"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+    <element>
+      <code value="NPHYS"/>
+      <display value="Zuweisung nicht durch Arzt"/>
+      <target>
+        <code value="183877003"/>
+        <display value="Private referral (procedure)"/>
+        <equivalence value="inexact"/>
+        <comment value="Die neue Version bezeichnet den Wert als „ohne“."/>
+      </target>
+    </element>
+  </group>
+  <group>
+    <source value="http://terminology.hl7.org/CodeSystem/v3-NullFlavor"/>
+    <target value="http://snomed.info/sct"/>
+    <element>
+      <code value="OTH"/>
+      <display value="other"/>
+      <target>
+        <code value="74964007"/>
+        <display value="Other (qualifier value)"/>
+        <equivalence value="equivalent"/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>

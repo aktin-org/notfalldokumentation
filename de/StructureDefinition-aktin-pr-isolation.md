@@ -138,6 +138,13 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-iso
         "source" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-isolation"
       },
       {
+        "key" : "aktin-iso-2",
+        "severity" : "error",
+        "human" : "Bei status = not-done (keine Isolation) DARF kein Grund der Isolation angegeben sein, entsprechend negationInd=true ohne Begründung im CDA (NOTD-64).",
+        "expression" : "status = 'not-done' implies reasonCode.empty()",
+        "source" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-isolation"
+      },
+      {
         "key" : "aktin-proc-1",
         "severity" : "error",
         "human" : "Bei status = completed MUSS ein Durchführungszeitpunkt angegeben sein.",
@@ -190,6 +197,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-iso
       "id" : "Procedure.reasonCode",
       "path" : "Procedure.reasonCode",
       "short" : "Grund der Isolation; verpflichtend, außer bei status not-done oder unknown",
+      "comment" : "Bei status = not-done entfällt der Grund. Die Begründung „Keine Isolation“ des Datensatzes ist durch not-done ausgedrückt und wird nicht kodiert (NOTD-64).",
       "max" : "1",
       "mustSupport" : true
     },

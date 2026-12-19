@@ -57,8 +57,8 @@
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.28"],
     "uses" : {
     },
-    "ConceptMap-aktin-cm-prae-neurologische-auffaelligkeiten.html" : "ConceptMap Präklinik: Akute neurologische Auffälligkeiten (DIVI/MIND 7.1) nach SNOMED CT",
-    "ValueSet-aktin-vs-akute-neurologische-auffaelligkeiten-zns-pns.html" : "Akute neurologische Auffälligkeiten (ZNS, PNS)"
+    "ValueSet-aktin-vs-akute-neurologische-auffaelligkeiten-zns-pns.html" : "Akute neurologische Auffälligkeiten (ZNS, PNS)",
+    "ConceptMap-aktin-cm-prae-neurologische-auffaelligkeiten.html" : "ConceptMap Präklinik: Akute neurologische Auffälligkeiten (DIVI/MIND 7.1) nach SNOMED CT"
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-akute-neurologische-auffaelligkeiten-zns-pns-2",
@@ -117,7 +117,8 @@
     "oids" : ["1.2.276.0.76.3.1.195.5.56"],
     "uses" : {
     },
-    "ValueSet-aktin-vs-discharge-disposition.html" : "Typ Entlassung"
+    "ValueSet-aktin-vs-discharge-disposition.html" : "Typ Entlassung",
+    "ConceptMap-aktin-cm-cda-fhir-entlassung.html" : "ConceptMap Notaufnahme: Entlassung, CDA-Transitionsversion nach FHIR"
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-anmeldung-wo",
@@ -165,8 +166,8 @@
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.43"],
     "uses" : {
     },
-    "ConceptMap-aktin-cm-prae-gcs-augen.html" : "ConceptMap Präklinik: GCS Augenöffnen (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
-    "ValueSet-aktin-vs-augen-oeffnen.html" : "Augen öffnen"
+    "ValueSet-aktin-vs-augen-oeffnen.html" : "Augen öffnen",
+    "ConceptMap-aktin-cm-prae-gcs-augen.html" : "ConceptMap Präklinik: GCS Augenöffnen (DIVI/MIND 7.1) nach LOINC-Antwortcodes"
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beatmung",
@@ -214,8 +215,8 @@
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.45"],
     "uses" : {
     },
-    "ValueSet-aktin-vs-beste-motorische-reaktion.html" : "Beste motorische Reaktion",
-    "ConceptMap-aktin-cm-prae-gcs-motorik.html" : "ConceptMap Präklinik: GCS beste motorische Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes"
+    "ConceptMap-aktin-cm-prae-gcs-motorik.html" : "ConceptMap Präklinik: GCS beste motorische Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
+    "ValueSet-aktin-vs-beste-motorische-reaktion.html" : "Beste motorische Reaktion"
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-beste-verbale-reaktion",
@@ -227,8 +228,8 @@
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.44"],
     "uses" : {
     },
-    "ValueSet-aktin-vs-beste-verbale-reaktion.html" : "Beste verbale Reaktion",
-    "ConceptMap-aktin-cm-prae-gcs-verbal.html" : "ConceptMap Präklinik: GCS beste verbale Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes"
+    "ConceptMap-aktin-cm-prae-gcs-verbal.html" : "ConceptMap Präklinik: GCS beste verbale Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
+    "ValueSet-aktin-vs-beste-verbale-reaktion.html" : "Beste verbale Reaktion"
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-bewusstseinslage",
@@ -240,8 +241,8 @@
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.26"],
     "uses" : {
     },
-    "ValueSet-aktin-vs-bewusstseinslage.html" : "Bewusstseinslage",
-    "ConceptMap-aktin-cm-prae-bewusstseinslage.html" : "ConceptMap Präklinik: Bewusstseinslage (DIVI/MIND 7.1) nach SNOMED CT"
+    "ConceptMap-aktin-cm-prae-bewusstseinslage.html" : "ConceptMap Präklinik: Bewusstseinslage (DIVI/MIND 7.1) nach SNOMED CT",
+    "ValueSet-aktin-vs-bewusstseinslage.html" : "Bewusstseinslage"
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-blutzucker",
@@ -262,6 +263,7 @@
     "name" : "AKTIN_CS_cedis30",
     "title" : "CEDIS Presenting Complaint List 3.0 (Code System)",
     "description" : "CEDIS Presenting Complaint List 3.0 (URI 1.2.276.0.76.11.61--20160221000000)\nLegenda\n* CEDIS = Canadian Emergency Department Information System;\n* ICD-10 = International Classification of Diseases and Related Health Problems, 10th revision;\n* ENT = ear, nose and throat;\n* URTI = upper respiratory tract infection;\n* NOS = not otherwise specified;\n* UTI = urinary tract infection;\n* CVA = congenital ventricular aneurysm.",
+    "oids" : ["1.2.276.0.76.5.439"],
     "uses" : {
     },
     "ValueSet-aktin-vs-cedis30.html" : "CEDIS Presenting Complaint List 3.0"
@@ -434,8 +436,8 @@
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.21"],
     "uses" : {
     },
-    "ValueSet-aktin-vs-geschlecht-des-patienten.html" : "Geschlecht des Patienten",
-    "ConceptMap-aktin-cm-prae-geschlecht.html" : "ConceptMap Präklinik: Geschlecht des Patienten (DIVI/MIND 7.1) nach administrativem Geschlecht"
+    "ConceptMap-aktin-cm-prae-geschlecht.html" : "ConceptMap Präklinik: Geschlecht des Patienten (DIVI/MIND 7.1) nach administrativem Geschlecht",
+    "ValueSet-aktin-vs-geschlecht-des-patienten.html" : "Geschlecht des Patienten"
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-gesichert-geschaetzt",
@@ -508,11 +510,11 @@
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.84"],
     "uses" : {
     },
-    "ConceptMap-aktin-cm-medikamente-wirkstoff.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach Wirkstoff (SNOMED CT)",
-    "ConceptMap-aktin-cm-medikamente-atc.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach ATC",
-    "ConceptMap-aktin-cm-medikamente-applikationsweg.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach Applikationsweg (SNOMED CT)",
+    "ValueSet-aktin-vs-infusionen.html" : "Infusionen",
     "ValueSet-aktin-vs-prae-medikamente-infusionen.html" : "Medikamente und Infusionen (DIVI/MIND 7.1)",
-    "ValueSet-aktin-vs-infusionen.html" : "Infusionen"
+    "ConceptMap-aktin-cm-medikamente-atc.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach ATC",
+    "ConceptMap-aktin-cm-medikamente-wirkstoff.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach Wirkstoff (SNOMED CT)",
+    "ConceptMap-aktin-cm-medikamente-applikationsweg.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach Applikationsweg (SNOMED CT)"
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-instabile-verletzung",
@@ -573,8 +575,8 @@
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.38"],
     "uses" : {
     },
-    "ConceptMap-aktin-cm-prae-atmung.html" : "ConceptMap Präklinik: Klinische Befunde Atmung (DIVI/MIND 7.1) nach SNOMED CT",
-    "ValueSet-aktin-vs-klinische-befunde-atmung.html" : "Klinische Befunde Atmung"
+    "ValueSet-aktin-vs-klinische-befunde-atmung.html" : "Klinische Befunde Atmung",
+    "ConceptMap-aktin-cm-prae-atmung.html" : "ConceptMap Präklinik: Klinische Befunde Atmung (DIVI/MIND 7.1) nach SNOMED CT"
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-kollaps-beobachtet-durch",
@@ -622,8 +624,8 @@
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.42"],
     "uses" : {
     },
-    "ConceptMap-aktin-cm-prae-lichtreaktion.html" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach LOINC",
-    "ValueSet-aktin-vs-lichtreaktion.html" : "Lichtreaktion"
+    "ValueSet-aktin-vs-lichtreaktion.html" : "Lichtreaktion",
+    "ConceptMap-aktin-cm-prae-lichtreaktion.html" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach LOINC"
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-lichtreaktion-rechts",
@@ -672,10 +674,10 @@
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.83"],
     "uses" : {
     },
-    "ConceptMap-aktin-cm-medikamente-wirkstoff.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach Wirkstoff (SNOMED CT)",
-    "ConceptMap-aktin-cm-medikamente-atc.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach ATC",
-    "ConceptMap-aktin-cm-medikamente-applikationsweg.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach Applikationsweg (SNOMED CT)",
     "ValueSet-aktin-vs-prae-medikamente-infusionen.html" : "Medikamente und Infusionen (DIVI/MIND 7.1)",
+    "ConceptMap-aktin-cm-medikamente-atc.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach ATC",
+    "ConceptMap-aktin-cm-medikamente-wirkstoff.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach Wirkstoff (SNOMED CT)",
+    "ConceptMap-aktin-cm-medikamente-applikationsweg.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach Applikationsweg (SNOMED CT)",
     "ValueSet-aktin-vs-medikamente.html" : "Medikamente"
   },
   {
@@ -1051,8 +1053,8 @@
     "oids" : ["2.16.840.1.113883.2.6.60.9.5.47"],
     "uses" : {
     },
-    "ValueSet-aktin-vs-pupillenweite-rechts.html" : "Pupillenweite rechts",
-    "ConceptMap-aktin-cm-prae-pupillenweite-seite.html" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC"
+    "ConceptMap-aktin-cm-prae-pupillenweite-seite.html" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC",
+    "ValueSet-aktin-vs-pupillenweite-rechts.html" : "Pupillenweite rechts"
   },
   {
     "url" : "http://aktin.org/fhir/CodeSystem/aktin-cs-reanimation-ja",
@@ -1097,9 +1099,10 @@
     "name" : "Referral_actions",
     "title" : "Referral actions (Code System)",
     "description" : "Referral actions",
-    "oids" : ["1.2.276.0.76.11.53"],
+    "oids" : ["1.2.276.0.76.3.1.195.5.53"],
     "uses" : {
     },
+    "ConceptMap-aktin-cm-cda-fhir-verlegung.html" : "ConceptMap Notaufnahme: Typ Verlegung, CDA-Transitionsversion nach FHIR",
     "ValueSet-aktin-vs-referral-actions.html" : "Typ Verlegung"
   },
   {
@@ -1484,6 +1487,7 @@
     "oids" : ["1.2.276.0.76.5.440"],
     "uses" : {
     },
+    "ConceptMap-aktin-cm-cda-fhir-zuweiser.html" : "ConceptMap Notaufnahme: Zuweiser, CDA-Transitionsversion nach FHIR",
     "ValueSet-aktin-vs-referral-setting.html" : "Zuweiser"
   },
   {
@@ -1507,8 +1511,8 @@
     "description" : "Dieses CodeSystem beschreibt fachliche Rollen von Diagnosen und Prozedurbezügen im Versorgungskontext. Es dient der semantischen Einordnung, welche Relevanz eine Diagnose innerhalb eines Kontakts oder Abrechnungsfalls hat.",
     "uses" : {
     },
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/DiagnoseTyp" : "DiagnoseTyp ValueSet",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/Diagnosesubtyp" : "Diagnosesubtyp ValueSet"
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/Diagnosesubtyp" : "Diagnosesubtyp ValueSet",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/DiagnoseTyp" : "DiagnoseTyp ValueSet"
   },
   {
     "url" : "http://fhir.de/CodeSystem/Kontaktebene",
@@ -1596,8 +1600,8 @@
     "description" : "Dieses CodeSystem ergänzt die allgemeinen Identifier-Typen um im deutschen Basisprofil benötigte fachliche Identifierkategorien. Es dient der präzisen Typisierung national gebräuchlicher Kennungen.",
     "uses" : {
     },
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/identifier-type-de-basis" : "Identifier Type DeBasis ValueSet",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/identifier-type-kvid-de-basis" : "Identifier Type Kvid DeBasis ValueSet"
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/identifier-type-kvid-de-basis" : "Identifier Type Kvid DeBasis ValueSet",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/identifier-type-de-basis" : "Identifier Type DeBasis ValueSet"
   },
   {
     "url" : "http://fhir.de/CodeSystem/kontaktart-de",
@@ -1667,8 +1671,8 @@
     "oids" : ["2.16.840.1.113883.4.642.4.2"],
     "uses" : {
     },
-    "http://hl7.org/fhir/R4/valueset-administrative-gender.html" : "AdministrativeGender",
-    "ConceptMap-aktin-cm-prae-geschlecht.html" : "ConceptMap Präklinik: Geschlecht des Patienten (DIVI/MIND 7.1) nach administrativem Geschlecht"
+    "ConceptMap-aktin-cm-prae-geschlecht.html" : "ConceptMap Präklinik: Geschlecht des Patienten (DIVI/MIND 7.1) nach administrativem Geschlecht",
+    "http://hl7.org/fhir/R4/valueset-administrative-gender.html" : "AdministrativeGender"
   },
   {
     "url" : "http://hl7.org/fhir/allergy-intolerance-category",
@@ -2041,8 +2045,8 @@
     "oids" : ["2.16.840.1.113883.6.3"],
     "uses" : {
     },
-    "ValueSet-aktin-vs-fahrzeug-des-verunfallten.html" : "Fahrzeug des Verunfallten",
-    "ValueSet-aktin-vs-unfallart-traumaregister.html" : "Unfallart Traumaregister"
+    "ValueSet-aktin-vs-unfallart-traumaregister.html" : "Unfallart Traumaregister",
+    "ValueSet-aktin-vs-fahrzeug-des-verunfallten.html" : "Fahrzeug des Verunfallten"
   },
   {
     "url" : "http://hl7.org/fhir/sid/icd-10-cm",
@@ -2078,30 +2082,30 @@
     "oids" : ["2.16.840.1.113883.6.1"],
     "uses" : {
     },
-    "ValueSet-aktin-vs-substances-used.html" : "Substanz-Einfluss",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/glasgow-coma-score-verbal" : "VS Score Glasgow Coma Score Verbal",
-    "ConceptMap-aktin-cm-prae-pupillenweite-seite.html" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC",
-    "http://hl7.org/fhir/R4/valueset-document-classcodes.html" : "Document Class Value Set",
-    "ConceptMap-aktin-cm-prae-lichtreaktion.html" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach LOINC",
-    "ConceptMap-aktin-cm-prae-gcs-augen.html" : "ConceptMap Präklinik: GCS Augenöffnen (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
-    "http://hl7.org/fhir/R4/valueset-c80-doc-typecodes.html" : "Document Type Value Set",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/ISiKSpecificKernTempLoincVS" : "ISiK Specific Kerntemperatur LOINC ValueSet",
-    "ValueSet-aktin-vs-accident-reason-snomed.html" : "Unfallursache (Notaufnahme)",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/mii-vs-icu-code-oservation-pupillenform-loinc" : "MII VS ICU Code Observation Pupillenform LOINC",
     "ConceptMap-aktin-cm-prae-gcs-motorik.html" : "ConceptMap Präklinik: GCS beste motorische Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
-    "ConceptMap-aktin-cm-cda-fhir-unfallursache.html" : "ConceptMap Notaufnahme: Unfallursache, CDA-Transitionsversion nach FHIR",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/glasgow-coma-score-motor" : "VS Score Glasgow Coma Score Motor",
-    "http://hl7.org/fhir/R4/valueset-observation-codes.html" : "LOINC Codes",
     "ValueSet-aktin-vs-generic-5level-triage-system.html" : "Generic five level triage system",
     "ConceptMap-aktin-cm-prae-lichtreaktion-seite.html" : "ConceptMap Präklinik: Lichtreaktion je Seite (DIVI/MIND 7.1) nach LOINC",
-    "http://hl7.org/fhir/R4/valueset-doc-typecodes.html" : "FHIR Document Type Codes",
-    "http://hl7.org/fhir/R4/valueset-doc-section-codes.html" : "Document Section Codes",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/SchwangerschaftsstatusVS" : "Schwangerschaftsstatus Valueset",
     "ConceptMap-aktin-cm-prae-gcs-verbal.html" : "ConceptMap Präklinik: GCS beste verbale Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
+    "ConceptMap-aktin-cm-prae-pupillenweite-seite.html" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/glasgow-coma-score-verbal" : "VS Score Glasgow Coma Score Verbal",
+    "http://hl7.org/fhir/R4/valueset-c80-doc-typecodes.html" : "Document Type Value Set",
+    "ValueSet-aktin-vs-substances-used.html" : "Substanz-Einfluss",
+    "http://hl7.org/fhir/R4/valueset-document-classcodes.html" : "Document Class Value Set",
+    "ConceptMap-aktin-cm-prae-lichtreaktion.html" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach LOINC",
     "ValueSet-aktin-vs-unfallart-traumaregister.html" : "Unfallart Traumaregister",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/ISiKSpecificKernTempLoincVS" : "ISiK Specific Kerntemperatur LOINC ValueSet",
     "ValueSet-aktin-vs-accident-type.html" : "Unfallkinetik",
     "ValueSet-aktin-vs-pupillenreaktion.html" : "Pupillenreaktion",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/glasgow-coma-score-motor" : "VS Score Glasgow Coma Score Motor",
+    "ConceptMap-aktin-cm-cda-fhir-unfallursache.html" : "ConceptMap Notaufnahme: Unfallursache, CDA-Transitionsversion nach FHIR",
+    "http://hl7.org/fhir/R4/valueset-doc-section-codes.html" : "Document Section Codes",
     "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/glasgow-coma-score-eye" : "VS Score Glasgow Coma Score Eye",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/SchwangerschaftsstatusVS" : "Schwangerschaftsstatus Valueset"
+    "ValueSet-aktin-vs-accident-reason-snomed.html" : "Unfallursache (Notaufnahme)",
+    "http://hl7.org/fhir/R4/valueset-doc-typecodes.html" : "FHIR Document Type Codes",
+    "ConceptMap-aktin-cm-prae-gcs-augen.html" : "ConceptMap Präklinik: GCS Augenöffnen (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/mii-vs-icu-code-oservation-pupillenform-loinc" : "MII VS ICU Code Observation Pupillenform LOINC",
+    "http://hl7.org/fhir/R4/valueset-observation-codes.html" : "LOINC Codes"
   },
   {
     "url" : "http://snomed.info/sct",
@@ -2113,98 +2117,102 @@
     "oids" : ["2.16.840.1.113883.6.96"],
     "uses" : {
     },
+    "http://hl7.org/fhir/R4/valueset-procedure-reason.html" : "Procedure Reason Codes",
     "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/mii-vs-icu-code-observation-pupillensymmetrie" : "MII VS ICU Code Observation Pupillensymmetrie",
-    "http://hl7.org/fhir/R4/valueset-reason-medication-not-given-codes.html" : "SNOMED CT Reason Medication Not Given Codes",
-    "ValueSet-aktin-vs-cedis30.html" : "CEDIS Presenting Complaint List 3.0",
-    "ConceptMap-aktin-cm-prae-pupillenweite.html" : "ConceptMap Präklinik: Pupillenweite ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT",
-    "ValueSet-aktin-vs-injury-body-regions.html" : "Körperregionen der Verletzung",
-    "http://hl7.org/fhir/R4/valueset-medication-as-needed-reason.html" : "SNOMED CT Medication As Needed Reason Codes",
-    "ValueSet-aktin-vs-prae-extremitaet.html" : "Extremität mit Seitenangabe",
-    "ConceptMap-aktin-cm-prae-verdachtsdiagnosen.html" : "ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/VitalSignDE-Atemfrequenz-SNOMED-CT" : "VitalSignDE_Atemfrequenz_SNOMED_CT",
-    "http://hl7.org/fhir/R4/valueset-c80-practice-codes.html" : "Practice Setting Code Value Set",
-    "ConceptMap-aktin-cm-medikamente-wirkstoff.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach Wirkstoff (SNOMED CT)",
-    "http://hl7.org/fhir/R4/valueset-administration-method-codes.html" : "SNOMED CT Administration Method Codes",
-    "ValueSet-aktin-vs-untersuchungsregion-roentgen.html" : "Untersuchungsregion Röntgen (Entwurf)",
-    "http://hl7.org/fhir/R4/valueset-allergyintolerance-code.html" : "AllergyIntolerance Substance/Product, Condition and Negation Codes",
-    "http://hl7.org/fhir/R4/valueset-procedure-followup.html" : "Procedure Follow up Codes (SNOMED CT)",
-    "http://hl7.org/fhir/R4/valueset-c80-facilitycodes.html" : "Facility Type Code Value Set",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/DiagnosesSCT" : "DiagnosesSCT",
-    "http://hl7.org/fhir/R4/valueset-body-site.html" : "SNOMED CT Body Structures",
-    "ConceptMap-aktin-cm-prae-bewusstseinslage.html" : "ConceptMap Präklinik: Bewusstseinslage (DIVI/MIND 7.1) nach SNOMED CT",
-    "ValueSet-aktin-vs-unfallart-traumaregister.html" : "Unfallart Traumaregister",
-    "ValueSet-aktin-vs-isolation-procedure-types.html" : "Isolationstypen",
-    "http://hl7.org/fhir/R4/valueset-encounter-reason.html" : "Encounter Reason Codes",
-    "http://hl7.org/fhir/R4/valueset-condition-severity.html" : "Condition/Diagnosis Severity",
-    "http://hl7.org/fhir/R4/valueset-procedure-not-performed-reason.html" : "Procedure Not Performed Reason (SNOMED-CT)",
-    "ValueSet-aktin-vs-referral-setting.html" : "Zuweiser",
-    "ValueSet-aktin-vs-accident-type.html" : "Unfallkinetik",
-    "ValueSet-aktin-vs-prae-ekg-befund-sct.html" : "EKG-Befund (SNOMED CT)",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/SctRouteOfAdministration" : "SctRouteOfAdministration",
-    "http://hl7.org/fhir/R4/valueset-substance-code.html" : "Substance Code",
-    "ValueSet-aktin-vs-used-triage-system.html" : "Used Triage System",
-    "ValueSet-aktin-vs-prae-atmung-sct.html" : "Klinische Befunde Atmung (SNOMED CT)",
-    "ConceptMap-aktin-cm-prae-extremitaetenbewegung.html" : "ConceptMap Präklinik: Extremitätenbewegung (DIVI/MIND 7.1) nach SNOMED CT",
-    "ValueSet-aktin-vs-transportmethod.html" : "Transportmethode",
-    "ValueSet-aktin-vs-complaint-dynamics.html" : "Beschwerdedynamik",
-    "http://hl7.org/fhir/R4/valueset-manifestation-or-symptom.html" : "Manifestation and Symptom Codes",
-    "ValueSet-aktin-vs-prae-herzrhythmus-sct.html" : "Regelmäßigkeit des Herzrhythmus (SNOMED CT)",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/mii-vs-icu-bodysite-observation-pupillenbefund" : "MII VS ICU BodySite Observation Pupillenbefund",
-    "ValueSet-aktin-vs-schwangerschaftsstatus.html" : "Schwangerschaftsstatus",
-    "ValueSet-aktin-vs-patient-escort.html" : "Patientenbegleitung",
-    "ValueSet-aktin-vs-aufenthaltsorte.html" : "Aufenthaltsorte",
-    "http://hl7.org/fhir/R4/valueset-additional-instruction-codes.html" : "SNOMED CT Additional Dosage Instructions",
-    "http://hl7.org/fhir/R4/valueset-procedure-code.html" : "Procedure Codes (SNOMED CT)",
-    "ValueSet-aktin-vs-isolation-reason.html" : "Isolationsgrund",
-    "http://hl7.org/fhir/R4/valueset-approach-site-codes.html" : "SNOMED CT Anatomical Structure for Administration Site Codes",
-    "ValueSet-aktin-vs-prae-neurologische-auffaelligkeiten-sct.html" : "Akute neurologische Auffälligkeiten (SNOMED CT)",
+    "ConceptMap-aktin-cm-cda-fhir-transportmittel.html" : "ConceptMap Notaufnahme: Transportmittel, CDA-Transitionsversion nach FHIR",
     "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/VitalSignDE-Sauerstoffsaettigung-SNOMED-CT" : "VitalSignDE_Sauerstoffsaettigung_SNOMED_CT",
+    "ValueSet-aktin-vs-patient-escort.html" : "Patientenbegleitung",
+    "ConceptMap-aktin-cm-prae-extremitaetenbewegung.html" : "ConceptMap Präklinik: Extremitätenbewegung (DIVI/MIND 7.1) nach SNOMED CT",
+    "ValueSet-aktin-vs-isolation-reason.html" : "Isolationsgrund",
+    "ValueSet-aktin-vs-prae-hautbefund-sct.html" : "Hautbefunde (SNOMED CT)",
+    "http://hl7.org/fhir/R4/valueset-performer-role.html" : "Procedure Performer Role Codes",
+    "http://hl7.org/fhir/R4/valueset-practitioner-role.html" : "Practitioner role",
+    "ConceptMap-aktin-cm-prae-verdachtsdiagnosen.html" : "ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT",
+    "ValueSet-aktin-vs-fahrzeug-des-verunfallten.html" : "Fahrzeug des Verunfallten",
     "ValueSet-aktin-vs-discharge-disposition.html" : "Typ Entlassung",
     "http://hl7.org/fhir/R4/valueset-device-kind.html" : "FHIR Device Types",
-    "ConceptMap-aktin-cm-prae-neurologische-auffaelligkeiten.html" : "ConceptMap Präklinik: Akute neurologische Auffälligkeiten (DIVI/MIND 7.1) nach SNOMED CT",
-    "ValueSet-aktin-vs-prae-hautbefund-sct.html" : "Hautbefunde (SNOMED CT)",
-    "http://hl7.org/fhir/R4/valueset-procedure-category.html" : "Procedure Category Codes (SNOMED CT)",
+    "ConceptMap-aktin-cm-prae-bewusstseinslage.html" : "ConceptMap Präklinik: Bewusstseinslage (DIVI/MIND 7.1) nach SNOMED CT",
+    "ValueSet-aktin-vs-aufenthaltsorte.html" : "Aufenthaltsorte",
+    "http://hl7.org/fhir/R4/valueset-reason-medication-status-codes.html" : "SNOMED CT Drug Therapy Status codes ",
+    "ValueSet-aktin-vs-untersuchungsregion-roentgen.html" : "Untersuchungsregion Röntgen (Entwurf)",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/DiagnosesSCT" : "DiagnosesSCT",
+    "ValueSet-aktin-vs-prae-atmung-sct.html" : "Klinische Befunde Atmung (SNOMED CT)",
     "http://hl7.org/fhir/R4/valueset-clinical-findings.html" : "SNOMED CT Clinical Findings",
-    "ConceptMap-aktin-cm-prae-pupillenweite-seite.html" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC",
-    "ValueSet-aktin-vs-pupillenweite.html" : "Pupillenweite",
+    "ValueSet-aktin-vs-complaint-dynamics.html" : "Beschwerdedynamik",
     "ValueSet-aktin-vs-problems-snomed.html" : "Problems (SNOMED)",
-    "http://hl7.org/fhir/R4/valueset-servicerequest-category.html" : "Service Request Category Codes",
+    "ConceptMap-aktin-cm-cda-fhir-cedis.html" : "ConceptMap Notaufnahme: Beschwerden nach CEDIS, CDA-Transitionsversion nach FHIR",
+    "ConceptMap-aktin-cm-cda-fhir-entlassung.html" : "ConceptMap Notaufnahme: Entlassung, CDA-Transitionsversion nach FHIR",
+    "ConceptMap-aktin-cm-cda-fhir-unfallart-traumaregister.html" : "ConceptMap Notaufnahme: Unfallart Traumaregister, CDA-Transitionsversion nach FHIR",
+    "ConceptMap-aktin-cm-prae-pupillenweite-seite.html" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC",
+    "http://hl7.org/fhir/R4/valueset-additional-instruction-codes.html" : "SNOMED CT Additional Dosage Instructions",
+    "http://hl7.org/fhir/R4/valueset-c80-facilitycodes.html" : "Facility Type Code Value Set",
+    "http://hl7.org/fhir/R4/valueset-condition-stage.html" : "Condition Stage",
+    "http://hl7.org/fhir/R4/valueset-medication-as-needed-reason.html" : "SNOMED CT Medication As Needed Reason Codes",
+    "http://hl7.org/fhir/R4/valueset-observation-methods.html" : "Observation Methods",
+    "ValueSet-aktin-vs-referral-setting.html" : "Zuweiser",
+    "http://hl7.org/fhir/R4/valueset-device-type.html" : "Device Type",
+    "ConceptMap-aktin-cm-prae-ekg-befund.html" : "ConceptMap Präklinik: EKG-Befund (DIVI/MIND 7.1) nach SNOMED CT",
+    "http://hl7.org/fhir/R4/valueset-administration-method-codes.html" : "SNOMED CT Administration Method Codes",
+    "ValueSet-aktin-vs-used-triage-system.html" : "Used Triage System",
+    "http://hl7.org/fhir/R4/valueset-c80-practice-codes.html" : "Practice Setting Code Value Set",
+    "ValueSet-aktin-vs-prae-extremitaet.html" : "Extremität mit Seitenangabe",
     "http://hl7.org/fhir/R4/valueset-device-action.html" : "Procedure Device Action Codes",
-    "ConceptMap-aktin-cm-prae-atmung.html" : "ConceptMap Präklinik: Klinische Befunde Atmung (DIVI/MIND 7.1) nach SNOMED CT",
+    "ValueSet-aktin-vs-yes-no-other-unknown-notrecorded.html" : "Yes No Other Unknown Not Recorded",
+    "http://hl7.org/fhir/R4/valueset-approach-site-codes.html" : "SNOMED CT Anatomical Structure for Administration Site Codes",
+    "http://hl7.org/fhir/R4/valueset-procedure-followup.html" : "Procedure Follow up Codes (SNOMED CT)",
+    "http://hl7.org/fhir/R4/valueset-route-codes.html" : "SNOMED CT Route Codes",
+    "ValueSet-aktin-vs-prae-extremitaetenbewegung-sct.html" : "Extremitätenbewegung (SNOMED CT)",
+    "http://hl7.org/fhir/R4/valueset-condition-severity.html" : "Condition/Diagnosis Severity",
+    "ValueSet-aktin-vs-isolation-procedure-types.html" : "Isolationstypen",
+    "http://hl7.org/fhir/R4/valueset-substance-code.html" : "Substance Code",
     "http://hl7.org/fhir/R4/valueset-condition-stage-type.html" : "Condition Stage Type",
     "ValueSet-aktin-vs-prae-bewusstseinslage-sct.html" : "Bewusstseinslage (SNOMED CT)",
-    "http://hl7.org/fhir/R4/valueset-servicerequest-orderdetail.html" : "Service Request Order Details Codes",
-    "http://hl7.org/fhir/R4/valueset-condition-code.html" : "Condition/Problem/Diagnosis Codes",
-    "ConceptMap-aktin-cm-cda-fhir-cedis.html" : "ConceptMap Notaufnahme: Beschwerden nach CEDIS, CDA-Transitionsversion nach FHIR",
-    "ValueSet-aktin-vs-prae-extremitaetenbewegung-sct.html" : "Extremitätenbewegung (SNOMED CT)",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/VitalSignDE-Herzfrequenz-SNOMED-CT" : "VitalSignDE_Herzfrequenz_SNOMED_CT",
-    "http://hl7.org/fhir/R4/valueset-procedure-reason.html" : "Procedure Reason Codes",
-    "ValueSet-aktin-vs-untersuchungsregion-mrt.html" : "Untersuchungsregion MRT (Entwurf)",
-    "http://hl7.org/fhir/R4/valueset-device-type.html" : "Device Type",
-    "ConceptMap-aktin-cm-cda-fhir-unfallart-traumaregister.html" : "ConceptMap Notaufnahme: Unfallart Traumaregister, CDA-Transitionsversion nach FHIR",
-    "ConceptMap-aktin-cm-prae-herzrhythmus.html" : "ConceptMap Präklinik: Herzaktion rhythmisch (DIVI/MIND 7.1) nach SNOMED CT",
-    "http://hl7.org/fhir/R4/valueset-referencerange-appliesto.html" : "Observation Reference Range Applies To Codes",
-    "ConceptMap-aktin-cm-prae-psychischer-zustand.html" : "ConceptMap Präklinik: Psychischer Zustand (DIVI/MIND 7.1) nach SNOMED CT",
-    "ConceptMap-aktin-cm-prae-hautbefund.html" : "ConceptMap Präklinik: Hautbefunde (DIVI/MIND 7.1) nach SNOMED CT",
-    "ValueSet-aktin-vs-yes-no-other-unknown-notrecorded.html" : "Yes No Other Unknown Not Recorded",
-    "http://hl7.org/fhir/R4/valueset-observation-methods.html" : "Observation Methods",
-    "ValueSet-aktin-vs-fahrzeug-des-verunfallten.html" : "Fahrzeug des Verunfallten",
-    "ValueSet-aktin-vs-accident-reason-snomed.html" : "Unfallursache (Notaufnahme)",
-    "ConceptMap-aktin-cm-cda-fhir-unfallursache.html" : "ConceptMap Notaufnahme: Unfallursache, CDA-Transitionsversion nach FHIR",
-    "http://hl7.org/fhir/R4/valueset-route-codes.html" : "SNOMED CT Route Codes",
-    "http://hl7.org/fhir/R4/valueset-performer-role.html" : "Procedure Performer Role Codes",
-    "http://hl7.org/fhir/R4/valueset-condition-stage.html" : "Condition Stage",
-    "http://hl7.org/fhir/R4/valueset-participant-role.html" : "Participant Roles",
-    "ConceptMap-aktin-cm-prae-ekg-befund.html" : "ConceptMap Präklinik: EKG-Befund (DIVI/MIND 7.1) nach SNOMED CT",
+    "ConceptMap-aktin-cm-cda-fhir-zuweiser.html" : "ConceptMap Notaufnahme: Zuweiser, CDA-Transitionsversion nach FHIR",
+    "ConceptMap-aktin-cm-prae-atmung.html" : "ConceptMap Präklinik: Klinische Befunde Atmung (DIVI/MIND 7.1) nach SNOMED CT",
+    "http://hl7.org/fhir/R4/valueset-procedure-category.html" : "Procedure Category Codes (SNOMED CT)",
     "ValueSet-aktin-vs-accident-mechanism.html" : "Unfallmechanismus (SNOMED)",
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/ISiKKernTempSctVS" : "ISiK  Kerntemperatur SnomedCT ValueSet",
-    "http://hl7.org/fhir/R4/valueset-medication-codes.html" : "SNOMED CT Medication Codes",
+    "ValueSet-aktin-vs-unfallart-traumaregister.html" : "Unfallart Traumaregister",
+    "http://hl7.org/fhir/R4/valueset-allergyintolerance-code.html" : "AllergyIntolerance Substance/Product, Condition and Negation Codes",
+    "http://hl7.org/fhir/R4/valueset-servicerequest-category.html" : "Service Request Category Codes",
+    "http://hl7.org/fhir/R4/valueset-procedure-code.html" : "Procedure Codes (SNOMED CT)",
+    "ValueSet-aktin-vs-accident-type.html" : "Unfallkinetik",
+    "http://hl7.org/fhir/R4/valueset-participant-role.html" : "Participant Roles",
+    "http://hl7.org/fhir/R4/valueset-encounter-reason.html" : "Encounter Reason Codes",
+    "ValueSet-aktin-vs-cedis30.html" : "CEDIS Presenting Complaint List 3.0",
+    "ValueSet-aktin-vs-accident-reason-snomed.html" : "Unfallursache (Notaufnahme)",
+    "ValueSet-aktin-vs-untersuchungsregion-mrt.html" : "Untersuchungsregion MRT (Entwurf)",
     "ConceptMap-aktin-cm-medikamente-applikationsweg.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach Applikationsweg (SNOMED CT)",
-    "http://hl7.org/fhir/R4/valueset-practitioner-role.html" : "Practitioner role",
-    "ValueSet-aktin-vs-referral-actions.html" : "Typ Verlegung",
+    "ValueSet-aktin-vs-injury-body-regions.html" : "Körperregionen der Verletzung",
+    "ValueSet-aktin-vs-transportmethod.html" : "Transportmethode",
+    "http://hl7.org/fhir/R4/valueset-reason-medication-not-given-codes.html" : "SNOMED CT Reason Medication Not Given Codes",
+    "ConceptMap-aktin-cm-prae-hautbefund.html" : "ConceptMap Präklinik: Hautbefunde (DIVI/MIND 7.1) nach SNOMED CT",
+    "ValueSet-aktin-vs-prae-ekg-befund-sct.html" : "EKG-Befund (SNOMED CT)",
+    "ConceptMap-aktin-cm-cda-fhir-verlegung.html" : "ConceptMap Notaufnahme: Typ Verlegung, CDA-Transitionsversion nach FHIR",
+    "http://hl7.org/fhir/R4/valueset-condition-code.html" : "Condition/Problem/Diagnosis Codes",
+    "http://hl7.org/fhir/R4/valueset-medication-codes.html" : "SNOMED CT Medication Codes",
+    "ValueSet-aktin-vs-prae-neurologische-auffaelligkeiten-sct.html" : "Akute neurologische Auffälligkeiten (SNOMED CT)",
+    "http://hl7.org/fhir/R4/valueset-referencerange-appliesto.html" : "Observation Reference Range Applies To Codes",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/mii-vs-icu-bodysite-observation-pupillenbefund" : "MII VS ICU BodySite Observation Pupillenbefund",
+    "http://hl7.org/fhir/R4/valueset-manifestation-or-symptom.html" : "Manifestation and Symptom Codes",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/SctRouteOfAdministration" : "SctRouteOfAdministration",
+    "http://hl7.org/fhir/R4/valueset-body-site.html" : "SNOMED CT Body Structures",
     "http://hl7.org/fhir/R4/valueset-procedure-outcome.html" : "Procedure Outcome Codes (SNOMED CT)",
-    "http://hl7.org/fhir/R4/valueset-reason-medication-status-codes.html" : "SNOMED CT Drug Therapy Status codes ",
-    "ValueSet-aktin-vs-prae-psychischer-zustand-sct.html" : "Psychischer Zustand (SNOMED CT)"
+    "http://hl7.org/fhir/R4/valueset-servicerequest-orderdetail.html" : "Service Request Order Details Codes",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/VitalSignDE-Herzfrequenz-SNOMED-CT" : "VitalSignDE_Herzfrequenz_SNOMED_CT",
+    "ConceptMap-aktin-cm-cda-fhir-unfallursache.html" : "ConceptMap Notaufnahme: Unfallursache, CDA-Transitionsversion nach FHIR",
+    "ValueSet-aktin-vs-pupillenweite.html" : "Pupillenweite",
+    "ValueSet-aktin-vs-prae-psychischer-zustand-sct.html" : "Psychischer Zustand (SNOMED CT)",
+    "ValueSet-aktin-vs-schwangerschaftsstatus.html" : "Schwangerschaftsstatus",
+    "http://hl7.org/fhir/R4/valueset-procedure-not-performed-reason.html" : "Procedure Not Performed Reason (SNOMED-CT)",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/ISiKKernTempSctVS" : "ISiK  Kerntemperatur SnomedCT ValueSet",
+    "ConceptMap-aktin-cm-medikamente-wirkstoff.html" : "Medikamente und Infusionen (DIVI/MIND 7.1) nach Wirkstoff (SNOMED CT)",
+    "ConceptMap-aktin-cm-prae-neurologische-auffaelligkeiten.html" : "ConceptMap Präklinik: Akute neurologische Auffälligkeiten (DIVI/MIND 7.1) nach SNOMED CT",
+    "ValueSet-aktin-vs-prae-herzrhythmus-sct.html" : "Regelmäßigkeit des Herzrhythmus (SNOMED CT)",
+    "ValueSet-aktin-vs-referral-actions.html" : "Typ Verlegung",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/VitalSignDE-Atemfrequenz-SNOMED-CT" : "VitalSignDE_Atemfrequenz_SNOMED_CT",
+    "ConceptMap-aktin-cm-prae-psychischer-zustand.html" : "ConceptMap Präklinik: Psychischer Zustand (DIVI/MIND 7.1) nach SNOMED CT",
+    "ConceptMap-aktin-cm-prae-pupillenweite.html" : "ConceptMap Präklinik: Pupillenweite ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT",
+    "ConceptMap-aktin-cm-prae-herzrhythmus.html" : "ConceptMap Präklinik: Herzaktion rhythmisch (DIVI/MIND 7.1) nach SNOMED CT"
   },
   {
     "url" : "http://terminology.hl7.org/CodeSystem/admit-source",
@@ -2348,22 +2356,24 @@
     "oids" : ["2.16.840.1.113883.4.642.4.1048"],
     "uses" : {
     },
-    "http://hl7.org/fhir/R4/valueset-data-absent-reason.html" : "DataAbsentReason",
-    "ConceptMap-aktin-cm-prae-pupillenweite-seite.html" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC",
-    "ConceptMap-aktin-cm-prae-psychischer-zustand.html" : "ConceptMap Präklinik: Psychischer Zustand (DIVI/MIND 7.1) nach SNOMED CT",
     "ConceptMap-aktin-cm-prae-hautbefund.html" : "ConceptMap Präklinik: Hautbefunde (DIVI/MIND 7.1) nach SNOMED CT",
-    "ConceptMap-aktin-cm-prae-lichtreaktion.html" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach LOINC",
-    "ConceptMap-aktin-cm-prae-atmung.html" : "ConceptMap Präklinik: Klinische Befunde Atmung (DIVI/MIND 7.1) nach SNOMED CT",
-    "ConceptMap-aktin-cm-prae-gcs-augen.html" : "ConceptMap Präklinik: GCS Augenöffnen (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
-    "ConceptMap-aktin-cm-prae-extremitaetenbewegung.html" : "ConceptMap Präklinik: Extremitätenbewegung (DIVI/MIND 7.1) nach SNOMED CT",
-    "ConceptMap-aktin-cm-prae-pupillenweite.html" : "ConceptMap Präklinik: Pupillenweite ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT",
     "ConceptMap-aktin-cm-prae-gcs-motorik.html" : "ConceptMap Präklinik: GCS beste motorische Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
-    "ConceptMap-aktin-cm-cda-fhir-cedis.html" : "ConceptMap Notaufnahme: Beschwerden nach CEDIS, CDA-Transitionsversion nach FHIR",
-    "ConceptMap-aktin-cm-prae-ekg-befund.html" : "ConceptMap Präklinik: EKG-Befund (DIVI/MIND 7.1) nach SNOMED CT",
     "ConceptMap-aktin-cm-prae-lichtreaktion-seite.html" : "ConceptMap Präklinik: Lichtreaktion je Seite (DIVI/MIND 7.1) nach LOINC",
-    "ConceptMap-aktin-cm-prae-bewusstseinslage.html" : "ConceptMap Präklinik: Bewusstseinslage (DIVI/MIND 7.1) nach SNOMED CT",
+    "ConceptMap-aktin-cm-cda-fhir-cedis.html" : "ConceptMap Notaufnahme: Beschwerden nach CEDIS, CDA-Transitionsversion nach FHIR",
     "ConceptMap-aktin-cm-prae-gcs-verbal.html" : "ConceptMap Präklinik: GCS beste verbale Reaktion (DIVI/MIND 7.1) nach LOINC-Antwortcodes",
-    "ConceptMap-aktin-cm-prae-neurologische-auffaelligkeiten.html" : "ConceptMap Präklinik: Akute neurologische Auffälligkeiten (DIVI/MIND 7.1) nach SNOMED CT"
+    "ConceptMap-aktin-cm-prae-pupillenweite-seite.html" : "ConceptMap Präklinik: Pupillenweite je Seite (DIVI/MIND 7.1) nach SNOMED CT und LOINC",
+    "ConceptMap-aktin-cm-cda-fhir-pupillenreaktion.html" : "ConceptMap Notaufnahme: Pupillenreaktion, CDA-Transitionsversion nach FHIR",
+    "ConceptMap-aktin-cm-prae-extremitaetenbewegung.html" : "ConceptMap Präklinik: Extremitätenbewegung (DIVI/MIND 7.1) nach SNOMED CT",
+    "http://hl7.org/fhir/R4/valueset-data-absent-reason.html" : "DataAbsentReason",
+    "ConceptMap-aktin-cm-cda-fhir-pupillenweite.html" : "ConceptMap Notaufnahme: Pupillenweite, CDA-Transitionsversion nach FHIR",
+    "ConceptMap-aktin-cm-prae-atmung.html" : "ConceptMap Präklinik: Klinische Befunde Atmung (DIVI/MIND 7.1) nach SNOMED CT",
+    "ConceptMap-aktin-cm-prae-bewusstseinslage.html" : "ConceptMap Präklinik: Bewusstseinslage (DIVI/MIND 7.1) nach SNOMED CT",
+    "ConceptMap-aktin-cm-prae-ekg-befund.html" : "ConceptMap Präklinik: EKG-Befund (DIVI/MIND 7.1) nach SNOMED CT",
+    "ConceptMap-aktin-cm-prae-lichtreaktion.html" : "ConceptMap Präklinik: Lichtreaktion ohne Seitenangabe (DIVI/MIND 7.1) nach LOINC",
+    "ConceptMap-aktin-cm-prae-neurologische-auffaelligkeiten.html" : "ConceptMap Präklinik: Akute neurologische Auffälligkeiten (DIVI/MIND 7.1) nach SNOMED CT",
+    "ConceptMap-aktin-cm-prae-psychischer-zustand.html" : "ConceptMap Präklinik: Psychischer Zustand (DIVI/MIND 7.1) nach SNOMED CT",
+    "ConceptMap-aktin-cm-prae-pupillenweite.html" : "ConceptMap Präklinik: Pupillenweite ohne Seitenangabe (DIVI/MIND 7.1) nach SNOMED CT",
+    "ConceptMap-aktin-cm-prae-gcs-augen.html" : "ConceptMap Präklinik: GCS Augenöffnen (DIVI/MIND 7.1) nach LOINC-Antwortcodes"
   },
   {
     "url" : "http://terminology.hl7.org/CodeSystem/device-status-reason",
@@ -2387,8 +2397,8 @@
     "oids" : ["2.16.840.1.113883.4.642.1.1054"],
     "uses" : {
     },
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/Diagnosesubtyp" : "Diagnosesubtyp ValueSet",
-    "http://hl7.org/fhir/R4/valueset-diagnosis-role.html" : "DiagnosisRole"
+    "http://hl7.org/fhir/R4/valueset-diagnosis-role.html" : "DiagnosisRole",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/Diagnosesubtyp" : "Diagnosesubtyp ValueSet"
   },
   {
     "url" : "http://terminology.hl7.org/CodeSystem/diet",
@@ -2711,8 +2721,8 @@
     "oids" : ["2.16.840.1.113883.18.108"],
     "uses" : {
     },
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/identifier-type-de-basis" : "Identifier Type DeBasis ValueSet",
-    "http://hl7.org/fhir/R4/valueset-identifier-type.html" : "IdentifierType"
+    "http://hl7.org/fhir/R4/valueset-identifier-type.html" : "IdentifierType",
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/identifier-type-de-basis" : "Identifier Type DeBasis ValueSet"
   },
   {
     "url" : "http://terminology.hl7.org/CodeSystem/v3-ActCode",
@@ -2724,9 +2734,9 @@
     "oids" : ["2.16.840.1.113883.5.4"],
     "uses" : {
     },
+    "http://hl7.org/fhir/R4/valueset-provenance-activity-type.html" : "Provenance activity type",
     "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=https://gematik.de/fhir/isik/ValueSet/ISiKEncounterClassDE" : "ISiKEncounterClassDE",
     "http://terminology.hl7.org/7.5.0/ValueSet-v3-ActEncounterCode.html" : "ActEncounterCode",
-    "http://hl7.org/fhir/R4/valueset-provenance-activity-type.html" : "Provenance activity type",
     "http://terminology.hl7.org/7.5.0/ValueSet-v3-ActCode.html" : "v3 Code System ActCode"
   },
   {
@@ -2848,8 +2858,13 @@
     "uses" : {
     },
     "ConceptMap-aktin-cm-cda-fhir-cedis.html" : "ConceptMap Notaufnahme: Beschwerden nach CEDIS, CDA-Transitionsversion nach FHIR",
-    "http://hl7.org/fhir/R4/valueset-marital-status.html" : "MaritalStatus",
+    "ConceptMap-aktin-cm-cda-fhir-entlassung.html" : "ConceptMap Notaufnahme: Entlassung, CDA-Transitionsversion nach FHIR",
+    "ConceptMap-aktin-cm-cda-fhir-transportmittel.html" : "ConceptMap Notaufnahme: Transportmittel, CDA-Transitionsversion nach FHIR",
     "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/versicherungsart-de-basis" : "VersicherungsartDeBasisVS",
+    "ConceptMap-aktin-cm-cda-fhir-pupillenreaktion.html" : "ConceptMap Notaufnahme: Pupillenreaktion, CDA-Transitionsversion nach FHIR",
+    "http://hl7.org/fhir/R4/valueset-marital-status.html" : "MaritalStatus",
+    "ConceptMap-aktin-cm-cda-fhir-pupillenweite.html" : "ConceptMap Notaufnahme: Pupillenweite, CDA-Transitionsversion nach FHIR",
+    "ConceptMap-aktin-cm-cda-fhir-zuweiser.html" : "ConceptMap Notaufnahme: Zuweiser, CDA-Transitionsversion nach FHIR",
     "http://hl7.org/fhir/R4/valueset-encounter-special-courtesy.html" : "Special courtesy"
   },
   {
@@ -2886,9 +2901,9 @@
     "oids" : ["2.16.840.1.113883.5.90"],
     "uses" : {
     },
-    "http://hl7.org/fhir/R4/valueset-encounter-participant-type.html" : "Participant type",
     "http://hl7.org/fhir/R4/valueset-provenance-activity-type.html" : "Provenance activity type",
-    "http://hl7.org/fhir/R4/valueset-security-role-type.html" : "SecurityRoleType"
+    "http://hl7.org/fhir/R4/valueset-security-role-type.html" : "SecurityRoleType",
+    "http://hl7.org/fhir/R4/valueset-encounter-participant-type.html" : "Participant type"
   },
   {
     "url" : "http://terminology.hl7.org/CodeSystem/v3-RoleClass",
@@ -2936,10 +2951,10 @@
     "description" : "The Unified Code for Units of Measure (UCUM) is a code system intended to include all units of measures being contemporarily used in international science, engineering, and business. The purpose is to facilitate unambiguous electronic communication of quantities together with their units. The focus is on electronic communication, as opposed to communication between humans. A typical application of The Unified Code for Units of Measure are electronic data interchange (EDI) protocols, but there is nothing that prevents it from being used in other types of machine communication.",
     "uses" : {
     },
-    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/UcumVitalsCommonDE" : "UCUM Vitals Common DE",
     "http://hl7.org/fhir/R4/valueset-units-of-time.html" : "UnitsOfTime",
-    "http://ig.fhir.de/igs/medication/1.0.7/ValueSet-DosageDoseQuantityDE.html" : "Dosage DoseQuantity ValueSet",
-    "ValueSet-aktin-vs-prae-blutzucker-einheit.html" : "Einheit Blutzucker (UCUM)"
+    "https://simplifier.net/resolve?scope=de.gematik.isik@6.0.0&canonical=http://fhir.de/ValueSet/UcumVitalsCommonDE" : "UCUM Vitals Common DE",
+    "ValueSet-aktin-vs-prae-blutzucker-einheit.html" : "Einheit Blutzucker (UCUM)",
+    "http://ig.fhir.de/igs/medication/1.0.7/ValueSet-DosageDoseQuantityDE.html" : "Dosage DoseQuantity ValueSet"
   },
   {
     "url" : "https://gematik.de/fhir/isik/CodeSystem/ISiKEncounterTypeErweiterungCS",

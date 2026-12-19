@@ -4,7 +4,7 @@
 
 **Usages:**
 
-* This Profil is not used by any profiles in this Specification
+* Refer to this Profil: [Composition (Episodenzusammenfassung Notaufnahmeregister)](StructureDefinition-aktin-pr-episodenzusammenfassung-notaufnahmeregister.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/org.aktin.notfalldokumentation|current/StructureDefinition/StructureDefinition-aktin-pr-fahrzeug-des-verunfallten.json)
 

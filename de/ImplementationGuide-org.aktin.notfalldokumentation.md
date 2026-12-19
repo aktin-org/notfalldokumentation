@@ -1281,6 +1281,22 @@
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Bundle"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Bundle-aktin-beispiel-transitionsversion-storyboard3.html"
+      }],
+      "reference" : {
+        "reference" : "Bundle/aktin-beispiel-transitionsversion-storyboard3"
+      },
+      "name" : "Beispiel Storyboard 3: Fahrradsturz (Transitionsversion, Entwurf ohne klinische Prüfung)",
+      "description" : "Dokument-Bundle zu Storyboard 3, Fortsetzung des präklinischen Beispiels: Zuweisung durch den Rettungsdienst, Rettungswagen mit medizinischer Begleitung, Ersteinschätzung nach MTS (gelb), CEDIS 556, Unfallursache, Unfallkinetik, Fahrzeug des Verunfallten (Fahrrad) und daraus abgeleitete Unfallart Traumaregister (V19), Vitalparameter mit Schmerz, zwei Röntgenuntersuchungen, Reposition und Gipsschiene, Metamizol, Abschlussdiagnose S52.51, Entlassung mit Wiedervorstellung. Entwurf ohne klinische Prüfung.",
+      "exampleCanonical" : "http://aktin.org/fhir/StructureDefinition/aktin-pr-bundle-episodenzusammenfassung-notaufnahmeregister"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "Procedure"
       },
       {
@@ -1717,6 +1733,86 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ConceptMap-aktin-cm-cda-fhir-entlassung.html"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-cda-fhir-entlassung"
+      },
+      "name" : "ConceptMap Notaufnahme: Entlassung, CDA-Transitionsversion nach FHIR",
+      "description" : "Ordnet die Codes der Werteliste „Discharge Disposition Codes“ (1.2.276.0.76.11.56) in der Version vom 2015-11-17, an die das CDA-Template der Transitionsversion (encompassingEncounter) bindet, den Codes der Werteliste „Typ Entlassung“ (1.2.276.0.76.3.1.195.11.7) zu, die dieser Leitfaden verwendet. Die Zuordnung folgt den deutschen Bezeichnungen der neuen Werteliste. Der Code 6 „kein Arztkontakt“ ist in beiden gleich.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ConceptMap-aktin-cm-cda-fhir-pupillenreaktion.html"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-cda-fhir-pupillenreaktion"
+      },
+      "name" : "ConceptMap Notaufnahme: Pupillenreaktion, CDA-Transitionsversion nach FHIR",
+      "description" : "Ordnet den Ausnahmewert der Werteliste „Pupillenreaktion“ (1.2.276.0.76.11.50) in der Version vom 2015-11-17, an die das CDA-Template der Transitionsversion bindet, der Abbildung in diesem Leitfaden zu. Die Codes prompt, träge und keine gelten in FHIR unverändert, die Werteliste führt zusätzlich die LOINC-Antwortcodes der MII. „Unbekannt“ ist hier kein Code, sondern eine fehlende Angabe mit dataAbsentReason.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ConceptMap-aktin-cm-cda-fhir-pupillenweite.html"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-cda-fhir-pupillenweite"
+      },
+      "name" : "ConceptMap Notaufnahme: Pupillenweite, CDA-Transitionsversion nach FHIR",
+      "description" : "Ordnet den Ausnahmewert der Werteliste „Pupillenweite (quantitativ)“ (1.2.276.0.76.11.49) in der Version vom 2015-11-17, an die das CDA-Template der Transitionsversion bindet, der Abbildung in diesem Leitfaden zu. Die Codes eng, mittel und weit gelten in FHIR unverändert, die Werteliste führt zusätzlich SNOMED CT. „Unbekannt“ ist hier kein Code, sondern eine fehlende Angabe mit dataAbsentReason.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ConceptMap-aktin-cm-cda-fhir-transportmittel.html"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-cda-fhir-transportmittel"
+      },
+      "name" : "ConceptMap Notaufnahme: Transportmittel, CDA-Transitionsversion nach FHIR",
+      "description" : "Ordnet die Codes der Werteliste „Transportmethode“ (1.2.276.0.76.11.41) in der Version vom 2015-11-17 den SNOMED-CT-Codes der Version vom 2024-02-14 zu, die dieser Leitfaden verwendet. Das CDA-Template der Transitionsversion lässt beide Versionen zu (NOTD-59, NOTD-62). Die Unterscheidung der Fahrzeugtypen geht bei der Zuordnung verloren. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ConceptMap-aktin-cm-cda-fhir-verlegung.html"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-cda-fhir-verlegung"
+      },
+      "name" : "ConceptMap Notaufnahme: Typ Verlegung, CDA-Transitionsversion nach FHIR",
+      "description" : "Ordnet die Codes der Werteliste „Referral actions“ (1.2.276.0.76.11.53) in der Version vom 2015-11-17 den Codes der Werteliste „Typ Verlegung“ (1.2.276.0.76.3.1.195.11.26) zu, die dieser Leitfaden verwendet. Das CDA-Template der Transitionsversion lässt beide Wertelisten zu (NOTD-58, NOTD-63). Die internen Verlegungen 1, 3 und 5 sind in beiden gleich und stehen nicht in der ConceptMap.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "ConceptMap-aktin-cm-cda-fhir-unfallart-traumaregister.html"
       }],
       "reference" : {
@@ -1740,6 +1836,22 @@
       },
       "name" : "ConceptMap Notaufnahme: Unfallursache, CDA-Transitionsversion nach FHIR",
       "description" : "Ordnet die Codes der Werteliste „Unfallursache“ (1.2.276.0.76.3.1.195.11.6) in der Version vom 2024-02-14, an die das CDA-Template der Transitionsversion bindet, den Codes der Version vom 2026-12-16 zu, die dieser Leitfaden verwendet. Die neue Version nutzt die Antwortcodes von LOINC 11375-3 „Injury intent“. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ConceptMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ConceptMap-aktin-cm-cda-fhir-zuweiser.html"
+      }],
+      "reference" : {
+        "reference" : "ConceptMap/aktin-cm-cda-fhir-zuweiser"
+      },
+      "name" : "ConceptMap Notaufnahme: Zuweiser, CDA-Transitionsversion nach FHIR",
+      "description" : "Ordnet die Codes der Werteliste „Zuweiser“ (1.2.276.0.76.11.42) in der Version vom 2015-09-18, an die das CDA-Template der Transitionsversion bindet, den Codes der Version vom 2024-02-14 zu, die dieser Leitfaden verwendet. Die Zuordnung folgt den deutschen Bezeichnungen der neuen Version. Codes, die in beiden Versionen gleich sind, enthält die ConceptMap nicht. Sie gelten unverändert.",
       "exampleBoolean" : false
     },
     {

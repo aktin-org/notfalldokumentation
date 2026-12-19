@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ConceptMap xmlns="http://hl7.org/fhir">
+  <id value="aktin-cm-cda-fhir-pupillenweite"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ConceptMap aktin-cm-cda-fhir-pupillenweite</b></p><a name="aktin-cm-cda-fhir-pupillenweite"> </a><a name="hcaktin-cm-cda-fhir-pupillenweite"> </a><p>This mapping does not specify any particular context of use.</p><br/><p>Mapping from <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-NullFlavor.html">NullFlavor</a> to<a href="http://terminology.hl7.org/7.5.0/CodeSystem-data-absent-reason.html">DataAbsentReason</a></p><table class="grid"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>UNK (unknown)</td><td><a href="http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent" title="equivalent">is equivalent to</a></td><td>unknown</td><td>Als Observation.dataAbsentReason, nicht als Wert.</td></tr></table></div>
+  </text>
+  <url value="http://aktin.org/fhir/ConceptMap/aktin-cm-cda-fhir-pupillenweite"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.6.60.3.24.7"/>
+  </identifier>
+  <version value="2.0.0"/>
+  <name value="AKTIN_CM__cda_fhir_pupillenweite"/>
+  <title value="ConceptMap Notaufnahme: Pupillenweite, CDA-Transitionsversion nach FHIR"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-18"/>
+  <publisher value="AKTIN e.V."/>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="AKTIN e.V."/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.aktin.org/"/>
+    </telecom>
+  </contact>
+  <description value="Ordnet den Ausnahmewert der Werteliste „Pupillenweite (quantitativ)“ (1.2.276.0.76.11.49) in der Version vom 2015-11-17, an die das CDA-Template der Transitionsversion bindet, der Abbildung in diesem Leitfaden zu. Die Codes eng, mittel und weit gelten in FHIR unverändert, die Werteliste führt zusätzlich SNOMED CT. „Unbekannt“ ist hier kein Code, sondern eine fehlende Angabe mit dataAbsentReason."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="DEU"/>
+    </coding>
+  </jurisdiction>
+  <group>
+    <source value="http://terminology.hl7.org/CodeSystem/v3-NullFlavor"/>
+    <target value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+    <element>
+      <code value="UNK"/>
+      <display value="unknown"/>
+      <target>
+        <code value="unknown"/>
+        <display value="Unknown"/>
+        <equivalence value="equivalent"/>
+        <comment value="Als Observation.dataAbsentReason, nicht als Wert."/>
+      </target>
+    </element>
+  </group>
+</ConceptMap>
