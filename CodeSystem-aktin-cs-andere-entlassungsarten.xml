@@ -7,7 +7,7 @@
   </meta>
   <language value="de-DE"/>
   <text>
-    <status value="generated"/><div xml:lang="de-DE" xmlns="http://www.w3.org/1999/xhtml" lang="de-DE"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-andere-entlassungsarten</b></p><a name="aktin-cs-andere-entlassungsarten"> </a><a name="hcaktin-cs-andere-entlassungsarten"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de-DE</p><p style="margin-bottom: 0px">Profil: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p>This case-insensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten</code> defines the following code:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style="white-space:nowrap">6<a name="aktin-cs-andere-entlassungsarten-6"> </a></td><td>Kein Arztkontakt</td></tr></table></div>
+    <status value="generated"/><div xml:lang="de-DE" xmlns="http://www.w3.org/1999/xhtml" lang="de-DE"><p class="res-header-id"><b>Generated Narrative: CodeSystem aktin-cs-andere-entlassungsarten</b></p><a name="aktin-cs-andere-entlassungsarten"> </a><a name="hcaktin-cs-andere-entlassungsarten"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: de-DE</p><p style="margin-bottom: 0px">Profil: <a href="http://hl7.org/fhir/R4/shareablecodesystem.html">Shareable CodeSystem</a></p></div><p><b>Eigenschaften</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class="grid"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>URI</b></td><td><b>Type</b></td><td><b>Beschreibung</b></td></tr><tr><td>status</td><td>status</td><td>http://hl7.org/fhir/concept-properties#status</td><td>code</td><td>Status des Konzepts. Werte in dieser Version: active, deprecated</td></tr></table><p><b>Concepts</b></p><p>This case-insensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-andere-entlassungsarten</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>status</b></td></tr><tr><td style="white-space:nowrap">6<a name="aktin-cs-andere-entlassungsarten-6"> </a></td><td>Kein Arztkontakt</td><td/><td>active</td></tr><tr style="background-color: #ffeeee"><td style="white-space:nowrap">1<a name="aktin-cs-andere-entlassungsarten-1"> </a></td><td>Tod</td><td>Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung).</td><td>deprecated</td></tr><tr style="background-color: #ffeeee"><td style="white-space:nowrap">2<a name="aktin-cs-andere-entlassungsarten-2"> </a></td><td>Entlassung gegen ärztlichen Rat</td><td>Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung).</td><td>deprecated</td></tr><tr style="background-color: #ffeeee"><td style="white-space:nowrap">3<a name="aktin-cs-andere-entlassungsarten-3"> </a></td><td>Behandlung durch Pat. abgebrochen</td><td>Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung).</td><td>deprecated</td></tr><tr style="background-color: #ffeeee"><td style="white-space:nowrap">4<a name="aktin-cs-andere-entlassungsarten-4"> </a></td><td>Entlassung nach Hause</td><td>Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung).</td><td>deprecated</td></tr><tr style="background-color: #ffeeee"><td style="white-space:nowrap">5<a name="aktin-cs-andere-entlassungsarten-5"> </a></td><td>Entlassung zu weiterbehandelnden Arzt</td><td>Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung).</td><td>deprecated</td></tr></table></div>
   </text>
   <extension url="http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod">
     <valuePeriod>
@@ -41,7 +41,7 @@
       <value value="https://www.aktin.org/"/>
     </telecom>
   </contact>
-  <description value="Entlassungsart (discharge disposition code) für &quot;kein Arztkontakt&quot; - AKTIN Notfalldokumentation"/>
+  <description value="Entlassungsarten (discharge disposition codes) der AKTIN Notfalldokumentation. In FHIR wird nur der Code 6 „Kein Arztkontakt“ verwendet. Die Codes 1 bis 5 gelten nur noch in der CDA-Transitionsversion und sind in FHIR durch SNOMED-CT-Codes ersetzt."/>
   <jurisdiction>
     <coding>
       <system value="urn:iso:std:iso:3166"/>
@@ -50,9 +50,64 @@
   </jurisdiction>
   <caseSensitive value="false"/>
   <content value="complete"/>
-  <count value="1"/>
+  <count value="6"/>
+  <property>
+    <code value="status"/>
+    <uri value="http://hl7.org/fhir/concept-properties#status"/>
+    <description value="Status des Konzepts. Werte in dieser Version: active, deprecated"/>
+    <type value="code"/>
+  </property>
   <concept>
     <code value="6"/>
     <display value="Kein Arztkontakt"/>
+    <property>
+      <code value="status"/>
+      <valueCode value="active"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="1"/>
+    <display value="Tod"/>
+    <definition value="Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung)."/>
+    <property>
+      <code value="status"/>
+      <valueCode value="deprecated"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="2"/>
+    <display value="Entlassung gegen ärztlichen Rat"/>
+    <definition value="Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung)."/>
+    <property>
+      <code value="status"/>
+      <valueCode value="deprecated"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="3"/>
+    <display value="Behandlung durch Pat. abgebrochen"/>
+    <definition value="Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung)."/>
+    <property>
+      <code value="status"/>
+      <valueCode value="deprecated"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="4"/>
+    <display value="Entlassung nach Hause"/>
+    <definition value="Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung)."/>
+    <property>
+      <code value="status"/>
+      <valueCode value="deprecated"/>
+    </property>
+  </concept>
+  <concept>
+    <code value="5"/>
+    <display value="Entlassung zu weiterbehandelnden Arzt"/>
+    <definition value="Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung)."/>
+    <property>
+      <code value="status"/>
+      <valueCode value="deprecated"/>
+    </property>
   </concept>
 </CodeSystem>

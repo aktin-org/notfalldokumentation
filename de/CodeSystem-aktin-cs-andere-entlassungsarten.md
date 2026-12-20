@@ -55,7 +55,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Entlassungsart (discharge disposition code) für \"kein Arztkontakt\" - AKTIN Notfalldokumentation",
+  "description" : "Entlassungsarten (discharge disposition codes) der AKTIN Notfalldokumentation. In FHIR wird nur der Code 6 „Kein Arztkontakt“ verwendet. Die Codes 1 bis 5 gelten nur noch in der CDA-Transitionsversion und sind in FHIR durch SNOMED-CT-Codes ersetzt.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -64,10 +64,65 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "caseSensitive" : false,
   "content" : "complete",
-  "count" : 1,
+  "count" : 6,
+  "property" : [{
+    "code" : "status",
+    "uri" : "http://hl7.org/fhir/concept-properties#status",
+    "description" : "Status des Konzepts. Werte in dieser Version: active, deprecated",
+    "type" : "code"
+  }],
   "concept" : [{
     "code" : "6",
-    "display" : "Kein Arztkontakt"
+    "display" : "Kein Arztkontakt",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "active"
+    }]
+  },
+  {
+    "code" : "1",
+    "display" : "Tod",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    }]
+  },
+  {
+    "code" : "2",
+    "display" : "Entlassung gegen ärztlichen Rat",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    }]
+  },
+  {
+    "code" : "3",
+    "display" : "Behandlung durch Pat. abgebrochen",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    }]
+  },
+  {
+    "code" : "4",
+    "display" : "Entlassung nach Hause",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    }]
+  },
+  {
+    "code" : "5",
+    "display" : "Entlassung zu weiterbehandelnden Arzt",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-entlassung).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    }]
   }]
 }
 

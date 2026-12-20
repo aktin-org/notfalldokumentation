@@ -7,7 +7,7 @@
   "language" : "de",
   "text" : {
     "status" : "generated",
-    "div" : "<div xml:lang=\"de-DE\" xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"de-DE\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-zuweiser</b></p><a name=\"aktin-cs-zuweiser\"> </a><a name=\"hcaktin-cs-zuweiser\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\">Language: de-DE</p><p style=\"margin-bottom: 0px\">Profil: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p><b>Eigenschaften</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class=\"grid\"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>URI</b></td><td><b>Type</b></td><td><b>Beschreibung</b></td></tr><tr><td>status</td><td>status</td><td>http://hl7.org/fhir/concept-properties#status</td><td>code</td><td>A code that indicates the status of the concept. Values found in this version of the code system are: active</td></tr><tr><td>effectiveDate</td><td>effectiveDate</td><td>http://hl7.org/fhir/concept-properties#effectiveDate</td><td>dateTime</td><td>The date at which the concept was status was last changed. This is calculated based on the highest of 'creation date', 'expiration date', and 'official release date'</td></tr></table><p><b>Concepts</b></p><p>This case-insensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-zuweiser</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>status</b></td><td><b>effectiveDate</b></td></tr><tr><td style=\"white-space:nowrap\">KVNPIK<a name=\"aktin-cs-zuweiser-KVNPIK\"> </a></td><td>KV-Notfallpraxis am Krankenhaus</td><td>active</td><td>2015-09-18</td></tr><tr><td style=\"white-space:nowrap\">KVNDAK<a name=\"aktin-cs-zuweiser-KVNDAK\"> </a></td><td>KV-Notdienst außerhalb des Krankenhauses</td><td>active</td><td>2015-09-18</td></tr></table></div>"
+    "div" : "<div xml:lang=\"de-DE\" xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"de-DE\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem aktin-cs-zuweiser</b></p><a name=\"aktin-cs-zuweiser\"> </a><a name=\"hcaktin-cs-zuweiser\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\">Language: de-DE</p><p style=\"margin-bottom: 0px\">Profil: <a href=\"http://hl7.org/fhir/R4/shareablecodesystem.html\">Shareable CodeSystem</a></p></div><p><b>Eigenschaften</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class=\"grid\"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>URI</b></td><td><b>Type</b></td><td><b>Beschreibung</b></td></tr><tr><td>status</td><td>status</td><td>http://hl7.org/fhir/concept-properties#status</td><td>code</td><td>A code that indicates the status of the concept. Values found in this version of the code system are: active, deprecated</td></tr><tr><td>effectiveDate</td><td>effectiveDate</td><td>http://hl7.org/fhir/concept-properties#effectiveDate</td><td>dateTime</td><td>The date at which the concept was status was last changed. This is calculated based on the highest of 'creation date', 'expiration date', and 'official release date'</td></tr></table><p><b>Concepts</b></p><p>This case-insensitive code system <code>http://aktin.org/fhir/CodeSystem/aktin-cs-zuweiser</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>status</b></td><td><b>effectiveDate</b></td></tr><tr><td style=\"white-space:nowrap\">KVNPIK<a name=\"aktin-cs-zuweiser-KVNPIK\"> </a></td><td>KV-Notfallpraxis am Krankenhaus</td><td/><td>active</td><td>2015-09-18</td></tr><tr><td style=\"white-space:nowrap\">KVNDAK<a name=\"aktin-cs-zuweiser-KVNDAK\"> </a></td><td>KV-Notdienst außerhalb des Krankenhauses</td><td/><td>active</td><td>2015-09-18</td></tr><tr style=\"background-color: #ffeeee\"><td style=\"white-space:nowrap\">VAP<a name=\"aktin-cs-zuweiser-VAP\"> </a></td><td>Vertragsarzt/Praxis</td><td>Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).</td><td>deprecated</td><td>2015-09-18</td></tr><tr style=\"background-color: #ffeeee\"><td style=\"white-space:nowrap\">RD<a name=\"aktin-cs-zuweiser-RD\"> </a></td><td>Rettungsdienst</td><td>Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).</td><td>deprecated</td><td>2015-09-18</td></tr><tr style=\"background-color: #ffeeee\"><td style=\"white-space:nowrap\">NA<a name=\"aktin-cs-zuweiser-NA\"> </a></td><td>Notarzt</td><td>Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).</td><td>deprecated</td><td>2015-09-18</td></tr><tr style=\"background-color: #ffeeee\"><td style=\"white-space:nowrap\">KLINV<a name=\"aktin-cs-zuweiser-KLINV\"> </a></td><td>Klinik/Verlegung</td><td>Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).</td><td>deprecated</td><td>2015-09-18</td></tr><tr style=\"background-color: #ffeeee\"><td style=\"white-space:nowrap\">NPHYS<a name=\"aktin-cs-zuweiser-NPHYS\"> </a></td><td>Zuweisung nicht durch Arzt</td><td>Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).</td><td>deprecated</td><td>2015-09-18</td></tr></table></div>"
   },
   "extension" : [{
     "url" : "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod",
@@ -26,7 +26,7 @@
   "title" : "Zuweiser (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-19T16:05:22+00:00",
+  "date" : "2026-12-20T19:57:59+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -42,7 +42,7 @@
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Zuweiser",
+  "description" : "Zuweiser der AKTIN Notfalldokumentation. In FHIR werden nur KVNPIK und KVNDAK verwendet. Die übrigen Codes gelten nur noch in der CDA-Transitionsversion und sind in FHIR durch SNOMED-CT-Codes ersetzt.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -51,11 +51,11 @@
   }],
   "caseSensitive" : false,
   "content" : "complete",
-  "count" : 2,
+  "count" : 7,
   "property" : [{
     "code" : "status",
     "uri" : "http://hl7.org/fhir/concept-properties#status",
-    "description" : "A code that indicates the status of the concept. Values found in this version of the code system are: active",
+    "description" : "A code that indicates the status of the concept. Values found in this version of the code system are: active, deprecated",
     "type" : "code"
   },
   {
@@ -82,6 +82,71 @@
     "property" : [{
       "code" : "status",
       "valueCode" : "active"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-09-18"
+    }]
+  },
+  {
+    "code" : "VAP",
+    "display" : "Vertragsarzt/Praxis",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-09-18"
+    }]
+  },
+  {
+    "code" : "RD",
+    "display" : "Rettungsdienst",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-09-18"
+    }]
+  },
+  {
+    "code" : "NA",
+    "display" : "Notarzt",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-09-18"
+    }]
+  },
+  {
+    "code" : "KLINV",
+    "display" : "Klinik/Verlegung",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-09-18"
+    }]
+  },
+  {
+    "code" : "NPHYS",
+    "display" : "Zuweisung nicht durch Arzt",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
     },
     {
       "code" : "effectiveDate",

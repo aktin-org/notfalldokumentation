@@ -781,6 +781,67 @@ Es sind derzeit keine QuestionnaireResponse-Instanzen für diesen Fragebogen in 
             "answerValueSet" : "http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-green"
           }]
         }]
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
+          "valueBoolean" : false
+        }],
+        "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21073",
+        "code" : [{
+          "system" : "http://loinc.org",
+          "code" : "75636-1",
+          "display" : "Emergency severity index [ESI]"
+        },
+        {
+          "system" : "http://snomed.info/sct",
+          "code" : "1255873000",
+          "display" : "Emergency Severity Index score (observable entity)"
+        }],
+        "text" : "ESI-Triage",
+        "type" : "string",
+        "required" : false,
+        "repeats" : false,
+        "readOnly" : false,
+        "answerOption" : [{
+          "valueString" : "sofortige lebensrettende Maßnahme notwendig"
+        },
+        {
+          "valueString" : "Hochrisikosituation"
+        },
+        {
+          "valueString" : "Verwirrt"
+        },
+        {
+          "valueString" : "lethargisch"
+        },
+        {
+          "valueString" : "desorientiert"
+        },
+        {
+          "valueString" : "Starke Schmerzen"
+        },
+        {
+          "valueString" : "Starkes Unwohlsein"
+        },
+        {
+          "valueString" : "großes kindliches Leid"
+        },
+        {
+          "valueString" : "mehr als eine Ressource benötigt"
+        },
+        {
+          "valueString" : "Vitalzeichen in der Gefahrenzone"
+        },
+        {
+          "valueString" : "Vitalzeichen nicht in der Gefahrenzone"
+        },
+        {
+          "valueString" : "eine Ressource benötigt"
+        },
+        {
+          "valueString" : "keine Ressourcen benötigt"
+        }]
       }]
     }]
   },
@@ -969,45 +1030,6 @@ Es sind derzeit keine QuestionnaireResponse-Instanzen für diesen Fragebogen in 
             "extension" : [{
               "url" : "http://hl7.org/fhir/StructureDefinition/rendering-markdown",
               "valueMarkdown" : "Mehrfachauswahl möglich\nWenn Fahrzeug ... ausgewählt, dann muss Fahrzeug des Verunfallten mindestens auch ausgewählt sein"
-            }]
-          },
-          "type" : "display"
-        }]
-      },
-      {
-        "extension" : [{
-          "url" : "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer",
-          "valueUrl" : "https://art-decor.org/fhir/4.0/public"
-        },
-        {
-          "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
-          "valueBoolean" : false
-        }],
-        "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21748",
-        "text" : "Unfallart TraumaRegister",
-        "type" : "choice",
-        "required" : false,
-        "repeats" : false,
-        "readOnly" : false,
-        "answerValueSet" : "http://aktin.org/fhir/ValueSet/aktin-vs-unfallart-traumaregister",
-        "item" : [{
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
-            "valueCodeableConcept" : {
-              "coding" : [{
-                "system" : "http://hl7.org/fhir/questionnaire-item-control",
-                "code" : "help",
-                "display" : "Help-Button"
-              }],
-              "text" : "Help-Button"
-            }
-          }],
-          "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.21748-help",
-          "text" : "Entweder automatische Ableitung aus Unfallkinetik und Fahrzeug des Verunfallten nach folgender Mapping-Tabelle oder alleinige Verwendung",
-          "_text" : {
-            "extension" : [{
-              "url" : "http://hl7.org/fhir/StructureDefinition/rendering-markdown",
-              "valueMarkdown" : "Entweder automatische Ableitung aus Unfallkinetik und Fahrzeug des Verunfallten nach folgender Mapping-Tabelle oder alleinige Verwendung"
             }]
           },
           "type" : "display"
@@ -1734,18 +1756,6 @@ Es sind derzeit keine QuestionnaireResponse-Instanzen für diesen Fragebogen in 
     "repeats" : false,
     "readOnly" : false,
     "item" : [{
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
-        "valueBoolean" : false
-      }],
-      "linkId" : "2.16.840.1.113883.2.6.60.3.2.9.20180",
-      "text" : "Blutungskontrolle",
-      "type" : "group",
-      "required" : false,
-      "repeats" : true,
-      "readOnly" : false
-    },
-    {
       "extension" : [{
         "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
         "valueBoolean" : false

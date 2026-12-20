@@ -39,7 +39,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "title" : "Zuweiser (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-19T16:05:22+00:00",
+  "date" : "2026-12-20T19:57:59+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -55,7 +55,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Zuweiser",
+  "description" : "Zuweiser der AKTIN Notfalldokumentation. In FHIR werden nur KVNPIK und KVNDAK verwendet. Die übrigen Codes gelten nur noch in der CDA-Transitionsversion und sind in FHIR durch SNOMED-CT-Codes ersetzt.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -64,11 +64,11 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "caseSensitive" : false,
   "content" : "complete",
-  "count" : 2,
+  "count" : 7,
   "property" : [{
     "code" : "status",
     "uri" : "http://hl7.org/fhir/concept-properties#status",
-    "description" : "A code that indicates the status of the concept. Values found in this version of the code system are: active",
+    "description" : "A code that indicates the status of the concept. Values found in this version of the code system are: active, deprecated",
     "type" : "code"
   },
   {
@@ -95,6 +95,71 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
     "property" : [{
       "code" : "status",
       "valueCode" : "active"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-09-18"
+    }]
+  },
+  {
+    "code" : "VAP",
+    "display" : "Vertragsarzt/Praxis",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-09-18"
+    }]
+  },
+  {
+    "code" : "RD",
+    "display" : "Rettungsdienst",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-09-18"
+    }]
+  },
+  {
+    "code" : "NA",
+    "display" : "Notarzt",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-09-18"
+    }]
+  },
+  {
+    "code" : "KLINV",
+    "display" : "Klinik/Verlegung",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2015-09-18"
+    }]
+  },
+  {
+    "code" : "NPHYS",
+    "display" : "Zuweisung nicht durch Arzt",
+    "definition" : "Nur noch in der CDA-Transitionsversion gültig. In FHIR durch einen SNOMED-CT-Code ersetzt (ConceptMap aktin-cm-cda-fhir-zuweiser).",
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "deprecated"
     },
     {
       "code" : "effectiveDate",

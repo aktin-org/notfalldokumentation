@@ -73,7 +73,7 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-epi
   "name" : "AKTIN_PR_episodenzusammenfassung_notaufnahmeregister",
   "title" : "Composition (Episodenzusammenfassung Notaufnahmeregister)",
   "status" : "draft",
-  "date" : "2026-12-19T16:05:22+00:00",
+  "date" : "2026-12-20T19:57:59+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",

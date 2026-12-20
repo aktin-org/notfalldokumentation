@@ -64,8 +64,8 @@
     "version" : "0.1.0"
   },
   {
-    "id" : "de_ihe_d_terminology",
-    "uri" : "http://fhir.de/packages/de.ihe-d.terminology",
+    "id" : "ihedterminology",
+    "uri" : "http://fhir.de/packages/de.ihe-d.terminology/ImplementationGuide/de.ihe-d.terminology",
     "packageId" : "de.ihe-d.terminology",
     "version" : "3.0.1"
   },
@@ -776,7 +776,7 @@
         "reference" : "CodeSystem/aktin-cs-andere-entlassungsarten"
       },
       "name" : "Andere Entlassungsarten (Code System)",
-      "description" : "Entlassungsart (discharge disposition code) für \"kein Arztkontakt\" - AKTIN Notfalldokumentation",
+      "description" : "Entlassungsarten (discharge disposition codes) der AKTIN Notfalldokumentation. In FHIR wird nur der Code 6 „Kein Arztkontakt“ verwendet. Die Codes 1 bis 5 gelten nur noch in der CDA-Transitionsversion und sind in FHIR durch SNOMED-CT-Codes ersetzt.",
       "exampleBoolean" : false
     },
     {
@@ -5504,7 +5504,7 @@
         "reference" : "CodeSystem/aktin-cs-zuweiser"
       },
       "name" : "Zuweiser (Code System)",
-      "description" : "Zuweiser",
+      "description" : "Zuweiser der AKTIN Notfalldokumentation. In FHIR werden nur KVNPIK und KVNDAK verwendet. Die übrigen Codes gelten nur noch in der CDA-Transitionsversion und sind in FHIR durch SNOMED-CT-Codes ersetzt.",
       "exampleBoolean" : false
     },
     {

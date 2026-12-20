@@ -6,8 +6,8 @@
   },
   "language" : "de",
   "text" : {
-    "status" : "generated",
-    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-aufenthaltsorte</b></p><a name=\"aktin-vs-aufenthaltsorte\"> </a><a name=\"hcaktin-vs-aufenthaltsorte\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"http://hl7.org/fhir/R4/shareablevalueset.html\">Shareable ValueSet</a></p></div><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"http://snomed.info/id/224884006\">224884006</a></td><td>Location within hospital premises (environment)</td><td>Krankenhausanteil</td></tr><tr><td><a href=\"http://snomed.info/id/224890005\">224890005</a></td><td>Hospital reception area (environment)</td><td>Tresen</td></tr><tr><td><a href=\"http://snomed.info/id/225741006\">225741006</a></td><td>Resuscitation room (environment)</td><td>Schockraum</td></tr><tr><td><a href=\"http://snomed.info/id/224886008\">224886008</a></td><td>Treatment room (environment)</td><td>Behandlungsplatz mit Monitoring</td></tr><tr><td><a href=\"https://browser.ihtsdotools.org/\">224886008:116682006=706643005</a></td><td>Treatment room:Uses equipment=Patient monitoring system module</td><td/></tr><tr><td><a href=\"http://snomed.info/id/224887004\">224887004</a></td><td>Hospital waiting room (environment)</td><td>Wartefläche</td></tr><tr><td><a href=\"http://snomed.info/id/225746001\">225746001</a></td><td>Ward (environment)</td><td>Aufnahmestation</td></tr><tr><td><a href=\"http://snomed.info/id/224880002\">224880002</a></td><td>Location within general practice premises (environment)</td><td>Vertragsärztlicher Anteil</td></tr><tr><td><a href=\"http://snomed.info/id/288569007\">288569007</a></td><td>General practice reception area (environment)</td><td>Tresen (Praxis)</td></tr><tr><td><a href=\"http://snomed.info/id/288570008\">288570008</a></td><td>General practice waiting room (environment)</td><td>Wartefläche</td></tr><tr><td><a href=\"http://snomed.info/id/288567009\">288567009</a></td><td>General practice treatment room (environment)</td><td/></tr></table></li></ul></div>"
+    "status" : "extensions",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet aktin-vs-aufenthaltsorte</b></p><a name=\"aktin-vs-aufenthaltsorte\"> </a><a name=\"hcaktin-vs-aufenthaltsorte\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"http://hl7.org/fhir/R4/shareablevalueset.html\">Shareable ValueSet</a></p></div><p>This value set includes codes based on the following rules:</p><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"http://snomed.info/id/224884006\">224884006</a></td><td>Location within hospital premises (environment)</td><td>Krankenhausanteil</td></tr><tr><td><a href=\"http://snomed.info/id/224890005\">224890005</a></td><td>Hospital reception area (environment)</td><td>Tresen</td></tr><tr><td><a href=\"http://snomed.info/id/225741006\">225741006</a></td><td>Resuscitation room (environment)</td><td>Schockraum</td></tr><tr><td><a href=\"http://snomed.info/id/224886008\">224886008</a></td><td>Treatment room (environment)</td><td>Behandlungsplatz ohne Monitoring</td></tr><tr><td><a href=\"http://snomed.info/id/224887004\">224887004</a></td><td>Hospital waiting room (environment)</td><td>Wartefläche</td></tr><tr><td><a href=\"http://snomed.info/id/225746001\">225746001</a></td><td>Ward (environment)</td><td>Aufnahmestation</td></tr><tr><td><a href=\"http://snomed.info/id/224880002\">224880002</a></td><td>Location within general practice premises (environment)</td><td>Vertragsärztlicher Anteil</td></tr><tr><td><a href=\"http://snomed.info/id/288569007\">288569007</a></td><td>General practice reception area (environment)</td><td>Tresen (Praxis)</td></tr><tr><td><a href=\"http://snomed.info/id/288570008\">288570008</a></td><td>General practice waiting room (environment)</td><td>Wartefläche</td></tr><tr><td><a href=\"http://snomed.info/id/288567009\">288567009</a></td><td>General practice treatment room (environment)</td><td/></tr></table></li><li>Include these codes as defined in <a href=\"CodeSystem-aktin-cs-snomed-postcoordinations.html\"><code>http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations</code></a><span title=\"Version is not explicitly stated, which means it is fixed to the version provided in this specification\"> version &#x1F4E6;2.0.0</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>Deutsch (Deutschland) (German (Germany), de)</b></td></tr><tr><td><a href=\"CodeSystem-aktin-cs-snomed-postcoordinations.html#aktin-cs-snomed-postcoordinations-SCTPOCC-706643005\">SCTPOCC-706643005</a></td><td>Behandlungsplatz mit Monitoring</td><td>224886008:116682006=706643005 |Treatment room|:|Uses equipment|=|Patient monitoring system module|</td><td/></tr></table></li></ul></div>"
   },
   "extension" : [{
     "url" : "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod",
@@ -83,12 +83,8 @@
         "display" : "Treatment room (environment)",
         "designation" : [{
           "language" : "de-DE",
-          "value" : "Behandlungsplatz mit Monitoring"
+          "value" : "Behandlungsplatz ohne Monitoring"
         }]
-      },
-      {
-        "code" : "224886008:116682006=706643005",
-        "display" : "Treatment room:Uses equipment=Patient monitoring system module"
       },
       {
         "code" : "224887004",
@@ -133,6 +129,13 @@
       {
         "code" : "288567009",
         "display" : "General practice treatment room (environment)"
+      }]
+    },
+    {
+      "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations",
+      "concept" : [{
+        "code" : "SCTPOCC-706643005",
+        "display" : "Behandlungsplatz mit Monitoring"
       }]
     }]
   }

@@ -101,12 +101,8 @@
         "display" : "Treatment room (environment)",
         "designation" : [{
           "language" : "de-DE",
-          "value" : "Behandlungsplatz mit Monitoring"
+          "value" : "Behandlungsplatz ohne Monitoring"
         }]
-      },
-      {
-        "code" : "224886008:116682006=706643005",
-        "display" : "Treatment room:Uses equipment=Patient monitoring system module"
       },
       {
         "code" : "224887004",
@@ -151,6 +147,13 @@
       {
         "code" : "288567009",
         "display" : "General practice treatment room (environment)"
+      }]
+    },
+    {
+      "system" : "http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations",
+      "concept" : [{
+        "code" : "SCTPOCC-706643005",
+        "display" : "Behandlungsplatz mit Monitoring"
       }]
     }]
   }

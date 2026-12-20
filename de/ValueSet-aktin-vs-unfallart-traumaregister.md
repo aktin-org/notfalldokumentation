@@ -5,7 +5,6 @@
  **References** 
 
 * [Unfallart TraumaRegister (AKTIN)](StructureDefinition-aktin-pr-unfallart-trauma-register.md)
-* [AKTIN Registermeldung als Questionnaire: NoKeda](Questionnaire-aktin-qq-nokeda.md)
 
 ### Logical Definition (CLD)
 

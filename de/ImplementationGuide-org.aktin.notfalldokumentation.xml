@@ -59,8 +59,8 @@
     <packageId value="hl7.fhir.uv.xver-r5.r4"/>
     <version value="0.1.0"/>
   </dependsOn>
-  <dependsOn id="de_ihe_d_terminology">
-    <uri value="http://fhir.de/packages/de.ihe-d.terminology"/>
+  <dependsOn id="ihedterminology">
+    <uri value="http://fhir.de/packages/de.ihe-d.terminology/ImplementationGuide/de.ihe-d.terminology"/>
     <packageId value="de.ihe-d.terminology"/>
     <version value="3.0.1"/>
   </dependsOn>
@@ -638,7 +638,7 @@
         <reference value="CodeSystem/aktin-cs-andere-entlassungsarten"/>
       </reference>
       <name value="Andere Entlassungsarten (Code System)"/>
-      <description value="Entlassungsart (discharge disposition code) für &quot;kein Arztkontakt&quot; - AKTIN Notfalldokumentation"/>
+      <description value="Entlassungsarten (discharge disposition codes) der AKTIN Notfalldokumentation. In FHIR wird nur der Code 6 „Kein Arztkontakt“ verwendet. Die Codes 1 bis 5 gelten nur noch in der CDA-Transitionsversion und sind in FHIR durch SNOMED-CT-Codes ersetzt."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -4972,7 +4972,7 @@
         <reference value="CodeSystem/aktin-cs-zuweiser"/>
       </reference>
       <name value="Zuweiser (Code System)"/>
-      <description value="Zuweiser"/>
+      <description value="Zuweiser der AKTIN Notfalldokumentation. In FHIR werden nur KVNPIK und KVNDAK verwendet. Die übrigen Codes gelten nur noch in der CDA-Transitionsversion und sind in FHIR durch SNOMED-CT-Codes ersetzt."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>

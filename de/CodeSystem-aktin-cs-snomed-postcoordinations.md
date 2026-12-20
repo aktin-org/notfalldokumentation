@@ -4,7 +4,7 @@
 
 Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
 
-* This CodeSystem is not used here; it may be used elsewhere (e.g. specifications and/or implementations that use this content)
+* [Aufenthaltsorte](ValueSet-aktin-vs-aufenthaltsorte.md)
 
 -------
 
@@ -39,7 +39,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   "title" : "SNOMED-CT Postkoordinierte Terme (Code System)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-19T16:05:22+00:00",
+  "date" : "2026-12-20T19:57:59+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -64,7 +64,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   }],
   "caseSensitive" : false,
   "content" : "complete",
-  "count" : 8,
+  "count" : 9,
   "property" : [{
     "code" : "status",
     "uri" : "http://hl7.org/fhir/concept-properties#status",
@@ -251,6 +251,28 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
     {
       "code" : "effectiveDate",
       "valueDateTime" : "2023-12-30"
+    }]
+  },
+  {
+    "code" : "SCTPOCC-706643005",
+    "display" : "Behandlungsplatz mit Monitoring",
+    "definition" : "224886008:116682006=706643005 |Treatment room|:|Uses equipment|=|Patient monitoring system module|",
+    "designation" : [{
+      "language" : "en-US",
+      "use" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "900000000000013009",
+        "display" : "Synonym"
+      },
+      "value" : "Treatment room with patient monitoring"
+    }],
+    "property" : [{
+      "code" : "status",
+      "valueCode" : "draft"
+    },
+    {
+      "code" : "effectiveDate",
+      "valueDateTime" : "2026-12-20"
     }]
   }]
 }
