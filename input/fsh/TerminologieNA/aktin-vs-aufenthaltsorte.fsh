@@ -34,8 +34,10 @@ Description: "Aufenthaltsorte"
 * http://snomed.info/sct#225741006 ^designation[0].value = "Schockraum"
 * http://snomed.info/sct#224886008 "Treatment room (environment)"
 * http://snomed.info/sct#224886008 ^designation[0].language = #de-DE
-* http://snomed.info/sct#224886008 ^designation[0].value = "Behandlungsplatz mit Monitoring"
-* http://snomed.info/sct#"224886008:116682006=706643005" "Treatment room:Uses equipment=Patient monitoring system module"
+// Korrigiert am 20.12.2026: 224886008 steht im Datensatz für „Behandlungsplatz ohne Monitoring“, der bisherige deutsche Anzeigename war vertauscht.
+* http://snomed.info/sct#224886008 ^designation[0].value = "Behandlungsplatz ohne Monitoring"
+// Technische Korrektur 20.12.2026: Der postkoordinierte Ausdruck 224886008:116682006=706643005 stand hier direkt als SNOMED-CT-Code.
+// Er ist durch SCTPOCC-706643005 aus aktin-cs-snomed-postcoordinations ersetzt (am Ende dieser Datei). In ART-DECOR bleibt er als veraltet (type="D") im Value Set.
 * http://snomed.info/sct#224887004 "Hospital waiting room (environment)"
 * http://snomed.info/sct#224887004 ^designation[0].language = #de-DE
 * http://snomed.info/sct#224887004 ^designation[0].value = "Wartefläche"
@@ -52,3 +54,4 @@ Description: "Aufenthaltsorte"
 * http://snomed.info/sct#288570008 ^designation[0].language = #de-DE
 * http://snomed.info/sct#288570008 ^designation[0].value = "Wartefläche"
 * http://snomed.info/sct#288567009 "General practice treatment room (environment)"
+* http://aktin.org/fhir/CodeSystem/aktin-cs-snomed-postcoordinations#SCTPOCC-706643005 "Behandlungsplatz mit Monitoring"

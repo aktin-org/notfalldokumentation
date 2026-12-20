@@ -528,6 +528,31 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
           * repeats = true
           * readOnly = false
           * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-mts-indicators-green"
+    * item[+]
+      * extension
+        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
+        * valueBoolean = false
+      * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21073"
+      * code[0] = $loinc#75636-1 "Emergency severity index [ESI]"
+      * code[+] = $sct#1255873000 "Emergency Severity Index score (observable entity)"
+      * text = "ESI-Triage"
+      * type = #string
+      * required = false
+      * repeats = false
+      * readOnly = false
+      * answerOption[0].valueString = "sofortige lebensrettende Maßnahme notwendig"
+      * answerOption[+].valueString = "Hochrisikosituation"
+      * answerOption[+].valueString = "Verwirrt"
+      * answerOption[+].valueString = "lethargisch"
+      * answerOption[+].valueString = "desorientiert"
+      * answerOption[+].valueString = "Starke Schmerzen"
+      * answerOption[+].valueString = "Starkes Unwohlsein"
+      * answerOption[+].valueString = "großes kindliches Leid"
+      * answerOption[+].valueString = "mehr als eine Ressource benötigt"
+      * answerOption[+].valueString = "Vitalzeichen in der Gefahrenzone"
+      * answerOption[+].valueString = "Vitalzeichen nicht in der Gefahrenzone"
+      * answerOption[+].valueString = "eine Ressource benötigt"
+      * answerOption[+].valueString = "keine Ressourcen benötigt"
 * item[+]
   * extension
     * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
@@ -659,31 +684,6 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
           * extension
             * url = "http://hl7.org/fhir/StructureDefinition/rendering-markdown"
             * valueMarkdown = "Mehrfachauswahl möglich\nWenn Fahrzeug ... ausgewählt, dann muss Fahrzeug des Verunfallten mindestens auch ausgewählt sein"
-        * type = #display
-    * item[+]
-      * extension[0]
-        * url = "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer"
-        * valueUrl = "https://art-decor.org/fhir/4.0/public"
-      * extension[+]
-        * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
-        * valueBoolean = false
-      * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21748"
-      * text = "Unfallart TraumaRegister"
-      * type = #choice
-      * required = false
-      * repeats = false
-      * readOnly = false
-      * answerValueSet = "http://aktin.org/fhir/ValueSet/aktin-vs-unfallart-traumaregister"
-      * item
-        * extension
-          * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl"
-          * valueCodeableConcept = $questionnaire-item-control#help "Help-Button"
-            * text = "Help-Button"
-        * linkId = "2.16.840.1.113883.2.6.60.3.2.9.21748-help"
-        * text = "Entweder automatische Ableitung aus Unfallkinetik und Fahrzeug des Verunfallten nach folgender Mapping-Tabelle oder alleinige Verwendung"
-          * extension
-            * url = "http://hl7.org/fhir/StructureDefinition/rendering-markdown"
-            * valueMarkdown = "Entweder automatische Ableitung aus Unfallkinetik und Fahrzeug des Verunfallten nach folgender Mapping-Tabelle oder alleinige Verwendung"
         * type = #display
   * item[+]
     * extension[0]
@@ -1128,16 +1128,6 @@ die Universität Magdeburg\nund dem RWTH Aachen, dem Robert-Koch-Institut (RKI) 
   * repeats = false
   * readOnly = false
   * item[0]
-    * extension
-      * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
-      * valueBoolean = false
-    * linkId = "2.16.840.1.113883.2.6.60.3.2.9.20180"
-    * text = "Blutungskontrolle"
-    * type = #group
-    * required = false
-    * repeats = true
-    * readOnly = false
-  * item[+]
     * extension
       * url = "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden"
       * valueBoolean = false

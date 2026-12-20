@@ -111,3 +111,14 @@ Description: "Dieses Codessystem umfasst SNOMED-CT Postkoordinierte Terme zur Nu
 * #SCTPOCC-713012003 ^property[0].valueCode = #draft
 * #SCTPOCC-713012003 ^property[1].code = #effectiveDate
 * #SCTPOCC-713012003 ^property[1].valueDateTime = "2023-12-30"
+// Ergänzt am 20.12.2026: ersetzt den postkoordinierten Ausdruck, der bisher direkt als SNOMED-CT-Code im Value Set Aufenthaltsorte stand.
+* #SCTPOCC-706643005 "Behandlungsplatz mit Monitoring" "224886008:116682006=706643005 |Treatment room|:|Uses equipment|=|Patient monitoring system module|"
+* #SCTPOCC-706643005 ^designation[0].language = #en-US
+* #SCTPOCC-706643005 ^designation[0].use.system = "http://snomed.info/sct"
+* #SCTPOCC-706643005 ^designation[0].use.code = #900000000000013009
+* #SCTPOCC-706643005 ^designation[0].use.display = "Synonym"
+* #SCTPOCC-706643005 ^designation[0].value = "Treatment room with patient monitoring"
+* #SCTPOCC-706643005 ^property[0].code = #status
+* #SCTPOCC-706643005 ^property[0].valueCode = #draft
+* #SCTPOCC-706643005 ^property[1].code = #effectiveDate
+* #SCTPOCC-706643005 ^property[1].valueDateTime = "2026-12-20"

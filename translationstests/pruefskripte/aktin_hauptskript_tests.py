@@ -162,6 +162,7 @@ def package_checks(pkg, base, mapsdir=None, cmdir=None):
         angewendet |= set(re.findall(r"http://aktin\.org/fhir/ConceptMap/[A-Za-z0-9_.-]+", open(f, encoding="utf-8").read()))
     for cmf in sorted(glob.glob(f"{cmdir}/ConceptMap-*.json")):
         cm = json.load(open(cmf, encoding="utf-8")); nm = os.path.basename(cmf)[11:-5]
+        anw = cm.get("url") in angewendet
         by_src = collections.defaultdict(set)
         for g in cm["group"]: by_src[g["source"]] |= {e["code"] for e in g["element"]}
         for src, have in by_src.items():
@@ -169,17 +170,21 @@ def package_checks(pkg, base, mapsdir=None, cmdir=None):
             try: d = rd(f"CodeSystem-{cs}.json")
             except KeyError:
                 if "-lm-" in cs: say("BEFUND", f"S0 {nm}: Quelle {cs} ist ein Logical Model, kein CodeSystem; nicht geprüft")
-                else: say("FAIL", f"S0 {nm}: CodeSystem {cs} fehlt im Paket")
+                elif anw: say("FAIL", f"S0 {nm}: CodeSystem {cs} fehlt im Paket")
+                else: say("BEFUND", f"S0 {nm}: CodeSystem {cs} fehlt im Paket; die ConceptMap wird von keinem Modul angewendet")
                 continue
             codes = set()
             def cw(cc):
                 for c in cc: codes.add(c["code"]); cw(c.get("concept", []))
             cw(d.get("concept", []))
             miss, extra = sorted(codes - have), sorted(have - codes)
-            check(f"S0 {nm} <- {cs}: jeder Code des CodeSystems hat einen Eintrag ({len(codes)} Codes)", not miss and not extra,
-                  f"ohne Eintrag {miss[:3]}, nicht im CodeSystem {extra[:3]}")
+            if anw:
+                check(f"S0 {nm} <- {cs}: jeder Code des CodeSystems hat einen Eintrag ({len(codes)} Codes)", not miss and not extra,
+                      f"ohne Eintrag {miss[:3]}, nicht im CodeSystem {extra[:3]}")
+            elif miss or extra:
+                print(f"BEFUND {nm} <- {cs}: wird von keinem Modul angewendet; ohne Eintrag {miss[:3]} ({len(miss)}), nicht im CodeSystem {extra[:3]} ({len(extra)})")
         multi = [(g["source"].rsplit("/", 1)[-1], e["code"]) for g in cm["group"] for e in g["element"] if len({t_.get("code") for t_ in e.get("target", [])}) > 1]
-        if cm.get("url") in angewendet:
+        if anw:
             check(f"S0 {nm}: kein Quellcode mit mehreren Zielen", not multi, f"{len(multi)} Quellcodes, zum Beispiel {multi[:3]}")
         elif multi:
             print(f"BEFUND {nm}: wird von keinem Modul angewendet; {len(multi)} Quellcodes mit mehreren Zielen ergaeben bei Anwendung AMBIGUOUS, zum Beispiel {multi[:3]} (I-009, Frage 2)")
