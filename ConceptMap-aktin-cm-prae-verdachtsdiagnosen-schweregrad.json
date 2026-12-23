@@ -3,7 +3,7 @@
   "id" : "aktin-cm-prae-verdachtsdiagnosen-schweregrad",
   "text" : {
     "status" : "generated",
-    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad</b></p><a name=\"aktin-cm-prae-verdachtsdiagnosen-schweregrad\"> </a><a name=\"hcaktin-cm-prae-verdachtsdiagnosen-schweregrad\"> </a><p>Mapping from <a href=\"ValueSet-aktin-vs-verdachtsdiagnosen.html\">Verdachtsdiagnosen</a> to <a href=\"http://hl7.org/fhir/R4/valueset-condition-severity.html\">Condition/Diagnosis Severity</a></p><br/><p>Mapping from <a href=\"CodeSystem-aktin-cs-verdachtsdiagnosen.html\">Verdachtsdiagnosen (Code System)</a> to<a href=\"http://hl7.org/fhir/R4/codesystem-snomedct.html\">SNOMED CT (all versions)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>2001 (leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „SHT“.</td></tr><tr><td>2002 (mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „SHT“.</td></tr><tr><td>2003 (schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „SHT“.</td></tr><tr><td>2004 (lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „SHT“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2101 (leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma Gesicht/Kopf/Hals“.</td></tr><tr><td>2102 (mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma Gesicht/Kopf/Hals“.</td></tr><tr><td>2103 (schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma Gesicht/Kopf/Hals“.</td></tr><tr><td>2104 (lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma Gesicht/Kopf/Hals“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2201 (leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma HWS“.</td></tr><tr><td>2202 (mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma HWS“.</td></tr><tr><td>2203 (schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma HWS“.</td></tr><tr><td>2204 (lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma HWS“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2301 (leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma Thorax“.</td></tr><tr><td>2302 (mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma Thorax“.</td></tr><tr><td>2303 (schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma Thorax“.</td></tr><tr><td>2304 (lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma Thorax“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2401 (leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma Abdomen“.</td></tr><tr><td>2402 (mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma Abdomen“.</td></tr><tr><td>2403 (schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma Abdomen“.</td></tr><tr><td>2404 (lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma Abdomen“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2501 (leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma BWS/LWS“.</td></tr><tr><td>2502 (mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma BWS/LWS“.</td></tr><tr><td>2503 (schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma BWS/LWS“.</td></tr><tr><td>2504 (lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma BWS/LWS“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2601 (leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma Becken“.</td></tr><tr><td>2602 (mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma Becken“.</td></tr><tr><td>2603 (schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma Becken“.</td></tr><tr><td>2604 (lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma Becken“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2701 (leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma obere Extremität“.</td></tr><tr><td>2702 (mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma obere Extremität“.</td></tr><tr><td>2703 (schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma obere Extremität“.</td></tr><tr><td>2704 (lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma obere Extremität“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2801 (leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma untere Extremität“.</td></tr><tr><td>2802 (mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma untere Extremität“.</td></tr><tr><td>2803 (schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma untere Extremität“.</td></tr><tr><td>2804 (lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma untere Extremität“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2901 (leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma Weichteile“.</td></tr><tr><td>2902 (mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma Weichteile“.</td></tr><tr><td>2903 (schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma Weichteile“.</td></tr><tr><td>2904 (lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma Weichteile“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2911 (leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma Gefäßverletzungen“.</td></tr><tr><td>2912 (mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma Gefäßverletzungen“.</td></tr><tr><td>2913 (schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma Gefäßverletzungen“.</td></tr><tr><td>2914 (lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma Gefäßverletzungen“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr></table></div>"
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad</b></p><a name=\"aktin-cm-prae-verdachtsdiagnosen-schweregrad\"> </a><a name=\"hcaktin-cm-prae-verdachtsdiagnosen-schweregrad\"> </a><p>Mapping from <a href=\"ValueSet-aktin-vs-verdachtsdiagnosen.html\">Verdachtsdiagnosen</a> to <a href=\"http://hl7.org/fhir/R4/valueset-condition-severity.html\">Condition/Diagnosis Severity</a></p><br/><p>Mapping from <a href=\"CodeSystem-aktin-cs-verdachtsdiagnosen.html\">Verdachtsdiagnosen (Code System)</a> to<a href=\"http://hl7.org/fhir/R4/codesystem-snomedct.html\">SNOMED CT (all versions)</a></p><table class=\"grid\"><tr><td><b>Source Code</b></td><td><b>Relationship</b></td><td><b>Target Code</b></td><td><b>Comment</b></td></tr><tr><td>2001 (SHT: leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „SHT“.</td></tr><tr><td>2002 (SHT: mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „SHT“.</td></tr><tr><td>2003 (SHT: schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „SHT“.</td></tr><tr><td>2004 (SHT: lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „SHT“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2101 (Trauma Gesicht/Kopf/Hals: leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma Gesicht/Kopf/Hals“.</td></tr><tr><td>2102 (Trauma Gesicht/Kopf/Hals: mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma Gesicht/Kopf/Hals“.</td></tr><tr><td>2103 (Trauma Gesicht/Kopf/Hals: schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma Gesicht/Kopf/Hals“.</td></tr><tr><td>2104 (Trauma Gesicht/Kopf/Hals: lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma Gesicht/Kopf/Hals“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2201 (Trauma HWS: leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma HWS“.</td></tr><tr><td>2202 (Trauma HWS: mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma HWS“.</td></tr><tr><td>2203 (Trauma HWS: schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma HWS“.</td></tr><tr><td>2204 (Trauma HWS: lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma HWS“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2301 (Trauma Thorax: leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma Thorax“.</td></tr><tr><td>2302 (Trauma Thorax: mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma Thorax“.</td></tr><tr><td>2303 (Trauma Thorax: schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma Thorax“.</td></tr><tr><td>2304 (Trauma Thorax: lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma Thorax“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2401 (Trauma Abdomen: leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma Abdomen“.</td></tr><tr><td>2402 (Trauma Abdomen: mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma Abdomen“.</td></tr><tr><td>2403 (Trauma Abdomen: schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma Abdomen“.</td></tr><tr><td>2404 (Trauma Abdomen: lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma Abdomen“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2501 (Trauma BWS/LWS: leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma BWS/LWS“.</td></tr><tr><td>2502 (Trauma BWS/LWS: mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma BWS/LWS“.</td></tr><tr><td>2503 (Trauma BWS/LWS: schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma BWS/LWS“.</td></tr><tr><td>2504 (Trauma BWS/LWS: lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma BWS/LWS“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2601 (Trauma Becken: leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma Becken“.</td></tr><tr><td>2602 (Trauma Becken: mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma Becken“.</td></tr><tr><td>2603 (Trauma Becken: schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma Becken“.</td></tr><tr><td>2604 (Trauma Becken: lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma Becken“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2701 (Trauma obere Extremität: leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma obere Extremität“.</td></tr><tr><td>2702 (Trauma obere Extremität: mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma obere Extremität“.</td></tr><tr><td>2703 (Trauma obere Extremität: schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma obere Extremität“.</td></tr><tr><td>2704 (Trauma obere Extremität: lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma obere Extremität“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2801 (Trauma untere Extremität: leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma untere Extremität“.</td></tr><tr><td>2802 (Trauma untere Extremität: mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma untere Extremität“.</td></tr><tr><td>2803 (Trauma untere Extremität: schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma untere Extremität“.</td></tr><tr><td>2804 (Trauma untere Extremität: lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma untere Extremität“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2901 (Trauma Weichteile: leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma Weichteile“.</td></tr><tr><td>2902 (Trauma Weichteile: mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma Weichteile“.</td></tr><tr><td>2903 (Trauma Weichteile: schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma Weichteile“.</td></tr><tr><td>2904 (Trauma Weichteile: lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma Weichteile“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr><tr><td>2911 (Trauma Gefäßverletzungen: leicht)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>255604002 (Mild)</td><td>Region „Trauma Gefäßverletzungen“.</td></tr><tr><td>2912 (Trauma Gefäßverletzungen: mittel)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>6736007 (Moderate severity)</td><td>Region „Trauma Gefäßverletzungen“.</td></tr><tr><td>2913 (Trauma Gefäßverletzungen: schwer)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-equivalent\" title=\"equivalent\">is equivalent to</a></td><td>24484000 (Severe)</td><td>Region „Trauma Gefäßverletzungen“.</td></tr><tr><td>2914 (Trauma Gefäßverletzungen: lebensbedrohlich oder tödlich)</td><td><a href=\"http://hl7.org/fhir/R4/codesystem-concept-map-equivalence.html#concept-map-equivalence-narrower\" title=\"narrower\">maps to narrower concept</a></td><td>442452003 (Life threatening severity)</td><td>Region „Trauma Gefäßverletzungen“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig.</td></tr></table></div>"
   },
   "url" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-verdachtsdiagnosen-schweregrad",
   "version" : "2.0.0",
@@ -42,7 +42,7 @@
     "target" : "http://snomed.info/sct",
     "element" : [{
       "code" : "2001",
-      "display" : "leicht",
+      "display" : "SHT: leicht",
       "target" : [{
         "code" : "255604002",
         "display" : "Mild",
@@ -52,7 +52,7 @@
     },
     {
       "code" : "2002",
-      "display" : "mittel",
+      "display" : "SHT: mittel",
       "target" : [{
         "code" : "6736007",
         "display" : "Moderate severity",
@@ -62,7 +62,7 @@
     },
     {
       "code" : "2003",
-      "display" : "schwer",
+      "display" : "SHT: schwer",
       "target" : [{
         "code" : "24484000",
         "display" : "Severe",
@@ -72,7 +72,7 @@
     },
     {
       "code" : "2004",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "SHT: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "442452003",
         "display" : "Life threatening severity",
@@ -82,7 +82,7 @@
     },
     {
       "code" : "2101",
-      "display" : "leicht",
+      "display" : "Trauma Gesicht/Kopf/Hals: leicht",
       "target" : [{
         "code" : "255604002",
         "display" : "Mild",
@@ -92,7 +92,7 @@
     },
     {
       "code" : "2102",
-      "display" : "mittel",
+      "display" : "Trauma Gesicht/Kopf/Hals: mittel",
       "target" : [{
         "code" : "6736007",
         "display" : "Moderate severity",
@@ -102,7 +102,7 @@
     },
     {
       "code" : "2103",
-      "display" : "schwer",
+      "display" : "Trauma Gesicht/Kopf/Hals: schwer",
       "target" : [{
         "code" : "24484000",
         "display" : "Severe",
@@ -112,7 +112,7 @@
     },
     {
       "code" : "2104",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma Gesicht/Kopf/Hals: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "442452003",
         "display" : "Life threatening severity",
@@ -122,7 +122,7 @@
     },
     {
       "code" : "2201",
-      "display" : "leicht",
+      "display" : "Trauma HWS: leicht",
       "target" : [{
         "code" : "255604002",
         "display" : "Mild",
@@ -132,7 +132,7 @@
     },
     {
       "code" : "2202",
-      "display" : "mittel",
+      "display" : "Trauma HWS: mittel",
       "target" : [{
         "code" : "6736007",
         "display" : "Moderate severity",
@@ -142,7 +142,7 @@
     },
     {
       "code" : "2203",
-      "display" : "schwer",
+      "display" : "Trauma HWS: schwer",
       "target" : [{
         "code" : "24484000",
         "display" : "Severe",
@@ -152,7 +152,7 @@
     },
     {
       "code" : "2204",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma HWS: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "442452003",
         "display" : "Life threatening severity",
@@ -162,7 +162,7 @@
     },
     {
       "code" : "2301",
-      "display" : "leicht",
+      "display" : "Trauma Thorax: leicht",
       "target" : [{
         "code" : "255604002",
         "display" : "Mild",
@@ -172,7 +172,7 @@
     },
     {
       "code" : "2302",
-      "display" : "mittel",
+      "display" : "Trauma Thorax: mittel",
       "target" : [{
         "code" : "6736007",
         "display" : "Moderate severity",
@@ -182,7 +182,7 @@
     },
     {
       "code" : "2303",
-      "display" : "schwer",
+      "display" : "Trauma Thorax: schwer",
       "target" : [{
         "code" : "24484000",
         "display" : "Severe",
@@ -192,7 +192,7 @@
     },
     {
       "code" : "2304",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma Thorax: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "442452003",
         "display" : "Life threatening severity",
@@ -202,7 +202,7 @@
     },
     {
       "code" : "2401",
-      "display" : "leicht",
+      "display" : "Trauma Abdomen: leicht",
       "target" : [{
         "code" : "255604002",
         "display" : "Mild",
@@ -212,7 +212,7 @@
     },
     {
       "code" : "2402",
-      "display" : "mittel",
+      "display" : "Trauma Abdomen: mittel",
       "target" : [{
         "code" : "6736007",
         "display" : "Moderate severity",
@@ -222,7 +222,7 @@
     },
     {
       "code" : "2403",
-      "display" : "schwer",
+      "display" : "Trauma Abdomen: schwer",
       "target" : [{
         "code" : "24484000",
         "display" : "Severe",
@@ -232,7 +232,7 @@
     },
     {
       "code" : "2404",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma Abdomen: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "442452003",
         "display" : "Life threatening severity",
@@ -242,7 +242,7 @@
     },
     {
       "code" : "2501",
-      "display" : "leicht",
+      "display" : "Trauma BWS/LWS: leicht",
       "target" : [{
         "code" : "255604002",
         "display" : "Mild",
@@ -252,7 +252,7 @@
     },
     {
       "code" : "2502",
-      "display" : "mittel",
+      "display" : "Trauma BWS/LWS: mittel",
       "target" : [{
         "code" : "6736007",
         "display" : "Moderate severity",
@@ -262,7 +262,7 @@
     },
     {
       "code" : "2503",
-      "display" : "schwer",
+      "display" : "Trauma BWS/LWS: schwer",
       "target" : [{
         "code" : "24484000",
         "display" : "Severe",
@@ -272,7 +272,7 @@
     },
     {
       "code" : "2504",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma BWS/LWS: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "442452003",
         "display" : "Life threatening severity",
@@ -282,7 +282,7 @@
     },
     {
       "code" : "2601",
-      "display" : "leicht",
+      "display" : "Trauma Becken: leicht",
       "target" : [{
         "code" : "255604002",
         "display" : "Mild",
@@ -292,7 +292,7 @@
     },
     {
       "code" : "2602",
-      "display" : "mittel",
+      "display" : "Trauma Becken: mittel",
       "target" : [{
         "code" : "6736007",
         "display" : "Moderate severity",
@@ -302,7 +302,7 @@
     },
     {
       "code" : "2603",
-      "display" : "schwer",
+      "display" : "Trauma Becken: schwer",
       "target" : [{
         "code" : "24484000",
         "display" : "Severe",
@@ -312,7 +312,7 @@
     },
     {
       "code" : "2604",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma Becken: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "442452003",
         "display" : "Life threatening severity",
@@ -322,7 +322,7 @@
     },
     {
       "code" : "2701",
-      "display" : "leicht",
+      "display" : "Trauma obere Extremität: leicht",
       "target" : [{
         "code" : "255604002",
         "display" : "Mild",
@@ -332,7 +332,7 @@
     },
     {
       "code" : "2702",
-      "display" : "mittel",
+      "display" : "Trauma obere Extremität: mittel",
       "target" : [{
         "code" : "6736007",
         "display" : "Moderate severity",
@@ -342,7 +342,7 @@
     },
     {
       "code" : "2703",
-      "display" : "schwer",
+      "display" : "Trauma obere Extremität: schwer",
       "target" : [{
         "code" : "24484000",
         "display" : "Severe",
@@ -352,7 +352,7 @@
     },
     {
       "code" : "2704",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma obere Extremität: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "442452003",
         "display" : "Life threatening severity",
@@ -362,7 +362,7 @@
     },
     {
       "code" : "2801",
-      "display" : "leicht",
+      "display" : "Trauma untere Extremität: leicht",
       "target" : [{
         "code" : "255604002",
         "display" : "Mild",
@@ -372,7 +372,7 @@
     },
     {
       "code" : "2802",
-      "display" : "mittel",
+      "display" : "Trauma untere Extremität: mittel",
       "target" : [{
         "code" : "6736007",
         "display" : "Moderate severity",
@@ -382,7 +382,7 @@
     },
     {
       "code" : "2803",
-      "display" : "schwer",
+      "display" : "Trauma untere Extremität: schwer",
       "target" : [{
         "code" : "24484000",
         "display" : "Severe",
@@ -392,7 +392,7 @@
     },
     {
       "code" : "2804",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma untere Extremität: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "442452003",
         "display" : "Life threatening severity",
@@ -402,7 +402,7 @@
     },
     {
       "code" : "2901",
-      "display" : "leicht",
+      "display" : "Trauma Weichteile: leicht",
       "target" : [{
         "code" : "255604002",
         "display" : "Mild",
@@ -412,7 +412,7 @@
     },
     {
       "code" : "2902",
-      "display" : "mittel",
+      "display" : "Trauma Weichteile: mittel",
       "target" : [{
         "code" : "6736007",
         "display" : "Moderate severity",
@@ -422,7 +422,7 @@
     },
     {
       "code" : "2903",
-      "display" : "schwer",
+      "display" : "Trauma Weichteile: schwer",
       "target" : [{
         "code" : "24484000",
         "display" : "Severe",
@@ -432,7 +432,7 @@
     },
     {
       "code" : "2904",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma Weichteile: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "442452003",
         "display" : "Life threatening severity",
@@ -442,7 +442,7 @@
     },
     {
       "code" : "2911",
-      "display" : "leicht",
+      "display" : "Trauma Gefäßverletzungen: leicht",
       "target" : [{
         "code" : "255604002",
         "display" : "Mild",
@@ -452,7 +452,7 @@
     },
     {
       "code" : "2912",
-      "display" : "mittel",
+      "display" : "Trauma Gefäßverletzungen: mittel",
       "target" : [{
         "code" : "6736007",
         "display" : "Moderate severity",
@@ -462,7 +462,7 @@
     },
     {
       "code" : "2913",
-      "display" : "schwer",
+      "display" : "Trauma Gefäßverletzungen: schwer",
       "target" : [{
         "code" : "24484000",
         "display" : "Severe",
@@ -472,7 +472,7 @@
     },
     {
       "code" : "2914",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma Gefäßverletzungen: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "442452003",
         "display" : "Life threatening severity",

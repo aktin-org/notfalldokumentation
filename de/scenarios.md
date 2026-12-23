@@ -10201,50 +10201,50 @@ Konzeptliste
 | sonstige Erkrankung | 1898 | sonstige Erkrankung | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
 | führendes soziales Problem | 1899 | führendes soziales Problem | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
 | keine Erkrankung/Verletzung feststellbar | 9999 | keine Erkrankung/Verletzung feststellbar | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2001 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2002 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2003 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2004 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2101 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2102 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2103 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2104 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2201 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2202 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2203 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2204 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2301 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2302 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2303 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2304 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2401 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2402 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2403 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2404 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2501 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2502 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2503 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2504 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2601 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2602 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2603 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2604 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2701 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2702 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2703 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2704 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2801 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2802 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2803 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2804 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2901 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2902 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2903 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2904 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2911 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2912 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2913 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2914 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2001 | SHT: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2002 | SHT: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2003 | SHT: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2004 | SHT: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2101 | Trauma Gesicht/Kopf/Hals: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2102 | Trauma Gesicht/Kopf/Hals: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2103 | Trauma Gesicht/Kopf/Hals: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2104 | Trauma Gesicht/Kopf/Hals: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2201 | Trauma HWS: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2202 | Trauma HWS: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2203 | Trauma HWS: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2204 | Trauma HWS: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2301 | Trauma Thorax: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2302 | Trauma Thorax: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2303 | Trauma Thorax: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2304 | Trauma Thorax: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2401 | Trauma Abdomen: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2402 | Trauma Abdomen: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2403 | Trauma Abdomen: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2404 | Trauma Abdomen: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2501 | Trauma BWS/LWS: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2502 | Trauma BWS/LWS: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2503 | Trauma BWS/LWS: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2504 | Trauma BWS/LWS: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2601 | Trauma Becken: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2602 | Trauma Becken: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2603 | Trauma Becken: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2604 | Trauma Becken: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2701 | Trauma obere Extremität: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2702 | Trauma obere Extremität: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2703 | Trauma obere Extremität: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2704 | Trauma obere Extremität: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2801 | Trauma untere Extremität: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2802 | Trauma untere Extremität: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2803 | Trauma untere Extremität: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2804 | Trauma untere Extremität: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2901 | Trauma Weichteile: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2902 | Trauma Weichteile: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2903 | Trauma Weichteile: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2904 | Trauma Weichteile: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2911 | Trauma Gefäßverletzungen: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2912 | Trauma Gefäßverletzungen: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2913 | Trauma Gefäßverletzungen: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2914 | Trauma Gefäßverletzungen: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
 | Verbrennung/Verbrühung | 3001 | Verbrennung/Verbrühung | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
 | Inhalationstrauma/Rauchgasinhalation | 3002 | Inhalationstrauma/Rauchgasinhalation | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
 | Elektrounfall | 3003 | Elektrounfall | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
@@ -22160,50 +22160,50 @@ Konzeptliste
 | sonstige Erkrankung | 1898 | sonstige Erkrankung | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
 | führendes soziales Problem | 1899 | führendes soziales Problem | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
 | keine Erkrankung/Verletzung feststellbar | 9999 | keine Erkrankung/Verletzung feststellbar | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2001 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2002 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2003 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2004 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2101 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2102 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2103 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2104 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2201 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2202 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2203 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2204 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2301 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2302 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2303 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2304 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2401 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2402 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2403 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2404 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2501 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2502 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2503 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2504 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2601 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2602 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2603 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2604 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2701 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2702 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2703 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2704 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2801 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2802 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2803 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2804 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2901 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2902 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2903 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2904 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| leicht | 2911 | leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| mittel | 2912 | mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| schwer | 2913 | schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
-| lebensbedrohlich oder tödlich | 2914 | lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2001 | SHT: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2002 | SHT: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2003 | SHT: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2004 | SHT: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2101 | Trauma Gesicht/Kopf/Hals: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2102 | Trauma Gesicht/Kopf/Hals: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2103 | Trauma Gesicht/Kopf/Hals: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2104 | Trauma Gesicht/Kopf/Hals: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2201 | Trauma HWS: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2202 | Trauma HWS: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2203 | Trauma HWS: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2204 | Trauma HWS: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2301 | Trauma Thorax: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2302 | Trauma Thorax: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2303 | Trauma Thorax: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2304 | Trauma Thorax: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2401 | Trauma Abdomen: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2402 | Trauma Abdomen: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2403 | Trauma Abdomen: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2404 | Trauma Abdomen: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2501 | Trauma BWS/LWS: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2502 | Trauma BWS/LWS: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2503 | Trauma BWS/LWS: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2504 | Trauma BWS/LWS: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2601 | Trauma Becken: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2602 | Trauma Becken: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2603 | Trauma Becken: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2604 | Trauma Becken: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2701 | Trauma obere Extremität: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2702 | Trauma obere Extremität: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2703 | Trauma obere Extremität: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2704 | Trauma obere Extremität: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2801 | Trauma untere Extremität: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2802 | Trauma untere Extremität: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2803 | Trauma untere Extremität: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2804 | Trauma untere Extremität: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2901 | Trauma Weichteile: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2902 | Trauma Weichteile: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2903 | Trauma Weichteile: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2904 | Trauma Weichteile: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| leicht | 2911 | Trauma Gefäßverletzungen: leicht | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| mittel | 2912 | Trauma Gefäßverletzungen: mittel | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| schwer | 2913 | Trauma Gefäßverletzungen: schwer | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
+| lebensbedrohlich oder tödlich | 2914 | Trauma Gefäßverletzungen: lebensbedrohlich oder tödlich | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
 | Verbrennung/Verbrühung | 3001 | Verbrennung/Verbrühung | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
 | Inhalationstrauma/Rauchgasinhalation | 3002 | Inhalationstrauma/Rauchgasinhalation | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |
 | Elektrounfall | 3003 | Elektrounfall | [Verdachtsdiagnosen](CodeSystem-aktin-cs-verdachtsdiagnosen.md) |

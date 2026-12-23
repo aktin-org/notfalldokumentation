@@ -984,7 +984,7 @@
     },
     {
       "code" : "2001",
-      "display" : "leicht",
+      "display" : "SHT: leicht",
       "target" : [{
         "code" : "127295002",
         "display" : "Traumatic brain injury",
@@ -994,7 +994,7 @@
     },
     {
       "code" : "2002",
-      "display" : "mittel",
+      "display" : "SHT: mittel",
       "target" : [{
         "code" : "127295002",
         "display" : "Traumatic brain injury",
@@ -1004,7 +1004,7 @@
     },
     {
       "code" : "2003",
-      "display" : "schwer",
+      "display" : "SHT: schwer",
       "target" : [{
         "code" : "127295002",
         "display" : "Traumatic brain injury",
@@ -1014,7 +1014,7 @@
     },
     {
       "code" : "2004",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "SHT: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "127295002",
         "display" : "Traumatic brain injury",
@@ -1024,7 +1024,7 @@
     },
     {
       "code" : "2101",
-      "display" : "leicht",
+      "display" : "Trauma Gesicht/Kopf/Hals: leicht",
       "target" : [{
         "code" : "897601009",
         "display" : "Injury of head and/or neck",
@@ -1034,7 +1034,7 @@
     },
     {
       "code" : "2102",
-      "display" : "mittel",
+      "display" : "Trauma Gesicht/Kopf/Hals: mittel",
       "target" : [{
         "code" : "897601009",
         "display" : "Injury of head and/or neck",
@@ -1044,7 +1044,7 @@
     },
     {
       "code" : "2103",
-      "display" : "schwer",
+      "display" : "Trauma Gesicht/Kopf/Hals: schwer",
       "target" : [{
         "code" : "897601009",
         "display" : "Injury of head and/or neck",
@@ -1054,7 +1054,7 @@
     },
     {
       "code" : "2104",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma Gesicht/Kopf/Hals: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "897601009",
         "display" : "Injury of head and/or neck",
@@ -1064,7 +1064,7 @@
     },
     {
       "code" : "2201",
-      "display" : "leicht",
+      "display" : "Trauma HWS: leicht",
       "target" : [{
         "code" : "262522002",
         "display" : "Injury of cervical spine",
@@ -1074,7 +1074,7 @@
     },
     {
       "code" : "2202",
-      "display" : "mittel",
+      "display" : "Trauma HWS: mittel",
       "target" : [{
         "code" : "262522002",
         "display" : "Injury of cervical spine",
@@ -1084,7 +1084,7 @@
     },
     {
       "code" : "2203",
-      "display" : "schwer",
+      "display" : "Trauma HWS: schwer",
       "target" : [{
         "code" : "262522002",
         "display" : "Injury of cervical spine",
@@ -1094,7 +1094,7 @@
     },
     {
       "code" : "2204",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma HWS: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "262522002",
         "display" : "Injury of cervical spine",
@@ -1104,7 +1104,7 @@
     },
     {
       "code" : "2301",
-      "display" : "leicht",
+      "display" : "Trauma Thorax: leicht",
       "target" : [{
         "code" : "262525000",
         "display" : "Chest injury",
@@ -1114,7 +1114,7 @@
     },
     {
       "code" : "2302",
-      "display" : "mittel",
+      "display" : "Trauma Thorax: mittel",
       "target" : [{
         "code" : "262525000",
         "display" : "Chest injury",
@@ -1124,7 +1124,7 @@
     },
     {
       "code" : "2303",
-      "display" : "schwer",
+      "display" : "Trauma Thorax: schwer",
       "target" : [{
         "code" : "262525000",
         "display" : "Chest injury",
@@ -1134,7 +1134,7 @@
     },
     {
       "code" : "2304",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma Thorax: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "262525000",
         "display" : "Chest injury",
@@ -1144,7 +1144,7 @@
     },
     {
       "code" : "2401",
-      "display" : "leicht",
+      "display" : "Trauma Abdomen: leicht",
       "target" : [{
         "code" : "128069005",
         "display" : "Injury of abdomen",
@@ -1154,7 +1154,7 @@
     },
     {
       "code" : "2402",
-      "display" : "mittel",
+      "display" : "Trauma Abdomen: mittel",
       "target" : [{
         "code" : "128069005",
         "display" : "Injury of abdomen",
@@ -1164,7 +1164,7 @@
     },
     {
       "code" : "2403",
-      "display" : "schwer",
+      "display" : "Trauma Abdomen: schwer",
       "target" : [{
         "code" : "128069005",
         "display" : "Injury of abdomen",
@@ -1174,7 +1174,7 @@
     },
     {
       "code" : "2404",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma Abdomen: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "128069005",
         "display" : "Injury of abdomen",
@@ -1184,7 +1184,7 @@
     },
     {
       "code" : "2501",
-      "display" : "leicht",
+      "display" : "Trauma BWS/LWS: leicht",
       "target" : [{
         "code" : "1156538002",
         "display" : "Injury of vertebral column region",
@@ -1194,7 +1194,7 @@
     },
     {
       "code" : "2502",
-      "display" : "mittel",
+      "display" : "Trauma BWS/LWS: mittel",
       "target" : [{
         "code" : "1156538002",
         "display" : "Injury of vertebral column region",
@@ -1204,7 +1204,7 @@
     },
     {
       "code" : "2503",
-      "display" : "schwer",
+      "display" : "Trauma BWS/LWS: schwer",
       "target" : [{
         "code" : "1156538002",
         "display" : "Injury of vertebral column region",
@@ -1214,7 +1214,7 @@
     },
     {
       "code" : "2504",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma BWS/LWS: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "1156538002",
         "display" : "Injury of vertebral column region",
@@ -1224,7 +1224,7 @@
     },
     {
       "code" : "2601",
-      "display" : "leicht",
+      "display" : "Trauma Becken: leicht",
       "target" : [{
         "code" : "282771003",
         "display" : "Pelvic injury",
@@ -1234,7 +1234,7 @@
     },
     {
       "code" : "2602",
-      "display" : "mittel",
+      "display" : "Trauma Becken: mittel",
       "target" : [{
         "code" : "282771003",
         "display" : "Pelvic injury",
@@ -1244,7 +1244,7 @@
     },
     {
       "code" : "2603",
-      "display" : "schwer",
+      "display" : "Trauma Becken: schwer",
       "target" : [{
         "code" : "282771003",
         "display" : "Pelvic injury",
@@ -1254,7 +1254,7 @@
     },
     {
       "code" : "2604",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma Becken: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "282771003",
         "display" : "Pelvic injury",
@@ -1264,7 +1264,7 @@
     },
     {
       "code" : "2701",
-      "display" : "leicht",
+      "display" : "Trauma obere Extremität: leicht",
       "target" : [{
         "code" : "127278005",
         "display" : "Injury of upper extremity",
@@ -1274,7 +1274,7 @@
     },
     {
       "code" : "2702",
-      "display" : "mittel",
+      "display" : "Trauma obere Extremität: mittel",
       "target" : [{
         "code" : "127278005",
         "display" : "Injury of upper extremity",
@@ -1284,7 +1284,7 @@
     },
     {
       "code" : "2703",
-      "display" : "schwer",
+      "display" : "Trauma obere Extremität: schwer",
       "target" : [{
         "code" : "127278005",
         "display" : "Injury of upper extremity",
@@ -1294,7 +1294,7 @@
     },
     {
       "code" : "2704",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma obere Extremität: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "127278005",
         "display" : "Injury of upper extremity",
@@ -1304,7 +1304,7 @@
     },
     {
       "code" : "2801",
-      "display" : "leicht",
+      "display" : "Trauma untere Extremität: leicht",
       "target" : [{
         "code" : "127279002",
         "display" : "Injury of lower limb",
@@ -1314,7 +1314,7 @@
     },
     {
       "code" : "2802",
-      "display" : "mittel",
+      "display" : "Trauma untere Extremität: mittel",
       "target" : [{
         "code" : "127279002",
         "display" : "Injury of lower limb",
@@ -1324,7 +1324,7 @@
     },
     {
       "code" : "2803",
-      "display" : "schwer",
+      "display" : "Trauma untere Extremität: schwer",
       "target" : [{
         "code" : "127279002",
         "display" : "Injury of lower limb",
@@ -1334,7 +1334,7 @@
     },
     {
       "code" : "2804",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma untere Extremität: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "127279002",
         "display" : "Injury of lower limb",
@@ -1344,7 +1344,7 @@
     },
     {
       "code" : "2901",
-      "display" : "leicht",
+      "display" : "Trauma Weichteile: leicht",
       "target" : [{
         "code" : "282026002",
         "display" : "Injury of soft tissue",
@@ -1354,7 +1354,7 @@
     },
     {
       "code" : "2902",
-      "display" : "mittel",
+      "display" : "Trauma Weichteile: mittel",
       "target" : [{
         "code" : "282026002",
         "display" : "Injury of soft tissue",
@@ -1364,7 +1364,7 @@
     },
     {
       "code" : "2903",
-      "display" : "schwer",
+      "display" : "Trauma Weichteile: schwer",
       "target" : [{
         "code" : "282026002",
         "display" : "Injury of soft tissue",
@@ -1374,7 +1374,7 @@
     },
     {
       "code" : "2904",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma Weichteile: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "282026002",
         "display" : "Injury of soft tissue",
@@ -1384,7 +1384,7 @@
     },
     {
       "code" : "2911",
-      "display" : "leicht",
+      "display" : "Trauma Gefäßverletzungen: leicht",
       "target" : [{
         "code" : "57662003",
         "display" : "Injury of blood vessel",
@@ -1394,7 +1394,7 @@
     },
     {
       "code" : "2912",
-      "display" : "mittel",
+      "display" : "Trauma Gefäßverletzungen: mittel",
       "target" : [{
         "code" : "57662003",
         "display" : "Injury of blood vessel",
@@ -1404,7 +1404,7 @@
     },
     {
       "code" : "2913",
-      "display" : "schwer",
+      "display" : "Trauma Gefäßverletzungen: schwer",
       "target" : [{
         "code" : "57662003",
         "display" : "Injury of blood vessel",
@@ -1414,7 +1414,7 @@
     },
     {
       "code" : "2914",
-      "display" : "lebensbedrohlich oder tödlich",
+      "display" : "Trauma Gefäßverletzungen: lebensbedrohlich oder tödlich",
       "target" : [{
         "code" : "57662003",
         "display" : "Injury of blood vessel",

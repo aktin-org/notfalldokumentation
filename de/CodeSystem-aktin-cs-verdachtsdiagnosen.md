@@ -48,7 +48,7 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
       "value" : "https://www.aktin.org/"
     }]
   }],
-  "description" : "Kodesystem mit den gültigen Kodes der Werteliste „Verdachtsdiagnosen“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Diagnose.",
+  "description" : "Kodesystem mit den gültigen Kodes der Werteliste „Verdachtsdiagnosen“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)). Verwendet von: Diagnose. Abweichend von der Spezifikation nennen die Anzeigenamen der Codes 2001 bis 2914 die Körperregion, unter der die Spezifikation sie aufführt.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -441,179 +441,179 @@ Dieses CodeSystem wird in der Definition der folgenden ValueSets referenziert:
   },
   {
     "code" : "2001",
-    "display" : "leicht"
+    "display" : "SHT: leicht"
   },
   {
     "code" : "2002",
-    "display" : "mittel"
+    "display" : "SHT: mittel"
   },
   {
     "code" : "2003",
-    "display" : "schwer"
+    "display" : "SHT: schwer"
   },
   {
     "code" : "2004",
-    "display" : "lebensbedrohlich oder tödlich"
+    "display" : "SHT: lebensbedrohlich oder tödlich"
   },
   {
     "code" : "2101",
-    "display" : "leicht"
+    "display" : "Trauma Gesicht/Kopf/Hals: leicht"
   },
   {
     "code" : "2102",
-    "display" : "mittel"
+    "display" : "Trauma Gesicht/Kopf/Hals: mittel"
   },
   {
     "code" : "2103",
-    "display" : "schwer"
+    "display" : "Trauma Gesicht/Kopf/Hals: schwer"
   },
   {
     "code" : "2104",
-    "display" : "lebensbedrohlich oder tödlich"
+    "display" : "Trauma Gesicht/Kopf/Hals: lebensbedrohlich oder tödlich"
   },
   {
     "code" : "2201",
-    "display" : "leicht"
+    "display" : "Trauma HWS: leicht"
   },
   {
     "code" : "2202",
-    "display" : "mittel"
+    "display" : "Trauma HWS: mittel"
   },
   {
     "code" : "2203",
-    "display" : "schwer"
+    "display" : "Trauma HWS: schwer"
   },
   {
     "code" : "2204",
-    "display" : "lebensbedrohlich oder tödlich"
+    "display" : "Trauma HWS: lebensbedrohlich oder tödlich"
   },
   {
     "code" : "2301",
-    "display" : "leicht"
+    "display" : "Trauma Thorax: leicht"
   },
   {
     "code" : "2302",
-    "display" : "mittel"
+    "display" : "Trauma Thorax: mittel"
   },
   {
     "code" : "2303",
-    "display" : "schwer"
+    "display" : "Trauma Thorax: schwer"
   },
   {
     "code" : "2304",
-    "display" : "lebensbedrohlich oder tödlich"
+    "display" : "Trauma Thorax: lebensbedrohlich oder tödlich"
   },
   {
     "code" : "2401",
-    "display" : "leicht"
+    "display" : "Trauma Abdomen: leicht"
   },
   {
     "code" : "2402",
-    "display" : "mittel"
+    "display" : "Trauma Abdomen: mittel"
   },
   {
     "code" : "2403",
-    "display" : "schwer"
+    "display" : "Trauma Abdomen: schwer"
   },
   {
     "code" : "2404",
-    "display" : "lebensbedrohlich oder tödlich"
+    "display" : "Trauma Abdomen: lebensbedrohlich oder tödlich"
   },
   {
     "code" : "2501",
-    "display" : "leicht"
+    "display" : "Trauma BWS/LWS: leicht"
   },
   {
     "code" : "2502",
-    "display" : "mittel"
+    "display" : "Trauma BWS/LWS: mittel"
   },
   {
     "code" : "2503",
-    "display" : "schwer"
+    "display" : "Trauma BWS/LWS: schwer"
   },
   {
     "code" : "2504",
-    "display" : "lebensbedrohlich oder tödlich"
+    "display" : "Trauma BWS/LWS: lebensbedrohlich oder tödlich"
   },
   {
     "code" : "2601",
-    "display" : "leicht"
+    "display" : "Trauma Becken: leicht"
   },
   {
     "code" : "2602",
-    "display" : "mittel"
+    "display" : "Trauma Becken: mittel"
   },
   {
     "code" : "2603",
-    "display" : "schwer"
+    "display" : "Trauma Becken: schwer"
   },
   {
     "code" : "2604",
-    "display" : "lebensbedrohlich oder tödlich"
+    "display" : "Trauma Becken: lebensbedrohlich oder tödlich"
   },
   {
     "code" : "2701",
-    "display" : "leicht"
+    "display" : "Trauma obere Extremität: leicht"
   },
   {
     "code" : "2702",
-    "display" : "mittel"
+    "display" : "Trauma obere Extremität: mittel"
   },
   {
     "code" : "2703",
-    "display" : "schwer"
+    "display" : "Trauma obere Extremität: schwer"
   },
   {
     "code" : "2704",
-    "display" : "lebensbedrohlich oder tödlich"
+    "display" : "Trauma obere Extremität: lebensbedrohlich oder tödlich"
   },
   {
     "code" : "2801",
-    "display" : "leicht"
+    "display" : "Trauma untere Extremität: leicht"
   },
   {
     "code" : "2802",
-    "display" : "mittel"
+    "display" : "Trauma untere Extremität: mittel"
   },
   {
     "code" : "2803",
-    "display" : "schwer"
+    "display" : "Trauma untere Extremität: schwer"
   },
   {
     "code" : "2804",
-    "display" : "lebensbedrohlich oder tödlich"
+    "display" : "Trauma untere Extremität: lebensbedrohlich oder tödlich"
   },
   {
     "code" : "2901",
-    "display" : "leicht"
+    "display" : "Trauma Weichteile: leicht"
   },
   {
     "code" : "2902",
-    "display" : "mittel"
+    "display" : "Trauma Weichteile: mittel"
   },
   {
     "code" : "2903",
-    "display" : "schwer"
+    "display" : "Trauma Weichteile: schwer"
   },
   {
     "code" : "2904",
-    "display" : "lebensbedrohlich oder tödlich"
+    "display" : "Trauma Weichteile: lebensbedrohlich oder tödlich"
   },
   {
     "code" : "2911",
-    "display" : "leicht"
+    "display" : "Trauma Gefäßverletzungen: leicht"
   },
   {
     "code" : "2912",
-    "display" : "mittel"
+    "display" : "Trauma Gefäßverletzungen: mittel"
   },
   {
     "code" : "2913",
-    "display" : "schwer"
+    "display" : "Trauma Gefäßverletzungen: schwer"
   },
   {
     "code" : "2914",
-    "display" : "lebensbedrohlich oder tödlich"
+    "display" : "Trauma Gefäßverletzungen: lebensbedrohlich oder tödlich"
   },
   {
     "code" : "3001",

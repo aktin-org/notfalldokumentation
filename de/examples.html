@@ -468,7 +468,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>Die Transformation erzeugt aus dieser QuestionnaireResponse ein Dokument mit 30 Ressourcen: 16 Einträge im Abschnitt Vitalparameter und Scores, sechs im Abschnitt Befunde, eine Verdachtsdiagnose und zwei Gaben im Abschnitt Medikation. Das Dokument ist noch nicht als Beispiel-Instanz veröffentlicht.</p>
 
-<p><strong>Was der Fall zeigt.</strong> Die Verdachtsdiagnose trägt den Code 2702 der Spezifikation. Sein Anzeigename lautet nur „mittel“. Dass die obere Extremität gemeint ist, ergibt sich allein aus dem Code. Im Dokument steht deshalb als Text der Diagnose „mittel“. Der Punkt ist der Sektion zur Entscheidung vorgelegt.</p>
+<p><strong>Was der Fall zeigt.</strong> Die Verdachtsdiagnose trägt den Code 2702 der Spezifikation. In der Spezifikation lautet sein Anzeigename nur „mittel“, die Region steht in der Überschrift der Werteliste. Das Code System dieses Leitfadens nennt die Region im Anzeigenamen: „Trauma obere Extremität: mittel“ (siehe <a href="prehospital.html#korrektur">Korrekturen am originalen DIVI/MIND-Datensatz und an seinen Wertelisten</a>). Den Schweregrad überträgt die Transformation zusätzlich in <code class="language-plaintext highlighter-rouge">Condition.severity</code>, als 6736007 „Moderate severity“.</p>
 
 <p><a name="storyboard3-notaufnahme"> </a></p>
 
@@ -600,7 +600,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-23 13:59:00 +0000">
+  <span title="2026-12-23 14:32:00 +0000">
     2026-12-23
   </span>
 

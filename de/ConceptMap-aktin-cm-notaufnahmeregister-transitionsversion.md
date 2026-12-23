@@ -16,7 +16,7 @@
   "title" : "AKTIN Mapping Notaufnahmeregister Transitionsversion",
   "status" : "draft",
   "experimental" : true,
-  "date" : "2026-12-23T13:59:39+00:00",
+  "date" : "2026-12-23T14:32:07+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
