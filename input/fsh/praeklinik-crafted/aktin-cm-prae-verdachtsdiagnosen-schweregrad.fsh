@@ -22,7 +22,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
   * target = "http://snomed.info/sct"
   * element[0]
     * code = #2001
-    * display = "leicht"
+    * display = "SHT: leicht"
     * target[0]
       * code = #255604002
       * display = "Mild"
@@ -30,7 +30,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „SHT“."
   * element[+]
     * code = #2002
-    * display = "mittel"
+    * display = "SHT: mittel"
     * target[0]
       * code = #6736007
       * display = "Moderate severity"
@@ -38,7 +38,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „SHT“."
   * element[+]
     * code = #2003
-    * display = "schwer"
+    * display = "SHT: schwer"
     * target[0]
       * code = #24484000
       * display = "Severe"
@@ -46,7 +46,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „SHT“."
   * element[+]
     * code = #2004
-    * display = "lebensbedrohlich oder tödlich"
+    * display = "SHT: lebensbedrohlich oder tödlich"
     * target[0]
       * code = #442452003
       * display = "Life threatening severity"
@@ -54,7 +54,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „SHT“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig."
   * element[+]
     * code = #2101
-    * display = "leicht"
+    * display = "Trauma Gesicht/Kopf/Hals: leicht"
     * target[0]
       * code = #255604002
       * display = "Mild"
@@ -62,7 +62,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Gesicht/Kopf/Hals“."
   * element[+]
     * code = #2102
-    * display = "mittel"
+    * display = "Trauma Gesicht/Kopf/Hals: mittel"
     * target[0]
       * code = #6736007
       * display = "Moderate severity"
@@ -70,7 +70,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Gesicht/Kopf/Hals“."
   * element[+]
     * code = #2103
-    * display = "schwer"
+    * display = "Trauma Gesicht/Kopf/Hals: schwer"
     * target[0]
       * code = #24484000
       * display = "Severe"
@@ -78,7 +78,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Gesicht/Kopf/Hals“."
   * element[+]
     * code = #2104
-    * display = "lebensbedrohlich oder tödlich"
+    * display = "Trauma Gesicht/Kopf/Hals: lebensbedrohlich oder tödlich"
     * target[0]
       * code = #442452003
       * display = "Life threatening severity"
@@ -86,7 +86,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Gesicht/Kopf/Hals“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig."
   * element[+]
     * code = #2201
-    * display = "leicht"
+    * display = "Trauma HWS: leicht"
     * target[0]
       * code = #255604002
       * display = "Mild"
@@ -94,7 +94,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma HWS“."
   * element[+]
     * code = #2202
-    * display = "mittel"
+    * display = "Trauma HWS: mittel"
     * target[0]
       * code = #6736007
       * display = "Moderate severity"
@@ -102,7 +102,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma HWS“."
   * element[+]
     * code = #2203
-    * display = "schwer"
+    * display = "Trauma HWS: schwer"
     * target[0]
       * code = #24484000
       * display = "Severe"
@@ -110,7 +110,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma HWS“."
   * element[+]
     * code = #2204
-    * display = "lebensbedrohlich oder tödlich"
+    * display = "Trauma HWS: lebensbedrohlich oder tödlich"
     * target[0]
       * code = #442452003
       * display = "Life threatening severity"
@@ -118,7 +118,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma HWS“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig."
   * element[+]
     * code = #2301
-    * display = "leicht"
+    * display = "Trauma Thorax: leicht"
     * target[0]
       * code = #255604002
       * display = "Mild"
@@ -126,7 +126,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Thorax“."
   * element[+]
     * code = #2302
-    * display = "mittel"
+    * display = "Trauma Thorax: mittel"
     * target[0]
       * code = #6736007
       * display = "Moderate severity"
@@ -134,7 +134,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Thorax“."
   * element[+]
     * code = #2303
-    * display = "schwer"
+    * display = "Trauma Thorax: schwer"
     * target[0]
       * code = #24484000
       * display = "Severe"
@@ -142,7 +142,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Thorax“."
   * element[+]
     * code = #2304
-    * display = "lebensbedrohlich oder tödlich"
+    * display = "Trauma Thorax: lebensbedrohlich oder tödlich"
     * target[0]
       * code = #442452003
       * display = "Life threatening severity"
@@ -150,7 +150,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Thorax“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig."
   * element[+]
     * code = #2401
-    * display = "leicht"
+    * display = "Trauma Abdomen: leicht"
     * target[0]
       * code = #255604002
       * display = "Mild"
@@ -158,7 +158,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Abdomen“."
   * element[+]
     * code = #2402
-    * display = "mittel"
+    * display = "Trauma Abdomen: mittel"
     * target[0]
       * code = #6736007
       * display = "Moderate severity"
@@ -166,7 +166,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Abdomen“."
   * element[+]
     * code = #2403
-    * display = "schwer"
+    * display = "Trauma Abdomen: schwer"
     * target[0]
       * code = #24484000
       * display = "Severe"
@@ -174,7 +174,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Abdomen“."
   * element[+]
     * code = #2404
-    * display = "lebensbedrohlich oder tödlich"
+    * display = "Trauma Abdomen: lebensbedrohlich oder tödlich"
     * target[0]
       * code = #442452003
       * display = "Life threatening severity"
@@ -182,7 +182,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Abdomen“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig."
   * element[+]
     * code = #2501
-    * display = "leicht"
+    * display = "Trauma BWS/LWS: leicht"
     * target[0]
       * code = #255604002
       * display = "Mild"
@@ -190,7 +190,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma BWS/LWS“."
   * element[+]
     * code = #2502
-    * display = "mittel"
+    * display = "Trauma BWS/LWS: mittel"
     * target[0]
       * code = #6736007
       * display = "Moderate severity"
@@ -198,7 +198,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma BWS/LWS“."
   * element[+]
     * code = #2503
-    * display = "schwer"
+    * display = "Trauma BWS/LWS: schwer"
     * target[0]
       * code = #24484000
       * display = "Severe"
@@ -206,7 +206,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma BWS/LWS“."
   * element[+]
     * code = #2504
-    * display = "lebensbedrohlich oder tödlich"
+    * display = "Trauma BWS/LWS: lebensbedrohlich oder tödlich"
     * target[0]
       * code = #442452003
       * display = "Life threatening severity"
@@ -214,7 +214,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma BWS/LWS“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig."
   * element[+]
     * code = #2601
-    * display = "leicht"
+    * display = "Trauma Becken: leicht"
     * target[0]
       * code = #255604002
       * display = "Mild"
@@ -222,7 +222,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Becken“."
   * element[+]
     * code = #2602
-    * display = "mittel"
+    * display = "Trauma Becken: mittel"
     * target[0]
       * code = #6736007
       * display = "Moderate severity"
@@ -230,7 +230,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Becken“."
   * element[+]
     * code = #2603
-    * display = "schwer"
+    * display = "Trauma Becken: schwer"
     * target[0]
       * code = #24484000
       * display = "Severe"
@@ -238,7 +238,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Becken“."
   * element[+]
     * code = #2604
-    * display = "lebensbedrohlich oder tödlich"
+    * display = "Trauma Becken: lebensbedrohlich oder tödlich"
     * target[0]
       * code = #442452003
       * display = "Life threatening severity"
@@ -246,7 +246,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Becken“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig."
   * element[+]
     * code = #2701
-    * display = "leicht"
+    * display = "Trauma obere Extremität: leicht"
     * target[0]
       * code = #255604002
       * display = "Mild"
@@ -254,7 +254,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma obere Extremität“."
   * element[+]
     * code = #2702
-    * display = "mittel"
+    * display = "Trauma obere Extremität: mittel"
     * target[0]
       * code = #6736007
       * display = "Moderate severity"
@@ -262,7 +262,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma obere Extremität“."
   * element[+]
     * code = #2703
-    * display = "schwer"
+    * display = "Trauma obere Extremität: schwer"
     * target[0]
       * code = #24484000
       * display = "Severe"
@@ -270,7 +270,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma obere Extremität“."
   * element[+]
     * code = #2704
-    * display = "lebensbedrohlich oder tödlich"
+    * display = "Trauma obere Extremität: lebensbedrohlich oder tödlich"
     * target[0]
       * code = #442452003
       * display = "Life threatening severity"
@@ -278,7 +278,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma obere Extremität“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig."
   * element[+]
     * code = #2801
-    * display = "leicht"
+    * display = "Trauma untere Extremität: leicht"
     * target[0]
       * code = #255604002
       * display = "Mild"
@@ -286,7 +286,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma untere Extremität“."
   * element[+]
     * code = #2802
-    * display = "mittel"
+    * display = "Trauma untere Extremität: mittel"
     * target[0]
       * code = #6736007
       * display = "Moderate severity"
@@ -294,7 +294,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma untere Extremität“."
   * element[+]
     * code = #2803
-    * display = "schwer"
+    * display = "Trauma untere Extremität: schwer"
     * target[0]
       * code = #24484000
       * display = "Severe"
@@ -302,7 +302,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma untere Extremität“."
   * element[+]
     * code = #2804
-    * display = "lebensbedrohlich oder tödlich"
+    * display = "Trauma untere Extremität: lebensbedrohlich oder tödlich"
     * target[0]
       * code = #442452003
       * display = "Life threatening severity"
@@ -310,7 +310,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma untere Extremität“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig."
   * element[+]
     * code = #2901
-    * display = "leicht"
+    * display = "Trauma Weichteile: leicht"
     * target[0]
       * code = #255604002
       * display = "Mild"
@@ -318,7 +318,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Weichteile“."
   * element[+]
     * code = #2902
-    * display = "mittel"
+    * display = "Trauma Weichteile: mittel"
     * target[0]
       * code = #6736007
       * display = "Moderate severity"
@@ -326,7 +326,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Weichteile“."
   * element[+]
     * code = #2903
-    * display = "schwer"
+    * display = "Trauma Weichteile: schwer"
     * target[0]
       * code = #24484000
       * display = "Severe"
@@ -334,7 +334,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Weichteile“."
   * element[+]
     * code = #2904
-    * display = "lebensbedrohlich oder tödlich"
+    * display = "Trauma Weichteile: lebensbedrohlich oder tödlich"
     * target[0]
       * code = #442452003
       * display = "Life threatening severity"
@@ -342,7 +342,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Weichteile“. „Tödlich“ ist im Ziel nicht ausgedrückt. Der Code gehört nicht zum Value Set condition-severity, das keine Stufe oberhalb von „schwer“ kennt. Die Bindung von Condition.severity ist preferred, der Code ist deshalb zulässig."
   * element[+]
     * code = #2911
-    * display = "leicht"
+    * display = "Trauma Gefäßverletzungen: leicht"
     * target[0]
       * code = #255604002
       * display = "Mild"
@@ -350,7 +350,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Gefäßverletzungen“."
   * element[+]
     * code = #2912
-    * display = "mittel"
+    * display = "Trauma Gefäßverletzungen: mittel"
     * target[0]
       * code = #6736007
       * display = "Moderate severity"
@@ -358,7 +358,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Gefäßverletzungen“."
   * element[+]
     * code = #2913
-    * display = "schwer"
+    * display = "Trauma Gefäßverletzungen: schwer"
     * target[0]
       * code = #24484000
       * display = "Severe"
@@ -366,7 +366,7 @@ Description: "Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Sp
       * comment = "Region „Trauma Gefäßverletzungen“."
   * element[+]
     * code = #2914
-    * display = "lebensbedrohlich oder tödlich"
+    * display = "Trauma Gefäßverletzungen: lebensbedrohlich oder tödlich"
     * target[0]
       * code = #442452003
       * display = "Life threatening severity"

@@ -118,7 +118,7 @@ Description: "Auszug einer QuestionnaireResponse zum Questionnaire Erfassung Not
 * item[4].text = "Diagnosen"
 * item[4].item[0].linkId = "Diagnose"
 * item[4].item[0].text = "Verdachtsdiagnosen"
-* item[4].item[0].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen#2702 "mittel"
+* item[4].item[0].answer.valueCoding = http://aktin.org/fhir/CodeSystem/aktin-cs-verdachtsdiagnosen#2702 "Trauma obere Extremität: mittel"
 * item[5].linkId = "MedikamentoeseTherapie"
 * item[5].text = "Medikamentöse Therapie"
 * item[5].item[0].linkId = "MedikamentengabeEintrag"

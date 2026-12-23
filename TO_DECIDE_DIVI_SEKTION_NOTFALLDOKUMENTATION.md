@@ -36,7 +36,7 @@ Bei zwei Arten von Einträgen ist vorab zu prüfen, ob der Befund aus der Spezif
 | S-22 | Zeitpunkt von Erst- und Abschlussbefund optional | ersatzweise Zeitpunkt der Dokumentation | Pflicht, sobald ein Messwert vorliegt |
 | S-23 | Zielterminologie der Verdachtsdiagnosen | nur Code der Spezifikation | Abstimmung |
 | S-24 | Sonderwerte in Zahlen- und Textfeldern | in der Transformation aufgelöst | Richtung für künftige Fassungen |
-| S-25 | Verletzungsschwere in den Verdachtsdiagnosen ohne Körperregion im Anzeigenamen | Region als Ziel in SNOMED CT, unter fachlichem Review | Anzeigenamen mit Körperregion |
+| S-25 | Verletzungsschwere in den Verdachtsdiagnosen ohne Körperregion im Anzeigenamen | Anzeigename im FHIR-Code-System mit Region, Schweregrad in Condition.severity, Region als Ziel in SNOMED CT unter fachlichem Review | Bestätigung, Region in den Anzeigenamen der Spezifikation |
 | S-26 | Notaufnahme: Anforderung und Durchführung bei Diagnostik (NOTD-49) | wie im Datensatz, nur eines von beiden bei einigen Untersuchungen | beides für jede Diagnostik |
 | S-27 | Notaufnahme: Abgrenzung Unfallkinetik und Unfallart Traumaregister (NOTD-26) | zwei Elemente mit überschneidenden Werten | zusammenlegen oder schärfen |
 | S-28 | Schutzausrüstung beim Unfall | nicht vorhanden | Aufnahme in den Datensatz |
@@ -198,7 +198,9 @@ Bei zwei Arten von Einträgen ist vorab zu prüfen, ob der Befund aus der Spezif
 
 **Im Leitfaden.** Die Codes sind unverändert übernommen. Seit dem 18.12.2026 ordnet die ConceptMap der Verdachtsdiagnosen diese 44 Codes nach der Beschreibung im Datensatz einem SNOMED-CT-Konzept für die Region zu, zum Beispiel 127295002 „Traumatic brain injury“ für 20xx. Der Schweregrad ist im Ziel nicht ausgedrückt. Die ConceptMap ist unter fachlichem Review.
 
-**Frage.** Bestätigt die Sektion die Regionen, und kann der Anzeigename die Region künftig nennen, zum Beispiel „Schädel-Hirn-Trauma, schwer“?
+**Nachtrag 23.12.2026.** Im FHIR-Code-System nennen die Anzeigenamen der 44 Codes jetzt die Region nach der Überschrift der Spezifikation, zum Beispiel „SHT: leicht“ und „Trauma obere Extremität: mittel“. Den Schweregrad überträgt eine eigene ConceptMap in Condition.severity. Begründung im Leitfaden, Seite Präklinik, Abschnitt „Korrekturen am originalen DIVI/MIND-Datensatz und an seinen Wertelisten“.
+
+**Frage.** Bestätigt die Sektion die Regionen, und übernimmt sie die Region in die Anzeigenamen der nächsten Fassung der Spezifikation?
 
 ## C. Beschreibung einzelner Felder
 

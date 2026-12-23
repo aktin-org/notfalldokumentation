@@ -178,7 +178,7 @@ Um 14:58 Uhr übergibt die Besatzung die Patientin in der Notaufnahme. Der Absch
 
 Die Transformation erzeugt aus dieser QuestionnaireResponse ein Dokument mit 30 Ressourcen: 16 Einträge im Abschnitt Vitalparameter und Scores, sechs im Abschnitt Befunde, eine Verdachtsdiagnose und zwei Gaben im Abschnitt Medikation. Das Dokument ist noch nicht als Beispiel-Instanz veröffentlicht.
 
-**Was der Fall zeigt.** Die Verdachtsdiagnose trägt den Code 2702 der Spezifikation. Sein Anzeigename lautet nur „mittel“. Dass die obere Extremität gemeint ist, ergibt sich allein aus dem Code. Im Dokument steht deshalb als Text der Diagnose „mittel“. Der Punkt ist der Sektion zur Entscheidung vorgelegt.
+**Was der Fall zeigt.** Die Verdachtsdiagnose trägt den Code 2702 der Spezifikation. In der Spezifikation lautet sein Anzeigename nur „mittel“, die Region steht in der Überschrift der Werteliste. Das Code System dieses Leitfadens nennt die Region im Anzeigenamen: „Trauma obere Extremität: mittel“ (siehe [Korrekturen am originalen DIVI/MIND-Datensatz und an seinen Wertelisten](prehospital.html#korrektur)). Den Schweregrad überträgt die Transformation zusätzlich in `Condition.severity`, als 6736007 „Moderate severity“.
 
 <a name="storyboard3-notaufnahme"> </a>
 
