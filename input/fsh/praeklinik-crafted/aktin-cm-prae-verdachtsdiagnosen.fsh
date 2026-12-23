@@ -4,7 +4,7 @@ Instance: aktin-cm-prae-verdachtsdiagnosen
 InstanceOf: ConceptMap
 Usage: #definition
 Title: "ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT"
-Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 142 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion sind der Region zugeordnet (wider). Die Region steht in der Beschreibung des Konzepts im ART-DECOR-Datensatz, der Schweregrad ist im Ziel nicht ausgedrückt."
+Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 142 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion sind der Region zugeordnet (wider). Die Region steht in der Beschreibung des Konzepts im ART-DECOR-Datensatz. Den Schweregrad dieser Codes ordnet die eigene ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad dem Element Condition.severity zu."
 * url = "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-verdachtsdiagnosen"
 * version = "2.0.0"
 * name = "AKTIN_CM_prae_verdachtsdiagnosen"
@@ -13,7 +13,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
 * experimental = false
 * date = "2026-12-18"
 * insert AKTIN_Publisher
-* description = "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 142 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion sind der Region zugeordnet (wider). Die Region steht in der Beschreibung des Konzepts im ART-DECOR-Datensatz, der Schweregrad ist im Ziel nicht ausgedrückt."
+* description = "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 142 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion sind der Region zugeordnet (wider). Die Region steht in der Beschreibung des Konzepts im ART-DECOR-Datensatz. Den Schweregrad dieser Codes ordnet die eigene ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad dem Element Condition.severity zu."
 * copyright = "This material includes SNOMED Clinical Terms® (SNOMED CT®) which is used by permission of SNOMED International. All rights reserved."
 * sourceUri = "http://aktin.org/fhir/ValueSet/aktin-vs-verdachtsdiagnosen"
 * group[0]
@@ -767,7 +767,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #127295002
       * display = "Traumatic brain injury"
       * equivalence = #wider
-      * comment = "Region „SHT“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „leicht“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „SHT“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2002
     * display = "mittel"
@@ -775,7 +775,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #127295002
       * display = "Traumatic brain injury"
       * equivalence = #wider
-      * comment = "Region „SHT“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „mittel“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „SHT“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2003
     * display = "schwer"
@@ -783,7 +783,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #127295002
       * display = "Traumatic brain injury"
       * equivalence = #wider
-      * comment = "Region „SHT“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „schwer“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „SHT“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2004
     * display = "lebensbedrohlich oder tödlich"
@@ -791,7 +791,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #127295002
       * display = "Traumatic brain injury"
       * equivalence = #wider
-      * comment = "Region „SHT“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „lebensbedrohlich oder tödlich“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „SHT“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2101
     * display = "leicht"
@@ -799,7 +799,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #897601009
       * display = "Injury of head and/or neck"
       * equivalence = #wider
-      * comment = "Region „Trauma Gesicht/Kopf/Hals“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „leicht“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Gesicht/Kopf/Hals“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2102
     * display = "mittel"
@@ -807,7 +807,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #897601009
       * display = "Injury of head and/or neck"
       * equivalence = #wider
-      * comment = "Region „Trauma Gesicht/Kopf/Hals“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „mittel“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Gesicht/Kopf/Hals“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2103
     * display = "schwer"
@@ -815,7 +815,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #897601009
       * display = "Injury of head and/or neck"
       * equivalence = #wider
-      * comment = "Region „Trauma Gesicht/Kopf/Hals“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „schwer“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Gesicht/Kopf/Hals“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2104
     * display = "lebensbedrohlich oder tödlich"
@@ -823,7 +823,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #897601009
       * display = "Injury of head and/or neck"
       * equivalence = #wider
-      * comment = "Region „Trauma Gesicht/Kopf/Hals“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „lebensbedrohlich oder tödlich“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Gesicht/Kopf/Hals“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2201
     * display = "leicht"
@@ -831,7 +831,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #262522002
       * display = "Injury of cervical spine"
       * equivalence = #wider
-      * comment = "Region „Trauma HWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „leicht“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma HWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2202
     * display = "mittel"
@@ -839,7 +839,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #262522002
       * display = "Injury of cervical spine"
       * equivalence = #wider
-      * comment = "Region „Trauma HWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „mittel“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma HWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2203
     * display = "schwer"
@@ -847,7 +847,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #262522002
       * display = "Injury of cervical spine"
       * equivalence = #wider
-      * comment = "Region „Trauma HWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „schwer“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma HWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2204
     * display = "lebensbedrohlich oder tödlich"
@@ -855,7 +855,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #262522002
       * display = "Injury of cervical spine"
       * equivalence = #wider
-      * comment = "Region „Trauma HWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „lebensbedrohlich oder tödlich“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma HWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2301
     * display = "leicht"
@@ -863,7 +863,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #262525000
       * display = "Chest injury"
       * equivalence = #wider
-      * comment = "Region „Trauma Thorax“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „leicht“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Thorax“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2302
     * display = "mittel"
@@ -871,7 +871,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #262525000
       * display = "Chest injury"
       * equivalence = #wider
-      * comment = "Region „Trauma Thorax“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „mittel“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Thorax“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2303
     * display = "schwer"
@@ -879,7 +879,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #262525000
       * display = "Chest injury"
       * equivalence = #wider
-      * comment = "Region „Trauma Thorax“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „schwer“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Thorax“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2304
     * display = "lebensbedrohlich oder tödlich"
@@ -887,7 +887,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #262525000
       * display = "Chest injury"
       * equivalence = #wider
-      * comment = "Region „Trauma Thorax“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „lebensbedrohlich oder tödlich“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Thorax“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2401
     * display = "leicht"
@@ -895,7 +895,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #128069005
       * display = "Injury of abdomen"
       * equivalence = #wider
-      * comment = "Region „Trauma Abdomen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „leicht“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Abdomen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2402
     * display = "mittel"
@@ -903,7 +903,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #128069005
       * display = "Injury of abdomen"
       * equivalence = #wider
-      * comment = "Region „Trauma Abdomen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „mittel“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Abdomen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2403
     * display = "schwer"
@@ -911,7 +911,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #128069005
       * display = "Injury of abdomen"
       * equivalence = #wider
-      * comment = "Region „Trauma Abdomen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „schwer“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Abdomen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2404
     * display = "lebensbedrohlich oder tödlich"
@@ -919,7 +919,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #128069005
       * display = "Injury of abdomen"
       * equivalence = #wider
-      * comment = "Region „Trauma Abdomen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „lebensbedrohlich oder tödlich“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Abdomen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2501
     * display = "leicht"
@@ -927,7 +927,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #1156538002
       * display = "Injury of vertebral column region"
       * equivalence = #wider
-      * comment = "Region „Trauma BWS/LWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „leicht“ ist im Ziel nicht ausgedrückt. Enger wären 262523007 (BWS) und 262524001 (LWS)."
+      * comment = "Region „Trauma BWS/LWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Enger wären 262523007 (BWS) und 262524001 (LWS). Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2502
     * display = "mittel"
@@ -935,7 +935,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #1156538002
       * display = "Injury of vertebral column region"
       * equivalence = #wider
-      * comment = "Region „Trauma BWS/LWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „mittel“ ist im Ziel nicht ausgedrückt. Enger wären 262523007 (BWS) und 262524001 (LWS)."
+      * comment = "Region „Trauma BWS/LWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Enger wären 262523007 (BWS) und 262524001 (LWS). Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2503
     * display = "schwer"
@@ -943,7 +943,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #1156538002
       * display = "Injury of vertebral column region"
       * equivalence = #wider
-      * comment = "Region „Trauma BWS/LWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „schwer“ ist im Ziel nicht ausgedrückt. Enger wären 262523007 (BWS) und 262524001 (LWS)."
+      * comment = "Region „Trauma BWS/LWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Enger wären 262523007 (BWS) und 262524001 (LWS). Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2504
     * display = "lebensbedrohlich oder tödlich"
@@ -951,7 +951,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #1156538002
       * display = "Injury of vertebral column region"
       * equivalence = #wider
-      * comment = "Region „Trauma BWS/LWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „lebensbedrohlich oder tödlich“ ist im Ziel nicht ausgedrückt. Enger wären 262523007 (BWS) und 262524001 (LWS)."
+      * comment = "Region „Trauma BWS/LWS“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Enger wären 262523007 (BWS) und 262524001 (LWS). Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2601
     * display = "leicht"
@@ -959,7 +959,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #282771003
       * display = "Pelvic injury"
       * equivalence = #wider
-      * comment = "Region „Trauma Becken“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „leicht“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Becken“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2602
     * display = "mittel"
@@ -967,7 +967,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #282771003
       * display = "Pelvic injury"
       * equivalence = #wider
-      * comment = "Region „Trauma Becken“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „mittel“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Becken“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2603
     * display = "schwer"
@@ -975,7 +975,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #282771003
       * display = "Pelvic injury"
       * equivalence = #wider
-      * comment = "Region „Trauma Becken“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „schwer“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Becken“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2604
     * display = "lebensbedrohlich oder tödlich"
@@ -983,7 +983,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #282771003
       * display = "Pelvic injury"
       * equivalence = #wider
-      * comment = "Region „Trauma Becken“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „lebensbedrohlich oder tödlich“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Becken“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2701
     * display = "leicht"
@@ -991,7 +991,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #127278005
       * display = "Injury of upper extremity"
       * equivalence = #wider
-      * comment = "Region „Trauma obere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „leicht“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma obere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2702
     * display = "mittel"
@@ -999,7 +999,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #127278005
       * display = "Injury of upper extremity"
       * equivalence = #wider
-      * comment = "Region „Trauma obere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „mittel“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma obere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2703
     * display = "schwer"
@@ -1007,7 +1007,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #127278005
       * display = "Injury of upper extremity"
       * equivalence = #wider
-      * comment = "Region „Trauma obere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „schwer“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma obere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2704
     * display = "lebensbedrohlich oder tödlich"
@@ -1015,7 +1015,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #127278005
       * display = "Injury of upper extremity"
       * equivalence = #wider
-      * comment = "Region „Trauma obere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „lebensbedrohlich oder tödlich“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma obere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2801
     * display = "leicht"
@@ -1023,7 +1023,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #127279002
       * display = "Injury of lower limb"
       * equivalence = #wider
-      * comment = "Region „Trauma untere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „leicht“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma untere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2802
     * display = "mittel"
@@ -1031,7 +1031,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #127279002
       * display = "Injury of lower limb"
       * equivalence = #wider
-      * comment = "Region „Trauma untere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „mittel“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma untere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2803
     * display = "schwer"
@@ -1039,7 +1039,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #127279002
       * display = "Injury of lower limb"
       * equivalence = #wider
-      * comment = "Region „Trauma untere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „schwer“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma untere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2804
     * display = "lebensbedrohlich oder tödlich"
@@ -1047,7 +1047,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #127279002
       * display = "Injury of lower limb"
       * equivalence = #wider
-      * comment = "Region „Trauma untere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „lebensbedrohlich oder tödlich“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma untere Extremität“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2901
     * display = "leicht"
@@ -1055,7 +1055,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #282026002
       * display = "Injury of soft tissue"
       * equivalence = #wider
-      * comment = "Region „Trauma Weichteile“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „leicht“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Weichteile“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2902
     * display = "mittel"
@@ -1063,7 +1063,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #282026002
       * display = "Injury of soft tissue"
       * equivalence = #wider
-      * comment = "Region „Trauma Weichteile“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „mittel“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Weichteile“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2903
     * display = "schwer"
@@ -1071,7 +1071,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #282026002
       * display = "Injury of soft tissue"
       * equivalence = #wider
-      * comment = "Region „Trauma Weichteile“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „schwer“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Weichteile“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2904
     * display = "lebensbedrohlich oder tödlich"
@@ -1079,7 +1079,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #282026002
       * display = "Injury of soft tissue"
       * equivalence = #wider
-      * comment = "Region „Trauma Weichteile“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „lebensbedrohlich oder tödlich“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Weichteile“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2911
     * display = "leicht"
@@ -1087,7 +1087,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #57662003
       * display = "Injury of blood vessel"
       * equivalence = #wider
-      * comment = "Region „Trauma Gefäßverletzungen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „leicht“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Gefäßverletzungen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2912
     * display = "mittel"
@@ -1095,7 +1095,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #57662003
       * display = "Injury of blood vessel"
       * equivalence = #wider
-      * comment = "Region „Trauma Gefäßverletzungen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „mittel“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Gefäßverletzungen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2913
     * display = "schwer"
@@ -1103,7 +1103,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #57662003
       * display = "Injury of blood vessel"
       * equivalence = #wider
-      * comment = "Region „Trauma Gefäßverletzungen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „schwer“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Gefäßverletzungen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #2914
     * display = "lebensbedrohlich oder tödlich"
@@ -1111,7 +1111,7 @@ Description: "Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezi
       * code = #57662003
       * display = "Injury of blood vessel"
       * equivalence = #wider
-      * comment = "Region „Trauma Gefäßverletzungen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad „lebensbedrohlich oder tödlich“ ist im Ziel nicht ausgedrückt."
+      * comment = "Region „Trauma Gefäßverletzungen“ aus der Beschreibung des Konzepts im ART-DECOR-Datensatz. Der Schweregrad steht in Condition.severity, siehe ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad."
   * element[+]
     * code = #3001
     * display = "Verbrennung/Verbrühung"

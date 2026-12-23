@@ -82,7 +82,7 @@ qr then AbschnittBefunde(qr, bundle, dokument, patientVerweis, einsatzVerweis) "
 |---|---|---|
 | Vitalparameter und Scores | [aktin-sm-prae-vitalparameter](StructureMap-aktin-sm-prae-vitalparameter.html) | Herzfrequenz, Atemfrequenz, Sauerstoffsättigung mit der Angabe zur Raumluft, Körperkerntemperatur, Blutdruck, Glasgow Coma Scale mit ihren Komponenten, Schmerz mit der Angabe „tolerabel“, Blutzucker, etCO₂, Rekapillarisierungszeit, qSOFA, NEWS2 und Alter |
 | Befunde | [aktin-sm-prae-befunde](StructureMap-aktin-sm-prae-befunde.html) | Bewusstseinslage, neurologische Auffälligkeiten mit Freitext, EKG-Befund, Atmung, Hautbefund, psychischer Zustand, Kraft je Extremität, Herzaktion rhythmisch, Pupillenweite und Lichtreaktion je Auge, Pupillensymmetrie und Pupillenform. |
-| Verdachtsdiagnosen | [aktin-sm-prae-verdachtsdiagnosen](StructureMap-aktin-sm-prae-verdachtsdiagnosen.html) | Verdachtsdiagnosen, Symptombeginn an der ersten Verdachtsdiagnose |
+| Verdachtsdiagnosen | [aktin-sm-prae-verdachtsdiagnosen](StructureMap-aktin-sm-prae-verdachtsdiagnosen.html) | Verdachtsdiagnosen, Schweregrad bei den Verletzungen je Körperregion, Symptombeginn an der ersten Verdachtsdiagnose |
 | Medikation | [aktin-sm-prae-medikation](StructureMap-aktin-sm-prae-medikation.html) | Medikamenten- und Infusionsgaben, Vorbehandlung |
 {:.grid}
 
@@ -106,7 +106,10 @@ qr then AbschnittBefunde(qr, bundle, dokument, patientVerweis, einsatzVerweis) "
 | [Pupillenweite ohne Seitenangabe](ConceptMap-aktin-cm-prae-pupillenweite.html) | `05`, `98` | Wert nicht übernommen, Meldung |
 | [Pupillenweite je Seite](ConceptMap-aktin-cm-prae-pupillenweite-seite.html) | `00` | Wert nicht übernommen, Meldung |
 | [Neurologische Auffälligkeiten](ConceptMap-aktin-cm-prae-neurologische-auffaelligkeiten.html) | `97` | Observation nur mit dem Code der Spezifikation |
+| [Schweregrad der Verdachtsdiagnosen](ConceptMap-aktin-cm-prae-verdachtsdiagnosen-schweregrad.html) | alle Codes außer 2001 bis 2914 | kein Schweregrad, das Modul wendet die ConceptMap nur auf die Codes 2001 bis 2914 an |
 {:.grid}
+
+**Verdachtsdiagnosen mit Schweregrad.** Die Codes 2001 bis 2914 der Werteliste verbinden eine Körperregion mit einem Schweregrad, zum Beispiel 2702 „mittel“ für eine Verletzung der oberen Extremität. Wie bei den Medikamenten, deren Code Wirkstoff und Applikationsweg zugleich trägt, teilen zwei ConceptMaps den Code auf. [aktin-cm-prae-verdachtsdiagnosen](ConceptMap-aktin-cm-prae-verdachtsdiagnosen.html) ordnet die Region einem Konzept aus SNOMED CT für `Condition.code` zu. Diese ConceptMap ist unter fachlichem Review, das Modul wendet sie noch nicht an, und `Condition.code` trägt bis dahin den Code der Spezifikation. [aktin-cm-prae-verdachtsdiagnosen-schweregrad](ConceptMap-aktin-cm-prae-verdachtsdiagnosen-schweregrad.html) ordnet den Schweregrad dem Value Set [condition-severity](http://hl7.org/fhir/R4/valueset-condition-severity.html) zu, das Modul wendet sie an. „Lebensbedrohlich oder tödlich“ hat dort keine eigene Stufe. Dafür steht SNOMED CT 442452003 „Life threatening severity“ außerhalb des Value Sets, was die Bindung (preferred) zulässt.
 
 **Dosis und Zeitbezug der Medikation.** Dosis und Infusionsmenge sind im Protokoll Freitext. Der Text steht immer in `dosage.text`. Ist er eine Zahl mit einer der Einheiten ml, mg, g oder µg und höchstens zwei Nachkommastellen, steht die Menge zusätzlich in `dosage.dose`. Steht vor dem Trenner nur eine Null, sind auch drei Nachkommastellen zulässig, zum Beispiel „0,125 mg“. FHIR R4 verlangt `dosage.dose` oder `dosage.rate[x]`, sobald `dosage` vorhanden ist, und der Applikationsweg steht in `dosage`. Fehlt eine lesbare Menge, trägt `dosage.dose` deshalb die Angabe, dass der Wert unbekannt ist. Zeitbezug einer Gabe ist der Einsatzzeitraum von der Alarmierung bis zur Patientenübergabe, weil das Protokoll keinen Zeitpunkt je Gabe kennt.
 
