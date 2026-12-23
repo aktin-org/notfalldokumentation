@@ -172,6 +172,17 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pra
       }
     },
     {
+      "id" : "Condition.severity",
+      "path" : "Condition.severity",
+      "short" : "Schweregrad aus den Codes 2001 bis 2914 der Verdachtsdiagnosen (5131)",
+      "comment" : "Nur bei den Codes 2001 bis 2914. Sie verbinden eine Region mit einem Schweregrad. Die ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad ordnet „leicht“, „mittel“ und „schwer“ den Codes des Value Sets condition-severity zu. „Lebensbedrohlich oder tödlich“ hat dort keine eigene Stufe und wird als SNOMED CT 442452003 „Life threatening severity“ übertragen. Das ist zulässig, weil die Bindung preferred ist.",
+      "mustSupport" : true,
+      "binding" : {
+        "strength" : "preferred",
+        "valueSet" : "http://hl7.org/fhir/ValueSet/condition-severity"
+      }
+    },
+    {
       "id" : "Condition.code.coding",
       "path" : "Condition.code.coding",
       "min" : 1
@@ -180,7 +191,8 @@ Weitere Repräsentationen des Profils: [CSV](../StructureDefinition-aktin-pr-pra
       "id" : "Condition.code.coding:MIND",
       "path" : "Condition.code.coding",
       "sliceName" : "MIND",
-      "short" : "Verdachtsdiagnose nach der Werteliste der Spezifikation (5131)",
+      "short" : "Verdachtsdiagnose nach der Werteliste der Spezifikation (5131). Bis zur vollständigen Definition der zugehörigen ConceptMaps wird hier ausnahmsweise der Original-MIND-Code mitgegeben.",
+      "comment" : "Der Slice ist 1..1, weil die ConceptMap aktin-cm-prae-verdachtsdiagnosen nach SNOMED CT noch unter fachlichem Review steht und die Transformation sie nicht anwendet. Bis dahin ist der Code der Spezifikation die einzige Kodierung der Verdachtsdiagnose. Er ist ein Code der Quellterminologie MIND 7.1 und keine Standardterminologie. Sobald die ConceptMap freigegeben ist, kommt ein Coding nach SNOMED CT hinzu, und die Kardinalität dieses Slices wird überprüft.",
       "min" : 1,
       "max" : "1",
       "patternCoding" : {

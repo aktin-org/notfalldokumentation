@@ -763,6 +763,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
  
 
+ 
+
 <tr>
   <td><a href="ValueSet-aktin-vs-12-kanal-ekg.html">AKTIN_VS_12_kanal_ekg</a></td>
   <td><strong>12-Kanal-EKG</strong><p></p>Value Set für die Werteliste „12-Kanal-EKG“ (Kapitel 3 „Codes MIND“ der Spezifikation 7.1.2 (7.1 R2)).</td>
@@ -3368,6 +3370,8 @@ Die Ersatz-Terme sind zusammengesetzt aus "SCT-POCC" für SNOMED-CT Postkoordini
 
  
 
+ 
+
 
 </tbody>
 </table>
@@ -3850,8 +3854,15 @@ Alle Elemente der Transaktion haben ein Zielprofil.</td>
  
 
 <tr>
+  <td><a href="ConceptMap-aktin-cm-prae-verdachtsdiagnosen-schweregrad.html">AKTIN_CM_prae_verdachtsdiagnosen_schweregrad</a></td>
+  <td><strong>ConceptMap Präklinik: Schweregrad der Verdachtsdiagnosen (DIVI/MIND 7.1) nach Condition.severity</strong><p></p>Ordnet die 44 Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), die eine Körperregion mit einem Schweregrad verbinden (2001 bis 2914), dem Schweregrad zu: „leicht“, „mittel“ und „schwer“ den Codes des Value Sets condition-severity, „lebensbedrohlich oder tödlich“ dem Code 442452003 „Life threatening severity“, für den das Value Set keine Stufe hat. Die Region ordnet die ConceptMap aktin-cm-prae-verdachtsdiagnosen in Condition.code zu. Die übrigen Codes der Werteliste haben keinen Schweregrad und stehen nicht in dieser ConceptMap. Die Transformation wendet sie nur auf die Codes 2001 bis 2914 an.</td>
+</tr>
+
+ 
+
+<tr>
   <td><a href="ConceptMap-aktin-cm-prae-verdachtsdiagnosen.html">AKTIN_CM_prae_verdachtsdiagnosen</a></td>
-  <td><strong>ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT</strong><p></p>Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 142 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion sind der Region zugeordnet (wider). Die Region steht in der Beschreibung des Konzepts im ART-DECOR-Datensatz, der Schweregrad ist im Ziel nicht ausgedrückt.</td>
+  <td><strong>ConceptMap Präklinik: Verdachtsdiagnosen (DIVI/MIND 7.1) nach SNOMED CT</strong><p></p>Ordnet die Codes der Werteliste „Verdachtsdiagnosen“ der Spezifikation MIND 7.1 / DIVI-Notfalleinsatzprotokoll 7.1, Version 7.1.2 (7.1 R2), Konzepten aus SNOMED CT zu. Die Zuordnung ist unter fachlichem Review. Die Transformation wendet sie noch nicht an. Von 146 Codes haben 142 mindestens ein Ziel. Sammelcodes sind dem nächsten Oberbegriff zugeordnet (wider). Codes, die mehrere Diagnosen zusammenfassen, tragen je Teil ein Ziel (narrower). Die 44 Codes für die Schwere einer Verletzung je Körperregion sind der Region zugeordnet (wider). Die Region steht in der Beschreibung des Konzepts im ART-DECOR-Datensatz. Den Schweregrad dieser Codes ordnet die eigene ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad dem Element Condition.severity zu.</td>
 </tr>
 
  
@@ -4426,8 +4437,8 @@ Alle Elemente der Transaktion haben ein Zielprofil.</td>
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-20 19:57:00 +0000">
-    2026-12-20
+  <span title="2026-12-23 13:59:00 +0000">
+    2026-12-23
   </span>
 
           <br/>

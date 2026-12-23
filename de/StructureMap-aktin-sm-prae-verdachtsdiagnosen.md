@@ -14,7 +14,7 @@
   "version" : "2.0.0",
   "name" : "aktin-sm-prae-verdachtsdiagnosen",
   "status" : "draft",
-  "date" : "2026-12-20T19:57:59+00:00",
+  "date" : "2026-12-23T13:59:39+00:00",
   "publisher" : "AKTIN e.V.",
   "contact" : [{
     "name" : "AKTIN e.V.",
@@ -61,7 +61,7 @@
   "group" : [{
     "name" : "AbschnittVerdachtsdiagnosen",
     "typeMode" : "none",
-    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nWoher kommt was:\r\nWO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar\r\nCondition.code                Antwort als Coding der Spezifikation ohne Anzeigenamen, der Anzeigename der Antwort als Text.\r\nDie ConceptMap aktin-cm-prae-verdachtsdiagnosen (unter fachlichem Review) wird noch nicht angewendet.\r\nCondition.verificationStatus  Konstante provisional\r\nCondition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.\r\nCondition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose\r\nExtensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),\r\nebenfalls nur an der ersten Verdachtsdiagnose\r\nsubject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat",
+    "documentation" : "Quelle: QuestionnaireResponse zum Questionnaire\r\nhttp://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll\r\nZiel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose\r\nAufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.\r\nWoher kommt was:\r\nWO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar\r\nCondition.code                Antwort als Coding der Spezifikation ohne Anzeigenamen, der Anzeigename der Antwort als Text.\r\nDie ConceptMap aktin-cm-prae-verdachtsdiagnosen (unter fachlichem Review) wird noch nicht angewendet.\r\nCondition.severity            nur bei den Codes 2001 bis 2914 (Region mit Schweregrad), über die ConceptMap\r\naktin-cm-prae-verdachtsdiagnosen-schweregrad. Die übrigen Codes haben keinen Schweregrad.\r\nCondition.verificationStatus  Konstante provisional\r\nCondition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.\r\nCondition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose\r\nExtensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),\r\nebenfalls nur an der ersten Verdachtsdiagnose\r\nsubject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat",
     "input" : [{
       "name" : "qr",
       "type" : "QuestionnaireResponse",
@@ -513,6 +513,44 @@
           }]
         }]
       }]
+    },
+    {
+      "name" : "schweregradQuelle",
+      "source" : [{
+        "context" : "antwort",
+        "type" : "Coding",
+        "element" : "value",
+        "variable" : "wertcode"
+      }],
+      "rule" : [{
+        "name" : "schweregrad",
+        "source" : [{
+          "context" : "wertcode",
+          "condition" : "code.startsWith('2')"
+        }],
+        "target" : [{
+          "context" : "diagnose",
+          "contextType" : "variable",
+          "element" : "severity",
+          "variable" : "schwere"
+        },
+        {
+          "context" : "schwere",
+          "contextType" : "variable",
+          "element" : "coding",
+          "transform" : "translate",
+          "parameter" : [{
+            "valueId" : "wertcode"
+          },
+          {
+            "valueString" : "http://aktin.org/fhir/ConceptMap/aktin-cm-prae-verdachtsdiagnosen-schweregrad"
+          },
+          {
+            "valueString" : "Coding"
+          }]
+        }]
+      }],
+      "documentation" : "Schweregrad: Die Codes 2001 bis 2914 verbinden eine Region mit einem Schweregrad. Nur sie stehen in der ConceptMap."
     },
     {
       "name" : "patient",

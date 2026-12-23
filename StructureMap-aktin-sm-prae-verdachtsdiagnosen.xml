@@ -23,6 +23,8 @@
 <span style="color: navy">// </span><span style="color: green">WO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar</span>
 <span style="color: navy">// </span><span style="color: green">Condition.code                Antwort als Coding der Spezifikation ohne Anzeigenamen, der Anzeigename der Antwort als Text.</span>
 <span style="color: navy">// </span><span style="color: green">Die ConceptMap aktin-cm-prae-verdachtsdiagnosen (unter fachlichem Review) wird noch nicht angewendet.</span>
+<span style="color: navy">// </span><span style="color: green">Condition.severity            nur bei den Codes 2001 bis 2914 (Region mit Schweregrad), über die ConceptMap</span>
+<span style="color: navy">// </span><span style="color: green">aktin-cm-prae-verdachtsdiagnosen-schweregrad. Die übrigen Codes haben keinen Schweregrad.</span>
 <span style="color: navy">// </span><span style="color: green">Condition.verificationStatus  Konstante provisional</span>
 <span style="color: navy">// </span><span style="color: green">Condition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.</span>
 <span style="color: navy">// </span><span style="color: green">Condition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose</span>
@@ -57,6 +59,10 @@
 </span>    wertcode<b> then </b>CodingOhneAnzeige<span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: maroon">c</span><span style="color: navy">)</span> <i>&quot;codeDerSpezifikation&quot;</i><span style="color: navy">;</span>
     wertcode.display<b> as </b><span style="color: maroon">anzeige</span><span style="color: navy"><b> -&gt; </b></span>code.text = <span style="color: maroon">anzeige</span> <i>&quot;text&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;code&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Schweregrad: Die Codes 2001 bis 2914 verbinden eine Region mit einem Schweregrad. Nur sie stehen in der ConceptMap.</span>
+  antwort.value<span style="color: navy"> : </span>Coding<b> as </b><span style="color: maroon">wertcode</span><b> then</b><span style="color: navy"> {
+</span>    wertcode<b> where </b><span style="color: navy">(</span>code.startsWith('2')<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> diagnose.severity<b> as </b><span style="color: maroon">schwere</span><span style="color: navy">, </span> schwere.coding = <b>translate</b><span style="color: navy">(</span><span style="color: maroon">wertcode</span><span style="color: navy">, </span><span style="color: blue">'http://aktin.org/fhir/ConceptMap/aktin-cm-prae-verdachtsdiagnosen-schweregrad'</span><span style="color: navy">, </span><span style="color: blue">'Coding'</span><span style="color: navy">)</span> <i>&quot;schweregrad&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;schweregradQuelle&quot;</i><span style="color: navy">;</span>
   antwort<span style="color: navy"><b> -&gt; </b></span>diagnose.subject = <span style="color: maroon">patient</span> <i>&quot;patient&quot;</i><span style="color: navy">;</span>
   antwort<span style="color: navy"><b> -&gt; </b></span>diagnose.encounter = <span style="color: maroon">einsatz</span> <i>&quot;einsatz&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">// </span><span style="color: green">recordedDate: Zeitpunkt Erstbefund (5095), ersatzweise der Zeitpunkt der Dokumentation</span>
@@ -99,7 +105,7 @@
   <version value="2.0.0"/>
   <name value="aktin-sm-prae-verdachtsdiagnosen"/>
   <status value="draft"/>
-  <date value="2026-12-20T19:57:59+00:00"/>
+  <date value="2026-12-23T13:59:39+00:00"/>
   <publisher value="AKTIN e.V."/>
   <contact>
     <name value="AKTIN e.V."/>
@@ -146,7 +152,7 @@
   <group>
     <name value="AbschnittVerdachtsdiagnosen"/>
     <typeMode value="none"/>
-    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose&#xD;&#xA;Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar&#xD;&#xA;Condition.code                Antwort als Coding der Spezifikation ohne Anzeigenamen, der Anzeigename der Antwort als Text.&#xD;&#xA;Die ConceptMap aktin-cm-prae-verdachtsdiagnosen (unter fachlichem Review) wird noch nicht angewendet.&#xD;&#xA;Condition.verificationStatus  Konstante provisional&#xD;&#xA;Condition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.&#xD;&#xA;Condition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose&#xD;&#xA;Extensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),&#xD;&#xA;ebenfalls nur an der ersten Verdachtsdiagnose&#xD;&#xA;subject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat"/>
+    <documentation value="Quelle: QuestionnaireResponse zum Questionnaire&#xD;&#xA;http://aktin.org/fhir/Questionnaire/aktin-qq-erfassung-notfalleinsatzprotokoll&#xD;&#xA;Ziel:   je Antwort eine Condition nach aktin-pr-prae-verdachtsdiagnose&#xD;&#xA;Aufruf: aus dem Hauptskript aktin-sm-prae-episodenzusammenfassung. Das Modul hat keinen eigenen Einstieg.&#xD;&#xA;Woher kommt was:&#xD;&#xA;WO (Anker ist die linkId)     Gruppe 5130, Feld 5131 (Verdachtsdiagnosen), mehrfach belegbar&#xD;&#xA;Condition.code                Antwort als Coding der Spezifikation ohne Anzeigenamen, der Anzeigename der Antwort als Text.&#xD;&#xA;Die ConceptMap aktin-cm-prae-verdachtsdiagnosen (unter fachlichem Review) wird noch nicht angewendet.&#xD;&#xA;Condition.severity            nur bei den Codes 2001 bis 2914 (Region mit Schweregrad), über die ConceptMap&#xD;&#xA;aktin-cm-prae-verdachtsdiagnosen-schweregrad. Die übrigen Codes haben keinen Schweregrad.&#xD;&#xA;Condition.verificationStatus  Konstante provisional&#xD;&#xA;Condition.recordedDate        Zeitpunkt Erstbefund (Gruppe 5074, Feld 5095). Fehlt er, gilt QuestionnaireResponse.authored.&#xD;&#xA;Condition.onset[x]            Zeitpunkt Symptombeginn (Gruppe 5037, Feld 5040), nur an der ersten Verdachtsdiagnose&#xD;&#xA;Extensions                    Symptombeginn gesichert oder geschätzt (5041) und länger als 24 Stunden (5039),&#xD;&#xA;ebenfalls nur an der ersten Verdachtsdiagnose&#xD;&#xA;subject, encounter            Verweise auf die Person und den Einsatz, die das Hauptskript angelegt hat"/>
     <input>
       <name value="qr"/>
       <type value="QuestionnaireResponse"/>
@@ -608,6 +614,44 @@
           </parameter>
         </target>
       </rule>
+    </rule>
+    <rule>
+      <name value="schweregradQuelle"/>
+      <source>
+        <context value="antwort"/>
+        <type value="Coding"/>
+        <element value="value"/>
+        <variable value="wertcode"/>
+      </source>
+      <rule>
+        <name value="schweregrad"/>
+        <source>
+          <context value="wertcode"/>
+          <condition value="code.startsWith('2')"/>
+        </source>
+        <target>
+          <context value="diagnose"/>
+          <contextType value="variable"/>
+          <element value="severity"/>
+          <variable value="schwere"/>
+        </target>
+        <target>
+          <context value="schwere"/>
+          <contextType value="variable"/>
+          <element value="coding"/>
+          <transform value="translate"/>
+          <parameter>
+            <valueId value="wertcode"/>
+          </parameter>
+          <parameter>
+            <valueString value="http://aktin.org/fhir/ConceptMap/aktin-cm-prae-verdachtsdiagnosen-schweregrad"/>
+          </parameter>
+          <parameter>
+            <valueString value="Coding"/>
+          </parameter>
+        </target>
+      </rule>
+      <documentation value="Schweregrad: Die Codes 2001 bis 2914 verbinden eine Region mit einem Schweregrad. Nur sie stehen in der ConceptMap."/>
     </rule>
     <rule>
       <name value="patient"/>

@@ -355,7 +355,7 @@ schreibt das aufrufende Modul in das Textelement daneben (CodeableConcept.text),
     <tr>
       <td>Verdachtsdiagnosen</td>
       <td><a href="StructureMap-aktin-sm-prae-verdachtsdiagnosen.html">aktin-sm-prae-verdachtsdiagnosen</a></td>
-      <td>Verdachtsdiagnosen, Symptombeginn an der ersten Verdachtsdiagnose</td>
+      <td>Verdachtsdiagnosen, Schweregrad bei den Verletzungen je Körperregion, Symptombeginn an der ersten Verdachtsdiagnose</td>
     </tr>
     <tr>
       <td>Medikation</td>
@@ -416,8 +416,15 @@ schreibt das aufrufende Modul in das Textelement daneben (CodeableConcept.text),
       <td><code class="language-plaintext highlighter-rouge">97</code></td>
       <td>Observation nur mit dem Code der Spezifikation</td>
     </tr>
+    <tr>
+      <td><a href="ConceptMap-aktin-cm-prae-verdachtsdiagnosen-schweregrad.html">Schweregrad der Verdachtsdiagnosen</a></td>
+      <td>alle Codes außer 2001 bis 2914</td>
+      <td>kein Schweregrad, das Modul wendet die ConceptMap nur auf die Codes 2001 bis 2914 an</td>
+    </tr>
   </tbody>
 </table>
+
+<p><strong>Verdachtsdiagnosen mit Schweregrad.</strong> Die Codes 2001 bis 2914 der Werteliste verbinden eine Körperregion mit einem Schweregrad, zum Beispiel 2702 „mittel“ für eine Verletzung der oberen Extremität. Wie bei den Medikamenten, deren Code Wirkstoff und Applikationsweg zugleich trägt, teilen zwei ConceptMaps den Code auf. <a href="ConceptMap-aktin-cm-prae-verdachtsdiagnosen.html">aktin-cm-prae-verdachtsdiagnosen</a> ordnet die Region einem Konzept aus SNOMED CT für <code class="language-plaintext highlighter-rouge">Condition.code</code> zu. Diese ConceptMap ist unter fachlichem Review, das Modul wendet sie noch nicht an, und <code class="language-plaintext highlighter-rouge">Condition.code</code> trägt bis dahin den Code der Spezifikation. <a href="ConceptMap-aktin-cm-prae-verdachtsdiagnosen-schweregrad.html">aktin-cm-prae-verdachtsdiagnosen-schweregrad</a> ordnet den Schweregrad dem Value Set <a href="http://hl7.org/fhir/R4/valueset-condition-severity.html">condition-severity</a> zu, das Modul wendet sie an. „Lebensbedrohlich oder tödlich“ hat dort keine eigene Stufe. Dafür steht SNOMED CT 442452003 „Life threatening severity“ außerhalb des Value Sets, was die Bindung (preferred) zulässt.</p>
 
 <p><strong>Dosis und Zeitbezug der Medikation.</strong> Dosis und Infusionsmenge sind im Protokoll Freitext. Der Text steht immer in <code class="language-plaintext highlighter-rouge">dosage.text</code>. Ist er eine Zahl mit einer der Einheiten ml, mg, g oder µg und höchstens zwei Nachkommastellen, steht die Menge zusätzlich in <code class="language-plaintext highlighter-rouge">dosage.dose</code>. Steht vor dem Trenner nur eine Null, sind auch drei Nachkommastellen zulässig, zum Beispiel „0,125 mg“. FHIR R4 verlangt <code class="language-plaintext highlighter-rouge">dosage.dose</code> oder <code class="language-plaintext highlighter-rouge">dosage.rate[x]</code>, sobald <code class="language-plaintext highlighter-rouge">dosage</code> vorhanden ist, und der Applikationsweg steht in <code class="language-plaintext highlighter-rouge">dosage</code>. Fehlt eine lesbare Menge, trägt <code class="language-plaintext highlighter-rouge">dosage.dose</code> deshalb die Angabe, dass der Wert unbekannt ist. Zeitbezug einer Gabe ist der Einsatzzeitraum von der Alarmierung bis zur Patientenübergabe, weil das Protokoll keinen Zeitpunkt je Gabe kennt.</p>
 
@@ -461,8 +468,8 @@ schreibt das aufrufende Modul in das Textelement daneben (CodeableConcept.text),
           IG © 2024+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.aktin.org">AKTIN e.V.</a>.  
           Package org.aktin.notfalldokumentation#2.0.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Erstellt 
-  <span title="2026-12-20 19:57:00 +0000">
-    2026-12-20
+  <span title="2026-12-23 13:59:00 +0000">
+    2026-12-23
   </span>
 
           <br/>
