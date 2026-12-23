@@ -178,7 +178,15 @@ def package_checks(pkg, base, mapsdir=None, cmdir=None):
                 for c in cc: codes.add(c["code"]); cw(c.get("concept", []))
             cw(d.get("concept", []))
             miss, extra = sorted(codes - have), sorted(have - codes)
-            if anw:
+            teil = TEILABBILDUNG.get(nm)
+            if anw and teil:
+                praefix, wache, mapdatei = teil
+                geschuetzt = wache in open(f"{mapsdir}/{mapdatei}", encoding="utf-8").read()
+                req = {c for c in codes if c.startswith(praefix)}
+                miss, extra = sorted(req - have), sorted(have - codes)
+                check(f"S0 {nm} <- {cs}: jeder Code mit Praefix {praefix} hat einen Eintrag ({len(req)} von {len(codes)} Codes), das Modul begrenzt die Anwendung mit {wache}",
+                      geschuetzt and not miss and not extra, f"Wache in {mapdatei}: {geschuetzt}; ohne Eintrag {miss[:3]}, nicht im CodeSystem {extra[:3]}")
+            elif anw:
                 check(f"S0 {nm} <- {cs}: jeder Code des CodeSystems hat einen Eintrag ({len(codes)} Codes)", not miss and not extra,
                       f"ohne Eintrag {miss[:3]}, nicht im CodeSystem {extra[:3]}")
             elif miss or extra:
@@ -192,6 +200,10 @@ def package_checks(pkg, base, mapsdir=None, cmdir=None):
         if unm: print(f"BEFUND {nm}: {len(unm)} Elemente ohne Ziel ({', '.join(unm[:4])}{', ...' if len(unm) > 4 else ''})")
         eq = collections.Counter((t_.get("equivalence") or t_.get("relationship")) for g in cm["group"] for e in g["element"] for t_ in e.get("target", []))
         print(f"BEFUND {nm}: Aequivalenzen {dict(eq)}")
+
+# ConceptMaps, die ein Modul bewusst nur auf einen Teil der Codes anwendet: Name -> (Praefix der Codes, Wache im Skript, Skriptdatei)
+TEILABBILDUNG = {"aktin-cm-prae-verdachtsdiagnosen-schweregrad": ("2", "startsWith('2')", "aktin-sm-prae-verdachtsdiagnosen.map")}
+
 
 def main():
     ap = argparse.ArgumentParser()

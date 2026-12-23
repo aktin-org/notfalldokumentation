@@ -7,7 +7,7 @@ Aufruf:
 
 Die QuestionnaireResponse wird aus dem Paket gelesen (examples/), der Vergleichswert liegt unter
 <base>/trauma/expected/Bundle-trauma-runtime.json. Das ist ein Ergebnis der Runtime, kein unabhaengig erstelltes Bundle:
-Die Pruefung F-01 zeigt Aenderungen an, sie belegt nicht, dass das Ergebnis fachlich richtig ist. Das belegen F-02 bis F-09
+Die Pruefung F-01 zeigt Aenderungen an, sie belegt nicht, dass das Ergebnis fachlich richtig ist. Das belegen F-02 bis F-10
 mit Werten, die aus der QuestionnaireResponse folgen. Mit CodeSystems im Paket ist die Pruefung der Anzeigenamen aktiv."""
 import argparse, glob, json, os, shutil, subprocess, sys, tarfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -67,6 +67,9 @@ def main():
           and all(r["dosage"]["route"]["coding"][0]["code"] == "47625008" for r in ma), str(d))
     cond = [r for r in R if r["resourceType"] == "Condition"][0]
     check("F-09 Verdachtsdiagnose 2702 als Condition", any(c.get("code") == "2702" for c in cond["code"]["coding"]), str(cond["code"]))
+    sev = [c_ for c_ in cond.get("severity", {}).get("coding", [])]
+    check("F-10 Schweregrad zu 2702 (mittel): severity.coding = SNOMED CT 6736007 (ConceptMap aktin-cm-prae-verdachtsdiagnosen-schweregrad)",
+          len(sev) == 1 and sev[0].get("system") == "http://snomed.info/sct" and sev[0].get("code") == "6736007", str(cond.get("severity")))
     exp_p = f"{a.base}/trauma/expected/Bundle-trauma-runtime.json"
     if a.update:
         os.makedirs(os.path.dirname(exp_p), exist_ok=True); json.dump(b, open(exp_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1); print("geschrieben:", exp_p)
